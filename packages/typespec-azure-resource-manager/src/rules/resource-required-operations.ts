@@ -38,12 +38,12 @@ export const resourceRequiredOperationsRule = createRule({
   create(context) {
     return {
       root(program) {
-        const statuses = new Map<Model, ResourceStatus>();
+        const statuses = new Map<string, ResourceStatus>();
         const views = resolveResourceViews(program);
         for (const view of views) {
-          for (const [type, resources] of groupResources(view.resources ?? [])) {
+          for (const [key, resources] of groupResources(view.resources ?? [])) {
             const resource = resources[0];
-            const status = statuses.get(type) ?? {
+            const status = statuses.get(key) ?? {
               target: resource.type,
               name: resource.type.name,
               missingPutVersions: new Set<string>(),
@@ -69,22 +69,44 @@ export const resourceRequiredOperationsRule = createRule({
                 else status.missingPatchVersions.add(view.version);
               }
             }
-            statuses.set(type, status);
+            statuses.set(key, status);
           }
         }
 
+        const consolidated = new Map<string, ResourceStatus>();
         for (const status of statuses.values()) {
+          const namespace = status.target.namespace
+            ? getNamespaceFullName(status.target.namespace)
+            : "";
+          const key = `${namespace}:${status.name}`;
+          const merged = consolidated.get(key) ?? {
+            target: status.target,
+            name: status.name,
+            missingPutVersions: new Set<string>(),
+            missingPatchVersions: new Set<string>(),
+            missingPutWithoutVersion: false,
+            missingPatchWithoutVersion: false,
+          };
+          for (const version of status.missingPutVersions) merged.missingPutVersions.add(version);
+          for (const version of status.missingPatchVersions)
+            merged.missingPatchVersions.add(version);
+          merged.missingPutWithoutVersion ||= status.missingPutWithoutVersion;
+          merged.missingPatchWithoutVersion ||= status.missingPatchWithoutVersion;
+          consolidated.set(key, merged);
+        }
+
+        for (const status of consolidated.values()) {
           reportMissing("put", status);
           reportMissing("patch", status);
         }
 
         if (views.length === 1 && views[0].version === undefined) {
           for (const candidate of findPatchOnlyResources(program)) {
-            if (statuses.has(candidate)) continue;
+            if (statuses.has(candidate.key)) continue;
             context.reportDiagnostic({
-              target: candidate,
+              target: candidate.type,
               messageId: "missingPut",
-              format: { name: candidate.name },
+              format: { name: candidate.type.name },
             });
           }
         }
@@ -170,19 +192,25 @@ function resolveResourceViews(program: Program): ResourceView[] {
   });
 }
 
-function groupResources(resources: ResolvedResource[]): Map<Model, ResolvedResource[]> {
-  const groups = new Map<Model, ResolvedResource[]>();
+function groupResources(resources: ResolvedResource[]): Map<string, ResolvedResource[]> {
+  const groups = new Map<string, ResolvedResource[]>();
   for (const resource of resources) {
     if (!hasLocationProperty(resource.type)) continue;
-    const group = groups.get(resource.type) ?? [];
+    const key = getResourceKey(
+      resource.providerNamespace,
+      resource.resourceType.provider,
+      resource.resourceType.types,
+      resource.type.name,
+    );
+    const group = groups.get(key) ?? [];
     group.push(resource);
-    groups.set(resource.type, group);
+    groups.set(key, group);
   }
   return groups;
 }
 
-function findPatchOnlyResources(program: Program): Model[] {
-  const candidates: Model[] = [];
+function findPatchOnlyResources(program: Program): { key: string; type: Model }[] {
+  const candidates: { key: string; type: Model }[] = [];
   for (const service of ignoreDiagnostics(getAllHttpServices(program))) {
     for (const httpOperation of service.operations) {
       if (httpOperation.verb.toLowerCase() !== "patch") continue;
@@ -197,14 +225,27 @@ function findPatchOnlyResources(program: Program): Model[] {
 
       const type = getResponseResourceModel(program, httpOperation.operation);
       const path = parseArmResourceInstancePath(httpOperation.path);
-      if (type === undefined || path === undefined || !hasLocationProperty(type)) {
+      if (
+        type === undefined ||
+        path === undefined ||
+        !hasLocationProperty(type) ||
+        type.namespace === undefined
+      ) {
         continue;
       }
 
-      candidates.push(type);
+      candidates.push({
+        key: getResourceKey(
+          getNamespaceFullName(type.namespace),
+          path.resourceType.provider,
+          path.resourceType.types,
+          type.name,
+        ),
+        type,
+      });
     }
   }
-  return [...new Set(candidates)];
+  return [...new Map(candidates.map((candidate) => [candidate.key, candidate])).values()];
 }
 
 function getResponseResourceModel(program: Program, operation: Operation): Model | undefined {
@@ -224,6 +265,20 @@ function getResponseResourceModel(program: Program, operation: Operation): Model
 
 function hasLocationProperty(model: Model): boolean {
   return getAllProperties(model).has("location");
+}
+
+function getResourceKey(
+  providerNamespace: string,
+  provider: string,
+  types: string[],
+  modelName: string,
+): string {
+  return [
+    providerNamespace.toLowerCase(),
+    provider.toLowerCase(),
+    ...types.map((type) => type.toLowerCase()),
+    modelName,
+  ].join("/");
 }
 
 function hasOperation(
