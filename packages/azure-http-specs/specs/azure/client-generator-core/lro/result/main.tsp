@@ -91,3 +91,56 @@ op pollClientResultJob(@path id: string, ...global.Azure.Core.Foundations.ApiVer
 op createWithClientLroResult is Operations.LongRunningResourceCreateOrReplace<Job>;
 
 @@clientLroResult(createWithClientLroResult, Job.result);
+
+model AnalysisStatus {
+  status: global.Azure.Core.Foundations.OperationState;
+
+  @lroResult
+  result?: JobResult;
+
+  summary?: string;
+}
+
+@route("/analyses/{operationId}")
+@get
+op getAnalysisStatus(
+  @path operationId: string,
+  ...global.Azure.Core.Foundations.ApiVersionParameter,
+): AnalysisStatus;
+
+@scenario
+@scenarioDoc("""
+  Select the entire status monitor as the client LRO result instead of extracting its result property.
+  POST /analyses:with-monitor with api-version=2022-12-01-preview.
+  Expect 202 with Operation-Location pointing to /analyses/monitor?api-version=2022-12-01-preview.
+  GET that URI until status is Succeeded. No separate final GET is required.
+  Expect the complete AnalysisStatus: {"status": "Succeeded", "result": {"value": "completed"}, "summary": "completed analysis"}.
+  """)
+@route("/analyses:with-monitor")
+@post
+@pollingOperation(getAnalysisStatus)
+op analyzeWithMonitor(
+  ...global.Azure.Core.Foundations.ApiVersionParameter,
+): global.Azure.Core.Foundations.AcceptedResponse &
+  global.Azure.Core.Foundations.LongRunningStatusLocation<AnalysisStatus>;
+
+@@clientLroResult(analyzeWithMonitor, AnalysisStatus);
+
+@scenario
+@scenarioDoc("""
+  Select a scalar status-monitor property as the client LRO result, independently of @lroResult.
+  POST /analyses:with-summary with api-version=2022-12-01-preview.
+  Expect 202 with Operation-Location pointing to /analyses/summary?api-version=2022-12-01-preview.
+  GET that URI until status is Succeeded. No separate final GET is required.
+  The terminal body is {"status": "Succeeded", "result": {"value": "completed"}, "summary": "completed analysis"}.
+  Expect the client result "completed analysis", not the result model or the enclosing AnalysisStatus.
+  """)
+@route("/analyses:with-summary")
+@post
+@pollingOperation(getAnalysisStatus)
+op analyzeWithSummary(
+  ...global.Azure.Core.Foundations.ApiVersionParameter,
+): global.Azure.Core.Foundations.AcceptedResponse &
+  global.Azure.Core.Foundations.LongRunningStatusLocation<AnalysisStatus>;
+
+@@clientLroResult(analyzeWithSummary, AnalysisStatus.summary);

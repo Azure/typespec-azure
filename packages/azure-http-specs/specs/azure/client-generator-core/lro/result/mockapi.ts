@@ -121,3 +121,64 @@ function createScenario(kind: "default" | "client-result"): ScenarioMockApi {
 Scenarios.Azure_ClientGenerator_Core_Lro_Result_createDefault = createScenario("default");
 Scenarios.Azure_ClientGenerator_Core_Lro_Result_createWithClientLroResult =
   createScenario("client-result");
+
+Scenarios.Azure_ClientGenerator_Core_Lro_Result_analyzeWithMonitor =
+  createAnalysisScenario("monitor");
+Scenarios.Azure_ClientGenerator_Core_Lro_Result_analyzeWithSummary =
+  createAnalysisScenario("summary");
+
+function createAnalysisScenario(selection: "monitor" | "summary"): ScenarioMockApi {
+  const pollingPath = `/azure/client-generator-core/lro/result/analyses/${selection}`;
+  const initial = { status: "Running" };
+  const completed = {
+    status: "Succeeded",
+    result: jobResult,
+    summary: "completed analysis",
+  };
+  let polls = 0;
+  const pollHandler = (req: MockRequest) => {
+    req.expect.containsQueryParam("api-version", apiVersion);
+    return { status: 200, body: json(polls++ === 0 ? initial : completed) };
+  };
+
+  return passOnSuccess([
+    {
+      uri: `/azure/client-generator-core/lro/result/analyses:with-${selection}`,
+      method: "post",
+      request: { query: { "api-version": apiVersion } },
+      response: {
+        status: 202,
+        headers: {
+          "operation-location": dyn`${dynItem("baseUrl")}${pollingPath}?api-version=${apiVersion}`,
+        },
+      },
+      handler: (req: MockRequest) => {
+        req.expect.containsQueryParam("api-version", apiVersion);
+        polls = 0;
+        return {
+          status: 202,
+          headers: {
+            "operation-location": `${req.baseUrl}${pollingPath}?api-version=${apiVersion}`,
+          },
+        };
+      },
+      kind: "MockApiDefinition",
+    },
+    {
+      uri: pollingPath,
+      method: "get",
+      request: { query: { "api-version": apiVersion } },
+      response: { status: 200, body: json(initial) },
+      handler: pollHandler,
+      kind: "MockApiDefinition",
+    },
+    {
+      uri: pollingPath,
+      method: "get",
+      request: { query: { "api-version": apiVersion } },
+      response: { status: 200, body: json(completed) },
+      handler: pollHandler,
+      kind: "MockApiDefinition",
+    },
+  ]);
+}

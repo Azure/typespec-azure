@@ -72,6 +72,12 @@ In order to introduce the client concept, TCGC introduces some new raw types and
 
 For these helper functions, the return type is either TCGC raw types or TypeSpec core types.
 
+### ARM resource resolver integration
+
+ARM emitters can supply a consumer-owned `nameResolver` to `resolveArmResources` from `@azure-tools/typespec-azure-resource-manager` and use TCGC's `getLibraryName(context, type)` for logical model, operation, and operation-group names. Return `undefined` when the resolver should retain its normal naming policy, including explicitly configured resource names. This is opt-in: creating an SDK context does not automatically customize ARM metadata names.
+
+The resolver's `version` option selects a resource view with that version's resources, operations, and types. For several ARM services, the mutually exclusive `serviceVersions` option accepts explicit service namespace and version selections for one combined provider view. Apply the naming callback to the supplied view types rather than looking up unrelated original types. Logical naming does not change HTTP paths or wire resource names, and resolving multiple versions after SDK-context creation must not duplicate resources or leak naming state between views.
+
 ## Client Type Graph
 
 Unlike TCGC raw types and helpers, the client type graph is a calculated complete type graph that represents your spec. Emitters can use it to get all client info without calling any extra functions. It is recommended to use this type graph instead of calculating all client-related logic with TCGC raw types or TypeSpec core types.
@@ -86,7 +92,7 @@ Most TCGC types share the following common properties:
 - **`decorators`**: Stores TypeSpec decorator information for advanced use cases. Model-reference arguments are converted to TCGC SDK types only for `@clientOption`, preserving scoped transformations such as `@alternateType`. Model-reference arguments on other decorators are unsupported: TCGC reports `unsupported-generic-decorator-arg-type` and records the argument as `undefined`.
 - **`crossLanguageDefinitionId`**: A unique ID for a TCGC type that can be used for output mapping across different emitters. When `@alternateType` replaces a union, model, enum, scalar, or model property, the original type uses the replacement type's ID. This is resolved recursively, so a chain of alternate types has one identity.
 - **`name`** and **`isGeneratedName`**: The type's name and whether the name was created by TCGC.
-- **`isExactName`**: Indicates that the name was set via `@clientName` with the `exact()` function and must be used as-is by language emitters, without applying any casing transformations (e.g., no snake_case for Python, no camelCase for JavaScript).
+- **`isExactName`**: Indicates that the name was set via `@clientName` or a string `@clientLocation` target with the `exact()` function and must be used as-is by language emitters, without applying any casing transformations (e.g., no snake_case for Python, no camelCase for JavaScript).
 - **`access`**: Indicates whether the type has public or private accessibility.
 - **`usage`**: Indicates the type's usage information; its value is a bitmap of [`UsageFlags`](../reference/js-api/enumerations/usageflags/) enumeration. The flags are:
   - `Input` (2): Type is used as input (in a request body).
@@ -168,6 +174,14 @@ The initialization parameter can be either [`SdkEndpointParameter`](../reference
 
 **SdkMethodParameter** is a normal client-level parameter that can be used in some of the methods belonging to the client. For type details, refer to the next section.
 
+#### Paired service configurations
+
+`SdkClientInitializationType.serviceConfigurations` optionally exposes a deployment catalog projected from Azure Core's `@azureServiceConfigurations` on the client's first service. It contains `defaultConfiguration` (`"public"`) and `configurations`, each with a `name`, `endpoint: SdkEndpointType`, `authentication: Authentication`, and optional `credential: SdkCredentialParameter`. The catalog preserves required endpoint template arguments, configuration-specific OAuth flows/scopes, and OR-of-AND authentication alternatives. Endpoint types reachable only from a non-default entry are still included in the SDK graph.
+
+This catalog is separate from the unchanged initialization parameters and aggregate client authentication. Select an endpoint and authentication from the same entry rather than pairing by matching scopes. Explicit operation/interface authentication remains authoritative. Child clients use their own first service; merged clients do not combine catalogs or fall back to a later service's catalog. Ordinary services without a catalog retain their existing authentication and constructor behavior. YAML export omits compiler model references from each authentication scheme.
+
+TCGC does not introduce a native constructor selector, credential authority, or tenant configuration. Adopting emitters own that runtime API. See the [endpoint and OAuth howto](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/14authentication/) for authoring and runtime boundaries.
+
 ### Method
 
 Emitters get all methods belonging to a client with `SdkClientType.methods`. An [`SdkServiceMethod`](../reference/js-api/type-aliases/sdkservicemethod/) represents a client's method.
@@ -242,7 +256,9 @@ For types in TypeSpec, TCGC provides several client types to represent them in a
 **Union Types:**
 
 - [`SdkUnionType`](../reference/js-api/interfaces/sdkuniontype/) represents a TCGC union type. It is typically converted from a TypeSpec [`Union`](https://typespec.io/docs/language-basics/unions/) type.
+- `SdkUnionType.variants` is an ordered `Map<string | symbol, SdkType>` retaining variant names and identity. `variantTypes` contains the corresponding values in the same order. Declared string keys retain their source names without casing transformations; unnamed/default variants and synthesized alternatives have symbol keys. Distinct named tags can refer to the same SDK type. Null alternatives are represented by `SdkNullableType` rather than entries in this map. `discriminatedOptions` describes the discriminator and envelope names when the union remains a union.
 - When a TypeSpec union declares an `extends` constraint, `SdkUnionType.baseType` preserves that explicit constraint. TCGC does not infer `baseType` merely because all variants share a common ancestor. Usage, access, and serialization information propagate from the union to its explicit base type, including through nullable wrappers and other union constraints. This propagation does not include unrelated discriminated subtypes of a base model.
+- Regular unions and named nullable wrappers preserve scoped `isExactName` from `@clientName(exact(...))`. A nullable multi-variant union also retains it on its inner union; an anonymous nullable wrapper does not inherit the inner named union's flag. Converted polymorphic unions instead use the base model's name and identity.
 
 #### Inline-discriminated union conversion
 
@@ -296,6 +312,10 @@ Do not combine `@discriminated` unions with `@discriminator` on their variant mo
 ### Example types
 
 Example types help model the examples that TypeSpec authors define to help users understand how to use the API. TCGC currently only supports examples based on HTTP payload, so the examples are available in `SdkHttpOperation.examples`.
+
+TCGC discovers unified YAML examples unless `examples-dir` is explicitly set, which preserves JSON-only loading. Discovery and YAML-over-JSON precedence are per service; multi-service directories use the simple service name under the project root. Resolution uses each service's selected API version and complete declared version order, follows source-operation aliases, and uses common operation names rather than language-only client renames or relocation. Independent title lineages are preserved, future examples are omitted, and invalid placement/YAML is diagnosed without silently falling back to JSON.
+
+Resolved YAML values pass through the same typed HTTP-example pipeline as legacy JSON, including actual API-version wire parameter names, request-body/header mappings, and typed-value diagnostics. `filePath` is relative to the shared project root and can include an `#id` fragment; the stable YAML ID is not a separate field on `SdkHttpOperationExample`. `rawExample` retains the materialized legacy-compatible payload. See [API examples](https://azure.github.io/typespec-azure/docs/howtos/generate-client-libraries/02package/#api-examples) for discovery and migration guidance.
 
 [`SdkHttpOperationExample`](../reference/js-api/interfaces/sdkhttpoperationexample/) represents an example. [`SdkHttpParameterExampleValue`](../reference/js-api/interfaces/sdkhttpparameterexamplevalue/), [`SdkHttpResponseExampleValue`](../reference/js-api/interfaces/sdkhttpresponseexamplevalue/), and [`SdkHttpResponseHeaderExampleValue`](../reference/js-api/interfaces/sdkhttpresponseheaderexamplevalue/) represent HTTP parameter, response body, and response header examples. Each type contains the example value and its corresponding definition type.
 
@@ -358,7 +378,7 @@ Parameters used in client (either API version parameter or client parameter defi
 The method's return type is determined by the underlying operation's normal responses:
 
 - If `@responseAsBool` is on the method, then the response is a `boolean` (never optional). In this case, the underlying HTTP response objects have `type: undefined` — the boolean return type is a client-side concept handled at the method response level, not at the HTTP response level.
-- If `@override` uses `replaceResponseWithVoid` or `replaceResponseWithBytes`, the method response is respectively empty or `bytes`, while the underlying HTTP responses and exceptions keep their original wire types and metadata. Either replacement disables pageable-method classification and reports `override-response-replacement`. For any other override operation, TCGC ignores its declared return type, preserves the response calculated from the original operation, and does not perform response compatibility validation.
+- If `@override` uses `replaceResponseWithVoid` or `replaceResponseWithBytes`, the method response is respectively empty or `bytes` with raw `encode: "bytes"` (not base64), while the underlying HTTP responses and exceptions keep their original wire types and metadata. Either replacement disables pageable-method classification and reports `override-response-replacement`. For any other override operation, TCGC ignores its declared return type, preserves the response calculated from the original operation, and does not perform response compatibility validation.
 - If the responses contain multiple return types, the return type is a union of all the types.
 - If the responses contain empty return type, the return type is wrapped with a nullable type.
 
@@ -372,7 +392,7 @@ Azure.Core remains responsible for polling links, parameter bindings, terminal s
 
 `lroMetadata.finalResponse.envelopeResult` is the intact response type and `resultSegments` describes extraction of the client result. Existing LRO-only extraction uses a single result property; nested paging paths belong to the paging metadata and remain separate when an operation combines LRO and paging.
 
-The Core `getLroMetadata` API, `lroMetadata.__raw`, and the method's `__raw_lro_metadata` retain their existing shapes. TCGC assembles the raw-compatible fields from protocol facts and its client-result policy; new emitter logic should use the SDK metadata rather than assume raw compatibility fields are an independent client contract. Existing result-type defaults are preserved, but inconsistent resource PUT result/envelope/path combinations are corrected.
+The Core `getLroMetadata` API, `lroMetadata.__raw`, and the method's `__raw_lro_metadata` retain their existing shapes. TCGC assembles the raw-compatible fields from protocol facts and its client-result policy; new emitter logic should use the SDK metadata rather than assume raw compatibility fields are an independent client contract. Resource create-or-replace LROs default to the resource type rather than a polling-success property. No-result completions and original-URI completions without a matching GET operation have no result. Other operations follow their modeled completion response or status-monitor result. Result/envelope/path combinations are calculated together; a whole-response result has no stale extraction path.
 
 The legacy `@markAsLro` synthetic fallback remains TCGC-only. It is not native Core protocol metadata and is not included in the native-only LRO usage calculation.
 
@@ -561,3 +581,7 @@ this.sdkContext = await createSdkContext(this.emitterContext, LIB_NAME, {
 ```
 
 These patterns are appended to the default allowlist used by TCGC; matched decorators will be included on the resulting `Sdk*` types' `decorators` lists.
+
+### Dynamic-model metadata
+
+An emitter adopting `@dynamicModel` must include its fully qualified decorator name in `additionalDecorators`, for example the regex string `"Azure\\.ClientGenerator\\.Core\\.@dynamicModel"`. The shared decorator validates a positive C# scope and retains opted-in metadata on models and namespaces; it does not synthesize JSON Patch properties or copy namespace annotations onto every model. Emitters own namespace inheritance semantics, patch-aware model APIs, and runtime generation. The options-bag and string scope forms use the same decorator metadata pipeline.

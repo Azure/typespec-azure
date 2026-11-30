@@ -600,6 +600,10 @@ There are two ways to customize the client hierarchy: using `@clientLocation` to
 Be careful when you use both of them since `@clientLocation` could not move the client that is no longer exist with `@client` customization.
 
 The `@clientLocation` decorator allows you to change the location of the operations in the client hierarchy.
+
+For a string target, `@clientLocation(exact("vMHost"), "javascript")` preserves the requested subclient casing when the emitter honors exact names. The same normalized string can identify an existing group; language scopes can select different groups. See [Preserving exact casing](./09renaming.mdx#preserving-exact-casing).
+
+Moving an operation to another service's client does not change its source service's selected API version or effective `@Azure.Core.Legacy.overrideApiVersion` default. The destination client's own version metadata still describes the destination service. A group containing operations from several services has no single version enum or shared API-version default.
 It can be used to move operations to an existing sub client defined by `Interface` or `Namespace`, or move to the root client of the namespace with the `@service` decorator.
 This decorator is useful when you want to keep the default client hierarchy but need to change the location of some operations.
 
@@ -2033,7 +2037,7 @@ You could define a single client that combines operations from multiple services
 
 2. **Auto-Merge with `autoMergeService: true`**: Set `autoMergeService: true` on the `@client` decorator to automatically merge all operations and sub clients from every listed service into the single client. `autoMergeService` defaults to `false`. When `false` or omitted, the client will have no auto-populated operations — you would need to define child `@client` decorators or use `is` to map operations explicitly.
 
-3. **Versioning**: Each service's API versions are resolved independently from its own `@versioned` definition. TCGC always uses the latest version for each service. No `@useDependency` is needed.
+3. **Versioning**: Each service's API versions are resolved independently from its own `@versioned` definition. The latest version is the default; the emitter's `api-version` option can select a version for each service using nested namespace segments in `tspconfig.yaml`. Omitted services keep their latest version. No `@useDependency` is needed merely to combine services. If merged services select different versions of a shared dependency, TCGC reports `inconsistent-multiple-service-dependency`.
 
 4. **Sub client Structure**: When `autoMergeService: true` is set, operations and sub clients will be auto merged into the single client (based on operations, interfaces, or namespaces from the original services).
 

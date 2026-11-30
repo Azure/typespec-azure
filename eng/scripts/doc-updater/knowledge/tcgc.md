@@ -10,7 +10,7 @@
 
 ## Decorator Catalog
 
-### Core Decorators (lib/decorators.tsp) — 21 decorators
+### Core Decorators (lib/decorators.tsp) — 25 decorators
 
 1. `@clientName(rename, scope?)` — rename any type/operation
 2. `@convenientAPI(target, flag?, scope?)` — control convenience method generation; scope must include Java and/or C#
@@ -33,26 +33,30 @@
 19. `@clientLocation(source, target, scope?)` — move operations/params between clients
 20. `@clientDoc(target, documentation, mode, scope?)` — override docs with append/replace mode
 21. `@clientOption(target, name, value, scope?)` — pass experimental flags to emitters; an explicit language scope is required
+22. `@dynamicModel` — opt a model into C# dynamic-model generation; capture through `additionalDecorators` is opt-in
+23. `@clientLroResult` — select the client-visible result of a native LRO without changing its protocol
+24. `@lroStatusMetadata` — retain typed, nonstructural status-monitor properties as LRO metadata
+25. `@lroOperationId` — select a polling operation identifier from an eligible path parameter or body property
 
 ### Legacy Decorators (lib/legacy.tsp) — 7 decorators
 
-22. `@hierarchyBuilding(target, value, scope?)` — change base type of a model in SDK; lifts properties from removed intermediates, reconciles duplicates with new base chain
-23. `@flattenProperty(target, scope?)` — flatten model properties
-24. `@markAsLro(target, scope?)` — force operation as LRO
-25. `@markAsPageable(target, scope?)` — force operation as pageable
-26. `@disablePageable(target, scope?)` — disable auto-detected pagination
-27. `@nextLinkVerb(target, verb, scope?)` — set HTTP verb for next link (GET or POST)
-28. `@clientDefaultValue(target, value, scope?)` — set client-level defaults
+26. `@hierarchyBuilding(target, value, scope?)` — change base type of a model in SDK; lifts properties from removed intermediates, reconciles duplicates with new base chain
+27. `@flattenProperty(target, scope?)` — flatten model properties
+28. `@markAsLro(target, scope?)` — force operation as LRO
+29. `@markAsPageable(target, scope?)` — force operation as pageable
+30. `@disablePageable(target, scope?)` — disable auto-detected pagination
+31. `@nextLinkVerb(target, verb, scope?)` — set HTTP verb for next link (GET or POST)
+32. `@clientDefaultValue(target, value, scope?)` — set client-level defaults
 
 ### Functions (lib/functions.tsp) — 7 functions
 
-29. `replaceParameter(operation, selector, replacement)` — replace operation parameter
-30. `removeParameter(operation, selector)` — remove optional parameter
-31. `addParameter(operation, parameter)` — add new parameter
-32. `reorderParameters(operation, order)` — reorder parameters by name list
-33. `replaceResponseWithVoid(operation)` — replace only the client method response with `void`
-34. `replaceResponseWithBytes(operation)` — replace only the client method response with raw bytes
-35. `exact(name)` — mark a client name as exact, preventing casing transformations; used with @clientName; sets `isExactName: true` on the type graph
+33. `replaceParameter(operation, selector, replacement)` — replace operation parameter
+34. `removeParameter(operation, selector)` — remove optional parameter
+35. `addParameter(operation, parameter)` — add new parameter
+36. `reorderParameters(operation, order)` — reorder parameters by name list
+37. `replaceResponseWithVoid(operation)` — replace only the client method response with `void`
+38. `replaceResponseWithBytes(operation)` — replace only the client method response with raw bytes
+39. `exact(name)` — mark a client name as exact, preventing casing transformations; used with @clientName; sets `isExactName: true` on the type graph
 
 ## TSP Doc Comment Issues Found
 
@@ -124,7 +128,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - Azure.Core `getLroProtocolMetadata` owns protocol discovery: initial response facts, polling links and bindings, terminal states, final-state-via, and required final requests.
 - TCGC selects the native LRO client result, envelope, and extraction path from those protocol facts. `lroMetadata.finalResponse.resultSegments` is independent of paging result segments for combined LRO+paging methods.
 - `lroMetadata.__raw`, `__raw_lro_metadata`, and Core's combined `getLroMetadata` remain compatibility projections; emitter code should consume the SDK metadata.
-- Legacy `@markAsLro` is a TCGC-only synthetic fallback. It does not create native Core protocol metadata or native LRO usage flags, and applying it to an already-native LRO reports `mark-as-lro-ineffective`.
+- Legacy `@markAsLro` is a TCGC-only synthetic fallback. It does not create native Core protocol metadata or native LRO usage flags, and applying it to an already-native LRO reports the `mark-as-lro-ineffective` error, not a warning. Human feedback corrected this severity; preserve it when updating the LRO howto.
 
 ## Diagnostics
 
@@ -280,7 +284,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - `@clientOption` accepts model references in addition to value literals. TCGC converts the reference with `getClientTypeWithDiagnostics`, so `getClientOptions` returns an SDK type rather than a raw TypeSpec model.
 - Scoped transformations on the referenced model, including `@alternateType`, are applied for the consuming emitter.
 - The decorator requires an explicit language scope even though the TypeSpec signature keeps `scope` optional to produce the targeted `decorator-requires-scope` diagnostic.
-- This behavior is emitter-defined metadata, so unit tests in `test/decorators/client-option.test.ts` cover model conversion and alternate-type preservation. The `client-control` Spector spec supplies a model-reference carrier operation for emitter integration.
+- This behavior is emitter-defined metadata, so unit tests in `test/decorators/client-option.test.ts` cover model conversion and alternate-type preservation. Human review removed the `client-control` Spector carrier; do not restore it solely to expose model-reference metadata.
 
 ## Linter Rules Documentation
 
@@ -293,6 +297,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - The rule is part of the general TCGC rule list and therefore the `all` ruleset; it is not part of `best-practices:csharp`.
 - Every named union that is not wholly assignable to `string` needs an `extends` constraint. This includes numeric, boolean, model, nullable, mixed, and empty unions. Named string unions and anonymous union expressions are exempt.
 - When the constraint is a model, each model variant must be that exact model or have it in its `baseModel` chain. Structural compatibility, model spread, and `model is` do not establish the required nominal hierarchy.
+- Array-constrained unions are exempt from the nominal model hierarchy checks.
 - A model variant can belong to only one union with a model constraint. Unions with non-model constraints do not participate in this ownership check.
 - This is diagnostic-only behavior: document it as a caution in the howto union section and rely on unit tests for invalid cases. Do not add a Spector scenario, because a valid carrier would exercise pre-existing emitter behavior rather than the linter diagnostic.
 
@@ -381,3 +386,29 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - The value is `undefined` when there is no associated service or no service authentication. Multi-service clients use the first service, matching existing endpoint and credential metadata behavior.
 - `tcgc-output.yaml` preserves authentication option/scheme grouping but strips each `HttpAuth.model` compiler reference. An operation-level `@useAuth` does not replace the client-level service authentication metadata.
 - This is emitter-consumed type-graph metadata with no new generated SDK or wire behavior. Document it in `guideline.md`; do not add a Spector carrier scenario.
+
+## Unified Example Discovery
+
+- Without an explicit `examples-dir`, discovery includes `examples.yaml` and nonrecursive `examples/*.yaml` and `examples/*.yml`. Multi-service roots use `<projectRoot>/<simpleServiceName>/`.
+- YAML takes precedence over legacy JSON per service, even when discovered YAML is invalid. Invalid YAML reports errors rather than triggering JSON fallback. An explicit `examples-dir` disables YAML discovery.
+- Legacy defaults use `examples/` or `examples/<version>/`. Paths referenced in unified YAML are relative to the shared project root.
+
+## Discriminated Union Conversion and Enum Wire Values
+
+- Default union-to-model conversion requires inline discrimination (`envelope: "none"`), a non-indexer model base, and nominally inheriting model variants. Default variants and the base model as a variant are excluded. Set `convertDiscriminatedUnionsToModels: false` to retain unions.
+- Converted references reuse the base SDK model; compatible unions sharing a base combine subtype maps. Conflicting discriminator tags report diagnostics instead of silently overwriting entries.
+- `SdkUnionType.variants`, not `variantNames`, is the current ordered variant map and preserves string or symbol keys. Nullable unions use a wrapper.
+- Keep enum client values and JSON/XML wire values distinct, including numeric values, extensible unknowns, and empty encoded names. Discriminator subtype tags retain their TypeSpec values even when enum values have encoded wire names.
+- Check core Spector coverage before adding Azure scenarios. Union-constraint specs require a `kind: project` configuration enabling `union-extends`. The Azure scenarios cover numeric fixed/open/nullable unions, JSON/XML enum values, and encoded discriminators.
+
+## Native LRO Customization Coverage
+
+- Result customization changes the client-visible result, not the native polling protocol. Spector covers full status-monitor and scalar-property selections in addition to existing resource-result flows.
+- Keep typed status metadata, scoped graph retention, structural exclusions, and operation-ID validation distinct from HTTP polling behavior. Metadata-only and diagnostic cases remain unit-test concerns.
+
+## Service Configuration and ARM Integration
+
+- Service-configuration catalogs come from each client's first service and default to `public`; merged clients do not combine catalogs or select a later service's catalog. Endpoint/authentication pairs preserve configuration-local requirements without changing ordinary initialization.
+- Relocating operations preserves source-service version/default provenance. Exact client names remain naming metadata rather than new wire scenarios.
+- ARM naming is supplied explicitly through `nameResolver`; returning `undefined` preserves default naming. Use the supplied versioned view types, and do not treat logical names as HTTP path changes. `version` and explicit multi-service `serviceVersions` are mutually exclusive.
+- C# dynamic-model metadata and linter-only changes do not need Spector carrier operations. Regenerating TCGC reference docs also rewrites the package README; retain only allowed, intentional generated changes.

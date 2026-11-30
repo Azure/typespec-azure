@@ -31,6 +31,12 @@ The declaration keeps `scope` syntactically optional so TCGC can report a target
 
 ## Usage
 
+### C# dynamic-model metadata
+
+Use the shared `@dynamicModel("csharp")` decorator on a model or namespace instead of an experimental client option when opting into C# dynamic-model metadata. The options-bag form `@dynamicModel(#{ scope: "csharp" })` is also supported. A missing scope or one that does not explicitly include positive `csharp` reports `decorator-requires-scope`; negation alone is not sufficient. Operations and model properties are not valid targets.
+
+This is metadata for adopting emitters, not a TCGC transformation into JSON Patch fields or an automatic patch API. Namespace annotations remain on the namespace; TCGC does not copy them onto every contained model. The C# emitter decides how namespace-level opt-in affects generation. See the [decorator reference](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.dynamicModel) and [emitter metadata guidance](../../libraries/typespec-client-generator-core/guideline.md#dynamic-model-metadata).
+
 ### Basic Usage
 
 Apply the decorator to models, operations, enums, properties, namespaces, or interfaces with a language-specific scope:

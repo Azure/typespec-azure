@@ -516,6 +516,8 @@ model MyServiceClientOptions {
 
 Change the operation location in the client. If the target client is not defined, use `string` to indicate a new client name. For this usage, the decorator cannot be used along with `@client` or `@operationGroup` decorators.
 Change the parameter location to operation or client. For this usage, the decorator cannot be used in the parameter defined in `@clientInitialization` decorator.
+Moving an operation between services preserves its source service's selected API-version default
+or effective legacy override; it does not adopt the destination service's version.
 
 ```typespec
 @Azure.ClientGenerator.Core.clientLocation(target: Interface | Namespace | Operation | valueof string, scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)
@@ -523,14 +525,14 @@ Change the parameter location to operation or client. For this usage, the decora
 
 #### Target
 
-The operation to change location for.
+The operation or parameter whose location should change.
 `Operation | ModelProperty`
 
 #### Parameters
 
 | Name   | Type                                                            | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ------ | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| target | `Interface \| Namespace \| Operation` \| `valueof string`       | The target `Namespace`, `Interface` or a string which can indicate the client. Use `exact("name")` to preserve the exact casing of a string target in generated client code.                                                                                                                                                                                                                                                                                                                                                                                                              |
+| target | `Interface \| Namespace \| Operation` \| `valueof string`       | For operations, the target client namespace, interface, or string client name.<br />For parameters, the target client namespace/interface or operation. Use `exact("name")` to preserve<br />the exact casing of an operation's string client target in generated client code.                                                                                                                                                                                                                                                                                                            |
 | scope  | `valueof Azure.ClientGenerator.Core.DecoratorOptions \| string` | Specifies the target language emitters that the decorator should apply. If not set, the decorator will be applied to all language emitters by default.<br /><br />**Supported language identifiers:** `csharp`, `python`, `java`, `javascript`, `go`, and other language emitter names (derived from the emitter package name, e.g., `@azure-tools/typespec-csharp` → `csharp`).<br /><br />**Valid patterns:**<br />- Single language: `"python"`<br />- Multiple languages (comma-separated): `"python, java"`<br />- Negation to exclude languages: `"!csharp"` or `"!(java, python)"` |
 
 #### Examples
@@ -627,6 +629,12 @@ getHealthStatus(
 Customizes the final result returned by generated clients for a long-running operation without changing the service protocol.
 
 Pass the status-monitor or final response model to return the whole response body. Pass a direct property of the status-monitor model to return that property's value.
+Inherited status-monitor properties are supported, including optional properties, with model,
+scalar, or `unknown` types. The property does not need `@lroResult`. Unrelated models, nested
+properties, or an operation without a discoverable native LRO protocol are invalid selections.
+This decorator does not change polling links, terminal states, or required final requests.
+Resource lifecycle results should retain the resource type, and resource DELETE results should
+remain empty; other valid selections produce the suppressible `use-valid-client-lro-result` warning.
 
 See the [LRO result customization guideline](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/guideline/#customizing-lro-results) for more information.
 
@@ -902,8 +910,9 @@ model MyModel {
 
 Adds dynamic-model metadata to a model or namespace for opted-in SDK emitters.
 A dynamic model represents updates as JSON Patch operations rather than a replacement of the full model.
-In C# generation, a marked model exposes patch-aware properties and a `JsonPatch`-backed `Patch` API.
-This shared decorator provides opt-in metadata pending emitter adoption; it does not itself generate JSON Patch fields.
+Adopting C# emitters can use this metadata to expose patch-aware properties and a `JsonPatch`-backed `Patch` API.
+This shared decorator provides opt-in metadata pending emitter adoption; it does not itself generate JSON Patch fields
+or copy namespace annotations onto contained models. The emitter determines namespace-level behavior.
 
 ```typespec
 @Azure.ClientGenerator.Core.dynamicModel(scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)
@@ -950,6 +959,11 @@ polling and is distinct from a caller-supplied `Operation-Id` API parameter. Con
 with modeled operation identity do not need this decorator. Emitters choose their idiomatic
 accessor and storage.
 
+At most one active path parameter and one active response property may be selected per LRO.
+The path form requires a modeled status-monitor operation and polling link. Response properties
+must be direct or inherited, string-like, readable, and included for the selected emitter.
+An annotation not used by an LRO has no generation effect.
+
 ```typespec
 @Azure.ClientGenerator.Core.lroOperationId(scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)
 ```
@@ -983,6 +997,9 @@ continuation token; after rehydration, the next poll populates it again.
 
 Multiple declarations use the standard TCGC scope rules, including overlapping scopes.
 Each selected property appears only once in the metadata collection.
+Only direct or inherited, response-visible properties of a model used by an LRO are selected.
+To expose nested data, mark its containing property. Structural status, result, error, and
+polling/final-location properties cannot be selected. Unused annotations have no generation effect.
 
 ```typespec
 @Azure.ClientGenerator.Core.lroStatusMetadata(scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)

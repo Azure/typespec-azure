@@ -438,6 +438,8 @@ The `exact()` function marks a client name so that the TCGC type graph sets `isE
 
 `exact()` supports language scoping, so you can preserve exact casing for a specific language while letting others apply their own conventions.
 
+This also applies to named unions, including named nullable unions represented by nullable wrappers. An anonymous nullable wrapper around an exactly named union does not acquire that union's exact name; the inner union keeps it. For exact subclient names created by relocation, use `@clientLocation(exact("name"), "javascript")`; see [Client customizations](./03client.mdx#customizations).
+
 <ClientTabs>
 
 ```typespec title=main.tsp
@@ -515,4 +517,14 @@ For determining the final name of a TypeSpec entity when used in a client SDK (e
 3. Check the friendly name
 4. Use the original name in the spec
 
-**Note: If the object name is from `@clientName` decorator, do not apply your language's casing rules on it. If it's not, apply your language's heuristics (i.e. for Python, apply snake casing)**
+**Note:** An ordinary `@clientName` rename still permits language-specific casing. Only names marked with `exact()` must be preserved as-is by an emitter that supports exact names.
+
+When a `@friendlyName` template uses `{name}` from a source type renamed by `@clientName`, TCGC substitutes the source's effective client name for the current language. Other template fields are unchanged. An exact source name supplies its text but does not automatically make the resulting friendly name exact. Emitters can set `use-client-name-for-friendly-name-source: false` to retain compiler-friendly-name behavior.
+
+### Naming and scope lint warnings
+
+`get-operation-name` checks that common GET method names start with `get` or `list`. `use-correct-verb` checks PUT, PATCH, and DELETE prefixes against `create`, `update`, and `delete`, case-insensitively. These rules use the common SDK name, including unscoped `@clientName` and friendly-name fallback, rather than OpenAPI operation IDs or language-only renames. Concrete operation aliases are checked, not template declarations or instances.
+
+`no-repeated-client-name` checks whether a method repeats its immediate owning subclient's common name, removing a terminal lowercase `s` from that name before comparison. Root clients are exempt, and relocation changes the owning client used for this check. `no-operation-group-name-conflict` instead compares interfaces and namespaces that directly contain operations with model, scalar, enum, and union names declared in the same namespace. It checks common names and each declared language scope independently; it does not invent groups from relocation or explicit client names.
+
+The `unsupported-scope` rule recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`, including comma-separated and negated scopes and options bags. Use `javascript`, not `typescript` or `js`, and `csharp`, not `dotnet`. Custom emitters can disable this rule; scope parsing itself is not restricted to this list. Changing an already-shipped SDK name to satisfy a naming warning can be breaking.
