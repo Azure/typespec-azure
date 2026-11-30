@@ -29,5 +29,5 @@ enum ResourceHome {
   BuiltInResourceGroup,
 }
 
-/** Alias of keyEncryptionKeyIdentity for back compatibility. Please change to keyEncryptionKeyIdentity. */
+/** Alias of `KeyEncryptionKeyIdentity` for backward compatibility. Please use `KeyEncryptionKeyIdentity`. */
 alias KeyEncryptionIdentity = KeyEncryptionKeyIdentity;

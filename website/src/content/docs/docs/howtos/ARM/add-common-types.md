@@ -2,7 +2,7 @@
 title: Adding Common Types to Azure Resource Manager (ARM)
 ---
 
-This guide provides detailed instructions on how to add and manage common types in Azure Resource Manager (ARM) using Common types are reusable components that can be shared across multiple ARM templates, ensuring consistency and reducing redundancy.
+This guide provides detailed instructions on how to add and manage common types in the TypeSpec Azure Resource Manager library. Common types are reusable components that can be shared across multiple service specifications, ensuring consistency and reducing redundancy.
 
 The TypeSpec common-types files are located in the [typespec-azure repository](https://github.com/Azure/typespec-azure/tree/main/packages/typespec-azure-resource-manager/lib/common-types). The generated Swagger files can be found in the [common-types/openapi directory](https://github.com/Azure/typespec-azure/tree/main/packages/samples/common-types/openapi).
 
@@ -31,12 +31,12 @@ Creating a new version of an existing common type mostly involves editing what i
 3. If it is a completely new version, add the version to [versions.tsp](https://github.com/Azure/typespec-azure/blob/main/packages/typespec-azure-resource-manager/lib/common-types/versions.tsp)
 4. Generate the Swagger updates by running:
    ```bash
-   cd typespec-azure\packages\samples\common-types
+   cd typespec-azure/packages/samples
    pnpm regen-common-types
    ```
-5. Generate the documentation
+5. From the repository root, generate the documentation
    ```bash
-   pnpm gen-docs
+   pnpm --filter @azure-tools/typespec-azure-resource-manager run regen-docs
    ```
 
 ## Create a new common type
@@ -70,16 +70,16 @@ Creating a new version of an existing common type mostly involves editing what i
 1. Add the common-type file to [common-types.tsp](https://github.com/Azure/typespec-azure/blob/main/packages/typespec-azure-resource-manager/lib/common-types/common-types.tsp)
 1. Create an equivalent file of the common type in [samples/common-types/src](https://github.com/Azure/typespec-azure/tree/main/packages/samples/common-types/src) (`managed-identity-with-delegation.tsp`)
 1. In that file, import the TypeSpec file you created before: `import "../../node_modules/@azure-tools/typespec-azure-resource-manager/lib/common-types/managed-identity-with-delegation.tsp";`
-1. Indicate that you want to emit the common types Swagger by updating [gen.ts](https://github.com/Azure/typespec-azure/blob/main/packages/samples/common-types/gen.ts)), adding a line like the following:
-   ```typespec
+1. Indicate that you want to emit the common types Swagger by updating [gen.ts](https://github.com/Azure/typespec-azure/blob/main/packages/samples/common-types/gen.ts), adding a line like the following:
+   ```ts
    await emitCommonTypesSwagger("managed-identity-with-delegation");
    ```
 1. Generate the Swagger updates by running:
    ```bash
-   cd typespec-azure\packages\samples\common-types
+   cd typespec-azure/packages/samples
    pnpm regen-common-types
    ```
-1. Finally, generate the documentation:
+1. Finally, from the repository root, generate the documentation:
    ```bash
-   pnpm gen-docs
+   pnpm --filter @azure-tools/typespec-azure-resource-manager run regen-docs
    ```

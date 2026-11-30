@@ -10,6 +10,10 @@ Private Link resources allow users to discover which connection types are availa
 Resource providers that support private link resources must declare a private link resource type in
 their provider namespace and use the standard `PrivateLinks` interface to expose operations.
 
+The ARM library `all` ruleset enables `private-endpoint-apis-missing` and `private-link-resource-schema`; the central `@azure-tools/typespec-azure-rulesets/resource-manager` preset disables both. With the API-set rule enabled, expose the [private endpoint connection point and collection APIs](./private-endpoints.mdx) alongside the private-link collection API for each parent path, including child resources.
+
+The schema rule checks the `value` array in private-link collection GET 200 responses for `properties.groupId`, `properties.requiredMembers`, and `properties.requiredZoneNames`. `PrivateLink` and `PrivateLinks.ListByParent` supply this schema and paging metadata.
+
 ## Defining a Private Link Resource
 
 To define a private link resource, create a model in your provider namespace that extends
@@ -37,8 +41,12 @@ interface Employees {
   // ... other resource operations ...
   getPrivateLink is PrivateLinkOps.Read<Employee>;
   listPrivateLinks is PrivateLinkOps.ListByParent<Employee>;
+  getConnection is PrivateEndpointOps.Read<Employee>;
+  listConnections is PrivateEndpointOps.ListByParent<Employee>;
 }
 ```
+
+Here `PrivateEndpointOps` is the alias defined in the [private-endpoints guide](./private-endpoints.mdx).
 
 ## Available Operations
 
@@ -76,5 +84,7 @@ interface Dependents {
   // Reuse the same private link operations alias
   getPrivateLink is PrivateLinkOps.Read<Dependent>;
   listPrivateLinks is PrivateLinkOps.ListByParent<Dependent>;
+  getConnection is PrivateEndpointOps.Read<Dependent>;
+  listConnections is PrivateEndpointOps.ListByParent<Dependent>;
 }
 ```

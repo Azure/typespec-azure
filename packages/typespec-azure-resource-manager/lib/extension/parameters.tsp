@@ -12,9 +12,7 @@ using Azure.ResourceManager.CommonTypes;
  *
  * @example
  * ```typespec
- * model Employee {
- *  ...ResourceUriParameter;
- * }
+ * model ResourceScope is Extension.ScopeParameter;
  * ```
  */
 @builtInResource

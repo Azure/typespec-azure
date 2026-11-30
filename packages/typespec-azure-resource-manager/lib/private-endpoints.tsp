@@ -9,13 +9,13 @@ namespace Azure.ResourceManager;
  * A private endpoint connection resource.
  * Resource providers must declare a private endpoint connection resource type in their provider namespace if
  * they support private endpoint connections
- * @template Description Optional. The documentary description of the private endpoint connection resource name parameter.
+ * @template Description Optional. The documentary description of the private endpoint connection resource model.
  *
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
  * model PrivateEndpointConnection is PrivateEndpointConnectionResource {}
- * alias EmployeeConnectionOps is PrivateEndpoints<PrivateEndpointConnection>;
+ * alias EmployeeConnectionOps = PrivateEndpoints<PrivateEndpointConnection>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a private endpoint connection for resource employee")
@@ -36,13 +36,13 @@ model PrivateEndpointConnectionResource<Description extends valueof string = "A 
 /**
  * Operations over private endpoint connection resources.
  * @template PrivateEndpointResource The type of the private endpoint connection resource. You must declare a private endpoint connection resource type in your provider namespace.
- * @template ResourceName Optional. The name of the private endpoint connection resource in this context, by default, this is `{targetResourceName}PrivateEndpointConnection`.
+ * @template ResourceName Optional. The name of the private endpoint connection resource in this context, by default, the parent and private endpoint connection resource model names are concatenated.
  * @template ResourceParameter Optional. The name parameter model for the private endpoint connection resource. By default, this parameter has no constraints
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
  * model PrivateEndpointConnection is PrivateEndpointConnectionResource {}
- * alias EmployeeConnectionOps is PrivateEndpoints<PrivateEndpointConnection>;
+ * alias EmployeeConnectionOps = PrivateEndpoints<PrivateEndpointConnection>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a private endpoint connection for resource employee")
@@ -88,7 +88,7 @@ interface PrivateEndpoints<
   >;
 
   /**
-   * GET the a private endpoint connection for a particular resource
+   * GET a private endpoint connection for a particular resource
    * @template ParentResource the parent resource of the PrivateEndpointConnection
    * @template Resource the PrivateEndpointConnection resource being read
    * @template BaseParameters Optional. Allows overriding the operation parameters
@@ -158,10 +158,10 @@ interface PrivateEndpoints<
   /**
    * Synchronous PUT operation for a Private endpoint connection to a resource
    * @template ParentResource the parent resource of the PrivateEndpointConnection
-   * @template Resource the PrivateEndpointConnection resource being created or updated
+   * @template Resource the PrivateEndpointConnection resource being created or replaced
    * @template BaseParameters Optional. Allows overriding the operation parameters
    * @template Parameters Optional. Additional parameters after the path parameters
-   * @template Response Optional. The success response for the createOrUpdate operation
+   * @template Response Optional. The success response for the createOrReplace operation
    * @template Error Optional. The error response, if non-standard.
    * @template OverrideResourceName Optional. The name of the private endpoint connection resource being operated on.
    */
@@ -190,9 +190,9 @@ interface PrivateEndpoints<
   >;
 
   /**
-   * A long-running resource CreateOrUpdate (PUT) for a PrivateEndpointConnection to a resource
+   * A long-running resource CreateOrReplace (PUT) for a PrivateEndpointConnection to a resource
    * @template ParentResource the parent resource of the PrivateEndpointConnection
-   * @template Resource the PrivateEndpointConnection resource being created or updated
+   * @template Resource the PrivateEndpointConnection resource being created or replaced
    * @template BaseParameters Optional. Allows overriding the operation parameters
    * @template LroHeaders Optional.  Allows overriding the lro headers returned on resource create
    * @template Parameters Optional. Additional parameters after the path parameters

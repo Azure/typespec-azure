@@ -43,7 +43,7 @@ model KeyEncryptionKeyIdentity {
   @added(Versions.v5)
   federatedClientId?: uuid;
 
-  /** delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. */
+  /** The delegated identity client ID to use for accessing the key encryption key URL. For example, f83c6b1b-4d34-47e4-bb34-9d83df58b540. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. */
   delegatedIdentityClientId?: uuid;
 }
 

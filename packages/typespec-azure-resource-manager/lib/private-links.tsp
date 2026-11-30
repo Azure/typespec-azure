@@ -9,16 +9,16 @@ namespace Azure.ResourceManager;
  * A private link resource.
  * Resource providers must declare a private link resource type in their provider namespace if
  * they support private link resources
- * @template Description Optional. The documentary description of the private link resource name parameter.
+ * @template Description Optional. The documentary description of the private link resource model.
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
- * model PrivateLink is PrivateLinkResource {}
- * alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+ * model ContosoPrivateLink is Azure.ResourceManager.PrivateLink;
+ * alias EmployeeConnectionOps = PrivateLinks<ContosoPrivateLink>;
  * @armResourceOperations
  * interface Employees {
- *  @doc("get a private endpoint connection for resource employee")
- *  getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+ *  @doc("get a private link resource for employee")
+ *  getPrivateLink is EmployeeConnectionOps.Read<Employee>;
  * }
  * ```
  */
@@ -35,14 +35,14 @@ model PrivateLink<Description extends valueof string = "A private link resource.
 /**
  * Operations over private link resources.
  * @template PrivateLinkResourceModel The type of the private link resource. You must declare a private link resource type in your provider namespace.
- * @template ResourceName Optional. The name of the private link resource in this context, by default, this is `{targetResourceName}PrivateLink`.
+ * @template ResourceName Optional. The name of the private link resource in this context, by default, the parent and private link resource model names are concatenated.
  * @template ResourceParameter Optional. The name parameter model for the private link resource. By default, this is `PrivateLinkResourceParameter`, which has a required path parameter for the private link resource name. You can use this template parameter to specify a different parameter type if needed, but it must include at least a path parameter for the private link resource name.
  *
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
- * model PrivateLink is PrivateLinkResource {}
- * alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+ * model ContosoPrivateLink is Azure.ResourceManager.PrivateLink;
+ * alias EmployeeConnectionOps = PrivateLinks<ContosoPrivateLink>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a private link for resource employee")
@@ -120,7 +120,7 @@ interface PrivateLinks<
   >;
 
   /**
-   * GET the a private link to a particular resource
+   * GET a private link to a particular resource
    * @template ParentResource the parent resource of the PrivateLink
    * @template Resource the PrivateLink resource being read
    * @template BaseParameters Optional. Allows overriding the operation parameters

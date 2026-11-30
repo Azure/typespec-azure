@@ -61,7 +61,7 @@ extern dec singleton(target: Model, keyValue?: valueof string | "default");
  * `@tenantResource` marks an Azure Resource Manager resource model as a Tenant resource/Root resource/Top-Level resource.
  *
  * Tenant resources have REST API paths like:
- *   `/provider/Microsoft.Contoso/FooResources`
+ *   `/providers/Microsoft.Contoso/FooResources`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -71,7 +71,7 @@ extern dec tenantResource(target: Model);
  * `@subscriptionResource` marks an Azure Resource Manager resource model as a subscription resource.
  *
  * Subscription resources have REST API paths like:
- *  `/subscription/{id}/providers/Microsoft.Contoso/employees`
+ *  `/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/employees`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -93,7 +93,7 @@ extern dec locationResource(target: Model);
  * This is the default option for Azure Resource Manager resources. It is provided for symmetry and clarity, and
  * you typically do not need to specify it.
  *
- *   `/subscription/{id}/resourcegroups/{rg}/providers/Microsoft.Contoso/employees`
+ *   `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/employees`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -179,7 +179,7 @@ extern dec armResourceUpdate(
 
 /**
  * Marks the operation as a delete (DELETE) operation for a specific Azure Resource Manager resource type.
- * This decorator identifies the operation as a Delete lifecycle operation over the resource for us in documentation,
+ * This decorator identifies the operation as a Delete lifecycle operation over the resource for use in documentation,
  * resource validation, and downstream emitters.
  *
  * @param resourceModel Resource model
@@ -226,7 +226,7 @@ extern dec armResourceCheckExistence(
  * `allowStaticRoutes` turns off autoRoute for the interface, so individual operations can
  * choose static (`@route`) or automatic (`@autoRoute`) routing.
  *
- * `resourceType: Model` specifies the resource type for the operations in the interface
+ * `resourceType: Model` is currently unused; associate each operation with its resource using an ARM operation template or decorator
  *
  * `omitTags: true`: turns off the default tagging of operations in the interface, so that individual operations must be
  * individually tagged
@@ -242,7 +242,7 @@ extern dec armResourceOperations(
 /** Interface-level operation options */
 model ResourceOperationOptions {
   /**
-   * The resource type for the operations in the interface
+   * Reserved for resource association; currently unused
    */
   resourceType?: Model;
 
@@ -298,7 +298,7 @@ extern dec resourceBaseType(
  * ```typespec
  * model Pet {
  *  @identifiers(#["size"])
- *  dog: Dog;
+ *  dogs: Dog[];
  * }
  * ```
  */

@@ -9,7 +9,7 @@ model ArmOperationOptions {
   /** Should a static route be used */
   useStaticRoute?: boolean;
 
-  /** The status route for operations to use */
+  /** The explicit route for the operation to use */
   route?: string;
 }
 
@@ -48,7 +48,7 @@ extern dec armExternalType(target: Model);
 
 /**
  * Renames a path parameter in an Azure Resource Manager operation.
- * @param target The operation or interface to modify
+ * @param target The operation to modify
  * @param sourceParameterName The name of the parameter to rename
  * @param targetParameterName The new name for the parameter
  */

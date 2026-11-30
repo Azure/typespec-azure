@@ -8,14 +8,22 @@ namespace Azure.ResourceManager.CommonTypes;
 /** Network security perimeter (NSP) configuration resource. Providers must instantiate an instance of this resource in their
  * provider namespace to enable NSP capabilities for their resources.
  *
- * @template KeyName Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`.
- * @template Description Optional. The documentary description of the NSP configuration resource name parameter.
+ * @template KeyName The required name of the NSP configuration resource name parameter. The root `NspConfiguration` alias supplies `networkSecurityPerimeterConfigurationName` by default.
+ * @template Description Optional. The documentary description of the NSP configuration resource model.
  *
  * @example
- * ```ts
+ * ```typespec
+ * @armProviderNamespace
+ * @TypeSpec.Versioning.versioned(Versions)
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
+ *
+ * enum Versions {
+ *  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+ *  v1: "2024-01-01",
+ * }
+ *
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeConfigOps = NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")
@@ -43,7 +51,7 @@ model NspConfigurationResource<
 /**
  * The name parameter for a network security perimeter configuration.
  * @template KeyName The name of the network security perimeter configuration resource name parameter.
- * @template ResourceNamePattern The regex pattern for the network security perimeter configuration resource name (default is "^[a-z][a-zA-Z0-9]*$")
+ * @template ResourceNamePattern The regex pattern for the network security perimeter configuration resource name (default is empty, with no pattern restriction)
  * @template MinLength The minimum length for the network security perimeter configuration resource name (default is 1)
  * @template MaxLength The maximum length for the network security perimeter configuration resource name (default is 512)
  */
@@ -69,14 +77,22 @@ model NspConfigurationNameParameter<
  * Operations over network security perimeter resources.
  * @template NspConfigurationResourceModel The type of the network security perimeter configuration resource. You must declare a network security perimeter configuration resource type in your provider namespace.
  * @template NspConfigurationKeyName Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`.
- * @template ResourceName Optional. The name of the network security perimeter configuration resource in this context, by default, this is `{targetResourceName}NetworkSecurityPerimeterConfiguration`.
+ * @template ResourceName Optional. The name of the network security perimeter configuration resource in this context, by default, the parent and NSP configuration resource model names are concatenated.
  * @template ResourceParameter Optional. The name parameter model for the network security perimeter configuration resource. By default, this is `NspConfigurationNameParameter`, which has a required path parameter for the network security perimeter configuration resource name. You can use this template parameter to specify a different parameter type if needed, but it must include at least a path parameter for the network security perimeter configuration resource name.
  *
  * @example
- * ```ts
+ * ```typespec
+ * @armProviderNamespace
+ * @TypeSpec.Versioning.versioned(Versions)
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeNspConfigurationOps is NspConfigurations<NspConfiguration>;
+ *
+ * enum Versions {
+ *  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+ *  v1: "2024-01-01",
+ * }
+ *
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeNspConfigurationOps = NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")
@@ -162,7 +178,7 @@ interface NspConfigurationOperations<
    * @template ParentResource the parent resource of the NspConfiguration
    * @template Resource the NspConfiguration resource being read
    * @template BaseParameters Optional. Allows overriding the operation parameters
-   * @template KeyName Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`
+   * @template KeyName Optional. The NSP configuration resource name parameter. Defaults to the interface's `NspConfigurationKeyName`
    * @template Parameters Optional. Additional parameters after the path parameters
    * @template Response Optional. The success response for the read operation
    * @template Error Optional. The error response, if non-standard.
@@ -195,10 +211,10 @@ interface NspConfigurationOperations<
    * Perform an action on a network security perimeter configuration for a particular resource
    * @template ParentResource the parent resource of the NspConfiguration
    * @template Request The request body type
-   * @template Response The success response for the read operation
-   * @template Resource the NspConfiguration resource being read
+   * @template Response The success response for the action
+   * @template Resource the NspConfiguration resource being acted upon
    * @template BaseParameters Optional. Allows overriding the operation parameters
-   * @template KeyName Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`
+   * @template KeyName Optional. The NSP configuration resource name parameter. Defaults to the interface's `NspConfigurationKeyName`
    * @template Parameters Optional. Additional parameters after the path parameters
    * @template Error Optional. The error response, if non-standard.
    * @template OverrideResourceName Optional. The name of the network security perimeter configuration resource being operated on.
@@ -237,10 +253,10 @@ interface NspConfigurationOperations<
    * Perform an action on a network security perimeter configuration for a particular resource
    * @template ParentResource the parent resource of the NspConfiguration
    * @template Request The request body type
-   * @template Response The success response for the read operation
-   * @template Resource the NspConfiguration resource being read
+   * @template Response The success response for the action
+   * @template Resource the NspConfiguration resource being acted upon
    * @template BaseParameters Optional. Allows overriding the operation parameters
-   * @template KeyName Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`
+   * @template KeyName Optional. The NSP configuration resource name parameter. Defaults to the interface's `NspConfigurationKeyName`
    * @template Parameters Optional. Additional parameters after the path parameters
    * @template LroHeaders Optional. The LRO headers for the accepted response
    * @template Error Optional. The error response, if non-standard.

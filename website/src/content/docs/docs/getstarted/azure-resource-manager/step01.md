@@ -6,10 +6,10 @@ llmstxt: true
 
 To define an Azure Resource Manager service, the first thing you will need to do is define the service namespace and decorate it with the `service` and `armProviderNamespace` decorators:
 
-```typespec tryit="{"emit": ["@azure-tools/typespec-autorest"]}"
+```typespec
 @armProviderNamespace
-@service(#{ title: "<service name>" })
-namespace <mynamespace>;
+@service(#{ title: "Contoso User Service" })
+namespace Contoso.Users;
 ```
 
 For example:
@@ -17,11 +17,17 @@ For example:
 ```typespec
 @armProviderNamespace
 @service(#{ title: "Contoso User Service" })
-@armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+@versioned(Versions)
 namespace Contoso.Users;
+
+/** The service API versions. */
+enum Versions {
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v1: "2026-01-01",
+}
 ```
 
-If you need to use a different version of the ARM `common-types` definitions in your emitted Swagger files, change the `@armCommonTypesVersion` decorator to the version that you require.
+`@versioned` associates the service with its API versions. Select an ARM common-types version explicitly with `@armCommonTypesVersion` on each version member, or on the service namespace when every version uses the same common types. Choose the version your contract requires; the latest common-types version is not mandatory. See [Versioning](../../howtos/ARM/versioning.md) for evolving this service.
 
 ## The `using` keyword
 

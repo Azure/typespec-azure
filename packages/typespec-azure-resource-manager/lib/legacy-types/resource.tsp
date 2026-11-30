@@ -11,7 +11,7 @@ using Azure.ResourceManager.Private;
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template Properties A model containing the provider-specific properties for this resource
- * @template PropertiesOptional A boolean flag indicating whether the resource `Properties` field is marked as optional or required. Default true is optional and recommended.
+ * @template PropertiesOptional A boolean flag indicating whether the resource `properties` field is marked as optional or required. Default true is optional and recommended.
  *
  * @example
  * ```typespec
@@ -46,13 +46,13 @@ model TrackedResourceWithOptionalLocation<
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...ETagProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...Azure.ResourceManager.Legacy.EntityTagProperty;
  * }
  * ```
  */
 alias EntityTagProperty = {
-  /** "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.") */
+  /** If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. */
   @visibility(Lifecycle.Read)
   etag?: string;
 };
@@ -92,15 +92,15 @@ model ExtendedLocationOptional {
 model ResourceWithPathParameter {}
 
 /**
- * Model representing the  `kind` envelope property only for use with a polymorphic resource..
- * Spread this model into a resource model if the resource support ARM `kind`.
+ * Model representing the  `kind` envelope property only for use with a polymorphic resource.
+ * Spread this model into a resource model if the resource supports ARM `kind`.
  * @template Type The type of the kind property. Default is string. However you can pass a union with string values.
  *
  * @example
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...PolymorphicResourceKindProperty;
  * }
  * ```
@@ -118,11 +118,13 @@ model PolymorphicResourceKindProperty<Type extends string = string> {
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template KindType The type of the discriminator property `kind`. Default is string.
- * @template Description A description of the resource
+ * @template Description A compatibility parameter that is currently unused
  *
  * @example
  * ```typespec
- * model Pet is DiscriminatedTrackedResource {}
+ * model Pet is DiscriminatedTrackedResource {
+ *   ...ResourceNameParameter<Pet>;
+ * }
  *
  * model Dog extends Pet {
  *  kind: "dog";
@@ -146,11 +148,13 @@ model DiscriminatedTrackedResource<
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template KindType The type of the discriminator property `kind`. Default is string.
- * @template Description A description of the resource
+ * @template Description A compatibility parameter that is currently unused
  *
  * @example
  * ```typespec
- * model Pet is DiscriminatedProxyResource {}
+ * model Pet is DiscriminatedProxyResource {
+ *   ...ResourceNameParameter<Pet>;
+ * }
  *
  * model Dog extends Pet {
  *  kind: "dog";
@@ -174,11 +178,13 @@ model DiscriminatedProxyResource<
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template KindType The type of the discriminator property `kind`. Default is string.
- * @template Description A description of the resource
+ * @template Description A compatibility parameter that is currently unused
  *
  * @example
  * ```typespec
- * model Pet is DiscriminatedExtensionResource {}
+ * model Pet is DiscriminatedExtensionResource {
+ *   ...ResourceNameParameter<Pet>;
+ * }
  *
  * model Dog extends Pet {
  *  kind: "dog";
@@ -224,7 +230,7 @@ model CustomAzureProxyResource<isResource extends valueof boolean = false>
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template Properties A model containing the provider-specific properties for this resource
- * @template PropertiesOptional A boolean flag indicating whether the resource `Properties` field is marked as optional or required. Default true is optional and recommended.
+ * @template PropertiesOptional A boolean flag indicating whether the resource `properties` field is marked as optional or required. Default true is optional and recommended.
  *
  * @example
  * ```typespec

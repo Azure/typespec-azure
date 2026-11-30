@@ -41,7 +41,7 @@ model PrivateLinkResourceListResult {
   @pageItems
   value?: PrivateLinkResource[];
 
-  /** URL to get the next set of operation list results (if there are any). */
+  /** URL to get the next page of private link resources (if there are any). */
   @visibility(Lifecycle.Read)
   @nextLink
   nextLink?: url;
@@ -61,7 +61,7 @@ model PrivateEndpointConnectionListResult {
   @pageItems
   value?: PrivateEndpointConnection[];
 
-  /** URL to get the next set of operation list results (if there are any). */
+  /** URL to get the next page of private endpoint connections (if there are any). */
   @visibility(Lifecycle.Read)
   @nextLink
   nextLink?: url;
@@ -144,7 +144,7 @@ model PrivateEndpointConnectionParameter {
  * @template KeyName The name of the private endpoint connection name parameter (default is "privateEndpointConnectionName")
  * @template ResourceNamePattern The regex pattern for the private endpoint connection name (default is "^[a-z][a-zA-Z0-9]*$")
  * @template MinLength The minimum length for the private endpoint connection name (default is 3)
- * @template MaxLength The maximum length for the private endpoint connection name (default is 63
+ * @template MaxLength The maximum length for the private endpoint connection name (default is 63)
  */
 model PrivateEndpointConnectionNameParameter<
   KeyName extends valueof string = string("privateEndpointConnectionName"),
@@ -179,7 +179,7 @@ model PrivateLinkResourceParameter<Segment extends valueof string = "privateLink
  * @template Segment The resource type name for private links (default is privateLinkResources)
  * @template ResourceNamePattern The regex pattern for the private link resource name (default is "^[a-z][a-zA-Z0-9]*$")
  * @template MinLength The minimum length for the private link resource name (default is 3)
- * @template MaxLength The maximum length for the private link resource name (default is 63
+ * @template MaxLength The maximum length for the private link resource name (default is 63)
  */
 model PrivateLinkResourceNameParameter<
   Segment extends valueof string = "privateLinkResources",
@@ -202,24 +202,18 @@ model PrivateLinkResourceNameParameter<
  *
  * This model represents the standard `PrivateLinkResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
  *
- * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+ * Note: This is only intended for use with versions before v6. Do not use this if you are already on Azure.ResourceManager.CommonTypes.Versions.v6 or beyond.
  *
  * If you are migrating to v6 or above, use `PrivateLinkResourceListResult` directly.
  *
- *  @example
- *  Version: v3,v4,v5
+ * @example
+ * Current paged list operation:
  * ```typespec
+ * model ContosoPrivateLink is Azure.ResourceManager.PrivateLink;
+ * alias ConnectionOperations = PrivateLinks<ContosoPrivateLink>;
  * @armResourceOperations
  * interface Employees {
- *   listConnections is ArmResourceActionAsync<Employee, {}, PrivateLinkResourceListResultV5>;
- * }
- * ```
- *
- * Version: v6
- * ```typespec
- * @armResourceOperations
- * interface Employees {
- *   listConnections is ArmResourceActionAsync<Employee, {}, PrivateLinkResourceListResult>;
+ *   listPrivateLinks is ConnectionOperations.ListByParent<Employee>;
  * }
  * ```
  */
@@ -236,34 +230,20 @@ model PrivateLinkResourceListResultV5 {
 /**
  * List of private endpoint connections associated with the specified resource before version v6.
  *
- * This model represents the standard `PrivateEndpointConnectionResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
+ * This model represents the standard `PrivateEndpointConnectionListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
  *
- * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+ * Note: This is only intended for use with versions before v6. Do not use this if you are already on Azure.ResourceManager.CommonTypes.Versions.v6 or beyond.
  *
- * If you are migrating to v6 or above, use `PrivateEndpointConnectionResourceListResult` directly.
+ * If you are migrating to v6 or above, use `PrivateEndpointConnectionListResult` directly.
  *
  * @example
- * Version: v3,v4,v5
+ * Current paged list operation:
  * ```typespec
+ * model ContosoPrivateEndpointConnection is PrivateEndpointConnectionResource;
+ * alias ConnectionOperations = PrivateEndpoints<ContosoPrivateEndpointConnection>;
  * @armResourceOperations
  * interface Employees {
- *   createConnection is ArmResourceActionAsync<
- *     Employee,
- *     PrivateEndpointConnection,
- *     PrivateEndpointConnectionResourceListResultV5
- *   >;
- * }
- * ```
- *
- * Version: v6
- * ```typespec
- * @armResourceOperations
- * interface Employees {
- *   createConnection is ArmResourceActionAsync<
- *     Employee,
- *     PrivateEndpointConnection,
- *     PrivateEndpointConnectionResourceListResult
- *   >;
+ *   listPrivateEndpointConnections is ConnectionOperations.ListByParent<Employee>;
  * }
  * ```
  */

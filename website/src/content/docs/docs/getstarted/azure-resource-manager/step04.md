@@ -36,19 +36,19 @@ interface Users {
   listByResourceGroup is ArmResourceListByParent<User>;
   listBySubscription is ArmListBySubscription<User>;
   /** Send a notification to the user */
-  @segment("notify")
-  NotifyUser is ArmResourceActionNoContentSync<User, NotificationDetails>;
+  @action("notify")
+  notifyUser is ArmResourceActionNoContentSync<User, NotificationDetails>;
 }
 ```
 
 The following operation templates for different kinds of actions are provided in the `Azure.ResourceManager` namespace:
 
-| Template                                                 | Description                                                                                        |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `ArmResourceActionNoContentSync<TResource, TRequest>`    | Synchronous action with no data in the response, providing the resource type and request payload.  |
-| `ArmResourceActionNoContentAsync<TResource, TRequest>`   | Asynchronous action with no data in the response, providing the resource type and request payload. |
-| `ArmResourceActionSync<TResource, TRequest, TResponse>`  | Synchronous action, providing the resource type and request and response payload.                  |
-| `ArmResourceActionAsync<TResource, TRequest, TResponse>` | Asynchronous action, providing the resource type and request and response payload.                 |
+| Template                                                       | Description                                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ArmResourceActionNoContentSync<TResource, TRequest>`          | Synchronous action with no data in the response, providing the resource type and request payload. |
+| `ArmResourceActionNoResponseContentAsync<TResource, TRequest>` | Asynchronous action with no final response data; the initial response is 202 Accepted.            |
+| `ArmResourceActionSync<TResource, TRequest, TResponse>`        | Synchronous action, providing the resource type and request and response payload.                 |
+| `ArmResourceActionAsync<TResource, TRequest, TResponse>`       | Asynchronous action, providing the resource type and request and response payload.                |
 
 ## Custom Operations
 
@@ -58,42 +58,45 @@ There are strict guidelines around ARM operations, and you may need to get speci
 In a custom operation, you define the operation parameters, responses, http verb, and so on. For example, here is an operation defining a simple custom action.
 
 ```typespec
-/** Send a notification to the user */
-@armResourceAction(User)
-@post
-@segment("notify")
-op NotifyUser(...ResourceInstanceParameters<User>, @body notification: NotificationDetails):
-  | ArmResponse<NotificationResult>
-  | ErrorResponse;
+@armResourceOperations
+interface UserNotifications {
+  /** Send a notification to the user */
+  @armResourceAction(User)
+  @post
+  @action("notify")
+  notifyUser(...ResourceInstanceParameters<User>, @body notification: NotificationDetails):
+    | ArmResponse<NotificationResult>
+    | ErrorResponse;
+}
 ```
 
 ### ARM Response Types
 
 Custom operations in ARM still need to respect the correct response schema. This library provides standard ARM response types to help with reusability and compliance.
 
-| Model                            | Code | Description                                                                                                                 |
-| -------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------- |
-| `ArmResponse<T>`                 | 200  | Base Arm 200 response.                                                                                                      |
-| `ArmCreatedResponse<T>`          | 201  | Resource created response.                                                                                                  |
-| `ArmNoContentResponse<TMessage>` | 204  | No Content (success). The parameter is the documentation for the response (by default, `Operation completed successfully`). |
-| `ArmDeletedResponse`             | 200  | Resource deleted response.                                                                                                  |
-| `ArmDeleteAcceptedResponse`      | 202  | Resource deletion in progress response.                                                                                     |
-| `ArmDeletedNoContentResponse`    | 204  | Resource deleted response.                                                                                                  |
-| `Page<T>`                        | 200  | Return a list of resource with ARM pagination.                                                                              |
-| `ErrorResponse<T>`               | x    | Error response.                                                                                                             |
+| Model                                | Code | Description                                                                                                                 |
+| ------------------------------------ | ---- | --------------------------------------------------------------------------------------------------------------------------- |
+| `ArmResponse<T>`                     | 200  | Base Arm 200 response.                                                                                                      |
+| `ArmCreatedResponse<T>`              | 201  | Resource created response.                                                                                                  |
+| `ArmNoContentResponse<TMessage>`     | 204  | No Content (success). The parameter is the documentation for the response (by default, `Operation completed successfully`). |
+| `ArmDeletedResponse`                 | 200  | Resource deleted response.                                                                                                  |
+| `ArmDeleteAcceptedResponse`          | 202  | Resource deletion in progress response.                                                                                     |
+| `ArmDeletedNoContentResponse`        | 204  | Resource deleted response.                                                                                                  |
+| `ArmResponse<ResourceListResult<T>>` | 200  | Return resources with ARM pagination.                                                                                       |
+| `ErrorResponse`                      | x    | Standard ARM error response.                                                                                                |
 
 ### Common Operation Parameters
 
 There are a number of model types which specify common parameters which are used in resource type operations:
 
-| Model                        | In           | Description                                                        |
-| ---------------------------- | ------------ | ------------------------------------------------------------------ |
-| `ApiVersionParameter`        | query        | `api-version` parameter                                            |
-| `SubscriptionIdParameter`    | path         | Subscription ID path parameter                                     |
-| `ResourceGroupNameParameter` | path         | Resource Group Name path parameter                                 |
-| `CommonResourceParameters`   | path & query | Group of Api version, Subscription ID and Resource group parameter |
-| `ResourceUriParameter`       | path         | Resource uri path parameter                                        |
-| `OperationIdParameter`       | path         | Operation Id path parameter                                        |
+| Model                              | In           | Description                                       |
+| ---------------------------------- | ------------ | ------------------------------------------------- |
+| `ApiVersionParameter`              | query        | `api-version` parameter                           |
+| `SubscriptionIdParameter`          | path         | Subscription ID path parameter                    |
+| `ResourceGroupParameter`           | path         | Resource Group Name path parameter                |
+| `ResourceInstanceParameters<T>`    | path & query | Resource instance path parameters and API version |
+| `ResourceUriParameter`             | path         | Resource uri path parameter                       |
+| `CommonTypes.OperationIdParameter` | path         | Operation ID path parameter                       |
 
 ## Name Availability Operations
 
@@ -116,7 +119,7 @@ The above templates are specializations of the following template in the `Azure.
 
 For reference, the standard templates use the following `TScopeParameters`:
 
-| Operation                      | Scope Parameters                                                       |
-| ------------------------------ | ---------------------------------------------------------------------- |
-| Global Name Availability Check | `SubscriptionIdParameter, DefaultProviderNamespace`                    |
-| Local Name Availability Check  | `SubscriptionIdParameter, DefaultProviderNamespace, LocationParameter` |
+| Operation                      | Scope Parameters                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Global Name Availability Check | `SubscriptionIdParameter, DefaultProviderNamespace`                            |
+| Local Name Availability Check  | `SubscriptionIdParameter, DefaultProviderNamespace, LocationResourceParameter` |

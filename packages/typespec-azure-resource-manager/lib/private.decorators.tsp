@@ -27,7 +27,7 @@ extern dec assignUniqueProviderNameValue(target: ModelProperty, resource: Model)
  *   `model Server is TrackedResource<ServerProperties>;`
  *
  * The `TrackedResource<Resource>` type (and other associated base types) use the
- * `@armResource` decorator, so it also gets applied to the type which absorbs the
+ * `@armResourceInternal` decorator, so it also gets applied to the type which absorbs the
  * `TrackedResource<Resource>` definition by using the `is` keyword.
  *
  * @param properties Azure Resource Manager resource properties
@@ -57,7 +57,8 @@ extern dec armResourceWithParameter(
 extern dec omitIfEmpty(target: Model, propertyName: valueof string);
 
 /**
- * @param propertyName Name of the property to omit
+ * Filters the target parameters to the scope of a resource.
+ * @param propertyName The resource model whose base scope determines which parameters are retained
  */
 extern dec resourceBaseParametersOf(target: Model, propertyName: Model);
 /**
@@ -77,11 +78,11 @@ extern dec defaultResourceKeySegmentName(
 );
 
 /**
- * Provides strict contraint type check.
+ * Provides a strict constraint type check.
  *
  * Due to TypeSpec language and all optional properties of `Foundations.Resource`,
  * the `Resource extends Foundations.SimpleResource` on many of the standard ARM templates is
- * essentially equal to `Resource extends {}` and does not enforce the containt.
+ * essentially equal to `Resource extends {}` and does not enforce the constraint.
  *
  * Note, this is intended for internal use only for now.
  */
@@ -96,7 +97,7 @@ extern dec enforceConstraint(target: Operation | Model, sourceType: Model, const
 extern dec azureResourceBase(target: Model);
 
 /**
- * Marks the operation as being a collection action
+ * Updates a list operation description and optionally its name to identify the parent scope.
  * @param resourceType Resource
  * @param parentTypeName: Parent type name.
  * @param parentFriendlyTypeName Friendly name for parent.
@@ -191,12 +192,12 @@ extern dec extensionResourceOperation(
 );
 
 /**
- * Marks an extension resource operation with the associated resource, operation type, and name. If no name is provided, the name is calculated by resource type.
+ * Marks a built-in resource operation with the associated resource, operation type, and name. If no name is provided, the name is calculated by resource type.
  * @param target The operation to associate the resourceType with
- * @param targetResourceType The resource model for the target resource
- * @param extensionResourceType The resource model for the extension resource
+ * @param parentResourceType The parent resource model
+ * @param builtInResourceType The built-in resource model
  * @param operationType The type of operation being performed
- * @param resourceName Optional. The name of the resource. If not provided, the scope and resource name will be used
+ * @param resourceName Optional. The logical resource name. If omitted, the parent and built-in resource model names are concatenated
  */
 extern dec builtInResourceOperation(
   target: Operation,

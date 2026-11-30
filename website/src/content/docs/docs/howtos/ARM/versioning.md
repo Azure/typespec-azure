@@ -21,11 +21,15 @@ Define your API versions in an enum. For each version, specify dependencies and 
 enum Versions {
   /** 2021-10-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v1,
+  v1: "2021-10-01-preview",
 
   /** 2022-11-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v2,
+  v2: "2022-11-01-preview",
+
+  /** The third API version used in the later examples. */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v3: "2023-01-01",
 }
 ```
 
@@ -83,9 +87,11 @@ interface Employees {
   get is ArmResourceRead<
     Employee,
     Parameters = {
+      @header
       name: string;
 
       @added(Versions.v2)
+      @header
       department?: string;
     }
   >;
@@ -162,23 +168,22 @@ In version `v2`, you want to:
 - Make the `location` header parameter optional.
 - Add the standard optional `$filter` query parameter.
 
-You can achieve this using the `@madeOptional` and `@added` decorators:
+You can achieve this using `@madeOptional`, the standard `ArmFilterParameter` spread, and `@added` on its property:
 
 ```tsp
+model EmployeeListParameters {
+  @madeOptional(Versions.v2)
+  @header
+  location?: string;
+
+  ...ArmFilterParameter;
+}
+
+@@added(EmployeeListParameters.filter, Versions.v2);
+
 @armResourceOperations
 interface Employees {
-  listBySubscription is ArmListBySubscription<
-    Employee,
-    Parameters = {
-      @madeOptional(Versions.v2)
-      @header
-      location?: string;
-
-      @added(Versions.v2)
-      @query("$filter")
-      filter?: string;
-    }
-  >;
+  listBySubscription is ArmListBySubscription<Employee, Parameters = EmployeeListParameters>;
 }
 ```
 
@@ -186,7 +191,7 @@ interface Employees {
 
 - `@madeOptional(Versions.v2)` makes `location` optional starting in v2.
 - `@added(Versions.v2)` adds the `$filter` query parameter in v2 and later. ARM collection GET
-  operations do not allow other query parameters besides `api-version`.
+  operations allow only `api-version` and `$filter` query parameters.
 
 ### Converting an Operation from Synchronous to Asynchronous
 
@@ -238,16 +243,10 @@ You can add new models, properties, or operations in a specific version and all 
 For example, suppose you want to add a new model and then add a property to it in a later version:
 
 ```tsp
-// v1: No Employee model exists
-
-// v2: Add Employee model
+// The model is introduced in v2; city is introduced in v3.
 @added(Versions.v2)
 model Employee {
-  name?: string;
-}
-
-// v3: Add 'city' property to Employee
-model Employee {
+  @madeRequired(Versions.v3)
   name: string;
 
   @added(Versions.v3)
@@ -279,24 +278,13 @@ To remove models, properties, or operations starting from a specific version, us
 For example:
 
 ```tsp
-// v1: Employee model with 'city' property
-model Employee {
-  name: string;
-  city?: string;
-}
-
-// v2: Remove 'city' property
+// Remove city in v2 and the model in v3.
+@removed(Versions.v3)
 model Employee {
   name: string;
 
   @removed(Versions.v2)
   city?: string;
-}
-
-// v3: Remove Employee model entirely
-@removed(Versions.v3)
-model Employee {
-  name: string;
 }
 ```
 
@@ -323,13 +311,8 @@ Use these decorators to change whether a property is required or optional in a s
 For example:
 
 ```tsp
-// v1: movingStatus is required
 model MoveResponse {
-  movingStatus: string;
-}
-
-// v2: movingStatus becomes optional
-model MoveResponse {
+  // Required in v1, optional starting in v2.
   @madeOptional(Versions.v2)
   movingStatus?: string;
 }
@@ -347,18 +330,8 @@ Use `@renamedFrom` to rename models, properties, operations, enums, etc., in a s
 For example:
 
 ```tsp
-// v1: Model and property have original names
-model WorkerProperties {
-  state?: string;
-}
-
-// v2: Rename property 'state' to 'city'
-model WorkerProperties {
-  @renamedFrom(Versions.v2, "state")
-  city?: string;
-}
-
-// v3: Rename model 'WorkerProperties' to 'EmployeeProperties'
+// WorkerProperties.state in v1, WorkerProperties.city in v2,
+// and EmployeeProperties.city in v3.
 @renamedFrom(Versions.v3, "WorkerProperties")
 model EmployeeProperties {
   @renamedFrom(Versions.v2, "state")

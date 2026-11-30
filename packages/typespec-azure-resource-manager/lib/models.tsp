@@ -7,9 +7,9 @@ using Azure.ResourceManager.Private;
 namespace Azure.ResourceManager;
 
 /**
- * Spread this model into ARM resource models to specify resource name parameter for its operations. If `Resource` parameter
- * is specified, the resource name will be properly camel cased and pluralized for `@key` and `@segment`
- * automatically. You can also apply explicit override with `KeyName` and `SegmentName` template parameters.
+ * Spread this model into ARM resource models to specify the resource name parameter for their operations.
+ * The required `Resource` model name is camel-cased and pluralized for `@key` and `@segment` automatically.
+ * Override these derived names with `KeyName` and `SegmentName` when needed.
  *
  * For additional decorators such as `@minLength`, you can use either augment decorator on `[Resource].name` or passing in a scalar string type with decorators.
  *
@@ -17,15 +17,13 @@ namespace Azure.ResourceManager;
  * @template KeyName Override default key name of the resource.
  * @template SegmentName Override default segment name of the resource.
  * @template NamePattern The RegEx pattern of the name. Default is `^[a-zA-Z0-9-]{3,24}$`.
- * @template Type The type of the name property. Default type is string. However you can pass an union with string values.
+ * @template Type The type of the name property. Default type is string. However you can pass a union with string values.
  *
  * @example
  * ```typespec
  * model Employee is TrackedResource<EmployeeProperties> {
  *  ...ResourceNameParameter<
  *    Resource = Employee,
- *    KeyName = "employeeName",
- *    SegmentName = "employees",
  *    NamePattern = "^[^<>%&:?#/\\\\]+$"
  *  >;
  * }
@@ -51,7 +49,7 @@ model ResourceNameParameter<
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template Properties A model containing the provider-specific properties for this resource
- * @template PropertiesOptional A boolean flag indicating whether the resource `Properties` field is marked as optional or required. Default true is optional and recommended.
+ * @template PropertiesOptional A boolean flag indicating whether the resource `properties` field is marked as optional or required. Default true is optional and recommended.
  *
  * @example
  * ```typespec
@@ -75,7 +73,7 @@ model TrackedResource<Properties extends {}, PropertiesOptional extends valueof 
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template Properties A model containing the provider-specific properties for this resource
- * @template PropertiesOptional A boolean flag indicating whether the resource `Properties` field is marked as optional or required. Default true is optional and recommended.
+ * @template PropertiesOptional A boolean flag indicating whether the resource `properties` field is marked as optional or required. Default true is optional and recommended.
  *
  * @example
  * ```typespec
@@ -99,17 +97,12 @@ model ProxyResource<Properties extends {}, PropertiesOptional extends valueof bo
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  * @template Properties A model containing the provider-specific properties for this resource
- * @template PropertiesOptional A boolean flag indicating whether the resource `Properties` field is marked as optional or required. Default true is optional and recommended.
+ * @template PropertiesOptional A boolean flag indicating whether the resource `properties` field is marked as optional or required. Default true is optional and recommended.
  *
  * @example
  * ```typespec
  * model PetInstance is ExtensionResource<PetProperties> {
- *  @key
- *  @path
- *  @segment("petInstances")
- *  @pattern("^[a-zA-Z0-9-]{3,24}$")
- *  @visibility(Lifecycle.Read)
- *  name: string;
+ *  ...ResourceNameParameter<PetInstance, KeyName = "name">;
  * }
  * ```
  */
@@ -204,7 +197,7 @@ union ResourceProvisioningState {
  *
  * ```typespec
  * model FooProperties {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   // Only have standard Succeeded, Failed, Canceled states
  *   ...DefaultProvisioningStateProperty,
  * }
  * ```
@@ -238,7 +231,7 @@ model ExtendedLocationProperty {
 alias ManagedServiceIdentity = ManagedServiceIdentityProperty;
 
 /**
- * Model representing the standard `ManagedServiceIdentity` envelope property for a resource.
+ * Model representing the standard `identity` envelope property using `ManagedServiceIdentity` for a resource.
  * Spread this model into a resource model if the resource supports both system-assigned and user-assigned managed identities.
  *
  * @example
@@ -259,7 +252,7 @@ model ManagedServiceIdentityProperty {
 #deprecated "Please change ManagedSystemAssignedIdentity to ManagedSystemAssignedIdentityProperty."
 alias ManagedSystemAssignedIdentity = ManagedSystemAssignedIdentityProperty;
 /**
- * Model representing the standard `SystemAssignedServiceIdentity` envelope property for a resource.
+ * Model representing the standard `identity` envelope property using `SystemAssignedServiceIdentity` for a resource.
  * Spread this model into a resource model if the resource supports system-assigned managed identities
  * but does not support user-assigned managed identities.
  *
@@ -287,7 +280,7 @@ alias EntityTag = EntityTagProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...EntityTagProperty;
  * }
  * ```
@@ -303,14 +296,14 @@ model EntityTagProperty {
 alias ResourceKind = ResourceKindProperty;
 /**
  * Model representing the standard `kind` envelope property for a resource.
- * Spread this model into a resource model if the resource support ARM `kind`.
+ * Spread this model into a resource model if the resource supports ARM `kind`.
  * @template Type The type of the kind property. Default is string. However you can pass a union with string values.
  *
  * @example
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceKindProperty;
  * }
  * ```
@@ -329,11 +322,10 @@ model ResourceKindProperty<Type extends string = string> {
  *
  * @example
  * ```typespec
- * op list is ArmResourceActionSync<
- *  Resource = Employee,
- *  Request = void,
- *  Response = ResourceListResult<Employee>
- * >;
+ * @armResourceOperations
+ * interface Employees {
+ *  list is ArmResourceListByParent<Employee>;
+ * }
  * ```
  */
 @doc("The response of a {name} list operation.", Resource)
@@ -366,7 +358,7 @@ alias ResourcePlan = ResourcePlanProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourcePlanProperty;
  * }
  * ```
@@ -387,7 +379,7 @@ alias ResourceSku = ResourceSkuProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceSkuProperty;
  * }
  * ```
@@ -408,7 +400,7 @@ alias ManagedBy = ManagedByProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ManagedByProperty;
  * }
  * ```
@@ -422,12 +414,12 @@ model ManagedByProperty {
 /** Please use the spread model EncryptionProperty */
 alias Encryption = EncryptionProperty;
 /**
- * Model used only to spread in the `encryption` envelope property for a resource.
+ * Model used to spread the `encryption` property into a resource properties bag.
  * @example
  *
  * ```typespec
- * model Foo is TrackedResource<FooProperties> {
- *   ...Encryption;
+ * model FooProperties {
+ *   ...EncryptionProperty;
  * }
  * ```
  */
@@ -444,7 +436,8 @@ model EncryptionProperty {
  * @example
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *  ...AvailabilityZonesProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...AvailabilityZonesProperty;
  * }
  * ```
  */
@@ -456,6 +449,8 @@ model AvailabilityZonesProperty {
 /**
  * Standard resource billing data property to represent the resource's current billing state.
  * Spread this model directly into your resource properties model when modeling, for example, prepaid resources.
+ * Requires ARM common types v6. The current `no-reserved-resource-property` lint rule reports a warning
+ * for `billingData` in this supported library pattern; spreading it on the resource envelope is not the replacement.
  *
  * @example
  *

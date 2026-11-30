@@ -11,6 +11,10 @@ providers that support private endpoint connections must declare a private endpo
 resource type in their provider namespace and use the standard `PrivateEndpoints` interface to
 expose operations.
 
+The ARM library `all` ruleset enables `private-endpoint-apis-missing` and `private-link-resource-schema`; the central `@azure-tools/typespec-azure-rulesets/resource-manager` preset disables both. When enabled, the API-set rule requires a connection point API, a connection collection API, and a [private-link resource collection API](./private-links.mdx) for each parent path. Add the companion private-link list to each parent or child interface, not just the parent resource.
+
+The schema rule checks GET 200 responses for `properties.privateEndpoint` and `properties.privateLinkServiceConnectionState`; collection responses must contain a `value` array of connection objects. The standard models and list templates below supply these fields and paging metadata.
+
 ## Defining a Private Endpoint Connection Resource
 
 To define a private endpoint connection resource, create a model in your provider namespace that
@@ -42,8 +46,11 @@ interface Employees {
   updateConnection is PrivateEndpointOps.CustomPatchAsync<Employee>;
   deleteConnection is PrivateEndpointOps.DeleteAsync<Employee>;
   listConnections is PrivateEndpointOps.ListByParent<Employee>;
+  listPrivateLinks is PrivateLinkOps.ListByParent<Employee>;
 }
 ```
+
+Here `PrivateLinkOps` is the alias defined in the [private-links guide](./private-links.mdx).
 
 ## Available Operations
 
@@ -90,5 +97,6 @@ interface Dependents {
   createOrUpdatePrivateEndpointConnection is PrivateEndpointOps.CreateOrUpdateAsync<Dependent>;
   deletePrivateEndpointConnection is PrivateEndpointOps.DeleteAsync<Dependent>;
   listPrivateEndpointConnections is PrivateEndpointOps.ListByParent<Dependent>;
+  listPrivateLinks is PrivateLinkOps.ListByParent<Dependent>;
 }
 ```

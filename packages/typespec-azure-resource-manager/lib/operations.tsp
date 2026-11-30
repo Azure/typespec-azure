@@ -302,7 +302,7 @@ op ArmResourceCreateOrReplaceSync<
 >;
 
 /**
- * A long-running resource CreateOrUpdate (PUT)
+ * A long-running resource CreateOrReplace (PUT)
  * @template Resource the resource being created or replaced
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template LroHeaders Optional.  Allows overriding the lro headers returned on resource create
@@ -337,7 +337,7 @@ op ArmResourceCreateOrReplaceAsync<
 /**
  * A long-running resource update that only allows updating resource tags (the minimum)
  * @template Resource the resource being patched
- * @template Properties Optional. Exists for parallelism with ArmResourcePatch.
+ * @template Properties Optional. A compatibility parameter that is currently unused; the PATCH payload always contains tags.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template LroHeaders Optional.  Allows overriding the lro headers that appear in the Accepted response
  * @template Parameters Optional. Additional parameters after the path parameters
@@ -373,7 +373,7 @@ op ArmTagsPatchAsync<
 /**
  * A long-running resource update using the items from the resource marked with Lifecycle.Update visibility
  * @template Resource the resource being patched
- * @template Properties The model type of the resource properties
+ * @template Properties A required compatibility parameter that is currently unused; the resource model supplies the PATCH payload.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template LroHeaders Optional.  Allows overriding the lro headers returned in the Accepted response
  * @template Parameters Optional. Additional parameters after the path parameters
@@ -474,7 +474,7 @@ op ArmTagsPatchSync<
 /**
  * A resource update using the items from the resource marked with Lifecycle.Update visibility
  * @template Resource the resource being patched
- * @template Properties The model type of the resource properties
+ * @template Properties A required compatibility parameter that is currently unused; the resource model supplies the PATCH payload.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Provider Optional. The provider namespace model for the resource.
@@ -634,7 +634,7 @@ op ArmResourceDeleteSync<
  * @template Resource The resource being acted upon
  * @template Request The request model for the action
  * @template Response The response type for the action
- * @template BaseParameters Optional. Allows overriding the parameters for the operation
+ * @template BaseParameters The required base parameters for the operation
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Error Optional. The error response, if non-standard.
  * @template OptionalRequestBody Optional. Indicates whether the request body is optional.

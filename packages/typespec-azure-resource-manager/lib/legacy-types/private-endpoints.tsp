@@ -10,7 +10,7 @@ using Rest;
 /**
  * List the private endpoint connections over a resource
  * @template ParentResource the parent resource of the PrivateEndpointConnection
- * @template Resource Optional. The PrivateEndpointConnection resource being listed
+ * @template Resource The required PrivateEndpointConnection resource being listed
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Response Optional. The success response for the list operation
@@ -161,7 +161,7 @@ op CustomPatchAsync<
 /**
  * A resource update using a custom PATCH payload (synchronous) to update a PrivateEndpointConnection to a resource
  * @template ParentResource The parent resource of the PrivateEndpointConnection
- * @template Resource Optional. The PrivateEndpointConnection resource being patched
+ * @template Resource The required PrivateEndpointConnection resource being patched
  * @template PatchModel The input model for the PATCH request
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template Parameters Optional. Additional parameters after the path parameters

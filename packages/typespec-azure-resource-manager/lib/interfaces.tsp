@@ -70,11 +70,11 @@ interface TrackedResourceOperations<
     ResourceCollectionOperations<Resource, BaseParameters> {}
 
 /**
- * A composite interface for Proxy resources that include `ResourceInstanceOperations<Resource, Properties>`
- * and `ResourceListByParent<Resource>`. It includes: `GET`, `PUT`, `PATCH`, `DELETE`, ListByParent operations.
+ * A composite interface for Proxy resources that includes `ResourceRead<Resource>`, `ResourceCreate<Resource>`,
+ * `ResourceDelete<Resource>`, and `ResourceListByParent<Resource>`. It includes `GET`, `PUT`, `DELETE`, and ListByParent operations.
  *
  * The actual route depends on the resource model but would have started with
- *   `/subscriptions/{id}/resourcegroups/{rg}/providers/Microsoft.XXX/...`
+ *   `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.XXX/...`
  *
  * This is the most common API pattern for Proxy Resources to use.
  * @template Resource the ArmResource that provides these operations
@@ -117,7 +117,7 @@ interface TenantResourceOperations<
  * @template Resource The ArmResource that provides these operations
  * @template Properties RP-specific property bag for the resource
  * @template BaseParameters The http parameters that are part of the request
- * @template PatchModel The model used for PATCH operations
+ * @template PatchModel A compatibility parameter that is currently unused. PATCH uses `ResourceUpdateModel<Resource, Properties>`.
  */
 #suppress "deprecated" "This should be deprecated in a future release"
 interface ResourceInstanceOperations<
@@ -142,7 +142,7 @@ interface ResourceCollectionOperations<
 > extends ResourceListByParent<Resource, BaseParameters>, ResourceListBySubscription<Resource> {}
 
 /**
- * An interface for resources with can be listed by subscription.
+ * An interface for resources which can be listed by subscription.
  * @template Resource The ArmResource that provides these operations
  */
 interface ResourceListBySubscription<Resource extends Foundations.SimpleResource> {
@@ -183,7 +183,7 @@ interface ResourceRead<
   BaseParameters = DefaultBaseParameters<Resource>
 > {
   /**
-   * Retrieve a resource.
+   * Retrieve a resource. The default success response is HTTP 200 with the resource model as its body.
    */
   @doc("Get a {name}", Resource)
   get is ArmResourceRead<Resource, BaseParameters>;
@@ -288,7 +288,7 @@ interface ResourceUpdateAsync<
   BaseParameters = DefaultBaseParameters<Resource>
 > {
   /**
-   * Update a resource using the asynchronous call pattern.
+   * Update a resource using the asynchronous call pattern. The default success responses are HTTP 200 with the resource model as its body, or HTTP 202 with polling headers.
    */
   @doc("Update a {name}", Resource)
   update is ArmCustomPatchAsync<
@@ -311,7 +311,7 @@ interface ResourceUpdateSync<
   BaseParameters = DefaultBaseParameters<Resource>
 > {
   /**
-   * Update a resource using the synchronous call pattern.
+   * Update a resource using the synchronous call pattern. The default success response is HTTP 200 with the resource model as its body.
    */
   #suppress "@typespec/http/deprecated-implicit-optionality" "Legacy"
   @patch(#{ implicitOptionality: true })

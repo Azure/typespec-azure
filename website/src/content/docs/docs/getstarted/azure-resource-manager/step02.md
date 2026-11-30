@@ -21,6 +21,8 @@ Each resource type must have a properties type which defines its custom properti
 ```typespec
 /** The properties of User */
 model UserProperties {
+  ...DefaultProvisioningStateProperty;
+
   /** The user's full name */
   fullName: string;
 

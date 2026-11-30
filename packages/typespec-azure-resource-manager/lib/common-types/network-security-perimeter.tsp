@@ -61,7 +61,7 @@ union IssueType {
   /** A network connectivity issue is happening on the resource which could be addressed either by adding new resources to the network security perimeter (NSP) or by modifying access rules. */
   MissingPerimeterConfiguration: "MissingPerimeterConfiguration",
 
-  /** An managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. */
+  /** A managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. */
   MissingIdentityConfiguration: "MissingIdentityConfiguration",
 }
 
@@ -92,7 +92,7 @@ union ResourceAssociationAccessMode {
   Audit: "Audit",
 }
 
-/** Allow, disallow, or let network security perimeter configuration control public network access to the protected resource. Value is optional but if passed in, it must be 'Enabled', 'Disabled' or 'SecuredByPerimeter'. */
+/** Public network access mode for the protected resource. Documented values are `Enabled`, `Disabled`, and `SecuredByPerimeter`; the union is extensible. */
 @added(Versions.v5)
 union PublicNetworkAccess {
   string,

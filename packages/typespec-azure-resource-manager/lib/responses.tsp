@@ -12,7 +12,7 @@ namespace Azure.ResourceManager;
  *
  * @example
  * ```typespec
- *  op get is ArmResourceRead<Employee, Response = ArmResponse<Employee>>;
+ *  op get is ArmResourceRead<Employee>;
  * ```
  */
 @doc("Azure operation completed successfully.")
@@ -71,10 +71,7 @@ model ArmDeletedResponse {
  *
  * @example
  * ```typespec
- * op delete is ArmResourceDeleteWithoutOkAsync<
- *  Employee,
- *  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
- *>;
+ * op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
  * ```
  */
 @doc("Resource deletion accepted.")
@@ -190,10 +187,10 @@ model ArmOperationStatus<
  * @example
  * ```typespec
  * op changeWidget is ArmResourceActionAsync<
- *  WidgetResource,
- *  WidgetResourceRequest,
- *  WidgetResourceResponse,
- *  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResource>
+ *  Widget,
+ *  WidgetRequest,
+ *  WidgetResponse,
+ *  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResponse>
  * >;
  * ```
  */
@@ -214,18 +211,11 @@ model ArmAsyncOperationHeader<
  * @template LroPollingOptions The polling options when polling the url in the location header
  * @template FinalResult The ultimate final result of the logical operation
  * @template UrlValue The value type for the location header
- * 
+ *
  * @example
  * ```typespec
- * op update is ArmResourceActionAsync<
- *  Employee,
- *  Employee,
- *  OkResponse,
- *  LroHeaders = ArmLroLocationHeader<
- *    Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
- *    Employee
- *  >
-  >;
+ * // The default Location polling header has Employee as the final result.
+ * op update is ArmResourceActionAsync<Employee, Employee, Employee>;
  * ```
  */
 model ArmLroLocationHeader<
@@ -251,7 +241,7 @@ model ArmLroLocationHeader<
  * ```typespec
  *  op delete is ArmResourceDeleteWithoutOkAsync<
  *    Employee,
- *    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, Employee>
+ *    LroHeaders = ArmCombinedLroHeaders
  *  >;
  * ```
  */
@@ -277,10 +267,7 @@ model ArmCombinedLroHeaders<
  *
  * @example
  * ```typespec
- * op delete is ArmResourceDeleteWithoutOkAsync<
- *  Employee,
- *  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
- * >;
+ * op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
  * ```
  */
 @doc("Resource does not exist.")
@@ -326,10 +313,7 @@ model ArmResourceUpdatedResponse<Resource extends Azure.ResourceManager.Foundati
  * ```typespec
  * op createOrUpdate is ArmResourceCreateOrReplaceAsync<
  *   Employee,
- *   Response = ArmResponse<Employee> | ArmResourceCreatedResponse<
- *     Employee,
- *     LroHeaders = ArmLroLocationHeader<FinalResult = Employee> & Azure.Core.Foundations.RetryAfterHeader
- *   >
+ *   LroHeaders = ArmLroLocationHeader<FinalResult = Employee> & Azure.Core.Foundations.RetryAfterHeader
  * >;
  * ```
  */
@@ -353,10 +337,7 @@ model ArmResourceCreatedResponse<
  *
  * @example
  * ```typespec
- * op createOrUpdate is ArmResourceCreateOrReplaceSync<
- *  Employee,
- *  Response = ArmResponse<Employee> | ArmResourceCreatedSyncResponse<Employee>
- * >;
+ * op createOrUpdate is ArmResourceCreateOrReplaceSync<Employee>;
  * ```
  */
 @doc("Resource '{name}' create operation succeeded", Resource)
@@ -386,7 +367,7 @@ model ArmResourceExistsResponse {
  * Resource is not found response
  * ```typespec
  * @head
- * op head(...ResourceInstanceParameters<Employee>): ArmResponse<Employee>  | ArmResourceNotFoundResponse;
+ * op head(...ResourceInstanceParameters<Employee>): ArmResourceExistsResponse | ArmResourceNotFoundResponse;
  * ```
  */
 @doc("The Azure resource is not found")

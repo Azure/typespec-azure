@@ -176,7 +176,7 @@ op CreateOrReplaceSync<
 >;
 
 /**
- * A long-running resource CreateOrUpdate (PUT)
+ * A long-running resource CreateOrReplace (PUT)
  * @template TargetResource the target resource, e.g. Extension.Subscription, Extension.ManagementGroup, Extension.ServiceGroup or Extension.ResourceGroup
  * @template ExtensionResource the resource being created or replaced
  * @template LroHeaders Optional.  Allows overriding the lro headers returned on resource create

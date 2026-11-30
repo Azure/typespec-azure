@@ -7,13 +7,21 @@ using Azure.ResourceManager.Private;
  *
  * @template NspConfigurationResourceModel The type of the network security perimeter configuration resource. You must declare a network security perimeter configuration resource type in your provider namespace.
  * @template NspConfigurationKeyName Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`.
- * @template ResourceName Optional. The name of the network security perimeter configuration resource in this context, by default, this is `{targetResourceName}NetworkSecurityPerimeterConfiguration`.
+ * @template ResourceName Optional. The name of the network security perimeter configuration resource in this context, by default, the parent and NSP configuration resource model names are concatenated.
  * @template ResourceParameter Optional. The name parameter for this NSP. By default, this is `NetworkSecurityPerimeterConfigurationNameParameter`.
  * @example
- * ```ts
+ * ```typespec
+ * @armProviderNamespace
+ * @TypeSpec.Versioning.versioned(Versions)
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeNspConfigurationOps is NspConfigurations<NspConfiguration>;
+ *
+ * enum Versions {
+ *  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+ *  v1: "2024-01-01",
+ * }
+ *
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeNspConfigurationOps = NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")
@@ -37,13 +45,21 @@ alias NspConfigurations<
  * provider namespace to enable NSP capabilities for their resources.
  *
  * @template KeyName Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`.
- * @template Description Optional. The documentary description of the NSP configuration resource name parameter.
+ * @template Description Optional. The documentary description of the NSP configuration resource model.
  *
  * @example
- * ```ts
+ * ```typespec
+ * @armProviderNamespace
+ * @TypeSpec.Versioning.versioned(Versions)
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
+ *
+ * enum Versions {
+ *  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v6)
+ *  v1: "2024-01-01",
+ * }
+ *
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeConfigOps = NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")

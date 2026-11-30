@@ -85,14 +85,13 @@ ArmLroLocationHeader<FinalResult = MyResource> & Azure.Core.Foundations.RetryAft
 
 ### Customizing to use an Azure-AsyncOperation header
 
-To use an `Azure-AsyncOperation` header instead of `Location`, override the `LroHeaders` parameter.
-Set `FinalResult` to the resource type:
+To add an `Azure-AsyncOperation` header, override the `LroHeaders` parameter. PATCH 202 responses must retain a `Location` header, so use both headers and set `FinalResult` to the resource type:
 
 ```typespec
 op update is ArmCustomPatchAsync<
   MyResource,
   MyResourcePatch,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = MyResource> &
+  LroHeaders = ArmCombinedLroHeaders<FinalResult = MyResource> &
     Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
@@ -124,18 +123,18 @@ op delete is ArmResourceDeleteWithoutOkAsync<MyResource>;
 The default `LroHeaders` for DELETE is:
 
 ```
-ArmLroLocationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
 ```
 
 ### Customizing to use an Azure-AsyncOperation header
 
 To use an `Azure-AsyncOperation` header instead of `Location`, override the `LroHeaders` parameter.
-Keep `FinalResult` as `void` because delete operations do not return a resource body:
+Keep `FinalResult` as `void` because delete operations do not return a resource body. A 202 response must also include `Location`, so use both headers:
 
 ```typespec
 op delete is ArmResourceDeleteWithoutOkAsync<
   MyResource,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
 
@@ -146,7 +145,7 @@ To return both headers, use `ArmCombinedLroHeaders`. Keep `FinalResult` as `void
 ```typespec
 op delete is ArmResourceDeleteWithoutOkAsync<
   MyResource,
-  LroHeaders = ArmCombinedLroHeaders<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
 
@@ -155,6 +154,8 @@ op delete is ArmResourceDeleteWithoutOkAsync<
 The `ArmResourceActionAsync` template uses `ArmLroLocationHeader` by default. The `FinalResult`
 should match the response type of the action. For actions that return no content, use
 `ArmResourceActionNoResponseContentAsync` where `FinalResult` defaults to `void`.
+
+For the standard 202-only initial response, use `ActionAsync<MyResource, MigrationRequest, MigrationResponse>`. `ArmResourceActionAsync` also allows the response type as an immediate successful response. Choose the template matching your wire contract; `Response` still describes the final polling result.
 
 ### Default action with response
 
@@ -177,30 +178,30 @@ op restart is ArmResourceActionNoResponseContentAsync<MyResource, RestartRequest
 The default `LroHeaders` for a no-content POST action is:
 
 ```
-ArmLroLocationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
 ```
 
 ### Customizing to use an Azure-AsyncOperation header
 
-Override the `LroHeaders` parameter. Set `FinalResult` to match the response type of the action:
+Override the `LroHeaders` parameter. A 202 response must retain `Location`, so use both headers and set `FinalResult` to match the response type of the action:
 
 ```typespec
 op startMigration is ArmResourceActionAsync<
   MyResource,
   MigrationRequest,
   MigrationResponse,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = MigrationResponse> &
+  LroHeaders = ArmCombinedLroHeaders<FinalResult = MigrationResponse> &
     Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
 
-For an action with no response content, set `FinalResult` to `void`:
+For an action with no response content, keep `FinalResult` as `void` (the default on `ArmCombinedLroHeaders`). A 202 response must also include `Location`, so use both headers:
 
 ```typespec
 op restart is ArmResourceActionNoResponseContentAsync<
   MyResource,
   RestartRequest,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
 
@@ -224,6 +225,6 @@ For an action with no response content:
 op restart is ArmResourceActionNoResponseContentAsync<
   MyResource,
   RestartRequest,
-  LroHeaders = ArmCombinedLroHeaders<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```

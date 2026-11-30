@@ -86,7 +86,7 @@ model ResourceGroupLocationResource is ArmLocationResource<"ResourceGroup">;
 /**
  * Template for ARM location resources.  Use the parameter to specify
  * the parent of the location resource.
- * @template BaseType The parent of the location, one of "Subscription", "Tenant", "ResourceGroup", or "Extension".
+ * @template BaseType The parent of the location, one of "Subscription", "Tenant", "ResourceGroup", "Location", or "Extension". The default `never` leaves the base scope unspecified.
  *
  * @example
  * ```typespec
@@ -125,7 +125,7 @@ model ResourceUriParameter {
 
 /**
  * The dynamic parameters of a resource instance - pass in the proper base type to indicate
- * where the resource is based.  The default is in a resource group
+ * where the resource is based.  The default follows the resource's declared scope, or resource group if no scope is specified
  * @template Resource The resource to get parameters for
  * @template BaseParameters The parameters representing the base Uri of the resource
  * @template Provider Optional. The provider namespace model for the resource.
@@ -149,7 +149,7 @@ model ResourceInstanceParameters<
 
 /**
  * The dynamic parameters of a list call for a resource instance - pass in the proper base type to indicate
- * where the list should take place.  The default is in a resource group
+ * where the list should take place.  The default follows the resource's declared scope, or resource group if no scope is specified
  * @template Resource The resource to get parameters for
  * @template BaseParameters The parameters representing the base Uri of the resource
  * @template Provider Optional. The provider namespace model for the resource.
@@ -202,11 +202,11 @@ model SubscriptionActionScope {
 }
 
 /**
- * Template used by ArmTenantAction templates.
+ * The default scope used by ArmProviderAction templates.
  *
  *  @example
  * ```typespec
- * op action is ArmProviderActionSync<Response = Employee, Scope = TenantActionScope>;
+ * op action is ArmProviderActionSync<Response = Employee>;
  * ```
  */
 @armVirtualResource
@@ -227,7 +227,7 @@ model TenantActionScope {
  *
  * @example
  * ```typespec
- * op getStatus is GetResourceOperationStatus<ArmOperationStatus, TenantLocationActionScope>;
+ * op getStatus is GetResourceOperationStatus<Scope = TenantLocationActionScope>;
  * ```
  */
 @armVirtualResource
@@ -243,7 +243,7 @@ model TenantLocationActionScope {
  *
  * @example
  * ```typespec
- * op getStatus is GetResourceOperationStatus<ArmOperationStatus, SubscriptionLocationActionScope>;
+ * op getStatus is GetResourceOperationStatus<Scope = SubscriptionLocationActionScope>;
  * ```
  */
 @armVirtualResource
