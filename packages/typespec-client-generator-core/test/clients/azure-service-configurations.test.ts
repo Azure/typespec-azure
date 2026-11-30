@@ -670,7 +670,7 @@ it("synthesizes a shared extensible audience enum with canonical cloud defaults"
         authentication: typeref(ChinaAuth),
         description: "Azure China cloud",
       },
-      ussec: #{
+      sovereign: #{
         endpoint: "https://api.loganalytics.custom",
         authentication: typeref(CustomAuth),
       },
@@ -742,11 +742,11 @@ it("synthesizes a shared extensible audience enum with canonical cloud defaults"
       crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzureChina",
     },
     {
-      name: "ussec",
+      name: "sovereign",
       value: "https://api.loganalytics.custom",
       isExactName: false,
       doc: undefined,
-      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.ussec",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.sovereign",
     },
     {
       name: "AzureGovernment",
