@@ -669,6 +669,14 @@ namespace JavaScriptToolCompatibility {
   }
 
   #suppress "experimental-feature" "exact name test"
+  @clientName(exact("_MCPToolMode"), "javascript")
+  union MCPToolMode {
+    string,
+    Automatic: "automatic",
+    Manual: "manual",
+  }
+
+  #suppress "experimental-feature" "exact name test"
   @clientName(exact("_MCPToolAllowedModel"), "javascript")
   model MCPToolAllowedModel {
     toolNames: string[];
@@ -678,6 +686,7 @@ namespace JavaScriptToolCompatibility {
 model Tool {
   allowedTools: string[] | ToolFilter;
   allowedEnum: JavaScriptToolCompatibility.MCPToolAllowedEnum;
+  mode: JavaScriptToolCompatibility.MCPToolMode;
   allowedModel: JavaScriptToolCompatibility.MCPToolAllowedModel;
 }
 
@@ -690,6 +699,7 @@ op useTool(@body body: Tool): Tool;
 
 ```yaml
 needTCGC: true
+experimental-extensible-enums: true
 ```
 
 ## Union alias
@@ -718,6 +728,17 @@ export function _MCPToolAllowedToolsDeserializer(item: any): _MCPToolAllowedTool
 
 /** Type of _MCPToolAllowedEnum */
 export type _MCPToolAllowedEnum = "read" | "write";
+
+/** Known values of {@link _MCPToolMode} that the service accepts. */
+export enum Known_MCPToolMode {
+  /** automatic */
+  Automatic = "automatic",
+  /** manual */
+  Manual = "manual",
+}
+
+/** Type of _MCPToolMode */
+export type _MCPToolMode = string;
 
 /** model interface _MCPToolAllowedModel */
 export interface _MCPToolAllowedModel {
@@ -753,6 +774,7 @@ import {
   _MCPToolAllowedToolsSerializer,
   _MCPToolAllowedToolsDeserializer,
   _MCPToolAllowedEnum,
+  _MCPToolMode,
   _MCPToolAllowedModel,
   _MCPToolAllowedModelSerializer,
   _MCPToolAllowedModelDeserializer,
@@ -762,6 +784,7 @@ import {
 export interface Tool {
   allowedTools: _MCPToolAllowedTools;
   allowedEnum: _MCPToolAllowedEnum;
+  mode: _MCPToolMode;
   allowedModel: _MCPToolAllowedModel;
 }
 
@@ -769,6 +792,7 @@ export function toolSerializer(item: Tool): any {
   return {
     allowedTools: _MCPToolAllowedToolsSerializer(item["allowedTools"]),
     allowedEnum: item["allowedEnum"],
+    mode: item["mode"],
     allowedModel: _MCPToolAllowedModelSerializer(item["allowedModel"]),
   };
 }
@@ -777,6 +801,7 @@ export function toolDeserializer(item: any): Tool {
   return {
     allowedTools: _MCPToolAllowedToolsDeserializer(item["allowedTools"]),
     allowedEnum: item["allowedEnum"],
+    mode: item["mode"],
     allowedModel: _MCPToolAllowedModelDeserializer(item["allowedModel"]),
   };
 }
