@@ -6,10 +6,7 @@ status codes. Other successful statuses and redirects are also outside the
 allowed sets. A singleton status range is equivalent to its literal status;
 broader ranges are not substitutes for the permitted exact codes.
 
-For PATCH operations in an ARM provider, synchronous operations must use `200`
-and no other numeric status codes. Long-running PATCH operations must use `200`
-and `202` and no other numeric status codes, and the `202` response must not
-have a body.
+For PATCH operations in an ARM provider, synchronous operations must use `200` and no other numeric status codes. Long-running PATCH operations must use `200` and `202` and no other numeric status codes, and the `202` response must not have a body.
 
 This rule checks concrete HTTP endpoints across all HTTP methods, including
 operations in nested namespaces and inherited interfaces. An invalid GET inside
