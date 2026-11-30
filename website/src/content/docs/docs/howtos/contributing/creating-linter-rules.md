@@ -229,8 +229,80 @@ pnpm --filter "@azure-tools/typespec-<pkg>..." test
 
 ### Step 4: Implement the Rule
 
-A typical rule is built with `createRule()` and one or more semantic visitor
-hooks:
+Choose the rule factory that matches the domain metadata your rule needs:
+
+- **`createHttpRule`** (from `@azure-tools/typespec-azure-core`, or `./http-rule.js` inside `typespec-azure-core`) — Use for rules that inspect HTTP services or HTTP operations (`httpService`, `httpOperation`). It caches `getAllHttpServices(program)` per program across rules, visits only concrete service operations resolved by `getAllHttpServices` (skipping template declarations/instances outside service resolution and out-of-service operations), deduplicates nested `@service` operations under their innermost owning service, and composes with standard `SemanticNodeListener` and `exit` hooks.
+- **`createArmRule`** (from `@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — Use for rules that inspect ARM resources or providers (`armResource`, `armProvider`, `resolvedArmResource`, `armProviderOperation`). It avoids repeated `model` × `getArmResources` scans, lazily invokes `getArmResources(program)` or `resolveArmResources(program)` only when the rule subscribes to the corresponding hook, and composes with standard `SemanticNodeListener` and `exit` hooks. Note that `armResource` yields `getArmResources(program)` entries (which can include template-instance models), so check `isTemplateInstance(resource.typespecType)` if you are inspecting inherited model properties.
+- **`createRule`** (from `@typespec/compiler`) — Use for general TypeSpec semantic rules (models, properties, enums, unions, namespaces, scalars) that do not need HTTP or ARM resource traversal.
+
+#### HTTP rule example (`createHttpRule`)
+
+```typescript
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
+
+export const noExampleHeaderRule = createHttpRule({
+  name: "no-example-header",
+  description: "Disallow the X-Example request header.",
+  severity: "warning",
+  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-example-header",
+  docs: fileRef.fromPackageRoot("src/rules/no-example-header.md"),
+  messages: {
+    default: paramMessage`Operation '${"opName"}' must not define the X-Example header.`,
+  },
+  create(context) {
+    return {
+      httpOperation(httpOperation) {
+        const header = httpOperation.parameters.parameters.find(
+          (p) => p.type === "header" && p.name.toLowerCase() === "x-example",
+        );
+        if (header) {
+          context.reportDiagnostic({
+            target: header.param,
+            format: { opName: httpOperation.operation.name },
+          });
+        }
+      },
+    };
+  },
+});
+```
+
+#### ARM rule example (`createArmRule`)
+
+```typescript
+import { fileRef, isTemplateInstance } from "@typespec/compiler";
+import { createArmRule } from "./arm-rule.js"; // or "@azure-tools/typespec-azure-resource-manager"
+
+export const myArmResourceRule = createArmRule({
+  name: "my-arm-resource-rule",
+  description: "Validate an ARM resource guideline.",
+  severity: "warning",
+  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/my-arm-resource-rule",
+  docs: fileRef.fromPackageRoot("src/rules/my-arm-resource-rule.md"),
+  messages: {
+    default: "ARM resource violates the guideline.",
+  },
+  create(context) {
+    return {
+      armResource(resource) {
+        if (isTemplateInstance(resource.typespecType)) {
+          return;
+        }
+        if (resource.name === "BadResource") {
+          context.reportDiagnostic({
+            target: resource.typespecType,
+          });
+        }
+      },
+    };
+  },
+});
+```
+
+#### General semantic rule example (`createRule`)
+
+For rules that only need standard TypeSpec semantic visitors, use `createRule()`:
 
 ```typescript
 import {
@@ -647,8 +719,10 @@ website/
 | `typespec-azure-core`             | `import { TesterWithService } from "#test/test-host.js"` | Wraps in `@service namespace`                                         |
 | `typespec-azure-resource-manager` | `import { Tester } from "#test/tester.js"`               | ARM context                                                           |
 
-### Common Compiler APIs
+### Common Rule & Compiler APIs
 
+- `createHttpRule` (`@azure-tools/typespec-azure-core`)
+- `createArmRule` (`@azure-tools/typespec-azure-resource-manager`)
 - `createRule`
 - `paramMessage`
 - `defineCodeFix`
