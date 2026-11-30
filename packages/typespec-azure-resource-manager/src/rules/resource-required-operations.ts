@@ -43,7 +43,6 @@ export const resourceRequiredOperationsRule = createRule({
         for (const view of views) {
           for (const [key, resources] of groupResources(view.resources ?? [])) {
             const resource = resources[0];
-            const path = normalizePath(resource.resourceInstancePath);
             const status = statuses.get(key) ?? {
               target: resource.type,
               name: resource.type.name,
@@ -52,16 +51,23 @@ export const resourceRequiredOperationsRule = createRule({
               missingPutWithoutVersion: false,
               missingPatchWithoutVersion: false,
             };
-            const hasPut = hasOperation(resources, "createOrUpdate", "put", path);
-            if (!hasPut) {
-              if (view.version === undefined) status.missingPutWithoutVersion = true;
-              else status.missingPutVersions.add(view.version);
-            }
+            const paths = new Set(
+              resources.map((item) => normalizePath(item.resourceInstancePath)),
+            );
+            for (const path of paths) {
+              const pathResources = resources.filter(
+                (item) => normalizePath(item.resourceInstancePath) === path,
+              );
+              if (!hasOperation(pathResources, "createOrUpdate", "put", path)) {
+                if (view.version === undefined) status.missingPutWithoutVersion = true;
+                else status.missingPutVersions.add(view.version);
+              }
 
-            const hasPatch = hasOperation(resources, "update", "patch", path);
-            if (!hasPatch && !isPrivateEndpointProxyPath(path)) {
-              if (view.version === undefined) status.missingPatchWithoutVersion = true;
-              else status.missingPatchVersions.add(view.version);
+              const hasPatch = hasOperation(pathResources, "update", "patch", path);
+              if (!hasPatch && !isPrivateEndpointProxyPath(path)) {
+                if (view.version === undefined) status.missingPatchWithoutVersion = true;
+                else status.missingPatchVersions.add(view.version);
+              }
             }
             statuses.set(key, status);
           }
@@ -173,7 +179,6 @@ function groupResources(resources: ResolvedResource[]): Map<string, ResolvedReso
       resource.resourceType.provider,
       resource.resourceType.types,
       resource.type.name,
-      resource.resourceInstancePath,
     );
     const group = groups.get(key) ?? [];
     group.push(resource);
@@ -213,7 +218,6 @@ function findPatchOnlyResources(program: Program): { key: string; type: Model }[
           path.resourceType.provider,
           path.resourceType.types,
           type.name,
-          path.resourceInstancePath,
         ),
         type,
       });
@@ -246,14 +250,12 @@ function getResourceKey(
   provider: string,
   types: string[],
   modelName: string,
-  resourceInstancePath: string,
 ): string {
   return [
     providerNamespace.toLowerCase(),
     provider.toLowerCase(),
     ...types.map((type) => type.toLowerCase()),
     modelName,
-    normalizePath(resourceInstancePath),
   ].join("/");
 }
 
