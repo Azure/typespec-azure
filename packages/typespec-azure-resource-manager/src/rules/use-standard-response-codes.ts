@@ -1,20 +1,53 @@
-import { createHttpRule } from "@azure-tools/typespec-azure-core";
-import { fileRef, getService, paramMessage } from "@typespec/compiler";
-import type { HttpOperation, HttpOperationResponse, HttpStatusCodeRange } from "@typespec/http";
+import { createHttpRule, getLroMetadata } from "@azure-tools/typespec-azure-core";
+import {
+  fileRef,
+  getService,
+  paramMessage,
+  type Operation,
+  type Program,
+} from "@typespec/compiler";
+import type {
+  HttpOperation,
+  HttpOperationResponse,
+  HttpService,
+  HttpStatusCodeRange,
+} from "@typespec/http";
+import { getArmProviderNamespace } from "../namespace.js";
+import { matchesStatusCode } from "./http-response-utils.js";
 
 interface ResponsePolicy {
-  readonly messageId: "get";
+  readonly messageId: "get" | "syncPatch" | "lroPatch";
+  readonly emptyMessageId: "emptyGet" | "emptyPatch";
   /** Matches any alternative, requiring every `required` code and allowing only `required` and `optional` codes. */
   readonly allowed: readonly {
     readonly required: readonly number[];
     readonly optional?: readonly number[];
   }[];
+  readonly bodylessResponse?: {
+    readonly statusCode: number;
+    readonly messageId: "patchAcceptedBody";
+  };
 }
 
 const servicePolicies: Partial<Record<HttpOperation["verb"], ResponsePolicy>> = {
   get: {
     messageId: "get",
+    emptyMessageId: "emptyGet",
     allowed: [{ required: [200], optional: [202] }],
+  },
+};
+
+const patchPolicies: Record<"sync" | "lro", ResponsePolicy> = {
+  sync: {
+    messageId: "syncPatch",
+    emptyMessageId: "emptyPatch",
+    allowed: [{ required: [200] }],
+  },
+  lro: {
+    messageId: "lroPatch",
+    emptyMessageId: "emptyPatch",
+    allowed: [{ required: [200, 202] }],
+    bodylessResponse: { statusCode: 202, messageId: "patchAcceptedBody" },
   },
 };
 
@@ -24,35 +57,46 @@ export const useStandardResponseCodesRule = createHttpRule({
   name: "use-standard-response-codes",
   docs: fileRef.fromPackageRoot("src/rules/use-standard-response-codes.md"),
   description:
-    "Use standard ARM response codes; GET operations in services must include 200 and may only add 202 or default.",
+    "Use standard ARM response codes, including method-specific requirements for service GET and ARM PATCH operations.",
   severity: "warning",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-standard-response-codes",
   messages: {
     default: paramMessage`Operation '${"operationName"}' defines disallowed response status '${"statusCode"}'. Use only 200, 201, 202, 204, or default responses.`,
     get: "GET operations must include a 200 response and may only use 202 and default as additional response codes.",
     emptyGet: "GET operations must declare at least one response and include a 200 response.",
+    syncPatch: "Synchronous PATCH operations must use 200 and no other numeric response codes.",
+    lroPatch:
+      "Long-running PATCH operations must use 200 and 202 and no other numeric response codes.",
+    emptyPatch: "PATCH operations must have at least one response.",
+    patchAcceptedBody: "The 202 response of a long-running PATCH operation must not have a body.",
   },
   create(context) {
     return {
       httpOperation: (httpOperation, service) => {
-        const operation = httpOperation.operation;
-        const policy = getService(context.program, service.namespace)
-          ? servicePolicies[httpOperation.verb]
-          : undefined;
+        const { operation, responses } = httpOperation;
+        const policy = getResponsePolicy(context.program, operation, httpOperation, service);
         if (policy) {
-          if (!matchesPolicy(httpOperation.responses, policy)) {
+          if (!matchesPolicy(responses, policy)) {
             context.reportDiagnostic({
               target: operation,
-              messageId:
-                policy === servicePolicies.get && httpOperation.responses.length === 0
-                  ? "emptyGet"
-                  : policy.messageId,
+              messageId: responses.length === 0 ? policy.emptyMessageId : policy.messageId,
             });
+          }
+          const { bodylessResponse } = policy;
+          if (
+            bodylessResponse &&
+            responses.some(
+              ({ statusCodes, responses: variants }) =>
+                matchesStatusCode(statusCodes, bodylessResponse.statusCode) &&
+                variants.some(({ body }) => body !== undefined),
+            )
+          ) {
+            context.reportDiagnostic({ target: operation, messageId: bodylessResponse.messageId });
           }
           return;
         }
 
-        for (const response of httpOperation.responses) {
+        for (const response of responses) {
           if (response.statusCodes === "*") continue;
           const code = getStatusCode(response.statusCodes);
           if (code === undefined || !allowedStatusCodes.has(code)) {
@@ -70,6 +114,22 @@ export const useStandardResponseCodesRule = createHttpRule({
   },
 });
 
+function getResponsePolicy(
+  program: Program,
+  operation: Operation,
+  httpOperation: HttpOperation,
+  service: HttpService,
+): ResponsePolicy | undefined {
+  if (
+    httpOperation.verb === "patch" &&
+    operation.namespace &&
+    getArmProviderNamespace(program, operation.namespace)
+  ) {
+    return getLroMetadata(program, operation) ? patchPolicies.lro : patchPolicies.sync;
+  }
+
+  return getService(program, service.namespace) ? servicePolicies[httpOperation.verb] : undefined;
+}
 function matchesPolicy(
   responses: readonly HttpOperationResponse[],
   policy: ResponsePolicy,
