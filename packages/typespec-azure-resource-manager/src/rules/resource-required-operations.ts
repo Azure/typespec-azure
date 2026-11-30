@@ -38,12 +38,12 @@ export const resourceRequiredOperationsRule = createRule({
   create(context) {
     return {
       root(program) {
-        const statuses = new Map<string, ResourceStatus>();
+        const statuses = new Map<Model, ResourceStatus>();
         const views = resolveResourceViews(program);
         for (const view of views) {
-          for (const [key, resources] of groupResources(view.resources ?? [])) {
+          for (const [type, resources] of groupResources(view.resources ?? [])) {
             const resource = resources[0];
-            const status = statuses.get(key) ?? {
+            const status = statuses.get(type) ?? {
               target: resource.type,
               name: resource.type.name,
               missingPutVersions: new Set<string>(),
@@ -69,7 +69,7 @@ export const resourceRequiredOperationsRule = createRule({
                 else status.missingPatchVersions.add(view.version);
               }
             }
-            statuses.set(key, status);
+            statuses.set(type, status);
           }
         }
 
@@ -80,11 +80,11 @@ export const resourceRequiredOperationsRule = createRule({
 
         if (views.length === 1 && views[0].version === undefined) {
           for (const candidate of findPatchOnlyResources(program)) {
-            if (statuses.has(candidate.key)) continue;
+            if (statuses.has(candidate)) continue;
             context.reportDiagnostic({
-              target: candidate.type,
+              target: candidate,
               messageId: "missingPut",
-              format: { name: candidate.type.name },
+              format: { name: candidate.name },
             });
           }
         }
@@ -170,25 +170,19 @@ function resolveResourceViews(program: Program): ResourceView[] {
   });
 }
 
-function groupResources(resources: ResolvedResource[]): Map<string, ResolvedResource[]> {
-  const groups = new Map<string, ResolvedResource[]>();
+function groupResources(resources: ResolvedResource[]): Map<Model, ResolvedResource[]> {
+  const groups = new Map<Model, ResolvedResource[]>();
   for (const resource of resources) {
     if (!hasLocationProperty(resource.type)) continue;
-    const key = getResourceKey(
-      resource.providerNamespace,
-      resource.resourceType.provider,
-      resource.resourceType.types,
-      resource.type.name,
-    );
-    const group = groups.get(key) ?? [];
+    const group = groups.get(resource.type) ?? [];
     group.push(resource);
-    groups.set(key, group);
+    groups.set(resource.type, group);
   }
   return groups;
 }
 
-function findPatchOnlyResources(program: Program): { key: string; type: Model }[] {
-  const candidates: { key: string; type: Model }[] = [];
+function findPatchOnlyResources(program: Program): Model[] {
+  const candidates: Model[] = [];
   for (const service of ignoreDiagnostics(getAllHttpServices(program))) {
     for (const httpOperation of service.operations) {
       if (httpOperation.verb.toLowerCase() !== "patch") continue;
@@ -203,27 +197,14 @@ function findPatchOnlyResources(program: Program): { key: string; type: Model }[
 
       const type = getResponseResourceModel(program, httpOperation.operation);
       const path = parseArmResourceInstancePath(httpOperation.path);
-      if (
-        type === undefined ||
-        path === undefined ||
-        !hasLocationProperty(type) ||
-        type.namespace === undefined
-      ) {
+      if (type === undefined || path === undefined || !hasLocationProperty(type)) {
         continue;
       }
 
-      candidates.push({
-        key: getResourceKey(
-          getNamespaceFullName(type.namespace),
-          path.resourceType.provider,
-          path.resourceType.types,
-          type.name,
-        ),
-        type,
-      });
+      candidates.push(type);
     }
   }
-  return [...new Map(candidates.map((candidate) => [candidate.key, candidate])).values()];
+  return [...new Set(candidates)];
 }
 
 function getResponseResourceModel(program: Program, operation: Operation): Model | undefined {
@@ -243,20 +224,6 @@ function getResponseResourceModel(program: Program, operation: Operation): Model
 
 function hasLocationProperty(model: Model): boolean {
   return getAllProperties(model).has("location");
-}
-
-function getResourceKey(
-  providerNamespace: string,
-  provider: string,
-  types: string[],
-  modelName: string,
-): string {
-  return [
-    providerNamespace.toLowerCase(),
-    provider.toLowerCase(),
-    ...types.map((type) => type.toLowerCase()),
-    modelName,
-  ].join("/");
 }
 
 function hasOperation(
