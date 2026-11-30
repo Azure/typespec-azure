@@ -814,6 +814,45 @@ model MyModel {
 model FoundryCreateResponseOptions {}
 ```
 
+### `@clientServiceAudience` {#@Azure.ClientGenerator.Core.clientServiceAudience}
+
+Customizes the name and member names of the service-level extensible audience enum synthesized
+from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
+
+```typespec
+@Azure.ClientGenerator.Core.clientServiceAudience(options: valueof Azure.ClientGenerator.Core.ClientServiceAudienceOptions, scope?: valueof string)
+```
+
+#### Target
+
+The `@service` namespace decorated with `@azureServiceConfigurations`.
+`Namespace`
+
+#### Parameters
+
+| Name    | Type                                                                                                              | Description                                                                                                                                                       |
+| ------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| options | [valueof `ClientServiceAudienceOptions`](./data-types.md#Azure.ClientGenerator.Core.ClientServiceAudienceOptions) | Naming overrides for the audience enum and its members. `options.scope` can also<br />select target language emitters instead of the positional `scope` argument. |
+| scope   | `valueof string`                                                                                                  | Specifies the target language emitters that the decorator applies to. If omitted,<br />the overrides apply to all language emitters by default.                   |
+
+#### Examples
+
+##### Override the audience enum name across all languages
+
+```typespec
+@@clientServiceAudience(Azure.Search.Documents, #{ name: "SearchAudience" });
+```
+
+##### Override the type name and a member name for a specific language
+
+```typespec
+@@clientServiceAudience(
+  Azure.Monitor.Query.Metrics,
+  #{ name: "MetricsAudience", members: #{ government: "AzureUsGovernment" } },
+  "java"
+);
+```
+
 ### `@convenientAPI` {#@Azure.ClientGenerator.Core.convenientAPI}
 
 Whether you want to generate an operation as a convenient method.

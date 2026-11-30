@@ -1369,3 +1369,54 @@ extern dec clientLroResult(
   result: Model | ModelProperty,
   scope?: valueof DecoratorOptions | string
 );
+
+/**
+ * Options for customizing the service-level extensible audience enum generated from
+ * `@azureServiceConfigurations`.
+ *
+ * Inherits `scope` from `DecoratorOptions`, so `options.scope` can select which language emitters
+ * receive the naming overrides.
+ */
+model ClientServiceAudienceOptions extends DecoratorOptions {
+  /**
+   * Override the generated audience enum name for this service (for example `"SearchAudience"`).
+   */
+  name?: string;
+
+  /**
+   * Override generated audience enum member names, keyed by the `@azureServiceConfigurations`
+   * configuration key (for example `#{ government: "AzureUsGovernment" }`).
+   */
+  members?: Record<string>;
+}
+
+/**
+ * Customizes the name and member names of the service-level extensible audience enum synthesized
+ * from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
+ *
+ * @param target The `@service` namespace decorated with `@azureServiceConfigurations`.
+ * @param options Naming overrides for the audience enum and its members. `options.scope` can also
+ * select target language emitters instead of the positional `scope` argument.
+ * @param scope Specifies the target language emitters that the decorator applies to. If omitted,
+ * the overrides apply to all language emitters by default.
+ *
+ * @example Override the audience enum name across all languages
+ * ```typespec
+ * @@clientServiceAudience(Azure.Search.Documents, #{
+ *   name: "SearchAudience",
+ * });
+ * ```
+ *
+ * @example Override the type name and a member name for a specific language
+ * ```typespec
+ * @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+ *   name: "MetricsAudience",
+ *   members: #{ government: "AzureUsGovernment" },
+ * }, "java");
+ * ```
+ */
+extern dec clientServiceAudience(
+  target: Namespace,
+  options: valueof ClientServiceAudienceOptions,
+  scope?: valueof string
+);

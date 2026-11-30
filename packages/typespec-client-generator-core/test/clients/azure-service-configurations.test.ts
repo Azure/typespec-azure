@@ -584,6 +584,15 @@ it("serializes every paired configuration without compiler model references", as
     tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token",
     scopes: [{ value: "https://api.loganalytics.us/.default" }],
   });
+  expect(catalog.audience).toMatchObject({
+    kind: "enum",
+    name: "ServiceAudience",
+    isFixed: false,
+    values: [
+      { name: "AzurePublicCloud", value: "https://api.loganalytics.io" },
+      { name: "AzureGovernment", value: "https://api.loganalytics.us" },
+    ],
+  });
 });
 
 it("includes endpoint parameter types reachable only from a non-default configuration", async () => {
@@ -648,4 +657,289 @@ it("includes non-default endpoint enums from a child's own service", async () =>
   ok(region?.kind === "enum");
   expect(region.usage & UsageFlags.Input).toBeTruthy();
   expect(context.sdkPackage.enums).toContain(region);
+});
+
+it("synthesizes a shared extensible audience enum with canonical cloud defaults", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    ${definitions}
+    model ChinaAuth is AadOauth2Auth<["https://api.loganalytics.azure.cn/.default"]>;
+    model CustomAuth is AadOauth2Auth<["https://api.loganalytics.custom//.default"]>;
+    const CloudConfigurations = #{
+      china: #{
+        endpoint: "https://api.loganalytics.azure.cn",
+        authentication: typeref(ChinaAuth),
+        description: "Azure China cloud",
+      },
+      ussec: #{
+        endpoint: "https://api.loganalytics.custom",
+        authentication: typeref(CustomAuth),
+      },
+      government: #{
+        endpoint: "https://api.loganalytics.us",
+        authentication: typeref(GovernmentAuth),
+      },
+      public: #{
+        endpoint: "https://api.loganalytics.io",
+        authentication: typeref(PublicAuth),
+        description: "Azure Public cloud",
+      },
+    };
+    @service @azureServiceConfigurations(CloudConfigurations)
+    namespace Azure.Search.Documents {
+      @client({name: "SearchClient", service: Azure.Search.Documents})
+      interface SearchClient {
+        @get @route("/docs") op search(): void;
+      }
+      @client({name: "SearchIndexClient", service: Azure.Search.Documents})
+      interface SearchIndexClient {
+        @get @route("/indexes") op listIndexes(): void;
+      }
+    }
+  `);
+  const context = await createSdkContextForTester(program);
+  expect(context.diagnostics).toEqual([]);
+  const [searchClient, indexClient] = context.sdkPackage.clients;
+  const audience = searchClient.clientInitialization.serviceConfigurations?.audience;
+  ok(audience);
+  // Multi-client services share the exact same SdkEnumType instance and keep it out of sdkPackage.enums.
+  expect(indexClient.clientInitialization.serviceConfigurations?.audience).toBe(audience);
+  expect(context.sdkPackage.enums).not.toContain(audience);
+  expect(audience).toMatchObject({
+    kind: "enum",
+    name: "DocumentsAudience",
+    isGeneratedName: true,
+    isExactName: false,
+    namespace: "Azure.Search.Documents",
+    isFixed: false,
+    isFlags: false,
+    isUnionAsEnum: false,
+    usage: UsageFlags.Input,
+    access: "public",
+    crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience",
+    valueType: { kind: "string" },
+  });
+  expect(
+    audience.values.map(({ name, value, isExactName, doc, crossLanguageDefinitionId }) => ({
+      name,
+      value,
+      isExactName,
+      doc,
+      crossLanguageDefinitionId,
+    })),
+  ).toEqual([
+    {
+      name: "AzurePublicCloud",
+      value: "https://api.loganalytics.io",
+      isExactName: false,
+      doc: "Azure Public cloud",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzurePublicCloud",
+    },
+    {
+      name: "AzureChina",
+      value: "https://api.loganalytics.azure.cn",
+      isExactName: false,
+      doc: "Azure China cloud",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzureChina",
+    },
+    {
+      name: "ussec",
+      value: "https://api.loganalytics.custom",
+      isExactName: false,
+      doc: undefined,
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.ussec",
+    },
+    {
+      name: "AzureGovernment",
+      value: "https://api.loganalytics.us",
+      isExactName: false,
+      doc: undefined,
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzureGovernment",
+    },
+  ]);
+  expect(audience.values.every((v) => v.enumType === audience)).toBe(true);
+});
+
+it("synthesizes an extensible audience enum for single-configuration and mixed-auth catalogs", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    model StorageAuth is OAuth2Auth<[
+      {
+        type: OAuth2FlowType.implicit;
+        authorizationUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize";
+        scopes: ["https://storage.azure.com/.default"];
+      },
+      {
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+        scopes: ["https://storage.azure.com/.default"];
+      }
+    ]>;
+    model Key is ApiKeyAuth<ApiKeyLocation.header, "api-key">;
+    const BlobConfigurations = #{
+      public: #{
+        endpoint: "{endpoint}",
+        parameters: typeref({ endpoint: url }),
+        authentication: typeref(StorageAuth | Key),
+      },
+    };
+    @service @azureServiceConfigurations(BlobConfigurations)
+    namespace Azure.Storage.Blobs { @get op read(): void; }
+  `);
+  const context = await createSdkContextForTester(program);
+  expect(context.diagnostics).toEqual([]);
+  const audience =
+    context.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(audience);
+  expect(audience.isFixed).toBe(false);
+  expect(audience.values.map(({ name, value }) => ({ name, value }))).toEqual([
+    { name: "AzurePublicCloud", value: "https://storage.azure.com" },
+  ]);
+});
+
+it("omits audience enum when any OAuth2 scope is not a single /.default scope", async () => {
+  const nonDefaultScope = await AzureCoreTester.compile(`
+    ${definitions}
+    model CustomScopeAuth is AadOauth2Auth<["read"]>;
+    const NonDefaultConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      government: #{ endpoint: "https://gov.example.com", authentication: typeref(CustomScopeAuth) },
+    };
+    @service @azureServiceConfigurations(NonDefaultConfigurations)
+    namespace Service { @get op read(): void; }
+  `);
+  const nonDefaultContext = await createSdkContextForTester(nonDefaultScope.program);
+  expect(nonDefaultContext.diagnostics).toEqual([]);
+  expect(
+    nonDefaultContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience,
+  ).toBeUndefined();
+
+  const multiScope = await AzureCoreTester.compile(`
+    model MultiScopeAuth is AadOauth2Auth<["https://a.example.com/.default", "https://b.example.com/.default"]>;
+    const MultiScopeConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(MultiScopeAuth) },
+    };
+    @service @azureServiceConfigurations(MultiScopeConfigurations)
+    namespace Service { @get op read(): void; }
+  `);
+  const multiScopeContext = await createSdkContextForTester(multiScope.program);
+  expect(multiScopeContext.diagnostics).toEqual([]);
+  expect(
+    multiScopeContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience,
+  ).toBeUndefined();
+});
+
+it("applies language-scoped @clientServiceAudience name, member, and exact overrides", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    ${definitions}
+    @service @versioned(Versions) @azureServiceConfigurations(Configurations)
+    namespace Azure.Monitor.Query.Metrics {
+      enum Versions { v1: "2025-01-01", v2: "2026-01-01" }
+      @get op read(): void;
+    }
+
+    @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+      name: "MetricsAudience",
+    });
+    @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+      members: #{ government: "AzureUsGovernment" },
+    }, "java");
+    @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+      name: "MetricsClientAudience",
+      scope: "csharp",
+    });
+    @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+      name: exact("KnownMonitorMetricsAudience"),
+      members: #{ public: exact("AZURE_PUBLIC") },
+    }, "javascript");
+  `);
+
+  const javaContext = await createSdkContextForTester(program, {
+    emitterName: "@azure-tools/typespec-java",
+  });
+  expect(javaContext.diagnostics).toEqual([]);
+  const javaAudience =
+    javaContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(javaAudience);
+  expect(javaAudience).toMatchObject({
+    name: "MetricsAudience",
+    isGeneratedName: false,
+    isExactName: false,
+    crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience",
+    apiVersions: ["2025-01-01", "2026-01-01"],
+  });
+  expect(
+    javaAudience.values.map(({ name, isExactName, crossLanguageDefinitionId }) => ({
+      name,
+      isExactName,
+      crossLanguageDefinitionId,
+    })),
+  ).toEqual([
+    {
+      name: "AzurePublicCloud",
+      isExactName: false,
+      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.AzurePublicCloud",
+    },
+    {
+      name: "AzureUsGovernment",
+      isExactName: false,
+      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.AzureGovernment",
+    },
+  ]);
+
+  const csharpContext = await createSdkContextForTester(program, {
+    emitterName: "@azure-tools/typespec-csharp",
+  });
+  expect(csharpContext.diagnostics).toEqual([]);
+  const csharpAudience =
+    csharpContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(csharpAudience);
+  expect(csharpAudience).toMatchObject({
+    name: "MetricsClientAudience",
+    isGeneratedName: false,
+    isExactName: false,
+    crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience",
+  });
+  expect(csharpAudience.values.map((v) => v.name)).toEqual(["AzurePublicCloud", "AzureGovernment"]);
+
+  const jsContext = await createSdkContextForTester(program, {
+    emitterName: "@azure-tools/typespec-ts",
+  });
+  expect(jsContext.diagnostics).toEqual([]);
+  const jsAudience =
+    jsContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(jsAudience);
+  expect(jsAudience).toMatchObject({
+    name: "KnownMonitorMetricsAudience",
+    isGeneratedName: false,
+    isExactName: true,
+    crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience",
+  });
+  expect(jsAudience.values.map(({ name, isExactName }) => ({ name, isExactName }))).toEqual([
+    { name: "AZURE_PUBLIC", isExactName: true },
+    { name: "AzureGovernment", isExactName: false },
+  ]);
+});
+
+it("reports conflicting-scope warning and prefers options.scope on @clientServiceAudience", async () => {
+  const [result, diagnostics] = await AzureCoreTester.compileAndDiagnose(`
+    ${definitions}
+    @service @azureServiceConfigurations(Configurations)
+    namespace Service { @get op read(): void; }
+    @@clientServiceAudience(Service, #{ name: "CustomAudience", scope: "java" }, "csharp");
+  `);
+  expectDiagnostics(diagnostics, {
+    code: "@azure-tools/typespec-client-generator-core/conflicting-scope",
+    severity: "warning",
+  });
+  const javaContext = await createSdkContextForTester(result.program, {
+    emitterName: "@azure-tools/typespec-java",
+  });
+  expect(
+    javaContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience?.name,
+  ).toBe("CustomAudience");
+  const csharpContext = await createSdkContextForTester(result.program, {
+    emitterName: "@azure-tools/typespec-csharp",
+  });
+  expect(
+    csharpContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience?.name,
+  ).toBe("ServiceAudience");
 });

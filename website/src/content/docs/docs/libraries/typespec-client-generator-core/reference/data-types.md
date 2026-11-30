@@ -44,6 +44,25 @@ model Azure.ClientGenerator.Core.ClientOptions
 | name?             | `string`                   | The name of the client. If not specified, the default name will be `<Name of the target>Client`.                                                             |
 | autoMergeService? | `boolean`                  | Auto-merge service's things into current client.                                                                                                             |
 
+### `ClientServiceAudienceOptions` {#Azure.ClientGenerator.Core.ClientServiceAudienceOptions}
+
+Options for customizing the service-level extensible audience enum generated from
+`@azureServiceConfigurations`.
+
+Inherits `scope` from `DecoratorOptions`, so `options.scope` can select which language emitters
+receive the naming overrides.
+
+```typespec
+model Azure.ClientGenerator.Core.ClientServiceAudienceOptions
+```
+
+#### Properties
+
+| Name     | Type             | Description                                                                                                                                                            |
+| -------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name?    | `string`         | Override the generated audience enum name for this service (for example `"SearchAudience"`).                                                                           |
+| members? | `Record<string>` | Override generated audience enum member names, keyed by the `@azureServiceConfigurations`<br />configuration key (for example `#{ government: "AzureUsGovernment" }`). |
+
 ### `DecoratorOptions` {#Azure.ClientGenerator.Core.DecoratorOptions}
 
 Common typed options bag for the `scope` argument accepted by scoped TCGC decorators.
