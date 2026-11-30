@@ -9,7 +9,7 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/to"
 	"github.com/stretchr/testify/require"
 )
@@ -19,7 +19,7 @@ func TestBodyOrNoContentClientGetBody(t *testing.T) {
 	require.NoError(t, err)
 
 	var rawResp *http.Response
-	resp, err := client.GetBody(runtime.WithCaptureResponse(context.Background(), &rawResp), nil)
+	resp, err := client.GetBody(policy.WithCaptureResponse(context.Background(), &rawResp), nil)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusOK, rawResp.StatusCode)
 	require.EqualValues(t, &bodyornocontentgroup.BlobLayout{Content: to.Ptr("hello")}, resp.BlobLayout)
@@ -31,7 +31,7 @@ func TestBodyOrNoContentClientGetNoContent(t *testing.T) {
 	require.NoError(t, err)
 
 	var rawResp *http.Response
-	resp, err := client.GetNoContent(runtime.WithCaptureResponse(context.Background(), &rawResp), nil)
+	resp, err := client.GetNoContent(policy.WithCaptureResponse(context.Background(), &rawResp), nil)
 	require.NoError(t, err)
 	require.Equal(t, http.StatusNoContent, rawResp.StatusCode)
 	require.Nil(t, resp.BlobLayout)
