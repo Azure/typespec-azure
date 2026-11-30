@@ -19,6 +19,11 @@ export * from "./resource.js";
 
 export { $lib } from "./lib.js";
 export { $linter } from "./linter.js";
+export {
+  createArmRule,
+  type ArmRuleDefinition,
+  type ArmRuleNodeListener,
+} from "./rules/arm-rule.js";
 
 export { getAzureBaseTypes, setAzureBaseTypes, type AzureBaseTypeInfo } from "./base-types.js";
 export { getInlineAzureType } from "./commontypes.private.decorators.js";

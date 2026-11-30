@@ -99,8 +99,17 @@ pnpm --filter "@azure-tools/typespec-<pkg>..." test
 
 Edit `packages/<pkg>/src/rules/<rule-name>.ts`:
 
-- Implement visitor logic in the `create(context)` function
-- Return a `SemanticNodeListener` with the appropriate hooks:
+- Choose the right rule factory before writing visitor logic:
+  - **`createHttpRule`** (`@azure-tools/typespec-azure-core`, or `./http-rule.js` inside `typespec-azure-core`) — prefer over raw `operation` + `getHttpOperation` or `root` + `getAllHttpServices` when inspecting HTTP services or operations. Provides:
+    - `httpService(service)` — once per resolved `HttpService` (backed by a per-program cached `getAllHttpServices(program)` call)
+    - `httpOperation(httpOperation, service)` — once per concrete service operation, skipping template declarations/instances outside service resolution and out-of-service operations, and deduplicating nested `@service` operations under their innermost owning service
+  - **`createArmRule`** (`@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — prefer over raw `root`/`model` + `getArmResources` or `resolveArmResources` when inspecting ARM resources or providers. Lazily resolves only the hooks subscribed to:
+    - `armResource(resource, resources)` — once per `getArmResources(program)` entry (check `isTemplateInstance(resource.typespecType)` if inspecting inherited model properties)
+    - `armProvider(provider)` — once with the `resolveArmResources(program)` provider
+    - `resolvedArmResource(resource, provider)` — once per resolved ARM resource
+    - `armProviderOperation(operation, provider)` — once per provider-level operation
+  - **`createRule`** (`@typespec/compiler`) — use for general TypeSpec semantic rules that do not need HTTP or ARM resource traversal
+- Both `createHttpRule` and `createArmRule` compose with standard `SemanticNodeListener` hooks and `exit` callbacks:
   - `model` — for model-level checks
   - `modelProperty` — for property-level checks
   - `operation` — for operation-level checks
