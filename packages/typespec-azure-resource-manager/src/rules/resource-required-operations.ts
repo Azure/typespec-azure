@@ -1,3 +1,4 @@
+import { getAllProperties } from "@azure-tools/typespec-azure-core";
 import {
   createRule,
   fileRef,
@@ -8,26 +9,15 @@ import {
   isType,
   listServices,
   paramMessage,
-  type Interface,
   type Model,
-  type Namespace,
   type Operation,
   type Program,
 } from "@typespec/compiler";
 import { getAllHttpServices } from "@typespec/http";
-import {
-  findVersionedNamespace,
-  getAddedOnVersions,
-  getRemovedOnVersions,
-  getVersion,
-  resolveVersions,
-  type Version,
-  type VersionResolution,
-} from "@typespec/versioning";
+import { findVersionedNamespace, resolveVersions } from "@typespec/versioning";
 import { isArmProviderNamespace } from "../namespace.js";
 import { getArmResourceOperationData } from "../operations.js";
 import {
-  getArmResource,
   parseArmResourceInstancePath,
   resolveArmResources,
   type ResolvedResource,
@@ -49,69 +39,48 @@ export const resourceRequiredOperationsRule = createRule({
     return {
       root(program) {
         const statuses = new Map<string, ResourceStatus>();
-        for (const view of resolveResourceViews(program)) {
-          const groups = groupResources(
-            (view.resources ?? []).filter((resource) => resource.kind === "Tracked"),
-          );
-          for (const candidate of getTrackedPatchOperations(program, view)) {
-            const group = groups.get(candidate.key) ?? {
-              key: candidate.key,
-              target: candidate.type,
-              name: candidate.name,
-              resources: [],
-              patchPaths: new Set<string>(),
-            };
-            group.patchPaths.add(normalizePath(candidate.path));
-            groups.set(candidate.key, group);
-          }
-
-          for (const group of groups.values()) {
-            const status = statuses.get(group.key) ?? {
-              target: group.target,
-              name: group.name,
+        const views = resolveResourceViews(program);
+        for (const view of views) {
+          for (const [key, resources] of groupResources(view.resources ?? [])) {
+            const resource = resources[0];
+            const path = normalizePath(resource.resourceInstancePath);
+            const status = statuses.get(key) ?? {
+              target: resource.type,
+              name: resource.type.name,
               missingPutVersions: new Set<string>(),
               missingPatchVersions: new Set<string>(),
               missingPutWithoutVersion: false,
               missingPatchWithoutVersion: false,
             };
-            const hasPut = group.resources.some((resource) =>
-              (resource.operations.lifecycle.createOrUpdate ?? []).some(
-                (operation) => operation.httpOperation.verb.toLowerCase() === "put",
-              ),
-            );
+            const hasPut = hasOperation(resources, "createOrUpdate", "put", path);
             if (!hasPut) {
               if (view.version === undefined) status.missingPutWithoutVersion = true;
               else status.missingPutVersions.add(view.version);
             }
 
-            const paths = new Set(
-              group.resources.map((resource) => normalizePath(resource.resourceInstancePath)),
-            );
-            for (const path of paths) {
-              if (isPrivateEndpointProxyPath(path)) continue;
-              const hasPatch =
-                group.patchPaths.has(path) ||
-                group.resources.some(
-                  (resource) =>
-                    normalizePath(resource.resourceInstancePath) === path &&
-                    (resource.operations.lifecycle.update ?? []).some(
-                      (operation) =>
-                        operation.httpOperation.verb.toLowerCase() === "patch" &&
-                        normalizePath(operation.path) === path,
-                    ),
-                );
-              if (!hasPatch) {
-                if (view.version === undefined) status.missingPatchWithoutVersion = true;
-                else status.missingPatchVersions.add(view.version);
-              }
+            const hasPatch = hasOperation(resources, "update", "patch", path);
+            if (!hasPatch && !isPrivateEndpointProxyPath(path)) {
+              if (view.version === undefined) status.missingPatchWithoutVersion = true;
+              else status.missingPatchVersions.add(view.version);
             }
-            statuses.set(group.key, status);
+            statuses.set(key, status);
           }
         }
 
         for (const status of statuses.values()) {
           reportMissing("put", status);
           reportMissing("patch", status);
+        }
+
+        if (views.length === 1 && views[0].version === undefined) {
+          for (const candidate of findPatchOnlyResources(program)) {
+            if (statuses.has(candidate.key)) continue;
+            context.reportDiagnostic({
+              target: candidate.type,
+              messageId: "missingPut",
+              format: { name: candidate.type.name },
+            });
+          }
         }
 
         function reportMissing(verb: "put" | "patch", status: ResourceStatus) {
@@ -138,14 +107,6 @@ export const resourceRequiredOperationsRule = createRule({
   },
 });
 
-interface ResourceGroup {
-  key: string;
-  target: Model;
-  name: string;
-  resources: ResolvedResource[];
-  patchPaths: Set<string>;
-}
-
 interface ResourceStatus {
   target: Model;
   name: string;
@@ -158,15 +119,6 @@ interface ResourceStatus {
 interface ResourceView {
   resources?: ResolvedResource[];
   version?: string;
-  namespace?: Namespace;
-  resolution?: VersionResolution;
-}
-
-interface TrackedPatchOperation {
-  key: string;
-  type: Model;
-  name: string;
-  path: string;
 }
 
 function resolveResourceViews(program: Program): ResourceView[] {
@@ -181,7 +133,6 @@ function resolveResourceViews(program: Program): ResourceView[] {
       .map((resolution) => ({
         namespace,
         version: resolution.rootVersion!,
-        resolution,
       }));
   });
   const uniqueVersionedServices = [
@@ -199,7 +150,7 @@ function resolveResourceViews(program: Program): ResourceView[] {
 
   const includeNamespace =
     new Set(uniqueVersionedServices.map(({ namespace }) => namespace)).size > 1;
-  return uniqueVersionedServices.map(({ namespace, version, resolution }) => {
+  return uniqueVersionedServices.map(({ namespace, version }) => {
     const provider = resolveArmResources(program, {
       serviceVersions: [{ namespace, version }],
     });
@@ -208,97 +159,86 @@ function resolveResourceViews(program: Program): ResourceView[] {
       : version.value;
     return {
       resources: provider.resources,
-      namespace,
       version: versionLabel,
-      resolution,
     };
   });
 }
 
-function groupResources(resources: ResolvedResource[]): Map<string, ResourceGroup> {
-  const groups = new Map<string, ResourceGroup>();
+function groupResources(resources: ResolvedResource[]): Map<string, ResolvedResource[]> {
+  const groups = new Map<string, ResolvedResource[]>();
   for (const resource of resources) {
+    if (!hasLocationProperty(resource.type)) continue;
     const key = getResourceKey(
       resource.providerNamespace,
       resource.resourceType.provider,
       resource.resourceType.types,
       resource.type.name,
+      resource.resourceInstancePath,
     );
-    const group = groups.get(key) ?? {
-      key,
-      target: resource.type,
-      name: resource.resourceName,
-      resources: [],
-      patchPaths: new Set<string>(),
-    };
-    group.resources.push(resource);
+    const group = groups.get(key) ?? [];
+    group.push(resource);
     groups.set(key, group);
   }
   return groups;
 }
 
-function getTrackedPatchOperations(program: Program, view: ResourceView): TrackedPatchOperation[] {
-  const candidates: TrackedPatchOperation[] = [];
+function findPatchOnlyResources(program: Program): { key: string; type: Model }[] {
+  const candidates: { key: string; type: Model }[] = [];
   for (const service of ignoreDiagnostics(getAllHttpServices(program))) {
-    if (view.namespace !== undefined && !isWithin(service.namespace, view.namespace)) continue;
     for (const httpOperation of service.operations) {
+      if (httpOperation.verb.toLowerCase() !== "patch") continue;
       let source: Operation | undefined = httpOperation.operation;
-      let registeredOperation: Operation | undefined;
-      while (source !== undefined) {
-        if (getArmResourceOperationData(program, source)?.kind === "update") {
-          registeredOperation = source;
-          break;
-        }
+      while (
+        source !== undefined &&
+        getArmResourceOperationData(program, source)?.kind !== "update"
+      ) {
         source = source.sourceOperation;
       }
-      if (registeredOperation === undefined || httpOperation.verb.toLowerCase() !== "patch")
-        continue;
+      if (source === undefined) continue;
+
+      const type = getResponseResourceModel(program, httpOperation.operation);
+      const path = parseArmResourceInstancePath(httpOperation.path);
       if (
-        view.resolution !== undefined &&
-        (!isAvailable(program, registeredOperation, view.resolution) ||
-          !isAvailable(program, httpOperation.operation, view.resolution))
+        type === undefined ||
+        path === undefined ||
+        !hasLocationProperty(type) ||
+        type.namespace === undefined
       ) {
         continue;
       }
 
-      const type = getTrackedResourceModel(program, httpOperation.operation);
-      if (type === undefined) continue;
-      if (view.resolution !== undefined && !isAvailable(program, type, view.resolution)) continue;
-      const resource = getArmResource(program, type);
-      const pathInfo = parseArmResourceInstancePath(httpOperation.path);
-      if (resource?.kind !== "Tracked" || pathInfo === undefined) continue;
-
       candidates.push({
         key: getResourceKey(
-          resource.armProviderNamespace,
-          pathInfo.resourceType.provider,
-          pathInfo.resourceType.types,
+          getNamespaceFullName(type.namespace),
+          path.resourceType.provider,
+          path.resourceType.types,
           type.name,
+          path.resourceInstancePath,
         ),
         type,
-        name: resource.name,
-        path: pathInfo.resourceInstancePath,
       });
     }
   }
-  return candidates;
+  return [...new Map(candidates.map((candidate) => [candidate.key, candidate])).values()];
 }
 
-function getTrackedResourceModel(program: Program, operation: Operation): Model | undefined {
-  const returnType = operation.returnType;
-  if (returnType.kind !== "Union") return undefined;
-  for (const variant of returnType.variants.values()) {
+function getResponseResourceModel(program: Program, operation: Operation): Model | undefined {
+  if (operation.returnType.kind !== "Union") return undefined;
+  for (const variant of operation.returnType.variants.values()) {
     if (isErrorType(variant.type) || variant.type.kind !== "Model") continue;
     const candidate = getEffectiveModelType(program, variant.type);
-    if (getArmResource(program, candidate)?.kind === "Tracked") return candidate;
+    if (hasLocationProperty(candidate)) return candidate;
     for (const argument of candidate.templateMapper?.args ?? []) {
-      if (isType(argument) && argument.kind === "Model") {
-        const resource = getArmResource(program, argument);
-        if (resource?.kind === "Tracked") return argument;
+      if (isType(argument) && argument.kind === "Model" && hasLocationProperty(argument)) {
+        return argument;
       }
     }
   }
   return undefined;
+}
+
+function hasLocationProperty(model: Model): boolean {
+  return getAllProperties(model).has("location");
 }
 
 function getResourceKey(
@@ -306,13 +246,30 @@ function getResourceKey(
   provider: string,
   types: string[],
   modelName: string,
+  resourceInstancePath: string,
 ): string {
   return [
     providerNamespace.toLowerCase(),
     provider.toLowerCase(),
     ...types.map((type) => type.toLowerCase()),
     modelName,
+    normalizePath(resourceInstancePath),
   ].join("/");
+}
+
+function hasOperation(
+  resources: ResolvedResource[],
+  kind: "createOrUpdate" | "update",
+  verb: "put" | "patch",
+  path: string,
+): boolean {
+  return resources.some((resource) =>
+    (resource.operations.lifecycle[kind] ?? []).some(
+      (operation) =>
+        operation.httpOperation.verb.toLowerCase() === verb &&
+        normalizePath(operation.path) === path,
+    ),
+  );
 }
 
 function isPrivateEndpointProxyPath(path: string): boolean {
@@ -321,49 +278,4 @@ function isPrivateEndpointProxyPath(path: string): boolean {
 
 function normalizePath(path: string): string {
   return path.replace(/\{[^{}]+\}/g, "{}").toLowerCase();
-}
-
-function isWithin(namespace: Namespace, ancestor: Namespace): boolean {
-  for (
-    let current: Namespace | undefined = namespace;
-    current !== undefined;
-    current = current.namespace
-  ) {
-    if (current === ancestor) return true;
-  }
-  return false;
-}
-
-function isAvailable(
-  program: Program,
-  type: Model | Operation | Interface,
-  resolution: VersionResolution,
-): boolean {
-  const added = getAddedOnVersions(program, type) ?? [];
-  const removed = getRemovedOnVersions(program, type) ?? [];
-  const namespaces = new Set([...added, ...removed].map((version) => version.namespace));
-  for (const namespace of namespaces) {
-    const selected = resolution.versions.get(namespace);
-    const versions = selected ? [selected] : (getVersion(program, namespace)?.getVersions() ?? []);
-    const events: { version: Version; added: boolean }[] = [
-      ...added
-        .filter((version) => version.namespace === namespace)
-        .map((version) => ({ version, added: true })),
-      ...removed
-        .filter((version) => version.namespace === namespace)
-        .map((version) => ({ version, added: false })),
-    ].sort((a, b) => a.version.index - b.version.index);
-    const states = versions.map((version) => {
-      let available = events[0]?.added === false;
-      for (const event of events) {
-        if (event.version.index > version.index) break;
-        available = event.added;
-      }
-      return available;
-    });
-    if (type.kind === "Model" ? !states.some(Boolean) : !states.every(Boolean)) return false;
-  }
-  return type.kind !== "Operation" || type.interface === undefined
-    ? true
-    : isAvailable(program, type.interface, resolution);
 }

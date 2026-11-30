@@ -60,6 +60,34 @@ describe("resource-required-operations", () => {
       });
   });
 
+  it("uses the location property to select resources regardless of resource kind", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace @service namespace Microsoft.Foo {
+          model WidgetWithLocation is ProxyResource<{}> {
+            ...ResourceNameParameter<WidgetWithLocation>;
+            location?: string;
+          }
+
+          model WidgetWithoutLocation is ProxyResource<{}> {
+            ...ResourceNameParameter<WidgetWithoutLocation>;
+          }
+
+          @armResourceOperations
+          interface Widgets {
+            createWithLocation is ArmResourceCreateOrReplaceSync<WidgetWithLocation>;
+            createWithoutLocation is ArmResourceCreateOrReplaceSync<WidgetWithoutLocation>;
+          }
+        }
+        `,
+      )
+      .toEmitDiagnostics({
+        code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+        message: "Tracked resource 'WidgetWithLocation' must have a PATCH operation.",
+      });
+  });
+
   it("finds tracked resources when PATCH is their only lifecycle operation", async () => {
     await tester
       .expect(
