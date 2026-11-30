@@ -1,13 +1,7 @@
-import {
-  createRule,
-  fileRef,
-  isErrorModel,
-  isTemplateDeclarationOrInstance,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, isErrorModel } from "@typespec/compiler";
 
-export const missingErrorResponseRule = createRule({
+export const missingErrorResponseRule = createHttpRule({
   name: "missing-error-response",
   docs: fileRef.fromPackageRoot("src/rules/missing-error-response.md"),
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/missing-error-response",
@@ -20,22 +14,14 @@ export const missingErrorResponseRule = createRule({
   },
   create(context) {
     return {
-      operation(operation) {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation(httpOperation) {
         if (
           !httpOperation.responses.some(
             (response) =>
               response.statusCodes === "*" && isErrorModel(context.program, response.type),
           )
         ) {
-          context.reportDiagnostic({ target: operation });
+          context.reportDiagnostic({ target: httpOperation.operation });
         }
       },
     };

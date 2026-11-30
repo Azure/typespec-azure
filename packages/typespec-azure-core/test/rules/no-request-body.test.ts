@@ -57,7 +57,25 @@ describe.each(["get", "delete"])("%s request bodies", (verb) => {
   it.each([
     ["optional header-options wrapper", "params?: RequestOptions"],
     ["void body and header-options wrapper", "body: void, params?: RequestOptions"],
-  ])("reports an %s outside the declared service", async (_, parameters) => {
+  ])("reports an %s inside the declared service", async (_, parameters) => {
+    await tester
+      .expect(
+        `
+        @service
+        namespace Microsoft.Example {
+          model RequestOptions {
+            @header traceId?: string;
+          }
+
+          /*target*/@${verb}
+          op execute(${parameters}): string;
+        }
+      `,
+      )
+      .toEmitDiagnostics((result) => ({ ...diagnostic, pos: result.pos.target.pos }));
+  });
+
+  it("ignores operations outside the declared service", async () => {
     await tester
       .expect(
         `
@@ -72,12 +90,12 @@ describe.each(["get", "delete"])("%s request bodies", (verb) => {
             @header traceId?: string;
           }
 
-          /*target*/@${verb}
-          op execute(${parameters}): string;
+          @${verb}
+          op execute(params?: RequestOptions): string;
         }
       `,
       )
-      .toEmitDiagnostics((result) => ({ ...diagnostic, pos: result.pos.target.pos }));
+      .toBeValid();
   });
 
   it("reports a multipart body", async () => {

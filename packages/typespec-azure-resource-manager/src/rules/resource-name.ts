@@ -1,20 +1,13 @@
-import {
-  type Model,
-  type ModelProperty,
-  type SemanticNodeListener,
-  createRule,
-  fileRef,
-  getProperty,
-} from "@typespec/compiler";
+import { type ModelProperty, fileRef, getProperty } from "@typespec/compiler";
 import * as http from "@typespec/http";
 
-import { getArmResources } from "../resource.js";
 import { isReadonlyProperty } from "../utils.js";
+import { createArmRule } from "./arm-rule.js";
 
 /**
  * The resource 'name' field should be marked with 'read' visibility and an @path decorator.
  */
-export const resourceNameRule = createRule({
+export const resourceNameRule = createArmRule({
   name: "resource-name",
   docs: fileRef.fromPackageRoot("src/rules/resource-name.md"),
   severity: "warning",
@@ -24,26 +17,22 @@ export const resourceNameRule = createRule({
     default: `The resource 'name' field should be marked with 'read' visibility and an @path decorator.`,
     nameInvalid: "Arm resource name must contain only alphanumeric characters.",
   },
-  create(context): SemanticNodeListener {
+  create(context) {
     return {
-      model: (model: Model) => {
-        const resources = getArmResources(context.program);
-        const armResource = resources.find((re) => re.typespecType === model);
-
-        if (armResource) {
-          if (!checkResourceModelName(model.name)) {
-            context.reportDiagnostic({
-              messageId: "nameInvalid",
-              target: model,
-            });
-          }
-          // check that the name property is properly attributed
-          const name = getProperty(model, "name");
-          if (name && checkResourceName(name)) {
-            context.reportDiagnostic({
-              target: name,
-            });
-          }
+      armResource: (armResource) => {
+        const model = armResource.typespecType;
+        if (!checkResourceModelName(model.name)) {
+          context.reportDiagnostic({
+            messageId: "nameInvalid",
+            target: model,
+          });
+        }
+        // check that the name property is properly attributed
+        const name = getProperty(model, "name");
+        if (name && checkResourceName(name)) {
+          context.reportDiagnostic({
+            target: name,
+          });
         }
 
         function checkResourceName(nameProp: ModelProperty) {

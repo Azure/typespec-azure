@@ -129,7 +129,7 @@ it("checks operations without service metadata", async () => {
     .toEmitDiagnostics([diagnostic("read", 404)]);
 });
 
-it("checks operations outside a declared service", async () => {
+it("ignores operations outside a declared service", async () => {
   await tester
     .expect(
       `
@@ -141,7 +141,7 @@ it("checks operations outside a declared service", async () => {
         }
       `,
     )
-    .toEmitDiagnostics([diagnostic("readOutside", 404)]);
+    .toBeValid();
 });
 
 it("rejects an explicit error response on a standard ARM action", async () => {

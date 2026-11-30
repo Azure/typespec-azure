@@ -1,13 +1,11 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getLocationContext,
   getNamespaceFullName,
   getPagingOperation,
   isArrayModelType,
   isList,
-  isTemplateDeclaration,
-  isTemplateDeclarationOrInstance,
   resolveEncodedName,
   walkPropertiesInherited,
   type Interface,
@@ -17,12 +15,7 @@ import {
   type Program,
   type Type,
 } from "@typespec/compiler";
-import {
-  createMetadataInfo,
-  getHttpOperation,
-  Visibility,
-  type HttpStatusCodesEntry,
-} from "@typespec/http";
+import { createMetadataInfo, Visibility, type HttpStatusCodesEntry } from "@typespec/http";
 import { isCollectionPath } from "./utils.js";
 
 type DiagnosticMessageId = "invalidEnvelope" | "valueArray" | "missingList" | "pagingMetadata";
@@ -31,7 +24,7 @@ type PagingInfo = NonNullable<ReturnType<typeof getPagingOperation>[0]>;
 type DiagnosticReporter = (target: DiagnosticTarget, messageId: DiagnosticMessageId) => void;
 type DiagnosticCollector = ReturnType<typeof createDiagnosticCollector>;
 
-export const listResponseEnvelopeRule = createRule({
+export const listResponseEnvelopeRule = createHttpRule({
   name: "list-response-envelope",
   docs: fileRef.fromPackageRoot("src/rules/list-response-envelope.md"),
   description:
@@ -50,10 +43,10 @@ export const listResponseEnvelopeRule = createRule({
     const program = context.program;
     const metadata = createMetadataInfo(program);
     return {
-      operation: (operation) => {
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
         if (shouldSkipOperation(program, operation)) return;
 
-        const [httpOperation] = getHttpOperation(program, operation);
         const list = isList(program, operation);
         const collection = isCollectionGet(httpOperation.verb, httpOperation.path);
         if (!list && !collection) return;
@@ -102,12 +95,6 @@ export const listResponseEnvelopeRule = createRule({
 });
 
 function shouldSkipOperation(program: Program, operation: Operation): boolean {
-  if (
-    isTemplateDeclarationOrInstance(operation) ||
-    (operation.interface !== undefined && isTemplateDeclaration(operation.interface))
-  ) {
-    return true;
-  }
   if (getLocationContext(program, operation).type === "project") return false;
   return (
     operation.interface === undefined ||

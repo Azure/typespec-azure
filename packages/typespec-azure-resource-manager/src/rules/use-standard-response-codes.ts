@@ -1,19 +1,6 @@
-import {
-  createRule,
-  fileRef,
-  getService,
-  isTemplateDeclarationOrInstance,
-  paramMessage,
-  type Operation,
-  type Program,
-} from "@typespec/compiler";
-import {
-  getHttpOperation,
-  type HttpOperation,
-  type HttpOperationResponse,
-  type HttpStatusCodeRange,
-} from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, getService, paramMessage } from "@typespec/compiler";
+import type { HttpOperation, HttpOperationResponse, HttpStatusCodeRange } from "@typespec/http";
 
 interface ResponsePolicy {
   readonly messageId: "get";
@@ -33,7 +20,7 @@ const servicePolicies: Partial<Record<HttpOperation["verb"], ResponsePolicy>> = 
 
 const allowedStatusCodes = new Set([200, 201, 202, 204]);
 
-export const useStandardResponseCodesRule = createRule({
+export const useStandardResponseCodesRule = createHttpRule({
   name: "use-standard-response-codes",
   docs: fileRef.fromPackageRoot("src/rules/use-standard-response-codes.md"),
   description:
@@ -47,16 +34,11 @@ export const useStandardResponseCodesRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
-        const policy = getResponsePolicy(context.program, operation, httpOperation);
+      httpOperation: (httpOperation, service) => {
+        const operation = httpOperation.operation;
+        const policy = getService(context.program, service.namespace)
+          ? servicePolicies[httpOperation.verb]
+          : undefined;
         if (policy) {
           if (!matchesPolicy(httpOperation.responses, policy)) {
             context.reportDiagnostic({
@@ -87,19 +69,6 @@ export const useStandardResponseCodesRule = createRule({
     };
   },
 });
-
-function getResponsePolicy(
-  program: Program,
-  operation: Operation,
-  httpOperation: HttpOperation,
-): ResponsePolicy | undefined {
-  const policy = servicePolicies[httpOperation.verb];
-  if (!policy) return undefined;
-  for (let ns = operation.namespace; ns; ns = ns.namespace) {
-    if (getService(program, ns)) return policy;
-  }
-  return undefined;
-}
 
 function matchesPolicy(
   responses: readonly HttpOperationResponse[],
