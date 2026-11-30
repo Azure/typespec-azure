@@ -5,9 +5,12 @@ import {
   getService,
   isTemplateDeclarationOrInstance,
   paramMessage,
+  type Operation,
+  type Program,
 } from "@typespec/compiler";
 import {
   getHttpOperation,
+  type HttpOperation,
   type HttpOperationResponse,
   type HttpStatusCodeRange,
 } from "@typespec/http";
@@ -15,10 +18,43 @@ import { getArmProviderNamespace } from "../namespace.js";
 import { matchesStatusCode } from "./http-response-utils.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 
-const allowedStatusCodes = new Set<number>([200, 201, 202, 204]);
-const allowedGetStatusCodes = new Set<number>([200, 202]);
-const syncPatchStatusCodes = new Set<number>([200]);
-const lroPatchStatusCodes = new Set<number>([200, 202]);
+interface ResponsePolicy {
+  readonly messageId: "get" | "syncPatch" | "lroPatch";
+  readonly emptyMessageId: "emptyGet" | "emptyPatch";
+  /** Matches any alternative, requiring every `required` code and allowing only `required` and `optional` codes. */
+  readonly allowed: readonly {
+    readonly required: readonly number[];
+    readonly optional?: readonly number[];
+  }[];
+  readonly bodylessResponse?: {
+    readonly statusCode: number;
+    readonly messageId: "patchAcceptedBody";
+  };
+}
+
+const servicePolicies: Partial<Record<HttpOperation["verb"], ResponsePolicy>> = {
+  get: {
+    messageId: "get",
+    emptyMessageId: "emptyGet",
+    allowed: [{ required: [200], optional: [202] }],
+  },
+};
+
+const patchPolicies: Record<"sync" | "lro", ResponsePolicy> = {
+  sync: {
+    messageId: "syncPatch",
+    emptyMessageId: "emptyPatch",
+    allowed: [{ required: [200] }],
+  },
+  lro: {
+    messageId: "lroPatch",
+    emptyMessageId: "emptyPatch",
+    allowed: [{ required: [200, 202] }],
+    bodylessResponse: { statusCode: 202, messageId: "patchAcceptedBody" },
+  },
+};
+
+const allowedStatusCodes = new Set([200, 201, 202, 204]);
 
 export const useStandardResponseCodesRule = createRule({
   name: "use-standard-response-codes",
@@ -47,71 +83,34 @@ export const useStandardResponseCodesRule = createRule({
           return;
         }
 
-        const { program } = context;
-        const [{ verb, responses }] = getHttpOperation(program, operation);
-        if (
-          verb === "patch" &&
-          operation.namespace &&
-          getArmProviderNamespace(program, operation.namespace)
-        ) {
-          if (responses.length === 0) {
-            context.reportDiagnostic({ target: operation, messageId: "emptyPatch" });
-            return;
-          }
-
-          const isLongRunning = getLroMetadata(program, operation) !== undefined;
-          const expected = isLongRunning ? lroPatchStatusCodes : syncPatchStatusCodes;
-          if (!hasExactlyStatusCodes(responses, expected)) {
+        const [httpOperation] = getHttpOperation(context.program, operation);
+        const { responses } = httpOperation;
+        const policy = getResponsePolicy(context.program, operation, httpOperation);
+        if (policy) {
+          if (!matchesPolicy(responses, policy)) {
             context.reportDiagnostic({
               target: operation,
-              messageId: isLongRunning ? "lroPatch" : "syncPatch",
+              messageId: responses.length === 0 ? policy.emptyMessageId : policy.messageId,
             });
           }
+          const { bodylessResponse } = policy;
           if (
-            isLongRunning &&
+            bodylessResponse &&
             responses.some(
               ({ statusCodes, responses: variants }) =>
-                matchesStatusCode(statusCodes, 202) &&
+                matchesStatusCode(statusCodes, bodylessResponse.statusCode) &&
                 variants.some(({ body }) => body !== undefined),
             )
           ) {
-            context.reportDiagnostic({ target: operation, messageId: "patchAcceptedBody" });
-          }
-          return;
-        }
-
-        let namespace = operation.namespace;
-        while (namespace && !getService(program, namespace)) {
-          namespace = namespace.namespace;
-        }
-        if (verb === "get" && namespace) {
-          const explicitResponses = responses.filter(
-            (
-              response,
-            ): response is HttpOperationResponse & {
-              statusCodes: number | HttpStatusCodeRange;
-            } => isExplicitStatusCode(response.statusCodes),
-          );
-          const has200 = explicitResponses.some(({ statusCodes }) =>
-            matchesStatusCode(statusCodes, 200),
-          );
-          const hasOnlyAllowedCodes = explicitResponses.every(({ statusCodes }) =>
-            isAllowedExplicitStatusCode(statusCodes, allowedGetStatusCodes),
-          );
-          if (!has200 || !hasOnlyAllowedCodes) {
-            context.reportDiagnostic({
-              target: operation,
-              messageId: responses.length === 0 ? "emptyGet" : "get",
-            });
+            context.reportDiagnostic({ target: operation, messageId: bodylessResponse.messageId });
           }
           return;
         }
 
         for (const response of responses) {
-          if (
-            isExplicitStatusCode(response.statusCodes) &&
-            !isAllowedExplicitStatusCode(response.statusCodes, allowedStatusCodes)
-          ) {
+          if (typeof response.statusCodes === "string") continue;
+          const code = getStatusCode(response.statusCodes);
+          if (code === undefined || !allowedStatusCodes.has(code)) {
             context.reportDiagnostic({
               target: operation,
               format: {
@@ -126,32 +125,49 @@ export const useStandardResponseCodesRule = createRule({
   },
 });
 
-function hasExactlyStatusCodes(
-  responses: HttpOperationResponse[],
-  expected: ReadonlySet<number>,
-): boolean {
-  const actual = new Set<number>();
-  for (const { statusCodes } of responses) {
-    if (!isExplicitStatusCode(statusCodes)) continue;
-    if (!isAllowedExplicitStatusCode(statusCodes, expected)) return false;
-    actual.add(typeof statusCodes === "object" ? statusCodes.start : statusCodes);
+function getResponsePolicy(
+  program: Program,
+  operation: Operation,
+  httpOperation: HttpOperation,
+): ResponsePolicy | undefined {
+  if (
+    httpOperation.verb === "patch" &&
+    operation.namespace &&
+    getArmProviderNamespace(program, operation.namespace)
+  ) {
+    return getLroMetadata(program, operation) ? patchPolicies.lro : patchPolicies.sync;
   }
-  return actual.size === expected.size;
+
+  const policy = servicePolicies[httpOperation.verb];
+  if (!policy) return undefined;
+  for (let ns = operation.namespace; ns; ns = ns.namespace) {
+    if (getService(program, ns)) return policy;
+  }
+  return undefined;
 }
 
-function isExplicitStatusCode(
-  statusCode: HttpOperationResponse["statusCodes"],
-): statusCode is number | HttpStatusCodeRange {
-  return typeof statusCode === "number" || typeof statusCode === "object";
-}
-
-function isAllowedExplicitStatusCode(
-  statusCode: number | HttpStatusCodeRange,
-  allowed: ReadonlySet<number>,
+function matchesPolicy(
+  responses: readonly HttpOperationResponse[],
+  policy: ResponsePolicy,
 ): boolean {
-  return typeof statusCode === "number"
-    ? allowed.has(statusCode)
-    : statusCode.start === statusCode.end && allowed.has(statusCode.start);
+  const codes = new Set<number>();
+  for (const response of responses) {
+    if (typeof response.statusCodes === "string") continue;
+    const code = getStatusCode(response.statusCodes);
+    if (code === undefined) return false;
+    codes.add(code);
+  }
+  return policy.allowed.some(
+    ({ required, optional = [] }) =>
+      required.every((code) => codes.has(code)) &&
+      [...codes].every((code) => required.includes(code) || optional.includes(code)),
+  );
+}
+
+/** Returns the single status code, or `undefined` for a range that covers several codes. */
+function getStatusCode(statusCode: number | HttpStatusCodeRange): number | undefined {
+  if (typeof statusCode === "number") return statusCode;
+  return statusCode.start === statusCode.end ? statusCode.start : undefined;
 }
 
 function formatStatusCode(statusCode: number | HttpStatusCodeRange): string {
