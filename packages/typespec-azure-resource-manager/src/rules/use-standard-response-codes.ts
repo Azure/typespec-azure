@@ -108,7 +108,7 @@ export const useStandardResponseCodesRule = createRule({
         }
 
         for (const response of responses) {
-          if (typeof response.statusCodes === "string") continue;
+          if (response.statusCodes === "*") continue;
           const code = getStatusCode(response.statusCodes);
           if (code === undefined || !allowedStatusCodes.has(code)) {
             context.reportDiagnostic({
@@ -152,7 +152,7 @@ function matchesPolicy(
 ): boolean {
   const codes = new Set<number>();
   for (const response of responses) {
-    if (typeof response.statusCodes === "string") continue;
+    if (response.statusCodes === "*") continue;
     const code = getStatusCode(response.statusCodes);
     if (code === undefined) return false;
     codes.add(code);
