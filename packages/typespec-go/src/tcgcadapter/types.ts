@@ -105,6 +105,9 @@ export class TypeAdapter {
       ) {
         // skip types without input and output usage
         continue;
+      } else if (enumType.external) {
+        // external types are defined in other modules
+        continue;
       }
       const constType = this.getConstantType(enumType);
       this.getPkg().constants.push(constType);
@@ -115,6 +118,8 @@ export class TypeAdapter {
 
     for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
       if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
+        continue;
+      } else if (isExternalOnly(sdkUnion)) {
         continue;
       }
       const goUnion = this.getUnionStruct(
@@ -153,9 +158,11 @@ export class TypeAdapter {
       ) {
         // use use streaming.MultipartContent from azcore
         continue;
+      } else if (modelType.external) {
+        // external types are defined in other modules
+        continue;
       }
 
-      // TODO: what's the equivalent of x-ms-external?
       const model = this.getModel(modelType);
       if (model.kind === "polymorphicModel" && helpers.isPolymorphicRoot(modelType)) {
         this.getPkg().interfaces.push(model.interface);
@@ -173,7 +180,11 @@ export class TypeAdapter {
     }
 
     for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
-      if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
+      if (
+        sdkUnion.discriminatedOptions &&
+        !this.getSseMetadata(sdkUnion) &&
+        !isExternalOnly(sdkUnion)
+      ) {
         this.getDiscriminatedUnion(sdkUnion);
       }
     }
@@ -297,6 +308,44 @@ export class TypeAdapter {
     return pagedResponses;
   }
 
+  /**
+   * converts tcgc external type info (from @alternateType) to a Go external type.
+   * minVersion is ignored as go mod tidy adds the latest version of any missing module.
+   *
+   * @param eti the tcgc external type info to convert
+   * @param target the target to use for diagnostics
+   * @returns the Go external type
+   */
+  getExternalType(eti: tcgc.ExternalTypeInfo, target?: tsp.DiagnosticTarget): go.ExternalType {
+    const keyName = `external-${eti.identity}`;
+    let externalType = this.types.get(keyName);
+    if (externalType) {
+      return <go.ExternalType>externalType;
+    }
+
+    // identity is the import path followed by the type name (e.g. github.com/contoso/module/pkg.Type)
+    const splitAt = eti.identity.lastIndexOf(".");
+    const importPath = eti.identity.substring(0, splitAt);
+    const typeName = eti.identity.substring(splitAt + 1);
+    if (splitAt < 1 || importPath.endsWith("/") || !/^[A-Za-z_]\w*$/.test(typeName)) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `external type identity ${eti.identity} must be in the format <import path>.<type name>`,
+        target,
+      );
+    } else if (eti.package && eti.package !== importPath) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `external type package ${eti.package} must match the import path ${importPath} of identity ${eti.identity}`,
+        target,
+      );
+    }
+
+    externalType = new go.ExternalType(typeName, importPath);
+    this.types.set(keyName, externalType);
+    return externalType;
+  }
+
   // returns the Go code model type for the specified SDK type.
   // the operation is idempotent, so getting the same type multiple times
   // returns the same instance of the converted type.
@@ -308,6 +357,10 @@ export class TypeAdapter {
     xmlItemsName?: string,
     mapElementsByValue = false,
   ): Exclude<go.WireType, go.Ptr> {
+    if (type.external) {
+      return this.getExternalType(type.external, type.__raw?.node);
+    }
+
     switch (type.kind) {
       case "boolean":
       case "bytes":
@@ -793,6 +846,9 @@ export class TypeAdapter {
       case "polymorphicModel":
       case "unionStruct":
         ptrKey += goType.name;
+        break;
+      case "externalType":
+        ptrKey += `${goType.kind}-${goType.module}.${goType.name}`;
         break;
       case "literal": {
         // enum-value literals hold a ConstantValue object; key by its unique name.
@@ -1830,6 +1886,14 @@ function getUsageFlags(usage: tcgc.UsageFlags): go.UsageFlags {
     flags |= go.UsageFlags.Output;
   }
   return flags;
+}
+
+/** returns true if the type is only referenced by external types (i.e. via @alternateType) */
+function isExternalOnly(type: tcgc.SdkUnionType): boolean {
+  return (
+    (type.usage & tcgc.UsageFlags.External) !== 0 &&
+    (type.usage & (tcgc.UsageFlags.Input | tcgc.UsageFlags.Output)) === 0
+  );
 }
 
 function getPrimitiveType(

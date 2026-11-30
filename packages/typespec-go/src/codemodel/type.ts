@@ -32,6 +32,7 @@ export type WireType =
   | ConstantValue
   | EncodedBytes
   | ETag
+  | ExternalType
   | Interface
   | Literal
   | Map
@@ -134,6 +135,11 @@ export type BytesEncoding = "Std" | "URL";
 /** an azcore.ETag type */
 export interface ETag extends QualifiedType {
   kind: "etag";
+}
+
+/** an externally defined type */
+export interface ExternalType extends QualifiedType {
+  kind: "externalType";
 }
 
 /** a Go interface type used for discriminated types */
@@ -286,6 +292,7 @@ export interface PolymorphicModel extends ModelBase {
 export type PtrType =
   | Constant
   | ETag
+  | ExternalType
   | Literal
   | Model
   | MultipartContent
@@ -361,6 +368,7 @@ export type SliceElementType =
   | Any
   | Constant
   | EncodedBytes
+  | ExternalType
   | Interface
   | Literal<Constant | Scalar | String>
   | Map
@@ -649,7 +657,32 @@ export function getTypeDeclaration(
       return `${byRef}${getQualifiedTypeDecl(type)}`;
     case "sseReader":
       return `*${getQualifiedTypeDecl(type)}[${getTypeDeclaration(type.eventType, scope)}]`;
+    case "externalType":
+      return `${getExternalTypePackageName(type)}.${type.name}`;
   }
+}
+
+/**
+ * returns the package name used to qualify an external type.
+ * the leaf of an import path isn't always a valid package name
+ * (e.g. github.com/paulmach/go.geojson), so external types are
+ * imported with this name as an alias when the two differ.
+ *
+ * @param externalType the external type
+ * @returns the package name for the external type
+ */
+export function getExternalTypePackageName(externalType: ExternalType): string {
+  const segments = externalType.module.split("/");
+  let leaf = segments.pop()!;
+  if (/^v\d+$/.test(leaf) && segments.length > 0) {
+    // skip the major version suffix
+    leaf = segments.pop()!;
+  }
+  return leaf
+    .replace(/^go[.-]/, "")
+    .replace(/[.-]go$/, "")
+    .replace(/\W/g, "")
+    .toLowerCase();
 }
 
 /**
@@ -938,6 +971,13 @@ export class ETag extends QualifiedType implements ETag {
   constructor() {
     super("ETag", "github.com/Azure/azure-sdk-for-go/sdk/azcore");
     this.kind = "etag";
+  }
+}
+
+export class ExternalType extends QualifiedType implements ExternalType {
+  constructor(name: string, module: string) {
+    super(name, module);
+    this.kind = "externalType";
   }
 }
 

@@ -2215,6 +2215,27 @@ export class ClientAdapter {
         respEnv: respEnv,
         respHeaders: pageableRespHeadersMap,
       };
+    } else if (sdkResponseType.kind === "model" && sdkResponseType.external) {
+      if (contentType !== "JSON" && contentType !== "XML") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unexpected content type ${contentType} for external type ${sdkResponseType.external.identity}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      // external types are returned in a named field as embedding them would
+      // promote their methods (e.g. MarshalJSON) onto the response envelope.
+      const externalType = this.ta.getExternalType(
+        sdkResponseType.external,
+        sdkResponseType.__raw?.node,
+      );
+      respEnv.result = new go.MonomorphicResult(
+        externalType.name,
+        contentType,
+        this.ta.getPtrType(externalType),
+      );
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "model") {
       let modelType: go.Model | go.PolymorphicModel | undefined;
       const modelName = helpers.getEffectiveName(sdkResponseType).toUpperCase();

@@ -166,9 +166,16 @@ export type MonomorphicResultType =
 /**
  * the set of monomorphic result types wrapped in a Ptr.
  * models are only monomorphic results when the response body is optional (e.g. a 200 with a model or a 204).
+ * external types are always monomorphic results
  */
 export type MonomorphicResultPtrType =
-  type.Constant | type.Model | type.PolymorphicModel | type.Scalar | type.String | type.Time;
+  | type.Constant
+  | type.ExternalType
+  | type.Model
+  | type.PolymorphicModel
+  | type.Scalar
+  | type.String
+  | type.Time;
 
 /** the set of monomorphic result wire types */
 export type MonomorphicResultWireType =

@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { getBaseFileName } from "@typespec/compiler";
 import * as go from "../../codemodel/index.js";
 import * as helpers from "./helpers.js";
 
@@ -115,6 +116,12 @@ export class ImportManager {
         if (go.getPackageName(type.pkg) !== go.getPackageName(this.pkg)) {
           this.add(buildImportPath(type.pkg));
         }
+        break;
+      case "externalType": {
+        const pkgName = go.getExternalTypePackageName(type);
+        this.add(type.module, pkgName !== getBaseFileName(type.module) ? pkgName : undefined);
+        return;
+      }
     }
 
     // generic fallback for qualified types
