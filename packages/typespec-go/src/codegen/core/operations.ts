@@ -238,6 +238,7 @@ function generateConstructors(
   }
 
   const clientOptions = client.instance.options;
+  const clientManagedAPIVersion = client.instance.clientManagedAPIVersion;
 
   let ctorText = "";
 
@@ -349,20 +350,27 @@ function generateConstructors(
       if (apiVersionParam) {
         let location: string;
         let name: string | undefined;
-        switch (apiVersionParam.kind) {
-          case "headerScalarParam":
-            location = "Header";
-            name = apiVersionParam.headerName;
-            break;
-          case "pathScalarParam":
-          case "uriParam":
-            location = "Path";
-            // name isn't used for the path case
-            break;
-          case "queryScalarParam":
-            location = "QueryParam";
-            name = apiVersionParam.queryParameter;
-            break;
+        if (clientManagedAPIVersion) {
+          // the clients set the API version on each request. azcore's API version
+          // policy is a no-op for APIVersionLocationPath regardless of where the
+          // API version is actually sent, so we use it for all locations.
+          location = "Path";
+        } else {
+          switch (apiVersionParam.kind) {
+            case "headerScalarParam":
+              location = "Header";
+              name = apiVersionParam.headerName;
+              break;
+            case "pathScalarParam":
+            case "uriParam":
+              location = "Path";
+              // name isn't used for the path case
+              break;
+            case "queryScalarParam":
+              location = "QueryParam";
+              name = apiVersionParam.queryParameter;
+              break;
+          }
         }
 
         indent.push(); // level 2 for PipelineOptions fields

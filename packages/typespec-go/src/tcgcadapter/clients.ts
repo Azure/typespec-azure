@@ -35,10 +35,14 @@ export class ClientAdapter {
   // to avoid duplicates when the same parameter group is used in multiple methods
   private readonly parameterGroups: Map<string, go.ParameterGroup>;
 
+  // the instantiable clients whose client hierarchy sets the API version on each request
+  private readonly clientManagedAPIVersions: Set<go.Client>;
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
+    this.clientManagedAPIVersions = new Set<go.Client>();
   }
 
   /**
@@ -347,8 +351,17 @@ export class ClientAdapter {
         }
       }
 
+      // when the clients manage the API version, all clients in the hierarchy
+      // share a single API version field that's initialized by the constructor.
+      const clientManagedAPIVersion = this.getClientManagedAPIVersionParam(sdkClient);
+      if (clientManagedAPIVersion) {
+        this.clientManagedAPIVersions.add(goClient);
+        goClient.parameters.push(this.adaptAPIVersionParameter(goClient, clientManagedAPIVersion));
+      }
+
       if (constructable) {
         goClient.instance = constructable;
+        constructable.clientManagedAPIVersion = clientManagedAPIVersion !== undefined;
 
         // if no authentication type was specified, or the noAuth scheme was
         // explicitly specified, then include the WithNoCredential constructor
@@ -1437,74 +1450,14 @@ export class ClientAdapter {
       | tcgc.SdkQueryParameter,
   ): go.MethodParameter {
     if (opParam.isApiVersionParam) {
-      // we emit the api version param inline as a literal, never as a param.
-      // the ClientOptions.APIVersion setting is used to change the version.
-      let paramType: go.Literal | go.String;
-      let paramStyle: go.ParameterStyle;
-      if (opParam.clientDefaultValue) {
-        const client = method.receiver.type;
-        // check if we already have a ConstantDef for this API version.
-        let versionConst = client.apiVersions.find(
-          (e) => e.literal.literal === opParam.clientDefaultValue,
+      if (opParam.kind !== "header" && opParam.kind !== "path" && opParam.kind !== "query") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unsupported API version param kind ${opParam.kind}`,
+          opParam.__raw?.node,
         );
-        if (!versionConst) {
-          const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
-          versionConst = new go.ConstantDef(
-            `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
-            literalValue,
-          );
-          client.apiVersions.push(versionConst);
-        }
-        paramType = new go.Literal(versionConst, versionConst.name);
-        paramStyle = "literal";
-      } else {
-        paramType = this.ta.getStringType();
-        paramStyle = opParam.optional ? "optional" : "required";
       }
-
-      const paramLoc = opParam.onClient ? "client" : "method";
-      let apiVersionParam:
-        go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
-      switch (opParam.kind) {
-        case "header":
-          apiVersionParam = new go.HeaderScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        case "path":
-          apiVersionParam = new go.PathScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramType.kind === "literal" ? new go.ClientSideDefault(paramType) : paramStyle,
-            paramLoc,
-            "simple",
-          );
-          break;
-        case "query":
-          apiVersionParam = new go.QueryScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        default:
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `unsupported API version param kind ${opParam.kind}`,
-            opParam.__raw?.node,
-          );
-      }
-      apiVersionParam.isApiVersion = true;
-      return apiVersionParam;
+      return this.adaptAPIVersionParameter(method.receiver.type, opParam);
     }
 
     let location: go.ParameterLocation = "method";
@@ -1793,6 +1746,150 @@ export class ClientAdapter {
     }
 
     return adaptedParam;
+  }
+
+  /**
+   * adapts an API version parameter. the ClientOptions.APIVersion setting is used to change the version.
+   * when the azcore API version policy is used, the API version is emitted inline as a literal.
+   * otherwise, it's a client field that's initialized by the constructor.
+   *
+   * @param client the client to which the parameter belongs
+   * @param opParam the API version parameter to adapt
+   * @returns the adapted Go API version parameter
+   */
+  private adaptAPIVersionParameter(
+    client: go.Client,
+    opParam: tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter,
+  ): go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter {
+    let versionConst: go.ConstantDef | undefined;
+    if (opParam.clientDefaultValue) {
+      // check if we already have a ConstantDef for this API version.
+      versionConst = client.apiVersions.find(
+        (e) => e.literal.literal === opParam.clientDefaultValue,
+      );
+      if (!versionConst) {
+        const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
+        versionConst = new go.ConstantDef(
+          `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
+          literalValue,
+        );
+        client.apiVersions.push(versionConst);
+      }
+    }
+
+    let paramType: go.Literal | go.String;
+    let paramStyle: go.ParameterStyle;
+    if (opParam.onClient && this.isClientManagedAPIVersion(client)) {
+      paramType = this.ta.getStringType();
+      paramStyle = versionConst
+        ? new go.ClientSideDefault(new go.Literal(versionConst, versionConst.name))
+        : opParam.optional
+          ? "optional"
+          : "required";
+    } else if (versionConst) {
+      paramType = new go.Literal(versionConst, versionConst.name);
+      paramStyle = opParam.kind === "path" ? new go.ClientSideDefault(paramType) : "literal";
+    } else {
+      paramType = this.ta.getStringType();
+      paramStyle = opParam.optional ? "optional" : "required";
+    }
+
+    const paramLoc = opParam.onClient ? "client" : "method";
+    let apiVersionParam:
+      go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
+    switch (opParam.kind) {
+      case "header":
+        apiVersionParam = new go.HeaderScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+      case "path":
+        apiVersionParam = new go.PathScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+          "simple",
+        );
+        break;
+      case "query":
+        apiVersionParam = new go.QueryScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+    }
+    apiVersionParam.isApiVersion = true;
+    return apiVersionParam;
+  }
+
+  /**
+   * returns true if the client, or any of its parents, sets the API version on each request
+   *
+   * @param client the client to inspect
+   * @returns true if the API version is managed by the client hierarchy
+   */
+  private isClientManagedAPIVersion(client: go.Client): boolean {
+    for (let cur: go.Client | undefined = client; cur; cur = cur.parent) {
+      if (this.clientManagedAPIVersions.has(cur)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * determines if the clients in the hierarchy must set the API version on each request
+   * instead of using the azcore API version policy. this is the case when the API version
+   * is in the path, or when the API versions span multiple query/header params.
+   *
+   * @param sdkClient the instantiable client whose hierarchy to inspect
+   * @returns the first API version param in the hierarchy, or undefined if the policy can be used
+   */
+  private getClientManagedAPIVersionParam(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter | undefined {
+    if (this.ta.codeModel.type === "azure-arm") {
+      // ARM clients always use the policy as arm.NewClient doesn't expose its configuration
+      return undefined;
+    }
+
+    const apiVersionParams = new Array<
+      tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter
+    >();
+    const recursiveCollect = (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void => {
+      for (const sdkMethod of client.methods) {
+        for (const opParam of sdkMethod.operation.parameters) {
+          if (
+            opParam.isApiVersionParam &&
+            opParam.onClient &&
+            (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query")
+          ) {
+            apiVersionParams.push(opParam);
+          }
+        }
+      }
+      for (const child of client.children ?? []) {
+        recursiveCollect(child);
+      }
+    };
+    recursiveCollect(sdkClient);
+
+    const locations = new Set(apiVersionParams.map((p) => `${p.kind}-${p.serializedName}`));
+    if (apiVersionParams.some((p) => p.kind === "path") || locations.size > 1) {
+      return apiVersionParams[0];
+    }
+    return undefined;
   }
 
   /**
