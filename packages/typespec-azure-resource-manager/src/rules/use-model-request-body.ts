@@ -1,7 +1,7 @@
-import { createRule, fileRef, getLocationContext, isVoidType, type Type } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, getLocationContext, isVoidType, type Type } from "@typespec/compiler";
 
-export const useModelRequestBodyRule = createRule({
+export const useModelRequestBodyRule = createHttpRule({
   name: "use-model-request-body",
   docs: fileRef.fromPackageRoot("src/rules/use-model-request-body.md"),
   description: "Request bodies must use plain models.",
@@ -13,8 +13,7 @@ export const useModelRequestBodyRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         const body = httpOperation.parameters.body;
         if (body === undefined || body.bodyKind === "multipart") {
           return;
@@ -29,7 +28,7 @@ export const useModelRequestBodyRule = createRule({
           target:
             body.property && getLocationContext(context.program, body.property).type === "project"
               ? body.property
-              : operation,
+              : httpOperation.operation,
         });
       },
     };
