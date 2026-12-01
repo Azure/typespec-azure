@@ -984,7 +984,7 @@ Customizes the name and member names of the service-level extensible audience en
 from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
 
 ```typespec
-@Azure.ClientGenerator.Core.clientServiceAudience(options: valueof Azure.ClientGenerator.Core.ClientServiceAudienceOptions, scope?: valueof string)
+@Azure.ClientGenerator.Core.clientServiceAudience(options: valueof Azure.ClientGenerator.Core.ClientServiceAudienceOptions, scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)
 ```
 
 ##### Target
@@ -994,10 +994,10 @@ The `@service` namespace decorated with `@azureServiceConfigurations`.
 
 ##### Parameters
 
-| Name    | Type                                                                    | Description                                                                                                                                                       |
-| ------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| options | [valueof `ClientServiceAudienceOptions`](#clientserviceaudienceoptions) | Naming overrides for the audience enum and its members. `options.scope` can also<br />select target language emitters instead of the positional `scope` argument. |
-| scope   | `valueof string`                                                        | Specifies the target language emitters that the decorator applies to. If omitted,<br />the overrides apply to all language emitters by default.                   |
+| Name    | Type                                                                    | Description                                                                                                                                     |
+| ------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| options | [valueof `ClientServiceAudienceOptions`](#clientserviceaudienceoptions) | Naming overrides for the audience enum and its members.                                                                                         |
+| scope   | `valueof Azure.ClientGenerator.Core.DecoratorOptions \| string`         | Specifies the target language emitters that the decorator applies to. If omitted,<br />the overrides apply to all language emitters by default. |
 
 ##### Examples
 

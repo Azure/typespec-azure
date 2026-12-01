@@ -145,31 +145,14 @@ export function getLroOperationIdDecorator(
 }
 
 const clientServiceAudienceNameKey = createStateSymbol("clientServiceAudienceName");
-const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
+export const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
 
 export const $clientServiceAudience: ClientServiceAudienceDecorator = (
   context: DecoratorContext,
   target: Namespace,
-  options: ClientServiceAudienceOptions & DecoratorOptions,
-  scope?: LanguageScopes,
+  options: ClientServiceAudienceOptions,
+  scope?: LanguageScopes | DecoratorOptions,
 ) => {
-  const optionsScope = options.scope;
-  if (
-    optionsScope !== undefined &&
-    scope !== undefined &&
-    !isSemanticallyEqualScope(optionsScope, scope)
-  ) {
-    reportDiagnostic(context.program, {
-      code: "conflicting-scope",
-      format: {
-        decoratorName: "clientServiceAudience",
-        optionsScope,
-        legacyScope: scope,
-      },
-      target: context.decoratorTarget,
-    });
-  }
-  const effectiveScope = optionsScope ?? scope;
   if (options.name !== undefined) {
     setScopedDecoratorData(
       context,
@@ -177,7 +160,7 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
       clientServiceAudienceNameKey,
       target,
       options.name,
-      effectiveScope,
+      scope,
     );
   }
   if (options.members !== undefined) {
@@ -187,7 +170,7 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
       clientServiceAudienceMembersKey,
       target,
       options.members,
-      effectiveScope,
+      scope,
     );
   }
 };
@@ -195,16 +178,19 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
 export function getClientServiceAudienceOptions(
   context: TCGCContext,
   target: Namespace,
+  scope?: string | typeof AllScopes,
 ): ClientServiceAudienceOptions | undefined {
   const name: string | undefined = getScopedDecoratorData(
     context,
     clientServiceAudienceNameKey,
     target,
+    scope,
   );
   const members: Record<string, string> | undefined = getScopedDecoratorData(
     context,
     clientServiceAudienceMembersKey,
     target,
+    scope,
   );
   if (name === undefined && members === undefined) {
     return undefined;

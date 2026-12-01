@@ -49,9 +49,6 @@ model Azure.ClientGenerator.Core.ClientOptions
 Options for customizing the service-level extensible audience enum generated from
 `@azureServiceConfigurations`.
 
-Inherits `scope` from `DecoratorOptions`, so `options.scope` can select which language emitters
-receive the naming overrides.
-
 ```typespec
 model Azure.ClientGenerator.Core.ClientServiceAudienceOptions
 ```

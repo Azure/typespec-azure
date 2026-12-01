@@ -39,9 +39,6 @@ export interface DecoratorOptions {
 /**
  * Options for customizing the service-level extensible audience enum generated from
  * `@azureServiceConfigurations`.
- *
- * Inherits `scope` from `DecoratorOptions`, so `options.scope` can select which language emitters
- * receive the naming overrides.
  */
 export interface ClientServiceAudienceOptions {
   /**
@@ -1282,8 +1279,7 @@ export type ClientLroResultDecorator = (
  * from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
  *
  * @param target The `@service` namespace decorated with `@azureServiceConfigurations`.
- * @param options Naming overrides for the audience enum and its members. `options.scope` can also
- * select target language emitters instead of the positional `scope` argument.
+ * @param options Naming overrides for the audience enum and its members.
  * @param scope Specifies the target language emitters that the decorator applies to. If omitted,
  * the overrides apply to all language emitters by default.
  * @example Override the audience enum name across all languages
@@ -1304,7 +1300,7 @@ export type ClientServiceAudienceDecorator = (
   context: DecoratorContext,
   target: Namespace,
   options: ClientServiceAudienceOptions,
-  scope?: string,
+  scope?: DecoratorOptions | string,
 ) => DecoratorValidatorCallbacks | void;
 
 export type AzureClientGeneratorCoreDecorators = {

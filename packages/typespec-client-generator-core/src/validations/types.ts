@@ -1,16 +1,18 @@
-import type {
-  Enum,
-  EnumMember,
-  Interface,
-  Model,
-  ModelProperty,
-  Namespace,
-  Operation,
-  Program,
-  Scalar,
-  Type,
-  Union,
-  UnionVariant,
+import { getAzureServiceConfigurations } from "@azure-tools/typespec-azure-core";
+import {
+  listServices,
+  type Enum,
+  type EnumMember,
+  type Interface,
+  type Model,
+  type ModelProperty,
+  type Namespace,
+  type Operation,
+  type Program,
+  type Scalar,
+  type Type,
+  type Union,
+  type UnionVariant,
 } from "@typespec/compiler";
 import type {
   AugmentDecoratorStatementNode,
@@ -18,7 +20,12 @@ import type {
 } from "@typespec/compiler/ast";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { DuplicateTracker } from "@typespec/compiler/utils";
-import { getClientNameOverride } from "../decorators.js";
+import { getEligibleServiceAudienceEntries, resolveServiceAudienceMemberName } from "../clients.js";
+import {
+  clientServiceAudienceMembersKey,
+  getClientNameOverride,
+  getClientServiceAudienceOptions,
+} from "../decorators.js";
 import type { TCGCContext } from "../interfaces.js";
 import {
   AllScopes,
@@ -105,6 +112,60 @@ function validateClientNames(tcgcContext: TCGCContext) {
     [...newClients.values()].map((operations) => {
       validateClientNamesCore(tcgcContext, scope, operations);
     });
+  }
+
+  validateServiceAudienceMemberNames(tcgcContext);
+}
+
+function validateServiceAudienceMemberNames(tcgcContext: TCGCContext) {
+  const membersStateMap = tcgcContext.program.stateMap(clientServiceAudienceMembersKey);
+  for (const { type: service } of listServices(tcgcContext.program)) {
+    if (unsafe_Realm.realmForType.has(service)) {
+      continue;
+    }
+    const catalog = getAzureServiceConfigurations(tcgcContext.program, service);
+    if (!catalog) {
+      continue;
+    }
+    const entries = getEligibleServiceAudienceEntries(catalog);
+    if (entries.length < 2) {
+      continue;
+    }
+
+    const scopesToCheck = new Set<string | typeof AllScopes>([AllScopes]);
+    const scopedMembers = membersStateMap.get(service);
+    if (scopedMembers) {
+      for (const languageScope of Object.keys(scopedMembers)) {
+        scopesToCheck.add(languageScope);
+      }
+    }
+
+    for (const scope of scopesToCheck) {
+      const audienceOptions = getClientServiceAudienceOptions(tcgcContext, service, scope);
+      const duplicateTracker = new DuplicateTracker<string, boolean>();
+      for (const { configuration } of entries) {
+        const { name, hasMemberOverride } = resolveServiceAudienceMemberName(
+          configuration.name,
+          audienceOptions?.members,
+        );
+        duplicateTracker.track(name, hasMemberOverride);
+      }
+      for (const [name, duplicates] of duplicateTracker.entries()) {
+        const hasOverride = duplicates.some(Boolean);
+        const decoratorNode = hasOverride
+          ? service.decorators.find((x) => x.definition?.name === "@clientServiceAudience")?.node
+          : undefined;
+        tcgcContext.program.reportDiagnostic(
+          createDuplicateClientNameDiagnostic(
+            name,
+            scope,
+            decoratorNode ?? service,
+            false,
+            decoratorNode ? "default" : "nonDecorator",
+          ),
+        );
+      }
+    }
   }
 }
 

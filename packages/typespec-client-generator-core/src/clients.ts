@@ -341,11 +341,11 @@ function addDefaultClientParameters<
 }
 
 const DEFAULT_SCOPE_SUFFIX = "/.default";
-const WELL_KNOWN_AUDIENCE_MEMBER_NAMES: Record<string, string> = {
-  public: "AzurePublicCloud",
-  government: "AzureGovernment",
-  china: "AzureChina",
-};
+const WELL_KNOWN_AUDIENCE_MEMBER_NAMES = new Map<string, string>([
+  ["public", "AzurePublicCloud"],
+  ["government", "AzureGovernment"],
+  ["china", "AzureChina"],
+]);
 
 function extractSingleDefaultAudience(authentication: Authentication): {
   hasOAuth2: boolean;
@@ -368,8 +368,53 @@ function extractSingleDefaultAudience(authentication: Authentication): {
   if (scopes.size !== 1) return { hasOAuth2: true };
   const [scope] = scopes;
   if (!scope.endsWith(DEFAULT_SCOPE_SUFFIX)) return { hasOAuth2: true };
-  const audience = scope.slice(0, -DEFAULT_SCOPE_SUFFIX.length).replace(/\/+$/, "");
+  const audience = scope.slice(0, -DEFAULT_SCOPE_SUFFIX.length);
   return audience ? { hasOAuth2: true, audience } : { hasOAuth2: true };
+}
+
+export function getEligibleServiceAudienceEntries(catalog: AzureServiceConfigurations): Array<{
+  configuration: AzureServiceConfigurations["configurations"][number];
+  audience: string;
+}> {
+  const entries: Array<{
+    configuration: AzureServiceConfigurations["configurations"][number];
+    audience: string;
+  }> = [];
+  for (const configuration of catalog.configurations) {
+    const extracted = extractSingleDefaultAudience(configuration.authentication);
+    if (!extracted.hasOAuth2) continue;
+    if (!extracted.audience) {
+      return [];
+    }
+    entries.push({ configuration, audience: extracted.audience });
+  }
+  return entries;
+}
+
+export function resolveServiceAudienceMemberName(
+  configurationName: string,
+  memberOverrides?: Record<string, string>,
+): {
+  defaultMemberName: string;
+  name: string;
+  isExactName: boolean;
+  hasMemberOverride: boolean;
+} {
+  const defaultMemberName =
+    WELL_KNOWN_AUDIENCE_MEMBER_NAMES.get(configurationName) ?? configurationName;
+  const rawMemberOverride =
+    memberOverrides && Object.hasOwn(memberOverrides, configurationName)
+      ? memberOverrides[configurationName]
+      : undefined;
+  const normalizedMember =
+    rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
+  const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
+  return {
+    defaultMemberName,
+    name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
+    isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
+    hasMemberOverride,
+  };
 }
 
 function getServiceAudienceEnum(
@@ -380,19 +425,7 @@ function getServiceAudienceEnum(
   if (context.__serviceAudienceEnumCache.has(service)) {
     return context.__serviceAudienceEnumCache.get(service);
   }
-  const entries: Array<{
-    configuration: AzureServiceConfigurations["configurations"][number];
-    audience: string;
-  }> = [];
-  for (const configuration of catalog.configurations) {
-    const extracted = extractSingleDefaultAudience(configuration.authentication);
-    if (!extracted.hasOAuth2) continue;
-    if (!extracted.audience) {
-      context.__serviceAudienceEnumCache.set(service, undefined);
-      return undefined;
-    }
-    entries.push({ configuration, audience: extracted.audience });
-  }
+  const entries = getEligibleServiceAudienceEntries(catalog);
   if (entries.length === 0) {
     context.__serviceAudienceEnumCache.set(service, undefined);
     return undefined;
@@ -426,16 +459,14 @@ function getServiceAudienceEnum(
   };
 
   for (const { configuration, audience } of entries) {
-    const defaultMemberName =
-      WELL_KNOWN_AUDIENCE_MEMBER_NAMES[configuration.name] ?? configuration.name;
-    const rawMemberOverride = audienceOptions?.members?.[configuration.name];
-    const normalizedMember =
-      rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
-    const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
+    const { defaultMemberName, name, isExactName } = resolveServiceAudienceMemberName(
+      configuration.name,
+      audienceOptions?.members,
+    );
     const enumValue: SdkEnumValueType = {
       kind: "enumvalue",
-      name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
-      isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
+      name,
+      isExactName,
       value: audience,
       valueType: stringType,
       enumType: audienceEnum,

@@ -743,7 +743,7 @@ it("synthesizes a shared extensible audience enum with canonical cloud defaults"
     },
     {
       name: "sovereign",
-      value: "https://api.loganalytics.custom",
+      value: "https://api.loganalytics.custom/",
       isExactName: false,
       doc: undefined,
       crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.sovereign",
@@ -842,10 +842,11 @@ it("applies language-scoped @clientServiceAudience name, member, and exact overr
     @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
       members: #{ government: "AzureUsGovernment" },
     }, "java");
-    @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
-      name: "MetricsClientAudience",
-      scope: "csharp",
-    });
+    @@clientServiceAudience(
+      Azure.Monitor.Query.Metrics,
+      #{ name: "MetricsClientAudience" },
+      #{ scope: "csharp" }
+    );
     @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
       name: exact("KnownMonitorMetricsAudience"),
       members: #{ public: exact("AZURE_PUBLIC") },
@@ -919,27 +920,73 @@ it("applies language-scoped @clientServiceAudience name, member, and exact overr
   ]);
 });
 
-it("reports conflicting-scope warning and prefers options.scope on @clientServiceAudience", async () => {
-  const [result, diagnostics] = await AzureCoreTester.compileAndDiagnose(`
+it("preserves custom configuration keys that match Object.prototype property names", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    ${definitions}
+    model ToStringAuth is AadOauth2Auth<["https://tostring.example.com/.default"]>;
+    const PrototypeKeyConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      constructor: #{ endpoint: "https://ctor.example.com", authentication: typeref(GovernmentAuth) },
+      toString: #{ endpoint: "https://tostring.example.com", authentication: typeref(ToStringAuth) },
+    };
+    @service @azureServiceConfigurations(PrototypeKeyConfigurations)
+    namespace Service { @get op read(): void; }
+    @@clientServiceAudience(Service, #{ members: #{ public: "PublicCloud" } });
+  `);
+  const context = await createSdkContextForTester(program);
+  expect(context.diagnostics).toEqual([]);
+  const audience =
+    context.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(audience);
+  expect(
+    audience.values.map(({ name, value, crossLanguageDefinitionId }) => ({
+      name,
+      value,
+      crossLanguageDefinitionId,
+    })),
+  ).toEqual([
+    {
+      name: "PublicCloud",
+      value: "https://api.loganalytics.io",
+      crossLanguageDefinitionId: "Service.ServiceAudience.AzurePublicCloud",
+    },
+    {
+      name: "constructor",
+      value: "https://api.loganalytics.us",
+      crossLanguageDefinitionId: "Service.ServiceAudience.constructor",
+    },
+    {
+      name: "toString",
+      value: "https://tostring.example.com",
+      crossLanguageDefinitionId: "Service.ServiceAudience.toString",
+    },
+  ]);
+});
+
+it("reports duplicate-client-name when resolved audience member names collide", async () => {
+  const [, defaultCollisionDiagnostics] = await AzureCoreTester.compileAndDiagnose(`
+    ${definitions}
+    const CollidingConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      AzurePublicCloud: #{ endpoint: "https://other.example.com", authentication: typeref(GovernmentAuth) },
+    };
+    @service @azureServiceConfigurations(CollidingConfigurations)
+    namespace Service { @get op read(): void; }
+  `);
+  expectDiagnostics(defaultCollisionDiagnostics, {
+    code: "@azure-tools/typespec-client-generator-core/duplicate-client-name",
+    message:
+      'Client name: "AzurePublicCloud" is defined somewhere causing naming conflicts in language scope: "AllScopes"',
+  });
+
+  const [, overrideCollisionDiagnostics] = await AzureCoreTester.compileAndDiagnose(`
     ${definitions}
     @service @azureServiceConfigurations(Configurations)
     namespace Service { @get op read(): void; }
-    @@clientServiceAudience(Service, #{ name: "CustomAudience", scope: "java" }, "csharp");
+    @@clientServiceAudience(Service, #{ members: #{ government: "AzurePublicCloud" } }, "java");
   `);
-  expectDiagnostics(diagnostics, {
-    code: "@azure-tools/typespec-client-generator-core/conflicting-scope",
-    severity: "warning",
+  expectDiagnostics(overrideCollisionDiagnostics, {
+    code: "@azure-tools/typespec-client-generator-core/duplicate-client-name",
+    message: 'Client name: "AzurePublicCloud" is duplicated in language scope: "java"',
   });
-  const javaContext = await createSdkContextForTester(result.program, {
-    emitterName: "@azure-tools/typespec-java",
-  });
-  expect(
-    javaContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience?.name,
-  ).toBe("CustomAudience");
-  const csharpContext = await createSdkContextForTester(result.program, {
-    emitterName: "@azure-tools/typespec-csharp",
-  });
-  expect(
-    csharpContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience?.name,
-  ).toBe("ServiceAudience");
 });
