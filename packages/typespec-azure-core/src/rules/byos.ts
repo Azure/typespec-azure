@@ -1,15 +1,8 @@
-import {
-  type Operation,
-  createRule,
-  fileRef,
-  ignoreDiagnostics,
-  isTemplateInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef, paramMessage } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 
 const binaryContentTypes = new Set(["application/octet-stream", "multipart/form-data"]);
-export const byosRule = createRule({
+export const byosRule = createHttpRule({
   name: "byos",
   docs: fileRef.fromPackageRoot("src/rules/byos.md"),
   description: "Use the BYOS pattern recommended for Azure Services.",
@@ -20,18 +13,13 @@ export const byosRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation: Operation) => {
-        if (isTemplateInstance(operation)) {
-          // Operation template instance are just referenced in `op is`. Main operation will be validated.
-          return;
-        }
-        const httpOperation = ignoreDiagnostics(getHttpOperation(context.program, operation));
+      httpOperation: (httpOperation) => {
         if (httpOperation.parameters.body !== undefined) {
           for (const contentType of httpOperation.parameters.body.contentTypes) {
             if (binaryContentTypes.has(contentType)) {
               context.reportDiagnostic({
                 format: { contentType },
-                target: operation,
+                target: httpOperation.operation,
               });
             }
           }

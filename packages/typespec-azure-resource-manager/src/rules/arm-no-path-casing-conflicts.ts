@@ -1,19 +1,11 @@
-import {
-  createRule,
-  fileRef,
-  getSourceLocation,
-  type Operation,
-  paramMessage,
-  type Program,
-  type SemanticNodeListener,
-} from "@typespec/compiler";
-import { getAllHttpServices } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, getSourceLocation, type Operation, paramMessage } from "@typespec/compiler";
 import { isInternalTypeSpec } from "./utils.js";
 
 /**
  * No two ARM operation paths may differ only by casing.
  */
-export const armNoPathCasingConflictsRule = createRule({
+export const armNoPathCasingConflictsRule = createHttpRule({
   name: "arm-no-path-casing-conflicts",
   docs: fileRef.fromPackageRoot("src/rules/arm-no-path-casing-conflicts.md"),
   severity: "warning",
@@ -22,31 +14,27 @@ export const armNoPathCasingConflictsRule = createRule({
   messages: {
     default: paramMessage`Operation path '${"pathA"}' differs from operation path '${"pathB"}' only by character casing. Each ARM operation path must be unique when compared case-insensitively.`,
   },
-  create(context): SemanticNodeListener {
+  create(context) {
+    // Bucket eligible operations by lowercased path. Path parameter names
+    // are part of the comparison: `/{scope}/...` and `/{resourceUri}/...`
+    // are in different buckets, while `/{scope}/...` and `/{Scope}/...`
+    // share a bucket.
+    const buckets = new Map<string, { path: string; operation: Operation }[]>();
+
     return {
-      root: (program: Program) => {
-        const [services] = getAllHttpServices(program);
-
-        // Bucket eligible operations by lowercased path. Path parameter names
-        // are part of the comparison: `/{scope}/...` and `/{resourceUri}/...`
-        // are in different buckets, while `/{scope}/...` and `/{Scope}/...`
-        // share a bucket.
-        const buckets = new Map<string, { path: string; operation: Operation }[]>();
-        for (const service of services) {
-          for (const op of service.operations) {
-            if (op.operation.namespace && isInternalTypeSpec(program, op.operation.namespace)) {
-              continue;
-            }
-            const key = op.path.toLowerCase();
-            let bucket = buckets.get(key);
-            if (bucket === undefined) {
-              bucket = [];
-              buckets.set(key, bucket);
-            }
-            bucket.push({ path: op.path, operation: op.operation });
-          }
+      httpOperation: (op) => {
+        if (op.operation.namespace && isInternalTypeSpec(context.program, op.operation.namespace)) {
+          return;
         }
-
+        const key = op.path.toLowerCase();
+        let bucket = buckets.get(key);
+        if (bucket === undefined) {
+          bucket = [];
+          buckets.set(key, bucket);
+        }
+        bucket.push({ path: op.path, operation: op.operation });
+      },
+      exit: () => {
         for (const bucket of buckets.values()) {
           if (bucket.length < 2) continue;
 

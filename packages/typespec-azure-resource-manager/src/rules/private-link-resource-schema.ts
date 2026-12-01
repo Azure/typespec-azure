@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   isArrayModelType,
   isNeverType,
@@ -14,7 +13,7 @@ import {
 } from "@typespec/compiler";
 import { createMetadataInfo, Visibility, type HttpStatusCodesEntry } from "@typespec/http";
 import type { ArmResourceOperation } from "../operations.js";
-import { resolveArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
 type SchemaKind = "connection" | "link";
 type Metadata = ReturnType<typeof createMetadataInfo>;
@@ -22,7 +21,7 @@ type Metadata = ReturnType<typeof createMetadataInfo>;
 const connectionPath = /\/privateEndpointConnections(\/\{[^/]+\})*$/;
 const linkCollectionPath = /\/privateLinkResources$/;
 
-export const privateLinkResourceSchemaRule = createRule({
+export const privateLinkResourceSchemaRule = createArmRule({
   name: "private-link-resource-schema",
   docs: fileRef.fromPackageRoot("src/rules/private-link-resource-schema.md"),
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/private-link-resource-schema",
@@ -35,22 +34,20 @@ export const privateLinkResourceSchemaRule = createRule({
   create(context) {
     const program = context.program;
     const metadata = createMetadataInfo(program);
+    const checked = new Set<Operation>();
 
     return {
-      exit() {
-        const checked = new Set<Operation>();
-        for (const resource of resolveArmResources(program).resources ?? []) {
-          const operations = [
-            ...Object.values(resource.operations.lifecycle).flatMap((items) => items ?? []),
-            ...resource.operations.lists,
-            ...resource.operations.actions,
-            ...(resource.associatedOperations ?? []),
-          ];
-          for (const operation of operations) {
-            if (checked.has(operation.operation)) continue;
-            checked.add(operation.operation);
-            checkOperation(operation);
-          }
+      resolvedArmResource(resource) {
+        const operations = [
+          ...Object.values(resource.operations.lifecycle).flatMap((items) => items ?? []),
+          ...resource.operations.lists,
+          ...resource.operations.actions,
+          ...(resource.associatedOperations ?? []),
+        ];
+        for (const operation of operations) {
+          if (checked.has(operation.operation)) continue;
+          checked.add(operation.operation);
+          checkOperation(operation);
         }
       },
     };

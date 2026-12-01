@@ -1,8 +1,8 @@
-import { type Operation, createRule, fileRef, ignoreDiagnostics } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 import { isAzureSubNamespace, isExcludedCoreType } from "./utils.js";
 
-export const noErrorStatusCodesRule = createRule({
+export const noErrorStatusCodesRule = createHttpRule({
   name: "no-error-status-codes",
   docs: fileRef.fromPackageRoot("src/rules/no-error-status-codes.md"),
   description: "Recommend using the error response defined by Azure REST API guidelines.",
@@ -14,11 +14,11 @@ export const noErrorStatusCodesRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation: Operation) => {
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
         if (isExcludedCoreType(context.program, operation)) return;
         if (!isAzureSubNamespace(context.program, operation.namespace)) return;
 
-        const httpOperation = ignoreDiagnostics(getHttpOperation(context.program, operation));
         if (httpOperation.responses !== undefined) {
           for (const response of httpOperation.responses) {
             const statusCode = response.statusCodes;

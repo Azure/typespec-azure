@@ -1,22 +1,19 @@
-import { getLroMetadata } from "@azure-tools/typespec-azure-core";
+import { createHttpRule, getLroMetadata } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getService,
-  isTemplateDeclarationOrInstance,
   paramMessage,
   type Operation,
   type Program,
 } from "@typespec/compiler";
-import {
-  getHttpOperation,
-  type HttpOperation,
-  type HttpOperationResponse,
-  type HttpStatusCodeRange,
+import type {
+  HttpOperation,
+  HttpOperationResponse,
+  HttpService,
+  HttpStatusCodeRange,
 } from "@typespec/http";
 import { getArmProviderNamespace } from "../namespace.js";
 import { matchesStatusCode } from "./http-response-utils.js";
-import { isTemplatedInterfaceOperation } from "./utils.js";
 
 interface ResponsePolicy {
   readonly messageId: "get" | "syncPatch" | "lroPatch";
@@ -56,7 +53,7 @@ const patchPolicies: Record<"sync" | "lro", ResponsePolicy> = {
 
 const allowedStatusCodes = new Set([200, 201, 202, 204]);
 
-export const useStandardResponseCodesRule = createRule({
+export const useStandardResponseCodesRule = createHttpRule({
   name: "use-standard-response-codes",
   docs: fileRef.fromPackageRoot("src/rules/use-standard-response-codes.md"),
   description:
@@ -75,17 +72,9 @@ export const useStandardResponseCodesRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
-        const { responses } = httpOperation;
-        const policy = getResponsePolicy(context.program, operation, httpOperation);
+      httpOperation: (httpOperation, service) => {
+        const { operation, responses } = httpOperation;
+        const policy = getResponsePolicy(context.program, operation, httpOperation, service);
         if (policy) {
           if (!matchesPolicy(responses, policy)) {
             context.reportDiagnostic({
@@ -129,6 +118,7 @@ function getResponsePolicy(
   program: Program,
   operation: Operation,
   httpOperation: HttpOperation,
+  service: HttpService,
 ): ResponsePolicy | undefined {
   if (
     httpOperation.verb === "patch" &&
@@ -138,14 +128,8 @@ function getResponsePolicy(
     return getLroMetadata(program, operation) ? patchPolicies.lro : patchPolicies.sync;
   }
 
-  const policy = servicePolicies[httpOperation.verb];
-  if (!policy) return undefined;
-  for (let ns = operation.namespace; ns; ns = ns.namespace) {
-    if (getService(program, ns)) return policy;
-  }
-  return undefined;
+  return getService(program, service.namespace) ? servicePolicies[httpOperation.verb] : undefined;
 }
-
 function matchesPolicy(
   responses: readonly HttpOperationResponse[],
   policy: ResponsePolicy,
