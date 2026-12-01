@@ -219,7 +219,7 @@ it("accepts a tracked resource path at resource-group scope", async () => {
     .toBeValid();
 });
 
-describe.each(["get", "put"])("PathForTrackedResourceTypes: singleton %s paths", (verb) => {
+describe.each(["get", "put"])("singleton %s paths", (verb) => {
   describe.each([
     { scope: "ResourceGroup", valid: true },
     { scope: "Subscription", valid: false },
@@ -342,7 +342,7 @@ it("rejects an undeclared fixed name on a resolved singleton resource", async ()
     ]);
 });
 
-it("checks a proxy resource with location using the Swagger heuristic", async () => {
+it("checks resource-group scope for a proxy resource with location", async () => {
   await tester
     .expect(
       service(`
