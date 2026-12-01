@@ -174,6 +174,17 @@ describe("expect all rules to be defined", () => {
     );
   });
 
+  it("keeps shared ARM standard-error response guidance opt-in", () => {
+    const name = "missing-error-response";
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(
+      $linter.ruleSets?.["resource-manager"].enable?.[
+        `@azure-tools/typespec-azure-resource-manager/${name}`
+      ],
+      false,
+    );
+  });
+
   it.each(["no-query-in-post", "use-model-request-body"])(
     "enables rolled-out ARM rule %s by default",
     (name) => {
@@ -218,6 +229,14 @@ describe("expect all rules to be defined", () => {
       (candidate) => candidate.name === "private-endpoint-apis-missing",
     );
     ok(rule);
+  });
+
+  it("keeps private link schema guidance opt-in", () => {
+    const name = "private-link-resource-schema";
+    const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
   });
 
   it("keeps missing error decorators in ARM all but out of the recommended preset", () => {
