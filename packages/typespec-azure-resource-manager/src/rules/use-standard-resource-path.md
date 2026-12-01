@@ -6,6 +6,10 @@ Resource type and nested-path requirements apply to GET, PUT, PATCH, and DELETE 
 
 - **Area:** API, SDK
 
+Nonstandard resource paths can make ARM requests target inconsistent resource
+identities or scopes, while provider namespace mismatches can make endpoints
+inconsistent with the declared service namespace.
+
 ## ❌ Incorrect
 
 ### Resource type and provider namespace
@@ -36,7 +40,10 @@ namespace Microsoft.Contoso {
 
 ### Tracked resource scope
 
-A tracked resource cannot use a subscription-only path:
+The tracked-resource check uses a top-level `location` property in a PUT body or
+the first successful GET response as its indicator. A proxy resource or plain
+DTO with that property can also be checked. Such a path must use subscription
+and resource-group scope:
 
 ```tsp
 @armProviderNamespace
@@ -90,3 +97,20 @@ namespace Microsoft.Contoso {
 ## Provider namespaces
 
 Use PascalCase for provider namespaces in paths. The final provider namespace must match the service's ARM provider namespace. If needed, declare it with `@armProviderNamespace("Microsoft.Contoso")`.
+
+## Suppression
+
+Prefer correcting the path. Suppress only an existing API path that cannot
+change without breaking compatibility and has an approved exception. Place the
+directive before the affected operation:
+
+```tsp
+#suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Preserved for compatibility with the approved published ARM route."
+@route("/providers/Microsoft.Contoso/widgets")
+@get
+op read(): void;
+```
+
+## LintDiff Equivalent
+
+This rule combines [PathContainsResourceType](https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-contains-resource-type.md), [PathForNestedResource](https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-for-nested-resource.md), [PathForTrackedResourceTypes](https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-for-tracked-resource-types.md), [PathResourceProviderNamePascalCase](https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-resource-provider-name-pascal-case.md), and [PathResourceProviderMatchNamespace](https://github.com/Azure/azure-openapi-validator/blob/main/docs/path-resource-provider-match-namespace.md).
