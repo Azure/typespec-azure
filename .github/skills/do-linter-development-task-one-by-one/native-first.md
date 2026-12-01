@@ -150,6 +150,10 @@ consumer locally.
 
 ## Execute one implementation, with two review checkpoints
 
+Apply the queue's [development and review acceptance](SKILL.md#development-and-review-acceptance)
+gate at both checkpoints, including their local reviews and review-driven updates.
+Review the complete current diff, not only production logic.
+
 1. **Classify and discover.** Run the native
    [contract](../shared/native-migration-contract.md) and select Azure Core,
    Resource Manager or TCGC from native policy ownership. Create a member matrix:

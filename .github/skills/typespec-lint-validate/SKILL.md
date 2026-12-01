@@ -84,6 +84,9 @@ Record the destination or justified removal before deleting a case.
   or `standard ARM operations`. Remove top-level wrappers and group-name prefixes
   that merely repeat the filename or rule name. Preserve meaningful scoped
   setup and isolation when flattening or moving cases; do not ban `describe`.
+- Compare cases across groups, not just within each group. Different fixture
+  setup or group names do not justify repeating the same rule-owned decision.
+  Retain cases that protect distinct behavior, targets or regressions.
 
 These conventions follow the [single-suite feedback on #5556](https://github.com/Azure/typespec-azure/pull/5556#discussion_r4294665647),
 the [isolation-suite feedback on #5665](https://github.com/Azure/typespec-azure/pull/5665#discussion_r4294741752),
@@ -130,7 +133,7 @@ and the [scenario-group feedback on #5673](https://github.com/Azure/typespec-azu
 
 Keep native rule unit tests focused on the rule's predicate, supported target
 kinds, and diagnostic contract. Do not re-test behavior owned by the compiler,
-linter framework, or shared test harness in every rule suite.
+linter framework, HTTP library, or shared test harness in every rule suite.
 
 - Do not add native rule unit tests solely to prove imported-library exclusion, suppression or
   rule enablement, alias/source identity, traversal of nested namespaces,
@@ -141,6 +144,11 @@ linter framework, or shared test harness in every rule suite.
   recursive traversal, name resolution, or diagnostic deduplication. Identify
   the rule-owned branch or regression the case proves; a framework guarantee
   mentioned in the contract is not sufficient justification.
+- Apply the same boundary to `getHttpOperation`, body resolution and HTTP
+  metadata. Header, status-code or envelope variations need a distinct decision
+  made by the rule; confirming that a library helper identifies the payload or
+  excludes a header is not rule coverage by itself. Keep concrete interactions
+  where the rule consumes that metadata incorrectly or makes its own decision.
 - Prefer minimal compliant and violating snippets for each meaningful predicate
   branch and supported target kind. Assert rule-owned messages, counts, and
   authored locations without asserting compiler object identity or traversal
