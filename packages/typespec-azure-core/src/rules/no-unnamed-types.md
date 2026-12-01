@@ -1,8 +1,6 @@
 Azure services should not define anonymous models, union expressions, enum expressions, or scalar expressions inline. Instead, types must be defined as named declarations.
 
-Model response payloads must have a concrete model declaration or, for generic model instances, an explicit `@friendlyName`. A template declaration's name alone does not name its concrete instances. An alias does not introduce a model declaration, although an alias to an already named payload remains valid.
-
-Named generic response models declared by `@azure-tools/typespec-azure-core` or `@azure-tools/typespec-azure-resource-manager` are also accepted. These libraries provide reusable standard response models, including operation-status payloads. This exception is based on the declaring package recorded by the compiler, not the model's namespace or display name. Project-authored generic models, including models derived from standard models or placed in an Azure namespace, still require a concrete declaration or explicit nonempty `@friendlyName`.
+Model response payloads must have a named model declaration. Accepted generic response templates are listed under [Exceptions](#exceptions).
 
 ## Impact
 
@@ -55,20 +53,18 @@ op send is Send<{
 
 #### Response bodies
 
-The rule also checks anonymous implicit model response bodies, such as `@get op read(): { value: string };`. Generic payloads without a friendly name, including `Record<string>`, are checked in both implicit and explicit response bodies.
+Anonymous operation response bodies, such as `@get op read(): { value: string };`, are also discouraged.
 
-Adding a payload property outside a named model creates an anonymous response shape. These excerpts assume an ARM provider context with `Widget` already declared and the HTTP and ARM namespaces in scope:
+Define a named model for the response payload instead of an inline model. These excerpts assume an ARM provider context with `Widget` already declared and the HTTP and ARM namespaces in scope:
 
 ```tsp
 @armResourceOperations
 interface Widgets {
   get is ArmResourceRead<
     Widget,
-    Response = {
-      @statusCode status: 200;
-      ...Widget;
+    Response = ArmResponse<{
       etag: string;
-    }
+    }>
   >;
 }
 ```
@@ -136,13 +132,7 @@ model WidgetResponse extends Widget {
 
 @armResourceOperations
 interface Widgets {
-  get is ArmResourceRead<
-    Widget,
-    Response = {
-      @statusCode status: 200;
-      ...WidgetResponse;
-    }
-  >;
+  get is ArmResourceRead<Widget, Response = ArmResponse<WidgetResponse>>;
 }
 ```
 
@@ -157,7 +147,7 @@ interface Widgets {
 }
 ```
 
-Generic payloads with an explicit, nonempty `@friendlyName` are also accepted. This includes standard Core `Page<Widget>` and ARM `ResourceListResult<Widget>` payloads. HTTP envelopes such as `ArmResponse<Widget>` are checked through their actual payload (`Widget`), not through the envelope's template name.
+Use standard response templates such as `ArmResponse<Widget>` with a named payload.
 
 :::note
 Enums are also discouraged, see [no-enum rule](./no-enum.md) for more details.
@@ -171,12 +161,13 @@ The following patterns are **not** flagged:
 - Status code unions (e.g. `@statusCode _: 200 | 400`)
 - Content-type header unions (e.g. `@header contentType: "application/json" | "text/plain"`)
 - HTTP response metadata and envelopes themselves; their actual payloads are still checked
-- Named generic response models declared by the Azure Core and Azure Resource Manager libraries; aliases to those models remain accepted
+- Generic response models with a nonempty `@friendlyName`, such as Core `Page<Widget>` and ARM `ResourceListResult<Widget>`
+- Standard generic response models provided by Azure Core and Azure Resource Manager, including operation-status models
 - Anonymous models used as template arguments outside actual request or response bodies, such as OAuth2 flow configuration
 - Library declarations themselves; project operations using library response templates are still checked
 - Unions where all non-null variants are scalars (e.g. `string | int32`)
 
-The template-argument exception does not apply to nonempty anonymous models used as the actual request body through `@body` or `@bodyRoot`, including ARM action templates. This includes unnamed models composed with intersections or model spreads; define a named model for the composed request body. The new response naming requirements do not change the existing request-body or nested-property policy for generic model instances.
+For request bodies passed through `@body` or `@bodyRoot`, including ARM action templates, define a named model instead of a nonempty anonymous model. Generic request-body and property types do not require a separate named declaration.
 
 ## Suppression
 
@@ -186,8 +177,8 @@ Suppress only when required to match an existing API; otherwise define the type 
 
 The request-body check partially covers
 [AvoidAnonymousParameter](https://github.com/Azure/azure-openapi-validator/blob/main/docs/anonymous-body-parameter.md).
-This request-body check uses native TypeSpec names, not emitted schema names. Generic dictionaries such as `Record<string>` remain valid in request bodies, even when an emitter inlines their schemas and the Swagger validator reports them.
+Generic dictionaries such as `Record<string>` remain valid in request bodies.
 
 The response check partially covers
 [AvoidAnonymousTypes](https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-anonymous-types.md).
-It checks native payload declarations and explicit generic friendly names, not emitted Swagger schemas. Direct response dictionaries without a concrete declaration or friendly name are reported. Nested dictionaries and dictionary-valued properties are not newly checked; concrete named models and friendly-named generic instances can still differ from the Swagger validator's structural checks. Swagger schema overrides are not inspected.
+For response dictionaries, use a named model such as `model Settings is Record<string>;`, not an alias to `Record<string>`. This response check does not apply to dictionary-valued properties inside other models. TypeSpec naming checks can differ from Swagger schema checks; Swagger schema overrides are not inspected.
