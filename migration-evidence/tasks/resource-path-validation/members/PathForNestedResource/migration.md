@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-The Swagger linter [PathForNestedResource](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/arm-path-validation.ts#L58-L72) maps to `@azure-tools/typespec-azure-resource-manager/resource-path-validation`.
+The Swagger linter [PathForNestedResource](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/arm-path-validation.ts#L58-L72) maps to `@azure-tools/typespec-azure-resource-manager/use-standard-resource-path` (previously `resource-path-validation`).
 
 The TypeSpec rule identifies a nested ARM resource from its resolved `resource.parent` relationship. It validates that the child path ends with the child resource type and name; parent parameter names do not need to match textually.
 

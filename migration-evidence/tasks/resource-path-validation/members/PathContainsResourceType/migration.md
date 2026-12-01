@@ -2,7 +2,7 @@
 
 ## 1. Scope
 
-The Swagger linter [PathContainsResourceType](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/arm-path-validation.ts#L48-L55) maps to the TypeSpec linter `@azure-tools/typespec-azure-resource-manager/resource-path-validation`.
+The Swagger linter [PathContainsResourceType](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/arm-path-validation.ts#L48-L55) maps to the TypeSpec linter `@azure-tools/typespec-azure-resource-manager/use-standard-resource-path` (previously `resource-path-validation`).
 
 ## 2. Coverage
 
