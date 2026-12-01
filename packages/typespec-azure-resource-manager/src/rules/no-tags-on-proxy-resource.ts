@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   paramMessage,
   type CodeFix,
@@ -10,10 +9,10 @@ import {
 import { SyntaxKind } from "@typespec/compiler/ast";
 
 import { createDeletePropertyCodeFix } from "../codefixes/delete-property.js";
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { walkJsonProperties } from "./model-utils.js";
 
-export const noTagsOnProxyResourceRule = createRule({
+export const noTagsOnProxyResourceRule = createArmRule({
   name: "no-tags-on-proxy-resource",
   docs: fileRef.fromPackageRoot("src/rules/no-tags-on-proxy-resource.md"),
   description:
@@ -25,27 +24,25 @@ export const noTagsOnProxyResourceRule = createRule({
   },
   create(context) {
     return {
-      root: () => {
-        for (const armResource of getArmResources(context.program)) {
-          if (armResource.kind === "Tracked") {
-            continue;
-          }
+      armResource: (armResource) => {
+        if (armResource.kind === "Tracked") {
+          return;
+        }
 
-          const resourceTags = getPropertyInHierarchy(
-            context.program,
-            armResource.typespecType,
-            "tags",
-          );
-          if (resourceTags) {
-            const codefix = createRemoveTagsCodeFix(armResource.typespecType, resourceTags);
-            context.reportDiagnostic({
-              target: resourceTags,
-              codefixes: codefix ? [codefix] : undefined,
-              format: {
-                resourceName: armResource.name,
-              },
-            });
-          }
+        const resourceTags = getPropertyInHierarchy(
+          context.program,
+          armResource.typespecType,
+          "tags",
+        );
+        if (resourceTags) {
+          const codefix = createRemoveTagsCodeFix(armResource.typespecType, resourceTags);
+          context.reportDiagnostic({
+            target: resourceTags,
+            codefixes: codefix ? [codefix] : undefined,
+            format: {
+              resourceName: armResource.name,
+            },
+          });
         }
       },
     };

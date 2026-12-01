@@ -1,14 +1,7 @@
-import {
-  createRule,
-  fileRef,
-  isTemplateInstance,
-  isVoidType,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { fileRef, isVoidType, paramMessage } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 
-export const noRequestBodyRule = createRule({
+export const noRequestBodyRule = createHttpRule({
   name: "no-request-body",
   docs: fileRef.fromPackageRoot("src/rules/no-request-body.md"),
   description: "GET and DELETE operations must not have a request body.",
@@ -19,12 +12,7 @@ export const noRequestBodyRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (isTemplateInstance(operation) || isTemplatedInterfaceOperation(operation)) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         const body = httpOperation.parameters.body;
         if (
           (httpOperation.verb !== "get" && httpOperation.verb !== "delete") ||
@@ -35,7 +23,7 @@ export const noRequestBodyRule = createRule({
         }
 
         context.reportDiagnostic({
-          target: operation,
+          target: httpOperation.operation,
           format: { verb: httpOperation.verb.toUpperCase() },
         });
       },

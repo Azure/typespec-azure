@@ -1,19 +1,13 @@
-import { getLroMetadata } from "@azure-tools/typespec-azure-core";
-import {
-  createRule,
-  fileRef,
-  isTemplateDeclaration,
-  isTemplateDeclarationOrInstance,
-  listServices,
-} from "@typespec/compiler";
-import { getHttpOperation, type HttpOperationResponse } from "@typespec/http";
+import { createHttpRule, getLroMetadata } from "@azure-tools/typespec-azure-core";
+import { fileRef, getService } from "@typespec/compiler";
+import type { HttpOperationResponse } from "@typespec/http";
 import { isArmCollectionAction } from "../operations.js";
 
 const pollingStatusCodes = new Set([200, 201, 202, 204]);
 const pollingHeaders = new Set(["location", "azure-asyncoperation"]);
 const pollingVerbs = new Set(["put", "patch", "post", "delete"]);
 
-export const lroMissingPollingMetadataRule = createRule({
+export const lroMissingPollingMetadataRule = createHttpRule({
   name: "lro-missing-polling-metadata",
   docs: fileRef.fromPackageRoot("src/rules/lro-missing-polling-metadata.md"),
   description:
@@ -25,31 +19,13 @@ export const lroMissingPollingMetadataRule = createRule({
       "ARM operations indicating asynchronous processing must have native polling metadata. Use an asynchronous ARM template or preserve supported semantic LRO headers.",
   },
   create(context) {
-    const serviceNamespaces = new Set(listServices(context.program).map((service) => service.type));
     return {
-      operation(operation) {
-        const container = operation.interface ?? operation.namespace;
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          !container ||
-          container.operations.get(operation.name) !== operation ||
-          (operation.interface &&
-            (isTemplateDeclaration(operation.interface) ||
-              operation.interface.namespace?.interfaces.get(operation.interface.name) !==
-                operation.interface))
-        ) {
+      httpOperation(httpOperation, service) {
+        if (!getService(context.program, service.namespace)) {
           return;
         }
 
-        let namespace = operation.namespace;
-        while (namespace && !serviceNamespaces.has(namespace)) {
-          namespace = namespace.namespace;
-        }
-        if (!namespace) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+        const operation = httpOperation.operation;
         const requiresAcceptedMetadata =
           httpOperation.verb === "patch" ||
           (httpOperation.verb === "post" && isArmCollectionAction(context.program, operation));

@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   getDiscriminator,
   getEffectiveModelType,
@@ -19,11 +18,12 @@ import { createMetadataInfo, resolveRequestVisibility, type HttpOperation } from
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmResourceOperation } from "../operations.js";
 import { isAzureResource } from "../private.decorators.js";
-import { getCustomResourceOptions, resolveArmResources } from "../resource.js";
+import { getCustomResourceOptions } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { containsStatusCode } from "./http-response-utils.js";
 import { isInternalTypeSpec } from "./utils.js";
 
-export const armResourceOperationsRule = createRule({
+export const armResourceOperationsRule = createArmRule({
   name: "arm-resource-operation-response",
   docs: fileRef.fromPackageRoot("src/rules/arm-resource-operation-response.md"),
   severity: "warning",
@@ -39,10 +39,8 @@ export const armResourceOperationsRule = createRule({
   create(context) {
     const metadata = createMetadataInfo(context.program);
     return {
-      exitNamespace(namespace) {
-        if (namespace !== context.program.getGlobalNamespaceType()) return;
+      armProvider(provider) {
         const program = context.program;
-        const provider = resolveArmResources(program);
         const resources = provider.resources ?? [];
         const responseFailures = new Set<Operation>();
         const checkedRequests = new Map<Operation, Set<Model>>();
