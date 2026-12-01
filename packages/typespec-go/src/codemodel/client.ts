@@ -78,8 +78,9 @@ export interface Constructable {
 
   /**
    * indicates that the clients manage setting the API version, effectively disabling
-   * the azcore API version policy. this is the case when the API version is in the path
-   * or the API versions within the client hierarchy span multiple locations.
+   * the azcore API version policy. this is the case when the API version is in the path,
+   * the API versions within the client hierarchy span multiple locations, or some
+   * operations within the client hierarchy don't have an API version.
    */
   clientManagedAPIVersion: boolean;
 }
