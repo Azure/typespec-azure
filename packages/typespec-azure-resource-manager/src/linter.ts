@@ -48,9 +48,9 @@ import { operationsInterfaceMissingRule } from "./rules/operations-interface-mis
 import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.js";
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
+import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
-import { resourcePropertiesValidationRule } from "./rules/resource-properties-validation.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
@@ -118,7 +118,7 @@ const rules = [
   patchOperationsRule,
   privateEndpointApisMissingRule,
   resourceNameRule,
-  resourcePropertiesValidationRule,
+  resourceEnvelopeSchemaRule,
   resourceMissingReadRule,
   retryAfterRule,
   unsupportedTypeRule,

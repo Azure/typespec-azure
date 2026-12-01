@@ -15,12 +15,12 @@ import { getSingleNonNullMember, walkJsonProperties } from "./model-utils.js";
 
 const requiredProperties = ["name", "id", "type"] as const;
 
-export const resourcePropertiesValidationRule = createRule({
-  name: "resource-properties-validation",
-  docs: fileRef.fromPackageRoot("src/rules/resource-properties-validation.md"),
+export const resourceEnvelopeSchemaRule = createRule({
+  name: "resource-envelope-schema",
+  docs: fileRef.fromPackageRoot("src/rules/resource-envelope-schema.md"),
   severity: "warning",
-  description: "Validate required ARM resource properties and tags.",
-  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-properties-validation",
+  description: "Validate identity properties and tags in the ARM resource envelope.",
+  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-envelope-schema",
   messages: {
     requiredProperties: paramMessage`ARM resource '${"resourceName"}' must define read-only 'name', 'id', and 'type' properties.`,
     tags: "The resource 'tags' property must be a record with string values.",

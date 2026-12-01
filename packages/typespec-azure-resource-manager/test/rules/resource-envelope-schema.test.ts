@@ -6,7 +6,7 @@ import {
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
 
-import { resourcePropertiesValidationRule } from "../../src/rules/resource-properties-validation.js";
+import { resourceEnvelopeSchemaRule } from "../../src/rules/resource-envelope-schema.js";
 
 let runner: TesterInstance;
 let tester: LinterRuleTester;
@@ -15,7 +15,7 @@ beforeEach(async () => {
   runner = await Tester.createInstance();
   tester = createLinterRuleTester(
     runner,
-    resourcePropertiesValidationRule,
+    resourceEnvelopeSchemaRule,
     "@azure-tools/typespec-azure-resource-manager",
   );
 });
@@ -80,12 +80,12 @@ describe("resource identity properties", () => {
       )
       .toEmitDiagnostics([
         {
-          code: "@azure-tools/typespec-azure-resource-manager/resource-properties-validation",
+          code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
           message:
             "ARM resource 'WritableResource' must define read-only 'name', 'id', and 'type' properties.",
         },
         {
-          code: "@azure-tools/typespec-azure-resource-manager/resource-properties-validation",
+          code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
           message:
             "ARM resource 'RenamedResource' must define read-only 'name', 'id', and 'type' properties.",
         },
@@ -126,7 +126,7 @@ describe("resource tags", () => {
 
   it("reports tags that are not string-valued records", async () => {
     const diagnostic = {
-      code: "@azure-tools/typespec-azure-resource-manager/resource-properties-validation",
+      code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
       message: "The resource 'tags' property must be a record with string values.",
     };
 

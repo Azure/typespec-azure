@@ -1,4 +1,4 @@
-ARM resource models must define read-only `name`, `id`, and `type` properties. When a resource defines `tags`, its values must be strings.
+The ARM resource envelope must contain read-only `name`, `id`, and `type` properties. If the envelope includes `tags`, its values must be strings.
 
 ## Impact
 
