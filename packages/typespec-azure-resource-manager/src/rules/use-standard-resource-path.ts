@@ -204,23 +204,13 @@ export const useStandardResourcePathRule = createRule({
           );
     }
 
-    function checkResourceTypeAndNestedPath(
-      target: Operation | Interface,
-      path: string,
-      verb: string,
-      serviceNamespace: string,
-    ) {
-      if (
-        !resourceCrudVerbs.has(verb) ||
-        !markPathSeen(checkedResourcePaths, serviceNamespace, path)
-      ) {
-        return;
-      }
-
+    function checkResourceTypePath(target: Operation | Interface, path: string) {
       if (!resourceTypePattern.test(path)) {
         context.reportDiagnostic({ target, messageId: "resourceType" });
       }
+    }
 
+    function checkNestedResourcePath(target: Operation | Interface, path: string) {
       if (isInvalidNestedPath(path)) {
         context.reportDiagnostic({ target, messageId: "nested" });
       }
@@ -272,7 +262,13 @@ export const useStandardResourcePathRule = createRule({
           : target;
 
         checkProviderPath(diagnosticTarget, namespace, path, serviceNamespace);
-        checkResourceTypeAndNestedPath(diagnosticTarget, path, verb, serviceNamespace);
+        if (
+          resourceCrudVerbs.has(verb) &&
+          markPathSeen(checkedResourcePaths, serviceNamespace, path)
+        ) {
+          checkResourceTypePath(diagnosticTarget, path);
+          checkNestedResourcePath(diagnosticTarget, path);
+        }
         checkTrackedResourcePath(diagnosticTarget, httpOperation, serviceNamespace);
       },
     };
