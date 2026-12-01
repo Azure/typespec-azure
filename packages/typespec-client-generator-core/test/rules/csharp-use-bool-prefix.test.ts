@@ -58,16 +58,23 @@ it.each(["statusEnabled", "islandEnabled", "activeConnections"])(
   },
 );
 
-it.each(["enabled", "island", "hashtable", "cannot", "is", "Is", "statusEnabled"])(
-  "provides naming guidance for invalid property %s",
-  async (name) => {
-    await tester.expect(`model Widget { \`${name}\`: boolean; }`).toEmitDiagnostics({
-      code: ruleCode,
-      severity: "warning",
-      message: `Boolean property or parameter '${name}' should start with a verb followed by another word. Choose a prefix appropriate to its meaning, such as 'Is', 'Has', 'Can', or 'Should'. Use a C#-scoped @clientName override to rename it for C#.`,
-    });
-  },
-);
+it.each([
+  "enabled",
+  "force",
+  "stream",
+  "island",
+  "hashtable",
+  "cannot",
+  "is",
+  "Is",
+  "statusEnabled",
+])("provides naming guidance for invalid property %s", async (name) => {
+  await tester.expect(`model Widget { \`${name}\`: boolean; }`).toEmitDiagnostics({
+    code: ruleCode,
+    severity: "warning",
+    message: `Boolean property or parameter '${name}' should start with a verb followed by another word. Choose a prefix appropriate to its meaning, such as 'Is', 'Has', 'Can', or 'Should'. Use a C#-scoped @clientName override to rename it for C#.`,
+  });
+});
 
 it.each(["boolean", "boolean | null", "true", "false", "true | false", "Flag", "NullableFlag"])(
   "checks bool-like type %s",
@@ -96,6 +103,27 @@ describe("affirmative names", () => {
     "IsNotDisabled",
     "notEnabled",
     "is_not_enabled",
+    "noInternetAdvertise",
+    "neverRetry",
+    "ARE_NOT_ENABLED",
+    "wasNotEnabled",
+    "wereNotEnabled",
+    "beNotEnabled",
+    "beenNotEnabled",
+    "beingNotEnabled",
+    "haveNoChildren",
+    "hadNoChildren",
+    "canNotRetry",
+    "couldNeverRetry",
+    "willNotRetry",
+    "wouldNeverRetry",
+    "shallNotRetry",
+    "mustNotRetry",
+    "mayNeverRetry",
+    "mightNeverRetry",
+    "doNotApplyToChildScopes",
+    "doesNotApplyToChildScopes",
+    "didNotApplyToChildScopes",
   ])("flags explicit negation in %s without unsafe rename fixes", async (name) => {
     const runner = await SimpleBaseTester.createInstance();
     const [, diagnostics] = await runner.compileAndDiagnose(
@@ -120,6 +148,31 @@ describe("affirmative names", () => {
       ).toEqual([]);
     }
   });
+
+  it.each([
+    "generateDataContainerIdIfNotSpecified",
+    "createDefaultAvailabilityGroupIfNotExist",
+    "includeRecommendationsWithNoSpecifiedModality",
+    "includeNotTaggedApis",
+    "includeNotTaggedOperations",
+    "includeNotTaggedProducts",
+    "include_not_tagged_APIs",
+    "IsMonitoringSourceNotConfigured",
+  ])("does not flag negation in qualifiers or objects in %s", async (name) => {
+    await tester
+      .expect(`model Widget { ${name}: boolean; } op check(${name}: boolean): void;`)
+      .toBeValid();
+  });
+
+  it.each(["onlyIfNotExists", "outputUnigramsIfNoShingles"])(
+    "still checks the verb prefix when negation occurs in a qualifier in %s",
+    async (name) => {
+      await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({
+        code: ruleCode,
+        message: /should start with a verb followed by another word/,
+      });
+    },
+  );
 
   it.each([
     "IsNotable",

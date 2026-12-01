@@ -51,9 +51,35 @@ export const csharpUseBoolPrefixRule = createRule({
         const propertyName = getLibraryName(tcgcContext, property, "csharp");
         const pascalName = propertyName.charAt(0).toUpperCase() + propertyName.slice(1);
         const words = split(propertyName);
-        const hasNegation = words.some((word) =>
-          ["not", "no", "never"].includes(word.toLowerCase()),
-        );
+        const firstWord = words[0]?.toLowerCase();
+        const leadingAuxiliary = [
+          "is",
+          "are",
+          "was",
+          "were",
+          "be",
+          "been",
+          "being",
+          "has",
+          "have",
+          "had",
+          "can",
+          "could",
+          "should",
+          "will",
+          "would",
+          "shall",
+          "must",
+          "may",
+          "might",
+          "do",
+          "does",
+          "did",
+        ].includes(firstWord);
+        // Qualifier and object negation does not negate the predicate itself.
+        const hasNegation =
+          ["not", "no", "never"].includes(firstWord) ||
+          (leadingAuxiliary && ["not", "no", "never"].includes(words[1]?.toLowerCase()));
         if (!hasNegation && words.length > 1 && nlp(words[0].toLowerCase()).has("#Verb")) return;
 
         // Spread, model-is, and template copies can share the same source node.
