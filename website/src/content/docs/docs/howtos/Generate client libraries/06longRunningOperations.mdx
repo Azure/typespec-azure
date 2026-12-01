@@ -7,6 +7,28 @@ import { ClientTabs, ClientTabItem } from "@components/client-tabs";
 
 This doc details what emitters will generate for long-running operations.
 
+## Result selection and status-monitor metadata
+
+TCGC separates the SDK result from the service's polling protocol. Resource create-or-replace operations default to the resource result rather than an embedded status-monitor result property. Actions can return a result property or response body according to their modeled completion step. A modeled no-result completion returns no value; an original-URI completion without a matching GET operation also has no result. Final-location requests remain required by the protocol even when the SDK result is customized.
+
+### Customize the client result (`@clientLroResult`)
+
+Apply `@clientLroResult` to a discoverable native LRO, directly or by augmentation. Select the status-monitor model to expose the whole monitor, or the response model containing the default final result to expose that whole body. Select a direct or inherited status-monitor property to return its value instead. Property results support model and scalar types or `unknown`; they need not carry `@lroResult`, and optional properties are supported. Arbitrary unrelated models and nested properties are not valid selections and report `invalid-client-lro-result`.
+
+The optional scope accepts a language string or `#{ scope: "python" }`. Selection changes only the client result and its extraction path, not polling links, terminal states, or required final requests. A resource lifecycle operation should return its resource, and a resource DELETE should return no result. Other selections report the suppressible `use-valid-client-lro-result` warning; use a justified suppression only to preserve an existing SDK contract. See the [decorator reference](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.clientLroResult) and [emitter result guideline](../../libraries/typespec-client-generator-core/guideline.md#customizing-lro-results).
+
+### Expose transient polling data (`@lroStatusMetadata`)
+
+Decorate each direct or inherited status-monitor property that represents progress, usage, or job statistics with `@lroStatusMetadata`. To expose a nested typed value, decorate its containing property; TCGC does not scan arbitrary nested properties. Scope strings and options bags select the participating languages. Scoped-out or response-invisible properties are excluded; unused annotations have no generation effect.
+
+Do not annotate the structural status, final result, error, or polling/final-location properties. The metadata does not change the method result or polling behavior. An adopting emitter exposes the selected values on its idiomatic poller or operation object and updates them from the latest received status-monitor response, including an initial response with that model. Values may be absent before a response arrives and remain available after failure or cancellation. They are not stored in continuation tokens; after rehydration, the next poll repopulates them. The decorator supplies metadata, not an automatic accessor in every language emitter. See the [status metadata guideline](../../libraries/typespec-client-generator-core/guideline.md#lro-status-metadata).
+
+### Preserve a legacy operation identifier (`@lroOperationId`)
+
+For an existing service contract, annotate either the identifier path parameter of the linked polling operation, a string-like direct or inherited property of its status-monitor response, or both. Only one active path identifier and one active response identifier are supported per LRO; duplicate selections are diagnosed. Scope strings and options bags are supported, and response properties must be readable and included for the selected emitter.
+
+The path identifier is derived from the modeled polling URI, including after poller rehydration; an opaque URL without a modeled polling-operation link is insufficient. A body-only identifier becomes available after receiving the status-monitor response. This compatibility annotation does not drive polling and is distinct from a caller-supplied `Operation-Id` request parameter or a resource's own name or ID. Conforming services with modeled operation identity do not need it. Emitters must implement their own public accessor; see the [operation identity guideline](../../libraries/typespec-client-generator-core/guideline.md#legacy-lro-operation-identity).
+
 ## Resource create or replace
 
 Long-running operation to create or replace a resource.

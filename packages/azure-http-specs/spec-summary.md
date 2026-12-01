@@ -889,6 +889,53 @@ Expected response body:
 }
 ```
 
+### Azure_ClientGenerator_Core_EnumSerialization_discriminatedJsonRoundTrip
+
+- Endpoint: `post /azure/client-generator-core/enum-serialization/discriminator/json`
+
+Serialize and deserialize polymorphic models whose enum discriminator wire names differ from their spec tags.
+Cat keeps the spec discriminator tag "cat" but sends "feline"; Dog keeps "dog" but receives "canine".
+POST application/json with {"kind": "feline", "name": "Whiskers", "meows": true}.
+Expect 200 with {"kind": "canine", "name": "Rex", "barks": false}, deserialized as Dog rather than the base Pet.
+
+### Azure_ClientGenerator_Core_EnumSerialization_extensibleJsonRoundTrip
+
+- Endpoint: `post /azure/client-generator-core/enum-serialization/extensible/json`
+
+Preserve JSON encoded names when flattening an enum into an extensible union.
+KnownStatus.ready retains client value "ready" but uses "wire-ready" on the wire.
+KnownStatus.empty uses an explicitly empty JSON wire value, while unknown values remain unchanged.
+POST application/json with {"known": "wire-ready", "empty": "", "unknown": "custom"}.
+Expect 200 with the same application/json body.
+
+### Azure_ClientGenerator_Core_EnumSerialization_extensibleXmlRoundTrip
+
+- Endpoint: `post /azure/client-generator-core/enum-serialization/extensible/xml`
+
+Preserve XML encoded names when flattening an enum into an extensible union.
+Known values use Ready and Empty, independently of their JSON names, and unknown values remain unchanged.
+POST application/xml with <ExtendedStatusPayload><known>Ready</known><empty>Empty</empty><unknown>custom</unknown></ExtendedStatusPayload>.
+Expect 200 with the same application/xml body.
+
+### Azure_ClientGenerator_Core_EnumSerialization_jsonRoundTrip
+
+- Endpoint: `post /azure/client-generator-core/enum-serialization/json`
+
+Serialize and deserialize numeric enum values using their JSON wire names, not their client names or numeric values.
+Status.active has client value 1 and JSON wire value "active"; Status.unspecified has client value 0,
+client name Unspecified and JSON wire value "unknown". The undecorated Status.other falls back to 2.
+POST application/json with {"status": "active", "initial": "unknown", "fallback": 2}.
+Expect 200 with the same application/json body.
+
+### Azure_ClientGenerator_Core_EnumSerialization_xmlRoundTrip
+
+- Endpoint: `post /azure/client-generator-core/enum-serialization/xml`
+
+Serialize and deserialize the same numeric enum using XML-specific names rather than JSON names.
+Status.active uses Active, Status.unspecified uses Unknown and the undecorated Status.other falls back to 2.
+POST application/xml with <StatusPayload><status>Active</status><initial>Unknown</initial><fallback>2</fallback></StatusPayload>.
+Expect 200 with the same application/xml body.
+
 ### Azure_ClientGenerator_Core_ExactName_EnumValue
 
 - Endpoint: `post /azure/client-generator-core/exact-name/enum-value`
@@ -1361,6 +1408,27 @@ Expected calls:
 - GET that exact status-monitor URI returns a running status with `id: translation-456`
 - GET that exact status-monitor URI returns a succeeded status with the same ID and result
 
+### Azure_ClientGenerator_Core_Lro_Result_analyzeWithMonitor
+
+- Endpoint: `post /azure/client-generator-core/lro/result/analyses:with-monitor`
+
+Select the entire status monitor as the client LRO result instead of extracting its result property.
+POST /analyses:with-monitor with api-version=2022-12-01-preview.
+Expect 202 with Operation-Location pointing to /analyses/monitor?api-version=2022-12-01-preview.
+GET that URI until status is Succeeded. No separate final GET is required.
+Expect the complete AnalysisStatus: {"status": "Succeeded", "result": {"value": "completed"}, "summary": "completed analysis"}.
+
+### Azure_ClientGenerator_Core_Lro_Result_analyzeWithSummary
+
+- Endpoint: `post /azure/client-generator-core/lro/result/analyses:with-summary`
+
+Select a scalar status-monitor property as the client LRO result, independently of @lroResult.
+POST /analyses:with-summary with api-version=2022-12-01-preview.
+Expect 202 with Operation-Location pointing to /analyses/summary?api-version=2022-12-01-preview.
+GET that URI until status is Succeeded. No separate final GET is required.
+The terminal body is {"status": "Succeeded", "result": {"value": "completed"}, "summary": "completed analysis"}.
+Expect the client result "completed analysis", not the result model or the enclosing AnalysisStatus.
+
 ### Azure_ClientGenerator_Core_Lro_Result_createDefault
 
 - Endpoint: `get /azure/client-generator-core/lro/result/default`
@@ -1507,6 +1575,26 @@ Expected response:
 
 - Status: 200
 - Body: {"name":"widget"}
+
+### Azure_ClientGenerator_Core_UnionConstraints_knownValues
+
+- Endpoint: `post /azure/client-generator-core/union-constraints/known-values`
+
+Send known values of scalar-constrained unions and receive unknown extensible values.
+FixedNumbers remains a fixed int64 enum even though its literals fit in int32.
+OpenNumbers is extensible and retains its int64 constraint despite its narrower int32 variant.
+OpenFloats uses float32 even though its known literals are integers.
+POST with {"fixed": 1, "open": 1, "floating": 1, "nullable": null}.
+Expect 200 with {"fixed": 2, "open": 3, "floating": 1.5, "nullable": 3}.
+
+### Azure_ClientGenerator_Core_UnionConstraints_unknownValues
+
+- Endpoint: `post /azure/client-generator-core/union-constraints/unknown-values`
+
+Send unknown extensible numeric values and a non-null nullable union value.
+POST with {"fixed": 2, "open": 3, "floating": 1.5, "nullable": 3}.
+Expect 200 with {"fixed": 1, "open": 1, "floating": 1, "nullable": null}.
+Unknown values must survive serialization, while the nullable union accepts and returns null.
 
 ### Azure_ClientGenerator_Core_Usage_ModelInOperation
 

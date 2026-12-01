@@ -2307,6 +2307,8 @@ func (client *MyServiceClient) Create(ctx context.Context, widget Widget, option
 
 Replace only the generated client method response with the raw HTTP response bytes while preserving the original HTTP response metadata:
 
+The replacement `bytes` type uses raw binary encoding (`"bytes"`), not the normal base64 encoding for a modeled bytes value in JSON. The service's original response types and serialization metadata remain available for protocol handling. Like `replaceResponseWithVoid`, this helper disables pageable-method classification and reports `override-response-replacement`; suppress that warning only when the SDK response change is intentional.
+
 <ClientTabs>
 <ClientTabItem lang="typespec">
 

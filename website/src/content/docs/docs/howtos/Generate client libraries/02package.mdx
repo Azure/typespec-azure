@@ -9,7 +9,15 @@ This page documents the common behavior for a client package, including the serv
 
 ## Service
 
-The service acts as the entry point for a client library. Currently, only one service per package is supported. The service is defined using the `@service` decorator. If multiple services are defined, the first one will be used as the entry point.
+The service acts as the entry point for a client library and is defined using the `@service` decorator. A package can contain multiple services: without explicit client customization, each service generates its own root client. Use `@client` to combine selected services or customize their hierarchy; see [One Client from Multiple Services](./03client.mdx#one-client-from-multiple-services). Versions are resolved independently for each service.
+
+## API examples
+
+Author HTTP request and response examples in the [unified YAML example format](../examples.md). TCGC discovers `examples.yaml` and `.yaml` or `.yml` files directly inside `examples/`. For multi-service packages, discovery uses each service's simple-name directory under the project root. A file's optional `$namespace` must match that service's fully qualified namespace, and all examples for one operation must stay in one file.
+
+Examples are resolved against the selected service version and its complete declared version order. Each title has its own version lineage; future entries are omitted, and `{api-version}` is replaced with the selected version. Unversioned services cannot use that placeholder. Client renaming, relocation, and operation aliases do not require language-specific copies of the example files.
+
+Unified YAML takes precedence over legacy JSON for each service independently. A service without YAML can still load legacy JSON from its `examples/` directory, or `examples/<version>/` when versioned. Explicitly setting the emitter's `examples-dir` option disables YAML discovery and keeps the legacy JSON loading contract, even when the option points to `examples`. Invalid YAML is diagnosed rather than silently replaced by legacy examples.
 
 ## Namespace
 

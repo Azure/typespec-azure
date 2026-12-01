@@ -53,6 +53,8 @@ settings without introducing more positional parameters or a breaking signature 
 
 ## Compatibility guarantees
 
+The `unsupported-scope` linter checks positional strings and effective `scope` values in options bags, including inherited bags, augments, and uninstantiated templates. It recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`; it suggests `javascript` for `js`/`typescript` and `csharp` for `dotnet`. Both positive and negated names are checked. This is lint policy, not a restriction in the scoped-state parser: custom emitters can disable the rule. Existing copied decorator applications are reported only once per scope argument.
+
 - The legacy positional string scope syntax is fully supported and is **not** deprecated by this
   change. There is no forced migration.
 - Decorators using only `DecoratorOptions | string` remain source- and behavior-compatible for all
