@@ -81,6 +81,6 @@ The checks formerly proposed as `patch-properties-correspond-to-put` are part of
 
 This check applies to operations associated with an ARM resource, including inherited operations, and does not require a matching PUT. Unassociated custom HTTP operations are outside its scope.
 
-Ordinary nested objects can be partial; collection values use type assignability. The check permits explicit property resets and does not require whole-schema or annotation/default equality. It does not compare property-level format, length, cardinality, or numeric constraints.
+Ordinary nested objects can be partial. Custom scalars with the same standard base type are accepted, and object members inside collections are not compared. The check permits explicit property resets and does not require whole-schema or annotation/default equality. It does not compare property-level format, length, cardinality, or numeric constraints.
 
 `arm-resource-operation-response` and `use-operation-decorator` provide complementary response and operation-registration checks. They do not prove that the resource and PUT request accept the same input.

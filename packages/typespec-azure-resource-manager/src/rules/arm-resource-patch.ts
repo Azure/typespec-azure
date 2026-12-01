@@ -133,13 +133,37 @@ export const patchOperationsRule = createRule({
       }
     }
 
-    function compatibleType(patch: Type, resource: Type): boolean {
+    function compatibleType(patch: Type, resource: Type, collection?: "array" | "record"): boolean {
+      if (collection !== "array" && isNullType(patch)) return true;
       if (patch.kind === "Union") {
         return [...patch.variants.values()].every((variant) =>
-          compatibleType(variant.type, resource),
+          compatibleType(variant.type, resource, collection),
         );
       }
-      return isNullType(patch) || typekit.type.isAssignableTo(patch, resource);
+      if (resource.kind === "Union") {
+        return [...resource.variants.values()].some((variant) =>
+          compatibleType(patch, variant.type, collection),
+        );
+      }
+      if (patch.kind === "Scalar") patch = typekit.scalar.getStdBase(patch) ?? patch;
+      if (resource.kind === "Scalar") resource = typekit.scalar.getStdBase(resource) ?? resource;
+      // Whole collection-object assignability would require read-only and omitted resource fields.
+      if (collection && patch.kind === "Model" && resource.kind === "Model") return true;
+      if (typekit.array.is(patch) && typekit.array.is(resource)) {
+        return compatibleType(
+          typekit.array.getElementType(patch),
+          typekit.array.getElementType(resource),
+          "array",
+        );
+      }
+      if (typekit.record.is(patch) && typekit.record.is(resource)) {
+        return compatibleType(
+          typekit.record.getElementType(patch),
+          typekit.record.getElementType(resource),
+          "record",
+        );
+      }
+      return typekit.type.isAssignableTo(patch, resource);
     }
   },
 });

@@ -61,6 +61,8 @@ it.each([
   ['"first"', '"first" | "second"'],
   ["string[]", "int32[]"],
   ["Record<string>", "Record<int32>"],
+  ["Record<{ name?: string }>", "Record<unknown>"],
+  ["string[]", "(string | null)[]"],
   ["string", "{ nested?: string }"],
 ])("rejects incompatible resource %s and PATCH %s", async (resourceType, patchType) => {
   await tester
@@ -84,6 +86,7 @@ it.each([
   ["numeric", "int32"],
   ["string[]", "string[]"],
   ["Record<string>", "Record<string>"],
+  ["Record<string>", "Record<string | null>"],
   ["string", "string | null"],
   ["string", "null"],
   ['"first" | "second"', '"first" | "second" | null'],
@@ -104,6 +107,32 @@ it("does not compare property-level format or value constraints", async () => {
     )
     .toBeValid();
 });
+
+it.each(["", "[]"])(
+  "accepts separately declared resource identifier types (%s)",
+  async (collection) => {
+    const id = `Azure.Core.armResourceIdentifier<[{ type: "Contoso.Widgets/widgets" }]>${collection}`;
+    await tester
+      .expect(resourcePatch(`value?: ${id};`, `properties?: { value?: ${id}; };`))
+      .toBeValid();
+  },
+);
+
+it.each([
+  ["{ name: string; count: int32 }[]", "{ name?: string }[]"],
+  ["{ @visibility(Lifecycle.Read) status: string; name: string }[]", "{ name: string }[]"],
+  [
+    "Record<{ @visibility(Lifecycle.Read) status: string; name: string }>",
+    "Record<{ name: string }>",
+  ],
+])(
+  "does not require whole resource objects inside collections (%s)",
+  async (resourceType, patchType) => {
+    await tester
+      .expect(resourcePatch(`value?: ${resourceType};`, `properties?: { value?: ${patchType}; };`))
+      .toBeValid();
+  },
+);
 
 it.each(["...Patch", "@bodyRoot body: Patch"])(
   "uses effective HTTP body membership (%s)",
