@@ -56,6 +56,71 @@ describe("resource identity properties", () => {
       .toBeValid();
   });
 
+  it("accepts registered custom resources with inherited identity properties", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        @Azure.ResourceManager.Legacy.customAzureResource
+        model CustomResource is TrackedResource<{}> {
+          ...ResourceNameParameter<CustomResource>;
+        }
+        `,
+      )
+      .toBeValid();
+  });
+
+  it("accepts registered custom resources with read-only top-level identity properties", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        @Azure.ResourceManager.Legacy.customAzureResource
+        model CustomResource is TrackedResource<{}> {
+          @key
+          @segment("customResources")
+          @path
+          @visibility(Lifecycle.Read)
+          name: string;
+
+          @visibility(Lifecycle.Read)
+          id?: Azure.Core.armResourceIdentifier;
+
+          @visibility(Lifecycle.Read)
+          type?: Azure.Core.armResourceType;
+        }
+        `,
+      )
+      .toBeValid();
+  });
+
+  it("reports writable top-level identity properties on registered custom resources", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        @Azure.ResourceManager.Legacy.customAzureResource
+        model CustomResource is TrackedResource<{}> {
+          ...ResourceNameParameter<CustomResource>;
+
+          @visibility(Lifecycle.Read, Lifecycle.Create)
+          id?: Azure.Core.armResourceIdentifier;
+        }
+        `,
+      )
+      .toEmitDiagnostics({
+        code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
+        message:
+          "ARM resource 'CustomResource' must define read-only 'name', 'id', and 'type' properties.",
+      });
+  });
+
   it("reports missing or writable resource identity properties", async () => {
     await tester
       .expect(

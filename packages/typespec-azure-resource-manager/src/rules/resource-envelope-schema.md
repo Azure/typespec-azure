@@ -40,7 +40,10 @@ model Widget is TrackedResource<{}> {
 ### Tags use string values
 
 ```typespec
-tags?: Record<string>;
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+  tags?: Record<string>;
+}
 ```
 
 ## Suppression
