@@ -119,12 +119,38 @@ it("uses the resolved parent relationship when parent path parameter names diffe
 
 it("checks provider casing on every path regardless of HTTP method", async () => {
   await tester
-    .expect(service(operation("/providers/Microsoft.contoso/widgets", "post"), "Microsoft.contoso"))
+    .expect(service(operation("/providers/Microsoft.contoso/widgets", "post")))
+    .toEmitDiagnostics([
+      {
+        code,
+        severity: "warning",
+        message:
+          "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must use PascalCase.",
+      },
+      {
+        code,
+        severity: "warning",
+        message:
+          "The last provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+      },
+    ]);
+});
+
+it("reports an invalid resolved provider namespace once on its namespace", async () => {
+  await tester
+    .expect(
+      service(
+        [
+          operation("/providers/Microsoft.contoso/widgets/{name}", "get", "readWidget"),
+          operation("/providers/Microsoft.contoso/gadgets/{name}", "get", "readGadget"),
+        ].join("\n"),
+        "Microsoft.contoso",
+      ),
+    )
     .toEmitDiagnostics({
       code,
       severity: "warning",
-      message:
-        "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must use PascalCase.",
+      message: "ARM provider namespace 'Microsoft.contoso' must use PascalCase.",
     });
 });
 
@@ -150,9 +176,7 @@ it("checks provider casing for operations inherited into service interfaces", as
       `,
     )
     .toEmitDiagnostics(
-      diagnostic(
-        "Provider namespace 'Microsoft.DBforPostgreSQL' in path '/providers/Microsoft.DBforPostgreSQL/operations' must use PascalCase.",
-      ),
+      diagnostic("ARM provider namespace 'Microsoft.DBforPostgreSQL' must use PascalCase."),
     );
 });
 

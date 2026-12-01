@@ -4,6 +4,7 @@ import {
   isTemplateDeclarationOrInstance,
   paramMessage,
   type Interface,
+  type Namespace,
   type Operation,
 } from "@typespec/compiler";
 import { createMetadataInfo, getHttpOperation, type HttpOperation } from "@typespec/http";
@@ -97,37 +98,52 @@ export const useStandardResourcePathRule = createRule({
     tracked:
       "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
     providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
+    providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
   },
   create(context) {
     let nestedResourcePaths = new Map<string, boolean>();
     const metadata = createMetadataInfo(context.program);
     const checkedProviderPaths = new Map<string, Set<string>>();
+    const checkedProviderNamespaces = new Set<Namespace>();
     const checkedResourcePaths = new Map<string, Set<string>>();
     const checkedTrackedPaths = new Map<string, Set<string>>();
 
     function checkProviderPath(
       target: Operation | Interface,
+      serviceNamespaceTarget: Namespace,
       path: string,
       serviceNamespace: string,
     ) {
       if (!markPathSeen(checkedProviderPaths, serviceNamespace, path)) return;
+
+      const validServiceNamespace = providerPascalCasePattern.test(serviceNamespace);
+      if (!validServiceNamespace && !checkedProviderNamespaces.has(serviceNamespaceTarget)) {
+        checkedProviderNamespaces.add(serviceNamespaceTarget);
+        context.reportDiagnostic({
+          target: serviceNamespaceTarget,
+          messageId: "providerNamespaceCase",
+          format: { namespace: serviceNamespace },
+        });
+      }
 
       const providerNamespaces = Array.from(
         path.matchAll(providerNamePattern),
         (match) => match[1],
       );
       const lastProviderNamespace = providerNamespaces.at(-1);
-      const invalidProviderNamespaces = new Set(
-        providerNamespaces.filter((provider) => !providerPascalCasePattern.test(provider)),
-      );
+      if (validServiceNamespace) {
+        const invalidProviderNamespaces = new Set(
+          providerNamespaces.filter((provider) => !providerPascalCasePattern.test(provider)),
+        );
 
-      if (invalidProviderNamespaces.size > 0) {
-        context.reportDiagnostic({
-          target,
-          messageId: "providerCase",
-          format: { namespaces: [...invalidProviderNamespaces].join(", "), path },
-        });
+        if (invalidProviderNamespaces.size > 0) {
+          context.reportDiagnostic({
+            target,
+            messageId: "providerCase",
+            format: { namespaces: [...invalidProviderNamespaces].join(", "), path },
+          });
+        }
       }
 
       if (lastProviderNamespace !== undefined && lastProviderNamespace !== serviceNamespace) {
@@ -219,7 +235,7 @@ export const useStandardResourcePathRule = createRule({
           ? (target.interface ?? target)
           : target;
 
-        checkProviderPath(diagnosticTarget, path, serviceNamespace);
+        checkProviderPath(diagnosticTarget, namespace, path, serviceNamespace);
         checkResourcePath(diagnosticTarget, path, verb, serviceNamespace);
         checkTrackedResourcePath(diagnosticTarget, httpOperation, serviceNamespace);
       },
