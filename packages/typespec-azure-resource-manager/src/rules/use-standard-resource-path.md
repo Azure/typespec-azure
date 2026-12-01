@@ -74,8 +74,11 @@ The ARM namespace matches the provider in the path. Standard resource templates 
 ```tsp
 @armProviderNamespace
 namespace Microsoft.Contoso {
-  model Widget is TrackedResource<{}> {
+  model Widget is TrackedResource<WidgetProperties> {
     ...ResourceNameParameter<Widget>;
+  }
+  model WidgetProperties {
+    description?: string;
   }
   @armResourceOperations
   interface Widgets {
