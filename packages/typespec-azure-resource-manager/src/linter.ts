@@ -50,7 +50,6 @@ import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-mi
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
-import { resourcePathValidationRule } from "./rules/resource-path-validation.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
@@ -65,6 +64,7 @@ import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js"
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
 
@@ -131,7 +131,7 @@ const rules = [
   noTenantLevelApisRule,
   noQueryInPointOpRule,
   useResourcePathForPutRule,
-  resourcePathValidationRule,
+  useStandardResourcePathRule,
   useScopeForExtensionRoutingRule,
   useScopePathStandardNameRule,
   noResourceNameConflictRule,
@@ -146,7 +146,7 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
-          rule !== useScopeForExtensionRoutingRule && rule !== resourcePathValidationRule,
+          rule !== useScopeForExtensionRoutingRule && rule !== useStandardResourcePathRule,
         ]),
       ),
     },

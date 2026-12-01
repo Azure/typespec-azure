@@ -1,10 +1,10 @@
 import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
-import { resourcePathValidationRule } from "../../src/rules/resource-path-validation.js";
+import { useStandardResourcePathRule } from "../../src/rules/use-standard-resource-path.js";
 
 let tester: LinterRuleTester;
-const code = "@azure-tools/typespec-azure-resource-manager/resource-path-validation";
+const code = "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path";
 
 function diagnostic(message: string) {
   return { code, severity: "warning" as const, message };
@@ -27,7 +27,7 @@ function operation(path: string, verb: string, name = "test"): string {
 beforeEach(async () => {
   tester = createLinterRuleTester(
     await Tester.createInstance(),
-    resourcePathValidationRule,
+    useStandardResourcePathRule,
     "@azure-tools/typespec-azure-resource-manager",
   );
 });

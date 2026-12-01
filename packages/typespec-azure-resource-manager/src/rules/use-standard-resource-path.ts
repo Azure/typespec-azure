@@ -84,12 +84,12 @@ function getNestedResourcePathValidity(resources: ResolvedResource[]) {
   return paths;
 }
 
-export const resourcePathValidationRule = createRule({
-  name: "resource-path-validation",
+export const useStandardResourcePathRule = createRule({
+  name: "use-standard-resource-path",
   description: "ARM resource paths must use valid resource, provider, and scope segments.",
   severity: "warning",
-  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-path-validation",
-  docs: fileRef.fromPackageRoot("src/rules/resource-path-validation.md"),
+  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-standard-resource-path",
+  docs: fileRef.fromPackageRoot("src/rules/use-standard-resource-path.md"),
   messages: {
     resourceType:
       "The path for a GET, PUT, PATCH, or DELETE operation must contain a resource type after the provider namespace.",
