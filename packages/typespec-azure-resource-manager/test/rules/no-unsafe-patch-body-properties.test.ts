@@ -165,18 +165,7 @@ describe("partial resource layout", () => {
       )
       .toEmitDiagnostics((x) => ({ ...missing("details.extra"), pos: x.pos.extra.pos }));
   });
-  it("excludes transport headers from an associated resource layout", async () => {
-    await tester
-      .expect(
-        `${service}
-      model Resource { @header extra?: string; value?: string; }
-      @TypeSpec.Rest.updatesResource(Resource) @patch
-      op update(@body body: { extra?: string }): Resource;
-    `,
-      )
-      .toEmitDiagnostics(missing("extra"));
-  });
-  it("preserves metadata properties in explicit response bodies and array items", async () => {
+  it("checks explicit JSON fields and array-item fields instead of treating them as transport", async () => {
     await tester
       .expect(
         `${service}
@@ -184,12 +173,27 @@ describe("partial resource layout", () => {
         #suppress "@typespec/http/metadata-ignored" "Explicit JSON response property."
         @header extra?: string;
       }
-      @patch op update(@body body: { extra?: string }): { @body body: Resource };
+      @route("/response") @patch
+      op updateResponse(@body body: { extra?: string }): { @body body: Resource };
       @route("/array") @patch
       op updateArray(@bodyRoot body: { items?: { extra?: string }[] }): { items: Resource[] };
+
+      model Patch {
+        /*location*/#suppress "@typespec/http/metadata-ignored" "Explicit JSON body property."
+        @header location?: string;
+        /*value*/#suppress "@typespec/http/metadata-ignored" "Explicit JSON body property."
+        @header value: string = "fixed";
+      }
+      @route("/request") @patch
+      op updateRequest(@body body: Patch):
+        { @visibility(Lifecycle.Read) location: string; value: string };
     `,
       )
-      .toBeValid();
+      .toEmitDiagnostics((x) => [
+        { ...immutable("location"), pos: x.pos.location.pos },
+        { ...required("value"), pos: x.pos.value.pos },
+        { ...defaultValue("value"), pos: x.pos.value.pos },
+      ]);
   });
   it("allows partial resource layouts without checking type assignability", async () => {
     await tester
@@ -247,33 +251,40 @@ describe("partial resource layout", () => {
       .toEmitDiagnostics(missing("wire"));
   });
 
-  it("filters transport properties before choosing an inherited encoded PATCH field", async () => {
+  it("filters transport fields before matching encoded PATCH and resource properties", async () => {
     await tester
       .expect(
         `${service}
-        model Base { /*actual*/@encodedName("application/json", "wire") actual: string; }
-        model Patch extends Base {
+        model PatchBase { /*actual*/@encodedName("application/json", "wire") actual: string; }
+        model Patch extends PatchBase {
           @header @encodedName("application/json", "wire") transport?: string;
         }
-        @patch op update(@bodyRoot body: Patch): void;
-      `,
-      )
-      .toEmitDiagnostics((x) => ({ ...required("wire"), pos: x.pos.actual.pos }));
-  });
+        @route("/input") @patch op updateInput(@bodyRoot body: Patch): void;
 
-  it("filters transport properties before choosing an inherited resource field", async () => {
-    await tester
-      .expect(
-        `${service}
-        model Base { @encodedName("application/json", "wire") actual?: string; }
-        model Resource extends Base {
+        model ResourceBase {
+          @encodedName("application/json", "wire") actual?: string;
+          @visibility(Lifecycle.Read) @encodedName("application/json", "locked") lockedValue?: string;
+        }
+        model Resource extends ResourceBase {
           @header @encodedName("application/json", "wire") transport?: string;
+          @header @encodedName("application/json", "locked") lockedTransport?: string;
+          @header extra?: string;
+          value?: string;
         }
         @TypeSpec.Rest.updatesResource(Resource) @patch
-        op update(@body body: { wire?: string }): Resource;
+        @route("/resource")
+        op updateResource(@body body: {
+          wire?: string;
+          /*locked*/locked?: string;
+          /*extra*/extra?: string;
+        }): Resource;
       `,
       )
-      .toBeValid();
+      .toEmitDiagnostics((x) => [
+        { ...required("wire"), pos: x.pos.actual.pos },
+        { ...immutable("locked"), pos: x.pos.locked.pos },
+        { ...missing("extra"), pos: x.pos.extra.pos },
+      ]);
   });
 
   it("chooses inherited encoded fields independently for each operation visibility", async () => {
@@ -453,22 +464,6 @@ describe("lifecycle visibility and effective input", () => {
       `,
       )
       .toEmitDiagnostics(immutable("location"));
-  });
-  it("checks ignored HTTP annotations in explicit PATCH JSON bodies", async () => {
-    await tester
-      .expect(
-        `${service}
-      model Patch {
-        #suppress "@typespec/http/metadata-ignored" "Explicit JSON body property."
-        @header location?: string;
-        #suppress "@typespec/http/metadata-ignored" "Explicit JSON body property."
-        @header value: string = "fixed";
-      }
-      @patch op update(@body body: Patch):
-        { @visibility(Lifecycle.Read) location: string; value: string };
-    `,
-      )
-      .toEmitDiagnostics([immutable("location"), required("value"), defaultValue("value")]);
   });
   it("preserves ARM reserved-field checks without a resource counterpart", async () => {
     await tester
