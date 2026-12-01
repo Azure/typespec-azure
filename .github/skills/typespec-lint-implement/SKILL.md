@@ -47,6 +47,12 @@ discovery rather than silently choosing different semantics.
 - Use the narrowest semantic layer that answers the question: a type-only check
   need not resolve HTTP operations; an HTTP policy still needs HTTP metadata.
   Prefer supported TypeKit/compiler predicates over custom scalar-name checks.
+- Use the native entity that owns the policy as the source of truth. For an ARM
+  check defined against a resource, use the operation's associated resource
+  model rather than reconstructing it from a sibling PUT request already
+  validated by another rule. Compare every property dimension the policy
+  requires, including type compatibility where required; matching names alone
+  does not prove matching types.
 - Normalize input and apply cheap, semantics-preserving exclusions before
   expensive semantic metadata resolution. Where this ordering addresses a
   regression, prove both the unchanged diagnostic behavior and the avoided
@@ -113,11 +119,18 @@ that overrides review asking to simplify, revert or consolidate it.
 
 ## Native rule documentation
 
-Write the main documentation for a TypeSpec author who does not know the source
-validator or migration history:
+Write the main documentation for TypeSpec authors and spec reviewers who do not
+know the rule implementation, source validator or migration history:
 
 - Explain the native requirement, applicability, rationale, and corrective
   TypeSpec pattern. Describe accepted and rejected authoring constructs directly.
+  For rules covering multiple operation kinds, summarize the required request
+  and response contract for each kind rather than narrating model resolution.
+- Keep algorithms, metadata provenance, diagnostic deduplication and checker
+  limitations in implementation comments/tests or migration evidence, not the
+  public rule explanation. Preserve actionable author-facing exceptions, but
+  do not turn resolver blind spots into supported policy exceptions. Compiling
+  the examples does not replace this audience check.
 - Label incorrect and correct example headings with `❌ Incorrect` and
   `✅ Correct`, respectively, matching existing rule pages. Preserve the
   appropriate heading level and any useful scenario-specific suffix; plain
@@ -164,6 +177,8 @@ audience: a shared Core rule can still need an ARM resource example.
 - For ARM resource scenarios, use standard ARM operation templates in both the
   incorrect and correct examples. Express the violation through supported named
   customization arguments and omit unchanged defaults.
+  Use the named response model directly; do not spread it into a hand-built
+  response envelope.
 - For every audience, prefer supported standard operation templates over raw
   routes or handwritten operations whenever templates can demonstrate both the
   incorrect and correct behavior. Inspect the relevant template's customization
@@ -214,6 +229,13 @@ native contract and [test-claim mapping](../typespec-lint-validate/SKILL.md#test
   [no-bespoke-parser guidance](../typespec-lint-validate/SKILL.md#documentation-example-validation).
 
 ### Unreleased change entries
+
+Write a short author-visible outcome or scope change, such as "Extend
+`no-unnamed-types` to check operation responses." Do not turn the entry into a
+list of resolver cases, implementation limitations, diagnostic mechanics or
+test coverage. Retain actionable scope changes and exceptions, using established
+TypeSpec terminology rather than presenting internal traversal labels such as
+"inherited operations" as language concepts.
 
 Before adding a Chronus entry, inspect the task-owned unreleased entries for
 each affected package. Ensure coverage, not a new file per commit or review

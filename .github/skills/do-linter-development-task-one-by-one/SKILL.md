@@ -125,6 +125,19 @@ documentation/logic links, then the published `migration.md` link and verified
 companion suppression PR section when applicable. Keep detailed
 analysis and required evidence in that report, not additional PR sections.
 
+## Development and review acceptance
+
+Both flows apply [final contract consistency](../typespec-lint-implement/SKILL.md#final-contract-consistency)
+before independent local review, initial publication and review-driven updates.
+Pass the current implementation/validation contract paths and instruction hashes
+to every phase owner, local reviewer and review/fix pair, including outer-owned
+and app-session routes; a target checkout may contain older instructions.
+Include test-responsibility and duplicate-case dispositions, documentation/example
+audience checks, and final changelog wording in the existing validation/review
+handoff. Passing tests or compiling examples alone does not establish that the
+public explanation is appropriate for spec authors and reviewers. Reuse the
+linked contracts rather than adding another checklist file or test harness.
+
 ## Legacy contract
 
 Everything below this heading describes `flowVersion: legacy`. Its references to
