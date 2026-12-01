@@ -159,7 +159,7 @@ export const useStandardResourcePathRule = createRule({
       }
     }
 
-    function checkResourcePath(
+    function checkResourceTypeAndNestedPath(
       target: Operation | Interface,
       path: string,
       verb: string,
@@ -234,7 +234,7 @@ export const useStandardResourcePathRule = createRule({
           : target;
 
         checkProviderPath(diagnosticTarget, namespace, path, serviceNamespace);
-        checkResourcePath(diagnosticTarget, path, verb, serviceNamespace);
+        checkResourceTypeAndNestedPath(diagnosticTarget, path, verb, serviceNamespace);
         checkTrackedResourcePath(diagnosticTarget, httpOperation, serviceNamespace);
       },
     };
