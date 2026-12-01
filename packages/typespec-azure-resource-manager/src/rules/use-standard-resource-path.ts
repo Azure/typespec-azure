@@ -191,18 +191,16 @@ export const useStandardResourcePathRule = createRule({
       operation: HttpOperation,
       serviceNamespace: string,
     ) {
-      const { path } = operation;
-      if (
-        resourceGroupScopePattern.test(path) &&
-        !invalidNestedPatterns.some((pattern) => pattern.test(path))
-      ) {
+      if (!isTrackedResourceOperation(context.program, operation, metadata)) {
         return;
       }
 
-      if (
-        isTrackedResourceOperation(context.program, operation, metadata) &&
-        markPathSeen(checkedTrackedPaths, serviceNamespace, path)
-      ) {
+      const { path } = operation;
+      const isInvalidPath =
+        !resourceGroupScopePattern.test(path) ||
+        invalidNestedPatterns.some((pattern) => pattern.test(path));
+
+      if (isInvalidPath && markPathSeen(checkedTrackedPaths, serviceNamespace, path)) {
         context.reportDiagnostic({ target, messageId: "tracked" });
       }
     }
