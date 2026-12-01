@@ -1,6 +1,5 @@
 import {
   type Model,
-  type ModelProperty,
   type SemanticNodeListener,
   createRule,
   fileRef,
@@ -9,10 +8,9 @@ import {
 import * as http from "@typespec/http";
 
 import { getArmResources } from "../resource.js";
-import { isReadonlyProperty } from "../utils.js";
 
 /**
- * The resource 'name' field should be marked with 'read' visibility and an @path decorator.
+ * The resource 'name' field should be marked with an @path decorator.
  */
 export const resourceNameRule = createRule({
   name: "resource-name",
@@ -21,7 +19,7 @@ export const resourceNameRule = createRule({
   description: "Check the resource name.",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-name",
   messages: {
-    default: `The resource 'name' field should be marked with 'read' visibility and an @path decorator.`,
+    default: `The resource 'name' field should be marked with an @path decorator.`,
     nameInvalid: "Arm resource name must contain only alphanumeric characters.",
   },
   create(context): SemanticNodeListener {
@@ -37,20 +35,12 @@ export const resourceNameRule = createRule({
               target: model,
             });
           }
-          // check that the name property is properly attributed
           const name = getProperty(model, "name");
-          if (name && checkResourceName(name)) {
+          if (name && !http.isPathParam(context.program, name)) {
             context.reportDiagnostic({
               target: name,
             });
           }
-        }
-
-        function checkResourceName(nameProp: ModelProperty) {
-          return !(
-            http.isPathParam(context.program, nameProp) &&
-            isReadonlyProperty(context.program, nameProp)
-          );
         }
 
         function checkResourceModelName(name: string): boolean {
