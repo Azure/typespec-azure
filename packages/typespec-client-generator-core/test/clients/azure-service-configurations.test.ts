@@ -989,4 +989,35 @@ it("reports duplicate-client-name when resolved audience member names collide", 
     code: "@azure-tools/typespec-client-generator-core/duplicate-client-name",
     message: 'Client name: "AzurePublicCloud" is duplicated in language scope: "java"',
   });
+
+  const [, negatedCollisionDiagnostics] = await AzureCoreTester.compileAndDiagnose(`
+    ${definitions}
+    const CollidingConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      AzurePublicCloud: #{ endpoint: "https://other.example.com", authentication: typeref(GovernmentAuth) },
+    };
+    @service @azureServiceConfigurations(CollidingConfigurations)
+    namespace Service { @get op read(): void; }
+    @@clientServiceAudience(Service, #{ members: #{ public: "PublicCloud" } }, "!java");
+  `);
+  expectDiagnostics(negatedCollisionDiagnostics, {
+    code: "@azure-tools/typespec-client-generator-core/duplicate-client-name",
+    message:
+      'Client name: "AzurePublicCloud" is defined somewhere causing naming conflicts in language scope: "java"',
+  });
+
+  const [, inheritedCatalogDiagnostics] = await AzureCoreTester.compileAndDiagnose(`
+    ${definitions}
+    const CollidingConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      AzurePublicCloud: #{ endpoint: "https://other.example.com", authentication: typeref(GovernmentAuth) },
+    };
+    @azureServiceConfigurations(CollidingConfigurations)
+    namespace Parent {
+      @service
+      @server("https://child.example.com", "Child service")
+      namespace Child { @get op read(): void; }
+    }
+  `);
+  expect(inheritedCatalogDiagnostics).toEqual([]);
 });

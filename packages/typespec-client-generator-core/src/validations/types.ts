@@ -1,4 +1,3 @@
-import { getAzureServiceConfigurations } from "@azure-tools/typespec-azure-core";
 import {
   listServices,
   type Enum,
@@ -33,7 +32,9 @@ import {
   clientLocationKey,
   clientNameKey,
   getScopedDecoratorData,
+  getServiceAzureConfigurations,
   listScopedDecoratorData,
+  negationScopesKey,
 } from "../internal-utils.js";
 import { reportDiagnostic } from "../lib.js";
 import { createDuplicateClientNameDiagnostic } from "./diagnostics.js";
@@ -123,7 +124,7 @@ function validateServiceAudienceMemberNames(tcgcContext: TCGCContext) {
     if (unsafe_Realm.realmForType.has(service)) {
       continue;
     }
-    const catalog = getAzureServiceConfigurations(tcgcContext.program, service);
+    const catalog = getServiceAzureConfigurations(tcgcContext.program, service);
     if (!catalog) {
       continue;
     }
@@ -137,6 +138,9 @@ function validateServiceAudienceMemberNames(tcgcContext: TCGCContext) {
     if (scopedMembers) {
       for (const languageScope of Object.keys(scopedMembers)) {
         scopesToCheck.add(languageScope);
+      }
+      for (const negatedScope of scopedMembers[negationScopesKey] ?? []) {
+        scopesToCheck.add(negatedScope);
       }
     }
 
