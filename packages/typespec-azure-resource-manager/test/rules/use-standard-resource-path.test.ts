@@ -1,6 +1,6 @@
 import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
-import { beforeEach, it } from "vitest";
+import { beforeEach, describe, it } from "vitest";
 import { useStandardResourcePathRule } from "../../src/rules/use-standard-resource-path.js";
 
 let tester: LinterRuleTester;
@@ -193,6 +193,98 @@ it("accepts a tracked resource path at resource-group scope", async () => {
       `),
     )
     .toBeValid();
+});
+
+describe.each(["get", "put"])("PathForTrackedResourceTypes: singleton %s paths", (verb) => {
+  describe.each([
+    { scope: "ResourceGroup", valid: true },
+    { scope: "Subscription", valid: false },
+    { scope: "Tenant", valid: false },
+  ])("at $scope scope", ({ scope, valid }) => {
+    it.each(["default", "current"])("checks the declared singleton name /%s", async (name) => {
+      await tester
+        .expect(
+          service(`
+            model Parent is TrackedResource<{}> {
+              ...ResourceNameParameter<Parent>;
+            }
+            @singleton("${name}")
+            @parentResource(Parent)
+            model Child is TrackedResource<{}> {
+              ...ResourceNameParameter<Child>;
+            }
+            @armResourceOperations
+            interface Children {
+              test is ${verb === "get" ? "ArmResourceRead" : "ArmResourceCreateOrReplaceSync"}<
+                Child,
+                BaseParameters = Azure.ResourceManager.Foundations.${scope}BaseParameters
+              >;
+            }
+          `),
+        )
+        .toEmitDiagnostics(
+          valid
+            ? []
+            : [
+                diagnostic(
+                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+                ),
+              ],
+        );
+    });
+
+    it('checks /ftp and /scm sharing an @singleton("ftp") model with location', async () => {
+      await tester
+        .expect(
+          service(`
+            model Site is TrackedResource<{}> {
+              ...ResourceNameParameter<Site, KeyName = "name">;
+            }
+            @singleton("ftp")
+            @parentResource(Site)
+            model PublishingCredentialsPolicy is ProxyResource<{}> {
+              location: string;
+              ...ResourceNameParameter<
+                PublishingCredentialsPolicy,
+                SegmentName = "basicPublishingCredentialsPolicies"
+              >;
+            }
+            alias ParentParameters = {
+              ...Azure.ResourceManager.Foundations.${scope}BaseParameters,
+              ...Azure.ResourceManager.Legacy.Provider,
+              @path @segment("sites") @key name: string,
+            };
+            interface FtpOps extends Azure.ResourceManager.Legacy.LegacyOperations<
+              ParentParameters,
+              { @path @segment("basicPublishingCredentialsPolicies") @key ftp: "ftp" },
+              ResourceName = "FtpPublishingCredentialsPolicy"
+            > {}
+            interface ScmOps extends Azure.ResourceManager.Legacy.LegacyOperations<
+              ParentParameters,
+              { @path @segment("basicPublishingCredentialsPolicies") @key scm: "scm" },
+              ResourceName = "ScmPublishingCredentialsPolicy"
+            > {}
+            @armResourceOperations
+            interface Policies {
+              ftp is FtpOps.${verb === "get" ? "Read" : "CreateOrUpdateSync"}<PublishingCredentialsPolicy>;
+              scm is ScmOps.${verb === "get" ? "Read" : "CreateOrUpdateSync"}<PublishingCredentialsPolicy>;
+            }
+          `),
+        )
+        .toEmitDiagnostics(
+          valid
+            ? []
+            : [
+                diagnostic(
+                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+                ),
+                diagnostic(
+                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+                ),
+              ],
+        );
+    });
+  });
 });
 
 it("checks a proxy resource with location using the Swagger heuristic", async () => {
