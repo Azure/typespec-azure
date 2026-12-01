@@ -1,4 +1,4 @@
-import { assert, beforeEach, describe, it } from "vitest";
+import { assert, beforeEach, describe, expect, it } from "vitest";
 
 import { ResultClient } from "./generated/azure/client-generator-core/lro/result/src/index.js";
 
@@ -44,12 +44,8 @@ describe("LRO result", () => {
       { updateIntervalInMs: 0 },
     );
 
-    try {
-      await poller.pollUntilDone();
-      assert.fail("Expected polling to fail");
-    } catch (error) {
-      assert.isDefined(error);
-    }
+    await expect(poller.pollUntilDone()).rejects.toThrow();
+    assert.strictEqual(poller.operationState?.status, "failed");
   });
 
   it("throws when client LRO result fails", async () => {
@@ -59,11 +55,7 @@ describe("LRO result", () => {
       { updateIntervalInMs: 0 },
     );
 
-    try {
-      await poller.pollUntilDone();
-      assert.fail("Expected polling to fail");
-    } catch (error) {
-      assert.isDefined(error);
-    }
+    await expect(poller.pollUntilDone()).rejects.toThrow();
+    assert.strictEqual(poller.operationState?.status, "failed");
   });
 });
