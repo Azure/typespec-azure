@@ -257,17 +257,19 @@ describe.each(["get", "put"])("PathForTrackedResourceTypes: singleton %s paths",
         );
     });
 
-    it('checks /ftp and /scm sharing an @singleton("ftp") model with location', async () => {
-      await tester
-        .expect(
-          service(`
+    it.each([true, false])(
+      'checks /ftp and /scm sharing an @singleton("ftp") model with location: %s',
+      async (hasLocation) => {
+        await tester
+          .expect(
+            service(`
             model Site is TrackedResource<{}> {
               ...ResourceNameParameter<Site, KeyName = "name">;
             }
             @singleton("ftp")
             @parentResource(Site)
             model PublishingCredentialsPolicy is ProxyResource<{}> {
-              location: string;
+              ${hasLocation ? "location: string;" : ""}
               ...ResourceNameParameter<
                 PublishingCredentialsPolicy,
                 SegmentName = "basicPublishingCredentialsPolicies"
@@ -294,21 +296,50 @@ describe.each(["get", "put"])("PathForTrackedResourceTypes: singleton %s paths",
               scm is ScmOps.${verb === "get" ? "Read" : "CreateOrUpdateSync"}<PublishingCredentialsPolicy>;
             }
           `),
-        )
-        .toEmitDiagnostics(
-          valid
-            ? []
-            : [
-                diagnostic(
-                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-                ),
-                diagnostic(
-                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-                ),
-              ],
-        );
-    });
+          )
+          .toEmitDiagnostics(
+            valid || !hasLocation
+              ? []
+              : [
+                  diagnostic(
+                    "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+                  ),
+                  diagnostic(
+                    "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+                  ),
+                ],
+          );
+      },
+    );
   });
+});
+
+it("rejects an undeclared fixed name on a resolved singleton resource", async () => {
+  await tester
+    .expect(
+      service(`
+        model Parent is TrackedResource<{}> {
+          ...ResourceNameParameter<Parent>;
+        }
+        @singleton("current")
+        @parentResource(Parent)
+        model Child is TrackedResource<{}> {
+          ...ResourceNameParameter<Child>;
+        }
+        interface Children {
+          @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/parents/{parentName}/children/typo")
+          @get
+          @armResourceRead(Child)
+          op read(@path subscriptionId: string, @path resourceGroupName: string, @path parentName: string): Child;
+        }
+      `),
+    )
+    .toEmitDiagnostics([
+      diagnostic("The path for a nested resource must follow the resource type and name pattern."),
+      diagnostic(
+        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+      ),
+    ]);
 });
 
 it("checks a proxy resource with location using the Swagger heuristic", async () => {

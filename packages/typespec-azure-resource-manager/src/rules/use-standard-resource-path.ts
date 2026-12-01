@@ -1,14 +1,24 @@
 import {
   createRule,
   fileRef,
+  getKeyName,
   isTemplateDeclarationOrInstance,
   paramMessage,
+  walkPropertiesInherited,
   type Interface,
   type Namespace,
   type Operation,
+  type Program,
 } from "@typespec/compiler";
-import { createMetadataInfo, getHttpOperation, type HttpOperation } from "@typespec/http";
+import {
+  createMetadataInfo,
+  getHttpOperation,
+  isPathParam,
+  type HttpOperation,
+} from "@typespec/http";
+import { getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
+import type { ArmResourceOperation } from "../operations.js";
 import { resolveArmResources, type ResolvedResource } from "../resource.js";
 import {
   isInternalTypeSpec,
@@ -45,7 +55,7 @@ function getOrCreatePathSet(pathsByNamespace: Map<string, Set<string>>, namespac
   return paths;
 }
 
-function isValidNestedResourcePath(resource: ResolvedResource): boolean {
+function isValidNestedResourcePath(program: Program, resource: ResolvedResource): boolean {
   const [childType, childName] = resource.resourceInstancePath
     .split("/")
     .filter((segment) => segment.length > 0)
@@ -58,29 +68,53 @@ function isValidNestedResourcePath(resource: ResolvedResource): boolean {
     return false;
   }
 
-  return isResourceNameSegment(childName, resource);
+  return isResourceNameSegment(program, childName, resource);
 }
 
-function isResourceNameSegment(segment: string | undefined, resource: ResolvedResource): boolean {
-  if (segment !== undefined && /^\{[^{}]+\}$/.test(segment)) return true;
+function isResourceNameSegment(
+  program: Program,
+  segment: string | undefined,
+  resource: ResolvedResource,
+): boolean {
+  if (segment === undefined) return false;
+  if (/^\{[^{}]+\}$/.test(segment)) return true;
   const singletonNames = resource.singleton?.keyValue;
-  if (segment === undefined || singletonNames === undefined) return false;
+  if (
+    singletonNames !== undefined &&
+    (Array.isArray(singletonNames) ? singletonNames : [singletonNames]).some(
+      (name) => name.toLowerCase() === segment.toLowerCase(),
+    )
+  ) {
+    return true;
+  }
 
-  return (Array.isArray(singletonNames) ? singletonNames : [singletonNames]).some(
-    (name) => name.toLowerCase() === segment.toLowerCase(),
+  return Object.values(resource.operations.lifecycle).some(
+    (operations: ArmResourceOperation[] | undefined) =>
+      operations?.some(({ operation, httpOperation }) => {
+        if (httpOperation.path !== resource.resourceInstancePath) return false;
+        const key = [...walkPropertiesInherited(operation.parameters)].findLast(
+          (property) =>
+            isPathParam(program, property) && getKeyName(program, property) !== undefined,
+        );
+        return (
+          key?.type.kind === "String" &&
+          key.type.value.toLowerCase() === segment.toLowerCase() &&
+          getSegment(program, key)?.toLowerCase() ===
+            resource.resourceType.types.at(-1)?.toLowerCase()
+        );
+      }),
   );
 }
 
-function getNestedResourcePathValidity(resources: ResolvedResource[]) {
-  const paths = new Map<string, boolean>();
+function getResourcesByPath(resources: ResolvedResource[]) {
+  const paths = new Map<string, ResolvedResource[]>();
   for (const resource of resources) {
-    if (resource.parent === undefined) continue;
-
-    const isValid = isValidNestedResourcePath(resource);
-    paths.set(
-      resource.resourceInstancePath,
-      (paths.get(resource.resourceInstancePath) ?? true) && isValid,
-    );
+    const matches = paths.get(resource.resourceInstancePath);
+    if (matches === undefined) {
+      paths.set(resource.resourceInstancePath, [resource]);
+    } else {
+      matches.push(resource);
+    }
   }
   return paths;
 }
@@ -102,7 +136,7 @@ export const useStandardResourcePathRule = createRule({
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
   },
   create(context) {
-    let nestedResourcePaths = new Map<string, boolean>();
+    let resourcesByPath = new Map<string, ResolvedResource[]>();
     const metadata = createMetadataInfo(context.program);
     const checkedProviderPaths = new Map<string, Set<string>>();
     const checkedProviderNamespaces = new Set<Namespace>();
@@ -159,6 +193,17 @@ export const useStandardResourcePathRule = createRule({
       }
     }
 
+    function isInvalidNestedPath(path: string): boolean {
+      const resources = resourcesByPath.get(path);
+      return resources === undefined
+        ? invalidNestedPatterns.some((pattern) => pattern.test(path))
+        : resources.some(
+            (resource) =>
+              resource.parent !== undefined &&
+              !isValidNestedResourcePath(context.program, resource),
+          );
+    }
+
     function checkResourceTypeAndNestedPath(
       target: Operation | Interface,
       path: string,
@@ -176,12 +221,7 @@ export const useStandardResourcePathRule = createRule({
         context.reportDiagnostic({ target, messageId: "resourceType" });
       }
 
-      const knownNestedPathIsValid = nestedResourcePaths.get(path);
-      if (
-        knownNestedPathIsValid === false ||
-        (knownNestedPathIsValid === undefined &&
-          invalidNestedPatterns.some((pattern) => pattern.test(path)))
-      ) {
+      if (isInvalidNestedPath(path)) {
         context.reportDiagnostic({ target, messageId: "nested" });
       }
     }
@@ -196,9 +236,7 @@ export const useStandardResourcePathRule = createRule({
       }
 
       const { path } = operation;
-      const isInvalidPath =
-        !resourceGroupScopePattern.test(path) ||
-        invalidNestedPatterns.some((pattern) => pattern.test(path));
+      const isInvalidPath = !resourceGroupScopePattern.test(path) || isInvalidNestedPath(path);
 
       if (isInvalidPath && markPathSeen(checkedTrackedPaths, serviceNamespace, path)) {
         context.reportDiagnostic({ target, messageId: "tracked" });
@@ -208,7 +246,7 @@ export const useStandardResourcePathRule = createRule({
     return {
       root(program) {
         const resources = resolveArmResources(program).resources ?? [];
-        nestedResourcePaths = getNestedResourcePathValidity(resources);
+        resourcesByPath = getResourcesByPath(resources);
       },
       operation(target) {
         const program = context.program;
