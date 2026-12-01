@@ -11,9 +11,17 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { type Node, SyntaxKind } from "@typespec/compiler/ast";
+import {
+  type HttpOperation,
+  type HttpOperationResponse,
+  type MetadataInfo,
+  resolveRequestVisibility,
+  Visibility,
+} from "@typespec/http";
 import { getResourceOperation } from "@typespec/rest";
 import type { ArmResourceOperation } from "../operations.js";
 import { type ArmResourceDetails, getArmResourceKind } from "../resource.js";
+import { walkJsonProperties } from "./model-utils.js";
 
 /**
  *
@@ -31,6 +39,53 @@ export function isTemplatedInterfaceOperation(target: Operation) {
 export function isTrackedResource(resourceType: Model) {
   const resultKind = getArmResourceKind(resourceType);
   return resultKind === "Tracked";
+}
+
+/** Uses the Swagger lint definition of tracked: a JSON `location` in the GET or PUT payload. */
+export function isTrackedResourceOperation(
+  program: Program,
+  operation: HttpOperation,
+  metadata: MetadataInfo,
+): boolean {
+  const { verb } = operation;
+  if (verb !== "get" && verb !== "put") return false;
+
+  const body =
+    verb === "put"
+      ? operation.parameters.body
+      : getFirstSuccessfulResponse(operation.responses)?.responses.findLast(
+          (content) => content.body !== undefined,
+        )?.body;
+  if (body?.bodyKind !== "single" || body.type.kind !== "Model") return false;
+
+  const visibility =
+    verb === "put" ? resolveRequestVisibility(program, operation.operation, verb) : Visibility.Read;
+  for (const [name, property] of walkJsonProperties(program, body.type)) {
+    if (name === "location" && metadata.isPayloadProperty(property, visibility, body.isExplicit)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function getFirstSuccessfulResponse(responses: HttpOperationResponse[]) {
+  const numeric = responses
+    .filter(
+      (response) =>
+        typeof response.statusCodes === "number" &&
+        response.statusCodes >= 200 &&
+        response.statusCodes < 300,
+    )
+    .sort((a, b) => Number(a.statusCodes) - Number(b.statusCodes));
+  return (
+    numeric[0] ??
+    responses.find(
+      (response) =>
+        typeof response.statusCodes === "object" &&
+        response.statusCodes.start <= 299 &&
+        response.statusCodes.end >= 200,
+    )
+  );
 }
 
 export function isResource(resourceType: Model) {

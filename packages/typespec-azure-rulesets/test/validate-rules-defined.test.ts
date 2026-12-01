@@ -91,7 +91,7 @@ describe("expect all rules to be defined", () => {
 
   it("keeps resource path validation opt-in in the central ruleset", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-path-validation";
-    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });

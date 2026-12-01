@@ -6,19 +6,14 @@ import {
   type Interface,
   type Operation,
 } from "@typespec/compiler";
-import {
-  createMetadataInfo,
-  getHttpOperation,
-  resolveRequestVisibility,
-  Visibility,
-  type HttpOperation,
-  type HttpOperationResponse,
-  type HttpPayloadBody,
-} from "@typespec/http";
+import { createMetadataInfo, getHttpOperation, type HttpOperation } from "@typespec/http";
 import { getArmProviderNamespace } from "../namespace.js";
 import { resolveArmResources, type ResolvedResource } from "../resource.js";
-import { walkJsonProperties } from "./model-utils.js";
-import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
+import {
+  isInternalTypeSpec,
+  isTemplatedInterfaceOperation,
+  isTrackedResourceOperation,
+} from "./utils.js";
 
 const resourceTypePattern = /^.*\/providers\/\w+\.\w+\/\w+.*/i;
 const resourceGroupScopePattern =
@@ -87,26 +82,6 @@ function getNestedResourcePathValidity(resources: ResolvedResource[]) {
     );
   }
   return paths;
-}
-
-function firstSuccessfulResponse(responses: HttpOperationResponse[]) {
-  const numeric = responses
-    .filter(
-      (response) =>
-        typeof response.statusCodes === "number" &&
-        response.statusCodes >= 200 &&
-        response.statusCodes < 300,
-    )
-    .sort((a, b) => Number(a.statusCodes) - Number(b.statusCodes));
-  return (
-    numeric[0] ??
-    responses.find(
-      (response) =>
-        typeof response.statusCodes === "object" &&
-        response.statusCodes.start <= 299 &&
-        response.statusCodes.end >= 200,
-    )
-  );
 }
 
 export const resourcePathValidationRule = createRule({
@@ -200,43 +175,20 @@ export const resourcePathValidationRule = createRule({
       operation: HttpOperation,
       serviceNamespace: string,
     ) {
-      const { path, verb } = operation;
+      const { path } = operation;
       if (
-        (verb !== "get" && verb !== "put") ||
-        (resourceGroupScopePattern.test(path) &&
-          !invalidNestedPatterns.some((pattern) => pattern.test(path)))
+        resourceGroupScopePattern.test(path) &&
+        !invalidNestedPatterns.some((pattern) => pattern.test(path))
       ) {
         return;
       }
 
-      const response = verb === "get" ? firstSuccessfulResponse(operation.responses) : undefined;
-      const body =
-        verb === "put"
-          ? operation.parameters.body
-          : response?.responses.findLast((content) => content.body !== undefined)?.body;
-      const visibility =
-        verb === "put"
-          ? resolveRequestVisibility(context.program, operation.operation, verb)
-          : Visibility.Read;
       if (
-        hasLocation(body, visibility) &&
+        isTrackedResourceOperation(context.program, operation, metadata) &&
         markPathSeen(checkedTrackedPaths, serviceNamespace, path)
       ) {
         context.reportDiagnostic({ target, messageId: "tracked" });
       }
-    }
-
-    function hasLocation(body: HttpPayloadBody | undefined, visibility: Visibility): boolean {
-      if (body?.bodyKind !== "single" || body.type.kind !== "Model") return false;
-      for (const [name, property] of walkJsonProperties(context.program, body.type)) {
-        if (
-          name === "location" &&
-          metadata.isPayloadProperty(property, visibility, body.isExplicit)
-        ) {
-          return true;
-        }
-      }
-      return false;
     }
 
     return {
