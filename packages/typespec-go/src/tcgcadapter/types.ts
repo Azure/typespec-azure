@@ -333,10 +333,15 @@ export class TypeAdapter {
         `external type identity ${eti.identity} must be in the format <import path>.<type name>`,
         target,
       );
-    } else if (eti.package && eti.package !== importPath) {
+    } else if (
+      eti.package &&
+      importPath !== eti.package &&
+      !importPath.startsWith(`${eti.package}/`)
+    ) {
+      // package is the module containing the type, which can be in a subpackage of the module
       throw new AdapterError(
         "UnsupportedTsp",
-        `external type package ${eti.package} must match the import path ${importPath} of identity ${eti.identity}`,
+        `external type identity ${eti.identity} must be in package ${eti.package} or one of its subpackages`,
         target,
       );
     }
@@ -848,7 +853,7 @@ export class TypeAdapter {
         ptrKey += goType.name;
         break;
       case "externalType":
-        ptrKey += `${goType.kind}-${goType.module}.${goType.name}`;
+        ptrKey += `${goType.kind}-${goType.importPath}.${goType.name}`;
         break;
       case "literal": {
         // enum-value literals hold a ConstantValue object; key by its unique name.
@@ -1950,6 +1955,9 @@ function recursiveKeyName(
   obj: tcgc.SdkType,
   substituteDiscriminator: boolean,
 ): string {
+  if (obj.external) {
+    return `${root}-external-${obj.external.identity}`;
+  }
   switch (obj.kind) {
     case "array":
       return recursiveKeyName(`${root}-array`, obj.valueType, substituteDiscriminator);

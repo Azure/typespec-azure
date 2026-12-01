@@ -336,7 +336,7 @@ function getExampleValue(
           (<go.ConstantValue>example.type.literal).value,
         );
       } else if (example.type.kind === "etag") {
-        imports?.add(example.type.module);
+        imports?.addForType(example.type);
         exampleText = `${go.getTypeDeclaration(example.type, pkg)}("${escapeString(example.value)}")`;
       } else if (go.isScalar(example.type, "byte")) {
         exampleText = `io.NopCloser(bytes.NewReader([]byte("${escapeString(example.value)}")))`;

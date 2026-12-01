@@ -47,13 +47,15 @@ describe("getUniqueVarName", () => {
   });
 });
 
-describe("getExternalTypePackageName", () => {
+describe("getQualifiedTypePackageName", () => {
   it.each([
     ["github.com/paulmach/go.geojson", "geojson"],
     ["github.com/contoso/geo-go", "geo"],
     ["github.com/contoso/geo/v2", "geo"],
     ["github.com/contoso/geo", "geo"],
-  ])("derives the package name for %j", (module, expected) => {
-    expect(go.getExternalTypePackageName(new go.ExternalType("Feature", module))).toBe(expected);
+  ])("derives the package name for %j", (importPath, expected) => {
+    expect(go.getQualifiedTypePackageName(new go.ExternalType("Feature", importPath))).toBe(
+      expected,
+    );
   });
 });

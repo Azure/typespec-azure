@@ -755,6 +755,7 @@ function emitBody(
     text += `${indent.get()}body := struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
+      imports.addForType(partialBodyParam.type);
       text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
     }
     indent.pop();

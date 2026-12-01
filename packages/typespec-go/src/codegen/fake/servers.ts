@@ -689,6 +689,7 @@ function dispatchForOperationBody(
                 break;
               default: {
                 const bodyParamType = go.unwrapPtr(bodyParam.type);
+                imports.addForType(bodyParamType);
                 let bodyTypeName = go.getTypeDeclaration(bodyParamType, pkg);
                 if (bodyParamType.kind === "time") {
                   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
@@ -938,6 +939,7 @@ function dispatchForOperationBody(
     content += `${indent.get()}type partialBodyParams struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
+      imports.addForType(partialBodyParam.type);
       content += `${indent.get()}${naming.capitalize(partialBodyParam.name)} ${go.getTypeDeclaration(partialBodyParam.type, pkg)} \`json:"${partialBodyParam.serializedName}"\`\n`;
     }
     content += `${indent.pop().get()}}\n`;

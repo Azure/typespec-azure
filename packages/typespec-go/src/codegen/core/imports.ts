@@ -116,20 +116,19 @@ export class ImportManager {
         if (go.getPackageName(type.pkg) !== go.getPackageName(this.pkg)) {
           this.add(buildImportPath(type.pkg));
         }
-        break;
-      case "externalType": {
-        const pkgName = go.getExternalTypePackageName(type);
-        this.add(type.module, pkgName !== getBaseFileName(type.module) ? pkgName : undefined);
-        return;
-      }
     }
 
     // generic fallback for qualified types
     if (
       (<go.QualifiedType>type).name !== undefined &&
-      (<go.QualifiedType>type).module !== undefined
+      (<go.QualifiedType>type).importPath !== undefined
     ) {
-      this.add((<go.QualifiedType>type).module);
+      const qualifiedType = <go.QualifiedType>type;
+      const pkgName = go.getQualifiedTypePackageName(qualifiedType);
+      this.add(
+        qualifiedType.importPath,
+        pkgName !== getBaseFileName(qualifiedType.importPath) ? pkgName : undefined,
+      );
     }
   }
 

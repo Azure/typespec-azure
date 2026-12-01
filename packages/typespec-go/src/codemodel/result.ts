@@ -252,6 +252,7 @@ export function isMonomorphicResultType(
     case "any":
     case "constant":
     case "encodedBytes":
+    case "externalType":
     case "map":
     case "rawJSON":
     case "scalar":

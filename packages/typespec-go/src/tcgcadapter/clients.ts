@@ -2180,7 +2180,7 @@ export class ClientAdapter {
     ) {
       // bytes type with bytes encoding, or a TypeSpec.Http.File type, indicates a streaming binary response
       contentType = "binary";
-    } else if (sdkResponseType.kind === "union") {
+    } else if (sdkResponseType.kind === "union" && !sdkResponseType.external) {
       // this is a multi-response operation, we assume the content-type to be JSON
       contentType = "JSON";
     } else {
@@ -2215,7 +2215,7 @@ export class ClientAdapter {
         respEnv: respEnv,
         respHeaders: pageableRespHeadersMap,
       };
-    } else if (sdkResponseType.kind === "model" && sdkResponseType.external) {
+    } else if (sdkResponseType.external) {
       if (contentType !== "JSON" && contentType !== "XML") {
         throw new AdapterError(
           "UnsupportedTsp",
