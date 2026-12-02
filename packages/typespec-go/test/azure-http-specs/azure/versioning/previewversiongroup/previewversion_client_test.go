@@ -21,9 +21,10 @@ func TestPreviewVersionClient_GetWidget(t *testing.T) {
 	resp, err := client.GetWidget(ctx, fakeID, nil)
 
 	require.NoError(t, err)
-	require.Equal(t, "widget-123", *resp.ID)
-	require.Equal(t, "Sample Widget", *resp.Name)
-	require.Equal(t, "blue", *resp.Color)
+	require.NotNil(t, resp.Widget)
+	require.Equal(t, "widget-123", *resp.Widget.ID)
+	require.Equal(t, "Sample Widget", *resp.Widget.Name)
+	require.Equal(t, "blue", *resp.Widget.Color)
 }
 
 func TestPreviewVersionClient_UpdateWidgetColor(t *testing.T) {
@@ -38,7 +39,8 @@ func TestPreviewVersionClient_UpdateWidgetColor(t *testing.T) {
 
 	resp, err := client.UpdateWidgetColor(context.Background(), fakeID, colorUpdate, nil)
 	require.NoError(t, err)
-	require.Equal(t, fakeID, *resp.ID)
-	require.Equal(t, "Sample Widget", *resp.Name)
-	require.Equal(t, newColor, *resp.Color)
+	require.NotNil(t, resp.Widget)
+	require.Equal(t, fakeID, *resp.Widget.ID)
+	require.Equal(t, "Sample Widget", *resp.Widget.Name)
+	require.Equal(t, newColor, *resp.Widget.Color)
 }
