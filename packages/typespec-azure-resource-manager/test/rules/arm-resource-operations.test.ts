@@ -96,6 +96,37 @@ describe("native PUT response resources", () => {
       .toBeValid();
   });
 
+  it("rejects default-disabled custom ancestry on a legacy firewall replacement PUT", async () => {
+    await tester
+      .expect(
+        t.code`${service}
+        @Azure.ResourceManager.Legacy.customAzureResource
+        model ResourceWithWritableName { name?: string; }
+        @Azure.ResourceManager.Legacy.customAzureResource
+        model ProxyResourceWithWritableName extends ResourceWithWritableName {}
+        model FirewallRule extends ProxyResourceWithWritableName {
+          properties?: { startIpAddress?: string; };
+        }
+        @armResourceOperations interface Widgets {
+          read is ArmResourceRead<Widget>;
+          @put @action("firewallRules")
+          ${t.op("replace")} is ArmResourceActionSync<
+            Widget,
+            { value?: FirewallRule[]; },
+            ArmResponse<FirewallRule>
+          >;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ replace }) => [
+        {
+          ...nonResourceDiagnostic,
+          pos: getSourceLocation(replace).pos,
+          end: getSourceLocation(replace).end,
+        },
+      ]);
+  });
+
   it("does not treat a virtual resource declaration as a resource marker", async () => {
     await tester
       .expect(`${service} ${put("ArmResponse<External>")}`)
