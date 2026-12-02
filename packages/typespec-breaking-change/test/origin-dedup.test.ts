@@ -742,7 +742,7 @@ describe("suppression with origin", () => {
       namespace TestService;
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
-      @approvedBreakingChange("removing legacy field")
+      @breakingChangeJustification("removing legacy field")
       model Widget {
         name: string;
         @removed(Versions.v2) legacyField?: string;

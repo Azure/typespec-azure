@@ -36,11 +36,11 @@ function makeFinding(overrides: Partial<Finding> = {}): Finding {
 
 describe("suppression guidance", () => {
   describe("formatSuppressionHint", () => {
-    it("produces @approvedBreakingChange for cross-version phase", () => {
+    it("produces @breakingChangeJustification for cross-version phase", () => {
       const finding = makeFinding();
       const hint = formatSuppressionHint(finding);
       expect(hint).toBe(
-        '@approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved" })',
+        '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })',
       );
     });
 
@@ -94,7 +94,7 @@ describe("suppression guidance", () => {
       });
 
       expect(formatSuppressionHint(finding)).toBe(
-        '@approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved", path: "responses.200.body.properties.legacyStatus" })',
+        '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved", path: "responses.200.body.properties.legacyStatus" })',
       );
     });
   });
@@ -118,13 +118,13 @@ describe("suppression guidance", () => {
 
       const guidance = formatSuppressionGuidance(finding);
       expect(guidance.decorator).toBe(
-        '@approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved" })',
+        '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })',
       );
       expect(guidance.placement).toContain("Microsoft.Widget.Models.WidgetProperties.legacyStatus");
       expect(guidance.file).toBe("src/models.tsp");
       expect(guidance.example).toContain("model WidgetProperties");
       expect(guidance.example).toContain("legacyStatus");
-      expect(guidance.example).toContain("@approvedBreakingChange");
+      expect(guidance.example).toContain("@breakingChangeJustification");
     });
 
     it("returns operation-level guidance when no origin", () => {
@@ -153,7 +153,7 @@ describe("suppression guidance", () => {
       });
 
       expect(formatSuppressionGuidance(finding).decorator).toBe(
-        '@approvedBreakingChange("your reason here", #{ kind: "OperationRouteChanged" })',
+        '@breakingChangeJustification("your reason here", #{ kind: "OperationRouteChanged" })',
       );
     });
 
@@ -294,7 +294,7 @@ describe("suppression guidance in reporters", () => {
     const report = JSON.parse(formatJsonReport(result));
     const finding = report.findings[0];
     expect(finding.suppression).toBeDefined();
-    expect(finding.suppression.decorator).toContain("@approvedBreakingChange");
+    expect(finding.suppression.decorator).toContain("@breakingChangeJustification");
     expect(finding.suppression.decorator).toContain("ResponsePropertyRemoved");
     expect(finding.suppression.placement).toBeTruthy();
     expect(finding.suppression.example).toBeTruthy();
@@ -317,7 +317,7 @@ describe("suppression guidance in reporters", () => {
   it("Markdown report includes suppression guidance section", () => {
     const result = makeResult();
     const md = renderMarkdownSummary(result);
-    expect(md).toContain("@approvedBreakingChange");
+    expect(md).toContain("@breakingChangeJustification");
     expect(md).toContain("ResponsePropertyRemoved");
   });
 
@@ -327,7 +327,7 @@ describe("suppression guidance in reporters", () => {
     result.findings.push(makeFinding());
     const md = renderMarkdownSummary(result);
     // Each finding gets its own suppression hint in the table
-    const matches = md.match(/@approvedBreakingChange/g);
+    const matches = md.match(/@breakingChangeJustification/g);
     expect(matches!.length).toBeGreaterThanOrEqual(2);
   });
 
@@ -336,7 +336,7 @@ describe("suppression guidance in reporters", () => {
     const output = formatConsoleReport(result);
     expect(output).toContain("Suppress:");
     expect(output).toContain(
-      '@approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved" })',
+      '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })',
     );
   });
 

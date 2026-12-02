@@ -81,9 +81,9 @@ Available ruleSets:
 
 ### Azure.Core
 
-- [`@approvedBreakingChange`](#@approvedbreakingchange)
 - [`@approvedUnversionedChange`](#@approvedunversionedchange)
 - [`@azureServiceConfigurations`](#@azureserviceconfigurations)
+- [`@breakingChangeJustification`](#@breakingchangejustification)
 - [`@finalLocation`](#@finallocation)
 - [`@finalOperation`](#@finaloperation)
 - [`@lroCanceled`](#@lrocanceled)
@@ -100,7 +100,7 @@ Available ruleSets:
 - [`@uniqueItems`](#@uniqueitems)
 - [`@useFinalStateVia`](#@usefinalstatevia)
 
-#### `@approvedBreakingChange`
+#### `@breakingChangeJustification`
 
 Marks a breaking change as intentionally approved for cross-version comparison.
 
@@ -108,7 +108,7 @@ When placed on a type, property, operation, or namespace, it suppresses
 the matching breaking-change finding in the tool output.
 
 ```typespec
-@Azure.Core.approvedBreakingChange(reason: valueof string, options?: valueof Azure.Core.ApprovedBreakingChangeOptions)
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.ApprovedBreakingChangeOptions)
 ```
 
 ##### Target

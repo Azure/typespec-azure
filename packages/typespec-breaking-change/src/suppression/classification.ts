@@ -150,7 +150,7 @@ function computeRecommendedLabels(classifications: ClassifiedSuppression[]): str
   for (const c of classifications) {
     if (c.classification !== "new" && c.classification !== "modified") continue;
     const head = c.head!;
-    if (head.decorator === "approvedBreakingChange") {
+    if (head.decorator === "breakingChangeJustification") {
       needsBreakingChangeReview = true;
     } else if (head.decorator === "approvedUnversionedChange") {
       needsVersioningReview = true;

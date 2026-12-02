@@ -38,7 +38,7 @@ export interface AzureServiceConfiguration {
 }
 
 /**
- * Options for the approvedBreakingChange decorator.
+ * Options for the breakingChangeJustification decorator.
  */
 export interface ApprovedBreakingChangeOptions {
   /**
@@ -358,7 +358,7 @@ export type UniqueItemsDecorator = (
  * @param reason A required explanation of why the breaking change is approved.
  * @param options Optional suppression options: kind, since, and path filters.
  */
-export type ApprovedBreakingChangeDecorator = (
+export type BreakingChangeJustificationDecorator = (
   context: DecoratorContext,
   target:
     | Model
@@ -419,6 +419,6 @@ export type AzureCoreDecorators = {
   finalOperation: FinalOperationDecorator;
   useFinalStateVia: UseFinalStateViaDecorator;
   uniqueItems: UniqueItemsDecorator;
-  approvedBreakingChange: ApprovedBreakingChangeDecorator;
+  breakingChangeJustification: BreakingChangeJustificationDecorator;
   approvedUnversionedChange: ApprovedUnversionedChangeDecorator;
 };

@@ -107,7 +107,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("approved")
+        @breakingChangeJustification("approved")
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -122,7 +122,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -136,7 +136,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("approved", #{ kind: "RequestPropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "RequestPropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -150,7 +150,7 @@ describe("suppression mechanics", () => {
   it("model: WITHOUT path — does NOT suppress property finding", async () => {
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("approved")
+      @breakingChangeJustification("approved")
       model Widget {
         name: string;
         @removed(Versions.v2)
@@ -164,7 +164,7 @@ describe("suppression mechanics", () => {
   it("model: WITH relative path — suppresses matching property", async () => {
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("approved", #{ path: "properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "properties.legacy" })
       model Widget {
         name: string;
         @removed(Versions.v2)
@@ -179,7 +179,7 @@ describe("suppression mechanics", () => {
   it("model: path targets one property — other NOT suppressed", async () => {
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("approved", #{ path: "properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "properties.legacy" })
       model Widget {
         name: string;
         @removed(Versions.v2) legacy?: string;
@@ -194,7 +194,7 @@ describe("suppression mechanics", () => {
   it("model: wrong path — does NOT suppress", async () => {
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("approved", #{ path: "properties.nonexistent" })
+      @breakingChangeJustification("approved", #{ path: "properties.nonexistent" })
       model Widget {
         name: string;
         @removed(Versions.v2)
@@ -215,7 +215,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @get
-      @approvedBreakingChange("approved")
+      @breakingChangeJustification("approved")
       op getWidget(): Widget;
     `);
     expect(errors(findings).length).toBeGreaterThan(0);
@@ -229,7 +229,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.legacy" })
       op getWidget(): Widget;
     `);
     expect(errors(findings)).toHaveLength(0);
@@ -244,7 +244,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @post
-      @approvedBreakingChange("approved", #{ path: "request.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "request.body.properties.legacy" })
       op createWidget(@body body: WidgetCreate): void;
     `);
     expect(errors(findings)).toHaveLength(0);
@@ -255,7 +255,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget { name: string; }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "request.query.filter" })
+      @breakingChangeJustification("approved", #{ path: "request.query.filter" })
       op listWidgets(@removed(Versions.v2) @query filter?: string): Widget[];
     `);
     const errs = errors(findings).filter(
@@ -269,7 +269,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget { name: string; }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "request.headers.x-custom" })
+      @breakingChangeJustification("approved", #{ path: "request.headers.x-custom" })
       op getWidget(@removed(Versions.v2) @header xCustom?: string): Widget;
     `);
     const errs = errors(findings).filter(
@@ -286,7 +286,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.wrong" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.wrong" })
       op getWidget(): Widget;
     `);
     expect(errors(findings).length).toBeGreaterThan(0);
@@ -297,7 +297,7 @@ describe("suppression mechanics", () => {
     const findings = await analyze(`
       ${baseSpec}
       @route("/widgets/{id}") @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.legacy" })
       op getWidget(@path id: string): { name: string; @removed(Versions.v2) legacy?: string; };
 
       @route("/items") @get
@@ -311,7 +311,7 @@ describe("suppression mechanics", () => {
     const findings = await analyze(`
       ${baseSpec}
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.legacy" })
       op getWidget(): { name: string; @removed(Versions.v2) legacy?: string; };
     `);
     expect(errors(findings)).toHaveLength(0);
@@ -321,7 +321,7 @@ describe("suppression mechanics", () => {
     const findings = await analyze(`
       ${baseSpec}
       @route("/widgets") @post
-      @approvedBreakingChange("approved", #{ path: "request.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "request.body.properties.legacy" })
       op createWidget(@body body: { name: string; @removed(Versions.v2) legacy?: string; }): void;
     `);
     expect(errors(findings)).toHaveLength(0);
@@ -333,7 +333,7 @@ describe("suppression mechanics", () => {
     const findings = await analyze(`
       @versioned(Versions)
       @service
-      @approvedBreakingChange("approved", #{ path: "properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "properties.legacy" })
       namespace TestService;
 
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
@@ -352,7 +352,7 @@ describe("suppression mechanics", () => {
     const findings = await analyze(`
       @versioned(Versions)
       @service
-      @approvedBreakingChange("approved")
+      @breakingChangeJustification("approved")
       namespace TestService;
 
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
@@ -374,7 +374,7 @@ describe("suppression mechanics", () => {
       model Address { @removed(Versions.v2) city?: string; street: string; }
       model Widget { name: string; address: Address; }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.address.properties.city" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.address.properties.city" })
       op getWidget(): Widget;
     `);
     expect(errors(findings)).toHaveLength(0);
@@ -383,7 +383,7 @@ describe("suppression mechanics", () => {
   it("nested: relative path from model", async () => {
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("approved", #{ path: "properties.city" })
+      @breakingChangeJustification("approved", #{ path: "properties.city" })
       model Address { @removed(Versions.v2) city?: string; street: string; }
       model Widget { name: string; address: Address; }
       @route("/widgets") @get op getWidget(): Widget;
@@ -402,7 +402,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{
+      @breakingChangeJustification("approved", #{
         kind: "RequestPropertyRemoved",
         path: "responses.200.body.properties.legacy"
       })
@@ -423,7 +423,7 @@ describe("suppression mechanics", () => {
         @removed(Versions.v2) legacy?: string;
       }
       @route("/widgets") @get
-      @approvedBreakingChange("approved", #{
+      @breakingChangeJustification("approved", #{
         path: "responses.200.body.properties.legacy",
         since: "2026-01-01"
       })
@@ -461,7 +461,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("field no longer needed")
+        @breakingChangeJustification("field no longer needed")
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -478,7 +478,7 @@ describe("suppression mechanics", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("approved removal")
+        @breakingChangeJustification("approved removal")
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -507,7 +507,7 @@ describe("suppression with versioning decorators", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("property deprecated")
+        @breakingChangeJustification("property deprecated")
         @removed(Versions.v2)
         legacy?: string;
       }
@@ -523,7 +523,7 @@ describe("suppression with versioning decorators", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("new required field for v2")
+        @breakingChangeJustification("new required field for v2")
         @added(Versions.v2)
         region: string;
       }
@@ -543,7 +543,7 @@ describe("suppression with versioning decorators", () => {
       ${baseSpec}
       model Widget {
         name: string;
-        @approvedBreakingChange("widening count to int64")
+        @breakingChangeJustification("widening count to int64")
         @typeChangedFrom(Versions.v2, int32)
         count: int64;
       }
@@ -562,7 +562,7 @@ describe("suppression with versioning decorators", () => {
     const findings = await analyze(`
       ${baseSpec}
       model Inner {
-        @approvedBreakingChange("widening age to int64")
+        @breakingChangeJustification("widening age to int64")
         @typeChangedFrom(Versions.v2, int32)
         age: int64;
       }
@@ -583,7 +583,7 @@ describe("suppression with versioning decorators", () => {
     const findings = await analyze(`
       ${baseSpec}
       model Item {
-        @approvedBreakingChange("widening count")
+        @breakingChangeJustification("widening count")
         @typeChangedFrom(Versions.v2, int32)
         count: int64;
       }
@@ -603,7 +603,7 @@ describe("suppression with versioning decorators", () => {
     const findings = await analyze(`
       ${baseSpec}
       model PetDetails {
-        @approvedBreakingChange("widening lives")
+        @breakingChangeJustification("widening lives")
         @typeChangedFrom(Versions.v2, int32)
         lives: int64;
         breed: string;
@@ -621,7 +621,7 @@ describe("suppression with versioning decorators", () => {
     const findings = await analyze(`
       ${baseSpec}
       model Widget {
-        @approvedBreakingChange("relaxing requirement")
+        @breakingChangeJustification("relaxing requirement")
         @madeOptional(Versions.v2)
         name?: string;
       }
@@ -639,7 +639,7 @@ describe("suppression with versioning decorators", () => {
     const findings = await analyze(`
       ${baseSpec}
       model Widget {
-        @approvedBreakingChange("renaming for clarity")
+        @breakingChangeJustification("renaming for clarity")
         @renamedFrom(Versions.v2, "legacyName")
         displayName: string;
       }
@@ -657,7 +657,7 @@ describe("suppression with versioning decorators", () => {
     // Correct pattern: put suppression on the containing model with path.
     const findings = await analyze(`
       ${baseSpec}
-      @approvedBreakingChange("property removal approved", #{ path: "properties.legacy" })
+      @breakingChangeJustification("property removal approved", #{ path: "properties.legacy" })
       model Widget {
         name: string;
         @removed(Versions.v2)

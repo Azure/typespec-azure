@@ -22,7 +22,7 @@ describe("pipeline stage observation", () => {
         @service @versioned(Versions) namespace Widgets;
         enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
         model Widget {
-          @approvedBreakingChange("accepted", #{ kind: "ResourcePropertyTypeChanged", since: "2025-01-01" })
+          @breakingChangeJustification("accepted", #{ kind: "ResourcePropertyTypeChanged", since: "2025-01-01" })
           @typeChangedFrom(Versions.v2, string)
           value: boolean;
         }

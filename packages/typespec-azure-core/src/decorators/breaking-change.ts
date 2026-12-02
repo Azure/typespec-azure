@@ -21,7 +21,7 @@ export interface ResolvedSuppression {
   target: Type;
 }
 
-export function $approvedBreakingChange(
+export function $breakingChangeJustification(
   context: DecoratorContext,
   target: Type,
   reason: string,

@@ -7,7 +7,7 @@ export { formatResult, main, parseArgs, type CliOptions } from "./cli/cli.js";
 export { createApproveBreakingChangeCodeFix } from "./suppression/codefixes.js";
 export { compileService, type CompileOptions } from "./cli/compile.js";
 export {
-  $approvedBreakingChange,
+  $breakingChangeJustification,
   $approvedUnversionedChange,
   findSuppressions,
   findUnversionedSuppressions,

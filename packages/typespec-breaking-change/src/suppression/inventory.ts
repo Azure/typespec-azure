@@ -11,7 +11,7 @@ import type { Program, Type } from "@typespec/compiler";
  */
 export interface NormalizedSuppressionRecord {
   /** Decorator family */
-  decorator: "approvedBreakingChange" | "approvedUnversionedChange";
+  decorator: "breakingChangeJustification" | "approvedUnversionedChange";
   /** Stable identity of the declaration this is attached to */
   anchorIdentity: string;
   /** Whether decorator is on the target declaration or an ancestor */
@@ -135,7 +135,7 @@ export function buildSuppressionInventory(program: Program): NormalizedSuppressi
   collectFromStateMap(
     program,
     BreakingChangeStateKeys.approvedBreakingChange,
-    "approvedBreakingChange",
+    "breakingChangeJustification",
     records,
   );
   collectFromStateMap(
@@ -151,7 +151,7 @@ export function buildSuppressionInventory(program: Program): NormalizedSuppressi
 function collectFromStateMap(
   program: Program,
   stateKey: symbol,
-  decorator: "approvedBreakingChange" | "approvedUnversionedChange",
+  decorator: "breakingChangeJustification" | "approvedUnversionedChange",
   records: NormalizedSuppressionRecord[],
 ): void {
   if (typeof program.stateMap !== "function") return;

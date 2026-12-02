@@ -38,7 +38,7 @@ describe("record comparisons", () => {
       @service @versioned(Versions) namespace Test;
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
       model Widget {
-        @approvedBreakingChange("Reviewed.", #{ kind: "ResourcePropertyTypeChanged" })
+        @breakingChangeJustification("Reviewed.", #{ kind: "ResourcePropertyTypeChanged" })
         @typeChangedFrom(Versions.v2, Record<Record<string>>)
         tags: Record<Record<int32>>;
       }

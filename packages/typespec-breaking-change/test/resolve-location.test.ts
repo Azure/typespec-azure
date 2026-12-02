@@ -1161,7 +1161,7 @@ describe("resolveFindingLocation", () => {
 
         model Widget {
           name: string;
-          @approvedBreakingChange("city removed", #{ kind: "ResourcePropertyRemoved" })
+          @breakingChangeJustification("city removed", #{ kind: "ResourcePropertyRemoved" })
           @removed(Versions.v2)
           city?: string;
         }

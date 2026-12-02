@@ -1,3 +1,4 @@
+import { resolveCodeFix } from "@typespec/compiler";
 import { describe, it, expect } from "vitest";
 import { createApproveBreakingChangeCodeFix } from "../src/suppression/codefixes.js";
 import { emitFindingDiagnostics } from "../src/suppression/diagnostics.js";
@@ -32,6 +33,9 @@ describe("codefixes", () => {
     const codefix = createApproveBreakingChangeCodeFix(errorFindings[0]);
     expect(codefix).toBeDefined();
     expect(codefix!.id).toContain("add-decorator");
+    const edits = await resolveCodeFix(codefix!);
+    expect(edits).toHaveLength(1);
+    expect(edits[0].text).toContain("@breakingChangeJustification(");
   });
 
   it("returns undefined when finding has no targetable type", () => {

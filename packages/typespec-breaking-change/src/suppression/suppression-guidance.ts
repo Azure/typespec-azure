@@ -9,7 +9,7 @@ import { resolveSuppressionTarget } from "./target.js";
  * a detected breaking change if it is intentional.
  */
 export interface SuppressionGuidance {
-  /** The decorator to add (e.g., `@approvedBreakingChange("reason", #{ kind: "SomeKind" })`). */
+  /** The decorator to add (e.g., `@breakingChangeJustification("reason", #{ kind: "SomeKind" })`). */
   decorator: string;
   /** Where to place it: description of the target location. */
   placement: string;
@@ -163,7 +163,7 @@ export function formatSuppressionDiff(finding: Finding): string {
 
 function buildDecorator(finding: Finding, reason: string, path?: string): string {
   const decoratorName =
-    finding.phase === "same-version" ? "@approvedUnversionedChange" : "@approvedBreakingChange";
+    finding.phase === "same-version" ? "@approvedUnversionedChange" : "@breakingChangeJustification";
   const suppressionPath = path ?? resolveSuppressionTarget(finding).path;
   const pathOption = suppressionPath ? `, path: "${suppressionPath}"` : "";
   return `${decoratorName}("${reason}", #{ kind: "${finding.diff.kind}"${pathOption} })`;

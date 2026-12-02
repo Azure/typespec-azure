@@ -11,7 +11,7 @@ async function compileWithSuppressions(code: string) {
 }
 
 describe("suppression inventory", () => {
-  it("collects a direct @approvedBreakingChange on a property", async () => {
+  it("collects a direct @breakingChangeJustification on a property", async () => {
     const program = await compileWithSuppressions(`
       @versioned(Versions)
       @service
@@ -19,7 +19,7 @@ describe("suppression inventory", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("legacy removal", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("legacy removal", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -28,20 +28,20 @@ describe("suppression inventory", () => {
 
     const inventory = buildSuppressionInventory(program);
     expect(inventory.length).toBe(1);
-    expect(inventory[0].decorator).toBe("approvedBreakingChange");
+    expect(inventory[0].decorator).toBe("breakingChangeJustification");
     expect(inventory[0].kind).toBe("ResponsePropertyRemoved");
     expect(inventory[0].reason).toBe("legacy removal");
     expect(inventory[0].placement).toBe("direct");
   });
 
-  it("collects a parent-placed @approvedBreakingChange with path", async () => {
+  it("collects a parent-placed @breakingChangeJustification with path", async () => {
     const program = await compileWithSuppressions(`
       @versioned(Versions)
       @service
       namespace TestService;
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
-      @approvedBreakingChange("removal approved", #{ kind: "ResponsePropertyRemoved", path: "properties.legacy" })
+      @breakingChangeJustification("removal approved", #{ kind: "ResponsePropertyRemoved", path: "properties.legacy" })
       model Widget {
         @removed(Versions.v2)
         legacy?: string;
@@ -84,8 +84,8 @@ describe("suppression inventory", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("response removal", #{ kind: "ResponsePropertyRemoved" })
-        @approvedBreakingChange("request removal", #{ kind: "RequestPropertyRemoved" })
+        @breakingChangeJustification("response removal", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("request removal", #{ kind: "RequestPropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -110,7 +110,7 @@ describe("suppression inventory", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("first removal only", #{ kind: "ResponsePropertyRemoved", since: "2025-01-01" })
+        @breakingChangeJustification("first removal only", #{ kind: "ResponsePropertyRemoved", since: "2025-01-01" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -131,7 +131,7 @@ describe("suppression inventory", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("legacy removal", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("legacy removal", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -170,7 +170,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved in PR", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved in PR", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -194,7 +194,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("legacy removal approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("legacy removal approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -221,7 +221,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("legacy removal approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("legacy removal approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -258,7 +258,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("old reason", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("old reason", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -272,7 +272,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("new reason", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("new reason", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -296,7 +296,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
+        @breakingChangeJustification("removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -310,7 +310,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("removal", #{ kind: "ResponsePropertyRemoved", since: "2025-01-01" })
+        @breakingChangeJustification("removal", #{ kind: "ResponsePropertyRemoved", since: "2025-01-01" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -334,7 +334,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("type changed", #{ kind: "ResponsePropertyTypeChanged" })
+        @breakingChangeJustification("type changed", #{ kind: "ResponsePropertyTypeChanged" })
         name: string;
       }
     `);
@@ -346,8 +346,8 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("type changed", #{ kind: "ResponsePropertyTypeChanged" })
-        @approvedBreakingChange("made optional", #{ kind: "ResponsePropertyMadeOptional" })
+        @breakingChangeJustification("type changed", #{ kind: "ResponsePropertyTypeChanged" })
+        @breakingChangeJustification("made optional", #{ kind: "ResponsePropertyMadeOptional" })
         name: string;
       }
     `);
@@ -370,7 +370,7 @@ describe("suppression classification (A1)", () => {
     expect(madeOptional?.classification).toBe("new");
   });
 
-  it("recommends BreakingChangeReviewRequired for new @approvedBreakingChange", async () => {
+  it("recommends BreakingChangeReviewRequired for new @breakingChangeJustification", async () => {
     const baseProgram = await compileWithSuppressions(`
       @versioned(Versions)
       @service
@@ -386,7 +386,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -439,7 +439,7 @@ describe("suppression classification (A1)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -461,22 +461,22 @@ describe("version scoping (A2)", () => {
     {
       name: "first transition approved",
       approvals:
-        '@approvedBreakingChange("first", #{ kind: "ResponsePropertyTypeChanged", since: "2024-01-01" })',
+        '@breakingChangeJustification("first", #{ kind: "ResponsePropertyTypeChanged", since: "2024-01-01" })',
       suppressed: [true, false],
       ambiguous: false,
     },
     {
       name: "both transitions approved separately",
       approvals: `
-        @approvedBreakingChange("first", #{ kind: "ResponsePropertyTypeChanged", since: "2024-01-01" })
-        @approvedBreakingChange("second", #{ kind: "ResponsePropertyTypeChanged", since: "2025-01-01" })
+        @breakingChangeJustification("first", #{ kind: "ResponsePropertyTypeChanged", since: "2024-01-01" })
+        @breakingChangeJustification("second", #{ kind: "ResponsePropertyTypeChanged", since: "2025-01-01" })
       `,
       suppressed: [true, true],
       ambiguous: false,
     },
     {
       name: "unscoped approval is ambiguous",
-      approvals: '@approvedBreakingChange("too broad", #{ kind: "ResponsePropertyTypeChanged" })',
+      approvals: '@breakingChangeJustification("too broad", #{ kind: "ResponsePropertyTypeChanged" })',
       suppressed: [true, false],
       ambiguous: true,
     },
@@ -530,7 +530,7 @@ describe("version scoping (A2)", () => {
       enum Versions { v1: "2023-01-01", v2: "2024-01-01", v3: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("only first removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
+        @breakingChangeJustification("only first removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -574,7 +574,7 @@ describe("version scoping (A2)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("single occurrence approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("single occurrence approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -602,7 +602,7 @@ describe("version scoping (A2)", () => {
       enum Versions { v1: "2023-01-01", v2: "2024-01-01", v3: "2025-01-01", v4: "2026-01-01" }
 
       model Widget {
-        @approvedBreakingChange("too broad", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("too broad", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         @added(Versions.v3)
         @removed(Versions.v4)
@@ -629,8 +629,8 @@ describe("version scoping (A2)", () => {
       enum Versions { v1: "2023-01-01", v2: "2024-01-01", v3: "2025-01-01", v4: "2026-01-01" }
 
       model Widget {
-        @approvedBreakingChange("first removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
-        @approvedBreakingChange("second removal", #{ kind: "ResponsePropertyRemoved", since: "2026-01-01" })
+        @breakingChangeJustification("first removal", #{ kind: "ResponsePropertyRemoved", since: "2024-01-01" })
+        @breakingChangeJustification("second removal", #{ kind: "ResponsePropertyRemoved", since: "2026-01-01" })
         @removed(Versions.v2)
         @added(Versions.v3)
         @removed(Versions.v4)
@@ -683,7 +683,7 @@ describe("pipeline integration (A1 + A2)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved in this PR", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved in this PR", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -717,7 +717,7 @@ describe("pipeline integration (A1 + A2)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;
@@ -743,7 +743,7 @@ describe("pipeline integration (A1 + A2)", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("approved", #{ kind: "ResponsePropertyRemoved" })
+        @breakingChangeJustification("approved", #{ kind: "ResponsePropertyRemoved" })
         @removed(Versions.v2)
         legacy?: string;
         name: string;

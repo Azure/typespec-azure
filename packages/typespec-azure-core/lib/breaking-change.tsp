@@ -3,7 +3,7 @@ using TypeSpec.Reflection;
 namespace Azure.Core;
 
 /**
- * Options for the approvedBreakingChange decorator.
+ * Options for the breakingChangeJustification decorator.
  */
 model ApprovedBreakingChangeOptions {
   /** Optional DiffKind filter (e.g., "ResponsePropertyRemoved"). */
@@ -30,7 +30,7 @@ model ApprovedBreakingChangeOptions {
  * @param reason A required explanation of why the breaking change is approved.
  * @param options Optional suppression options: kind, since, and path filters.
  */
-extern dec approvedBreakingChange(
+extern dec breakingChangeJustification(
   target:
     | Model
     | ModelProperty

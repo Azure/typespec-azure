@@ -66,7 +66,7 @@ describe("orchestrator", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("legacy field removal")
+        @breakingChangeJustification("legacy field removal")
         @removed(Versions.v2)
         legacy?: string;
 
@@ -107,7 +107,7 @@ describe("orchestrator", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01", v3: "2026-01-01" }
 
       model Widget {
-        @approvedBreakingChange("property removed starting v3", #{ kind: "RequestPropertyRemoved", since: "2026-01-01" })
+        @breakingChangeJustification("property removed starting v3", #{ kind: "RequestPropertyRemoved", since: "2026-01-01" })
         @removed(Versions.v2)
         legacy?: string;
 
@@ -180,7 +180,7 @@ describe("orchestrator", () => {
 
       model Fleet {
         name: string;
-        @approvedBreakingChange("legacyId replaced by name field")
+        @breakingChangeJustification("legacyId replaced by name field")
         @removed(Versions.v2) legacyId?: string;
       }
 
@@ -218,7 +218,7 @@ describe("orchestrator", () => {
 
       @route("/widgets")
       @get
-      @approvedBreakingChange("approved", #{ path: "responses.200.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "responses.200.body.properties.legacy" })
       op getWidget(): { name: string; @removed(Versions.v2) legacy?: string; };
     `);
 
@@ -237,7 +237,7 @@ describe("orchestrator", () => {
 
       @route("/widgets")
       @post
-      @approvedBreakingChange("approved", #{ path: "request.body.properties.legacy" })
+      @breakingChangeJustification("approved", #{ path: "request.body.properties.legacy" })
       op createWidget(@body body: { name: string; @removed(Versions.v2) legacy?: string; }): void;
     `);
 
@@ -833,8 +833,8 @@ describe("orchestrator", () => {
 
         model Employee {
           name: string;
-          @approvedBreakingChange("city removed", #{ kind: "RequestPropertyRemoved" })
-          @approvedBreakingChange("city removed", #{ kind: "ResponsePropertyRemoved" })
+          @breakingChangeJustification("city removed", #{ kind: "RequestPropertyRemoved" })
+          @breakingChangeJustification("city removed", #{ kind: "ResponsePropertyRemoved" })
           @removed(Versions.v2)
           city?: string;
         }
@@ -880,8 +880,8 @@ describe("orchestrator", () => {
         }
 
         model EmployeeProperties {
-          @approvedBreakingChange("city removed", #{ kind: "RequestPropertyRemoved" })
-          @approvedBreakingChange("city removed", #{ kind: "ResponsePropertyRemoved" })
+          @breakingChangeJustification("city removed", #{ kind: "RequestPropertyRemoved" })
+          @breakingChangeJustification("city removed", #{ kind: "ResponsePropertyRemoved" })
           @removed(Versions.v2)
           city?: string;
           department: string;
@@ -959,7 +959,7 @@ describe("orchestrator", () => {
 
         model Widget {
           name: string;
-          @approvedBreakingChange("intentional removal", #{ kind: "ResourcePropertyRemoved" })
+          @breakingChangeJustification("intentional removal", #{ kind: "ResourcePropertyRemoved" })
           @removed(Versions.v2)
           city?: string;
         }
@@ -998,7 +998,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("legacy removed", #{ kind: "ResourcePropertyRemoved" })
+            @breakingChangeJustification("legacy removed", #{ kind: "ResourcePropertyRemoved" })
             @removed(Versions.v2)
             legacy?: string;
           }
@@ -1029,7 +1029,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("count changed", #{ kind: "ResourcePropertyTypeChanged" })
+            @breakingChangeJustification("count changed", #{ kind: "ResourcePropertyTypeChanged" })
             @typeChangedFrom(Versions.v2, string)
             count: int32;
           }
@@ -1060,7 +1060,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("status relaxed", #{ kind: "ResourcePropertyMadeOptional" })
+            @breakingChangeJustification("status relaxed", #{ kind: "ResourcePropertyMadeOptional" })
             @madeOptional(Versions.v2)
             status?: string;
           }
@@ -1091,7 +1091,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("sku required", #{ kind: "ResourcePropertyMadeRequired" })
+            @breakingChangeJustification("sku required", #{ kind: "ResourcePropertyMadeRequired" })
             @madeRequired(Versions.v2)
             sku: string;
           }
@@ -1120,11 +1120,11 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("legacy removed", #{ kind: "ResourcePropertyRemoved" })
+            @breakingChangeJustification("legacy removed", #{ kind: "ResourcePropertyRemoved" })
             @removed(Versions.v2)
             legacy?: string;
 
-            @approvedBreakingChange("count changed", #{ kind: "ResourcePropertyTypeChanged" })
+            @breakingChangeJustification("count changed", #{ kind: "ResourcePropertyTypeChanged" })
             @typeChangedFrom(Versions.v2, string)
             count: int32;
           }
@@ -1157,7 +1157,7 @@ describe("orchestrator", () => {
 
           model CreateWidgetRequest {
             name: string;
-            @approvedBreakingChange("legacy removed", #{ kind: "RequestPropertyRemoved" })
+            @breakingChangeJustification("legacy removed", #{ kind: "RequestPropertyRemoved" })
             @removed(Versions.v2)
             legacy?: string;
           }
@@ -1185,7 +1185,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("legacy removed", #{ kind: "ResponsePropertyRemoved" })
+            @breakingChangeJustification("legacy removed", #{ kind: "ResponsePropertyRemoved" })
             @removed(Versions.v2)
             legacy?: string;
           }
@@ -1213,7 +1213,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("wrong kind", #{ kind: "ResourcePropertyTypeChanged" })
+            @breakingChangeJustification("wrong kind", #{ kind: "ResourcePropertyTypeChanged" })
             @removed(Versions.v2)
             legacy?: string;
           }
@@ -1244,7 +1244,7 @@ describe("orchestrator", () => {
 
           model Widget {
             name: string;
-            @approvedBreakingChange("legacy removed", #{ kind: "RequestPropertyRemoved" })
+            @breakingChangeJustification("legacy removed", #{ kind: "RequestPropertyRemoved" })
             @removed(Versions.v2)
             legacy?: string;
           }

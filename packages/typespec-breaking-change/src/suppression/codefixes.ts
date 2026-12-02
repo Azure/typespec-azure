@@ -8,7 +8,7 @@ import type { Finding } from "../types.js";
 import { resolveSuppressionTarget } from "./target.js";
 
 /**
- * Create a codefix that adds @approvedBreakingChange decorator to suppress a finding.
+ * Create a codefix that adds @breakingChangeJustification decorator to suppress a finding.
  *
  * Targets the origin declaration type when available (suppresses all uses of that declaration),
  * falling back to the head type (wire type where the change was detected).
@@ -24,7 +24,7 @@ export function createApproveBreakingChangeCodeFix(finding: Finding): CodeFix | 
     ? `, path: "${escapeString(suppressionTarget.path)}"`
     : "";
 
-  return createAddDecoratorCodeFix(target as DiagnosticTarget, "approvedBreakingChange", [
+  return createAddDecoratorCodeFix(target as DiagnosticTarget, "breakingChangeJustification", [
     `"Approved: ${escapeString(finding.diff.message)}"`,
     `#{ kind: "${escapeString(finding.diff.kind)}"${pathOption} }`,
   ]);

@@ -8,7 +8,7 @@ import { createApproveBreakingChangeCodeFix } from "./codefixes.js";
  *
  * Each unsuppressed error-severity finding becomes a diagnostic with:
  * - Source location pointing to the origin or head declaration
- * - A codefix to add @approvedBreakingChange decorator
+ * - A codefix to add @breakingChangeJustification decorator
  *
  * This integrates with the TypeSpec IDE experience (VS Code, etc.) so users
  * see breaking changes inline and can apply the suppression codefix.

@@ -7,8 +7,8 @@ import type { AzureCoreTraitsPrivateDecorators } from "../generated-defs/Azure.C
 import { $requestParameter, $responseProperty } from "./decorators.js";
 import { $azureServiceConfigurations } from "./decorators/azure-service-configurations.js";
 import {
-  $approvedBreakingChange,
   $approvedUnversionedChange,
+  $breakingChangeJustification,
 } from "./decorators/breaking-change.js";
 import { $finalLocation } from "./decorators/final-location.js";
 import { $finalOperation } from "./decorators/final-operation.js";
@@ -55,7 +55,7 @@ export { $onValidate } from "./validate.js";
 /** @internal */
 export const $decorators = {
   "Azure.Core": {
-    approvedBreakingChange: $approvedBreakingChange,
+    breakingChangeJustification: $breakingChangeJustification,
     approvedUnversionedChange: $approvedUnversionedChange,
     azureServiceConfigurations: $azureServiceConfigurations,
     lroStatus: $lroStatus,

@@ -326,7 +326,7 @@ function findMatchingClassification(
 ): "new" | "existing" | "modified" | undefined {
   const diffKind = finding.diff.kind;
   const decorator =
-    finding.phase === "same-version" ? "approvedUnversionedChange" : "approvedBreakingChange";
+    finding.phase === "same-version" ? "approvedUnversionedChange" : "breakingChangeJustification";
 
   for (const c of comparison.classifications) {
     if (c.classification === "removed") continue;

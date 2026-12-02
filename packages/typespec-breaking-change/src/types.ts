@@ -148,7 +148,7 @@ export interface ApiDiff {
   /**
    * Reference to the TypeSpec Operation node in the head compilation.
    * Used for operation-scoped suppression: when a finding targets an inline model
-   * (no named type to decorate), putting @approvedBreakingChange on the operation
+   * (no named type to decorate), putting @breakingChangeJustification on the operation
    * suppresses findings for that operation only.
    */
   operationType?: Type;

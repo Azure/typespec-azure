@@ -34,7 +34,7 @@ describe("applySuppressions", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("migrating to new field")
+        @breakingChangeJustification("migrating to new field")
         @removed(Versions.v2)
         legacy?: string;
 
@@ -129,7 +129,7 @@ describe("applySuppressions", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("reason", #{ kind: "RequestPropertyRemoved" })
+        @breakingChangeJustification("reason", #{ kind: "RequestPropertyRemoved" })
         @typeChangedFrom(Versions.v2, string)
         count: int32;
       }
@@ -203,7 +203,7 @@ describe("applySuppressions", () => {
 
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
-      @approvedBreakingChange("refactoring model")
+      @breakingChangeJustification("refactoring model")
       model Widget {
         @removed(Versions.v2)
         legacy?: string;
@@ -265,7 +265,7 @@ describe("applySuppressions", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
 
       model Widget {
-        @approvedBreakingChange("optional expansion")
+        @breakingChangeJustification("optional expansion")
         @added(Versions.v2)
         nickname?: string;
 

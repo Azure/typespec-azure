@@ -145,7 +145,7 @@ describe("reporters", () => {
         Element: body.properties.legacyStatus
         Phase: cross-version (2024-01-01 → 2025-01-01)
         Location: src/main.tsp:45
-        Suppress: @approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved" })
+        Suppress: @breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })
 
       ─────────────────────────────
       Results: 1 errors, 1 suppressed, 1 ignored (cross-version)
@@ -167,7 +167,7 @@ describe("reporters", () => {
         Element: body.properties.legacyStatus
         Phase: cross-version (2024-01-01 → 2025-01-01)
         Location: src/main.tsp:45
-        Suppress: @approvedBreakingChange("your reason here", #{ kind: "ResponsePropertyRemoved" })
+        Suppress: @breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })
 
       SUPPRESSED  RequestPropertyRemoved
         Request property 'legacyField' was removed
@@ -269,7 +269,7 @@ describe("reporters", () => {
     });
     // Unsuppressed error findings include suppression guidance
     expect(report.findings[0].suppression).toBeDefined();
-    expect(report.findings[0].suppression.decorator).toContain("@approvedBreakingChange");
+    expect(report.findings[0].suppression.decorator).toContain("@breakingChangeJustification");
     expect(report.findings[0].suppression.decorator).toContain("ResponsePropertyRemoved");
     expect(report.timing).toEqual(createResult().timing);
   });

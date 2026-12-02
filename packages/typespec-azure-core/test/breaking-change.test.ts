@@ -9,8 +9,8 @@ import type {
 } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
 import {
-  $approvedBreakingChange,
   $approvedUnversionedChange,
+  $breakingChangeJustification,
   $lib,
   findSuppressions,
   findUnversionedSuppressions,
@@ -27,7 +27,7 @@ describe("suppression decorators", () => {
     async () => {
       const { program } = await Tester.compile(`
       namespace Test;
-      @approvedBreakingChange("Reviewed.", #{ kind: "OperationRemoved", since: "2025-01-01", path: "operations.read" })
+      @breakingChangeJustification("Reviewed.", #{ kind: "OperationRemoved", since: "2025-01-01", path: "operations.read" })
       @approvedUnversionedChange("Migration.", #{ kind: "OperationRemoved", path: "operations.read" })
       model Widget {}
     `);
@@ -65,7 +65,7 @@ describe("suppression decorators", () => {
     expect(diagnostic.target).toBe(widget);
   });
 
-  it.each(["approvedBreakingChange", "approvedUnversionedChange"])(
+  it.each(["breakingChangeJustification", "approvedUnversionedChange"])(
     "diagnoses invalid kinds passed through @%s without storing approval metadata",
     async (decorator) => {
       const [{ program }, diagnostics] = await Tester.compileAndDiagnose(`
@@ -89,7 +89,7 @@ describe("suppression decorators", () => {
   it("enumerates unversioned approvals without including cross-version approvals", async () => {
     const { program } = await Tester.compile(`
       namespace Test;
-      @approvedBreakingChange("Versioned.")
+      @breakingChangeJustification("Versioned.")
       @approvedUnversionedChange("Model migration.")
       model Widget {
         @approvedUnversionedChange("Property migration.", #{ kind: "ResponsePropertyRemoved" })
@@ -117,7 +117,7 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "Reviewed and approved.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "Reviewed and approved.", {
       kind: "RequestPropertyRemoved",
     });
 
@@ -134,8 +134,8 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "First approval.");
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "Second approval.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "First approval.");
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "Second approval.", {
       kind: "ResponsePropertyRemoved",
     });
 
@@ -153,7 +153,7 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "Versioned approval.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "Versioned approval.", {
       kind: "RequestPropertyRemoved",
     });
     $approvedUnversionedChange({ program } as DecoratorContext, widget, "Phase A approval.", {
@@ -180,14 +180,14 @@ describe("suppression decorators", () => {
     const widget = getModel(program, "Widget");
     const name = getProperty(widget, "name");
 
-    $approvedBreakingChange(
+    $breakingChangeJustification(
       { program } as DecoratorContext,
       namespace,
       "Namespace-level approval.",
       { kind: "RequestPropertyRemoved" },
     );
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "Model-level approval.");
-    $approvedBreakingChange({ program } as DecoratorContext, name, "Property-level approval.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "Model-level approval.");
+    $breakingChangeJustification({ program } as DecoratorContext, name, "Property-level approval.", {
       kind: "ResponsePropertyRemoved",
     });
 
@@ -220,15 +220,15 @@ describe("suppression decorators", () => {
     const widgets = getInterface(namespace, "Widgets");
     const operation = getOperation(widgets, "get");
 
-    $approvedBreakingChange(
+    $breakingChangeJustification(
       { program } as DecoratorContext,
       namespace,
       "Namespace-level approval.",
     );
-    $approvedBreakingChange({ program } as DecoratorContext, widgets, "Interface-level approval.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widgets, "Interface-level approval.", {
       kind: "OperationRemoved",
     });
-    $approvedBreakingChange(
+    $breakingChangeJustification(
       { program } as DecoratorContext,
       operation,
       "Operation-level approval.",
@@ -282,7 +282,7 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $approvedBreakingChange({ program } as DecoratorContext, widget, "Reviewed and approved.", {
+    $breakingChangeJustification({ program } as DecoratorContext, widget, "Reviewed and approved.", {
       kind: "NotAKind",
     });
 
@@ -331,7 +331,7 @@ describe("suppression decorators", () => {
     const namespace = getNamespace(program);
     const operation = getOperation(namespace, "standalone");
 
-    $approvedBreakingChange({ program } as DecoratorContext, namespace, "Namespace approval.");
+    $breakingChangeJustification({ program } as DecoratorContext, namespace, "Namespace approval.");
 
     const suppressions = findSuppressions(program, operation);
     expect(suppressions).toEqual([
