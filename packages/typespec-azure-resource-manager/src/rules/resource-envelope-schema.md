@@ -41,12 +41,7 @@ model Widget is TrackedResource<{}> {
 
 ### Tags use string values
 
-```typespec
-model Widget is TrackedResource<{}> {
-  ...ResourceNameParameter<Widget>;
-  tags?: Record<string>;
-}
-```
+Use `TrackedResource<WidgetProperties>`, which provides the standard `tags` property. Do not redeclare `tags` on the resource model.
 
 ## Suppression
 
