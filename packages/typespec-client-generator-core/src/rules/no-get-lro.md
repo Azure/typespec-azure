@@ -15,7 +15,7 @@ op getOperationResult(@path id: string): {
 
 ## ✅ Correct
 
-Do not use @markAsLro to make GET operations long-running.  If the operation is long-running, model it as a POST action, and use the Asynchronous Action templates to define the operation.
+Do not use @markAsLro to make GET operations long-running. If the operation is long-running, model it as a POST action, and use the Asynchronous Action templates to define the operation.
 
 ```tsp
 @get
@@ -36,7 +36,6 @@ op getOperationResult(@path id: string): {
   status: string;
 };
 ```
-
 
 ## Migration scope
 
