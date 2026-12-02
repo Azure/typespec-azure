@@ -22,7 +22,7 @@ export const resourceEnvelopeSchemaRule = createRule({
   description: "Validate identity properties and tags in the ARM resource envelope.",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-envelope-schema",
   messages: {
-    requiredProperties: paramMessage`ARM resource '${"resourceName"}' must define read-only 'name', 'id', and 'type' properties.`,
+    requiredProperties: paramMessage`ARM resource '${"resourceName"}' must define the following identity properties as read-only: ${"properties"}.`,
     tags: "The resource 'tags' property must be a record with string values.",
   },
   create(context) {
@@ -42,15 +42,17 @@ export const resourceEnvelopeSchemaRule = createRule({
           }
         }
 
-        if (
-          requiredProperties.some((name) => {
-            const property = properties.get(name);
-            return property === undefined || !isReadonlyProperty(context.program, property);
-          })
-        ) {
+        const invalidRequiredProperties = requiredProperties.filter((name) => {
+          const property = properties.get(name);
+          return property === undefined || !isReadonlyProperty(context.program, property);
+        });
+        if (invalidRequiredProperties.length > 0) {
           context.reportDiagnostic({
             messageId: "requiredProperties",
-            format: { resourceName: model.name },
+            format: {
+              resourceName: model.name,
+              properties: invalidRequiredProperties.map((name) => `'${name}'`).join(", "),
+            },
             target: model,
           });
         }

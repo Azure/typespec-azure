@@ -111,13 +111,16 @@ describe("resource identity properties", () => {
 
           @visibility(Lifecycle.Read, Lifecycle.Create)
           id?: Azure.Core.armResourceIdentifier;
+
+          @visibility(Lifecycle.Read, Lifecycle.Create)
+          type?: Azure.Core.armResourceType;
         }
         `,
       )
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
         message:
-          "ARM resource 'CustomResource' must define read-only 'name', 'id', and 'type' properties.",
+          "ARM resource 'CustomResource' must define the following identity properties as read-only: 'id', 'type'.",
       });
   });
 
@@ -147,12 +150,12 @@ describe("resource identity properties", () => {
         {
           code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
           message:
-            "ARM resource 'WritableResource' must define read-only 'name', 'id', and 'type' properties.",
+            "ARM resource 'WritableResource' must define the following identity properties as read-only: 'id'.",
         },
         {
           code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
           message:
-            "ARM resource 'RenamedResource' must define read-only 'name', 'id', and 'type' properties.",
+            "ARM resource 'RenamedResource' must define the following identity properties as read-only: 'id'.",
         },
       ]);
   });
