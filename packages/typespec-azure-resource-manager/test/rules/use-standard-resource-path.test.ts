@@ -58,19 +58,6 @@ it("reports path-based diagnostics once when HTTP methods share a path", async (
     );
 });
 
-it.each([
-  "/providers/Microsoft.Contoso/widgets/{widget}/parts/action",
-  "/providers/Microsoft.Contoso/widgets/{widget}/parts/{part}/action/run",
-  "/providers/Microsoft.Contoso/widgets/{widget}/{other}",
-  "/providers/Microsoft.Contoso/widgets/missing/{part}",
-])("rejects an invalid nested-resource path: %s", async (path) => {
-  await tester
-    .expect(service(operation(path, "get")))
-    .toEmitDiagnostics(
-      diagnostic("The path for a nested resource must follow the resource type and name pattern."),
-    );
-});
-
 it("uses the resolved parent relationship for nested resource paths", async () => {
   await tester
     .expect(
@@ -436,7 +423,7 @@ it("reports once when GET and PUT on the same path both have location", async ()
     );
 });
 
-it("checks a location response at an invalid nested resource-group path", async () => {
+it("does not infer a nested resource from an operation path alone", async () => {
   await tester
     .expect(
       service(`
@@ -445,10 +432,5 @@ it("checks a location response at an invalid nested resource-group path", async 
         op get(@path subscriptionId: string, @path resourceGroupName: string, @path name: string): { location: string };
       `),
     )
-    .toEmitDiagnostics([
-      diagnostic("The path for a nested resource must follow the resource type and name pattern."),
-      diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-      ),
-    ]);
+    .toBeValid();
 });

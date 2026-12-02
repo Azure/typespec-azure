@@ -29,12 +29,6 @@ import {
 const resourceTypePattern = /^.*\/providers\/\w+\.\w+\/\w+.*/i;
 const resourceGroupScopePattern =
   /^\/subscriptions\/\{\w+\}\/resourceGroups\/\{\w+\}\/providers\/.+/i;
-const invalidNestedPatterns = [
-  /^.*\/providers\/\w+\.\w+\/\w+\/\{\w+\}(?:\/\w+\/(?!default)\w+){1,2}$/i,
-  /^.*\/providers\/\w+\.\w+(?:\/\w+\/(default|\{\w+\})){1,2}(?:\/\w+\/(?!default)\w+)+$/i,
-  /^.*\/providers\/\w+\.\w+\/\w+\/(?:\/\w+\/(default|\{\w+\})){0,3}\{\w+\}(?:\/\{\w+\})+.*$/i,
-  /^.*\/providers\/\w+\.\w+(?:\/\w+\/(default|\{\w+\})){0,2}(?:\/\w+\/(?!default)\w+)+\/\{\w+\}.*$/i,
-];
 const providerNamePattern = /providers\/([\w.]+)/g;
 const providerPascalCasePattern = /^[A-Z][a-z0-9]+(.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
 const resourceCrudVerbs = new Set(["get", "put", "patch", "delete"]);
@@ -194,14 +188,15 @@ export const useStandardResourcePathRule = createRule({
     }
 
     function isInvalidNestedPath(path: string): boolean {
-      const resources = resourcesByPath.get(path);
-      return resources === undefined
-        ? invalidNestedPatterns.some((pattern) => pattern.test(path))
-        : resources.some(
+      return (
+        resourcesByPath
+          .get(path)
+          ?.some(
             (resource) =>
               resource.parent !== undefined &&
               !isValidNestedResourcePath(context.program, resource),
-          );
+          ) ?? false
+      );
     }
 
     function checkResourceTypeAndNestedPath(

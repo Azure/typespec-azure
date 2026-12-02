@@ -1,6 +1,6 @@
 ARM resource paths must include valid resource types and nested-resource names. Tracked-resource paths must use subscription and resource-group scope. Provider namespaces in paths must use PascalCase and match the service's ARM provider namespace.
 
-Resource type and nested-path requirements apply to GET, PUT, PATCH, and DELETE paths. Provider namespace requirements apply to paths for every HTTP method.
+Resource type and nested-path requirements apply to GET, PUT, PATCH, and DELETE paths. The nested-path check only applies when the path resolves to an ARM resource with a parent. Provider namespace requirements apply to paths for every HTTP method.
 
 ## Impact
 
@@ -25,14 +25,36 @@ namespace Microsoft.Contoso {
 
 ### Nested resource path
 
-A nested resource path must use resource type/name pairs; an action segment cannot stand in for the nested resource name:
+A nested resource path must use resource type/name pairs. This custom route hard-codes `action` where the `Part` resource expects a name:
 
 ```tsp
 @armProviderNamespace
-namespace Microsoft.Contoso {
-  @route("/providers/Microsoft.Contoso/widgets/{widgetName}/parts/action")
+namespace Microsoft.Contoso;
+
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+model WidgetProperties {
+  description?: string;
+}
+
+@parentResource(Widget)
+model Part is ProxyResource<PartProperties> {
+  ...ResourceNameParameter<Part>;
+}
+model PartProperties {
+  description?: string;
+}
+
+interface Parts {
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/parts/action")
   @get
-  op read(@path widgetName: string): void;
+  @armResourceRead(Part)
+  read(
+    @path subscriptionId: string,
+    @path resourceGroupName: string,
+    @path widgetName: string,
+  ): Part;
 }
 ```
 
@@ -69,7 +91,7 @@ namespace Microsoft.Contoso {
 
 ## ✅ Correct
 
-### Resource type, nested path, scope, and provider namespace
+### Resource type, scope, and provider namespace
 
 The ARM namespace matches the provider in the path. Standard resource templates produce named resource-type segments and tracked paths with subscription and resource-group scope:
 
@@ -88,6 +110,19 @@ namespace Microsoft.Contoso {
   }
 }
 ```
+
+### Nested resource path
+
+With the same `Widget` and `Part` models as above, use `ArmResourceRead` to generate the route with a `partName` path parameter:
+
+```tsp
+@armResourceOperations
+interface Parts {
+  read is ArmResourceRead<Part>;
+}
+```
+
+See the [Proxy Resource sample](https://azure.github.io/typespec-azure/docs/samples/resource-manager/resource-types/proxy/) for a complete parent and child resource example.
 
 ## Provider namespaces
 
