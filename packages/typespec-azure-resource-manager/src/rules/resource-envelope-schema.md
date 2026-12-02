@@ -45,7 +45,7 @@ Use `TrackedResource<WidgetProperties>`, which provides the standard `tags` prop
 
 ## Suppression
 
-Fix the resource model to follow the ARM resource property and tags requirements.
+Fix the resource model to follow the ARM resource property and tags requirements. Exceptions should only be granted to match existing stable legacy API.
 
 ## LintDiff Equivalent
 
