@@ -11,7 +11,7 @@ This feature provides shared metadata in Azure Core and TCGC. Language emitters 
 
 ## Declare the service configurations
 
-Declare the catalog as a value record, using `typeref(...)` to reference ordinary HTTP authentication types. Every catalog must declare a configuration named exactly `public`; it is always the default. This Logs-style example declares `government` first to show that declaration order does not select the default. No additional audience annotation is needed.
+Declare the catalog as an `AzureServiceConfigurations` value for standard Azure clouds (`public`, `government`, and `china`), or as `Record<AzureServiceConfiguration>` when declaring additional custom or sovereign clouds, using `typeref(...)` to reference ordinary HTTP authentication types. Every catalog must declare a configuration named exactly `public`; it is always the default. This Logs-style example declares `government` first to show that declaration order does not select the default. No additional audience annotation is needed.
 
 Enable the experimental `typeref` compiler feature in your project's configuration:
 
@@ -40,7 +40,7 @@ model GovernmentAuth is AadOauth2Auth<
   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
 >;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   government: #{ endpoint: "https://api.loganalytics.us", authentication: typeref(GovernmentAuth) },
   public: #{ endpoint: "https://api.loganalytics.io", authentication: typeref(PublicAuth) },
 };

@@ -35,7 +35,7 @@ namespace Azure.Core {
    *   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
    * >;
    *
-   * const Configurations: Record<AzureServiceConfiguration> = #{
+   * const Configurations: AzureServiceConfigurations = #{
    *   public: #{
    *     endpoint: "https://api.loganalytics.io",
    *     authentication: typeref(PublicAuth),
@@ -66,7 +66,7 @@ namespace Azure.Core {
    *
    * model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
    *
-   * const Configurations: Record<AzureServiceConfiguration> = #{
+   * const Configurations: AzureServiceConfigurations = #{
    *   public: #{
    *     endpoint: "https://{account}.{region}.example.com",
    *     authentication: typeref(ServiceAuth),
@@ -90,7 +90,7 @@ namespace Azure.Core {
    */
   extern dec azureServiceConfigurations(
     target: Namespace,
-    configurations: valueof Record<AzureServiceConfiguration>
+    configurations: valueof AzureServiceConfigurations | Record<AzureServiceConfiguration>
   );
 
   /**

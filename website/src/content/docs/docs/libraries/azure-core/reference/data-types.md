@@ -103,6 +103,22 @@ model Azure.Core.AzureServiceConfiguration
 | parameters?    | `TypeRef` | A reference to the parameter model used in the endpoint URL template.                          |
 | description?   | `string`  | Description of the server.                                                                     |
 
+### `AzureServiceConfigurations` {#Azure.Core.AzureServiceConfigurations}
+
+Named Azure service deployment configurations for standard Azure clouds.
+
+```typespec
+model Azure.Core.AzureServiceConfigurations
+```
+
+#### Properties
+
+| Name        | Type                                                                                | Description                           |
+| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------- |
+| public      | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure Public Cloud configuration.     |
+| government? | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure Government cloud configuration. |
+| china?      | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure China cloud configuration.      |
+
 ### `ClientRequestIdHeader` {#Azure.Core.ClientRequestIdHeader}
 
 Provides the 'x-ms-client-request-id' header to enable request correlation in requests and responses.
