@@ -34,7 +34,9 @@ tags?: Record<int32>;
 Use the standard ARM resource base types, which provide read-only `name`, `id`, and `type` properties:
 
 ```typespec
-model Widget is TrackedResource<{}> {
+model WidgetProperties {}
+
+model Widget is TrackedResource<WidgetProperties> {
   ...ResourceNameParameter<Widget>;
 }
 ```
