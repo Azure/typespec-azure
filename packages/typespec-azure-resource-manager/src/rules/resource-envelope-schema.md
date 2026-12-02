@@ -13,7 +13,9 @@ Missing or writable resource identity properties violate ARM guidelines. Non-str
 Assume `Widget` is an ARM resource. Its `id` and `type` properties must be read-only in the resource hierarchy:
 
 ```typespec
-model Widget is TrackedResource<{}> {
+model WidgetProperties {}
+
+model Widget is TrackedResource<WidgetProperties> {
   @visibility(Lifecycle.Read, Lifecycle.Create)
   id?: Azure.Core.armResourceIdentifier;
 }
