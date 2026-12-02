@@ -13,7 +13,9 @@ Missing or writable resource identity properties violate ARM guidelines. Non-str
 Assume `Widget` is an ARM resource. Its `id` and `type` properties must be read-only in the resource hierarchy:
 
 ```typespec
-model WidgetProperties {}
+model WidgetProperties {
+  displayName?: string;
+}
 
 model Widget is TrackedResource<WidgetProperties> {
   @visibility(Lifecycle.Read, Lifecycle.Create)
@@ -34,7 +36,9 @@ tags?: Record<int32>;
 Use the standard ARM resource base types, which provide read-only `name`, `id`, and `type` properties:
 
 ```typespec
-model WidgetProperties {}
+model WidgetProperties {
+  displayName?: string;
+}
 
 model Widget is TrackedResource<WidgetProperties> {
   ...ResourceNameParameter<Widget>;
