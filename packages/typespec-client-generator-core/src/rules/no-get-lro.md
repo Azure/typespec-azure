@@ -15,7 +15,7 @@ op getOperationResult(@path id: string): {
 
 ## ✅ Correct
 
-Remove an erroneous marker from the GET operation. Mark a non-GET operation when it initiates the long-running work.
+Do not use @markAsLro to make GET operations long-running.  If the operation is long-running, model it as a POST action, and use the Asynchronous Action templates to define the operation.
 
 ```tsp
 @get
