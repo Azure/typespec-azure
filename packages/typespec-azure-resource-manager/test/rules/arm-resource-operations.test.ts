@@ -54,33 +54,71 @@ describe("native PUT response resources", () => {
     },
   );
 
-  it.each([
-    "ArmResponse<Widget>",
-    "ArmCreatedResponse<Widget>",
-    "CommonTypes.ProxyResource",
-    "ArmResponse<External>",
-  ])(
-    "accepts native resource identity without resolved lifecycle operations: %s",
+  it.each(["ArmResponse<Widget>", "ArmCreatedResponse<Widget>", "CommonTypes.ProxyResource"])(
+    "accepts resource-base ancestry without resolved lifecycle operations: %s",
     async (response) => {
       await tester.expect(`${service} ${put(response)}`).toBeValid();
     },
   );
 
   it.each(["true", "false"])(
-    "recognizes an explicit custom resource independently of its marker option: %s",
+    "requires the custom resource marker option to be true: %s",
     async (option) => {
-      await tester
-        .expect(
-          `${service}
+      const result = tester.expect(
+        `${service}
           model CustomResource is Azure.ResourceManager.Legacy.CustomAzureResource<${option}> {
             value?: string;
           }
           ${put("ArmResponse<CustomResource>")}
         `,
-        )
-        .toBeValid();
+      );
+      if (option === "true") {
+        await result.toBeValid();
+      } else {
+        await result.toEmitDiagnostics([nonResourceDiagnostic]);
+      }
     },
   );
+
+  it("accepts a true custom marker inherited through a marker-disabled child", async () => {
+    await tester
+      .expect(
+        `${service}
+        model Base is Azure.ResourceManager.Legacy.CustomAzureResource<true> {
+          value?: string;
+        }
+        model Intermediate extends Base { middle?: string; }
+        @Azure.ResourceManager.Legacy.customAzureResource(#{ isAzureResource: false })
+        model Child extends Intermediate { extra?: string; }
+        ${put("ArmResponse<Child>")}
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("does not treat a virtual resource declaration as a resource marker", async () => {
+    await tester
+      .expect(`${service} ${put("ArmResponse<External>")}`)
+      .toEmitDiagnostics([nonResourceDiagnostic]);
+  });
+
+  it("checks marker eligibility even when the response matches its resolved resource", async () => {
+    await tester
+      .expect(
+        t.code`${service}
+        @armResourceOperations interface Resources {
+          ${t.op("create")} is ArmResourceCreateOrReplaceSync<External>;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ create }) => [
+        {
+          ...nonResourceDiagnostic,
+          pos: getSourceLocation(create).pos,
+          end: getSourceLocation(create).end,
+        },
+      ]);
+  });
 
   it.each([
     "ArmCreatedResponse<Unmarked>",

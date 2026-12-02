@@ -7,6 +7,8 @@ Use the associated resource model consistently in resource operation bodies:
 
 Prefer standard resource and operation templates. For customized operations, use the appropriate ARM resource operation decorators.
 
+PUT response models must derive from a standard ARM resource model or use `Azure.ResourceManager.Legacy.CustomAzureResource<true>` for a custom resource.
+
 :::note
 ARM RPC rule: [`RPC-008`](https://armwiki.azurewebsites.net/api_contracts/guidelines/rpc.html)
 :::

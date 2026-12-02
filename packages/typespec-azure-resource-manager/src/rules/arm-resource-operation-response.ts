@@ -19,7 +19,7 @@ import { createMetadataInfo, resolveRequestVisibility, type HttpOperation } from
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmResourceOperation } from "../operations.js";
 import { isAzureResource } from "../private.decorators.js";
-import { isArmVirtualResource, isCustomAzureResource, resolveArmResources } from "../resource.js";
+import { getCustomResourceOptions, resolveArmResources } from "../resource.js";
 import { containsStatusCode } from "./http-response-utils.js";
 import { isInternalTypeSpec } from "./utils.js";
 
@@ -44,93 +44,105 @@ export const armResourceOperationsRule = createRule({
         const program = context.program;
         const provider = resolveArmResources(program);
         const resources = provider.resources ?? [];
-        const resourceModels = new Set(resources.map((resource) => resource.type));
         const responseFailures = new Set<Operation>();
         const checkedRequests = new Map<Operation, Set<Model>>();
         for (const resource of resources) {
           const model = resource.type;
           if (isInternalTypeSpec(program, model)) continue;
-          const operations = [
-            ...(resource.operations.lifecycle.read ?? []),
-            ...(resource.operations.lifecycle.createOrUpdate ?? []),
-            ...(resource.operations.lifecycle.update ?? []),
-            ...resource.operations.lists,
-          ];
-          for (const { kind, operation, httpOperation } of operations) {
-            if (isInternalTypeSpec(program, operation)) continue;
-            if (kind === "createOrUpdate" && httpOperation.verb === "put") {
-              const models = checkedRequests.get(operation) ?? new Set<Model>();
-              checkedRequests.set(operation, models);
-              if (!models.has(model)) {
-                models.add(model);
-                const body = httpOperation.parameters.body;
-                if (body === undefined || isVoidType(body.type)) {
-                  context.reportDiagnostic({ target: operation, messageId: "missingRequest" });
-                } else if (body.bodyKind === "single") {
-                  const request = metadata.getEffectivePayloadType(
-                    body.type,
-                    resolveRequestVisibility(program, operation, httpOperation.verb),
-                  );
-                  if (request !== model) {
-                    context.reportDiagnostic({
-                      target: operation,
-                      messageId: "requestMismatch",
-                      format: { resource: getTypeName(model), request: getTypeName(request) },
-                    });
-                  }
-                }
-              }
-            }
-            if (
-              !checkArmResourceOperationReturnType(
-                program,
-                model,
-                httpOperation,
-                kind === "list",
-              ) &&
-              !responseFailures.has(operation)
-            ) {
-              context.reportDiagnostic({ target: operation });
-              responseFailures.add(operation);
-            }
+          for (const operation of resource.operations.lifecycle.read ?? []) {
+            checkResponse(model, operation);
+          }
+          for (const operation of resource.operations.lifecycle.createOrUpdate ?? []) {
+            checkPutRequest(model, operation);
+            checkResponse(model, operation);
+          }
+          for (const operation of resource.operations.lifecycle.update ?? []) {
+            checkResponse(model, operation);
+          }
+          for (const operation of resource.operations.lists) {
+            checkResponse(model, operation, true);
           }
         }
         // Canonical comparisons run first so the same response is not diagnosed twice.
-        const operations: ArmResourceOperation[] = [
-          ...resources.flatMap((resource) => [
-            ...Object.values(resource.operations.lifecycle).flat(),
-            ...resource.operations.lists,
-            ...resource.operations.actions,
-            ...(resource.associatedOperations ?? []),
-          ]),
-          ...(provider.providerOperations ?? []),
-        ];
         const checkedPuts = new Set<Operation>();
-        for (const { operation, httpOperation } of operations) {
-          if (
-            httpOperation.verb !== "put" ||
-            checkedPuts.has(operation) ||
-            responseFailures.has(operation) ||
-            getLocationContext(program, operation).type !== "project" ||
-            operation.namespace === undefined ||
-            getArmProviderNamespace(program, operation.namespace) === undefined
-          ) {
-            continue;
+        for (const resource of resources) {
+          for (const operations of Object.values(resource.operations.lifecycle)) {
+            checkPutResponses(operations);
           }
-          checkedPuts.add(operation);
-          const bodies = httpOperation.responses
-            .filter(
-              (response) =>
-                containsStatusCode(response.statusCodes, 200) ||
-                containsStatusCode(response.statusCodes, 201),
-            )
-            .flatMap((response) =>
-              response.responses.flatMap(({ body }) =>
-                body && !isVoidType(body.type) ? [body] : [],
-              ),
+          checkPutResponses(resource.operations.lists);
+          checkPutResponses(resource.operations.actions);
+          checkPutResponses(resource.associatedOperations ?? []);
+        }
+        checkPutResponses(provider.providerOperations ?? []);
+
+        function checkPutRequest(model: Model, { operation, httpOperation }: ArmResourceOperation) {
+          if (httpOperation.verb !== "put" || isInternalTypeSpec(program, operation)) {
+            return;
+          }
+          const models = checkedRequests.get(operation) ?? new Set<Model>();
+          checkedRequests.set(operation, models);
+          if (models.has(model)) return;
+          models.add(model);
+          const body = httpOperation.parameters.body;
+          if (body === undefined || isVoidType(body.type)) {
+            context.reportDiagnostic({ target: operation, messageId: "missingRequest" });
+          } else if (body.bodyKind === "single") {
+            const request = metadata.getEffectivePayloadType(
+              body.type,
+              resolveRequestVisibility(program, operation, httpOperation.verb),
             );
-          if (bodies.some((body) => !isResourceModel(program, body.type, resourceModels))) {
-            context.reportDiagnostic({ target: operation, messageId: "nonResourceResponse" });
+            if (request !== model) {
+              context.reportDiagnostic({
+                target: operation,
+                messageId: "requestMismatch",
+                format: { resource: getTypeName(model), request: getTypeName(request) },
+              });
+            }
+          }
+        }
+
+        function checkResponse(
+          model: Model,
+          { operation, httpOperation }: ArmResourceOperation,
+          list = false,
+        ) {
+          if (isInternalTypeSpec(program, operation)) return;
+          if (
+            !checkArmResourceOperationReturnType(program, model, httpOperation, list) &&
+            !responseFailures.has(operation)
+          ) {
+            context.reportDiagnostic({ target: operation });
+            responseFailures.add(operation);
+          }
+        }
+
+        function checkPutResponses(operations: readonly ArmResourceOperation[]) {
+          for (const { operation, httpOperation } of operations) {
+            if (
+              httpOperation.verb !== "put" ||
+              checkedPuts.has(operation) ||
+              responseFailures.has(operation) ||
+              getLocationContext(program, operation).type !== "project" ||
+              operation.namespace === undefined ||
+              getArmProviderNamespace(program, operation.namespace) === undefined
+            ) {
+              continue;
+            }
+            checkedPuts.add(operation);
+            const bodies = httpOperation.responses
+              .filter(
+                (response) =>
+                  containsStatusCode(response.statusCodes, 200) ||
+                  containsStatusCode(response.statusCodes, 201),
+              )
+              .flatMap((response) =>
+                response.responses.flatMap(({ body }) =>
+                  body && !isVoidType(body.type) ? [body] : [],
+                ),
+              );
+            if (bodies.some((body) => !hasResourceMarker(program, body.type))) {
+              context.reportDiagnostic({ target: operation, messageId: "nonResourceResponse" });
+            }
           }
         }
       },
@@ -186,7 +198,7 @@ function checkArmResourceOperationReturnType(
   }
 }
 
-function isResourceModel(program: Program, type: Type, resourceModels: Set<Model>): boolean {
+function hasResourceMarker(program: Program, type: Type): boolean {
   if (type.kind !== "Model") return false;
   for (
     let model: Model | undefined = getEffectiveModelType(program, type);
@@ -194,10 +206,8 @@ function isResourceModel(program: Program, type: Type, resourceModels: Set<Model
     model = model.baseModel
   ) {
     if (
-      resourceModels.has(model) ||
       isAzureResource(program, model) ||
-      isArmVirtualResource(program, model) ||
-      isCustomAzureResource(program, model)
+      getCustomResourceOptions(program, model)?.isAzureResource === true
     ) {
       return true;
     }
