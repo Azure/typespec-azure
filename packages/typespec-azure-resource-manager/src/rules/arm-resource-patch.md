@@ -28,18 +28,17 @@ model Widget
 `extra` is writable in PATCH but does not exist on the resource.
 
 ```tsp
+model WidgetPatch {
+  tags?: Record<string>;
+  properties?: {
+    displayName?: string;
+    extra?: string;
+  };
+}
+
 @armResourceOperations
 interface Widgets {
-  update is ArmCustomPatchSync<
-    Widget,
-    PatchModel = {
-      tags?: Record<string>;
-      properties?: {
-        displayName?: string;
-        extra?: string;
-      };
-    }
-  >;
+  update is ArmCustomPatchSync<Widget, PatchModel = WidgetPatch>;
 }
 ```
 
@@ -48,17 +47,16 @@ interface Widgets {
 Remove the extra property so that every PATCH input property matches the resource.
 
 ```tsp
+model WidgetPatch {
+  tags?: Record<string>;
+  properties?: {
+    displayName?: string;
+  };
+}
+
 @armResourceOperations
 interface Widgets {
-  update is ArmCustomPatchSync<
-    Widget,
-    PatchModel = {
-      tags?: Record<string>;
-      properties?: {
-        displayName?: string;
-      };
-    }
-  >;
+  update is ArmCustomPatchSync<Widget, PatchModel = WidgetPatch>;
 }
 ```
 
