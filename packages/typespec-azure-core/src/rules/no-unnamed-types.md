@@ -1,6 +1,6 @@
 Azure services should not define anonymous models, union expressions, enum expressions, or scalar expressions inline. Instead, types must be defined as named declarations.
 
-Model response payloads must have a named model declaration. Accepted generic response templates are listed under [Exceptions](#exceptions).
+Define a named model for each custom response payload.
 
 ## Impact
 
@@ -161,10 +161,6 @@ The following patterns are **not** flagged:
 - Status code unions (e.g. `@statusCode _: 200 | 400`)
 - Content-type header unions (e.g. `@header contentType: "application/json" | "text/plain"`)
 - HTTP response metadata and envelopes themselves; their actual payloads are still checked
-- Generic response models with a nonempty `@friendlyName`, such as Core `Page<Widget>` and ARM `ResourceListResult<Widget>`
-- Standard generic response models provided by Azure Core and Azure Resource Manager, including operation-status models
-- Anonymous models used as template arguments outside actual request or response bodies, such as OAuth2 flow configuration
-- Library declarations themselves; project operations using library response templates are still checked
 - Unions where all non-null variants are scalars (e.g. `string | int32`)
 
 For request bodies passed through `@body` or `@bodyRoot`, including ARM action templates, define a named model instead of a nonempty anonymous model. Generic request-body and property types do not require a separate named declaration.
@@ -181,4 +177,3 @@ Generic dictionaries such as `Record<string>` remain valid in request bodies.
 
 The response check partially covers
 [AvoidAnonymousTypes](https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-anonymous-types.md).
-For response dictionaries, use a named model such as `model Settings is Record<string>;`, not an alias to `Record<string>`. This response check does not apply to dictionary-valued properties inside other models. TypeSpec naming checks can differ from Swagger schema checks; Swagger schema overrides are not inspected.

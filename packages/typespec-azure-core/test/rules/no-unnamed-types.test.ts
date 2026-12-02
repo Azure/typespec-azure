@@ -1,5 +1,9 @@
 import { Tester } from "#test/test-host.js";
-import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
+import {
+  createLinterRuleTester,
+  expectDiagnostics,
+  type LinterRuleTester,
+} from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
 import { noUnnamedTypesRule } from "../../src/rules/no-unnamed-types.js";
 
@@ -240,6 +244,27 @@ describe("response bodies", () => {
           ...instanceDiagnostic("Result<string>"),
           pos: x.pos.target.pos,
         }));
+    });
+
+    it("suppresses only the annotated operation when responses share a generic payload", async () => {
+      const [{ pos }, diagnostics] = await Tester.wrap(
+        (code) => `@service namespace Service { ${code} }`,
+      ).compileAndDiagnose(
+        `
+          #suppress "@azure-tools/typespec-azure-core/no-unnamed-types" "Preserve the existing response contract."
+          @get @route("/suppressed") op suppressed(): Record<string>;
+          @get @route("/reported") op /*target*/reported(): Record<string>;
+        `,
+        {
+          compilerOptions: {
+            linterRuleSet: { enable: { [diagnostic.code]: true } },
+          },
+        },
+      );
+      expectDiagnostics(diagnostics, {
+        ...instanceDiagnostic("Record<string>"),
+        pos: pos.target.pos,
+      });
     });
 
     it("deduplicates one generic payload across response alternatives", async () => {
