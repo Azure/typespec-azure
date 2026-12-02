@@ -37,7 +37,6 @@ op getOperationResult(@path id: string): {
 };
 ```
 
-Suppressing a different Legacy diagnostic does not suppress this GET-specific warning. Rejected or ineffective Legacy declarations remain handled by their existing diagnostics.
 
 ## Migration scope
 
