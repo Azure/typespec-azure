@@ -328,6 +328,8 @@ interface LROMethodBase extends HttpMethodBase {
 
   operationLocationResultPath?: string;
 
+  finalResponseResultPath: string[];
+
   /**
    * the generated poller type that exposes LRO status metadata and/or operation ID.
    * when undefined, the method returns a *runtime.Poller[T].
@@ -531,6 +533,7 @@ export class LROMethod extends HttpMethodBase implements LROMethod {
   ) {
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroMethod";
+    this.finalResponseResultPath = [];
   }
 }
 
@@ -546,6 +549,7 @@ export class LROPageableMethod extends HttpMethodBase implements LROPageableMeth
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroPageableMethod";
     this.nextLinkVerb = "get";
+    this.finalResponseResultPath = [];
   }
 }
 

@@ -47,6 +47,7 @@ specs:
     { options: { module: lrometadatagroup, lro-metadata-pollers: true } }
   "azure/client-generator-core/lro/operation-id":
     { options: { module: lrooperationidgroup, lro-metadata-pollers: true } }
+  "azure/client-generator-core/lro/result": { options: { module: lroresultgroup } }
   "azure/client-generator-core/next-link-verb":
     { options: { module: nextlinkverbgroup, slice-elements-byval: true } }
   "azure/client-generator-core/override/client.tsp": { options: { module: overridegroup } }
