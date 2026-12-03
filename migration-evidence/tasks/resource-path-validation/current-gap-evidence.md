@@ -308,7 +308,22 @@ Service Bus reuses one [SBAuthorizationRule model](https://github.com/Azure/azur
 
 Container Registry defines [PrivateLinkResources](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/PrivateLinkResource.tsp) through the common `PrivateLinks<MyPrivateLinkResource>` operations on `Registry`; the selected stable Swagger has the same two routes. These operations use the common private-link model rather than a model with a direct `@parentResource` declaration. Keep the two pairs unknown pending review of the common helper's intended resource-path semantics.
 
-The other 37 unknown pairs are in the remaining services and still need case-by-case review.
+## Remaining SignalR and Web PubSub nested paths
+
+Six TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unknown:
+
+| Service | Route |
+| --- | --- |
+| SignalR | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/sharedPrivateLinkResources` |
+| SignalR | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}` |
+| SignalR | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/replicas/{replicaName}/sharedPrivateLinkResources` |
+| SignalR | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/signalR/{resourceName}/replicas/{replicaName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}` |
+| Web PubSub | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources` |
+| Web PubSub | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}` |
+
+SignalR's [SharedPrivateLinkResource model and operations](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SharedPrivateLinkResource.tsp) reuse one model for both the SignalR-resource and Replica paths. Web PubSub similarly reuses one [SharedPrivateLinkResource model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/webpubsub/resource-manager/Microsoft.SignalRService/SignalRService/SharedPrivateLinkResource.tsp) for Replica and WebPubSub-resource operation groups. These six paths therefore share the multi-parent modeling ambiguity seen in the other nested-path clusters; they remain unknown pending confirmation of the intended resource model and rule behavior.
+
+The other 31 unknown pairs are in the remaining services and still need case-by-case review.
 
 ## Same route, different rule categories
 
