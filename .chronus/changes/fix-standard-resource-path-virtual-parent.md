@@ -4,4 +4,4 @@ packages:
   - "@azure-tools/typespec-azure-resource-manager"
 ---
 
-Validate ARM lifecycle and list paths by segment count and the final resource type or type/name pair, without requiring the path to match the model's full parent hierarchy.
+Validate all ARM-bound lifecycle and list paths by segment count and the final resource type or type/name pair, including paths the resolver cannot map to resource instances.

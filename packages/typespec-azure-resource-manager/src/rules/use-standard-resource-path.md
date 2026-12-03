@@ -1,6 +1,6 @@
 ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespace components in every ARM HTTP path must start with an uppercase letter and contain only letters and digits. The final provider namespace must match the service's ARM provider namespace.
 
-Resource path checks apply to lifecycle and list operations associated with resolved ARM resources. Malformed lifecycle routes and unmatched lists may not be checked if the ARM resource resolver omits them. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
+Resource path checks apply to lifecycle and list operations bound to ARM resource models, including operations whose paths cannot be resolved into resource instances. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
 
 After the final `providers/{namespace}` segment, lifecycle paths (including PATCH) must have an even number of segments and end with the bound model's resource type and name. The name must be a path parameter or a literal declared by `@singleton` on that model. List paths must have an odd number of segments and end with the listed collection type. The rule does not compare the ancestor segments to the model's declared parent hierarchy; a literal name for an ancestor singleton still counts as one segment.
 
