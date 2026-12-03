@@ -226,7 +226,7 @@ export const useStandardResourcePathRule = createRule({
       }
     }
 
-    function checkBoundResourceOperation(
+    function checkResourceOperation(
       program: Program,
       operation: Operation,
       resourceType: Model,
@@ -273,11 +273,11 @@ export const useStandardResourcePathRule = createRule({
         for (const { type, operations } of resolveArmResources(program).resources ?? []) {
           for (const lifecycle of Object.values(operations.lifecycle)) {
             for (const { operation, kind, httpOperation } of lifecycle) {
-              checkBoundResourceOperation(program, operation, type, kind, httpOperation.path);
+              checkResourceOperation(program, operation, type, kind, httpOperation.path);
             }
           }
           for (const { operation, kind, httpOperation } of operations.lists) {
-            checkBoundResourceOperation(program, operation, type, kind, httpOperation.path);
+            checkResourceOperation(program, operation, type, kind, httpOperation.path);
           }
         }
       },
