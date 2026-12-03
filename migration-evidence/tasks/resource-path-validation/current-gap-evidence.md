@@ -155,3 +155,5 @@ Both GETs return [`AvailabilityStatus`](https://github.com/Azure/azure-rest-api-
 | Service | Route |
 | --- | --- |
 | [RecoveryServices](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices) | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/extendedInformation/vaultExtendedInfo` |
+
+This is an intentional named singleton child of the vault, not a malformed nested path. The [TypeSpec model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/VaultExtendedInfoResource.tsp#L17-L25) declares both `@singleton("vaultExtendedInfo")` and `@parentResource(Vault)`. `PathForNestedResource` flags the fixed name, so this pair is classified as a Swagger false positive.
