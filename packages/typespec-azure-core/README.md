@@ -82,6 +82,7 @@ Available ruleSets:
 ### Azure.Core
 
 - [`@azureServiceConfigurations`](#@azureserviceconfigurations)
+- [`@breakingChangeJustification`](#@breakingchangejustification)
 - [`@finalLocation`](#@finallocation)
 - [`@finalOperation`](#@finaloperation)
 - [`@lroCanceled`](#@lrocanceled)
@@ -193,6 +194,28 @@ namespace RegionalService {
   @get op read(): string;
 }
 ```
+
+#### `@breakingChangeJustification`
+
+Marks a breaking change as intentionally approved for cross-version comparison.
+
+When placed on a type, property, operation, or namespace, it suppresses
+the matching breaking-change finding in the tool output.
+
+```typespec
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.ApprovedBreakingChangeOptions)
+```
+
+##### Target
+
+`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
+
+##### Parameters
+
+| Name    | Type                                                                      | Description                                                    |
+| ------- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| reason  | `valueof string`                                                          | A required explanation of why the breaking change is approved. |
+| options | [valueof `ApprovedBreakingChangeOptions`](#approvedbreakingchangeoptions) | Optional suppression options: kind, since, and path filters.   |
 
 #### `@finalLocation`
 
