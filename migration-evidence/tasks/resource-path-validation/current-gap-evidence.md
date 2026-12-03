@@ -1,8 +1,6 @@
 # Current resource path gap evidence
 
-**Revalidation in progress:** These findings have not yet been confirmed against the current PR head.
-
-Current candidate `95a6f1ab55a7ff43411e229a055631651e614b17`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 101 Swagger false positives, 0 TypeSpec issues, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
+Current candidate `6415b14bb7617bfba14dad1399326c4c9d2fcde9`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 101 Swagger false positives, 0 TypeSpec issues, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
 
 ## Swagger-only provider-name casing
 

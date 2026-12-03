@@ -1,12 +1,10 @@
 # Resource path validation migration
 
-**Revalidation in progress:** The comparison below predates the removal of the extra resolver bindings and must not be treated as results for the current PR head.
-
 ## 1. Scope
 
 The opt-in TypeSpec rule `@azure-tools/typespec-azure-resource-manager/use-standard-resource-path` in [PR #6163](https://github.com/Azure/typespec-azure/pull/6163) covers five Swagger rules: `PathContainsResourceType`, `PathForNestedResource`, `PathForTrackedResourceTypes`, `PathResourceProviderNamePascalCase`, and `PathResourceProviderMatchNamespace`.
 
-The latest full rerun uses TypeSpec Azure candidate [`95a6f1ab`](https://github.com/Azure/typespec-azure/tree/95a6f1ab55a7ff43411e229a055631651e614b17), TypeSpec core [`123e99795`](https://github.com/microsoft/typespec/tree/123e997958ced3b632caa0a4486e306d1487ca82), and [azure-rest-api-specs `5b9885a46`](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d).
+The latest full rerun uses TypeSpec Azure candidate [`6415b14bb`](https://github.com/Azure/typespec-azure/tree/6415b14bb7617bfba14dad1399326c4c9d2fcde9), TypeSpec core [`123e99795`](https://github.com/microsoft/typespec/tree/123e997958ced3b632caa0a4486e306d1487ca82), and [azure-rest-api-specs `5b9885a46`](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d).
 
 ## 2. Coverage
 
@@ -35,7 +33,7 @@ Each of the 102 current one-sided route/rule pairs is counted once. This shape-b
 | TypeSpec issues | 0 | None | No current pairs. |
 | Unknown / needs further investigation | 1 | `PathForTrackedResourceTypes` | [Attestation default provider](current-gap-evidence.md#unknown-attestation-default-provider), pending investigation. |
 
-The current rule validates lifecycle and list operations associated with resolved ARM resources; paths the resolver cannot associate with a resource instance are not checked. After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal resource-type positions; lists must have an odd number and end in a literal collection type. It does not require the full model-parent hierarchy, and REST `@action` operations are excluded from resource-shape checks.
+The current rule validates lifecycle and list operations associated with resolved ARM resources; paths the resolver cannot associate with a resource instance are not checked ([#6219](https://github.com/Azure/typespec-azure/issues/6219)). After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal resource-type positions; lists must have an odd number and end in a literal collection type. It does not require the full model-parent hierarchy, and REST `@action` operations are excluded from resource-shape checks.
 
 Reconciliation by pair is `102 - 0 = 102 Swagger-only - 0 TypeSpec-only = 102`. The 102 Swagger-only pairs comprise 98 provider-name casing cases, three tracked-resource checks, and one named singleton.
 
