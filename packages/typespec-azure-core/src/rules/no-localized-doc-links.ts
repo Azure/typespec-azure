@@ -1,10 +1,9 @@
 import {
   createRule,
   fileRef,
-  getDoc,
-  getDocDiagnosticTarget,
-  getErrorsDoc,
-  getReturnsDoc,
+  getDocData,
+  getErrorsDocData,
+  getReturnsDocData,
   type DiagnosticTarget,
   type Operation,
   type Type,
@@ -38,39 +37,24 @@ export const noLocalizedDocLinksRule = createRule({
       }
     }
 
-    function checkDoc(
-      target: Type,
-      doc: string | undefined = getDoc(context.program, target),
-      diagnosticTarget: DiagnosticTarget | undefined = getDocDiagnosticTarget(
-        context.program,
-        target,
-      ),
-    ) {
-      if (!doc || !localizedDocLink.test(doc)) {
+    function checkDoc(target: Type) {
+      const doc = getDocData(context.program, target);
+      if (!doc || !localizedDocLink.test(doc.value)) {
         return;
       }
 
-      reportOnce(target, diagnosticTarget ?? target);
+      reportOnce(target, doc.sourceTarget ?? target);
     }
 
     function checkOperation(operation: Operation) {
       const docs = [
-        {
-          doc: getDoc(context.program, operation),
-          target: getDocDiagnosticTarget(context.program, operation),
-        },
-        {
-          doc: getReturnsDoc(context.program, operation),
-          target: getDocDiagnosticTarget(context.program, operation, "returns"),
-        },
-        {
-          doc: getErrorsDoc(context.program, operation),
-          target: getDocDiagnosticTarget(context.program, operation, "errors"),
-        },
+        getDocData(context.program, operation),
+        getReturnsDocData(context.program, operation),
+        getErrorsDocData(context.program, operation),
       ];
-      const localizedDoc = docs.find(({ doc }) => doc !== undefined && localizedDocLink.test(doc));
+      const localizedDoc = docs.find((doc) => doc && localizedDocLink.test(doc.value));
       if (localizedDoc) {
-        reportOnce(operation, localizedDoc.target ?? operation);
+        reportOnce(operation, localizedDoc.sourceTarget ?? operation);
       }
     }
 
