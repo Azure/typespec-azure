@@ -21,7 +21,7 @@ import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 const resourceGroupScopePattern =
   /^\/subscriptions\/\{\w+\}\/resourceGroups\/\{\w+\}\/providers\/.+/i;
 const providerNamePattern = /\/providers\/([^/]+)/gi;
-const providerPascalCasePattern = /^[A-Z][a-z0-9]+(?:\.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
+const providerPascalCasePattern = /^[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)+$/;
 interface ResourcePathNode {
   collectionName: string;
   singletonNames: string[];
@@ -168,8 +168,8 @@ export const useStandardResourcePathRule = createRule({
     nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
       "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-    providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
-    providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
+    providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.`,
+    providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
   },
   create(context) {

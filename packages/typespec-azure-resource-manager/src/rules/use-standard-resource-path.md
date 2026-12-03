@@ -1,4 +1,4 @@
-ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespaces in every ARM HTTP path must use PascalCase and match the service's ARM provider namespace.
+ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespace components in every ARM HTTP path must start with an uppercase letter and contain only letters and digits. The final provider namespace must match the service's ARM provider namespace.
 
 Resource path checks apply to lifecycle and list operations associated with resolved ARM resources. Malformed lifecycle routes and unmatched lists may not be checked if the ARM resource resolver omits them. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
 
@@ -6,7 +6,7 @@ After the final `providers/{namespace}` segment, lifecycle paths must contain a 
 
 Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Tracked-resource lifecycle operations must use resource-group scope. Lists are not subject to this tracked-scope check, but still undergo the resource type/name path validation above.
 
-Provider namespace checks apply to every ARM HTTP path, including operations not bound to a resource. Split a provider namespace on literal `.` characters; each component must begin with an uppercase character and the complete namespace must follow the Swagger PascalCase pattern. The final provider namespace must match the ARM service namespace. If the service namespace declaration has invalid casing, report that declaration once.
+Provider namespace checks apply to every ARM HTTP path, including operations not bound to a resource. Split a provider namespace on literal `.` characters; each component must begin with an uppercase letter and contain only letters and digits. Subsequent letters may be uppercase or lowercase. The final provider namespace must match the ARM service namespace. If the service namespace declaration has invalid casing, report that declaration once.
 
 ## Impact
 
@@ -70,7 +70,7 @@ interface Widgets {
 
 ### Provider namespace casing
 
-The provider components must be PascalCase and the final provider must match the declared ARM namespace:
+The provider components must start with uppercase letters and the final provider must match the declared ARM namespace:
 
 ```tsp
 @armProviderNamespace("Microsoft.Contoso")
@@ -114,7 +114,7 @@ interface Widgets {
 
 ### Provider namespace
 
-Use PascalCase provider components and match the final provider namespace to the service:
+Start each provider component with an uppercase letter and match the final provider namespace to the service:
 
 ```tsp
 @armProviderNamespace("Microsoft.Contoso")
