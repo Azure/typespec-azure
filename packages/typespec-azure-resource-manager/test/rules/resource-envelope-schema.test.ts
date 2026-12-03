@@ -125,7 +125,9 @@ describe("resource identity properties", () => {
         }
 
         @Azure.ResourceManager.Private.genericResourceInternal
-        model CustomResource is ResourceIdentity;
+        model CustomResource extends ResourceIdentity {
+          properties?: {};
+        }
         `,
       )
       .toBeValid();
@@ -150,7 +152,8 @@ describe("resource identity properties", () => {
         }
 
         @Azure.ResourceManager.Private.genericResourceInternal
-        model CustomResource is ResourceIdentity;
+        model CustomResource extends ResourceIdentity {
+        }
         `,
       )
       .toEmitDiagnostics({
