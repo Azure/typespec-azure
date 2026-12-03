@@ -37,6 +37,7 @@ import type {
   ClientDecorator,
   ClientDocDecorator,
   ClientInitializationDecorator,
+  ClientLroResultDecorator,
   ClientNameDecorator,
   ClientNamespaceDecorator,
   ClientOptionDecorator,
@@ -76,6 +77,7 @@ import {
   AllScopes,
   clientKey,
   clientLocationKey,
+  clientLroResultKey,
   clientNameKey,
   clientNamespaceKey,
   compareModelProperties,
@@ -85,6 +87,7 @@ import {
   isClientInitializationOptionsBag,
   legacyHierarchyBuildingKey,
   listAllUserDefinedNamespaces,
+  markAsLroKey,
   negationScopesKey,
   normalizeScope,
   omitOperation,
@@ -1694,6 +1697,23 @@ export function getResponseAsBool(context: TCGCContext, target: Operation): bool
   return getScopedDecoratorData(context, responseAsBoolKey, target);
 }
 
+export const $clientLroResult: ClientLroResultDecorator = (
+  context: DecoratorContext,
+  target: Operation,
+  result: Model | ModelProperty,
+  scope?: LanguageScopes | DecoratorOptions,
+) => {
+  setScopedDecoratorData(context, $clientLroResult, clientLroResultKey, target, result, scope);
+};
+
+/** Gets the LRO result selected for the current language scope. @internal */
+export function getClientLroResult(
+  context: TCGCContext,
+  target: Operation,
+): Model | ModelProperty | undefined {
+  return getScopedDecoratorData(context, clientLroResultKey, target);
+}
+
 const clientDocKey = createStateSymbol("clientDoc");
 
 /**
@@ -1848,8 +1868,6 @@ export function getLegacyHierarchyBuilding(context: TCGCContext, target: Model):
 
   return getScopedDecoratorData(context, legacyHierarchyBuildingKey, target);
 }
-
-const markAsLroKey = createStateSymbol("markAsLro");
 
 export const $markAsLro: MarkAsLroDecorator = (
   context: DecoratorContext,

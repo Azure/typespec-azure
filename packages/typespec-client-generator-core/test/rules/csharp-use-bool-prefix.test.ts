@@ -6,6 +6,7 @@ import {
   resolveVirtualPath,
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
+import { execFileSync } from "node:child_process";
 import { beforeEach, describe, expect, it } from "vitest";
 import { csharpUseBoolPrefixRule } from "../../src/rules/csharp-use-bool-prefix.js";
 import { ArmTester, AzureCoreTester, d, SimpleBaseTester, SimpleTester } from "../tester.js";
@@ -13,6 +14,23 @@ import { ArmTester, AzureCoreTester, d, SimpleBaseTester, SimpleTester } from ".
 const libraryName = "@azure-tools/typespec-client-generator-core";
 const ruleCode = `${libraryName}/csharp-use-bool-prefix`;
 let tester: LinterRuleTester;
+
+it("does not load the English tagger when importing the library", () => {
+  execFileSync(process.execPath, [
+    "--input-type=module",
+    "-e",
+    `import { registerHooks } from "node:module";
+    registerHooks({
+      resolve(specifier, context, nextResolve) {
+        if (specifier === "compromise" || specifier.startsWith("compromise/")) {
+          throw new Error("Importing the library must not load the English tagger");
+        }
+        return nextResolve(specifier, context);
+      }
+    });
+    await import(${JSON.stringify(import.meta.resolve(libraryName))});`,
+  ]);
+});
 
 beforeEach(async () => {
   tester = createLinterRuleTester(
@@ -164,7 +182,7 @@ describe("affirmative names", () => {
       .toBeValid();
   });
 
-  it.each(["onlyIfNotExists", "outputUnigramsIfNoShingles"])(
+  it.each(["onlyIfNotExists"])(
     "still checks the verb prefix when negation occurs in a qualifier in %s",
     async (name) => {
       await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({

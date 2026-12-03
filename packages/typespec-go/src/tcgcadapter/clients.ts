@@ -574,12 +574,22 @@ export class ClientAdapter {
         goMethod.finalStateVia = <go.FinalStateVia>lroOptions["finalState"];
       }
       if (sdkMethod.lroMetadata.finalResponse?.resultSegments) {
-        // 'resultSegments' is designed for future extensibility, currently only has one segment
-        goMethod.operationLocationResultPath = sdkMethod.lroMetadata.finalResponse.resultSegments
-          .map((segment) => {
-            return segment.serializationOptions.json?.name;
-          })
-          .join(".");
+        const resultPath = sdkMethod.lroMetadata.finalResponse.resultSegments.map((segment) => {
+          return segment.serializationOptions.json?.name ?? segment.name;
+        });
+        const finalStep = sdkMethod.lroMetadata.finalStep;
+        // azcore's OperationLocationResultPath does not apply when the LRO fetches a separate final response
+        const usesFinalResponse =
+          finalStep?.kind === "finalOperationLink" ||
+          finalStep?.kind === "finalOperationReference" ||
+          sdkMethod.lroMetadata.finalStateVia === "original-uri" ||
+          sdkMethod.lroMetadata.finalStateVia === "location";
+        if (usesFinalResponse) {
+          goMethod.finalResponseResultPath = resultPath;
+        } else {
+          // 'resultSegments' is designed for future extensibility, currently only has one segment
+          goMethod.operationLocationResultPath = resultPath.join(".");
+        }
       }
     };
 
@@ -2037,9 +2047,13 @@ export class ClientAdapter {
     }
 
     if (sdkResponseType.kind === "nullable") {
-      // unwrap the nullable type, this will only happen for operations with two responses and one of them does not have a body
+      // unwrap the nullable type, this will only happen for operations whose response body is T | null
       sdkResponseType = sdkResponseType.type;
     }
+
+    // the response body is optional when some success responses have no body (e.g. a 200 with a body or a 204 without one).
+    // this is only meaningful for models as all other response types are already nil-able in the response envelope.
+    const isOptionalBody = sdkMethod.kind === "basic" && sdkMethod.response.optional === true;
 
     // for paged methods, tcgc models the method response type as an Array<T>.
     // however, we want the synthesized paged response envelope as that's what Go returns.
@@ -2149,7 +2163,16 @@ export class ClientAdapter {
             `unexpected content type ${contentType} for model ${modelType.name}`,
           );
         }
-        respEnv.result = new go.ModelResult(modelType, contentType);
+        if (isOptionalBody) {
+          // use a named pointer field so callers can distinguish the absence of a body
+          respEnv.result = new go.MonomorphicResult(
+            modelType.name,
+            contentType,
+            this.ta.getPtrType(modelType),
+          );
+        } else {
+          respEnv.result = new go.ModelResult(modelType, contentType);
+        }
       }
       respEnv.result.docs.summary = sdkResponseType.summary;
       respEnv.result.docs.description = sdkResponseType.doc;
