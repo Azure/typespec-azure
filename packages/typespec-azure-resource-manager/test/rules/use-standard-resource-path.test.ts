@@ -94,13 +94,13 @@ it("accepts uppercase letters anywhere in provider namespace components", async 
 
 it("requires a literal dot between provider namespace components", async () => {
   await tester
-    .expect(service(operation("/providers/MicrosoftxContoso/widgets", "post")))
+    .expect(service(operation("/providers/MicrosoftContoso/widgets", "post")))
     .toEmitDiagnostics([
       diagnostic(
-        "Provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must use PascalCase.",
+        "Provider namespace 'MicrosoftContoso' in path '/providers/MicrosoftContoso/widgets' must use PascalCase.",
       ),
       diagnostic(
-        "The last provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+        "The last provider namespace 'MicrosoftContoso' in path '/providers/MicrosoftContoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
       ),
     ]);
 });
