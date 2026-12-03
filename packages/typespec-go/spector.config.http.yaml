@@ -38,6 +38,7 @@ specs:
   "server/path/multiple": { options: { module: multiplegroup } }
   "server/path/single": { options: { module: singlegroup } }
   "server/versions/not-versioned": { options: { module: unversionedgroup } }
+  "server/versions/versioned": { options: { module: versionedgroup } }
   "special-headers/conditional-request": { options: { module: condreqgroup } }
   "special-words": { options: { module: specialwordsgroup } }
   "streaming/sse": { options: { module: ssegroup } }
@@ -72,8 +73,6 @@ specs:
   # --- Not generated yet (tracked skips) ---
   # TODO: https://github.com/Azure/typespec-azure/issues/4946
   "response/status-code-range": false
-  # TODO: https://github.com/Azure/typespec-azure/issues/5226
-  "server/versions/versioned": false
   # TODO: https://github.com/Azure/typespec-azure/issues/4957
   "special-headers/repeatability": false
   # TODO: https://github.com/Azure/typespec-azure/issues/4934
