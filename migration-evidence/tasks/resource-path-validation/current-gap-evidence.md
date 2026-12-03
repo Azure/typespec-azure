@@ -2,7 +2,7 @@
 
 Candidate `74890775686994604a19fe988a8b6e8597d1299d`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. These are exact route/rule comparison outcomes, not individually confirmed defects. The service link identifies the TypeSpec source and selected Swagger version directory.
 
-See the [gap classification](migration.md#3-gap-classification): 99 Swagger-only pairs are classified as Swagger false positives, 19 TypeSpec-only pairs are known API-version mismatches, 5 pairs are TypeSpec issues, and 65 TypeSpec-only nested-resource pairs remain unknown.
+See the [gap classification](migration.md#3-gap-classification): 99 Swagger-only pairs are classified as Swagger false positives, 19 TypeSpec-only pairs are known API-version mismatches, 19 pairs are TypeSpec issues, and 51 TypeSpec-only nested-resource pairs remain unknown.
 
 ## Known API-version mismatches
 
@@ -285,13 +285,28 @@ Two TypeSpec-only `PathForNestedResource` pairs are the Feature collection and i
 
 The [Feature model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/Feature.tsp#L17) declares `@parentResource(Workspace)`, but [FeatureOps](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/Feature.tsp) puts `featuresets/{featuresetName}/versions/{featuresetVersion}` before `features`. The intermediate models confirm the hierarchy: [FeaturesetContainer is parented to Workspace](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/FeaturesetContainer.tsp#L17), and [FeaturesetVersion is parented to FeaturesetContainer](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/FeaturesetVersion.tsp#L17). This is an authored parent-hierarchy mismatch; the Feature resource should be modeled under FeaturesetVersion.
 
+## TypeSpec rule false positives: built-in child-resource helpers
+
+Fourteen TypeSpec-only pairs use standard ARM helpers that explicitly model a child route under a parent. The reusable `PrivateEndpoints`, `PrivateLinks`, and `NspConfigurations` templates take both the parent and child resource types and generate the corresponding child collection/name segments. The current path rule validates against the resolved resource hierarchy but does not account for these helper-generated parent/child paths in the following cases:
+
+| Service | Pairs | Helper and route family |
+| --- | ---: | --- |
+| Container Registry | 2 | [`PrivateLinks<MyPrivateLinkResource>` on `Registry`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/PrivateLinkResource.tsp): `registries/{registryName}/privateLinkResources[/{privateLinkResourceName}]` |
+| Durable Task | 4 | [`PrivateEndpoints` and `PrivateLinks` on `Scheduler`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/durabletask/resource-manager/Microsoft.DurableTask/DurableTask/scheduler.tsp): `schedulers/{schedulerName}/privateEndpointConnections[/{privateEndpointConnectionName}]` and `privateLinkResources[/{privateLinkResourceName}]` |
+| MySQL | 2 | [`PrivateEndpoints<PrivateEndpointConnection>` on `Server`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers/PrivateEndpointConnection.tsp): `flexibleServers/{serverName}/privateEndpointConnections[/{privateEndpointConnectionName}]` |
+| PostgreSQL | 2 | [`PrivateEndpoints<PrivateEndpointConnection>` on `Server`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/PrivateEndpointConnection.tsp): `flexibleServers/{serverName}/privateEndpointConnections[/{privateEndpointConnectionName}]` |
+| Redis Enterprise | 2 | [`PrivateEndpoints<PrivateEndpointConnection>` on `Cluster`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise/PrivateEndpointConnection.tsp): `redisEnterprise/{clusterName}/privateEndpointConnections[/{privateEndpointConnectionName}]` |
+| Search | 2 | [`NspConfigurations<NetworkSecurityPerimeterConfiguration>` on `SearchService`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/search/resource-manager/Microsoft.Search/Search/NetworkSecurityPerimeterConfiguration.tsp): `searchServices/{searchServiceName}/networkSecurityPerimeterConfigurations[/{nspConfigName}]` |
+
+These are TypeSpec rule false positives, not evidence that the route is malformed. The relevant helper templates define the parent-resource parameter and child-resource parameter together; for example, [`PrivateEndpoints`](https://github.com/Azure/typespec-azure/blob/74890775686994604a19fe988a8b6e8597d1299d/packages/typespec-azure-resource-manager/lib/private-endpoints.tsp) and [`PrivateLinks`](https://github.com/Azure/typespec-azure/blob/74890775686994604a19fe988a8b6e8597d1299d/packages/typespec-azure-resource-manager/lib/private-links.tsp) use `@builtInResourceOperation(ParentResource, Resource, ...)`, and [`NspConfigurations`](https://github.com/Azure/typespec-azure/blob/74890775686994604a19fe988a8b6e8597d1299d/packages/typespec-azure-resource-manager/lib/common-types/nsp-operations.tsp) follows the same pattern.
+
 ## Remaining Machine Learning nested-path findings
 
 Twenty more TypeSpec-only pairs (four each for codes, components, data, environments, and models) remain unknown. Each corresponding model is declared under `Registry`, while its TypeSpec file also defines a workspace operation group using that same model; for example, [CodeContainer](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/CodeContainer.tsp#L17-L18) has registry operations and a separate workspace route group. The route families are present in selected Swagger. This dual-parent modeling pattern means the finding alone cannot establish whether the model authoring or the rule should change, so these pairs remain in the investigation bucket.
 
-## Remaining Service Bus and Container Registry nested paths
+## Remaining Service Bus nested paths
 
-Eight more TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unclassified:
+Six more TypeSpec-only pairs are confirmed in the selected Swagger document but remain unclassified:
 
 | Service | Route | Count |
 | --- | --- | ---: |
@@ -301,12 +316,8 @@ Eight more TypeSpec-only pairs are confirmed in the selected Swagger documents b
 | Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}` | 1 |
 | Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules` | 1 |
 | Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}` | 1 |
-| Container Registry | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources` | 1 |
-| Container Registry | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources/{privateLinkResourceName}` | 1 |
 
 Service Bus reuses one [SBAuthorizationRule model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/SBAuthorizationRule.tsp#L18) parented to `SBNamespace` across explicit namespace, disaster-recovery, queue, and topic operation groups. Those operation groups add different path parents while returning the same model. Keep these six pairs unknown until we determine whether the shared model pattern is intentional and supported by the rule.
-
-Container Registry defines [PrivateLinkResources](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/PrivateLinkResource.tsp) through the common `PrivateLinks<MyPrivateLinkResource>` operations on `Registry`; the selected stable Swagger has the same two routes. These operations use the common private-link model rather than a model with a direct `@parentResource` declaration. Keep the two pairs unknown pending review of the common helper's intended resource-path semantics.
 
 ## Remaining SignalR and Web PubSub nested paths
 
@@ -340,16 +351,12 @@ Eight TypeSpec-only pairs are confirmed in the selected Swagger documents but re
 
 Desktop Virtualization uses one [PrivateEndpointConnectionWithSystemData model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/PrivateEndpointConnection.tsp) for both HostPool and Workspace operation groups. Event Hubs uses one [AuthorizationRule model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/AuthorizationRule.tsp#L17) declared under `EHNamespace` for both DisasterRecoveryConfig and EventHub operation groups. Like the other reused-model clusters, these routes are explicit and present in Swagger, but the intended parent relationship and rule behavior need confirmation.
 
-## Remaining Durable Task, Healthcare APIs, and Kubernetes Configuration paths
+## Remaining Healthcare APIs and Kubernetes Configuration paths
 
-Twelve TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unknown:
+Eight TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unknown:
 
 | Service | Route |
 | --- | --- |
-| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateEndpointConnections` |
-| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateEndpointConnections/{privateEndpointConnectionName}` |
-| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateLinkResources` |
-| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateLinkResources/{privateLinkResourceName}` |
 | Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateEndpointConnections` |
 | Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}` |
 | Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateLinkResources` |
@@ -359,9 +366,19 @@ Twelve TypeSpec-only pairs are confirmed in the selected Swagger documents but r
 | Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes/{extensionTypeName}/versions` |
 | Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes/{extensionTypeName}/versions/{versionNumber}` |
 
-Durable Task defines its four paths using the common [`PrivateEndpoints` and `PrivateLinks` helpers](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/durabletask/resource-manager/Microsoft.DurableTask/DurableTask/scheduler.tsp#L12-L16) on `Scheduler`, without direct parent-resource annotations on the helper models. Healthcare APIs reuses the same [private-endpoint and private-link models](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/PrivateEndpointConnectionDescription.tsp#L20) for both service-instance and Workspace operation groups. Kubernetes Configuration uses [`ExtensionOperations`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/extensionTypes/ExtensionType.tsp#L25-L33) to define location-scoped extension types; the child version model is parented to ExtensionType, but the root model has no declared Location parent. These helper and location-extension semantics need further review before classifying the pairs.
+Healthcare APIs reuses the same [private-endpoint and private-link models](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/PrivateEndpointConnectionDescription.tsp#L20) for both service-instance and Workspace operation groups. Kubernetes Configuration uses [`ExtensionOperations`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/extensionTypes/ExtensionType.tsp#L25-L33) to define location-scoped extension types; the child version model is parented to ExtensionType, but the root model has no declared Location parent. These model and location-extension semantics need further review before classifying the pairs.
 
-The other 11 unknown pairs are in the remaining services and still need case-by-case review.
+## Remaining custom operation paths
+
+Three TypeSpec-only pairs are present in selected Swagger but remain unknown because they are custom operation/status paths rather than straightforward child-resource lifecycles:
+
+| Service | Route | TypeSpec operation |
+| --- | --- | --- |
+| Search | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}` | [`create`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/search/resource-manager/Microsoft.Search/Search/SearchService.tsp#L308-L315) creates a query key via a custom `RoutedOperations` path. |
+| Recovery Services | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/certificates/{certificateName}` | [`create`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/Vault.tsp#L205-L225) uploads a certificate using the Vault resource type. |
+| Recovery Services | `/subscriptions/{subscriptionId}/providers/Microsoft.RecoveryServices/locations/{location}/deletedVaults/{deletedVaultName}/operations/{operationId}` | [`getOperationStatus`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/recoveryservices/resource-manager/Microsoft.RecoveryServices/RecoveryServices/DeletedVaults.tsp#L36-L70) reads an operation status using the DeletedVault resource type. |
+
+These are not enough to conclude that the paths are invalid: the first two are custom certificate/key operations, and the third is an operation-status endpoint. Keep them unknown pending a decision about which operation kinds the nested-resource rule should validate.
 
 ## Same route, different rule categories
 
@@ -373,3 +390,5 @@ These four route strings occur in both one-sided sets, but with different catego
 | MySql | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforMySQL/flexibleServers/{serverName}/privateEndpointConnections/{privateEndpointConnectionName}` | `PathResourceProviderNamePascalCase` | `PathForNestedResource` |
 | PostgreSql | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/privateEndpointConnections` | `PathResourceProviderNamePascalCase` | `PathForNestedResource` |
 | PostgreSql | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DBforPostgreSQL/flexibleServers/{serverName}/privateEndpointConnections/{privateEndpointConnectionName}` | `PathResourceProviderNamePascalCase` | `PathForNestedResource` |
+
+The four TypeSpec nested findings in this table are included in the helper false-positive classification above; the Swagger provider-casing findings remain Swagger false positives.
