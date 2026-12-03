@@ -323,7 +323,45 @@ Six TypeSpec-only pairs are confirmed in the selected Swagger documents but rema
 
 SignalR's [SharedPrivateLinkResource model and operations](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/signalr/resource-manager/Microsoft.SignalRService/SignalRService/SharedPrivateLinkResource.tsp) reuse one model for both the SignalR-resource and Replica paths. Web PubSub similarly reuses one [SharedPrivateLinkResource model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/webpubsub/resource-manager/Microsoft.SignalRService/SignalRService/SharedPrivateLinkResource.tsp) for Replica and WebPubSub-resource operation groups. These six paths therefore share the multi-parent modeling ambiguity seen in the other nested-path clusters; they remain unknown pending confirmation of the intended resource model and rule behavior.
 
-The other 31 unknown pairs are in the remaining services and still need case-by-case review.
+## Remaining Desktop Virtualization and Event Hubs nested paths
+
+Eight TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unknown:
+
+| Service | Route |
+| --- | --- |
+| Desktop Virtualization | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections` |
+| Desktop Virtualization | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections/{privateEndpointConnectionName}` |
+| Desktop Virtualization | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections` |
+| Desktop Virtualization | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}` |
+| Event Hubs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules` |
+| Event Hubs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}` |
+| Event Hubs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules` |
+| Event Hubs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}` |
+
+Desktop Virtualization uses one [PrivateEndpointConnectionWithSystemData model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/desktopvirtualization/resource-manager/Microsoft.DesktopVirtualization/DesktopVirtualization/PrivateEndpointConnection.tsp) for both HostPool and Workspace operation groups. Event Hubs uses one [AuthorizationRule model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/AuthorizationRule.tsp#L17) declared under `EHNamespace` for both DisasterRecoveryConfig and EventHub operation groups. Like the other reused-model clusters, these routes are explicit and present in Swagger, but the intended parent relationship and rule behavior need confirmation.
+
+## Remaining Durable Task, Healthcare APIs, and Kubernetes Configuration paths
+
+Twelve TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unknown:
+
+| Service | Route |
+| --- | --- |
+| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateEndpointConnections` |
+| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateEndpointConnections/{privateEndpointConnectionName}` |
+| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateLinkResources` |
+| Durable Task | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DurableTask/schedulers/{schedulerName}/privateLinkResources/{privateLinkResourceName}` |
+| Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateEndpointConnections` |
+| Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}` |
+| Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateLinkResources` |
+| Healthcare APIs | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/privateLinkResources/{groupName}` |
+| Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes` |
+| Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes/{extensionTypeName}` |
+| Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes/{extensionTypeName}/versions` |
+| Kubernetes Configuration | `/subscriptions/{subscriptionId}/providers/Microsoft.KubernetesConfiguration/locations/{location}/extensionTypes/{extensionTypeName}/versions/{versionNumber}` |
+
+Durable Task defines its four paths using the common [`PrivateEndpoints` and `PrivateLinks` helpers](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/durabletask/resource-manager/Microsoft.DurableTask/DurableTask/scheduler.tsp#L12-L16) on `Scheduler`, without direct parent-resource annotations on the helper models. Healthcare APIs reuses the same [private-endpoint and private-link models](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/healthcareapis/resource-manager/Microsoft.HealthcareApis/HealthcareApis/PrivateEndpointConnectionDescription.tsp#L20) for both service-instance and Workspace operation groups. Kubernetes Configuration uses [`ExtensionOperations`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/kubernetesconfiguration/resource-manager/Microsoft.KubernetesConfiguration/extensionTypes/ExtensionType.tsp#L25-L33) to define location-scoped extension types; the child version model is parented to ExtensionType, but the root model has no declared Location parent. These helper and location-extension semantics need further review before classifying the pairs.
+
+The other 11 unknown pairs are in the remaining services and still need case-by-case review.
 
 ## Same route, different rule categories
 
