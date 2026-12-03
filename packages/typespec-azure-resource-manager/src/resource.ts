@@ -158,15 +158,6 @@ export interface Provider {
   resources?: ResolvedResource[];
   /** non-resource operations in this provider */
   providerOperations?: ArmResourceOperation[];
-  /** Resource-bound operations, including paths that cannot resolve to a resource instance. */
-  resourceOperationBindings?: readonly ArmResourceOperationBinding[];
-}
-
-export interface ArmResourceOperationBinding {
-  resourceType: Model;
-  operation: Operation;
-  kind: ArmOperationKind;
-  path: string;
 }
 
 /** One ARM service namespace and exact version to resolve. */
@@ -676,13 +667,11 @@ interface StructuralResolvedResource extends Omit<ResolvedResource, "kind" | "pa
 interface StructuralProvider {
   resources: StructuralResolvedResource[];
   providerOperations: ArmResourceOperation[];
-  resourceOperationBindings: ArmResourceOperationBinding[];
 }
 
 interface FinalizedProvider extends Provider {
   resources: ResolvedResource[];
   providerOperations: ArmResourceOperation[];
-  resourceOperationBindings: readonly ArmResourceOperationBinding[];
 }
 
 const structuralProviders = new WeakMap<Program, Map<Namespace, StructuralProvider>>();
@@ -748,7 +737,6 @@ function resolveArmResourcesForServiceVersions(
   return {
     resources: providers.flatMap((provider) => provider.resources),
     providerOperations: providers.flatMap((provider) => provider.providerOperations),
-    resourceOperationBindings: providers.flatMap((provider) => provider.resourceOperationBindings),
   };
 }
 
@@ -926,7 +914,6 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
   // We haven't generated the full resource details yet
   const resources: StructuralResolvedResource[] = [];
   const unmatchedLists = new Map<Operation, ArmResourceOperation>();
-  const resourceOperationBindings: ArmResourceOperationBinding[] = [];
   for (const resource of listArmResources(program, realm)) {
     if (
       realm !== undefined &&
@@ -934,12 +921,8 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
     ) {
       continue;
     }
-    const {
-      resources: operations,
-      unmatchedLists: resourceLists,
-      bindings,
-    } = resolveResourceOperationsWithLists(program, resource.typespecType);
-    resourceOperationBindings.push(...bindings);
+    const { resources: operations, unmatchedLists: resourceLists } =
+      resolveResourceOperationsWithLists(program, resource.typespecType);
     for (const list of resourceLists) {
       unmatchedLists.set(list.operation, list);
     }
@@ -971,7 +954,6 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
   // Add the unmarked operations
   const resolved: StructuralProvider = {
     resources: resources,
-    resourceOperationBindings,
     providerOperations: [
       ...getUnassociatedOperationsForContainer(program, providerNamespace),
       ...[...unmatchedLists.values()].filter(
@@ -1075,7 +1057,6 @@ function finalizeArmProvider(
 
   return {
     resources,
-    resourceOperationBindings: provider.resourceOperationBindings,
     providerOperations: provider.providerOperations.map((operation) =>
       copyArmResourceOperation(
         program,
@@ -1766,11 +1747,7 @@ export function resolveArmResourceOperations(
 function resolveResourceOperationsWithLists(
   program: Program,
   resourceType: Model,
-): {
-  resources: ResolvedResourceOperations[];
-  unmatchedLists: ArmResourceOperation[];
-  bindings: ArmResourceOperationBinding[];
-} {
+): { resources: ResolvedResourceOperations[]; unmatchedLists: ArmResourceOperation[] } {
   const resolvedOperations: Set<ResolvedResourceOperations> = new Set<ResolvedResourceOperations>();
   const unmatchedLists: ArmResourceOperation[] = [];
   const isTracked = getArmResource(program, resourceType)?.kind === "Tracked";
@@ -1841,13 +1818,7 @@ function resolveResourceOperationsWithLists(
     if (a.resourceInstancePath.toLowerCase() > b.resourceInstancePath.toLowerCase()) return 1;
     return 0;
   });
-  const bindings = candidates.map(({ armOperation: { operation, kind, path } }) => ({
-    resourceType,
-    operation,
-    kind,
-    path,
-  }));
-  return { resources, unmatchedLists, bindings };
+  return { resources, unmatchedLists };
 }
 
 interface ArmResourceOperationCandidate {
@@ -1872,6 +1843,9 @@ function resolveArmResourceOperationCandidate(
   armOperation.resourceModelName = operation.resource?.name ?? resourceType.name;
 
   const resourceInfo = getResourceInfo(armOperation);
+  if (resourceInfo === undefined && isInstanceLifecycleOperation(armOperation.kind))
+    return undefined;
+
   armOperation.name = operation.name;
   armOperation.resourceKind = operation.resourceKind;
   const resourceNameExpression =
