@@ -22,18 +22,20 @@ All **56 projects** on the [pinned suitable-service list](https://github.com/mar
 
 Matches use the exact route and mapped rule category within a project, not operation or API-version identity. Multiple TypeSpec operations may contribute diagnostics to the same route/rule pair. Zero exact matches does not establish that all findings are different underlying defects.
 
-## 3. Findings and resolution
+## 3. Gap classification
 
-| Gap category | Route/rule pairs | Analysis |
+Each of the 188 current one-sided route/rule pairs is counted once. The validator that reported a finding is not necessarily the source of the issue.
+
+| Classification | Current pairs | Evidence |
 | --- | ---: | --- |
-| [Provider-name casing](current-gap-evidence.md#swagger-only-provider-name-casing) | 98 Swagger-only | The TypeSpec check permits uppercase letters after a namespace component's first character. The individual cases have not all been classified. |
-| [Tracked-resource paths](current-gap-evidence.md#swagger-only-tracked-resource-paths) | 3 Swagger-only | The validators use different criteria for tracked-resource paths; individual classifications remain provisional. |
-| [Named singleton](current-gap-evidence.md#swagger-only-nested-resource-path) | 1 Swagger-only | Previously investigated as a Swagger false positive for a required fixed singleton name. |
-| [Nested-resource paths](current-gap-evidence.md#typespec-only-nested-resource-paths) | 86 TypeSpec-only | These findings require case-by-case investigation; they are not all established rule defects. |
+| Swagger false positives | 1 | Recovery Services' [named singleton](current-gap-evidence.md#swagger-only-nested-resource-path) requires a fixed name that the Swagger rule rejects. |
+| Known issues | 1 | The [LoadTesting limit route](current-gap-evidence.md#known-api-version-mismatch) is a confirmed comparison-input version mismatch ([#5875](https://github.com/Azure/typespec-azure/issues/5875)). This explains the lack of a Swagger counterpart, not whether the TypeSpec warning is valid. |
+| TypeSpec issues | 0 confirmed in this rerun | The [13 confirmed virtual-parent findings](current-gap-evidence.md#resolved-virtual-location-parent-findings) were fixed and are outside the current count. |
+| Unknown / needs further investigation | 186 | 98 Swagger-only provider-name casing pairs, 3 Swagger-only tracked-resource pairs, and 85 TypeSpec-only nested-resource pairs. |
 
 The parent-traversal fix resolved **13** TypeSpec nested-path findings: six ContainerService routes, two LoadTesting quota routes, two MySQL capability routes, two Recovery Services deleted-vault routes, and one Storage deleted-account route. Each is parented to a provider-less `ArmLocationResource<"Subscription">` marked `@armVirtualResource`; the old traversal treated the missing provider namespace as a boundary. The [case ledger](current-gap-evidence.md#resolved-virtual-location-parent-findings) lists the routes.
 
-One Swagger-only singleton is previously classified; **187 of the 188 current one-sided route/rule pairs remain to be individually classified**. Four route strings occur on both sides under different categories (MySQL and PostgreSQL private-endpoint connections: Swagger provider-name casing versus TypeSpec nested-resource); they are not exact route/rule matches. The four Redis routes have no nested finding on either side. The Machine Learning feature route remains TypeSpec-only: its declared parent is `Workspace`, while its path also includes feature-set and version levels.
+Four route strings occur on both sides under different rules (MySQL and PostgreSQL private-endpoint connections: Swagger provider-name casing versus TypeSpec nested-resource); they are not exact route/rule matches. The four Redis routes have no nested finding on either side. The Machine Learning feature route remains TypeSpec-only: its declared parent is `Workspace`, while its path also includes feature-set and version levels.
 
 Reconciliation by pair is `102 - 86 = 102 Swagger-only - 86 TypeSpec-only = 16`. The TypeSpec side has 65 more diagnostic instances than distinct pairs, so the instance difference is `102 - 151 = 16 - 65 = -49`. This is a count reconciliation, not a resolution of the remaining unmatched cases.
 
@@ -47,7 +49,7 @@ Reconciliation by pair is `102 - 86 = 102 Swagger-only - 86 TypeSpec-only = 16`.
 | PathResourceProviderNamePascalCase | 98 | 0 |
 | PathResourceProviderMatchNamespace | 0 | 0 |
 
-All five categories had zero exact matches. No observed findings in a category do not prove parity. Three focused tests for resolver gaps remain temporarily skipped; see [#6219](https://github.com/Azure/typespec-azure/issues/6219).
+All five rule categories had zero exact matches. No observed findings in a category do not prove parity. Three focused tests for resolver gaps remain temporarily skipped ([#6219](https://github.com/Azure/typespec-azure/issues/6219)); those gaps are not attributed to any observed pair in this comparison.
 
 ## 5. Method and limitations
 

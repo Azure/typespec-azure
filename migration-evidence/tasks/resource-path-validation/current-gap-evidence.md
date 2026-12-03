@@ -2,6 +2,12 @@
 
 Candidate `74890775686994604a19fe988a8b6e8597d1299d`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. These are exact route/rule comparison outcomes, not individually confirmed defects. The service link identifies the TypeSpec source and selected Swagger version directory.
 
+See the [gap classification](migration.md#3-gap-classification) for the outcome counts. Except for the Swagger-only named singleton and the known API-version mismatch below, the current pairs need further investigation.
+
+## Known API-version mismatch
+
+The TypeSpec-only LoadTesting route ending in `/limits/maxMonthlyVirtualUserHours` was added in [`2024-12-01-preview`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting/routes.tsp#L136-L145). It is absent from the [selected `2022-12-01` Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting/stable/2022-12-01/loadtestservice.json). This is one known version-scope gap ([#5875](https://github.com/Azure/typespec-azure/issues/5875)), counted in the TypeSpec-only route table below. The validity of the TypeSpec warning is a separate question.
+
 ## Swagger-only provider-name casing
 
 98 route/rule pair(s).
