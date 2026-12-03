@@ -1,6 +1,6 @@
 import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
-import { beforeEach, describe, it } from "vitest";
+import { beforeEach, it } from "vitest";
 import { useStandardResourcePathRule } from "../../src/rules/use-standard-resource-path.js";
 
 let tester: LinterRuleTester;
@@ -20,7 +20,9 @@ function service(contents: string, providerNamespace = "Microsoft.Contoso") {
 }
 
 function operation(path: string, verb: string, name = "test"): string {
-  const parameters = [...path.matchAll(/\{(\w+)\}/g)].map((match) => `@path ${match[1]}: string`);
+  const parameters = [...new Set([...path.matchAll(/\{(\w+)\}/g)].map((match) => match[1]))].map(
+    (parameter) => `@path ${parameter}: string`,
+  );
   return `@route("${path}") @${verb} op ${name}(${parameters.join(", ")}): void;`;
 }
 
@@ -32,98 +34,20 @@ beforeEach(async () => {
   );
 });
 
-it.each(["get", "put", "patch", "delete"])("requires a resource type on %s paths", async (verb) => {
-  await tester
-    .expect(service(operation("/providers/Microsoft.Contoso", verb)))
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a GET, PUT, PATCH, or DELETE operation must contain a resource type after the provider namespace.",
-      ),
-    );
-  await tester.expect(service(operation("/providers/Microsoft.Contoso/widgets", verb))).toBeValid();
-});
-
-it("does not apply the resource-type check to POST-only paths", async () => {
-  await tester.expect(service(operation("/providers/Microsoft.Contoso", "post"))).toBeValid();
-});
-
-it("reports path-based diagnostics once when HTTP methods share a path", async () => {
-  const path = "/providers/Microsoft.Contoso";
-  await tester
-    .expect(service(`${operation(path, "get", "read")}\n${operation(path, "put", "replace")}`))
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a GET, PUT, PATCH, or DELETE operation must contain a resource type after the provider namespace.",
-      ),
-    );
-});
-
-it("uses the resolved parent relationship for nested resource paths", async () => {
-  await tester
-    .expect(
-      service(`
-          model Parent is TrackedResource<{}> {
-            ...ResourceNameParameter<Parent>;
-          }
-          @parentResource(Parent)
-          model Child is ProxyResource<{}> {
-            ...ResourceNameParameter<Child>;
-          }
-          @armResourceOperations
-          interface Children {
-            read is ArmResourceRead<Child>;
-          }
-        `),
-    )
-    .toBeValid();
-});
-
-it("uses the resolved parent relationship when parent path parameter names differ", async () => {
-  await tester
-    .expect(
-      service(`
-        @subscriptionResource
-        model Event is ProxyResource<{}> { ...ResourceNameParameter<Event>; }
-        @subscriptionResource
-        @parentResource(Event)
-        model ImpactedResource is ProxyResource<{}> { ...ResourceNameParameter<ImpactedResource>; }
-        interface Events {
-          @route("/providers/Microsoft.Contoso/events/{eventId}") @get @armResourceRead(Event)
-          op tenant(@path eventId: string): Event;
-          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/events/{eventId}")
-          @get @armResourceRead(Event)
-          op subscription(@path subscriptionId: string, @path eventId: string): Event;
-        }
-        interface ImpactedResources {
-          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/events/{parentEventName}/impactedResources/{impactedId}")
-          @get @armResourceRead(ImpactedResource)
-          op get(@path subscriptionId: string, @path parentEventName: string, @path impactedId: string): ImpactedResource;
-        }
-      `),
-    )
-    .toBeValid();
-});
-
-it("checks provider casing on every path regardless of HTTP method", async () => {
+it("checks provider casing and service namespace matching on every HTTP path", async () => {
   await tester
     .expect(service(operation("/providers/Microsoft.contoso/widgets", "post")))
     .toEmitDiagnostics([
-      {
-        code,
-        severity: "warning",
-        message:
-          "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must use PascalCase.",
-      },
-      {
-        code,
-        severity: "warning",
-        message:
-          "The last provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
-      },
+      diagnostic(
+        "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must use PascalCase.",
+      ),
+      diagnostic(
+        "The last provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+      ),
     ]);
 });
 
-it("reports an invalid resolved provider namespace once on its namespace", async () => {
+it("reports an invalid service namespace once on its declaration", async () => {
   await tester
     .expect(
       service(
@@ -134,63 +58,152 @@ it("reports an invalid resolved provider namespace once on its namespace", async
         "Microsoft.contoso",
       ),
     )
-    .toEmitDiagnostics({
-      code,
-      severity: "warning",
-      message: "ARM provider namespace 'Microsoft.contoso' must use PascalCase.",
-    });
-});
-
-it("matches the last provider segment to the ARM service namespace on every path", async () => {
-  await tester
-    .expect(service(operation("/providers/Microsoft.Other/widgets", "post")))
-    .toEmitDiagnostics({
-      code,
-      severity: "warning",
-      message:
-        "The last provider namespace 'Microsoft.Other' in path '/providers/Microsoft.Other/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
-    });
-});
-
-it("checks provider casing for operations inherited into service interfaces", async () => {
-  await tester
-    .expect(
-      `
-        @armProviderNamespace
-        namespace Microsoft.DBforPostgreSQL {
-          interface Operations extends Azure.ResourceManager.Legacy.Operations {}
-        }
-      `,
-    )
     .toEmitDiagnostics(
-      diagnostic("ARM provider namespace 'Microsoft.DBforPostgreSQL' must use PascalCase."),
+      diagnostic("ARM provider namespace 'Microsoft.contoso' must use PascalCase."),
     );
 });
 
-it("requires tracked resource operations to use subscription and resource-group scope", async () => {
+it("uses literal dots between PascalCase provider namespace components", async () => {
+  await tester
+    .expect(service(operation("/providers/Microsoft.contoso.Service/widgets", "post")))
+    .toEmitDiagnostics([
+      diagnostic(
+        "Provider namespace 'Microsoft.contoso.Service' in path '/providers/Microsoft.contoso.Service/widgets' must use PascalCase.",
+      ),
+      diagnostic(
+        "The last provider namespace 'Microsoft.contoso.Service' in path '/providers/Microsoft.contoso.Service/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+      ),
+    ]);
+});
+
+it("accepts a PascalCase provider namespace", async () => {
+  await tester
+    .expect(
+      service(operation("/providers/Microsoft.ServiceBus/widgets", "post"), "Microsoft.ServiceBus"),
+    )
+    .toBeValid();
+});
+
+it("requires a literal dot between provider namespace components", async () => {
+  await tester
+    .expect(service(operation("/providers/MicrosoftxContoso/widgets", "post")))
+    .toEmitDiagnostics([
+      diagnostic(
+        "Provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must use PascalCase.",
+      ),
+      diagnostic(
+        "The last provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+      ),
+    ]);
+});
+
+it("matches the last provider segment to the ARM service namespace", async () => {
+  await tester
+    .expect(
+      service(operation("/providers/Microsoft.Contoso/providers/Microsoft.Other/widgets", "post")),
+    )
+    .toEmitDiagnostics(
+      diagnostic(
+        "The last provider namespace 'Microsoft.Other' in path '/providers/Microsoft.Contoso/providers/Microsoft.Other/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
+      ),
+    );
+});
+
+it("checks every resource pair and reports shared invalid paths per operation while allowing a singleton parent", async () => {
   await tester
     .expect(
       service(`
-        model Widget is TrackedResource<{}> {
-          ...ResourceNameParameter<Widget>;
+        @singleton("main")
+        model Parent is ProxyResource<{}> {
+          ...ResourceNameParameter<Parent>;
         }
-        @armResourceOperations
-        interface Widgets {
-          read is ArmResourceRead<
-            Widget,
-            BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters
-          >;
+        @parentResource(Parent)
+        model Child is ProxyResource<{}> {
+          ...ResourceNameParameter<Child>;
+        }
+        interface Children {
+          @route("/providers/Microsoft.Contoso/parents/main/children/{childName}")
+          @get
+          @armResourceRead(Child)
+          op readValid(@path childName: string): Child;
+
+          @route("/providers/Microsoft.Contoso/parents/main/{childType}/{childName}")
+          @get
+          @armResourceRead(Child)
+          op readMalformed(@path childType: string, @path childName: string): Child;
+
+          @route("/providers/Microsoft.Contoso/parents/main/{childType}/{childName}")
+          @delete
+          @armResourceDelete(Child)
+          op deleteMalformed(@path childType: string, @path childName: string): void;
+        }
+      `),
+    )
+    .toEmitDiagnostics([
+      diagnostic(
+        "The path for a resource operation must use the declared resource type/name structure.",
+      ),
+      diagnostic(
+        "The path for a resource operation must use the declared resource type/name structure.",
+      ),
+    ]);
+});
+
+it("accepts a list path ending at the collection type", async () => {
+  await tester
+    .expect(
+      service(`
+        model Parent is ProxyResource<{}> {
+          ...ResourceNameParameter<Parent>;
+        }
+        @parentResource(Parent)
+        model Child is ProxyResource<{}> {
+          ...ResourceNameParameter<Child>;
+        }
+        interface Children {
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parentName}/children")
+          @get
+          @armResourceList(Child)
+          op list(
+            @path subscriptionId: string,
+            @path parentName: string,
+          ): void;
+        }
+      `),
+    )
+    .toBeValid();
+});
+
+it("validates ancestor pairs instead of checking only the leaf pair", async () => {
+  await tester
+    .expect(
+      service(`
+        model Parent is ProxyResource<{}> {
+          ...ResourceNameParameter<Parent>;
+        }
+        @parentResource(Parent)
+        model Child is ProxyResource<{}> {
+          ...ResourceNameParameter<Child>;
+        }
+        interface Children {
+          @route("/providers/Microsoft.Contoso/wrongParents/{parentName}/children/{childName}")
+          @get
+          @armResourceRead(Child)
+          op read(
+            @path parentName: string,
+            @path childName: string,
+          ): Child;
         }
       `),
     )
     .toEmitDiagnostics(
       diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+        "The path for a resource operation must use the declared resource type/name structure.",
       ),
     );
 });
 
-it("accepts a tracked resource path at resource-group scope", async () => {
+it("checks generated lifecycle paths from ARM operation bindings", async () => {
   await tester
     .expect(
       service(`
@@ -206,130 +219,29 @@ it("accepts a tracked resource path at resource-group scope", async () => {
     .toBeValid();
 });
 
-describe.each(["get", "put"])("singleton %s paths", (verb) => {
-  describe.each([
-    { scope: "ResourceGroup", valid: true },
-    { scope: "Subscription", valid: false },
-    { scope: "Tenant", valid: false },
-  ])("at $scope scope", ({ scope, valid }) => {
-    it.each(["default", "current"])("checks the declared singleton name /%s", async (name) => {
-      await tester
-        .expect(
-          service(`
-            model Parent is TrackedResource<{}> {
-              ...ResourceNameParameter<Parent>;
-            }
-            @singleton("${name}")
-            @parentResource(Parent)
-            model Child is TrackedResource<{}> {
-              ...ResourceNameParameter<Child>;
-            }
-            @armResourceOperations
-            interface Children {
-              test is ${verb === "get" ? "ArmResourceRead" : "ArmResourceCreateOrReplaceSync"}<
-                Child,
-                BaseParameters = Azure.ResourceManager.Foundations.${scope}BaseParameters
-              >;
-            }
-          `),
-        )
-        .toEmitDiagnostics(
-          valid
-            ? []
-            : [
-                diagnostic(
-                  "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-                ),
-              ],
-        );
-    });
-
-    it.each([true, false])(
-      'checks /ftp and /scm sharing an @singleton("ftp") model with location: %s',
-      async (hasLocation) => {
-        await tester
-          .expect(
-            service(`
-            model Site is TrackedResource<{}> {
-              ...ResourceNameParameter<Site, KeyName = "name">;
-            }
-            @singleton("ftp")
-            @parentResource(Site)
-            model PublishingCredentialsPolicy is ProxyResource<{}> {
-              ${hasLocation ? "location: string;" : ""}
-              ...ResourceNameParameter<
-                PublishingCredentialsPolicy,
-                SegmentName = "basicPublishingCredentialsPolicies"
-              >;
-            }
-            alias ParentParameters = {
-              ...Azure.ResourceManager.Foundations.${scope}BaseParameters,
-              ...Azure.ResourceManager.Legacy.Provider,
-              @path @segment("sites") @key name: string,
-            };
-            interface FtpOps extends Azure.ResourceManager.Legacy.LegacyOperations<
-              ParentParameters,
-              { @path @segment("basicPublishingCredentialsPolicies") @key ftp: "ftp" },
-              ResourceName = "FtpPublishingCredentialsPolicy"
-            > {}
-            interface ScmOps extends Azure.ResourceManager.Legacy.LegacyOperations<
-              ParentParameters,
-              { @path @segment("basicPublishingCredentialsPolicies") @key scm: "scm" },
-              ResourceName = "ScmPublishingCredentialsPolicy"
-            > {}
-            @armResourceOperations
-            interface Policies {
-              ftp is FtpOps.${verb === "get" ? "Read" : "CreateOrUpdateSync"}<PublishingCredentialsPolicy>;
-              scm is ScmOps.${verb === "get" ? "Read" : "CreateOrUpdateSync"}<PublishingCredentialsPolicy>;
-            }
-          `),
-          )
-          .toEmitDiagnostics(
-            valid || !hasLocation
-              ? []
-              : [
-                  diagnostic(
-                    "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-                  ),
-                  diagnostic(
-                    "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-                  ),
-                ],
-          );
-      },
-    );
-  });
-});
-
-it("rejects an undeclared fixed name on a resolved singleton resource", async () => {
+it("reports a missing resource type for a bound lifecycle operation", async () => {
   await tester
     .expect(
       service(`
-        model Parent is TrackedResource<{}> {
-          ...ResourceNameParameter<Parent>;
+        model Widget is ProxyResource<{}> {
+          ...ResourceNameParameter<Widget>;
         }
-        @singleton("current")
-        @parentResource(Parent)
-        model Child is TrackedResource<{}> {
-          ...ResourceNameParameter<Child>;
-        }
-        interface Children {
-          @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/parents/{parentName}/children/typo")
+        interface Widgets {
+          @route("/providers/Microsoft.Contoso")
           @get
-          @armResourceRead(Child)
-          op read(@path subscriptionId: string, @path resourceGroupName: string, @path parentName: string): Child;
+          @armResourceRead(Widget)
+          op read(): Widget;
         }
       `),
     )
-    .toEmitDiagnostics([
-      diagnostic("The path for a nested resource must follow the resource type and name pattern."),
+    .toEmitDiagnostics(
       diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+        "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
       ),
-    ]);
+    );
 });
 
-it("checks resource-group scope for a proxy resource with location", async () => {
+it("checks resource-group scope for a bound resource model with location", async () => {
   await tester
     .expect(
       service(`
@@ -337,100 +249,88 @@ it("checks resource-group scope for a proxy resource with location", async () =>
           location: string;
           ...ResourceNameParameter<Widget>;
         }
-        @armResourceOperations
         interface Widgets {
-          read is ArmResourceRead<
-            Widget,
-            BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters
-          >;
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/widgets/{widgetName}")
+          @get
+          @armResourceRead(Widget)
+          op read(
+            @path subscriptionId: string,
+            @path widgetName: string,
+          ): Widget;
         }
       `),
     )
     .toEmitDiagnostics(
       diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+        "Tracked resource lifecycle paths must use resource-group scope; tracked-resource lists must use resource-group or subscription scope.",
       ),
     );
 });
 
-it("checks GET responses and PUT bodies with inherited or JSON-named location", async () => {
+it("allows subscription-scoped lists for a tracked resource", async () => {
   await tester
     .expect(
       service(`
-        model Base { location: string; }
-        model Response extends Base {}
-        model Request { @encodedName("application/json", "location") region: string; }
-        @route("/providers/Microsoft.Contoso/widgets/{name}") @get
-        op get(@path name: string): Response;
-        @route("/providers/Microsoft.Contoso/gadgets/{name}") @put
-        op put(@path name: string, @body body: Request): void;
-      `),
-    )
-    .toEmitDiagnostics([
-      diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-      ),
-      diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-      ),
-    ]);
-});
-
-it("does not treat non-payload or unsuccessful response location as tracked", async () => {
-  await tester
-    .expect(
-      service(`
-        model Failure { @statusCode statusCode: 400; location: string; }
-        model Success { @statusCode statusCode: 200; name: string; }
-        @route("/providers/Microsoft.Contoso/widgets/{name}") @get
-        op get(@path name: string): Success | Failure;
-        @route("/providers/Microsoft.Contoso/gadgets/{name}") @put
-        op put(@path name: string, @header location: string, @body body: { name: string }): void;
-        @route("/providers/Microsoft.Contoso/other/{name}") @post
-        op action(@path name: string, @body body: { location: string }): { location: string };
+        model Widget is TrackedResource<{}> {
+          ...ResourceNameParameter<Widget>;
+        }
+        interface Widgets {
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/widgets")
+          @get
+          @armResourceList(Widget)
+          op list(@path subscriptionId: string): void;
+        }
       `),
     )
     .toBeValid();
 });
 
-it("checks only the first successful GET response, in status-code order", async () => {
+it("checks generated subscription lists from ARM operation bindings", async () => {
   await tester
     .expect(
       service(`
-        model First { @statusCode statusCode: 200; name: string; }
-        model Later { @statusCode statusCode: 201; location: string; }
-        @route("/providers/Microsoft.Contoso/widgets/{name}") @get
-        op get(@path name: string): Later | First;
+        model Widget is TrackedResource<{}> {
+          ...ResourceNameParameter<Widget>;
+        }
+        @armResourceOperations
+        interface Widgets {
+          listBySubscription is ArmListBySubscription<Widget>;
+        }
       `),
     )
     .toBeValid();
 });
 
-it("reports once when GET and PUT on the same path both have location", async () => {
+it("does not apply resource and tracked checks to unbound operations", async () => {
   await tester
     .expect(
       service(`
-        @route("/providers/Microsoft.Contoso/widgets/{name}") @put
-        op put(@path name: string, @body body: { location: string }): void;
-        @route("/providers/Microsoft.Contoso/widgets/{name}") @get
+        @route("/providers/Microsoft.Contoso/widgets/{name}/action")
+        @get
         op get(@path name: string): { location: string };
+      `),
+    )
+    .toBeValid();
+});
+
+it("does not accept an undeclared fixed resource name", async () => {
+  await tester
+    .expect(
+      service(`
+        model Widget is ProxyResource<{}> {
+          ...ResourceNameParameter<Widget>;
+        }
+        interface Widgets {
+          @route("/providers/Microsoft.Contoso/widgets/fixed")
+          @get
+          @armResourceRead(Widget)
+          op read(): Widget;
+        }
       `),
     )
     .toEmitDiagnostics(
       diagnostic(
-        "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+        "The path for a resource operation must use the declared resource type/name structure.",
       ),
     );
-});
-
-it("does not infer a nested resource from an operation path alone", async () => {
-  await tester
-    .expect(
-      service(`
-        @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{name}/parts/action")
-        @get
-        op get(@path subscriptionId: string, @path resourceGroupName: string, @path name: string): { location: string };
-      `),
-    )
-    .toBeValid();
 });

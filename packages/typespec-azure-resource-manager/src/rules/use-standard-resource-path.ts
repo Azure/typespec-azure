@@ -6,111 +6,164 @@ import {
   paramMessage,
   walkPropertiesInherited,
   type Interface,
+  type Model,
   type Namespace,
   type Operation,
   type Program,
 } from "@typespec/compiler";
-import {
-  createMetadataInfo,
-  getHttpOperation,
-  isPathParam,
-  type HttpOperation,
-} from "@typespec/http";
-import { getSegment } from "@typespec/rest";
+import { getHttpOperation, isPathParam } from "@typespec/http";
+import { getParentResource, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
-import type { ArmResourceOperation } from "../operations.js";
-import { resolveArmResources, type ResolvedResource } from "../resource.js";
-import {
-  isInternalTypeSpec,
-  isTemplatedInterfaceOperation,
-  isTrackedResourceOperation,
-} from "./utils.js";
+import { getArmResourceOperationList, type ArmOperationIdentifier } from "../operations.js";
+import { getArmResource, getArmResources, getSingletonResourceKey } from "../resource.js";
+import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
-const resourceTypePattern = /^.*\/providers\/\w+\.\w+\/\w+.*/i;
 const resourceGroupScopePattern =
   /^\/subscriptions\/\{\w+\}\/resourceGroups\/\{\w+\}\/providers\/.+/i;
-const providerNamePattern = /providers\/([\w.]+)/g;
-const providerPascalCasePattern = /^[A-Z][a-z0-9]+(.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
-const resourceCrudVerbs = new Set(["get", "put", "patch", "delete"]);
+const subscriptionScopePattern = /^\/subscriptions\/\{\w+\}\/providers\/.+/i;
+const providerNamePattern = /\/providers\/([^/]+)/gi;
+const providerPascalCasePattern = /^[A-Z][a-z0-9]+(?:\.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
+const lifecycleOperationKinds = new Set([
+  "read",
+  "createOrUpdate",
+  "update",
+  "delete",
+  "checkExistence",
+]);
 
-function markPathSeen(pathsByNamespace: Map<string, Set<string>>, namespace: string, path: string) {
-  const paths = getOrCreatePathSet(pathsByNamespace, namespace);
-  if (paths.has(path)) return false;
-  paths.add(path);
-  return true;
+interface ResourcePathNode {
+  collectionName: string;
+  singletonNames: string[];
 }
 
-function getOrCreatePathSet(pathsByNamespace: Map<string, Set<string>>, namespace: string) {
-  let paths = pathsByNamespace.get(namespace);
-  if (paths === undefined) {
-    paths = new Set<string>();
-    pathsByNamespace.set(namespace, paths);
+function isLiteralPathSegment(segment: string | undefined): segment is string {
+  return segment !== undefined && segment.length > 0 && !/^\{[^{}]+\}$/.test(segment);
+}
+
+function getResourcePathNode(program: Program, model: Model): ResourcePathNode | undefined {
+  const details = getArmResource(program, model);
+  let collectionName = details?.collectionName;
+  if (collectionName === undefined) {
+    const keyProperty = [...walkPropertiesInherited(model)].find(
+      (property) =>
+        isPathParam(program, property) &&
+        getKeyName(program, property) !== undefined &&
+        getSegment(program, property) !== undefined,
+    );
+    collectionName = keyProperty === undefined ? undefined : getSegment(program, keyProperty);
   }
-  return paths;
+  if (collectionName === undefined) return undefined;
+
+  const singletonKey = getSingletonResourceKey(program, model);
+  const singletonProperty =
+    singletonKey === undefined
+      ? undefined
+      : [...walkPropertiesInherited(model)].find(
+          (property) => getKeyName(program, property) !== undefined,
+        );
+  const unionNames =
+    singletonProperty?.type.kind === "Union"
+      ? [...singletonProperty.type.variants.values()].flatMap((variant) =>
+          variant.type.kind === "String" ? [variant.type.value] : [],
+        )
+      : [];
+
+  return {
+    collectionName,
+    singletonNames: unionNames.length > 0 ? unionNames : singletonKey ? [singletonKey] : [],
+  };
 }
 
-function isValidNestedResourcePath(program: Program, resource: ResolvedResource): boolean {
-  const [childType, childName] = resource.resourceInstancePath
-    .split("/")
-    .filter((segment) => segment.length > 0)
-    .slice(-2);
-  const expectedChildType = resource.resourceType.types.at(-1);
-  if (
-    expectedChildType === undefined ||
-    childType?.toLowerCase() !== expectedChildType.toLowerCase()
-  ) {
-    return false;
-  }
-
-  return isResourceNameSegment(program, childName, resource);
-}
-
-function isResourceNameSegment(
+function getResourcePathHierarchy(
   program: Program,
-  segment: string | undefined,
-  resource: ResolvedResource,
-): boolean {
+  resourceType: Model,
+  serviceNamespace: string,
+): ResourcePathNode[] {
+  const hierarchy: ResourcePathNode[] = [];
+  const seen = new Set<Model>();
+  const resourceNamespace =
+    getArmResource(program, resourceType)?.armProviderNamespace || serviceNamespace;
+  let current: Model | undefined = resourceType;
+
+  while (current !== undefined && !seen.has(current)) {
+    seen.add(current);
+    const details = getArmResource(program, current);
+    const modelNamespace =
+      details?.armProviderNamespace ||
+      (current.namespace === undefined
+        ? undefined
+        : getArmProviderNamespace(program, current.namespace));
+    if (current !== resourceType && modelNamespace !== resourceNamespace) break;
+
+    const node = getResourcePathNode(program, current);
+    if (node !== undefined) hierarchy.unshift(node);
+
+    current = getParentResource(program, current);
+  }
+  return hierarchy;
+}
+
+function isValidResourceName(segment: string | undefined, resource: ResourcePathNode): boolean {
   if (segment === undefined) return false;
   if (/^\{[^{}]+\}$/.test(segment)) return true;
-  const singletonNames = resource.singleton?.keyValue;
-  if (
-    singletonNames !== undefined &&
-    (Array.isArray(singletonNames) ? singletonNames : [singletonNames]).some(
-      (name) => name.toLowerCase() === segment.toLowerCase(),
-    )
-  ) {
-    return true;
+  return resource.singletonNames.some((name) => name.toLowerCase() === segment.toLowerCase());
+}
+
+function isValidResourcePath(
+  program: Program,
+  path: string,
+  resourceType: Model,
+  kind: ArmOperationIdentifier["kind"],
+  serviceNamespace: string,
+): { hasResourceType: boolean; valid: boolean } {
+  const segments = path.split("/").filter((segment) => segment.length > 0);
+  const providerIndex = segments.findLastIndex((segment) => segment.toLowerCase() === "providers");
+  if (providerIndex < 0 || providerIndex + 1 >= segments.length) {
+    return { hasResourceType: false, valid: false };
   }
 
-  return Object.values(resource.operations.lifecycle).some(
-    (operations: ArmResourceOperation[] | undefined) =>
-      operations?.some(({ operation, httpOperation }) => {
-        if (httpOperation.path !== resource.resourceInstancePath) return false;
-        const key = [...walkPropertiesInherited(operation.parameters)].findLast(
-          (property) =>
-            isPathParam(program, property) && getKeyName(program, property) !== undefined,
-        );
-        return (
-          key?.type.kind === "String" &&
-          key.type.value.toLowerCase() === segment.toLowerCase() &&
-          getSegment(program, key)?.toLowerCase() ===
-            resource.resourceType.types.at(-1)?.toLowerCase()
-        );
-      }),
+  const resourceSegments = segments.slice(providerIndex + 2);
+  const hasResourceType = isLiteralPathSegment(resourceSegments[0]);
+  const hierarchy = getResourcePathHierarchy(program, resourceType, serviceNamespace);
+  const isList = kind === "list";
+  const expectedSegmentCount = hierarchy.length * 2 - (isList ? 1 : 0);
+
+  if (
+    !hasResourceType ||
+    hierarchy.length === 0 ||
+    resourceSegments.length !== expectedSegmentCount
+  ) {
+    return { hasResourceType, valid: false };
+  }
+
+  for (let index = 0; index < hierarchy.length; index++) {
+    const resource = hierarchy[index];
+    const typeIndex = index * 2;
+    if (
+      !isLiteralPathSegment(resource.collectionName) ||
+      resourceSegments[typeIndex]?.toLowerCase() !== resource.collectionName.toLowerCase()
+    ) {
+      return { hasResourceType, valid: false };
+    }
+
+    const isCollectionList = isList && index === hierarchy.length - 1;
+    if (!isCollectionList && !isValidResourceName(resourceSegments[typeIndex + 1], resource)) {
+      return { hasResourceType, valid: false };
+    }
+  }
+
+  return { hasResourceType, valid: true };
+}
+
+function isTrackedResource(resourceType: Model): boolean {
+  return [...walkPropertiesInherited(resourceType)].some(
+    (property) => property.name === "location",
   );
 }
 
-function getResourcesByPath(resources: ResolvedResource[]) {
-  const paths = new Map<string, ResolvedResource[]>();
-  for (const resource of resources) {
-    const matches = paths.get(resource.resourceInstancePath);
-    if (matches === undefined) {
-      paths.set(resource.resourceInstancePath, [resource]);
-    } else {
-      matches.push(resource);
-    }
-  }
-  return paths;
+function isValidTrackedScope(path: string, kind: ArmOperationIdentifier["kind"]): boolean {
+  if (resourceGroupScopePattern.test(path)) return true;
+  return kind === "list" && subscriptionScopePattern.test(path);
 }
 
 export const useStandardResourcePathRule = createRule({
@@ -121,21 +174,16 @@ export const useStandardResourcePathRule = createRule({
   docs: fileRef.fromPackageRoot("src/rules/use-standard-resource-path.md"),
   messages: {
     resourceType:
-      "The path for a GET, PUT, PATCH, or DELETE operation must contain a resource type after the provider namespace.",
-    nested: "The path for a nested resource must follow the resource type and name pattern.",
+      "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
+    nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
-      "Tracked resources must use paths under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+      "Tracked resource lifecycle paths must use resource-group scope; tracked-resource lists must use resource-group or subscription scope.",
     providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
     providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
   },
   create(context) {
-    let resourcesByPath = new Map<string, ResolvedResource[]>();
-    const metadata = createMetadataInfo(context.program);
-    const checkedProviderPaths = new Map<string, Set<string>>();
     const checkedProviderNamespaces = new Set<Namespace>();
-    const checkedResourcePaths = new Map<string, Set<string>>();
-    const checkedTrackedPaths = new Map<string, Set<string>>();
 
     function checkProviderPath(
       target: Operation | Interface,
@@ -143,8 +191,6 @@ export const useStandardResourcePathRule = createRule({
       path: string,
       serviceNamespace: string,
     ) {
-      if (!markPathSeen(checkedProviderPaths, serviceNamespace, path)) return;
-
       const validServiceNamespace = providerPascalCasePattern.test(serviceNamespace);
       if (!validServiceNamespace && !checkedProviderNamespaces.has(serviceNamespaceTarget)) {
         checkedProviderNamespaces.add(serviceNamespaceTarget);
@@ -158,20 +204,22 @@ export const useStandardResourcePathRule = createRule({
       const providerNamespaces = Array.from(
         path.matchAll(providerNamePattern),
         (match) => match[1],
-      );
+      ).filter((provider) => !provider.includes("{") && !provider.includes("}"));
       const lastProviderNamespace = providerNamespaces.at(-1);
-      if (validServiceNamespace) {
-        const invalidProviderNamespaces = new Set(
-          providerNamespaces.filter((provider) => !providerPascalCasePattern.test(provider)),
-        );
+      const invalidProviderNamespaces = new Set(
+        providerNamespaces.filter(
+          (provider) =>
+            !providerPascalCasePattern.test(provider) &&
+            !(provider === serviceNamespace && !validServiceNamespace),
+        ),
+      );
 
-        if (invalidProviderNamespaces.size > 0) {
-          context.reportDiagnostic({
-            target,
-            messageId: "providerCase",
-            format: { namespaces: [...invalidProviderNamespaces].join(", "), path },
-          });
-        }
+      if (invalidProviderNamespaces.size > 0) {
+        context.reportDiagnostic({
+          target,
+          messageId: "providerCase",
+          format: { namespaces: [...invalidProviderNamespaces].join(", "), path },
+        });
       }
 
       if (lastProviderNamespace !== undefined && lastProviderNamespace !== serviceNamespace) {
@@ -187,61 +235,66 @@ export const useStandardResourcePathRule = createRule({
       }
     }
 
-    function isInvalidNestedPath(path: string): boolean {
-      return (
-        resourcesByPath
-          .get(path)
-          ?.some(
-            (resource) =>
-              resource.parent !== undefined &&
-              !isValidNestedResourcePath(context.program, resource),
-          ) ?? false
+    function checkBoundResourceOperation(
+      program: Program,
+      operation: Operation,
+      resourceType: Model,
+      kind: ArmOperationIdentifier["kind"],
+      httpPath: string,
+      serviceNamespace: string,
+    ) {
+      const { hasResourceType, valid } = isValidResourcePath(
+        program,
+        httpPath,
+        resourceType,
+        kind,
+        serviceNamespace,
       );
-    }
-
-    function checkResourceTypeAndNestedPath(
-      target: Operation | Interface,
-      path: string,
-      verb: string,
-      serviceNamespace: string,
-    ) {
-      if (
-        !resourceCrudVerbs.has(verb) ||
-        !markPathSeen(checkedResourcePaths, serviceNamespace, path)
-      ) {
-        return;
+      if (!hasResourceType) {
+        context.reportDiagnostic({ target: operation, messageId: "resourceType" });
+      } else if (!valid) {
+        context.reportDiagnostic({ target: operation, messageId: "nested" });
       }
 
-      if (!resourceTypePattern.test(path)) {
-        context.reportDiagnostic({ target, messageId: "resourceType" });
-      }
-
-      if (isInvalidNestedPath(path)) {
-        context.reportDiagnostic({ target, messageId: "nested" });
-      }
-    }
-
-    function checkTrackedResourcePath(
-      target: Operation | Interface,
-      operation: HttpOperation,
-      serviceNamespace: string,
-    ) {
-      if (!isTrackedResourceOperation(context.program, operation, metadata)) {
-        return;
-      }
-
-      const { path } = operation;
-      const isInvalidPath = !resourceGroupScopePattern.test(path) || isInvalidNestedPath(path);
-
-      if (isInvalidPath && markPathSeen(checkedTrackedPaths, serviceNamespace, path)) {
-        context.reportDiagnostic({ target, messageId: "tracked" });
+      if (isTrackedResource(resourceType) && !isValidTrackedScope(httpPath, kind)) {
+        context.reportDiagnostic({ target: operation, messageId: "tracked" });
       }
     }
 
     return {
       root(program) {
-        const resources = resolveArmResources(program).resources ?? [];
-        resourcesByPath = getResourcesByPath(resources);
+        const checkedOperations = new Set<Operation>();
+        for (const resource of getArmResources(program)) {
+          for (const armOperation of getArmResourceOperationList(program, resource.typespecType)) {
+            const { operation, kind, resource: resourceType } = armOperation;
+            if (
+              resourceType === undefined ||
+              checkedOperations.has(operation) ||
+              isTemplateDeclarationOrInstance(operation) ||
+              isTemplatedInterfaceOperation(operation) ||
+              isInternalTypeSpec(program, operation.interface ?? operation)
+            ) {
+              continue;
+            }
+            if (!lifecycleOperationKinds.has(kind) && kind !== "list") continue;
+
+            const namespace = operation.interface?.namespace ?? operation.namespace;
+            if (namespace === undefined) continue;
+            const serviceNamespace = getArmProviderNamespace(program, namespace);
+            if (serviceNamespace === undefined) continue;
+            checkedOperations.add(operation);
+
+            const [httpOperation] = getHttpOperation(program, operation);
+            checkBoundResourceOperation(
+              program,
+              operation,
+              resourceType,
+              kind,
+              httpOperation.path,
+              serviceNamespace,
+            );
+          }
+        }
       },
       operation(target) {
         const program = context.program;
@@ -260,15 +313,11 @@ export const useStandardResourcePathRule = createRule({
         if (serviceNamespace === undefined) return;
 
         const [httpOperation] = getHttpOperation(program, target);
-        const { path, verb } = httpOperation;
         // Inherited operations retain library source namespaces, so report on their owning interface.
         const diagnosticTarget = isInternalTypeSpec(program, target)
           ? (target.interface ?? target)
           : target;
-
-        checkProviderPath(diagnosticTarget, namespace, path, serviceNamespace);
-        checkResourceTypeAndNestedPath(diagnosticTarget, path, verb, serviceNamespace);
-        checkTrackedResourcePath(diagnosticTarget, httpOperation, serviceNamespace);
+        checkProviderPath(diagnosticTarget, namespace, httpOperation.path, serviceNamespace);
       },
     };
   },

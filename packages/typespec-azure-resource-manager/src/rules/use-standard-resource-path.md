@@ -1,6 +1,12 @@
-ARM resource paths must include valid resource types and nested-resource names. Tracked-resource paths must use subscription and resource-group scope. Provider namespaces in paths must use PascalCase and match the service's ARM provider namespace.
+ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespaces in every ARM HTTP path must use PascalCase and match the service's ARM provider namespace.
 
-Resource type and nested-path requirements apply to GET, PUT, PATCH, and DELETE paths. The nested-path check only applies when the path resolves to an ARM resource with a parent. Provider namespace requirements apply to paths for every HTTP method.
+Resource path checks use ARM resource-operation bindings, so a bound lifecycle or list operation is checked even when its custom route cannot be resolved as a resource path. Diagnostics are reported on each operation; operations that share a path are not deduplicated.
+
+After the final `providers/{namespace}` segment, lifecycle paths must contain a complete resource-type/name pair for each resource level. List paths must contain complete pairs for ancestor resources and end at the listed collection type. Resource-type segments must be literal. Name segments must be path parameters, except that a resource may use its declared `@singleton` name at any level of the hierarchy.
+
+Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Lifecycle operations for tracked resources must use resource-group scope. Tracked-resource list operations may use resource-group or subscription scope.
+
+Provider namespace checks apply to every ARM HTTP path, including operations not bound to a resource. Split a provider namespace on literal `.` characters; each component must begin with an uppercase character and the complete namespace must follow the Swagger PascalCase pattern. The final provider namespace must match the ARM service namespace. If the service namespace declaration has invalid casing, report that declaration once.
 
 ## Impact
 
@@ -10,57 +16,9 @@ Nonstandard resource paths can make ARM requests target inconsistent resource id
 
 ## ❌ Incorrect
 
-### Resource type and provider namespace
+### Resource type and name pairs
 
-This GET path has no resource type after the provider namespace, and its provider namespace does not match the ARM service namespace:
-
-```tsp
-@armProviderNamespace("Microsoft.Contoso")
-namespace Microsoft.Contoso {
-  @route("/providers/Microsoft.Other")
-  @get
-  op read(): void;
-}
-```
-
-### Nested resource path
-
-A nested resource path must use resource type/name pairs. This custom route hard-codes `action` where the `Part` resource expects a name:
-
-```tsp
-@armProviderNamespace
-namespace Microsoft.Contoso;
-
-model Widget is TrackedResource<WidgetProperties> {
-  ...ResourceNameParameter<Widget>;
-}
-model WidgetProperties {
-  description?: string;
-}
-
-@parentResource(Widget)
-model Part is ProxyResource<PartProperties> {
-  ...ResourceNameParameter<Part>;
-}
-model PartProperties {
-  description?: string;
-}
-
-interface Parts {
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/parts/action")
-  @get
-  @armResourceRead(Part)
-  read(
-    @path subscriptionId: string,
-    @path resourceGroupName: string,
-    @path widgetName: string,
-  ): Part;
-}
-```
-
-### Tracked resource scope
-
-The tracked-resource check uses a top-level `location` property in a PUT body or the first successful GET response as its indicator. A proxy resource or plain DTO with that property can also be checked. Such a path must use subscription and resource-group scope:
+The `childType` parameter is in a resource-type position. Resource types must be literal segments, and every lifecycle resource level must have a type/name pair:
 
 ```tsp
 @armProviderNamespace
@@ -70,18 +28,53 @@ model Widget is TrackedResource<{}> {
   ...ResourceNameParameter<Widget>;
 }
 
-@armResourceOperations
+@parentResource(Widget)
+model Part is ProxyResource<{}> {
+  ...ResourceNameParameter<Part>;
+}
+
+interface Parts {
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/{childType}/{partName}")
+  @get
+  @armResourceRead(Part)
+  read(
+    @path subscriptionId: string,
+    @path resourceGroupName: string,
+    @path widgetName: string,
+    @path childType: string,
+    @path partName: string,
+  ): Part;
+}
+```
+
+### Singleton names
+
+A literal name is valid only when it is declared by `@singleton` on the resource at that hierarchy level. This allows singleton ancestors such as `main`, while an undeclared fixed name is invalid.
+
+### Tracked resource scope
+
+The model has a `location` property, so its lifecycle route must use resource-group scope:
+
+```tsp
+model Widget is ProxyResource<{}> {
+  location: string;
+  ...ResourceNameParameter<Widget>;
+}
+
 interface Widgets {
-  read is ArmResourceRead<Widget, BaseParameters = SubscriptionBaseParameters>;
+  @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/widgets/{widgetName}")
+  @get
+  @armResourceRead(Widget)
+  read(@path subscriptionId: string, @path widgetName: string): Widget;
 }
 ```
 
 ### Provider namespace casing
 
-Provider namespaces must use PascalCase:
+The provider components must be PascalCase and the final provider must match the declared ARM namespace:
 
 ```tsp
-@armProviderNamespace("Microsoft.contoso")
+@armProviderNamespace("Microsoft.Contoso")
 namespace Microsoft.Contoso {
   @route("/providers/Microsoft.contoso/widgets")
   @post
@@ -91,29 +84,9 @@ namespace Microsoft.Contoso {
 
 ## ✅ Correct
 
-### Resource type, scope, and provider namespace
+### Nested resource paths
 
-The ARM namespace matches the provider in the path. Standard resource templates produce named resource-type segments and tracked paths with subscription and resource-group scope:
-
-```tsp
-@armProviderNamespace
-namespace Microsoft.Contoso {
-  model Widget is TrackedResource<WidgetProperties> {
-    ...ResourceNameParameter<Widget>;
-  }
-  model WidgetProperties {
-    description?: string;
-  }
-  @armResourceOperations
-  interface Widgets {
-    read is ArmResourceRead<Widget>;
-  }
-}
-```
-
-### Nested resource path
-
-With the same `Widget` and `Part` models as above, use `ArmResourceRead` to generate the route with a `partName` path parameter:
+Use the model's generated resource operations to produce the complete parent/child type and name pairs:
 
 ```tsp
 @armResourceOperations
@@ -122,11 +95,36 @@ interface Parts {
 }
 ```
 
-See the [Proxy Resource sample](https://azure.github.io/typespec-azure/docs/samples/resource-manager/resource-types/proxy/) for a complete parent and child resource example.
+A singleton ancestor remains a declared resource level: for example, `@singleton("main")` on the parent permits `/parents/main/children/{childName}`.
 
-## Provider namespaces
+### Tracked-resource scope
 
-Use PascalCase for provider namespaces in paths. The final provider namespace must match the service's ARM provider namespace. If needed, declare it with `@armProviderNamespace("Microsoft.Contoso")`.
+Use resource-group scope for tracked-resource lifecycle operations. Subscription-wide lists are also valid:
+
+```tsp
+model Widget is TrackedResource<{}> {
+  ...ResourceNameParameter<Widget>;
+}
+
+@armResourceOperations
+interface Widgets {
+  read is ArmResourceRead<Widget>;
+  listBySubscription is ArmListBySubscription<Widget>;
+}
+```
+
+### Provider namespace
+
+Use PascalCase provider components and match the final provider namespace to the service:
+
+```tsp
+@armProviderNamespace("Microsoft.Contoso")
+namespace Microsoft.Contoso {
+  @route("/providers/Microsoft.Contoso/widgets")
+  @post
+  op create(): void;
+}
+```
 
 ## Suppression
 
