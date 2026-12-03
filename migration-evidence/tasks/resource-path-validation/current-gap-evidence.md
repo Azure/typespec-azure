@@ -2,7 +2,7 @@
 
 Candidate `74890775686994604a19fe988a8b6e8597d1299d`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. These are exact route/rule comparison outcomes, not individually confirmed defects. The service link identifies the TypeSpec source and selected Swagger version directory.
 
-See the [gap classification](migration.md#3-gap-classification): 99 Swagger-only pairs are classified as Swagger false positives, 19 TypeSpec-only pairs are known API-version mismatches, 3 Swagger-only tracked-resource pairs are TypeSpec issues, and 67 TypeSpec-only nested-resource pairs remain unknown.
+See the [gap classification](migration.md#3-gap-classification): 99 Swagger-only pairs are classified as Swagger false positives, 19 TypeSpec-only pairs are known API-version mismatches, 5 pairs are TypeSpec issues, and 65 TypeSpec-only nested-resource pairs remain unknown.
 
 ## Known API-version mismatches
 
@@ -273,9 +273,23 @@ The previous candidate emitted 13 TypeSpec-only `PathForNestedResource` pairs fo
 | Redis | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redis/{cacheName}/privateEndpointConnections/{privateEndpointConnectionName}` | No | No |
 | Redis | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redis/{cacheName}/accessPolicies/{accessPolicyName}` | No | No |
 | Redis | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Cache/redis/{cacheName}/accessPolicyAssignments/{accessPolicyAssignmentName}` | No | No |
-| Machine Learning | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{featuresetName}/versions/{featuresetVersion}/features/{featureName}` | No | Yes |
 
-The Machine Learning [Feature model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/Feature.tsp) declares `@parentResource(Workspace)`; the route contains feature-set and version segments before the feature. This observation does not establish whether the authoring or the rule should change.
+## TypeSpec issue: Machine Learning Feature parent
+
+Two TypeSpec-only `PathForNestedResource` pairs are the Feature collection and item routes:
+
+| Route | Selected Swagger |
+| --- | --- |
+| `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{featuresetName}/versions/{featuresetVersion}/features` | Present |
+| `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.MachineLearningServices/workspaces/{workspaceName}/featuresets/{featuresetName}/versions/{featuresetVersion}/features/{featureName}` | Present |
+
+The [Feature model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/Feature.tsp#L17) declares `@parentResource(Workspace)`, but [FeatureOps](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/Feature.tsp) puts `featuresets/{featuresetName}/versions/{featuresetVersion}` before `features`. The intermediate models confirm the hierarchy: [FeaturesetContainer is parented to Workspace](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/FeaturesetContainer.tsp#L17), and [FeaturesetVersion is parented to FeaturesetContainer](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/FeaturesetVersion.tsp#L17). This is an authored parent-hierarchy mismatch; the Feature resource should be modeled under FeaturesetVersion.
+
+## Remaining Machine Learning nested-path findings
+
+Twenty more TypeSpec-only pairs (four each for codes, components, data, environments, and models) remain unknown. Each corresponding model is declared under `Registry`, while its TypeSpec file also defines a workspace operation group using that same model; for example, [CodeContainer](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/CodeContainer.tsp#L17-L18) has registry operations and a separate workspace route group. The route families are present in selected Swagger. This dual-parent modeling pattern means the finding alone cannot establish whether the model authoring or the rule should change, so these pairs remain in the investigation bucket.
+
+The other 45 unknown pairs are in the remaining services and still need case-by-case review.
 
 ## Same route, different rule categories
 
