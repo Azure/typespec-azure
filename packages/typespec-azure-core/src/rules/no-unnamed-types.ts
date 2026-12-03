@@ -1,7 +1,5 @@
 import {
-  createRule,
   fileRef,
-  ignoreDiagnostics,
   isNullType,
   type Model,
   type ModelProperty,
@@ -13,7 +11,6 @@ import {
 import { SyntaxKind } from "@typespec/compiler/ast";
 import {
   getHeaderFieldName,
-  getHttpOperation,
   isBody,
   isBodyRoot,
   isHeader,
@@ -21,8 +18,9 @@ import {
   isMultipartBodyProperty,
   isStatusCode,
 } from "@typespec/http";
+import { createHttpRule } from "./http-rule.js";
 
-export const noUnnamedTypesRule = createRule({
+export const noUnnamedTypesRule = createHttpRule({
   name: "no-unnamed-types",
   docs: fileRef.fromPackageRoot("src/rules/no-unnamed-types.md"),
   description:
@@ -82,8 +80,9 @@ export const noUnnamedTypesRule = createRule({
         if (operation.returnType.kind === "Union") {
           excludedUnions.add(operation.returnType);
         }
-
-        const { body } = ignoreDiagnostics(getHttpOperation(program, operation)).parameters;
+      },
+      httpOperation: (httpOperation) => {
+        const { body } = httpOperation.parameters;
         if (
           body?.bodyKind === "single" &&
           body.property !== undefined &&

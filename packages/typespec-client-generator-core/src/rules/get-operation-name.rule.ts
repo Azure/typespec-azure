@@ -1,17 +1,12 @@
-import {
-  createRule,
-  fileRef,
-  isTemplateDeclarationOrInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 import { createTCGCContext } from "../context.js";
 import { AllScopes } from "../internal-utils.js";
 import { getLibraryName } from "../public-utils.js";
 
 const validGetOperationName = /^(?:get|list)/i;
 
-export const getOperationNameRule = createRule({
+export const getOperationNameRule = createHttpRule({
   name: "get-operation-name",
   docs: fileRef.fromPackageRoot("src/rules/get-operation-name.md"),
   description: "GET SDK method names should use 'Get' or 'List' as the verb prefix.",
@@ -28,24 +23,19 @@ export const getOperationNameRule = createRule({
     );
 
     return {
-      operation: (operation) => {
-        if (isTemplateDeclarationOrInstance(operation)) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         if (httpOperation.verb !== "get") {
           return;
         }
 
         // Validate the common SDK name while leaving emitter-specific overrides to emitter rules.
-        const operationName = getLibraryName(tcgcContext, operation, AllScopes);
+        const operationName = getLibraryName(tcgcContext, httpOperation.operation, AllScopes);
         if (operationName.length === 0 || validGetOperationName.test(operationName)) {
           return;
         }
 
         context.reportDiagnostic({
-          target: operation,
+          target: httpOperation.operation,
           format: { operationName },
         });
       },
