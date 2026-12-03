@@ -56,34 +56,15 @@ describe("resource identity properties", () => {
       .toBeValid();
   });
 
-  it("accepts registered custom resources with inherited identity properties", async () => {
+  it("accepts registered custom resources with top-level identity properties", async () => {
     await tester
       .expect(
         `
         @armProviderNamespace
         namespace Microsoft.Foo;
 
-        @Azure.ResourceManager.Legacy.customAzureResource
-        model CustomResource is TrackedResource<{}> {
-          ...ResourceNameParameter<CustomResource>;
-        }
-        `,
-      )
-      .toBeValid();
-  });
-
-  it("accepts registered custom resources with read-only top-level identity properties", async () => {
-    await tester
-      .expect(
-        `
-        @armProviderNamespace
-        namespace Microsoft.Foo;
-
-        @Azure.ResourceManager.Legacy.customAzureResource
-        model CustomResource is TrackedResource<{}> {
-          @key
-          @segment("customResources")
-          @path
+        @Azure.ResourceManager.Private.genericResourceInternal
+        model CustomResource {
           @visibility(Lifecycle.Read)
           name: string;
 
@@ -98,21 +79,22 @@ describe("resource identity properties", () => {
       .toBeValid();
   });
 
-  it("reports writable top-level identity properties on registered custom resources", async () => {
+  it("reports invalid top-level identity properties on custom resources without a base model", async () => {
     await tester
       .expect(
         `
         @armProviderNamespace
         namespace Microsoft.Foo;
 
-        @Azure.ResourceManager.Legacy.customAzureResource
-        model CustomResource is TrackedResource<{}> {
-          ...ResourceNameParameter<CustomResource>;
+        @Azure.ResourceManager.Private.genericResourceInternal
+        model CustomResource {
+          @visibility(Lifecycle.Read)
+          name: string;
 
           @visibility(Lifecycle.Read, Lifecycle.Create)
           id?: Azure.Core.armResourceIdentifier;
 
-          @visibility(Lifecycle.Read, Lifecycle.Create)
+          @visibility(Lifecycle.Read)
           type?: Azure.Core.armResourceType;
         }
         `,
@@ -120,7 +102,61 @@ describe("resource identity properties", () => {
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
         message:
-          "ARM resource 'CustomResource' must define the following identity properties as read-only: 'id', 'type'.",
+          "ARM resource 'CustomResource' must define the following identity properties as read-only: 'id'.",
+      });
+  });
+
+  it("accepts registered custom resources inheriting read-only identity properties", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        model ResourceIdentity {
+          @visibility(Lifecycle.Read)
+          name: string;
+
+          @visibility(Lifecycle.Read)
+          id?: Azure.Core.armResourceIdentifier;
+
+          @visibility(Lifecycle.Read)
+          type?: Azure.Core.armResourceType;
+        }
+
+        @Azure.ResourceManager.Private.genericResourceInternal
+        model CustomResource is ResourceIdentity;
+        `,
+      )
+      .toBeValid();
+  });
+
+  it("reports invalid identity properties inherited from a base model", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        model ResourceIdentity {
+          @visibility(Lifecycle.Read)
+          name: string;
+
+          @visibility(Lifecycle.Read)
+          id?: Azure.Core.armResourceIdentifier;
+
+          @visibility(Lifecycle.Read, Lifecycle.Create)
+          type?: Azure.Core.armResourceType;
+        }
+
+        @Azure.ResourceManager.Private.genericResourceInternal
+        model CustomResource is ResourceIdentity;
+        `,
+      )
+      .toEmitDiagnostics({
+        code: "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema",
+        message:
+          "ARM resource 'CustomResource' must define the following identity properties as read-only: 'type'.",
       });
   });
 
