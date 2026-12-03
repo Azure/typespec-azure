@@ -219,9 +219,15 @@ export const useStandardResourcePathRule = createRule({
 
     return {
       root(program) {
-        for (const { operation, resourceType, kind, path } of resolveArmResources(program)
-          .resourceOperationBindings ?? []) {
-          checkResourceOperation(program, operation, resourceType, kind, path);
+        for (const { type, operations } of resolveArmResources(program).resources ?? []) {
+          for (const lifecycle of Object.values(operations.lifecycle)) {
+            for (const { operation, kind, httpOperation } of lifecycle) {
+              checkResourceOperation(program, operation, type, kind, httpOperation.path);
+            }
+          }
+          for (const { operation, kind, httpOperation } of operations.lists) {
+            checkResourceOperation(program, operation, type, kind, httpOperation.path);
+          }
         }
       },
       operation(target) {
