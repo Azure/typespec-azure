@@ -62,6 +62,14 @@ The standard operations use the concrete model name, `Employee`, as the default 
 name. A resolved occurrence needs a read or create-or-update operation to establish its instance
 path. Several operations on that same occurrence do not create several resources.
 
+### Registration and provider operations
+
+An operation's resource decorator must reference a registered resource model. Standard resource templates register their concrete models; `@Legacy.customAzureResource` only marks a model as custom and does not register it. The optional [`provider-or-resource-operation`](../../libraries/azure-resource-manager/rules/provider-or-resource-operation.md) rule checks this distinction and detects undecorated operations with ARM resource-shaped paths, including registered singletons.
+
+Mark custom provider-level APIs with `@providerOperation` rather than a resource-operation decorator. The standard provider action, name availability, operation-status, and provider operations-list templates supply this marker automatically. Do not combine provider registration with a resource-model operation decorator.
+
+### Override an occurrence's logical name
+
 Use the corresponding ARM operation decorator to supply an explicit logical name for standard
 operations. Keep the name consistent on every operation for that occurrence:
 

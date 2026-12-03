@@ -98,6 +98,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-name-conflict)                                 | ARM resources must have unique logical resource names.                                                                                                                                                                                                |
 | [`@azure-tools/typespec-azure-resource-manager/no-resource-duplicates`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-duplicates)                                       | ARM resource instances must resolve to a single resource per resource type and instance path.                                                                                                                                                         |
 | [`@azure-tools/typespec-azure-resource-manager/require-error-decorator`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/require-error-decorator)                                     | Require @error on 4xx and 5xx response models, except HEAD 404 responses.                                                                                                                                                                             |
+| [`@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation)                       | Ensure ARM operations are associated with registered resources or explicitly marked as provider operations.                                                                                                                                           |
 
 ## Decorators
 
@@ -123,6 +124,7 @@ Available ruleSets:
 - [`@featureFiles`](#@featurefiles)
 - [`@identifiers`](#@identifiers)
 - [`@locationResource`](#@locationresource)
+- [`@providerOperation`](#@provideroperation)
 - [`@resourceBaseType`](#@resourcebasetype)
 - [`@resourceGroupResource`](#@resourcegroupresource)
 - [`@singleton`](#@singleton)
@@ -565,6 +567,24 @@ See more details on [different Azure Resource Manager resource type here.](https
 ##### Target
 
 `Model`
+
+##### Parameters
+
+None
+
+#### `@providerOperation`
+
+Marks an operation as a provider operation rather than an operation on a resource.
+Standard provider action and operations list templates apply this decorator automatically.
+Use resource operation templates or decorators for operations on registered resource models.
+
+```typespec
+@Azure.ResourceManager.providerOperation
+```
+
+##### Target
+
+`Operation`
 
 ##### Parameters
 

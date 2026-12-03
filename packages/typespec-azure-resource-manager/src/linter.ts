@@ -49,6 +49,7 @@ import { operationsInterfaceMissingRule } from "./rules/operations-interface-mis
 import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.js";
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
 import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
+import { providerOrResourceOperationRule } from "./rules/provider-or-resource-operation.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
 import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
@@ -141,6 +142,7 @@ const rules = [
   noResourceNameConflictRule,
   noResourceDuplicatesRule,
   requireErrorDecoratorRule,
+  providerOrResourceOperationRule,
 ];
 
 export const $linter = defineLinter({
