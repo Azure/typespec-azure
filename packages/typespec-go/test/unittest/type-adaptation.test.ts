@@ -148,3 +148,72 @@ describe("Recursive type adaptation", () => {
     },
   );
 });
+
+describe("External type adaptation", () => {
+  it.each([
+    {
+      external: '{ identity: "github.com/contoso/geo" }',
+      error:
+        "external type identity github.com/contoso/geo must be in the format <import path>.<type name>",
+    },
+    {
+      external:
+        '{ identity: "github.com/contoso/geo.Feature", package: "github.com/contoso/other" }',
+      error:
+        "external type identity github.com/contoso/geo.Feature must be in package github.com/contoso/other or one of its subpackages",
+    },
+  ])("rejects invalid external type info $external", async ({ external, error }) => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @alternateType(${external}, "go")
+        model Feature { name: string; }
+        @route("/feature") @get op getFeature(): Feature;
+      `),
+    ).rejects.toThrow(error);
+  });
+
+  it.each([
+    {
+      operation: '@route("/{id}") @get op get(@path id: ResourceId): void;',
+      error: "path parameter id",
+    },
+    {
+      operation: '@route("/ids") @get op get(@query ids: ResourceId[]): void;',
+      error: "query parameter ids",
+    },
+    {
+      operation: '@route("/id") @get op get(@header("x-ms-id") id: ResourceId): void;',
+      error: "header parameter id",
+    },
+    {
+      operation: '@route("/id") @get op get(): { @header("x-ms-id") id: ResourceId };',
+      error: "response header x-ms-id",
+    },
+  ])("rejects external types used in $error", async ({ operation, error }) => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @alternateType({ identity: "github.com/contoso/ids.ResourceID" }, "go")
+        scalar ResourceId extends string;
+        ${operation}
+      `),
+    ).rejects.toThrow(
+      `external type github.com/contoso/ids.ResourceID is not supported for ${error}`,
+    );
+  });
+
+  it("rejects external types used as union variants", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @alternateType({ identity: "github.com/contoso/geo.Feature" }, "go")
+        model Feature { name: string; }
+        model Widget { value: Feature | string; }
+        @route("/widget") @get op getWidget(): Widget;
+      `),
+    ).rejects.toThrow(
+      "external type github.com/contoso/geo.Feature is not supported as a union variant",
+    );
+  });
+});
