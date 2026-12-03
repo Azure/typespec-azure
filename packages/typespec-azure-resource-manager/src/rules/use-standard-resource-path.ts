@@ -15,7 +15,12 @@ import { getHttpOperation, isPathParam } from "@typespec/http";
 import { getParentResource, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmOperationKind } from "../operations.js";
-import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";
+import {
+  getArmResource,
+  getSingletonResourceKey,
+  isArmVirtualResource,
+  resolveArmResources,
+} from "../resource.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
 const resourceGroupScopePattern =
@@ -84,7 +89,17 @@ function getResourcePathHierarchy(
       (current.namespace === undefined
         ? undefined
         : getArmProviderNamespace(program, current.namespace));
-    if (current !== resourceType && modelNamespace !== resourceNamespace) break;
+    const isProviderlessVirtualParent =
+      current !== resourceType &&
+      modelNamespace === undefined &&
+      isArmVirtualResource(program, current);
+    if (
+      current !== resourceType &&
+      modelNamespace !== resourceNamespace &&
+      !isProviderlessVirtualParent
+    ) {
+      break;
+    }
 
     const node = getResourcePathNode(program, current);
     if (node !== undefined) hierarchy.unshift(node);

@@ -241,6 +241,24 @@ it("checks generated lifecycle paths from ARM operation bindings", async () => {
     .toBeValid();
 });
 
+it("includes provider-less virtual location parents in resource paths", async () => {
+  await tester
+    .expect(
+      service(`
+        @parentResource(SubscriptionLocationResource)
+        model Quota is ProxyResource<{}> {
+          ...ResourceNameParameter<Quota, KeyName = "quotaName", SegmentName = "quotas">;
+        }
+        @armResourceOperations
+        interface Quotas {
+          read is ArmResourceRead<Quota>;
+          listByLocation is ArmResourceListByParent<Quota>;
+        }
+      `),
+    )
+    .toBeValid();
+});
+
 it.skip("reports a missing resource type for a bound lifecycle operation", async () => {
   await tester
     .expect(
