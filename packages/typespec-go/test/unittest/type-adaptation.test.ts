@@ -100,6 +100,26 @@ describe("Recursive type adaptation", () => {
     },
   );
 
+  it.each([
+    { first: "model Widget { a: string; }", second: "model Widget { b: string; }" },
+    { first: "model Widget { a: string; }", second: "enum Widget { x, y }" },
+    { first: "union Widget { string, int32 }", second: "model Widget { b: string; }" },
+  ])("rejects same-named types in different namespaces: $second", async ({ first, second }) => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        namespace A {
+          ${first}
+          @route("/a") @put op put(@body body: Widget): void;
+        }
+        namespace B {
+          ${second}
+          @route("/b") @put op put(@body body: Widget): void;
+        }
+      `),
+    ).rejects.toThrow(/Test\.[AB]\.Widget and Test\.[AB]\.Widget both map to type name Widget/);
+  });
+
   it("retains fields on mutually recursive models and union variants", async () => {
     const files = await emitGoFor(`
       @service namespace Test;

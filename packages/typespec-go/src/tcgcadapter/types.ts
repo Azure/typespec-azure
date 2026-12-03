@@ -34,6 +34,12 @@ export class TypeAdapter {
 
   private readonly unionInterfaces = new Map<tcgc.SdkUnionType, go.Interface>();
 
+  // maps a Go type name to the tcgc type it was created from
+  private readonly typeNameSources = new Map<
+    string,
+    tcgc.SdkModelType | tcgc.SdkEnumType | tcgc.SdkUnionType
+  >();
+
   constructor(ctx: tcgc.SdkContext, codeModel: go.CodeModel) {
     this.ctx = ctx;
     this.codeModel = codeModel;
@@ -761,6 +767,7 @@ export class TypeAdapter {
     if (enumType.access === "internal") {
       constTypeName = naming.getEscapedReservedName(naming.uncapitalize(constTypeName), "Type");
     }
+    this.ensureUniqueTypeName(constTypeName, enumType);
     let constType = this.types.get(constTypeName);
     if (constType) {
       return <go.Constant>constType;
@@ -1047,12 +1054,33 @@ export class TypeAdapter {
     return iface;
   }
 
+  /**
+   * the Go package is flat, so types from different tsp namespaces (or of different
+   * kinds) can map to the same Go type name. report a collision instead of merging them.
+   */
+  private ensureUniqueTypeName(
+    name: string,
+    src: tcgc.SdkModelType | tcgc.SdkEnumType | tcgc.SdkUnionType,
+  ): void {
+    const existing = this.typeNameSources.get(name);
+    if (!existing) {
+      this.typeNameSources.set(name, src);
+    } else if (existing !== src) {
+      throw new AdapterError(
+        "NameCollision",
+        `types ${existing.crossLanguageDefinitionId} and ${src.crossLanguageDefinitionId} both map to type name ${name}`,
+        src.__raw?.node,
+      );
+    }
+  }
+
   // converts an SdkModelType to a go.ModelType or go.PolymorphicType if the model is polymorphic
   private getModel(model: tcgc.SdkModelType): go.Model | go.PolymorphicModel {
     let modelName = helpers.getEffectiveName(model);
     if (model.access === "internal") {
       modelName = naming.getEscapedReservedName(naming.uncapitalize(modelName), "Model");
     }
+    this.ensureUniqueTypeName(modelName, model);
     let modelType = this.types.get(modelName);
     if (modelType) {
       if (
@@ -1610,6 +1638,7 @@ export class TypeAdapter {
     // Keep an enum's ordinary value representation separate from its event representation.
     const unionName =
       helpers.getEffectiveName(sdkUnion) + (sdkUnion.kind === "enum" ? "Event" : "");
+    this.ensureUniqueTypeName(unionName, sdkUnion);
     let goUnion = this.types.get(unionName);
     if (goUnion) {
       return <go.UnionStruct>goUnion;
