@@ -289,7 +289,26 @@ The [Feature model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a46
 
 Twenty more TypeSpec-only pairs (four each for codes, components, data, environments, and models) remain unknown. Each corresponding model is declared under `Registry`, while its TypeSpec file also defines a workspace operation group using that same model; for example, [CodeContainer](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/CodeContainer.tsp#L17-L18) has registry operations and a separate workspace route group. The route families are present in selected Swagger. This dual-parent modeling pattern means the finding alone cannot establish whether the model authoring or the rule should change, so these pairs remain in the investigation bucket.
 
-The other 45 unknown pairs are in the remaining services and still need case-by-case review.
+## Remaining Service Bus and Container Registry nested paths
+
+Eight more TypeSpec-only pairs are confirmed in the selected Swagger documents but remain unclassified:
+
+| Service | Route | Count |
+| --- | --- | ---: |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules` | 1 |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}` | 1 |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules` | 1 |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}` | 1 |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules` | 1 |
+| Service Bus | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}` | 1 |
+| Container Registry | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources` | 1 |
+| Container Registry | `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources/{privateLinkResourceName}` | 1 |
+
+Service Bus reuses one [SBAuthorizationRule model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/servicebus/resource-manager/Microsoft.ServiceBus/ServiceBus/SBAuthorizationRule.tsp#L18) parented to `SBNamespace` across explicit namespace, disaster-recovery, queue, and topic operation groups. Those operation groups add different path parents while returning the same model. Keep these six pairs unknown until we determine whether the shared model pattern is intentional and supported by the rule.
+
+Container Registry defines [PrivateLinkResources](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/PrivateLinkResource.tsp) through the common `PrivateLinks<MyPrivateLinkResource>` operations on `Registry`; the selected stable Swagger has the same two routes. These operations use the common private-link model rather than a model with a direct `@parentResource` declaration. Keep the two pairs unknown pending review of the common helper's intended resource-path semantics.
+
+The other 37 unknown pairs are in the remaining services and still need case-by-case review.
 
 ## Same route, different rule categories
 
