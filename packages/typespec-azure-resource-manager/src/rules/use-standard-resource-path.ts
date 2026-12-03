@@ -20,7 +20,6 @@ import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
 const resourceGroupScopePattern =
   /^\/subscriptions\/\{\w+\}\/resourceGroups\/\{\w+\}\/providers\/.+/i;
-const subscriptionScopePattern = /^\/subscriptions\/\{\w+\}\/providers\/.+/i;
 const providerNamePattern = /\/providers\/([^/]+)/gi;
 const providerPascalCasePattern = /^[A-Z][a-z0-9]+(?:\.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
 interface ResourcePathNode {
@@ -153,9 +152,8 @@ function isTrackedResource(resourceType: Model): boolean {
   );
 }
 
-function isValidTrackedScope(path: string, kind: ArmOperationKind): boolean {
-  if (resourceGroupScopePattern.test(path)) return true;
-  return kind === "list" && subscriptionScopePattern.test(path);
+function isValidTrackedScope(path: string): boolean {
+  return resourceGroupScopePattern.test(path);
 }
 
 export const useStandardResourcePathRule = createRule({
@@ -169,7 +167,7 @@ export const useStandardResourcePathRule = createRule({
       "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
     nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
-      "Tracked resource lifecycle paths must use resource-group scope; tracked-resource lists must use resource-group or subscription scope.",
+      "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
     providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
     providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
@@ -265,7 +263,7 @@ export const useStandardResourcePathRule = createRule({
         context.reportDiagnostic({ target: operation, messageId: "nested" });
       }
 
-      if (isTrackedResource(resourceType) && !isValidTrackedScope(httpPath, kind)) {
+      if (kind !== "list" && isTrackedResource(resourceType) && !isValidTrackedScope(httpPath)) {
         context.reportDiagnostic({ target: operation, messageId: "tracked" });
       }
     }

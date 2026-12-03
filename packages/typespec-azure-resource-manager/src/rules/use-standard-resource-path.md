@@ -4,7 +4,7 @@ Resource path checks apply to lifecycle and list operations associated with reso
 
 After the final `providers/{namespace}` segment, lifecycle paths must contain a complete resource-type/name pair for each resource level. List paths must contain complete pairs for ancestor resources and end at the listed collection type. Resource-type segments must be literal. Name segments must be path parameters, except that a resource may use its declared `@singleton` name at any level of the hierarchy.
 
-Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Lifecycle operations for tracked resources must use resource-group scope. Tracked-resource list operations may use resource-group or subscription scope.
+Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Tracked-resource lifecycle operations must use resource-group scope. Lists are not subject to this tracked-scope check, but still undergo the resource type/name path validation above.
 
 Provider namespace checks apply to every ARM HTTP path, including operations not bound to a resource. Split a provider namespace on literal `.` characters; each component must begin with an uppercase character and the complete namespace must follow the Swagger PascalCase pattern. The final provider namespace must match the ARM service namespace. If the service namespace declaration has invalid casing, report that declaration once.
 
@@ -98,7 +98,7 @@ A singleton ancestor remains a declared resource level: for example, `@singleton
 
 ### Tracked-resource scope
 
-Use resource-group scope for tracked-resource lifecycle operations. Subscription-wide lists are also valid:
+Use resource-group scope for tracked-resource lifecycle operations. List paths are checked for resource type/name structure but are not subject to the tracked-scope requirement:
 
 ```tsp
 model Widget is TrackedResource<{}> {

@@ -282,12 +282,12 @@ it("checks resource-group scope for a bound resource model with location", async
     )
     .toEmitDiagnostics(
       diagnostic(
-        "Tracked resource lifecycle paths must use resource-group scope; tracked-resource lists must use resource-group or subscription scope.",
+        "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
       ),
     );
 });
 
-it("allows subscription-scoped lists for a tracked resource", async () => {
+it("does not apply tracked-resource scope checks to lists", async () => {
   await tester
     .expect(
       service(`
@@ -295,6 +295,14 @@ it("allows subscription-scoped lists for a tracked resource", async () => {
           ...ResourceNameParameter<Widget>;
         }
         interface Widgets {
+          read is ArmResourceRead<Widget>;
+          @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets")
+          @get
+          @armResourceList(Widget)
+          op listByResourceGroup(
+            @path subscriptionId: string,
+            @path resourceGroupName: string,
+          ): void;
           @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/widgets")
           @get
           @armResourceList(Widget)
@@ -305,7 +313,7 @@ it("allows subscription-scoped lists for a tracked resource", async () => {
     .toBeValid();
 });
 
-it("checks generated subscription lists from ARM operation bindings", async () => {
+it("does not apply tracked-resource scope checks to generated lists", async () => {
   await tester
     .expect(
       service(`
@@ -314,6 +322,7 @@ it("checks generated subscription lists from ARM operation bindings", async () =
         }
         @armResourceOperations
         interface Widgets {
+          read is ArmResourceRead<Widget>;
           listBySubscription is ArmListBySubscription<Widget>;
         }
       `),
