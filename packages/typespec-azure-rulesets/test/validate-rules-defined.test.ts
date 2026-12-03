@@ -110,6 +110,20 @@ describe("expect all rules to be defined", () => {
     }
   });
 
+  it("enables the strengthened documentation-required rule without a separate quality rule", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/documentation-required";
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], true);
+      strictEqual(
+        $linter.ruleSets?.[rulesetName].enable?.[
+          "@azure-tools/typespec-azure-core/no-uninformative-doc"
+        ],
+        undefined,
+      );
+    }
+    ok(!AzureCoreLinter.rules.some((rule) => rule.name === "no-uninformative-doc"));
+  });
+
   it("keeps repeated client-name guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/no-repeated-client-name";
     for (const rulesetName of ["client-sdk", "data-plane", "resource-manager"]) {
@@ -160,6 +174,17 @@ describe("expect all rules to be defined", () => {
     );
   });
 
+  it("keeps shared ARM standard-error response guidance opt-in", () => {
+    const name = "missing-error-response";
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(
+      $linter.ruleSets?.["resource-manager"].enable?.[
+        `@azure-tools/typespec-azure-resource-manager/${name}`
+      ],
+      false,
+    );
+  });
+
   it.each(["no-query-in-post", "use-model-request-body"])(
     "enables rolled-out ARM rule %s by default",
     (name) => {
@@ -180,6 +205,34 @@ describe("expect all rules to be defined", () => {
     const ruleName = "@azure-tools/typespec-azure-core/no-localized-doc-links";
     for (const rulesetName of ["data-plane", "resource-manager"]) {
       strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+    }
+  });
+
+  it.each(["data-plane", "resource-manager"])(
+    "uses the existing unnamed-types rule for %s response bodies",
+    (rulesetName) => {
+      const ruleset = $linter.ruleSets?.[rulesetName];
+      strictEqual(ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-types"], true);
+      strictEqual(
+        ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-response-bodies"],
+        undefined,
+      );
+      ok(!AzureCoreLinter.rules.some((rule) => rule.name === "no-unnamed-response-bodies"));
+    },
+  );
+
+  it("keeps Legacy GET LRO guidance opt-in in client-sdk", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/no-get-lro";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
+    for (const rulesetName of ["resource-manager", "data-plane"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[rulesetName].disable?.[ruleName], undefined);
+    }
+    for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+      strictEqual(
+        ruleset.enable?.["@azure-tools/typespec-azure-resource-manager/no-get-lro"],
+        undefined,
+      );
     }
   });
 
@@ -211,6 +264,14 @@ describe("expect all rules to be defined", () => {
       (candidate) => candidate.name === "private-endpoint-apis-missing",
     );
     ok(rule);
+  });
+
+  it("keeps private link schema guidance opt-in", () => {
+    const name = "private-link-resource-schema";
+    const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
   });
 
   it("keeps missing error decorators in ARM all but out of the recommended preset", () => {

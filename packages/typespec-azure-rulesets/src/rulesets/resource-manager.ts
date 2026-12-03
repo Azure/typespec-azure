@@ -77,6 +77,7 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch": false,
     "@azure-tools/typespec-azure-resource-manager/use-standard-error": false,
     "@azure-tools/typespec-azure-resource-manager/require-error-decorator": false,
+    "@azure-tools/typespec-azure-resource-manager/missing-error-response": false,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-action-no-segment": true,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property": true,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property": true,
@@ -116,8 +117,10 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint": true,
     "@azure-tools/typespec-azure-resource-manager/patch-envelope": true,
     "@azure-tools/typespec-azure-resource-manager/private-endpoint-apis-missing": false,
+    "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema": false,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-patch": true,
     "@azure-tools/typespec-azure-resource-manager/resource-name": true,
+    "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema": false,
     "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name": false,
     "@azure-tools/typespec-azure-resource-manager/retry-after": false, // Disable https://github.com/Azure/typespec-azure/issues/3351
     "@azure-tools/typespec-azure-resource-manager/secret-prop": true,
