@@ -1,6 +1,6 @@
 ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespaces in every ARM HTTP path must use PascalCase and match the service's ARM provider namespace.
 
-Resource path checks use ARM resource-operation bindings, so a bound lifecycle or list operation is checked even when its custom route cannot be resolved as a resource path. Diagnostics are reported on each operation; operations that share a path are not deduplicated.
+Resource path checks apply to lifecycle and list operations associated with resolved ARM resources. Malformed lifecycle routes and unmatched lists may not be checked if the ARM resource resolver omits them. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
 
 After the final `providers/{namespace}` segment, lifecycle paths must contain a complete resource-type/name pair for each resource level. List paths must contain complete pairs for ancestor resources and end at the listed collection type. Resource-type segments must be literal. Name segments must be path parameters, except that a resource may use its declared `@singleton` name at any level of the hierarchy.
 
@@ -18,7 +18,7 @@ Nonstandard resource paths can make ARM requests target inconsistent resource id
 
 ### Resource type and name pairs
 
-The `childType` parameter is in a resource-type position. Resource types must be literal segments, and every lifecycle resource level must have a type/name pair:
+The path uses `wrongWidgets` instead of the declared `widgets` resource type. Each lifecycle resource level must use the declared type/name pair:
 
 ```tsp
 @armProviderNamespace
@@ -34,14 +34,13 @@ model Part is ProxyResource<{}> {
 }
 
 interface Parts {
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/{childType}/{partName}")
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/wrongWidgets/{widgetName}/parts/{partName}")
   @get
   @armResourceRead(Part)
   read(
     @path subscriptionId: string,
     @path resourceGroupName: string,
     @path widgetName: string,
-    @path childType: string,
     @path partName: string,
   ): Part;
 }

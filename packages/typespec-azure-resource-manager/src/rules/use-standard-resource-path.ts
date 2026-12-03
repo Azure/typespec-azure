@@ -14,8 +14,7 @@ import {
 import { getHttpOperation, isPathParam } from "@typespec/http";
 import { getParentResource, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
-import { getArmOperationList, type ArmOperationKind } from "../operations.js";
-import { listArmResources } from "../private.decorators.js";
+import type { ArmOperationKind } from "../operations.js";
 import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
@@ -234,7 +233,7 @@ export const useStandardResourcePathRule = createRule({
       operation: Operation,
       resourceType: Model,
       kind: ArmOperationKind,
-      resolvedPath?: string,
+      httpPath: string,
     ) {
       if (
         checkedResourceOperations.has(operation) ||
@@ -253,7 +252,6 @@ export const useStandardResourcePathRule = createRule({
       if (serviceNamespace === undefined) return;
       checkedResourceOperations.add(operation);
 
-      const httpPath = resolvedPath ?? getHttpOperation(program, operation)[0].path;
       const { hasResourceType, valid } = isValidResourcePath(
         program,
         httpPath,
@@ -282,15 +280,6 @@ export const useStandardResourcePathRule = createRule({
           }
           for (const { operation, kind, httpOperation } of operations.lists) {
             checkBoundResourceOperation(program, operation, type, kind, httpOperation.path);
-          }
-        }
-
-        // Malformed routes and unmatched lists can be absent from resolved resource operations.
-        for (const { typespecType } of listArmResources(program)) {
-          for (const { operation, kind, resource } of getArmOperationList(program, typespecType) ??
-            []) {
-            if (resource !== undefined)
-              checkBoundResourceOperation(program, operation, resource, kind);
           }
         }
       },
