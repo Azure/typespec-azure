@@ -149,7 +149,7 @@ it("checks every resource pair and reports shared invalid paths per operation wh
     ]);
 });
 
-it("accepts a list path ending at the collection type", async () => {
+it("checks list-only resources and requires list paths to end at the collection type", async () => {
   await tester
     .expect(
       service(`
@@ -168,10 +168,23 @@ it("accepts a list path ending at the collection type", async () => {
             @path subscriptionId: string,
             @path parentName: string,
           ): void;
+
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parentName}/children/{childName}")
+          @get
+          @armResourceList(Child)
+          op listMalformed(
+            @path subscriptionId: string,
+            @path parentName: string,
+            @path childName: string,
+          ): void;
         }
       `),
     )
-    .toBeValid();
+    .toEmitDiagnostics(
+      diagnostic(
+        "The path for a resource operation must use the declared resource type/name structure.",
+      ),
+    );
 });
 
 it("validates ancestor pairs instead of checking only the leaf pair", async () => {

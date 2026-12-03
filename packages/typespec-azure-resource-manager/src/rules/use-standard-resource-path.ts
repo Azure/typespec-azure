@@ -14,8 +14,9 @@ import {
 import { getHttpOperation, isPathParam } from "@typespec/http";
 import { getParentResource, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
-import { getArmResourceOperationList, type ArmOperationIdentifier } from "../operations.js";
-import { getArmResource, getArmResources, getSingletonResourceKey } from "../resource.js";
+import { getArmOperationList, type ArmOperationKind } from "../operations.js";
+import { listArmResources } from "../private.decorators.js";
+import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
 const resourceGroupScopePattern =
@@ -23,14 +24,6 @@ const resourceGroupScopePattern =
 const subscriptionScopePattern = /^\/subscriptions\/\{\w+\}\/providers\/.+/i;
 const providerNamePattern = /\/providers\/([^/]+)/gi;
 const providerPascalCasePattern = /^[A-Z][a-z0-9]+(?:\.([A-Z]{1,3}[a-z0-9]+)+[A-Z]{0,2})+$/;
-const lifecycleOperationKinds = new Set([
-  "read",
-  "createOrUpdate",
-  "update",
-  "delete",
-  "checkExistence",
-]);
-
 interface ResourcePathNode {
   collectionName: string;
   singletonNames: string[];
@@ -113,7 +106,7 @@ function isValidResourcePath(
   program: Program,
   path: string,
   resourceType: Model,
-  kind: ArmOperationIdentifier["kind"],
+  kind: ArmOperationKind,
   serviceNamespace: string,
 ): { hasResourceType: boolean; valid: boolean } {
   const segments = path.split("/").filter((segment) => segment.length > 0);
@@ -161,7 +154,7 @@ function isTrackedResource(resourceType: Model): boolean {
   );
 }
 
-function isValidTrackedScope(path: string, kind: ArmOperationIdentifier["kind"]): boolean {
+function isValidTrackedScope(path: string, kind: ArmOperationKind): boolean {
   if (resourceGroupScopePattern.test(path)) return true;
   return kind === "list" && subscriptionScopePattern.test(path);
 }
@@ -184,6 +177,7 @@ export const useStandardResourcePathRule = createRule({
   },
   create(context) {
     const checkedProviderNamespaces = new Set<Namespace>();
+    const checkedResourceOperations = new Set<Operation>();
 
     function checkProviderPath(
       target: Operation | Interface,
@@ -239,10 +233,27 @@ export const useStandardResourcePathRule = createRule({
       program: Program,
       operation: Operation,
       resourceType: Model,
-      kind: ArmOperationIdentifier["kind"],
-      httpPath: string,
-      serviceNamespace: string,
+      kind: ArmOperationKind,
+      resolvedPath?: string,
     ) {
+      if (
+        checkedResourceOperations.has(operation) ||
+        kind === "action" ||
+        kind === "other" ||
+        isTemplateDeclarationOrInstance(operation) ||
+        isTemplatedInterfaceOperation(operation) ||
+        isInternalTypeSpec(program, operation.interface ?? operation)
+      ) {
+        return;
+      }
+
+      const namespace = operation.interface?.namespace ?? operation.namespace;
+      if (namespace === undefined) return;
+      const serviceNamespace = getArmProviderNamespace(program, namespace);
+      if (serviceNamespace === undefined) return;
+      checkedResourceOperations.add(operation);
+
+      const httpPath = resolvedPath ?? getHttpOperation(program, operation)[0].path;
       const { hasResourceType, valid } = isValidResourcePath(
         program,
         httpPath,
@@ -263,36 +274,23 @@ export const useStandardResourcePathRule = createRule({
 
     return {
       root(program) {
-        const checkedOperations = new Set<Operation>();
-        for (const resource of getArmResources(program)) {
-          for (const armOperation of getArmResourceOperationList(program, resource.typespecType)) {
-            const { operation, kind, resource: resourceType } = armOperation;
-            if (
-              resourceType === undefined ||
-              checkedOperations.has(operation) ||
-              isTemplateDeclarationOrInstance(operation) ||
-              isTemplatedInterfaceOperation(operation) ||
-              isInternalTypeSpec(program, operation.interface ?? operation)
-            ) {
-              continue;
+        for (const { type, operations } of resolveArmResources(program).resources ?? []) {
+          for (const lifecycle of Object.values(operations.lifecycle)) {
+            for (const { operation, kind, httpOperation } of lifecycle) {
+              checkBoundResourceOperation(program, operation, type, kind, httpOperation.path);
             }
-            if (!lifecycleOperationKinds.has(kind) && kind !== "list") continue;
+          }
+          for (const { operation, kind, httpOperation } of operations.lists) {
+            checkBoundResourceOperation(program, operation, type, kind, httpOperation.path);
+          }
+        }
 
-            const namespace = operation.interface?.namespace ?? operation.namespace;
-            if (namespace === undefined) continue;
-            const serviceNamespace = getArmProviderNamespace(program, namespace);
-            if (serviceNamespace === undefined) continue;
-            checkedOperations.add(operation);
-
-            const [httpOperation] = getHttpOperation(program, operation);
-            checkBoundResourceOperation(
-              program,
-              operation,
-              resourceType,
-              kind,
-              httpOperation.path,
-              serviceNamespace,
-            );
+        // Malformed routes and unmatched lists can be absent from resolved resource operations.
+        for (const { typespecType } of listArmResources(program)) {
+          for (const { operation, kind, resource } of getArmOperationList(program, typespecType) ??
+            []) {
+            if (resource !== undefined)
+              checkBoundResourceOperation(program, operation, resource, kind);
           }
         }
       },
