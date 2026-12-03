@@ -50,6 +50,7 @@ import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
 import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
+import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
@@ -121,6 +122,7 @@ const rules = [
   privateEndpointApisMissingRule,
   privateLinkResourceSchemaRule,
   resourceNameRule,
+  resourceEnvelopeSchemaRule,
   resourceMissingReadRule,
   retryAfterRule,
   unsupportedTypeRule,
