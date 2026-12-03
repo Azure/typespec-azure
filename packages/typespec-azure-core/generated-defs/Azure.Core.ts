@@ -40,7 +40,7 @@ export interface AzureServiceConfiguration {
 /**
  * Options for the breakingChangeJustification decorator.
  */
-export interface ApprovedBreakingChangeOptions {
+export interface BreakingChangeJustificationOptions {
   /**
    * Optional DiffKind filter (e.g., "ResponsePropertyRemoved").
    */
@@ -355,7 +355,7 @@ export type BreakingChangeJustificationDecorator = (
     | Interface
     | Namespace,
   reason: string,
-  options?: ApprovedBreakingChangeOptions,
+  options?: BreakingChangeJustificationOptions,
 ) => DecoratorValidatorCallbacks | void;
 
 export type AzureCoreDecorators = {

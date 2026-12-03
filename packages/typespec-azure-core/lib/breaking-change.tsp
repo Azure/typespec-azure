@@ -5,7 +5,7 @@ namespace Azure.Core;
 /**
  * Options for the breakingChangeJustification decorator.
  */
-model ApprovedBreakingChangeOptions {
+model BreakingChangeJustificationOptions {
   /** Optional DiffKind filter (e.g., "ResponsePropertyRemoved"). */
   kind?: string;
 
@@ -43,5 +43,5 @@ extern dec breakingChangeJustification(
     | Interface
     | Namespace,
   reason: valueof string,
-  options?: valueof ApprovedBreakingChangeOptions
+  options?: valueof BreakingChangeJustificationOptions
 );

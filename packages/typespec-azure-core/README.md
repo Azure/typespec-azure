@@ -203,7 +203,7 @@ When placed on a type, property, operation, or namespace, it suppresses
 the matching breaking-change finding in the tool output.
 
 ```typespec
-@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.ApprovedBreakingChangeOptions)
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
 ```
 
 ##### Target
@@ -212,10 +212,10 @@ the matching breaking-change finding in the tool output.
 
 ##### Parameters
 
-| Name    | Type                                                                      | Description                                                    |
-| ------- | ------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| reason  | `valueof string`                                                          | A required explanation of why the breaking change is approved. |
-| options | [valueof `ApprovedBreakingChangeOptions`](#approvedbreakingchangeoptions) | Optional suppression options: kind, since, and path filters.   |
+| Name    | Type                                                                                | Description                                                    |
+| ------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| reason  | `valueof string`                                                                    | A required explanation of why the breaking change is approved. |
+| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional suppression options: kind, since, and path filters.   |
 
 #### `@finalLocation`
 

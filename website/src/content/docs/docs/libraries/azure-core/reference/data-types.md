@@ -55,22 +55,6 @@ model Azure.Core.AadTokenAuthFlow<Scopes, AuthUrl, TokenUrl>
 | tokenUrl         | `TokenUrl`                                       | The token URL used to exchange the authorization code for a token. |
 | scopes           | `Scopes`                                         | The list of scopes the token applies to.                           |
 
-### `ApprovedBreakingChangeOptions` {#Azure.Core.ApprovedBreakingChangeOptions}
-
-Options for the breakingChangeJustification decorator.
-
-```typespec
-model Azure.Core.ApprovedBreakingChangeOptions
-```
-
-#### Properties
-
-| Name   | Type     | Description                                                                                                                                                                                                                                                                          |
-| ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| kind?  | `string` | Optional DiffKind filter (e.g., "ResponsePropertyRemoved").                                                                                                                                                                                                                          |
-| since? | `string` | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
-| path?  | `string` | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
-
 ### `ArmResourceIdentifierAllowedResource` {#Azure.Core.ArmResourceIdentifierAllowedResource}
 
 Describes a resource type, and the scopes it applies to, that an `armResourceIdentifier` is allowed to refer to.
@@ -118,6 +102,22 @@ model Azure.Core.AzureServiceConfiguration
 | authentication | `TypeRef` | A reference to authentication models, an OR union, or an AND tuple, as accepted by `@useAuth`. |
 | parameters?    | `TypeRef` | A reference to the parameter model used in the endpoint URL template.                          |
 | description?   | `string`  | Description of the server.                                                                     |
+
+### `BreakingChangeJustificationOptions` {#Azure.Core.BreakingChangeJustificationOptions}
+
+Options for the breakingChangeJustification decorator.
+
+```typespec
+model Azure.Core.BreakingChangeJustificationOptions
+```
+
+#### Properties
+
+| Name   | Type     | Description                                                                                                                                                                                                                                                                          |
+| ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| kind?  | `string` | Optional DiffKind filter (e.g., "ResponsePropertyRemoved").                                                                                                                                                                                                                          |
+| since? | `string` | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
+| path?  | `string` | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
 
 ### `ClientRequestIdHeader` {#Azure.Core.ClientRequestIdHeader}
 
