@@ -8,6 +8,12 @@ import {
   validateFinalState,
 } from "../state/final-state.js";
 
+const finalStateHeaders = {
+  [FinalStateValue.operationLocation]: "Operation-Location",
+  [FinalStateValue.location]: "Location",
+  [FinalStateValue.azureAsyncOperation]: "Azure-AsyncOperation",
+};
+
 /**
  * overrides the final state for an lro
  * @param context The execution context for the decorator
@@ -47,20 +53,16 @@ export const $useFinalStateVia: UseFinalStateViaDecorator = (context, entity, fi
       if (storedValue !== undefined || operation.verb === "put") {
         setFinalStateOverride(program, entity, finalStateVia);
       }
-      if (
-        storedValue === undefined &&
-        [
-          FinalStateValue.operationLocation,
-          FinalStateValue.location,
-          FinalStateValue.azureAsyncOperation,
-        ].includes(finalStateVia)
-      ) {
+      if (storedValue === undefined && finalStateVia !== FinalStateValue.originalUri) {
         return [
           createDiagnostic({
             code: "invalid-final-state",
             target: entity,
             messageId: "noHeader",
-            format: { finalStateValue: finalStateVia },
+            format: {
+              finalStateValue: finalStateVia,
+              headerName: finalStateHeaders[finalStateVia],
+            },
           }),
         ];
       }
