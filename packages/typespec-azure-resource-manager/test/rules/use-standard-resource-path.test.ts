@@ -221,8 +221,11 @@ it("accepts ancestor pairs without requiring them to match the declared hierarch
 });
 
 it("checks PATCH path parity and the leaf type and singleton name", async () => {
-  const patch = (suffix: string) =>
-    service(`
+  const patch = (suffix: string) => {
+    const parameters = [...suffix.matchAll(/\{(\w+)\}/g)]
+      .map((match) => `@path ${match[1]}: string`)
+      .join(", ");
+    return service(`
       @singleton("current")
       model Setting is ProxyResource<{}> {
         ...ResourceNameParameter<Setting>;
@@ -232,14 +235,15 @@ it("checks PATCH path parity and the leaf type and singleton name", async () => 
         @route("/providers/Microsoft.Contoso/${suffix}")
         @patch(#{implicitOptionality: false})
         @armResourceUpdate(Setting)
-        op update(): Setting;
+        op update(${parameters}): Setting;
       }
     `);
+  };
 
   await tester.expect(patch("parents/main/settings/current")).toBeValid();
   for (const suffix of [
     "parents/main/extra/settings/current",
-    "parents/main/otherSettings/current",
+    "parents/main/{settingType}/current",
     "parents/main/settings/other",
   ]) {
     await tester
@@ -250,6 +254,48 @@ it("checks PATCH path parity and the leaf type and singleton name", async () => 
         ),
       );
   }
+});
+
+it("accepts a literal resource key as a singleton name", async () => {
+  await tester
+    .expect(
+      service(`
+        model Widget is ProxyResource<{}> {
+          @key("name")
+          @path
+          @segment("widgets")
+          name: "fixed";
+        }
+
+        interface Widgets {
+          @route("/providers/Microsoft.Contoso/widgets/fixed")
+          @get
+          @armResourceRead(Widget)
+          op read(): Widget;
+        }
+      `),
+    )
+    .toBeValid();
+});
+
+it("does not apply resource path shape checks to REST actions", async () => {
+  await tester
+    .expect(
+      service(`
+        model Widget is ProxyResource<{}> {
+          ...ResourceNameParameter<Widget>;
+        }
+
+        interface Widgets {
+          @route("/providers/Microsoft.Contoso/widgets/{widgetName}/reconcile")
+          @post
+          @action("reconcile")
+          @armResourceRead(Widget)
+          op reconcile(@path widgetName: string): Widget;
+        }
+      `),
+    )
+    .toBeValid();
 });
 
 it("accepts read and list routes nested by an ARM helper", async () => {

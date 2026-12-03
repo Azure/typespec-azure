@@ -12,7 +12,7 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { getHttpOperation, isPathParam } from "@typespec/http";
-import { getSegment } from "@typespec/rest";
+import { getActionDetails, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmOperationKind } from "../operations.js";
 import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";
@@ -33,14 +33,15 @@ function isLiteralPathSegment(segment: string | undefined): segment is string {
 
 function getResourcePathLeaf(program: Program, model: Model): ResourcePathLeaf | undefined {
   const details = getArmResource(program, model);
+  const keyProperties = [...walkPropertiesInherited(model)].filter(
+    (property) =>
+      isPathParam(program, property) &&
+      getKeyName(program, property) !== undefined &&
+      getSegment(program, property) !== undefined,
+  );
+  const keyProperty = keyProperties[0];
   let collectionName = details?.collectionName;
   if (collectionName === undefined) {
-    const keyProperty = [...walkPropertiesInherited(model)].find(
-      (property) =>
-        isPathParam(program, property) &&
-        getKeyName(program, property) !== undefined &&
-        getSegment(program, property) !== undefined,
-    );
     collectionName = keyProperty === undefined ? undefined : getSegment(program, keyProperty);
   }
   if (collectionName === undefined) return undefined;
@@ -48,10 +49,8 @@ function getResourcePathLeaf(program: Program, model: Model): ResourcePathLeaf |
   const singletonKey = getSingletonResourceKey(program, model);
   const singletonProperty =
     singletonKey === undefined
-      ? undefined
-      : [...walkPropertiesInherited(model)].find(
-          (property) => getKeyName(program, property) !== undefined,
-        );
+      ? keyProperty
+      : keyProperties.find((property) => getKeyName(program, property) !== undefined);
   const unionNames =
     singletonProperty?.type.kind === "Union"
       ? [...singletonProperty.type.variants.values()].flatMap((variant) =>
@@ -61,7 +60,14 @@ function getResourcePathLeaf(program: Program, model: Model): ResourcePathLeaf |
 
   return {
     collectionName,
-    singletonNames: unionNames.length > 0 ? unionNames : singletonKey ? [singletonKey] : [],
+    singletonNames:
+      unionNames.length > 0
+        ? unionNames
+        : singletonKey
+          ? [singletonKey]
+          : keyProperty?.type.kind === "String"
+            ? [keyProperty.type.value]
+            : [],
   };
 }
 
@@ -86,19 +92,26 @@ function isValidResourcePath(
   const resourceSegments = segments.slice(providerIndex + 2);
   const hasResourceType = isLiteralPathSegment(resourceSegments[0]);
   const isList = kind === "list";
-  if (!hasResourceType || resourceSegments.length % 2 !== (isList ? 1 : 0)) {
+  const hasValidShape =
+    resourceSegments.length % 2 === (isList ? 1 : 0) &&
+    resourceSegments.every((segment, index) => index % 2 !== 0 || isLiteralPathSegment(segment));
+  if (!hasResourceType || !hasValidShape) {
     return { hasResourceType, valid: false };
   }
 
   const leaf = getResourcePathLeaf(program, resourceType);
   const collection = resourceSegments.at(isList ? -1 : -2);
+  const name = resourceSegments.at(-1);
+  const leafMatchesPath = leaf?.collectionName.toLowerCase() === collection?.toLowerCase();
   return {
     hasResourceType,
     valid:
-      leaf !== undefined &&
       isLiteralPathSegment(collection) &&
-      collection.toLowerCase() === leaf.collectionName.toLowerCase() &&
-      (isList || isValidResourceName(resourceSegments.at(-1), leaf)),
+      (isList ||
+        (name !== undefined &&
+          (/^\{[^{}]+\}$/.test(name) ||
+            !leafMatchesPath ||
+            (leaf !== undefined && isValidResourceName(name, leaf))))),
   };
 }
 
@@ -193,6 +206,7 @@ export const useStandardResourcePathRule = createRule({
         checkedResourceOperations.has(operation) ||
         kind === "action" ||
         kind === "other" ||
+        getActionDetails(program, operation) !== undefined ||
         isTemplateDeclarationOrInstance(operation) ||
         isTemplatedInterfaceOperation(operation) ||
         isInternalTypeSpec(program, operation.interface ?? operation)

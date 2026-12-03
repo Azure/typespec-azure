@@ -1,8 +1,8 @@
 ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespace components in every ARM HTTP path must start with an uppercase letter and contain only letters and digits. The final provider namespace must match the service's ARM provider namespace.
 
-Resource path checks apply to lifecycle and list operations bound to ARM resource models, including operations whose paths cannot be resolved into resource instances. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
+Resource path checks apply to lifecycle and list operations bound to ARM resource models, including operations whose paths cannot be resolved into resource instances. Operations marked with REST `@action` are excluded from resource-path shape checks. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
 
-After the final `providers/{namespace}` segment, lifecycle paths (including PATCH) must have an even number of segments and end with the bound model's resource type and name. The name must be a path parameter or a literal declared by `@singleton` on that model. List paths must have an odd number of segments and end with the listed collection type. The rule does not compare the ancestor segments to the model's declared parent hierarchy; a literal name for an ancestor singleton still counts as one segment.
+After the final `providers/{namespace}` segment, lifecycle paths (including PATCH) must have an even number of segments, with literal resource-type segments alternating with name segments. List paths must have an odd number of segments and end in a literal collection type. The rule does not compare the path to the model's full parent hierarchy because an operation binding may not identify which path layer is its resource. When the final type segment matches the bound model's collection, a literal final name must be a declared singleton name; a literal at another name position is treated as an opaque segment rather than rejected based on uncertain hierarchy.
 
 Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Tracked-resource lifecycle operations must use resource-group scope. Lists are not subject to this tracked-scope check, but still undergo the resource type/name path validation above.
 
@@ -18,7 +18,7 @@ Nonstandard resource paths can make ARM requests target inconsistent resource id
 
 ### Resource type and name pairs
 
-The path ends with `wrongParts/{partName}` instead of `parts/{partName}`, the type/name pair for the bound `Part` model:
+The path uses `{partType}` in a resource-type position. Resource-type positions must be literal:
 
 ```tsp
 @armProviderNamespace
@@ -34,13 +34,14 @@ model Part is ProxyResource<{}> {
 }
 
 interface Parts {
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/wrongParts/{partName}")
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/{partType}/{partName}")
   @get
   @armResourceRead(Part)
   read(
     @path subscriptionId: string,
     @path resourceGroupName: string,
     @path widgetName: string,
+    @path partType: string,
     @path partName: string,
   ): Part;
 }
@@ -48,7 +49,7 @@ interface Parts {
 
 ### Singleton names
 
-A path like `/widgets/fixed` is invalid if `fixed` is not a declared `@singleton` name on the bound `Widget` model.
+Literal names are accepted when declared by `@singleton` or a literal key property. The rule checks a literal final name only when it can associate the final type segment with the bound model; it does not infer singleton status for ancestor layers it cannot reliably identify.
 
 ### Tracked resource scope
 
@@ -94,7 +95,7 @@ interface Parts {
 }
 ```
 
-A singleton ancestor such as `main` counts as a name segment in `/parents/main/children/{childName}`.
+A singleton ancestor such as `main` counts as a name segment in `/parents/main/children/{childName}`. The path-shape check does not require the ancestor hierarchy or its singleton metadata to match a particular model.
 
 ### Tracked-resource scope
 
