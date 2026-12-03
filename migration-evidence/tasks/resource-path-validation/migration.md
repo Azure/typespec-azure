@@ -28,10 +28,10 @@ Each of the 102 current one-sided route/rule pairs is counted once. This shape-b
 
 | Classification | Current pairs | Evidence |
 | --- | ---: | --- |
-| Swagger false positives | 99 | The Recovery Services [named singleton](current-gap-evidence.md#swagger-only-nested-resource-path) plus 98 provider-casing findings on Azure's canonical `Microsoft.DBforMySQL` and `Microsoft.DBforPostgreSQL` namespaces. |
-| Known issues | 0 | No current TypeSpec-only route/rule pairs. The 19 API-version mismatches were findings under the previous hierarchy-based candidate and are retained as historical evidence only. |
-| TypeSpec issues | 3 | Three [tracked-resource scope gaps](current-gap-evidence.md#typespec-issue-tracked-resource-scope), per the agreed #6134 decision. |
-| Unknown / needs further investigation | 0 | No current TypeSpec-only route/rule pairs remain to classify. |
+| Swagger false positives | 99 | 98 [`PathResourceProviderNamePascalCase` findings](current-gap-evidence.md#swagger-only-provider-name-casing) and one [`PathForNestedResource` named singleton](current-gap-evidence.md#swagger-only-nested-resource-path). |
+| Known issues | 0 | No current pairs. The 19 [API-version mismatches](current-gap-evidence.md#historical-api-version-mismatches-previous-candidate) are historical findings from the previous candidate. |
+| TypeSpec issues | 2 | Two [Resource Health `PathForTrackedResourceTypes` findings](current-gap-evidence.md#typespec-issue-tracked-resource-scope), pending case-by-case review. |
+| Unknown / needs further investigation | 1 | [Attestation default provider `PathForTrackedResourceTypes` finding](current-gap-evidence.md#unknown-attestation-default-provider), pending investigation. |
 
 The rule now validates bound resource operations even when the resolver cannot map their paths to resource instances. After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal type positions; lists must have an odd number and end in a literal collection type. It deliberately avoids requiring the full model-parent hierarchy where the operation binding cannot establish which route layer is the resource. REST `@action` operations are excluded from resource-shape checks.
 

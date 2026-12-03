@@ -1,6 +1,6 @@
 # Current resource path gap evidence
 
-Current candidate `95a6f1ab55a7ff43411e229a055631651e614b17`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 99 Swagger false positives, 3 TypeSpec issues, 0 known issues, and 0 unknowns. These are route/rule comparison outcomes, not individually confirmed defects.
+Current candidate `95a6f1ab55a7ff43411e229a055631651e614b17`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 99 Swagger false positives, 2 TypeSpec issues pending review, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
 
 The route clusters marked **Historical** below document findings from the previous hierarchy-based candidate `74890775686994604a19fe988a8b6e8597d1299d`. The current shape-based check no longer reports those TypeSpec-only pairs; do not include historical counts in the current gap totals.
 
@@ -18,7 +18,7 @@ These **19** TypeSpec-only pairs are absent from the selected latest-stable Swag
 
 ## Swagger-only provider-name casing
 
-98 route/rule pair(s).
+98 route/rule pair(s). Swagger rule: [`PathResourceProviderNamePascalCase`](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/native/legacyRules/PathResourceProviderNamePascalCase.ts).
 
 All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and `Microsoft.DBforPostgreSQL` (52 pairs). [Microsoft Learn lists these spellings](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-services-resource-providers), and the corresponding TypeSpec services declare the same namespace ([MySQL](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers/main.tsp#L42-L46), [PostgreSQL](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/main.tsp#L50-L54)). The pinned Swagger helper applies a strict PascalCase regex ([source](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/native/utilities/rules-helper.ts#L84-L90)) that rejects these registered spellings. Per review, these are classified as Swagger false positives; the TypeSpec rule accepts the identifiers.
 
@@ -125,7 +125,7 @@ All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and
 
 ## Swagger-only tracked-resource paths
 
-3 route/rule pair(s).
+3 route/rule pair(s). Swagger rule: [`PathForTrackedResourceTypes`](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/path-for-tracked-resource-types.ts).
 
 | Service | Route |
 | --- | --- |
@@ -133,19 +133,31 @@ All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current` |
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current` |
 
+## Unknown: Attestation default provider
+
+| Field | Evidence |
+| --- | --- |
+| Method | `GET` |
+| Path | `/subscriptions/{subscriptionId}/providers/Microsoft.Attestation/locations/{location}/defaultProvider` |
+| Swagger violation | `PathForTrackedResourceTypes`: the GET success response has a `location` property and the path is not under a resource group. |
+| isBicepResource | **Unknown for this route.** The [Bicep resource-type index](https://learn.microsoft.com/en-us/azure/templates/microsoft.attestation/allversions) lists `Microsoft.Attestation/attestationProviders`, but does not list a type for the `locations/{location}/defaultProvider` route. Absence from the index alone does not establish that it is not a resource. |
+| TypeSpec | [`getDefaultByLocation` provider action](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/routes.tsp#L30-L43) returns [`AttestationProvider`, a `TrackedResource`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/AttestationProvider.tsp#L13-L22). |
+| Linked to resource under `resolveArmResources` | **No.** In the pinned unprojected program, the operation appears in `providerOperations` as `kind: "other"`; it is absent from both resource operations and `resourceOperationBindings`. The response model being a tracked resource does not bind this operation to it. |
+
+Classification remains unknown; the presence of `location` in the response does not by itself determine whether this GET should be treated as a resource operation.
+
 ## TypeSpec issue: tracked-resource scope
 
-The three Swagger-only pairs are confirmed TypeSpec implementation gaps under the agreed [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486): the TypeSpec rule should follow Swagger's `location`-based tracked-resource check. Attestation returns a tracked-resource model from a provider action; Resource Health's two `current` operations are explicitly authored as non-resource operations but return a model with `location`. Swagger flags all three from their success-response schemas.
+The two Resource Health pairs remain provisionally classified as TypeSpec issues under the [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486), pending individual review. Their operations are authored as non-resource operations but return a model with `location`; Swagger flags their success-response schemas.
 
 | Service | Evidence |
 | --- | --- |
-| Attestation | [Provider action](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/routes.tsp#L30-L43) returns [`AttestationProvider`, a `TrackedResource`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/AttestationProvider.tsp#L13-L22). |
 | Resource Health `/availabilityStatuses/current` | The [TypeSpec interface marks current endpoints non-resource](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L27-L35); the response model includes `location` ([model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/models.tsp#L1496-L1500)). |
 | Resource Health `/childAvailabilityStatuses/current` | Same non-resource interface and `location`-bearing response model as above; see the [operation](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L143-L162). |
 
 ## Swagger-only nested-resource path
 
-1 route/rule pair(s).
+1 route/rule pair(s). Swagger rule: [`PathForNestedResource`](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/spectral/functions/arm-path-validation.ts#L58-L72).
 
 | Service | Route |
 | --- | --- |
