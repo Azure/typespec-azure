@@ -168,8 +168,8 @@ export const useStandardResourcePathRule = createRule({
     nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
       "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
-    providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.`,
-    providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.`,
+    providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
+    providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
   },
   create(context) {

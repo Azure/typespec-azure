@@ -39,7 +39,7 @@ it("checks provider casing and service namespace matching on every HTTP path", a
     .expect(service(operation("/providers/Microsoft.contoso/widgets", "post")))
     .toEmitDiagnostics([
       diagnostic(
-        "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.",
+        "Provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must use PascalCase.",
       ),
       diagnostic(
         "The last provider namespace 'Microsoft.contoso' in path '/providers/Microsoft.contoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
@@ -59,9 +59,7 @@ it("reports an invalid service namespace once on its declaration", async () => {
       ),
     )
     .toEmitDiagnostics(
-      diagnostic(
-        "ARM provider namespace 'Microsoft.contoso' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.",
-      ),
+      diagnostic("ARM provider namespace 'Microsoft.contoso' must use PascalCase."),
     );
 });
 
@@ -70,7 +68,7 @@ it("uses literal dots between PascalCase provider namespace components", async (
     .expect(service(operation("/providers/Microsoft.contoso.Service/widgets", "post")))
     .toEmitDiagnostics([
       diagnostic(
-        "Provider namespace 'Microsoft.contoso.Service' in path '/providers/Microsoft.contoso.Service/widgets' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.",
+        "Provider namespace 'Microsoft.contoso.Service' in path '/providers/Microsoft.contoso.Service/widgets' must use PascalCase.",
       ),
       diagnostic(
         "The last provider namespace 'Microsoft.contoso.Service' in path '/providers/Microsoft.contoso.Service/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
@@ -78,8 +76,16 @@ it("uses literal dots between PascalCase provider namespace components", async (
     ]);
 });
 
+it("accepts a PascalCase provider namespace", async () => {
+  await tester
+    .expect(
+      service(operation("/providers/Microsoft.ServiceBus/widgets", "post"), "Microsoft.ServiceBus"),
+    )
+    .toBeValid();
+});
+
 it("accepts uppercase letters anywhere in provider namespace components", async () => {
-  for (const namespace of ["Microsoft.ServiceBus", "MICROSOFT.SQL2.API", "M.X"]) {
+  for (const namespace of ["MICROSOFT.SQL2.API", "M.X"]) {
     await tester
       .expect(service(operation(`/providers/${namespace}/widgets`, "post"), namespace))
       .toBeValid();
@@ -91,7 +97,7 @@ it("requires a literal dot between provider namespace components", async () => {
     .expect(service(operation("/providers/MicrosoftxContoso/widgets", "post")))
     .toEmitDiagnostics([
       diagnostic(
-        "Provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must contain dot-separated components that start with an uppercase letter and contain only letters and digits.",
+        "Provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must use PascalCase.",
       ),
       diagnostic(
         "The last provider namespace 'MicrosoftxContoso' in path '/providers/MicrosoftxContoso/widgets' must match the ARM service namespace 'Microsoft.Contoso'.",
