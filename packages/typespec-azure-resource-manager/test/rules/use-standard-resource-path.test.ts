@@ -117,8 +117,7 @@ it("matches the last provider segment to the ARM service namespace", async () =>
     );
 });
 
-// Temporarily skipped until resolveArmResources covers these cases: https://github.com/Azure/typespec-azure/issues/6219
-it.skip("checks every resource pair and reports shared invalid paths per operation while allowing a singleton parent", async () => {
+it("reports an invalid leaf type on each operation while allowing a singleton parent", async () => {
   await tester
     .expect(
       service(`
@@ -158,7 +157,7 @@ it.skip("checks every resource pair and reports shared invalid paths per operati
     ]);
 });
 
-it.skip("checks list-only resources and requires list paths to end at the collection type", async () => {
+it("checks list-only resources and requires list paths to end at the collection type", async () => {
   await tester
     .expect(
       service(`
@@ -196,7 +195,7 @@ it.skip("checks list-only resources and requires list paths to end at the collec
     );
 });
 
-it("validates ancestor pairs instead of checking only the leaf pair", async () => {
+it("accepts ancestor pairs without requiring them to match the declared hierarchy", async () => {
   await tester
     .expect(
       service(`
@@ -208,7 +207,7 @@ it("validates ancestor pairs instead of checking only the leaf pair", async () =
           ...ResourceNameParameter<Child>;
         }
         interface Children {
-          @route("/providers/Microsoft.Contoso/wrongParents/{parentName}/children/{childName}")
+          @route("/providers/Microsoft.Contoso/otherParents/{parentName}/locations/global/children/{childName}")
           @get
           @armResourceRead(Child)
           op read(
@@ -218,11 +217,60 @@ it("validates ancestor pairs instead of checking only the leaf pair", async () =
         }
       `),
     )
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a resource operation must use the declared resource type/name structure.",
-      ),
-    );
+    .toBeValid();
+});
+
+it("checks path parity and the leaf type and singleton name on PATCH", async () => {
+  const patch = (suffix: string) =>
+    service(`
+      @singleton("current")
+      model Setting is ProxyResource<{}> {
+        ...ResourceNameParameter<Setting>;
+      }
+
+      interface Settings {
+        @route("/providers/Microsoft.Contoso/${suffix}")
+        @patch(#{implicitOptionality: false})
+        @armResourceUpdate(Setting)
+        op update(): Setting;
+      }
+    `);
+
+  await tester.expect(patch("parents/main/settings/current")).toBeValid();
+
+  for (const suffix of [
+    "parents/main/extra/settings/current",
+    "parents/main/otherSettings/current",
+    "parents/main/settings/other",
+  ]) {
+    await tester
+      .expect(patch(suffix))
+      .toEmitDiagnostics(
+        diagnostic(
+          "The path for a resource operation must use the declared resource type/name structure.",
+        ),
+      );
+  }
+});
+
+it("accepts read and list routes nested by an ARM helper", async () => {
+  await tester
+    .expect(
+      service(`
+        model Registry is ProxyResource<{}> {
+          ...ResourceNameParameter<Registry>;
+        }
+        model RegistryPrivateLink is PrivateLink;
+        alias RegistryPrivateLinks = PrivateLinks<RegistryPrivateLink>;
+
+        @armResourceOperations
+        interface RegistryPrivateLinkOperations {
+          read is RegistryPrivateLinks.Read<Registry>;
+          list is RegistryPrivateLinks.ListByParent<Registry>;
+        }
+      `),
+    )
+    .toBeValid();
 });
 
 it("checks generated lifecycle paths from ARM operation bindings", async () => {
@@ -241,7 +289,7 @@ it("checks generated lifecycle paths from ARM operation bindings", async () => {
     .toBeValid();
 });
 
-it("includes provider-less virtual location parents in resource paths", async () => {
+it("accepts paths under provider-less virtual location parents", async () => {
   await tester
     .expect(
       service(`
@@ -259,7 +307,7 @@ it("includes provider-less virtual location parents in resource paths", async ()
     .toBeValid();
 });
 
-it.skip("reports a missing resource type for a bound lifecycle operation", async () => {
+it("reports a missing resource type for a bound lifecycle operation", async () => {
   await tester
     .expect(
       service(`

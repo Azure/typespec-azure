@@ -12,22 +12,17 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { getHttpOperation, isPathParam } from "@typespec/http";
-import { getParentResource, getSegment } from "@typespec/rest";
+import { getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmOperationKind } from "../operations.js";
-import {
-  getArmResource,
-  getSingletonResourceKey,
-  isArmVirtualResource,
-  resolveArmResources,
-} from "../resource.js";
+import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
 const resourceGroupScopePattern =
   /^\/subscriptions\/\{\w+\}\/resourceGroups\/\{\w+\}\/providers\/.+/i;
 const providerNamePattern = /\/providers\/([^/]+)/gi;
 const providerPascalCasePattern = /^[A-Z][A-Za-z0-9]*(?:\.[A-Z][A-Za-z0-9]*)+$/;
-interface ResourcePathNode {
+interface ResourcePathLeaf {
   collectionName: string;
   singletonNames: string[];
 }
@@ -36,7 +31,7 @@ function isLiteralPathSegment(segment: string | undefined): segment is string {
   return segment !== undefined && segment.length > 0 && !/^\{[^{}]+\}$/.test(segment);
 }
 
-function getResourcePathNode(program: Program, model: Model): ResourcePathNode | undefined {
+function getResourcePathLeaf(program: Program, model: Model): ResourcePathLeaf | undefined {
   const details = getArmResource(program, model);
   let collectionName = details?.collectionName;
   if (collectionName === undefined) {
@@ -70,46 +65,7 @@ function getResourcePathNode(program: Program, model: Model): ResourcePathNode |
   };
 }
 
-function getResourcePathHierarchy(
-  program: Program,
-  resourceType: Model,
-  serviceNamespace: string,
-): ResourcePathNode[] {
-  const hierarchy: ResourcePathNode[] = [];
-  const seen = new Set<Model>();
-  const resourceNamespace =
-    getArmResource(program, resourceType)?.armProviderNamespace || serviceNamespace;
-  let current: Model | undefined = resourceType;
-
-  while (current !== undefined && !seen.has(current)) {
-    seen.add(current);
-    const details = getArmResource(program, current);
-    const modelNamespace =
-      details?.armProviderNamespace ||
-      (current.namespace === undefined
-        ? undefined
-        : getArmProviderNamespace(program, current.namespace));
-    const isProviderlessVirtualParent =
-      current !== resourceType &&
-      modelNamespace === undefined &&
-      isArmVirtualResource(program, current);
-    if (
-      current !== resourceType &&
-      modelNamespace !== resourceNamespace &&
-      !isProviderlessVirtualParent
-    ) {
-      break;
-    }
-
-    const node = getResourcePathNode(program, current);
-    if (node !== undefined) hierarchy.unshift(node);
-
-    current = getParentResource(program, current);
-  }
-  return hierarchy;
-}
-
-function isValidResourceName(segment: string | undefined, resource: ResourcePathNode): boolean {
+function isValidResourceName(segment: string | undefined, resource: ResourcePathLeaf): boolean {
   if (segment === undefined) return false;
   if (/^\{[^{}]+\}$/.test(segment)) return true;
   return resource.singletonNames.some((name) => name.toLowerCase() === segment.toLowerCase());
@@ -120,7 +76,6 @@ function isValidResourcePath(
   path: string,
   resourceType: Model,
   kind: ArmOperationKind,
-  serviceNamespace: string,
 ): { hasResourceType: boolean; valid: boolean } {
   const segments = path.split("/").filter((segment) => segment.length > 0);
   const providerIndex = segments.findLastIndex((segment) => segment.toLowerCase() === "providers");
@@ -130,35 +85,21 @@ function isValidResourcePath(
 
   const resourceSegments = segments.slice(providerIndex + 2);
   const hasResourceType = isLiteralPathSegment(resourceSegments[0]);
-  const hierarchy = getResourcePathHierarchy(program, resourceType, serviceNamespace);
   const isList = kind === "list";
-  const expectedSegmentCount = hierarchy.length * 2 - (isList ? 1 : 0);
-
-  if (
-    !hasResourceType ||
-    hierarchy.length === 0 ||
-    resourceSegments.length !== expectedSegmentCount
-  ) {
+  if (!hasResourceType || resourceSegments.length % 2 !== (isList ? 1 : 0)) {
     return { hasResourceType, valid: false };
   }
 
-  for (let index = 0; index < hierarchy.length; index++) {
-    const resource = hierarchy[index];
-    const typeIndex = index * 2;
-    if (
-      !isLiteralPathSegment(resource.collectionName) ||
-      resourceSegments[typeIndex]?.toLowerCase() !== resource.collectionName.toLowerCase()
-    ) {
-      return { hasResourceType, valid: false };
-    }
-
-    const isCollectionList = isList && index === hierarchy.length - 1;
-    if (!isCollectionList && !isValidResourceName(resourceSegments[typeIndex + 1], resource)) {
-      return { hasResourceType, valid: false };
-    }
-  }
-
-  return { hasResourceType, valid: true };
+  const leaf = getResourcePathLeaf(program, resourceType);
+  const collection = resourceSegments.at(isList ? -1 : -2);
+  return {
+    hasResourceType,
+    valid:
+      leaf !== undefined &&
+      isLiteralPathSegment(collection) &&
+      collection.toLowerCase() === leaf.collectionName.toLowerCase() &&
+      (isList || isValidResourceName(resourceSegments.at(-1), leaf)),
+  };
 }
 
 function isTrackedResource(resourceType: Model): boolean {
@@ -261,17 +202,10 @@ export const useStandardResourcePathRule = createRule({
 
       const namespace = operation.interface?.namespace ?? operation.namespace;
       if (namespace === undefined) return;
-      const serviceNamespace = getArmProviderNamespace(program, namespace);
-      if (serviceNamespace === undefined) return;
+      if (getArmProviderNamespace(program, namespace) === undefined) return;
       checkedResourceOperations.add(operation);
 
-      const { hasResourceType, valid } = isValidResourcePath(
-        program,
-        httpPath,
-        resourceType,
-        kind,
-        serviceNamespace,
-      );
+      const { hasResourceType, valid } = isValidResourcePath(program, httpPath, resourceType, kind);
       if (!hasResourceType) {
         context.reportDiagnostic({ target: operation, messageId: "resourceType" });
       } else if (!valid) {
@@ -285,15 +219,9 @@ export const useStandardResourcePathRule = createRule({
 
     return {
       root(program) {
-        for (const { type, operations } of resolveArmResources(program).resources ?? []) {
-          for (const lifecycle of Object.values(operations.lifecycle)) {
-            for (const { operation, kind, httpOperation } of lifecycle) {
-              checkResourceOperation(program, operation, type, kind, httpOperation.path);
-            }
-          }
-          for (const { operation, kind, httpOperation } of operations.lists) {
-            checkResourceOperation(program, operation, type, kind, httpOperation.path);
-          }
+        for (const { operation, resourceType, kind, path } of resolveArmResources(program)
+          .resourceOperationBindings ?? []) {
+          checkResourceOperation(program, operation, resourceType, kind, path);
         }
       },
       operation(target) {

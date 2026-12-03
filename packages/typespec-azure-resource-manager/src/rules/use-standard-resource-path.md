@@ -1,8 +1,8 @@
 ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespace components in every ARM HTTP path must start with an uppercase letter and contain only letters and digits. The final provider namespace must match the service's ARM provider namespace.
 
-Resource path checks apply to lifecycle and list operations associated with resolved ARM resources. Malformed lifecycle routes and unmatched lists may not be checked if the ARM resource resolver omits them. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
+Resource path checks apply to lifecycle and list operations bound to ARM resource models, including operations whose paths cannot be resolved into resource instances. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
 
-After the final `providers/{namespace}` segment, lifecycle paths must contain a complete resource-type/name pair for each resource level. List paths must contain complete pairs for ancestor resources and end at the listed collection type. Resource-type segments must be literal. Name segments must be path parameters, except that a resource may use its declared `@singleton` name at any level of the hierarchy.
+After the final `providers/{namespace}` segment, lifecycle paths (including PATCH) must have an even number of segments and end with the bound model's resource type and name. The name must be a path parameter or a literal declared by `@singleton` on that model. List paths must have an odd number of segments and end with the listed collection type. The rule does not compare the ancestor segments to the model's declared parent hierarchy; a literal name for an ancestor singleton still counts as one segment.
 
 Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Tracked-resource lifecycle operations must use resource-group scope. Lists are not subject to this tracked-scope check, but still undergo the resource type/name path validation above.
 
@@ -18,7 +18,7 @@ Nonstandard resource paths can make ARM requests target inconsistent resource id
 
 ### Resource type and name pairs
 
-The path uses `wrongWidgets` instead of the declared `widgets` resource type. Each lifecycle resource level must use the declared type/name pair:
+The path ends with `wrongParts/{partName}` instead of `parts/{partName}`, the type/name pair for the bound `Part` model:
 
 ```tsp
 @armProviderNamespace
@@ -34,7 +34,7 @@ model Part is ProxyResource<{}> {
 }
 
 interface Parts {
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/wrongWidgets/{widgetName}/parts/{partName}")
+  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/wrongParts/{partName}")
   @get
   @armResourceRead(Part)
   read(
@@ -48,7 +48,7 @@ interface Parts {
 
 ### Singleton names
 
-A literal name is valid only when it is declared by `@singleton` on the resource at that hierarchy level. This allows singleton ancestors such as `main`, while an undeclared fixed name is invalid.
+A path like `/widgets/fixed` is invalid if `fixed` is not a declared `@singleton` name on the bound `Widget` model.
 
 ### Tracked resource scope
 
@@ -94,7 +94,7 @@ interface Parts {
 }
 ```
 
-A singleton ancestor remains a declared resource level: for example, `@singleton("main")` on the parent permits `/parents/main/children/{childName}`.
+A singleton ancestor such as `main` counts as a name segment in `/parents/main/children/{childName}`.
 
 ### Tracked-resource scope
 
