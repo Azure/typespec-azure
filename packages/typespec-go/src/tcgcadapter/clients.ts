@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- uses TCGC APIs marked deprecated (correspondingMethodParams). */
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
-import { type ModelProperty, NoTarget } from "@typespec/compiler";
+import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
 import * as go from "../codemodel/index.js";
 import {
@@ -518,6 +518,7 @@ export class ClientAdapter {
    * @returns the adapted URI parameter
    */
   private adaptURIParam(sdkParam: tcgc.SdkPathParameter, forceRequired: boolean): go.URIParameter {
+    rejectExternalType(sdkParam.type, `endpoint parameter ${sdkParam.name}`, sdkParam.__raw?.node);
     const paramType = sdkParam.isApiVersionParam
       ? this.ta.getStringType()
       : this.ta.getWireType(sdkParam.type, true, false);
@@ -1506,6 +1507,13 @@ export class ClientAdapter {
     }
 
     const methodParam = opParam.correspondingMethodParams[0];
+    if (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query") {
+      rejectExternalType(
+        methodParam.type,
+        `${opParam.kind} parameter ${methodParam.name}`,
+        opParam.__raw?.node,
+      );
+    }
 
     let paramStyle = this.adaptParameterStyle(methodParam);
     if (opParam.kind === "body") {
@@ -2027,6 +2035,12 @@ export class ClientAdapter {
             continue;
           }
 
+          rejectExternalType(
+            httpHeader.type,
+            `response header ${httpHeader.serializedName}`,
+            httpHeader.__raw?.node,
+          );
+
           const type = this.ta.getWireType(httpHeader.type, httpHeader.type.kind !== "dict", false);
           let headerResp: go.HeaderScalarResponse | go.HeaderMapResponse;
           if (type.kind === "map") {
@@ -2132,8 +2146,9 @@ export class ClientAdapter {
       };
     }
 
-    if (sdkResponseType.kind === "nullable") {
-      // unwrap the nullable type, this will only happen for operations whose response body is T | null
+    if (sdkResponseType.kind === "nullable" && !sdkResponseType.external) {
+      // unwrap the nullable type, this will only happen for operations whose response body is T | null.
+      // a nullable with an external alternate type is handled as an external type below.
       sdkResponseType = sdkResponseType.type;
     }
 
@@ -2488,6 +2503,7 @@ export class ClientAdapter {
         );
       }
       const type = this.adaptPathQueryType(prop.type);
+      rejectExternalType(prop.type, `query parameter field ${prop.name}`, prop.__raw?.node);
       const style = this.adaptParameterStyle(required ? prop : { ...prop, optional: true });
       const byVal = go.isRequiredParameter(style) || go.isLiteralParameter(style);
       const fieldName = helpers.getEffectiveName(prop);
@@ -2762,6 +2778,23 @@ export class ClientAdapter {
           }
           method.examples.push(goExample);
         } catch (error) {
+          if (error instanceof ExternalTypeExampleError) {
+            // the emitter doesn't know how to construct values of external types
+            const omitted = new go.MethodExample(
+              example.name,
+              { summary: example.doc },
+              example.filePath,
+            );
+            omitted.omittedReason = `it contains a value for external type ${error.identity}`;
+            method.examples.push(omitted);
+            this.ta.ctx.program.reportDiagnostic({
+              code: "UnsupportedExample",
+              severity: "warning",
+              message: `example '${example.name}' for method ${this.getFullyQualifiedMethodName(method)} was omitted as ${omitted.omittedReason} (example file: '${example.filePath}')`,
+              target: sdkMethod.__raw?.node ?? NoTarget,
+            });
+            continue;
+          }
           // Only added try-catch block to output error message and example file path
           if (error instanceof AdapterError) {
             throw new AdapterError(
@@ -2780,6 +2813,9 @@ export class ClientAdapter {
     goType: go.WireType,
   ): Exclude<go.ExampleType, go.TokenCredentialExample> {
     goType = go.unwrapPtr(goType);
+    if (goType.kind === "externalType") {
+      throw new ExternalTypeExampleError(`${goType.importPath}.${goType.name}`);
+    }
     if (exampleType.kind === "union") {
       if (!exampleType.type.discriminatedOptions || goType.kind !== "interface") {
         throw new AdapterError("UnsupportedTsp", "unsupported example type kind union");
@@ -2983,10 +3019,47 @@ interface HttpStatusCodeRange {
   end: number;
 }
 
+/** thrown when an example contains a value for an external type, which the emitter can't construct */
+class ExternalTypeExampleError extends Error {
+  constructor(readonly identity: string) {
+    super(`example contains a value for external type ${identity}`);
+  }
+}
+
 function isHttpStatusCodeRange(
   statusCode: HttpStatusCodeRange | number,
 ): statusCode is HttpStatusCodeRange {
   return (<HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+/**
+ * throws an UnsupportedTsp error if the type, or its element type, has an external alternate type.
+ * values in headers, paths, and queries are formatted as strings, which isn't possible for an
+ * arbitrary external type.
+ *
+ * @param sdkType the type to check
+ * @param usage describes where the type is used (e.g. query parameter foo)
+ * @param target the usage site to use for diagnostics
+ */
+function rejectExternalType(
+  sdkType: tcgc.SdkType,
+  usage: string,
+  target: DiagnosticTarget | undefined,
+): void {
+  let type = sdkType;
+  while (type.kind === "nullable" || type.kind === "array" || type.kind === "dict") {
+    if (type.external) {
+      break;
+    }
+    type = type.kind === "nullable" ? type.type : type.valueType;
+  }
+  if (type.external) {
+    throw new AdapterError(
+      "UnsupportedTsp",
+      `external type ${type.external.identity} is not supported for ${usage}`,
+      target ?? type.__raw?.node,
+    );
+  }
 }
 
 /**

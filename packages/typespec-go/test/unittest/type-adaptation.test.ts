@@ -172,4 +172,48 @@ describe("External type adaptation", () => {
       `),
     ).rejects.toThrow(error);
   });
+
+  it.each([
+    {
+      operation: '@route("/{id}") @get op get(@path id: ResourceId): void;',
+      error: "path parameter id",
+    },
+    {
+      operation: '@route("/ids") @get op get(@query ids: ResourceId[]): void;',
+      error: "query parameter ids",
+    },
+    {
+      operation: '@route("/id") @get op get(@header("x-ms-id") id: ResourceId): void;',
+      error: "header parameter id",
+    },
+    {
+      operation: '@route("/id") @get op get(): { @header("x-ms-id") id: ResourceId };',
+      error: "response header x-ms-id",
+    },
+  ])("rejects external types used in $error", async ({ operation, error }) => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @alternateType({ identity: "github.com/contoso/ids.ResourceID" }, "go")
+        scalar ResourceId extends string;
+        ${operation}
+      `),
+    ).rejects.toThrow(
+      `external type github.com/contoso/ids.ResourceID is not supported for ${error}`,
+    );
+  });
+
+  it("rejects external types used as union variants", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @alternateType({ identity: "github.com/contoso/geo.Feature" }, "go")
+        model Feature { name: string; }
+        model Widget { value: Feature | string; }
+        @route("/widget") @get op getWidget(): Widget;
+      `),
+    ).rejects.toThrow(
+      "external type github.com/contoso/geo.Feature is not supported as a union variant",
+    );
+  });
 });

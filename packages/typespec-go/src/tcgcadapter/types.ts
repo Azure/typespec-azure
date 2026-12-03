@@ -1625,7 +1625,13 @@ export class TypeAdapter {
     const fieldNames = new Set<string>();
     for (const [index, variant] of variants.entries()) {
       const type = this.getWireType(variant, elementTypeByValue, false);
-      if (!go.isUnionVariantType(type)) {
+      if (type.kind === "externalType") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `external type ${type.importPath}.${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
+      } else if (!go.isUnionVariantType(type)) {
         throw new AdapterError(
           "UnsupportedTsp",
           `unsupported kind ${variant.kind} for union variant`,
