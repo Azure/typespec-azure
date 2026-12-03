@@ -36,10 +36,7 @@ interface Addresses {
   create is ArmResourceCreateOrReplaceSync<Address>;
   update is ArmCustomPatchSync<
     Address,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      Address,
-      AddressProperties
-    >
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Address, AddressProperties>
   >;
   delete is ArmResourceDeleteSync<Address>;
   listByParent is ArmResourceListByParent<Address>;
