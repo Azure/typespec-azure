@@ -6,6 +6,8 @@ function azureResourceManagerCreateStateSymbol(name: string): symbol {
 }
 
 export const ArmStateKeys = {
+  // Registration state; preserved independently of resource resolution.
+  providerOperation: azureResourceManagerCreateStateSymbol("providerOperation"),
   armProviderCache: azureResourceManagerCreateStateSymbol("armProviderCache"),
   armProviderNamespaces: azureResourceManagerCreateStateSymbol("armProviderNamespaces"),
   armResourceOperations: azureResourceManagerCreateStateSymbol("armResourceOperations"),
