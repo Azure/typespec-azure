@@ -134,7 +134,7 @@ Classification remains unknown; the presence of `location` in the response does 
 
 ## TypeSpec issue: tracked-resource scope
 
-The two Resource Health pairs remain provisionally classified as TypeSpec issues under the [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486), pending individual review. Their operations are authored as non-resource operations but return a model with `location`; Swagger flags their success-response schemas.
+The two Resource Health pairs remain provisionally classified as TypeSpec issues under the [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486), pending individual review. Their operations are authored as non-resource operations but return a model with `location`; Swagger reports `PathForTrackedResourceTypes` for both.
 
 | Service | Evidence |
 | --- | --- |
