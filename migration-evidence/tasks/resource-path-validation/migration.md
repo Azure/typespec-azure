@@ -28,9 +28,9 @@ Each of the 102 current one-sided route/rule pairs is counted once. This shape-b
 
 | Classification | Current pairs | Swagger violation rule | Detailed cases |
 | --- | ---: | --- | --- |
-| Swagger false positives | 99 | `PathResourceProviderNamePascalCase` (98), `PathForNestedResource` (1) | [Provider casing](current-gap-evidence.md#swagger-only-provider-name-casing) and [Recovery Services named singleton](current-gap-evidence.md#swagger-only-nested-resource-path). |
+| Swagger false positives | 101 | `PathResourceProviderNamePascalCase` (98), `PathForNestedResource` (1), `PathForTrackedResourceTypes` (2) | [Provider casing](current-gap-evidence.md#swagger-only-provider-name-casing), [Recovery Services named singleton](current-gap-evidence.md#swagger-only-nested-resource-path), and [Resource Health status GETs](current-gap-evidence.md#swagger-false-positives-resource-health-tracked-resource-scope). |
 | Known issues | 0 | None | No current pairs. |
-| TypeSpec issues | 2 | `PathForTrackedResourceTypes` | [Resource Health](current-gap-evidence.md#typespec-issue-tracked-resource-scope), pending case-by-case review. |
+| TypeSpec issues | 0 | None | No current pairs. |
 | Unknown / needs further investigation | 1 | `PathForTrackedResourceTypes` | [Attestation default provider](current-gap-evidence.md#unknown-attestation-default-provider), pending investigation. |
 
 The rule now validates bound resource operations even when the resolver cannot map their paths to resource instances. After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal type positions; lists must have an odd number and end in a literal collection type. It deliberately avoids requiring the full model-parent hierarchy where the operation binding cannot establish which route layer is the resource. REST `@action` operations are excluded from resource-shape checks.

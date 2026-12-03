@@ -1,6 +1,6 @@
 # Current resource path gap evidence
 
-Current candidate `95a6f1ab55a7ff43411e229a055631651e614b17`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 99 Swagger false positives, 2 TypeSpec issues pending review, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
+Current candidate `95a6f1ab55a7ff43411e229a055631651e614b17`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 101 Swagger false positives, 0 TypeSpec issues, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
 
 ## Swagger-only provider-name casing
 
@@ -132,9 +132,11 @@ All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and
 
 Classification remains unknown; the presence of `location` in the response does not by itself determine whether this GET should be treated as a resource operation.
 
-## TypeSpec issue: tracked-resource scope
+<a name="typespec-issue-tracked-resource-scope"></a>
 
-The two Resource Health pairs remain provisionally classified as TypeSpec issues under the [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486), pending individual review.
+## Swagger false positives: Resource Health tracked-resource scope
+
+Both GETs are classified as Swagger false positives: neither status route is listed as a Bicep resource, and TypeSpec explicitly models both as non-resource operations.
 
 | Field | Availability status | Child availability status |
 | --- | --- | --- |
