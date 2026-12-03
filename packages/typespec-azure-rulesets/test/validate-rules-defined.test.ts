@@ -187,6 +187,19 @@ describe("expect all rules to be defined", () => {
     }
   });
 
+  it.each(["data-plane", "resource-manager"])(
+    "uses the existing unnamed-types rule for %s response bodies",
+    (rulesetName) => {
+      const ruleset = $linter.ruleSets?.[rulesetName];
+      strictEqual(ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-types"], true);
+      strictEqual(
+        ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-response-bodies"],
+        undefined,
+      );
+      ok(!AzureCoreLinter.rules.some((rule) => rule.name === "no-unnamed-response-bodies"));
+    },
+  );
+
   it("keeps Legacy GET LRO guidance opt-in in client-sdk", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/no-get-lro";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
