@@ -1,5 +1,7 @@
 # Resource path validation migration
 
+**Revalidation in progress:** The comparison below predates the removal of the extra resolver bindings and must not be treated as results for the current PR head.
+
 ## 1. Scope
 
 The opt-in TypeSpec rule `@azure-tools/typespec-azure-resource-manager/use-standard-resource-path` in [PR #6163](https://github.com/Azure/typespec-azure/pull/6163) covers five Swagger rules: `PathContainsResourceType`, `PathForNestedResource`, `PathForTrackedResourceTypes`, `PathResourceProviderNamePascalCase`, and `PathResourceProviderMatchNamespace`.
@@ -33,7 +35,7 @@ Each of the 102 current one-sided route/rule pairs is counted once. This shape-b
 | TypeSpec issues | 0 | None | No current pairs. |
 | Unknown / needs further investigation | 1 | `PathForTrackedResourceTypes` | [Attestation default provider](current-gap-evidence.md#unknown-attestation-default-provider), pending investigation. |
 
-The rule now validates bound resource operations even when the resolver cannot map their paths to resource instances. After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal type positions; lists must have an odd number and end in a literal collection type. It deliberately avoids requiring the full model-parent hierarchy where the operation binding cannot establish which route layer is the resource. REST `@action` operations are excluded from resource-shape checks.
+The current rule validates lifecycle and list operations associated with resolved ARM resources; paths the resolver cannot associate with a resource instance are not checked. After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal resource-type positions; lists must have an odd number and end in a literal collection type. It does not require the full model-parent hierarchy, and REST `@action` operations are excluded from resource-shape checks.
 
 Reconciliation by pair is `102 - 0 = 102 Swagger-only - 0 TypeSpec-only = 102`. The 102 Swagger-only pairs comprise 98 provider-name casing cases, three tracked-resource checks, and one named singleton.
 
