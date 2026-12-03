@@ -2,15 +2,25 @@
 
 Candidate `74890775686994604a19fe988a8b6e8597d1299d`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. These are exact route/rule comparison outcomes, not individually confirmed defects. The service link identifies the TypeSpec source and selected Swagger version directory.
 
-See the [gap classification](migration.md#3-gap-classification) for the outcome counts. Except for the Swagger-only named singleton and the known API-version mismatch below, the current pairs need further investigation.
+See the [gap classification](migration.md#3-gap-classification): 99 Swagger-only pairs are classified as Swagger false positives, 19 TypeSpec-only pairs are known API-version mismatches, 3 Swagger-only tracked-resource pairs are TypeSpec issues, and 67 TypeSpec-only nested-resource pairs remain unknown.
 
-## Known API-version mismatch
+## Known API-version mismatches
 
-The TypeSpec-only LoadTesting route ending in `/limits/maxMonthlyVirtualUserHours` was added in [`2024-12-01-preview`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting/routes.tsp#L136-L145). It is absent from the [selected `2022-12-01` Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting/stable/2022-12-01/loadtestservice.json). This is one known version-scope gap ([#5875](https://github.com/Azure/typespec-azure/issues/5875)), counted in the TypeSpec-only route table below. The validity of the TypeSpec warning is a separate question.
+These **19** TypeSpec-only pairs are absent from the selected latest-stable Swagger snapshot but present in later preview versions or explicitly versioned as preview in TypeSpec. They are version-scope mismatches, not evidence that the route is invalid.
+
+| Service | Pairs | Version evidence | Selected Swagger |
+| --- | ---: | --- | --- |
+| Container Registry | 4 | Archive resources are `@added(Versions.vLatestPreview)` ([version mapping](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/main.tsp#L86), [resource declaration](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/Archive.tsp#L62-L75)); all four routes appear in the [2026-10-15 preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json). | `2026-11-01` stable |
+| Machine Learning | 10 | Five resources' operations are `@removed(2026-09-01)` and `@added(2026-09-15-preview)` ([example](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/InferenceEndpoint.tsp#L109-L112)); the affected routes occur in the [2026-09-15 preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/machinelearningservices/resource-manager/Microsoft.MachineLearningServices/MachineLearningServices/preview/2026-09-15-preview/openapi.json). | `2026-09-01` stable |
+| Maps | 2 | Both private-endpoint connection routes occur in the [2025-10 preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/maps/resource-manager/Microsoft.Maps/Maps/preview/2025-10-01-preview/maps-management.json). | `2023-06-01` stable |
+| Service Fabric | 2 | Both unsupported-VM-size routes occur in the [2026-03 preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/servicefabric/resource-manager/Microsoft.ServiceFabric/ServiceFabric/preview/2026-03-01-preview/servicefabric.json). | `2021-06-01` stable |
+| Load Testing | 1 | The `/limits/maxMonthlyVirtualUserHours` route is `@added(2024-12-01-preview)` and absent from selected stable Swagger; see the [TypeSpec operation](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/loadtestservice/resource-manager/Microsoft.LoadTestService/loadtesting/routes.tsp#L136-L145). This version-scope issue is also tracked in [#5875](https://github.com/Azure/typespec-azure/issues/5875). | `2022-12-01` stable |
 
 ## Swagger-only provider-name casing
 
 98 route/rule pair(s).
+
+All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and `Microsoft.DBforPostgreSQL` (52 pairs). [Microsoft Learn lists these spellings](https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-services-resource-providers), and the corresponding TypeSpec services declare the same namespace ([MySQL](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/mysql/resource-manager/Microsoft.DBforMySQL/FlexibleServers/main.tsp#L42-L46), [PostgreSQL](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/postgresql/resource-manager/Microsoft.DBforPostgreSQL/PostgreSql/main.tsp#L50-L54)). The pinned Swagger helper applies a strict PascalCase regex ([source](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/native/utilities/rules-helper.ts#L84-L90)) that rejects these registered spellings. Per review, these are classified as Swagger false positives; the TypeSpec rule accepts the identifiers.
 
 | Service | Route |
 | --- | --- |
@@ -122,6 +132,16 @@ The TypeSpec-only LoadTesting route ending in `/limits/maxMonthlyVirtualUserHour
 | [Attestation](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation) | `/subscriptions/{subscriptionId}/providers/Microsoft.Attestation/locations/{location}/defaultProvider` |
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current` |
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current` |
+
+## TypeSpec issue: tracked-resource scope
+
+The three Swagger-only pairs are confirmed TypeSpec implementation gaps under the agreed [#6134 decision](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486): the TypeSpec rule should follow Swagger's `location`-based tracked-resource check. Attestation returns a tracked-resource model from a provider action; Resource Health's two `current` operations are explicitly authored as non-resource operations but return a model with `location`. Swagger flags all three from their success-response schemas.
+
+| Service | Evidence |
+| --- | --- |
+| Attestation | [Provider action](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/routes.tsp#L30-L43) returns [`AttestationProvider`, a `TrackedResource`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/AttestationProvider.tsp#L13-L22). |
+| Resource Health `/availabilityStatuses/current` | The [TypeSpec interface marks current endpoints non-resource](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L27-L35); the response model includes `location` ([model](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/models.tsp#L1496-L1500)). |
+| Resource Health `/childAvailabilityStatuses/current` | Same non-resource interface and `location`-bearing response model as above; see the [operation](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth/AvailabilityStatus.tsp#L143-L162). |
 
 ## Swagger-only nested-resource path
 

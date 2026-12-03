@@ -28,10 +28,10 @@ Each of the 188 current one-sided route/rule pairs is counted once. The validato
 
 | Classification | Current pairs | Evidence |
 | --- | ---: | --- |
-| Swagger false positives | 1 | Recovery Services' [named singleton](current-gap-evidence.md#swagger-only-nested-resource-path) requires a fixed name that the Swagger rule rejects. |
-| Known issues | 1 | The [LoadTesting limit route](current-gap-evidence.md#known-api-version-mismatch) is a confirmed comparison-input version mismatch ([#5875](https://github.com/Azure/typespec-azure/issues/5875)). This explains the lack of a Swagger counterpart, not whether the TypeSpec warning is valid. |
-| TypeSpec issues | 0 confirmed in this rerun | The [13 confirmed virtual-parent findings](current-gap-evidence.md#resolved-virtual-location-parent-findings) were fixed and are outside the current count. |
-| Unknown / needs further investigation | 186 | 98 Swagger-only provider-name casing pairs, 3 Swagger-only tracked-resource pairs, and 85 TypeSpec-only nested-resource pairs. |
+| Swagger false positives | 99 | The Recovery Services [named singleton](current-gap-evidence.md#swagger-only-nested-resource-path) plus 98 provider-casing findings on Azure's canonical `Microsoft.DBforMySQL` and `Microsoft.DBforPostgreSQL` namespaces. |
+| Known issues | 19 | [API-version mismatches](current-gap-evidence.md#known-api-version-mismatches): LoadTesting (1), Container Registry (4), Machine Learning (10), Maps (2), and Service Fabric (2). |
+| TypeSpec issues | 3 | The [tracked-resource gap](current-gap-evidence.md#typespec-issue-tracked-resource-scope) is confirmed by the decision in [#6134](https://github.com/Azure/typespec-azure/issues/6134#issuecomment-7181436486) to follow Swagger's `location`-based check. |
+| Unknown / needs further investigation | 67 | Remaining TypeSpec-only nested-resource pairs: 66 exact routes and one route shape with a different placeholder name occur in selected Swagger, but Swagger does not report the nested-path rule. |
 
 The parent-traversal fix resolved **13** TypeSpec nested-path findings: six ContainerService routes, two LoadTesting quota routes, two MySQL capability routes, two Recovery Services deleted-vault routes, and one Storage deleted-account route. Each is parented to a provider-less `ArmLocationResource<"Subscription">` marked `@armVirtualResource`; the old traversal treated the missing provider namespace as a boundary. The [case ledger](current-gap-evidence.md#resolved-virtual-location-parent-findings) lists the routes.
 
