@@ -1,4 +1,4 @@
-# Operations without an API version disable the API version policy
+# Sub-clients without versioned operations don't have an API version field
 
 ## TypeSpec
 
@@ -19,8 +19,8 @@ enum Versions {
 }
 
 @head
-@route("/query")
-op withQueryApiVersion(@query("api-version") apiVersion: string): void;
+@route("/path/{apiVersion}")
+op withPathApiVersion(@path apiVersion: string): void;
 
 interface Unversioned {
   @head
@@ -29,7 +29,7 @@ interface Unversioned {
 }
 ```
 
-## The root client sets the API version so it isn't sent to operations without one
+## The root client sets the API version and doesn't pass it to the sub-client
 
 ```go client
 // Copyright (c) Microsoft Corporation. All rights reserved.
@@ -44,6 +44,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
 	"net/http"
+	"net/url"
 	"strings"
 )
 
@@ -97,41 +98,39 @@ func (client *VersionedClient) NewVersionedUnversionedClient() *VersionedUnversi
 	}
 }
 
-// WithQueryAPIVersion -
+// WithPathAPIVersion -
 // If the operation fails it returns an *azcore.ResponseError type.
-//   - options - VersionedClientWithQueryAPIVersionOptions contains the optional parameters for the VersionedClient.WithQueryAPIVersion
+//   - options - VersionedClientWithPathAPIVersionOptions contains the optional parameters for the VersionedClient.WithPathAPIVersion
 //     method.
-func (client *VersionedClient) WithQueryAPIVersion(ctx context.Context, options *VersionedClientWithQueryAPIVersionOptions) (VersionedClientWithQueryAPIVersionResponse, error) {
+func (client *VersionedClient) WithPathAPIVersion(ctx context.Context, options *VersionedClientWithPathAPIVersionOptions) (VersionedClientWithPathAPIVersionResponse, error) {
 	var err error
-	req, err := client.withQueryAPIVersionCreateRequest(ctx, options)
+	req, err := client.withPathAPIVersionCreateRequest(ctx, options)
 	if err != nil {
-		return VersionedClientWithQueryAPIVersionResponse{}, err
+		return VersionedClientWithPathAPIVersionResponse{}, err
 	}
 	httpResp, err := client.internal.Pipeline().Do(req)
 	if err != nil {
-		return VersionedClientWithQueryAPIVersionResponse{}, err
+		return VersionedClientWithPathAPIVersionResponse{}, err
 	}
 	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
-		return VersionedClientWithQueryAPIVersionResponse{}, runtime.NewResponseError(httpResp)
+		return VersionedClientWithPathAPIVersionResponse{}, runtime.NewResponseError(httpResp)
 	}
-	return VersionedClientWithQueryAPIVersionResponse{}, nil
+	return VersionedClientWithPathAPIVersionResponse{}, nil
 }
 
-// withQueryAPIVersionCreateRequest creates the WithQueryAPIVersion request.
-func (client *VersionedClient) withQueryAPIVersionCreateRequest(ctx context.Context, _ *VersionedClientWithQueryAPIVersionOptions) (*policy.Request, error) {
-	urlPath := "/query"
+// withPathAPIVersionCreateRequest creates the WithPathAPIVersion request.
+func (client *VersionedClient) withPathAPIVersionCreateRequest(ctx context.Context, _ *VersionedClientWithPathAPIVersionOptions) (*policy.Request, error) {
+	urlPath := "/path/{apiVersion}"
+	urlPath = strings.ReplaceAll(urlPath, "{apiVersion}", url.PathEscape(client.apiVersion))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {
 		return nil, err
 	}
-	reqQP := req.Raw().URL.Query()
-	reqQP.Set("api-version", client.apiVersion)
-	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	return req, nil
 }
 ```
 
-## Sub-clients without versioned operations don't have an API version field
+## The sub-client doesn't have an API version field
 
 ```go versionedunversioned_client
 // Copyright (c) Microsoft Corporation. All rights reserved.

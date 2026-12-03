@@ -388,7 +388,7 @@ export class ClientAdapter {
       goClient.parameters = new Array<go.ClientParameter>(...parent.parameters);
       if (
         this.isClientManagedAPIVersion(parent) &&
-        collectAPIVersionParams(sdkClient).apiVersionParams.length === 0
+        collectAPIVersionParams(sdkClient).length === 0
       ) {
         // no operations in this client hierarchy use the API version
         goClient.parameters = goClient.parameters.filter((p) => !go.isAPIVersionParameter(p));
@@ -1856,8 +1856,7 @@ export class ClientAdapter {
   /**
    * determines if the clients in the hierarchy must set the API version on each request
    * instead of using the azcore API version policy. this is the case when the API version
-   * is in the path, when the API versions span multiple query/header params, or when some
-   * operations don't have an API version.
+   * is in the path, or when the API versions span multiple query/header params.
    *
    * @param sdkClient the instantiable client whose hierarchy to inspect
    * @returns the first API version param in the hierarchy, or undefined if the policy can be used
@@ -1870,16 +1869,13 @@ export class ClientAdapter {
       return undefined;
     }
 
-    const { apiVersionParams, hasUnversionedMethod } = collectAPIVersionParams(sdkClient);
+    const apiVersionParams = collectAPIVersionParams(sdkClient);
     const locations = new Set(apiVersionParams.map((p) => `${p.kind}-${p.serializedName}`));
-    // the policy sets the API version on every request, so it can't be used
-    // when the API version is in the path, spans multiple locations, or when
-    // some operations don't have an API version.
-    if (
-      apiVersionParams.some((p) => p.kind === "path") ||
-      locations.size > 1 ||
-      (apiVersionParams.length > 0 && hasUnversionedMethod)
-    ) {
+    // the policy can only set the API version in a single query/header param.
+    // NOTE: operations without an API version intentionally don't disable the policy.
+    // the policy applies a ClientOptions.APIVersion override to all requests, including
+    // next link pages, so disabling it would stop overriding the API version on those.
+    if (apiVersionParams.some((p) => p.kind === "path") || locations.size > 1) {
       return apiVersionParams[0];
     }
     return undefined;
@@ -2976,19 +2972,16 @@ function isHttpStatusCodeRange(
  * collects the client API version params from the operations in the client hierarchy
  *
  * @param sdkClient the client whose hierarchy to inspect
- * @returns the API version params and if any operation doesn't have an API version
+ * @returns the API version params
  */
-function collectAPIVersionParams(sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>): {
-  apiVersionParams: Array<tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter>;
-  hasUnversionedMethod: boolean;
-} {
+function collectAPIVersionParams(
+  sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+): Array<tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter> {
   const apiVersionParams = new Array<
     tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter
   >();
-  let hasUnversionedMethod = false;
   const recursiveCollect = (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void => {
     for (const sdkMethod of client.methods) {
-      let versioned = false;
       for (const opParam of sdkMethod.operation.parameters) {
         if (
           opParam.isApiVersionParam &&
@@ -2996,11 +2989,7 @@ function collectAPIVersionParams(sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOpera
           (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query")
         ) {
           apiVersionParams.push(opParam);
-          versioned = true;
         }
-      }
-      if (!versioned) {
-        hasUnversionedMethod = true;
       }
     }
     for (const child of client.children ?? []) {
@@ -3008,7 +2997,7 @@ function collectAPIVersionParams(sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOpera
     }
   };
   recursiveCollect(sdkClient);
-  return { apiVersionParams, hasUnversionedMethod };
+  return apiVersionParams;
 }
 
 /** contains the common set of param info needed to adapt the parameter's style */

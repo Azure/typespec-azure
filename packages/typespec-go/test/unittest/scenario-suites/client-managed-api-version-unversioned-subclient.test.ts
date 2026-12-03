@@ -3,5 +3,8 @@ import { resolvePath } from "@typespec/compiler";
 import { describeScenarioFile } from "../scenario-runner.js";
 
 describeScenarioFile(
-  resolvePath(import.meta.dirname, "../scenarios/client-managed-api-version-unversioned.md"),
+  resolvePath(
+    import.meta.dirname,
+    "../scenarios/client-managed-api-version-unversioned-subclient.md",
+  ),
 );
