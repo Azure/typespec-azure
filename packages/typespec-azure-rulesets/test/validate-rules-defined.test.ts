@@ -201,6 +201,13 @@ describe("expect all rules to be defined", () => {
     }
   });
 
+  it("keeps localized documentation link guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/no-localized-doc-links";
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+    }
+  });
+
   it.each(["data-plane", "resource-manager"])(
     "uses the existing unnamed-types rule for %s response bodies",
     (rulesetName) => {
