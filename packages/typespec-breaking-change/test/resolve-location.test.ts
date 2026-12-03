@@ -1183,7 +1183,7 @@ describe("resolveFindingLocation", () => {
       expect(getLineAtLocation(resolved!.location)).toContain("city");
     });
 
-    it("PR #5: Phase A suppressed cross-compilation removals resolve to the parent model in head", async () => {
+    it("PR #5: Phase A cross-compilation removals resolve to the parent model in head", async () => {
       const { program: baseProgram } = await Tester.compile(`
         @versioned(Versions)
         @service
@@ -1208,7 +1208,6 @@ describe("resolveFindingLocation", () => {
 
         enum Versions { v1: "2024-01-01" }
 
-        @approvedUnversionedChange("city removed", #{ kind: "ResourcePropertyRemoved", path: "city" })
         model Widget {
           name: string;
         }
@@ -1219,12 +1218,10 @@ describe("resolveFindingLocation", () => {
       `);
 
       const result = analyzeBaseAndHead(baseProgram, headProgram, { phase: "same-version" });
-      const removal = result.findings.find(
-        (f) => f.suppressed && f.diff.kind.includes("PropertyRemoved"),
-      );
+      const removal = result.findings.find((f) => f.diff.kind.includes("PropertyRemoved"));
 
       expect(removal).toBeDefined();
-      expect(removal?.suppressed).toBe(true);
+      expect(removal?.suppressed).toBe(false);
       const resolved = resolveResolvedFindingLocation(removal!);
       expect(resolved?.sourceTraceLevel).toBe("parentModel");
       expect(getLineAtLocation(resolved!.location)).toContain("model Widget");
@@ -2112,7 +2109,9 @@ describe("resolveFindingLocation", () => {
 
       resolveBaseSourceLocations([operationFinding, namespaceFinding], program);
 
-      expect(getLineAtLocation(operationFinding.diff.baseSourceLocation!)).toContain("op getWidget");
+      expect(getLineAtLocation(operationFinding.diff.baseSourceLocation!)).toContain(
+        "op getWidget",
+      );
       expect(operationFinding.diff.baseSourceTraceLevel).toBe("operation");
       expect(namespaceFinding.diff.baseSourceTraceLevel).toBe("namespace");
       expect(getLineAtLocation(namespaceFinding.diff.baseSourceLocation!)).toContain(
@@ -2138,7 +2137,9 @@ describe("resolveFindingLocation", () => {
       const operationRemoved = result.findings.find((f) => f.diff.kind === "OperationRemoved");
 
       expect(operationRemoved).toBeDefined();
-      expect(getLineAtLocation(operationRemoved!.diff.baseSourceLocation!)).toContain("op getWidget");
+      expect(getLineAtLocation(operationRemoved!.diff.baseSourceLocation!)).toContain(
+        "op getWidget",
+      );
       expect(operationRemoved!.diff.baseSourceTraceLevel).toBe("operation");
     });
   });

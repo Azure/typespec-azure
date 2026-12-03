@@ -145,20 +145,15 @@ export function compareInventories(
 function computeRecommendedLabels(classifications: ClassifiedSuppression[]): string[] {
   const labels: string[] = [];
   let needsBreakingChangeReview = false;
-  let needsVersioningReview = false;
 
   for (const c of classifications) {
     if (c.classification !== "new" && c.classification !== "modified") continue;
-    const head = c.head!;
-    if (head.decorator === "breakingChangeJustification") {
+    if (c.head!.decorator === "breakingChangeJustification") {
       needsBreakingChangeReview = true;
-    } else if (head.decorator === "approvedUnversionedChange") {
-      needsVersioningReview = true;
     }
   }
 
   if (needsBreakingChangeReview) labels.push("BreakingChangeReviewRequired");
-  if (needsVersioningReview) labels.push("VersioningReviewRequired");
 
   return labels;
 }

@@ -44,17 +44,15 @@ describe("suppression guidance", () => {
       );
     });
 
-    it("produces @approvedUnversionedChange for same-version phase", () => {
+    it("returns no suppression guidance for same-version findings", () => {
       const finding = makeFinding({ phase: "same-version" });
-      const hint = formatSuppressionHint(finding);
-      expect(hint).toBe(
-        '@approvedUnversionedChange("your reason here", #{ kind: "ResponsePropertyRemoved" })',
-      );
+      expect(formatSuppressionHint(finding)).toBeUndefined();
+      expect(formatSuppressionGuidance(finding)).toBeUndefined();
+      expect(formatSuppressionDiff(finding)).toBeUndefined();
     });
 
-    it("omits a path for a direct same-version declaration target", () => {
+    it("omits a path for a direct declaration target", () => {
       const finding = makeFinding({
-        phase: "same-version",
         diff: {
           ...makeFinding().diff,
           headType: { kind: "ModelProperty" } as any,
@@ -67,7 +65,7 @@ describe("suppression guidance", () => {
       });
 
       expect(formatSuppressionHint(finding)).toBe(
-        '@approvedUnversionedChange("your reason here", #{ kind: "ResponsePropertyRemoved" })',
+        '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })',
       );
     });
 
@@ -116,7 +114,7 @@ describe("suppression guidance", () => {
         },
       });
 
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.decorator).toBe(
         '@breakingChangeJustification("your reason here", #{ kind: "ResponsePropertyRemoved" })',
       );
@@ -135,7 +133,7 @@ describe("suppression guidance", () => {
           operationType: { kind: "Operation" } as any,
         },
       });
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.placement).toContain("GET /widgets/{}");
       expect(guidance.example).toContain("op ");
       expect(guidance.decorator).toContain('path: "responses.200.body.properties.legacyStatus"');
@@ -164,14 +162,8 @@ describe("suppression guidance", () => {
           identity: { element: "authSchemes.Bearer" },
         },
       });
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.placement).toContain("service namespace");
-    });
-
-    it("uses @approvedUnversionedChange for same-version findings", () => {
-      const finding = makeFinding({ phase: "same-version" });
-      const guidance = formatSuppressionGuidance(finding);
-      expect(guidance.decorator).toContain("@approvedUnversionedChange");
     });
 
     it("resolves file from headSourceLocation when no origin", () => {
@@ -185,7 +177,7 @@ describe("suppression guidance", () => {
           },
         },
       });
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.file).toBe("src/operations.tsp");
     });
 
@@ -200,13 +192,13 @@ describe("suppression guidance", () => {
           },
         },
       });
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.file).toBe("src/base.tsp");
     });
 
     it("returns undefined file when no location available", () => {
       const finding = makeFinding();
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.file).toBeUndefined();
     });
 
@@ -227,14 +219,13 @@ describe("suppression guidance", () => {
           },
         },
       });
-      const guidance = formatSuppressionGuidance(finding);
+      const guidance = formatSuppressionGuidance(finding)!;
       expect(guidance.example).toContain("model Widget");
       expect(guidance.example).not.toContain("model Models");
     });
 
     it("includes path when trace level points to a parent model fallback", () => {
       const finding = makeFinding({
-        phase: "same-version",
         diff: {
           ...makeFinding().diff,
           origin: {
@@ -264,7 +255,7 @@ describe("suppression guidance", () => {
       const diffSnippet = formatSuppressionDiff(finding);
 
       expect(diffSnippet).toContain('path: "city"');
-      expect(diffSnippet).toContain("@approvedUnversionedChange");
+      expect(diffSnippet).toContain("@breakingChangeJustification");
     });
   });
 });

@@ -144,12 +144,14 @@ function mapFinding(finding: Finding): JsonFinding {
   // Include suppression guidance for unsuppressed errors
   if (finding.severity === "error" && !finding.suppressed) {
     const guidance = formatSuppressionGuidance(finding);
-    baseFinding.suppression = {
-      decorator: guidance.decorator,
-      placement: guidance.placement,
-      file: guidance.file,
-      example: guidance.example,
-    };
+    if (guidance) {
+      baseFinding.suppression = {
+        decorator: guidance.decorator,
+        placement: guidance.placement,
+        file: guidance.file,
+        example: guidance.example,
+      };
+    }
   }
 
   return baseFinding;

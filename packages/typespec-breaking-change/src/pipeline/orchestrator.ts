@@ -325,13 +325,10 @@ function findMatchingClassification(
   comparison: import("../suppression/classification.js").SuppressionComparisonResult,
 ): "new" | "existing" | "modified" | undefined {
   const diffKind = finding.diff.kind;
-  const decorator =
-    finding.phase === "same-version" ? "approvedUnversionedChange" : "breakingChangeJustification";
 
   for (const c of comparison.classifications) {
     if (c.classification === "removed") continue;
     const head = c.head!;
-    if (head.decorator !== decorator) continue;
     // Match by kind (if specified in the suppression)
     if (head.kind && head.kind !== diffKind) {
       // Also check Resource* -> Request*/Response* mapping

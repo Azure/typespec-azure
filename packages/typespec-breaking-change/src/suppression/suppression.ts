@@ -1,24 +1,14 @@
-import {
-  findSuppressions,
-  findUnversionedSuppressions,
-  scanAllUnversionedSuppressions,
-  type ResolvedSuppression,
-} from "@azure-tools/typespec-azure-core";
+import { findSuppressions, type ResolvedSuppression } from "@azure-tools/typespec-azure-core";
 import type { Program, Type } from "@typespec/compiler";
 import type { Finding } from "../types.js";
 import { isOperationIdentity } from "../types.js";
 import { composeFullIdentityPath } from "./target.js";
 
 /**
- * Scan the head program's unversioned suppression state map for Phase A
- * cross-compilation fallback. Returns all suppressions — the caller filters by kind/path.
- */
-function scanUnversionedSuppressions(program: Program): ResolvedSuppression[] {
-  return scanAllUnversionedSuppressions(program);
-}
-
-/**
  * Apply suppression metadata to classified findings.
+ *
+ * Same-version (Phase A) findings are never suppressible; they must be resolved in the
+ * spec or overridden outside the tool.
  *
  * A suppression matches if:
  * 1. Its `kind` is undefined (wildcard) OR matches the finding's diff kind
@@ -29,7 +19,7 @@ function scanUnversionedSuppressions(program: Program): ResolvedSuppression[] {
  */
 export function applySuppressions(findings: Finding[], program: Program): Finding[] {
   return findings.map((finding) => {
-    if (finding.severity !== "error") {
+    if (finding.severity !== "error" || finding.phase === "same-version") {
       return finding;
     }
 
@@ -68,37 +58,22 @@ export function applySuppressions(findings: Finding[], program: Program): Findin
 
 /**
  * Collect suppressions from the wire type, origin type, and operation type.
- *
- * For Phase A (same-version) findings, the targetType comes from the base program
- * but suppressions are stored in the head program's state map. Since TypeSpec state
- * maps use object identity, base types will never match head program entries.
- * In this case we fall back to scanning all unversioned suppressions in the head
- * program and matching by kind + path.
  */
 function collectSuppressions(
   finding: Finding,
   program: Program,
   targetType: Type,
 ): ResolvedSuppression[] {
-  const finder = finding.phase === "same-version" ? findUnversionedSuppressions : findSuppressions;
-
-  const suppressions = [...finder(program, targetType)];
+  const suppressions = [...findSuppressions(program, targetType)];
 
   const originType = finding.diff.origin?.type;
   if (originType && originType !== targetType) {
-    suppressions.push(...finder(program, originType));
+    suppressions.push(...findSuppressions(program, originType));
   }
 
   const operationType = finding.diff.operationType;
   if (operationType && operationType !== targetType && operationType !== originType) {
-    suppressions.push(...finder(program, operationType));
-  }
-
-  // Phase A cross-compilation fallback: when targetType is from the base program,
-  // identity-based lookup against the head program's state map won't match.
-  // Scan all unversioned suppressions in the head program for kind+path matches.
-  if (finding.phase === "same-version" && suppressions.length === 0) {
-    suppressions.push(...scanUnversionedSuppressions(program));
+    suppressions.push(...findSuppressions(program, operationType));
   }
 
   return suppressions;

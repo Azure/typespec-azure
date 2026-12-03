@@ -9,14 +9,10 @@ import type {
 } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
 import {
-  $approvedUnversionedChange,
   $breakingChangeJustification,
   $lib,
   findSuppressions,
-  findUnversionedSuppressions,
   getSuppressions,
-  getUnversionedSuppressions,
-  scanAllUnversionedSuppressions,
 } from "../src/index.js";
 import { Tester } from "./test-host.js";
 
@@ -28,7 +24,6 @@ describe("suppression decorators", () => {
       const { program } = await Tester.compile(`
       namespace Test;
       @breakingChangeJustification("Reviewed.", #{ kind: "OperationRemoved", since: "2025-01-01", path: "operations.read" })
-      @approvedUnversionedChange("Migration.", #{ kind: "OperationRemoved", path: "operations.read" })
       model Widget {}
     `);
       const widget = getModel(program, "Widget");
@@ -39,9 +34,6 @@ describe("suppression decorators", () => {
           version: "2025-01-01",
           path: "operations.read",
         },
-      ]);
-      expect(getUnversionedSuppressions(program, widget)).toEqual([
-        { kind: "OperationRemoved", reason: "Migration.", path: "operations.read" },
       ]);
     },
   );
@@ -65,50 +57,23 @@ describe("suppression decorators", () => {
     expect(diagnostic.target).toBe(widget);
   });
 
-  it.each(["breakingChangeJustification", "approvedUnversionedChange"])(
-    "diagnoses invalid kinds passed through @%s without storing approval metadata",
-    async (decorator) => {
-      const [{ program }, diagnostics] = await Tester.compileAndDiagnose(`
+  it("diagnoses invalid kinds passed through @breakingChangeJustification without storing approval metadata", async () => {
+    const [{ program }, diagnostics] = await Tester.compileAndDiagnose(`
         namespace Test;
-        @${decorator}("Reviewed.", #{ kind: "NotAKind" })
+        @breakingChangeJustification("Reviewed.", #{ kind: "NotAKind" })
         model Widget {}
       `);
-      const widget = getModel(program, "Widget");
-      expect(diagnostics).toHaveLength(1);
-      expect(diagnostics[0]).toMatchObject({
-        code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
-        severity: "warning",
-        message: "Invalid DiffKind 'NotAKind' specified in suppression decorator.",
-      });
-      expect(diagnostics[0].target).toBe(widget);
-      expect(getSuppressions(program, widget)).toEqual([]);
-      expect(getUnversionedSuppressions(program, widget)).toEqual([]);
-    },
-  );
-
-  it("enumerates unversioned approvals without including cross-version approvals", async () => {
-    const { program } = await Tester.compile(`
-      namespace Test;
-      @breakingChangeJustification("Versioned.")
-      @approvedUnversionedChange("Model migration.")
-      model Widget {
-        @approvedUnversionedChange("Property migration.", #{ kind: "ResponsePropertyRemoved" })
-        legacy: string;
-      }
-    `);
     const widget = getModel(program, "Widget");
-    const approvals = scanAllUnversionedSuppressions(program);
-    expect(approvals).toHaveLength(2);
-    expect(approvals.find((approval) => approval.target === widget)?.suppression).toEqual({
-      kind: undefined,
-      reason: "Model migration.",
+    expect(diagnostics).toHaveLength(1);
+    expect(diagnostics[0]).toMatchObject({
+      code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
+      severity: "warning",
+      message: "Invalid DiffKind 'NotAKind' specified in suppression decorator.",
     });
-    const legacy = getProperty(widget, "legacy");
-    expect(approvals.find((approval) => approval.target === legacy)?.suppression).toEqual({
-      kind: "ResponsePropertyRemoved",
-      reason: "Property migration.",
-    });
+    expect(diagnostics[0].target).toBe(widget);
+    expect(getSuppressions(program, widget)).toEqual([]);
   });
+
   it("stores approved breaking change suppressions", async () => {
     const { program } = await Tester.compile(`
       namespace Test;
@@ -117,9 +82,14 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $breakingChangeJustification({ program } as DecoratorContext, widget, "Reviewed and approved.", {
-      kind: "RequestPropertyRemoved",
-    });
+    $breakingChangeJustification(
+      { program } as DecoratorContext,
+      widget,
+      "Reviewed and approved.",
+      {
+        kind: "RequestPropertyRemoved",
+      },
+    );
 
     expect(getSuppressions(program, widget)).toEqual([
       { kind: "RequestPropertyRemoved", reason: "Reviewed and approved." },
@@ -145,29 +115,6 @@ describe("suppression decorators", () => {
     ]);
   });
 
-  it("stores unversioned suppressions separately", async () => {
-    const { program } = await Tester.compile(`
-      namespace Test;
-      model Widget {}
-    `);
-
-    const widget = getModel(program, "Widget");
-
-    $breakingChangeJustification({ program } as DecoratorContext, widget, "Versioned approval.", {
-      kind: "RequestPropertyRemoved",
-    });
-    $approvedUnversionedChange({ program } as DecoratorContext, widget, "Phase A approval.", {
-      kind: "RequestPropertyRemoved",
-    });
-
-    expect(getSuppressions(program, widget)).toEqual([
-      { kind: "RequestPropertyRemoved", reason: "Versioned approval." },
-    ]);
-    expect(getUnversionedSuppressions(program, widget)).toEqual([
-      { kind: "RequestPropertyRemoved", reason: "Phase A approval." },
-    ]);
-  });
-
   it("finds suppressions up the property hierarchy", async () => {
     const { program } = await Tester.compile(`
       namespace Test;
@@ -187,9 +134,14 @@ describe("suppression decorators", () => {
       { kind: "RequestPropertyRemoved" },
     );
     $breakingChangeJustification({ program } as DecoratorContext, widget, "Model-level approval.");
-    $breakingChangeJustification({ program } as DecoratorContext, name, "Property-level approval.", {
-      kind: "ResponsePropertyRemoved",
-    });
+    $breakingChangeJustification(
+      { program } as DecoratorContext,
+      name,
+      "Property-level approval.",
+      {
+        kind: "ResponsePropertyRemoved",
+      },
+    );
 
     expect(findSuppressions(program, name)).toEqual([
       {
@@ -225,9 +177,14 @@ describe("suppression decorators", () => {
       namespace,
       "Namespace-level approval.",
     );
-    $breakingChangeJustification({ program } as DecoratorContext, widgets, "Interface-level approval.", {
-      kind: "OperationRemoved",
-    });
+    $breakingChangeJustification(
+      { program } as DecoratorContext,
+      widgets,
+      "Interface-level approval.",
+      {
+        kind: "OperationRemoved",
+      },
+    );
     $breakingChangeJustification(
       { program } as DecoratorContext,
       operation,
@@ -251,29 +208,6 @@ describe("suppression decorators", () => {
     ]);
   });
 
-  it("finds unversioned suppressions with the same hierarchy walker", async () => {
-    const { program } = await Tester.compile(`
-      namespace Test;
-      model Widget {
-        name: string;
-      }
-    `);
-
-    const namespace = getNamespace(program);
-    const widget = getModel(program, "Widget");
-    const name = getProperty(widget, "name");
-
-    $approvedUnversionedChange({ program } as DecoratorContext, namespace, "Namespace scope.");
-    $approvedUnversionedChange({ program } as DecoratorContext, widget, "Model scope.");
-    $approvedUnversionedChange({ program } as DecoratorContext, name, "Property scope.");
-
-    expect(findUnversionedSuppressions(program, name)).toEqual([
-      { suppression: { kind: undefined, reason: "Property scope." }, target: name },
-      { suppression: { kind: undefined, reason: "Model scope." }, target: widget },
-      { suppression: { kind: undefined, reason: "Namespace scope." }, target: namespace },
-    ]);
-  });
-
   it("reports a warning for an invalid suppression kind", async () => {
     const { program } = await Tester.compile(`
       namespace Test;
@@ -282,9 +216,14 @@ describe("suppression decorators", () => {
 
     const widget = getModel(program, "Widget");
 
-    $breakingChangeJustification({ program } as DecoratorContext, widget, "Reviewed and approved.", {
-      kind: "NotAKind",
-    });
+    $breakingChangeJustification(
+      { program } as DecoratorContext,
+      widget,
+      "Reviewed and approved.",
+      {
+        kind: "NotAKind",
+      },
+    );
 
     expect(getSuppressions(program, widget)).toEqual([]);
     expect(program.diagnostics).toEqual(
@@ -293,29 +232,6 @@ describe("suppression decorators", () => {
           code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
           severity: "warning",
           message: "Invalid DiffKind 'NotAKind' specified in suppression decorator.",
-        }),
-      ]),
-    );
-  });
-
-  it("reports a warning for invalid unversioned suppression kind", async () => {
-    const { program } = await Tester.compile(`
-      namespace Test;
-      model Widget {}
-    `);
-
-    const widget = getModel(program, "Widget");
-
-    $approvedUnversionedChange({ program } as DecoratorContext, widget, "Approved.", {
-      kind: "NotAValidKind",
-    });
-
-    expect(getUnversionedSuppressions(program, widget)).toEqual([]);
-    expect(program.diagnostics).toEqual(
-      expect.arrayContaining([
-        expect.objectContaining({
-          code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
-          message: "Invalid DiffKind 'NotAValidKind' specified in suppression decorator.",
         }),
       ]),
     );

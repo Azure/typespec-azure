@@ -53,65 +53,20 @@ export function $breakingChangeJustification(
   );
 }
 
-export function $approvedUnversionedChange(
-  context: DecoratorContext,
-  target: Type,
-  reason: string,
-  options?: { kind?: string; path?: string },
-): void {
-  const normalizedReason = getDecoratorStringValue(reason) ?? String(reason);
-  const normalizedKind = options?.kind
-    ? (getDecoratorStringValue(options.kind) ?? options.kind)
-    : undefined;
-  const normalizedPath = options?.path
-    ? (getDecoratorStringValue(options.path) ?? options.path)
-    : undefined;
-  const resolvedKind = validateDiffKind(context, target, normalizedKind);
-  if (normalizedKind !== undefined && resolvedKind === undefined) {
-    return;
-  }
-
-  addSuppression(
-    context.program,
-    BreakingChangeStateKeys.approvedUnversionedChange,
-    target,
-    resolvedKind,
-    normalizedReason,
-    undefined, // since
-    normalizedPath,
-  );
-}
-
 export function getSuppressions(program: Program, type: Type): SuppressionMetadata[] {
   return program.stateMap(BreakingChangeStateKeys.approvedBreakingChange).get(type) ?? [];
 }
 
-export function getUnversionedSuppressions(program: Program, type: Type): SuppressionMetadata[] {
-  return program.stateMap(BreakingChangeStateKeys.approvedUnversionedChange).get(type) ?? [];
-}
-
-/**
- * Scan ALL entries in the head program's unversioned suppression state map.
- * Used for Phase A cross-compilation fallback when identity-based lookup fails
- * because the target type is from a different (base) program.
- */
-export function scanAllUnversionedSuppressions(program: Program): ResolvedSuppression[] {
+export function findSuppressions(program: Program, type: Type): ResolvedSuppression[] {
   const results: ResolvedSuppression[] = [];
-  const stateMap = program.stateMap(BreakingChangeStateKeys.approvedUnversionedChange);
-  for (const [target, suppressions] of stateMap) {
-    for (const suppression of suppressions as SuppressionMetadata[]) {
-      results.push({ suppression, target: target as Type });
+
+  for (const target of walkSuppressionTargets(type)) {
+    for (const suppression of getSuppressions(program, target)) {
+      results.push({ suppression, target });
     }
   }
+
   return results;
-}
-
-export function findSuppressions(program: Program, type: Type): ResolvedSuppression[] {
-  return findSuppressionsWith(program, type, getSuppressions);
-}
-
-export function findUnversionedSuppressions(program: Program, type: Type): ResolvedSuppression[] {
-  return findSuppressionsWith(program, type, getUnversionedSuppressions);
 }
 
 function validateDiffKind(
@@ -150,22 +105,6 @@ function addSuppression(
   if (version !== undefined) metadata.version = version;
   if (path !== undefined) metadata.path = path;
   stateMap.set(target, [...existing, metadata]);
-}
-
-function findSuppressionsWith(
-  program: Program,
-  type: Type,
-  accessor: (program: Program, type: Type) => SuppressionMetadata[],
-): ResolvedSuppression[] {
-  const results: ResolvedSuppression[] = [];
-
-  for (const target of walkSuppressionTargets(type)) {
-    for (const suppression of accessor(program, target)) {
-      results.push({ suppression, target });
-    }
-  }
-
-  return results;
 }
 
 function* walkSuppressionTargets(type: Type): Generator<Type> {

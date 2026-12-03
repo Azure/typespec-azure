@@ -5,6 +5,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import type { Finding } from "../types.js";
+import { isSuppressibleFinding } from "./suppression-guidance.js";
 import { resolveSuppressionTarget } from "./target.js";
 
 /**
@@ -14,9 +15,10 @@ import { resolveSuppressionTarget } from "./target.js";
  * falling back to the head type (wire type where the change was detected).
  *
  * @param finding - The finding to create a codefix for
- * @returns A CodeFix, or undefined if no suitable target exists
+ * @returns A CodeFix, or undefined if the finding is not suppressible or no suitable target exists
  */
 export function createApproveBreakingChangeCodeFix(finding: Finding): CodeFix | undefined {
+  if (!isSuppressibleFinding(finding)) return undefined;
   const suppressionTarget = resolveSuppressionTarget(finding);
   const target = suppressionTarget.target ?? getCodefixTarget(finding);
   if (!target) return undefined;

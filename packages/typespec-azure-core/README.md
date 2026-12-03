@@ -81,7 +81,6 @@ Available ruleSets:
 
 ### Azure.Core
 
-- [`@approvedUnversionedChange`](#@approvedunversionedchange)
 - [`@azureServiceConfigurations`](#@azureserviceconfigurations)
 - [`@breakingChangeJustification`](#@breakingchangejustification)
 - [`@finalLocation`](#@finallocation)
@@ -121,29 +120,6 @@ the matching breaking-change finding in the tool output.
 | ------- | --------------------------------------- | -------------------------------------------------------------- |
 | reason  | `valueof string`                        | A required explanation of why the breaking change is approved. |
 | options | `valueof ApprovedBreakingChangeOptions` | Optional suppression options: kind, since, and path filters.   |
-
-#### `@approvedUnversionedChange`
-
-Marks a same-version structural difference as intentionally approved.
-
-A same-version comparison uses two compilations of the same API version. Any difference
-indicates a version projection inconsistency. Use this decorator only when the inconsistency
-is known and accepted (e.g., during a refactoring migration).
-
-```typespec
-@Azure.Core.approvedUnversionedChange(reason: valueof string, options?: valueof Azure.Core.ApprovedUnversionedChangeOptions)
-```
-
-##### Target
-
-`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
-
-##### Parameters
-
-| Name    | Type                                       | Description                                                       |
-| ------- | ------------------------------------------ | ----------------------------------------------------------------- |
-| reason  | `valueof string`                           | A required explanation of why the unversioned change is approved. |
-| options | `valueof ApprovedUnversionedChangeOptions` | Optional suppression options: kind and path filters.              |
 
 #### `@azureServiceConfigurations`
 

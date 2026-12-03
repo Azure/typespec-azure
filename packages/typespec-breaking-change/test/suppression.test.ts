@@ -225,7 +225,7 @@ describe("applySuppressions", () => {
     expect(finding.suppressed).toBe(false);
   });
 
-  it("uses unversioned suppressions for same-version findings", async () => {
+  it("does not suppress same-version findings", async () => {
     const { program, diffs } = await compileDiffsWithSuppressions(`
       @versioned(Versions)
       @service
@@ -234,7 +234,7 @@ describe("applySuppressions", () => {
       enum Versions { v1: "2025-01-01", v2: "2026-01-01" }
 
       model Widget {
-        @approvedUnversionedChange("hotfix")
+        @breakingChangeJustification("hotfix")
         @added(Versions.v2)
         nickname?: string;
 
@@ -252,8 +252,8 @@ describe("applySuppressions", () => {
     );
     const finding = getFinding(findings, "RequestPropertyAdded");
 
-    expect(finding.suppressed).toBe(true);
-    expect(finding.suppressionReason).toBe("hotfix");
+    expect(finding.severity).toBe("error");
+    expect(finding.suppressed).toBe(false);
   });
 
   it("does not change ignore-severity findings even when a suppression exists", async () => {

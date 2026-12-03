@@ -4,6 +4,7 @@ import { resolveFindingLocation } from "../pipeline/resolve-location.js";
 import {
   formatSuppressionDiff,
   formatSuppressionHint,
+  NOT_SUPPRESSIBLE,
 } from "../suppression/suppression-guidance.js";
 import type { AnalysisResult, Finding } from "../types.js";
 
@@ -121,17 +122,20 @@ export function renderMarkdownSummary(
         const kind = fmtKindLink(finding.diff.kind, finding.phase, options);
         const identity = fmtIdentityCells(finding, options);
         const hint = formatSuppressionHint(finding);
+        const hintCell = hint ? `\`${esc(hint)}\`` : NOT_SUPPRESSIBLE;
         lines.push(
-          `| ${kind} | ${identity.sourceDeclaration} | ${identity.wireIdentity} | ${identity.source} | \`${esc(hint)}\` |`,
+          `| ${kind} | ${identity.sourceDeclaration} | ${identity.wireIdentity} | ${identity.source} | ${hintCell} |`,
         );
         const diffSnippet = formatSuppressionDiff(finding);
-        const element = finding.diff.identity.element;
-        const shortElement = element.split(".").pop() ?? element;
-        suppressionBlocks.push({
-          index: suppressionIndex,
-          diff: diffSnippet,
-          label: `${finding.diff.kind} (${shortElement})`,
-        });
+        if (diffSnippet) {
+          const element = finding.diff.identity.element;
+          const shortElement = element.split(".").pop() ?? element;
+          suppressionBlocks.push({
+            index: suppressionIndex,
+            diff: diffSnippet,
+            label: `${finding.diff.kind} (${shortElement})`,
+          });
+        }
       }
     }
 

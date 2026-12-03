@@ -1,7 +1,7 @@
 import type { SourceLocation } from "@typespec/compiler";
 import { getFindingIdentity } from "../finding-identity.js";
 import { resolveFindingLocation } from "../pipeline/resolve-location.js";
-import { formatSuppressionHint } from "../suppression/suppression-guidance.js";
+import { formatSuppressionHint, NOT_SUPPRESSIBLE } from "../suppression/suppression-guidance.js";
 import type { AnalysisResult, Finding } from "../types.js";
 import { isOperationIdentity } from "../types.js";
 
@@ -73,7 +73,7 @@ function formatFinding(finding: Finding): string {
   if (finding.suppressed && finding.suppressionReason) {
     lines.push(`  Reason: ${finding.suppressionReason}`);
   } else if (finding.severity === "error") {
-    lines.push(`  Suppress: ${formatSuppressionHint(finding)}`);
+    lines.push(`  Suppress: ${formatSuppressionHint(finding) ?? NOT_SUPPRESSIBLE}`);
   }
 
   return lines.join("\n");

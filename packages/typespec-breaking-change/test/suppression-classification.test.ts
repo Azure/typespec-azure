@@ -56,26 +56,6 @@ describe("suppression inventory", () => {
     expect(inventory[0].kind).toBe("ResponsePropertyRemoved");
   });
 
-  it("collects @approvedUnversionedChange", async () => {
-    const program = await compileWithSuppressions(`
-      @versioned(Versions)
-      @service
-      namespace TestService;
-      enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-
-      model Widget {
-        @approvedUnversionedChange("projection gap accepted", #{ kind: "RequestPropertyAdded" })
-        nickname?: string;
-        name: string;
-      }
-    `);
-
-    const inventory = buildSuppressionInventory(program);
-    expect(inventory.length).toBe(1);
-    expect(inventory[0].decorator).toBe("approvedUnversionedChange");
-    expect(inventory[0].kind).toBe("RequestPropertyAdded");
-  });
-
   it("collects multiple decorators on the same declaration in order", async () => {
     const program = await compileWithSuppressions(`
       @versioned(Versions)
@@ -401,36 +381,6 @@ describe("suppression classification (A1)", () => {
     expect(result.recommendedLabels).toContain("BreakingChangeReviewRequired");
   });
 
-  it("recommends VersioningReviewRequired for new @approvedUnversionedChange", async () => {
-    const baseProgram = await compileWithSuppressions(`
-      @versioned(Versions)
-      @service
-      namespace TestService;
-      enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-      model Widget { name: string; }
-    `);
-
-    const headProgram = await compileWithSuppressions(`
-      @versioned(Versions)
-      @service
-      namespace TestService;
-      enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-
-      model Widget {
-        @approvedUnversionedChange("gap accepted", #{ kind: "RequestPropertyAdded" })
-        nickname?: string;
-        name: string;
-      }
-    `);
-
-    const result = compareInventories(
-      buildSuppressionInventory(baseProgram),
-      buildSuppressionInventory(headProgram),
-    );
-
-    expect(result.recommendedLabels).toContain("VersioningReviewRequired");
-  });
-
   it("no labels recommended for existing-only suppressions", async () => {
     const code = `
       @versioned(Versions)
@@ -476,7 +426,8 @@ describe("version scoping (A2)", () => {
     },
     {
       name: "unscoped approval is ambiguous",
-      approvals: '@breakingChangeJustification("too broad", #{ kind: "ResponsePropertyTypeChanged" })',
+      approvals:
+        '@breakingChangeJustification("too broad", #{ kind: "ResponsePropertyTypeChanged" })',
       suppressed: [true, false],
       ambiguous: true,
     },

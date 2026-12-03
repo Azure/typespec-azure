@@ -19,11 +19,24 @@ export interface SuppressionGuidance {
   example: string;
 }
 
+/** Text shown in place of suppression guidance for findings that cannot be suppressed. */
+export const NOT_SUPPRESSIBLE = "Not suppressible (same-version finding)";
+
+/**
+ * Whether a finding can be suppressed with a decorator.
+ * Same-version (Phase A) findings are not suppressible.
+ */
+export function isSuppressibleFinding(finding: Finding): boolean {
+  return finding.phase !== "same-version";
+}
+
 /**
  * Generate suppression guidance for a finding.
  * Tells the user what decorator to use and where to place it.
+ * Returns `undefined` for findings that cannot be suppressed.
  */
-export function formatSuppressionGuidance(finding: Finding): SuppressionGuidance {
+export function formatSuppressionGuidance(finding: Finding): SuppressionGuidance | undefined {
+  if (!isSuppressibleFinding(finding)) return undefined;
   const decorator = buildDecorator(finding, "your reason here");
   const placement = getPlacementDescription(finding);
   const file = getTargetFile(finding);
@@ -34,21 +47,10 @@ export function formatSuppressionGuidance(finding: Finding): SuppressionGuidance
 
 /**
  * Get a one-line suppression hint suitable for console/annotation output.
+ * Returns `undefined` for findings that cannot be suppressed.
  */
-export function formatSuppressionHint(finding: Finding): string {
-  const usesParentModelFallback =
-    finding.diff.headSourceTraceLevel === "parentModel" ||
-    (finding.diff.headSourceTraceLevel === undefined && !finding.diff.headType);
-
-  // Removed Phase A properties no longer have a declaration in the head program,
-  // so place the decorator on the parent model and identify the property by path.
-  if (finding.phase === "same-version" && finding.diff.origin && usesParentModelFallback) {
-    const propertyPath = getPropertyPath(finding.diff.origin);
-    if (propertyPath) {
-      return buildDecorator(finding, "your reason here", propertyPath);
-    }
-  }
-
+export function formatSuppressionHint(finding: Finding): string | undefined {
+  if (!isSuppressibleFinding(finding)) return undefined;
   return buildDecorator(finding, "your reason here");
 }
 
@@ -121,11 +123,13 @@ function buildExample(finding: Finding, decorator: string): string {
 /**
  * Format a diff-style suppression snippet showing the decorator (as added line)
  * above the target declaration line it would decorate, with optional line numbers.
+ * Returns `undefined` for findings that cannot be suppressed.
  *
- * For removed elements where no head source exists (unversioned removal in Phase A),
- * targets the parent model declaration since the property no longer exists.
+ * For removed elements where no head source exists, targets the parent model
+ * declaration since the property no longer exists.
  */
-export function formatSuppressionDiff(finding: Finding): string {
+export function formatSuppressionDiff(finding: Finding): string | undefined {
+  if (!isSuppressibleFinding(finding)) return undefined;
   const hasDirectHeadLocation =
     finding.diff.headSourceTraceLevel === "direct" ||
     (finding.diff.headSourceTraceLevel === undefined && !!finding.diff.headType);
@@ -140,7 +144,7 @@ export function formatSuppressionDiff(finding: Finding): string {
 
   // Case 2: Property no longer exists in head — decorate the parent model with a path.
   // Decorator must go on the parent model with path option targeting the property.
-  if ((hasParentModelHeadLocation || finding.phase === "same-version") && finding.diff.origin) {
+  if (hasParentModelHeadLocation && finding.diff.origin) {
     const propertyPath = getPropertyPath(finding.diff.origin);
     const decorator = buildDecorator(finding, "reason", propertyPath);
     return buildRemovedPropertyDiff(finding.diff.origin, decorator);
@@ -162,8 +166,7 @@ export function formatSuppressionDiff(finding: Finding): string {
 }
 
 function buildDecorator(finding: Finding, reason: string, path?: string): string {
-  const decoratorName =
-    finding.phase === "same-version" ? "@approvedUnversionedChange" : "@breakingChangeJustification";
+  const decoratorName = "@breakingChangeJustification";
   const suppressionPath = path ?? resolveSuppressionTarget(finding).path;
   const pathOption = suppressionPath ? `, path: "${suppressionPath}"` : "";
   return `${decoratorName}("${reason}", #{ kind: "${finding.diff.kind}"${pathOption} })`;
@@ -191,7 +194,7 @@ function buildDiffFromLocation(loc: SourceLocation, decorator: string): string {
 }
 
 /**
- * Build a diff snippet for a removed property (Phase A unversioned).
+ * Build a diff snippet for a removed property.
  * The decorator goes on the parent model since the property no longer exists.
  */
 function buildRemovedPropertyDiff(origin: OriginDeclaration, decorator: string): string {

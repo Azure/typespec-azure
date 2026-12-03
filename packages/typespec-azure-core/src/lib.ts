@@ -300,7 +300,6 @@ export const $lib = createTypeSpecLibrary({
 
   state: {
     approvedBreakingChange: { description: "Approved breaking change suppressions" },
-    approvedUnversionedChange: { description: "Approved unversioned change suppressions" },
     azureServiceConfigurations: {
       description: "Paired Azure service endpoints and OAuth settings",
     },
