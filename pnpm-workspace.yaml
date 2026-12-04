@@ -134,7 +134,6 @@ catalog:
   change-case: ^5.4.4
   chart.js: ^4.5.1
   clsx: ^2.1.1
-  compromise: ^14.19.0
   concurrently: ^10.0.7
   cross-env: ^10.1.0
   cross-spawn: ^7.0.6

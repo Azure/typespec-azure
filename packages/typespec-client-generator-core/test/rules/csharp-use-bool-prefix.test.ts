@@ -6,7 +6,6 @@ import {
   resolveVirtualPath,
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
-import { execFileSync } from "node:child_process";
 import { beforeEach, describe, expect, it } from "vitest";
 import { csharpUseBoolPrefixRule } from "../../src/rules/csharp-use-bool-prefix.js";
 import { ArmTester, AzureCoreTester, d, SimpleBaseTester, SimpleTester } from "../tester.js";
@@ -14,23 +13,6 @@ import { ArmTester, AzureCoreTester, d, SimpleBaseTester, SimpleTester } from ".
 const libraryName = "@azure-tools/typespec-client-generator-core";
 const ruleCode = `${libraryName}/csharp-use-bool-prefix`;
 let tester: LinterRuleTester;
-
-it("does not load the English tagger when importing the library", () => {
-  execFileSync(process.execPath, [
-    "--input-type=module",
-    "-e",
-    `import { registerHooks } from "node:module";
-    registerHooks({
-      resolve(specifier, context, nextResolve) {
-        if (specifier === "compromise" || specifier.startsWith("compromise/")) {
-          throw new Error("Importing the library must not load the English tagger");
-        }
-        return nextResolve(specifier, context);
-      }
-    });
-    await import(${JSON.stringify(import.meta.resolve(libraryName))});`,
-  ]);
-});
 
 beforeEach(async () => {
   tester = createLinterRuleTester(
@@ -40,27 +22,50 @@ beforeEach(async () => {
   );
 });
 
-it.each(["is", "has", "can", "should", "are", "was", "will", "do", "does"])(
-  "accepts the %s prefix for properties and parameters",
-  async (prefix) => {
-    await tester
-      .expect(
-        `model Widget { ${prefix}Enabled: boolean; }
+it.each([
+  "is",
+  "enable",
+  "include",
+  "allow",
+  "use",
+  "has",
+  "should",
+  "disable",
+  "ignore",
+  "can",
+  "force",
+  "delete",
+  "exclude",
+  "require",
+  "requires",
+  "supports",
+  "contains",
+  "allows",
+])("accepts the %s prefix for properties and parameters", async (prefix) => {
+  await tester
+    .expect(
+      `model Widget { ${prefix}Enabled: boolean; }
         op check(${prefix}Enabled: boolean): void;`,
-      )
-      .toBeValid();
-  },
-);
+    )
+    .toBeValid();
+});
 
 it.each([
+  "IsEnabled",
+  "AllowDeletion",
+  "CAN_UPDATE",
+  "includeDetails",
+  "hasHTTPHeaders",
+  "enable_https",
+  "forceDelete",
+  "DeleteInstances",
+  "excludeFromLatest",
+  "requireGuestProvisionSignal",
   "supportsHttps",
   "AllowsDeletion",
   "containsSecrets",
   "requiresAuthentication",
-  "includeDetails",
-  "hasHTTPHeaders",
-  "supports_https",
-])("accepts a verb recognized by compromise in %s", async (name) => {
+])("accepts a supported verb across casing and word boundaries in %s", async (name) => {
   await tester
     .expect(
       `model Widget { ${name}: boolean; }
@@ -69,12 +74,24 @@ it.each([
     .toBeValid();
 });
 
-it.each(["statusEnabled", "islandEnabled", "activeConnections"])(
-  "does not accept a non-verb first word in %s",
-  async (name) => {
-    await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({ code: ruleCode });
-  },
-);
+it.each([
+  "statusEnabled",
+  "islandEnabled",
+  "activeConnections",
+  "forcesDeletion",
+  "deletesInstances",
+  "excludesDetails",
+  "areEnabled",
+  "wasEnabled",
+  "willRetry",
+  "doRetry",
+  "doesSupportHttps",
+  "nameAvailable",
+  "zoneRedundant",
+  "readOnly",
+])("rejects a first word outside the supported verb list in %s", async (name) => {
+  await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({ code: ruleCode });
+});
 
 it.each([
   "enabled",
@@ -85,12 +102,28 @@ it.each([
   "cannot",
   "is",
   "Is",
+  "enable",
+  "include",
+  "allow",
+  "use",
+  "has",
+  "should",
+  "disable",
+  "ignore",
+  "can",
+  "delete",
+  "exclude",
+  "require",
+  "requires",
+  "supports",
+  "contains",
+  "allows",
   "statusEnabled",
 ])("provides naming guidance for invalid property %s", async (name) => {
   await tester.expect(`model Widget { \`${name}\`: boolean; }`).toEmitDiagnostics({
     code: ruleCode,
     severity: "warning",
-    message: `Boolean property or parameter '${name}' should start with a verb followed by another word. Choose a prefix appropriate to its meaning, such as 'Is', 'Has', 'Can', or 'Should'. Use a C#-scoped @clientName override to rename it for C#.`,
+    message: `Boolean property or parameter '${name}' should start with a supported verb followed by another word. Choose a prefix appropriate to its meaning, such as 'Is', 'Has', 'Can', or 'Should'. Use a C#-scoped @clientName override to rename it for C#.`,
   });
 });
 
@@ -168,8 +201,6 @@ describe("affirmative names", () => {
   });
 
   it.each([
-    "generateDataContainerIdIfNotSpecified",
-    "createDefaultAvailabilityGroupIfNotExist",
     "includeRecommendationsWithNoSpecifiedModality",
     "includeNotTaggedApis",
     "includeNotTaggedOperations",
@@ -182,15 +213,16 @@ describe("affirmative names", () => {
       .toBeValid();
   });
 
-  it.each(["onlyIfNotExists"])(
-    "still checks the verb prefix when negation occurs in a qualifier in %s",
-    async (name) => {
-      await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({
-        code: ruleCode,
-        message: /should start with a verb followed by another word/,
-      });
-    },
-  );
+  it.each([
+    "onlyIfNotExists",
+    "generateDataContainerIdIfNotSpecified",
+    "createDefaultAvailabilityGroupIfNotExist",
+  ])("still checks the verb prefix when negation occurs in a qualifier in %s", async (name) => {
+    await tester.expect(`model Widget { ${name}: boolean; }`).toEmitDiagnostics({
+      code: ruleCode,
+      message: /should start with a supported verb followed by another word/,
+    });
+  });
 
   it.each([
     "IsNotable",

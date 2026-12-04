@@ -1,10 +1,6 @@
 This rule checks effective C# names against the Azure SDK for .NET boolean naming rules: [boolean members read affirmatively](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#fdg-naming-booleans), and [boolean properties and parameters start with a verb](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-boolean-properties-parameters).
 
-The rule checks the C# name resolved through `@clientName`, including unscoped overrides. Names must start with an English verb followed by at least one other word. Both `isEnabled` and `IsEnabled` are accepted, as are names such as `SupportsHttps`, `AllowsDeletion`, and `ContainsSecrets`. Names such as `island` are not accepted merely because they begin with the letters `is`.
-
-Ambiguous words and domain-specific vocabulary may be misclassified. A name passing this check does not guarantee that it is a natural boolean predicate; review the name's meaning as well.
-
-Optional booleans, boolean literals, scalars derived from `boolean`, and unions containing only boolean types and `null` are checked. Arrays and unions mixing booleans with other types are not checked.
+Choose a meaningful predicate name, such as `IsEnabled`, `HasChildren`, `CanDelete`, or `ShouldRetry`. The rule checks the effective C# name, including `@clientName` overrides.
 
 #### ❌ Incorrect
 
@@ -37,17 +33,11 @@ using Azure.ClientGenerator.Core;
 @@clientName(listWidgets::parameters.detailed, "IsDetailed", "csharp");
 ```
 
-Warnings about missing verb prefixes provide naming guidance and four alternative quick fixes that prepend `Is`, `Has`, `Can`, or `Should` to the existing name with its first letter capitalized. Each quick fix writes a C#-scoped `@@clientName` override to `client.tsp`. These are mechanical candidates, not semantic recommendations: choose the prefix that matches the intended meaning, or write a more suitable name manually. For example, choose `IsEnabled` for `enabled`, but `HasChildren` for `children` rather than `IsChildren`. The rule does not select a prefix automatically. Ensure `client.tsp` is included in compilation, for example through the `imports` option in `tspconfig.yaml`.
+Quick fixes offer C#-scoped names with `Is`, `Has`, `Can`, or `Should` prefixes. Choose a name that matches the intended meaning rather than applying a prefix mechanically. Ensure `client.tsp` is included in compilation.
 
 ## Affirmative naming
 
-Names with a leading negative predicate, such as `NotEnabled`, `IsNotEnabled`, `HasNoChildren`, `ShouldNeverRetry`, and `IsNotDisabled`, produce a warning. Names such as `IsNotable` and `HasNotifications` are not flagged just because they contain the letters `not` or `no`.
-
-Negation in a later qualifier or object does not trigger this check: `GenerateDataContainerIdIfNotSpecified`, `CreateDefaultAvailabilityGroupIfNotExist`, and `IncludeNotTaggedApis` still describe affirmative actions. These names remain subject to the separate verb-prefix check; for example, `OnlyIfNotExists` still lacks a verb prefix.
-
-This check is intentionally conservative: it does not infer negation from prefixes such as `un` or `dis`, or attempt to interpret every name's meaning. For example, `IsDisabled` and `IsUnavailable` are not flagged by this check. Restricting the check to these leading positions also means it does not detect later predicate negation such as `IsMonitoringSourceNotConfigured`.
-
-Names flagged for predicate negation receive manual-review guidance, not the prefix quick fixes described above. If a name both lacks a verb prefix and has negation in one of the checked leading positions, the negative-name warning takes precedence so that quick fixes do not prepend a verb to an already negative predicate.
+Negative predicates such as `IsNotEnabled` and `HasNoChildren` require manual review rather than an automatic rename.
 
 Do not simply rename `IsNotEnabled` to `IsEnabled`: a `@clientName` override does not invert values, so such a rename would reverse how consumers interpret `true`. Review the contract and any required value transformation before changing the name. Preserve compatibility with already-shipped SDKs where necessary.
 
