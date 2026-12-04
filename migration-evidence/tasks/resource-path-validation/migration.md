@@ -28,10 +28,10 @@ Each of the 102 current one-sided route/rule pairs is counted once. This shape-b
 
 | Classification | Current pairs | Swagger violation rule | Detailed cases |
 | --- | ---: | --- | --- |
-| Swagger false positives | 101 | `PathResourceProviderNamePascalCase` (98), `PathForNestedResource` (1), `PathForTrackedResourceTypes` (2) | [Provider casing](current-gap-evidence.md#swagger-only-provider-name-casing), [Recovery Services named singleton](current-gap-evidence.md#swagger-only-nested-resource-path), and [Resource Health status GETs](current-gap-evidence.md#swagger-false-positives-resource-health-tracked-resource-scope). |
+| Swagger false positives | 102 | `PathResourceProviderNamePascalCase` (98), `PathForNestedResource` (1), `PathForTrackedResourceTypes` (3) | [Provider casing](current-gap-evidence.md#swagger-only-provider-name-casing), [Recovery Services named singleton](current-gap-evidence.md#swagger-only-nested-resource-path), [Resource Health status GETs](current-gap-evidence.md#swagger-false-positives-resource-health-tracked-resource-scope), and [Attestation default provider](current-gap-evidence.md#swagger-false-positive-attestation-default-provider). |
 | Known issues | 0 | None | No current pairs. |
 | TypeSpec issues | 0 | None | No current pairs. |
-| Unknown / needs further investigation | 1 | `PathForTrackedResourceTypes` | [Attestation default provider](current-gap-evidence.md#unknown-attestation-default-provider), pending investigation. |
+| Unknown / needs further investigation | 0 | None | No current pairs. |
 
 The current rule validates lifecycle and list operations associated with resolved ARM resources; paths the resolver cannot associate with a resource instance are not checked ([#6219](https://github.com/Azure/typespec-azure/issues/6219)). After the final provider namespace, lifecycle and PATCH paths must have an even number of segments with literal resource-type positions; lists must have an odd number and end in a literal collection type. It does not require the full model-parent hierarchy, and REST `@action` operations are excluded from resource-shape checks.
 

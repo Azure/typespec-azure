@@ -1,6 +1,6 @@
 # Current resource path gap evidence
 
-Current candidate `6415b14bb7617bfba14dad1399326c4c9d2fcde9`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 101 Swagger false positives, 0 TypeSpec issues, 0 known issues, and 1 unknown. These are route/rule comparison outcomes, not individually confirmed defects.
+Current candidate `6415b14bb7617bfba14dad1399326c4c9d2fcde9`; specs `5b9885a4607421359d9ee65968e7f632f8b7cb3d`. The 56-project rerun reports **102 Swagger-only pairs and 0 TypeSpec-only pairs**. The current [classification](migration.md#3-gap-classification) is 102 Swagger false positives, 0 TypeSpec issues, 0 known issues, and 0 unknowns.
 
 ## Swagger-only provider-name casing
 
@@ -119,7 +119,9 @@ All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current` |
 | [ResourceHealth](https://github.com/Azure/azure-rest-api-specs/tree/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/resourcehealth/resource-manager/Microsoft.ResourceHealth/ResourceHealth) | `/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current` |
 
-## Unknown: Attestation default provider
+<a name="unknown-attestation-default-provider"></a>
+
+## Swagger false positive: Attestation default provider
 
 | Field | Evidence |
 | --- | --- |
@@ -130,7 +132,7 @@ All 98 are the exact registered namespaces `Microsoft.DBforMySQL` (46 pairs) and
 | TypeSpec | [`getDefaultByLocation` provider action](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/routes.tsp#L30-L43) returns [`AttestationProvider`, a `TrackedResource`](https://github.com/Azure/azure-rest-api-specs/blob/5b9885a4607421359d9ee65968e7f632f8b7cb3d/specification/attestation/resource-manager/Microsoft.Attestation/Attestation/AttestationProvider.tsp#L13-L22). |
 | Linked to resource under `resolveArmResources` | **No.** In the pinned unprojected program, the operation appears in `providerOperations` as `kind: "other"` rather than under a resolved resource. The response model being a tracked resource does not bind this operation to it. |
 
-Classification remains unknown; the presence of `location` in the response does not by itself determine whether this GET should be treated as a resource operation.
+This provider action is classified as a Swagger false positive: the response model's `location` property alone does not make the GET a tracked-resource lifecycle operation.
 
 <a name="typespec-issue-tracked-resource-scope"></a>
 
