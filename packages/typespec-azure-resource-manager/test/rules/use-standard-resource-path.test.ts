@@ -385,7 +385,7 @@ it("accepts paths under provider-less virtual location parents", async () => {
     .toBeValid();
 });
 
-it.skip("reports a missing resource type for a bound lifecycle operation", async () => {
+it.skip("reports a missing resource type for a resource lifecycle operation", async () => {
   await tester
     .expect(
       service(`
@@ -402,7 +402,7 @@ it.skip("reports a missing resource type for a bound lifecycle operation", async
     )
     .toEmitDiagnostics(
       diagnostic(
-        "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
+        "The path for a resource lifecycle (CRUD) operation must contain a resource type after the provider namespace.",
       ),
     );
 });

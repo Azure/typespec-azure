@@ -133,7 +133,7 @@ export const useStandardResourcePathRule = createRule({
   docs: fileRef.fromPackageRoot("src/rules/use-standard-resource-path.md"),
   messages: {
     resourceType:
-      "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
+      "The path for a resource lifecycle (CRUD) operation must contain a resource type after the provider namespace.",
     nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
       "Tracked resource lifecycle operation paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
