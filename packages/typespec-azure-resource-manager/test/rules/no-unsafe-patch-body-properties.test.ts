@@ -1,5 +1,6 @@
 import { Tester } from "#test/tester.js";
-import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
+import { getSourceLocation } from "@typespec/compiler";
+import { createLinterRuleTester, t, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
 import { noUnsafePatchBodyPropertiesRule } from "../../src/rules/no-unsafe-patch-body-properties.js";
 
@@ -34,6 +35,26 @@ const missing = (path: string) => ({
   code,
   message: `The property '${path}' in the request body either does not appear in the resource model or is nested at the wrong level.`,
 });
+
+const incompatibleType = (path: string) => ({
+  code,
+  message: `The type of PATCH property '${path}' must be compatible with the resource property.`,
+});
+
+const missingBody = {
+  code,
+  message: "The PATCH operation must have a request body.",
+};
+
+const nonObjectBody = {
+  code,
+  message: "The request body of a PATCH must be a model with a subset of resource properties.",
+};
+
+const emptyBody = {
+  code,
+  message: "The PATCH request body must contain at least one updatable property.",
+};
 
 const immutable = (path: string) => ({
   code,
@@ -195,12 +216,12 @@ describe("partial resource layout", () => {
         { ...defaultValue("value"), pos: x.pos.value.pos },
       ]);
   });
-  it("allows partial resource layouts without checking type assignability", async () => {
+  it("allows partial resource layouts with compatible types", async () => {
     await tester
       .expect(
         `${service}
       model Resource { required: string; properties: { value: int32; omitted: string; }; }
-      @patch op update(@body body: { properties?: { value?: string } }): Resource;
+      @patch op update(@body body: { properties?: { value?: int32 } }): Resource;
     `,
       )
       .toBeValid();
@@ -211,7 +232,6 @@ describe("partial resource layout", () => {
     ["value?: string;", "value"],
     ["properties?: { extra?: string; };", "properties.extra"],
     ["extra?: { nested?: { leaf?: string } };", "extra.nested.leaf"],
-    ["properties?: { value?: { nested?: string } };", "properties.value.nested"],
   ])("reports missing or incorrectly nested layout: %s", async (properties, path) => {
     await tester
       .expect(
@@ -221,6 +241,20 @@ describe("partial resource layout", () => {
     `,
       )
       .toEmitDiagnostics(missing(path));
+  });
+
+  it("reports incompatible type instead of missing children when object replaces scalar", async () => {
+    await tester
+      .expect(
+        `${service}
+      @patch op update(@body body: { properties?: { /*value*/value?: { nested?: string } } }):
+        { properties: { value: string; } };
+    `,
+      )
+      .toEmitDiagnostics((x) => ({
+        ...incompatibleType("properties.value"),
+        pos: x.pos.value.pos,
+      }));
   });
 
   it("matches encoded names and inherited overrides, including never", async () => {
@@ -233,7 +267,7 @@ describe("partial resource layout", () => {
         removed?: never;
       }
       model Middle extends Patch {}
-      @patch op update(@body body: Middle): { wire: int32 };
+      @patch op update(@body body: Middle): { wire: string };
     `,
       )
       .toBeValid();
@@ -806,7 +840,7 @@ describe("partial-update safety and traversal policies", () => {
       .toEmitDiagnostics(required("items"));
   });
 
-  it("checks models without expanding excluded values or comparing scalar types", async () => {
+  it("checks models without expanding excluded collection/union values for safety", async () => {
     await tester
       .expect(
         `${service}
@@ -820,8 +854,13 @@ describe("partial-update safety and traversal policies", () => {
           modelValue?: { /*value*/value: string };
         }
         @patch op update(@body body: Patch): {
-          scalarValue: int32; literalValue: string; recordValue: string; tupleValue: string;
-          unionValue: string; arrayValue: string; modelValue: { value: string };
+          scalarValue: string;
+          literalValue: string;
+          recordValue: Record<{ required: string; enabled: boolean }>;
+          tupleValue: [{ required: string; enabled?: boolean }];
+          unionValue: { a: string } | { b: string };
+          arrayValue: { id: string }[];
+          modelValue: { value: string };
         };
       `,
       )
@@ -907,7 +946,7 @@ describe("native discriminators", () => {
       @patch op update(@body body: { details?: Patch }): { details: { kind: string } };
     `,
       )
-      .toEmitDiagnostics(missing("details.kind.extra"));
+      .toEmitDiagnostics(incompatibleType("details.kind"));
   });
   it("uses the authored inherited encoded resource discriminator shape", async () => {
     await tester
@@ -1237,5 +1276,266 @@ describe("PATCH resource and envelope boundaries", () => {
         }
       `;
     await tester.expect(snippet).toBeValid();
+  });
+});
+
+describe("type compatibility, body shape, and inherited ARM operations", () => {
+  function resourcePatch(properties: string, patch: string, operations = "") {
+    return `
+      ${service}
+      model WidgetProperties { ${properties} }
+      model Widget is TrackedResource<WidgetProperties> {
+        ...ResourceNameParameter<Widget>;
+      }
+      model WidgetPatch { tags?: Record<string>; ${patch} }
+      @armResourceOperations interface Widgets {
+        update is ArmCustomPatchSync<Widget, PatchModel = WidgetPatch>;
+        ${operations}
+      }
+    `;
+  }
+
+  it.each([
+    ["string", "int32"],
+    ['"first"', '"first" | "second"'],
+    ["string[]", "int32[]"],
+    ["Record<string>", "Record<int32>"],
+    ["Record<{ name?: string }>", "Record<unknown>"],
+    ["Record<string[]>", "Record<int32[]>"],
+    ["string[]", "(string | null)[]"],
+    ["string", "{ nested?: string }"],
+  ])("rejects incompatible resource %s and PATCH %s", async (resourceType, patchType) => {
+    await tester
+      .expect(
+        resourcePatch(
+          `value?: ${resourceType};`,
+          `properties?: { /*target*/value?: ${patchType}; };`,
+        ),
+      )
+      .toEmitDiagnostics(({ pos }) => ({
+        ...incompatibleType("properties.value"),
+        pos: pos.target.pos,
+        end: pos.target.pos + `value?: ${patchType}`.length,
+      }));
+  });
+
+  it.each([
+    ["string", "string"],
+    ["string", '"first"'],
+    ["numeric", "int32"],
+    ["string[]", "string[]"],
+    ["Record<string>", "Record<string>"],
+    ["Record<string>", "Record<string | null>"],
+    ["string", "string | null"],
+    ["string", "null"],
+    ['"first" | "second"', '"first" | "second" | null'],
+    ["{ name: string; count: int32 }", "{ name?: string } | null"],
+    ["{ name: string; count: int32 }[]", "{ name?: string }[]"],
+    ["{ @visibility(Lifecycle.Read) status: string; name: string }[]", "{ name: string }[]"],
+    [
+      "Record<{ @visibility(Lifecycle.Read) status: string; name: string }>",
+      "Record<{ name: string }>",
+    ],
+  ])("accepts compatible resource %s and PATCH %s", async (resourceType, patchType) => {
+    await tester
+      .expect(resourcePatch(`value?: ${resourceType};`, `properties?: { value?: ${patchType}; };`))
+      .toBeValid();
+  });
+
+  it("checks type compatibility inside top-level identity while keeping safety exemptions", async () => {
+    await tester
+      .expect(
+        `${service}
+        model UserAssignedIdentity { principalId?: string; }
+        model Identity { type: string; userAssignedIdentities?: Record<UserAssignedIdentity>; }
+        model Widget is TrackedResource<{}> {
+          ...ResourceNameParameter<Widget>;
+          identity?: Identity;
+        }
+        model PatchIdentity {
+          type: string;
+          /*identities*/userAssignedIdentities?: Record<unknown>;
+        }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = { identity?: PatchIdentity }>;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ pos }) => ({
+        ...incompatibleType("identity.userAssignedIdentities"),
+        pos: pos.identities.pos,
+      }));
+  });
+
+  it("checks named PATCH keys against resource Record value type", async () => {
+    await tester
+      .expect(
+        `${service}
+        @patch op update(@body body: { tags?: { /*owner*/owner?: int32 } }): { tags: Record<string> };
+      `,
+      )
+      .toEmitDiagnostics(({ pos }) => ({
+        ...incompatibleType("tags.owner"),
+        pos: pos.owner.pos,
+      }));
+  });
+
+  it("does not emit incompatibleType when property is already immutable", async () => {
+    await tester
+      .expect(
+        `${service}
+        model Resource { @visibility(Lifecycle.Read) status: string; }
+        @patch op update(@body body: { status?: int32 }): Resource;
+      `,
+      )
+      .toEmitDiagnostics(immutable("status"));
+  });
+
+  it("retains safety checks inside an object that replaces a resource scalar", async () => {
+    await tester
+      .expect(
+        `${service}
+        @patch op update(@body body: {
+          /*value*/value?: { /*nested*/nested: string };
+        }): { value: string };
+      `,
+      )
+      .toEmitDiagnostics(({ pos }) => [
+        { ...incompatibleType("value"), pos: pos.value.pos },
+        { ...required("value.nested"), pos: pos.nested.pos },
+      ]);
+  });
+
+  it.each(["", "[]"])(
+    "accepts separately declared resource identifier types (%s)",
+    async (collection) => {
+      const id = `Azure.Core.armResourceIdentifier<[{ type: "Microsoft.TestService/widgets" }]>${collection}`;
+      await tester
+        .expect(resourcePatch(`value?: ${id};`, `properties?: { value?: ${id}; };`))
+        .toBeValid();
+    },
+  );
+
+  it.each(["string", "int32"])(
+    "checks recursive input against each corresponding resource shape (%s)",
+    async (nestedType) => {
+      const example = tester.expect(
+        resourcePatch("node?: ResourceNode;", "properties?: { node?: PatchNode; };") +
+          `
+          model ResourceNode { name?: string; next?: OtherNode; }
+          model OtherNode { name?: ${nestedType}; next?: ResourceNode; }
+          model PatchNode { name?: string; next?: PatchNode; }
+        `,
+      );
+      if (nestedType === "string") {
+        await example.toBeValid();
+      } else {
+        await example.toEmitDiagnostics(incompatibleType("properties.node.next.name"));
+      }
+    },
+  );
+
+  it("accepts an explicit null reset of resource tags and does not enforce missingTags", async () => {
+    await tester
+      .expect(
+        `${service}
+        model Widget is TrackedResource<{ name?: string }> { ...ResourceNameParameter<Widget>; }
+        @armResourceOperations interface Widgets {
+          @route("/reset") resetTags is ArmCustomPatchSync<Widget, PatchModel = { tags?: null }>;
+          @route("/omit") omitTags is ArmCustomPatchSync<Widget, PatchModel = { properties?: { name?: string } }>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it.each(["", "@body body: void"])(
+    "requires a request body on associated ARM resource PATCH (%s)",
+    async (body) => {
+      await tester
+        .expect(
+          `${service}
+          model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+          @armResourceOperations interface Widgets {
+            @armResourceUpdate(Widget) @autoRoute @patch
+            update(...ResourceInstanceParameters<Widget>, ${body}): void;
+          }
+        `,
+        )
+        .toEmitDiagnostics(missingBody);
+    },
+  );
+
+  it.each(["string", "Record<string>"])(
+    "rejects a non-object PATCH body on associated ARM resource PATCH (%s)",
+    async (body) => {
+      await tester
+        .expect(
+          `${service}
+          model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+          @armResourceOperations interface Widgets {
+            @armResourceUpdate(Widget) @autoRoute @patch
+            update(...ResourceInstanceParameters<Widget>, @body body: ${body}): void;
+          }
+        `,
+        )
+        .toEmitDiagnostics(nonObjectBody);
+    },
+  );
+
+  it.each(["{}", "{ @visibility(Lifecycle.Read) name?: string }"])(
+    "rejects an effectively empty PATCH body on associated ARM resource PATCH (%s)",
+    async (body) => {
+      await tester
+        .expect(
+          `${service}
+          model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+          @armResourceOperations interface Widgets {
+            update is ArmCustomPatchSync<Widget, PatchModel = ${body}>;
+          }
+        `,
+        )
+        .toEmitDiagnostics(emptyBody);
+    },
+  );
+
+  it("does not emit body-shape diagnostics for unassociated non-ARM PATCH operations", async () => {
+    await tester
+      .expect(
+        `${service}
+        @route("/missing") @patch op missingBodyOp(): void;
+        @route("/empty") @patch op emptyBodyOp(@body body: {}): void;
+        @route("/scalar") @patch op scalarBodyOp(@body body: string): void;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("checks operations declared through an ARM interface template", async () => {
+    await tester
+      .expect(
+        `${service}
+        model Widget is TrackedResource<{ name?: string }> { ...ResourceNameParameter<Widget>; }
+        model PatchProperties { extra?: string; }
+        @armResourceOperations interface Widgets extends ResourceUpdateAsync<Widget, PatchProperties> {}
+      `,
+      )
+      .toEmitDiagnostics(missing("properties.extra"));
+  });
+
+  it("targets the project interface for an empty inherited library PATCH", async () => {
+    await tester
+      .expect(
+        t.code`
+        ${service}
+        model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
+        @armResourceOperations interface ${t.interface("Widgets")}
+          extends ResourceUpdateAsync<Widget, {}> {}
+      `,
+      )
+      .toEmitDiagnostics(({ Widgets }) => {
+        const { pos, end } = getSourceLocation(Widgets);
+        return { ...emptyBody, pos, end };
+      });
   });
 });
