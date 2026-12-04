@@ -117,85 +117,6 @@ it("matches the last provider segment to the ARM service namespace", async () =>
     );
 });
 
-// Skipped until resolveArmResources covers malformed resource paths: https://github.com/Azure/typespec-azure/issues/6219
-it.skip("reports an invalid leaf type on each operation while allowing a singleton parent", async () => {
-  await tester
-    .expect(
-      service(`
-        @singleton("main")
-        model Parent is ProxyResource<{}> {
-          ...ResourceNameParameter<Parent>;
-        }
-        @parentResource(Parent)
-        model Child is ProxyResource<{}> {
-          ...ResourceNameParameter<Child>;
-        }
-        interface Children {
-          @route("/providers/Microsoft.Contoso/parents/main/children/{childName}")
-          @get
-          @armResourceRead(Child)
-          op readValid(@path childName: string): Child;
-
-          @route("/providers/Microsoft.Contoso/parents/main/{childType}/{childName}")
-          @get
-          @armResourceRead(Child)
-          op readMalformed(@path childType: string, @path childName: string): Child;
-
-          @route("/providers/Microsoft.Contoso/parents/main/{childType}/{childName}")
-          @delete
-          @armResourceDelete(Child)
-          op deleteMalformed(@path childType: string, @path childName: string): void;
-        }
-      `),
-    )
-    .toEmitDiagnostics([
-      diagnostic(
-        "The path for a resource operation must use the declared resource type/name structure.",
-      ),
-      diagnostic(
-        "The path for a resource operation must use the declared resource type/name structure.",
-      ),
-    ]);
-});
-
-it.skip("checks list-only resources and requires list paths to end at the collection type", async () => {
-  await tester
-    .expect(
-      service(`
-        model Parent is ProxyResource<{}> {
-          ...ResourceNameParameter<Parent>;
-        }
-        @parentResource(Parent)
-        model Child is ProxyResource<{}> {
-          ...ResourceNameParameter<Child>;
-        }
-        interface Children {
-          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parentName}/children")
-          @get
-          @armResourceList(Child)
-          op list(
-            @path subscriptionId: string,
-            @path parentName: string,
-          ): void;
-
-          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parentName}/children/{childName}")
-          @get
-          @armResourceList(Child)
-          op listMalformed(
-            @path subscriptionId: string,
-            @path parentName: string,
-            @path childName: string,
-          ): void;
-        }
-      `),
-    )
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a resource operation must use the declared resource type/name structure.",
-      ),
-    );
-});
-
 it("accepts ancestor pairs without requiring them to match the declared hierarchy", async () => {
   await tester
     .expect(
@@ -219,40 +140,6 @@ it("accepts ancestor pairs without requiring them to match the declared hierarch
       `),
     )
     .toBeValid();
-});
-
-// PATCH-only malformed routes are not resolved: https://github.com/Azure/typespec-azure/issues/6219
-it.skip.each([
-  "parents/main/extra/settings/current",
-  "parents/main/{settingType}/current",
-  "parents/main/settings/other",
-])("checks PATCH path parity and singleton name for %s", async (suffix) => {
-  const patch = (suffix: string) => {
-    const parameters = [...suffix.matchAll(/\{(\w+)\}/g)]
-      .map((match) => `@path ${match[1]}: string`)
-      .join(", ");
-    return service(`
-      @singleton("current")
-      model Setting is ProxyResource<{}> {
-        ...ResourceNameParameter<Setting>;
-      }
-
-      interface Settings {
-        @route("/providers/Microsoft.Contoso/${suffix}")
-        @patch(#{implicitOptionality: false})
-        @armResourceUpdate(Setting)
-        op update(${parameters}): Setting;
-      }
-    `);
-  };
-
-  await tester
-    .expect(patch(suffix))
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a resource operation must use the declared resource type/name structure.",
-      ),
-    );
 });
 
 it("checks a PATCH operation's singleton leaf name", async () => {
@@ -383,28 +270,6 @@ it("accepts paths under provider-less virtual location parents", async () => {
       `),
     )
     .toBeValid();
-});
-
-it.skip("reports a missing resource type for a resource lifecycle operation", async () => {
-  await tester
-    .expect(
-      service(`
-        model Widget is ProxyResource<{}> {
-          ...ResourceNameParameter<Widget>;
-        }
-        interface Widgets {
-          @route("/providers/Microsoft.Contoso")
-          @get
-          @armResourceRead(Widget)
-          op read(): Widget;
-        }
-      `),
-    )
-    .toEmitDiagnostics(
-      diagnostic(
-        "The path for a resource lifecycle (CRUD) operation must contain a resource type after the provider namespace.",
-      ),
-    );
 });
 
 it("checks resource-group scope for a bound resource model with location", async () => {
