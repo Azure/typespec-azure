@@ -82,6 +82,7 @@ Available ruleSets:
 ### Azure.Core
 
 - [`@azureServiceConfigurations`](#@azureserviceconfigurations)
+- [`@breakingChangeJustification`](#@breakingchangejustification)
 - [`@finalLocation`](#@finallocation)
 - [`@finalOperation`](#@finaloperation)
 - [`@lroCanceled`](#@lrocanceled)
@@ -193,6 +194,28 @@ namespace RegionalService {
   @get op read(): string;
 }
 ```
+
+#### `@breakingChangeJustification`
+
+Records an in-code justification for a breaking change that has already been approved.
+
+The decorator does not grant approval. When comparing different API versions,
+the breaking-change tool uses the justification to suppress matching findings.
+
+```typespec
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
+```
+
+##### Target
+
+`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
+
+##### Parameters
+
+| Name    | Type                                                                                | Description                                                                                            |
+| ------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| reason  | `valueof string`                                                                    | A required explanation of why the breaking change was approved.                                        |
+| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to. |
 
 #### `@finalLocation`
 

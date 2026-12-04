@@ -103,6 +103,22 @@ model Azure.Core.AzureServiceConfiguration
 | parameters?    | `TypeRef` | A reference to the parameter model used in the endpoint URL template.                          |
 | description?   | `string`  | Description of the server.                                                                     |
 
+### `BreakingChangeJustificationOptions` {#Azure.Core.BreakingChangeJustificationOptions}
+
+Options for the breakingChangeJustification decorator.
+
+```typespec
+model Azure.Core.BreakingChangeJustificationOptions
+```
+
+#### Properties
+
+| Name   | Type                                                                  | Description                                                                                                                                                                                                                                                                          |
+| ------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| kind?  | [`BreakingChangeKind`](./data-types.md#Azure.Core.BreakingChangeKind) | Optional filter for the kind of breaking change the justification applies to.                                                                                                                                                                                                        |
+| since? | `string`                                                              | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
+| path?  | `string`                                                              | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
+
 ### `ClientRequestIdHeader` {#Azure.Core.ClientRequestIdHeader}
 
 Provides the 'x-ms-client-request-id' header to enable request correlation in requests and responses.
@@ -496,6 +512,14 @@ The deployment scopes in which an Azure Resource Manager resource identifier may
 
 ```typespec
 union Azure.Core.ArmResourceDeploymentScope
+```
+
+### `BreakingChangeKind` {#Azure.Core.BreakingChangeKind}
+
+Supported kinds of breaking changes that can be justified by the decorator.
+
+```typespec
+union Azure.Core.BreakingChangeKind
 ```
 
 ### `PollingOptionKind` {#Azure.Core.PollingOptionKind}
