@@ -60,6 +60,7 @@ export default {
     "@azure-tools/typespec-azure-core/non-breaking-versioning": false,
 
     // Azure resource manager
+    "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation": false,
     "@azure-tools/typespec-azure-resource-manager/arm-no-record": true,
     "@azure-tools/typespec-azure-resource-manager/arm-no-path-casing-conflicts": true,
     "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing": false,
