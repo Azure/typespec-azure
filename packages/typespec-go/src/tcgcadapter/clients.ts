@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- uses TCGC APIs marked deprecated (correspondingMethodParams). */
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
-import { type ModelProperty, NoTarget } from "@typespec/compiler";
+import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
 import * as go from "../codemodel/index.js";
 import {
@@ -35,10 +35,14 @@ export class ClientAdapter {
   // to avoid duplicates when the same parameter group is used in multiple methods
   private readonly parameterGroups: Map<string, go.ParameterGroup>;
 
+  // the instantiable clients whose client hierarchy sets the API version on each request
+  private readonly clientManagedAPIVersions: Set<go.Client>;
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
+    this.clientManagedAPIVersions = new Set<go.Client>();
   }
 
   /**
@@ -337,18 +341,25 @@ export class ClientAdapter {
             // these get propagated to sdkMethod.operation.parameters thus they
             // will be adapted in adaptMethodParameters()
 
-            // for path-based API version params, we need to emit the field on the client
-            // and handle it like a regular client parameter.
-            //
-            // for header/query API version params, we need to emit the correct values
-            // for the APIVersionOptions{} struct so the policy can work. in this case,
-            // no field should be emitted on the client.
+            // when the azcore API version policy is used, header/query API version
+            // params are emitted inline as literals and no field is emitted on the client.
+            // otherwise, the client hierarchy has an API version field. see
+            // getClientManagedAPIVersionParam() for when this is the case.
             continue;
         }
       }
 
+      // when the clients manage the API version, all clients in the hierarchy
+      // share a single API version field that's initialized by the constructor.
+      const clientManagedAPIVersion = this.getClientManagedAPIVersionParam(sdkClient);
+      if (clientManagedAPIVersion) {
+        this.clientManagedAPIVersions.add(goClient);
+        goClient.parameters.push(this.adaptAPIVersionParameter(goClient, clientManagedAPIVersion));
+      }
+
       if (constructable) {
         goClient.instance = constructable;
+        constructable.clientManagedAPIVersion = clientManagedAPIVersion !== undefined;
 
         // if no authentication type was specified, or the noAuth scheme was
         // explicitly specified, then include the WithNoCredential constructor
@@ -375,6 +386,13 @@ export class ClientAdapter {
       // client method params from being shared across clients
       // as not all client method params might be uniform.
       goClient.parameters = new Array<go.ClientParameter>(...parent.parameters);
+      if (
+        this.isClientManagedAPIVersion(parent) &&
+        collectAPIVersionParams(sdkClient).length === 0
+      ) {
+        // no operations in this client hierarchy use the API version
+        goClient.parameters = goClient.parameters.filter((p) => !go.isAPIVersionParameter(p));
+      }
     } else {
       throw new AdapterError(
         "InternalError",
@@ -500,6 +518,7 @@ export class ClientAdapter {
    * @returns the adapted URI parameter
    */
   private adaptURIParam(sdkParam: tcgc.SdkPathParameter, forceRequired: boolean): go.URIParameter {
+    rejectExternalType(sdkParam.type, `endpoint parameter ${sdkParam.name}`, sdkParam.__raw?.node);
     const paramType = sdkParam.isApiVersionParam
       ? this.ta.getStringType()
       : this.ta.getWireType(sdkParam.type, true, false);
@@ -1437,74 +1456,14 @@ export class ClientAdapter {
       | tcgc.SdkQueryParameter,
   ): go.MethodParameter {
     if (opParam.isApiVersionParam) {
-      // we emit the api version param inline as a literal, never as a param.
-      // the ClientOptions.APIVersion setting is used to change the version.
-      let paramType: go.Literal | go.String;
-      let paramStyle: go.ParameterStyle;
-      if (opParam.clientDefaultValue) {
-        const client = method.receiver.type;
-        // check if we already have a ConstantDef for this API version.
-        let versionConst = client.apiVersions.find(
-          (e) => e.literal.literal === opParam.clientDefaultValue,
+      if (opParam.kind !== "header" && opParam.kind !== "path" && opParam.kind !== "query") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unsupported API version param kind ${opParam.kind}`,
+          opParam.__raw?.node,
         );
-        if (!versionConst) {
-          const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
-          versionConst = new go.ConstantDef(
-            `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
-            literalValue,
-          );
-          client.apiVersions.push(versionConst);
-        }
-        paramType = new go.Literal(versionConst, versionConst.name);
-        paramStyle = "literal";
-      } else {
-        paramType = this.ta.getStringType();
-        paramStyle = opParam.optional ? "optional" : "required";
       }
-
-      const paramLoc = opParam.onClient ? "client" : "method";
-      let apiVersionParam:
-        go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
-      switch (opParam.kind) {
-        case "header":
-          apiVersionParam = new go.HeaderScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        case "path":
-          apiVersionParam = new go.PathScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramType.kind === "literal" ? new go.ClientSideDefault(paramType) : paramStyle,
-            paramLoc,
-            "simple",
-          );
-          break;
-        case "query":
-          apiVersionParam = new go.QueryScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        default:
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `unsupported API version param kind ${opParam.kind}`,
-            opParam.__raw?.node,
-          );
-      }
-      apiVersionParam.isApiVersion = true;
-      return apiVersionParam;
+      return this.adaptAPIVersionParameter(method.receiver.type, opParam);
     }
 
     let location: go.ParameterLocation = "method";
@@ -1548,6 +1507,13 @@ export class ClientAdapter {
     }
 
     const methodParam = opParam.correspondingMethodParams[0];
+    if (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query") {
+      rejectExternalType(
+        methodParam.type,
+        `${opParam.kind} parameter ${methodParam.name}`,
+        opParam.__raw?.node,
+      );
+    }
 
     let paramStyle = this.adaptParameterStyle(methodParam);
     if (opParam.kind === "body") {
@@ -1796,6 +1762,134 @@ export class ClientAdapter {
   }
 
   /**
+   * adapts an API version parameter. the ClientOptions.APIVersion setting is used to change the version.
+   * when the azcore API version policy is used, the API version is emitted inline as a literal.
+   * otherwise, it's a client field that's initialized by the constructor.
+   *
+   * @param client the client to which the parameter belongs
+   * @param opParam the API version parameter to adapt
+   * @returns the adapted Go API version parameter
+   */
+  private adaptAPIVersionParameter(
+    client: go.Client,
+    opParam: tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter,
+  ): go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter {
+    let versionConst: go.ConstantDef | undefined;
+    if (opParam.clientDefaultValue) {
+      // check if we already have a ConstantDef for this API version.
+      versionConst = client.apiVersions.find(
+        (e) => e.literal.literal === opParam.clientDefaultValue,
+      );
+      if (!versionConst) {
+        const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
+        versionConst = new go.ConstantDef(
+          `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
+          literalValue,
+        );
+        client.apiVersions.push(versionConst);
+      }
+    }
+
+    let paramType: go.Literal | go.String;
+    let paramStyle: go.ParameterStyle;
+    if (opParam.onClient && this.isClientManagedAPIVersion(client)) {
+      paramType = this.ta.getStringType();
+      paramStyle = versionConst
+        ? new go.ClientSideDefault(new go.Literal(versionConst, versionConst.name))
+        : opParam.optional
+          ? "optional"
+          : "required";
+    } else if (versionConst) {
+      paramType = new go.Literal(versionConst, versionConst.name);
+      paramStyle = opParam.kind === "path" ? new go.ClientSideDefault(paramType) : "literal";
+    } else {
+      paramType = this.ta.getStringType();
+      paramStyle = opParam.optional ? "optional" : "required";
+    }
+
+    const paramLoc = opParam.onClient ? "client" : "method";
+    let apiVersionParam:
+      go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
+    switch (opParam.kind) {
+      case "header":
+        apiVersionParam = new go.HeaderScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+      case "path":
+        apiVersionParam = new go.PathScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+          "simple",
+        );
+        break;
+      case "query":
+        apiVersionParam = new go.QueryScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+    }
+    apiVersionParam.isApiVersion = true;
+    return apiVersionParam;
+  }
+
+  /**
+   * returns true if the client, or any of its parents, sets the API version on each request
+   *
+   * @param client the client to inspect
+   * @returns true if the API version is managed by the client hierarchy
+   */
+  private isClientManagedAPIVersion(client: go.Client): boolean {
+    for (let cur: go.Client | undefined = client; cur; cur = cur.parent) {
+      if (this.clientManagedAPIVersions.has(cur)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * determines if the clients in the hierarchy must set the API version on each request
+   * instead of using the azcore API version policy. this is the case when the API version
+   * is in the path, or when the API versions span multiple query/header params.
+   *
+   * @param sdkClient the instantiable client whose hierarchy to inspect
+   * @returns the first API version param in the hierarchy, or undefined if the policy can be used
+   */
+  private getClientManagedAPIVersionParam(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter | undefined {
+    if (this.ta.codeModel.type === "azure-arm") {
+      // ARM clients always use the policy as arm.NewClient doesn't expose its configuration
+      return undefined;
+    }
+
+    const apiVersionParams = collectAPIVersionParams(sdkClient);
+    const locations = new Set(apiVersionParams.map((p) => `${p.kind}-${p.serializedName}`));
+    // the policy can only set the API version in a single query/header param.
+    // NOTE: operations without an API version intentionally don't disable the policy.
+    // the policy applies a ClientOptions.APIVersion override to all requests, including
+    // next link pages, so disabling it would stop overriding the API version on those.
+    if (apiVersionParams.some((p) => p.kind === "path") || locations.size > 1) {
+      return apiVersionParams[0];
+    }
+    return undefined;
+  }
+
+  /**
    * adapts a multipart form body parameter from its tcgc representation.
    * for generated wrapper types (isGeneratedName), unwraps to the inner property.
    * for file parts with a fixed content type (e.g. HttpPart<File<"image/png">>),
@@ -1941,6 +2035,12 @@ export class ClientAdapter {
             continue;
           }
 
+          rejectExternalType(
+            httpHeader.type,
+            `response header ${httpHeader.serializedName}`,
+            httpHeader.__raw?.node,
+          );
+
           const type = this.ta.getWireType(httpHeader.type, httpHeader.type.kind !== "dict", false);
           let headerResp: go.HeaderScalarResponse | go.HeaderMapResponse;
           if (type.kind === "map") {
@@ -2046,8 +2146,9 @@ export class ClientAdapter {
       };
     }
 
-    if (sdkResponseType.kind === "nullable") {
-      // unwrap the nullable type, this will only happen for operations whose response body is T | null
+    if (sdkResponseType.kind === "nullable" && !sdkResponseType.external) {
+      // unwrap the nullable type, this will only happen for operations whose response body is T | null.
+      // a nullable with an external alternate type is handled as an external type below.
       sdkResponseType = sdkResponseType.type;
     }
 
@@ -2094,7 +2195,7 @@ export class ClientAdapter {
     ) {
       // bytes type with bytes encoding, or a TypeSpec.Http.File type, indicates a streaming binary response
       contentType = "binary";
-    } else if (sdkResponseType.kind === "union") {
+    } else if (sdkResponseType.kind === "union" && !sdkResponseType.external) {
       // this is a multi-response operation, we assume the content-type to be JSON
       contentType = "JSON";
     } else {
@@ -2129,6 +2230,27 @@ export class ClientAdapter {
         respEnv: respEnv,
         respHeaders: pageableRespHeadersMap,
       };
+    } else if (sdkResponseType.external) {
+      if (contentType !== "JSON" && contentType !== "XML") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unexpected content type ${contentType} for external type ${sdkResponseType.external.identity}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      // external types are returned in a named field as embedding them would
+      // promote their methods (e.g. MarshalJSON) onto the response envelope.
+      const externalType = this.ta.getExternalType(
+        sdkResponseType.external,
+        sdkResponseType.__raw?.node,
+      );
+      respEnv.result = new go.MonomorphicResult(
+        externalType.name,
+        contentType,
+        this.ta.getPtrType(externalType),
+      );
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "model") {
       let modelType: go.Model | go.PolymorphicModel | undefined;
       const modelName = helpers.getEffectiveName(sdkResponseType).toUpperCase();
@@ -2381,6 +2503,7 @@ export class ClientAdapter {
         );
       }
       const type = this.adaptPathQueryType(prop.type);
+      rejectExternalType(prop.type, `query parameter field ${prop.name}`, prop.__raw?.node);
       const style = this.adaptParameterStyle(required ? prop : { ...prop, optional: true });
       const byVal = go.isRequiredParameter(style) || go.isLiteralParameter(style);
       const fieldName = helpers.getEffectiveName(prop);
@@ -2655,6 +2778,23 @@ export class ClientAdapter {
           }
           method.examples.push(goExample);
         } catch (error) {
+          if (error instanceof ExternalTypeExampleError) {
+            // the emitter doesn't know how to construct values of external types
+            const omitted = new go.MethodExample(
+              example.name,
+              { summary: example.doc },
+              example.filePath,
+            );
+            omitted.omittedReason = `it contains a value for external type ${error.identity}`;
+            method.examples.push(omitted);
+            this.ta.ctx.program.reportDiagnostic({
+              code: "UnsupportedExample",
+              severity: "warning",
+              message: `example '${example.name}' for method ${this.getFullyQualifiedMethodName(method)} was omitted as ${omitted.omittedReason} (example file: '${example.filePath}')`,
+              target: sdkMethod.__raw?.node ?? NoTarget,
+            });
+            continue;
+          }
           // Only added try-catch block to output error message and example file path
           if (error instanceof AdapterError) {
             throw new AdapterError(
@@ -2673,6 +2813,9 @@ export class ClientAdapter {
     goType: go.WireType,
   ): Exclude<go.ExampleType, go.TokenCredentialExample> {
     goType = go.unwrapPtr(goType);
+    if (goType.kind === "externalType") {
+      throw new ExternalTypeExampleError(`${goType.importPath}.${goType.name}`);
+    }
     if (exampleType.kind === "union") {
       if (!exampleType.type.discriminatedOptions || goType.kind !== "interface") {
         throw new AdapterError("UnsupportedTsp", "unsupported example type kind union");
@@ -2876,10 +3019,79 @@ interface HttpStatusCodeRange {
   end: number;
 }
 
+/** thrown when an example contains a value for an external type, which the emitter can't construct */
+class ExternalTypeExampleError extends Error {
+  constructor(readonly identity: string) {
+    super(`example contains a value for external type ${identity}`);
+  }
+}
+
 function isHttpStatusCodeRange(
   statusCode: HttpStatusCodeRange | number,
 ): statusCode is HttpStatusCodeRange {
   return (<HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+/**
+ * throws an UnsupportedTsp error if the type, or its element type, has an external alternate type.
+ * values in headers, paths, and queries are formatted as strings, which isn't possible for an
+ * arbitrary external type.
+ *
+ * @param sdkType the type to check
+ * @param usage describes where the type is used (e.g. query parameter foo)
+ * @param target the usage site to use for diagnostics
+ */
+function rejectExternalType(
+  sdkType: tcgc.SdkType,
+  usage: string,
+  target: DiagnosticTarget | undefined,
+): void {
+  let type = sdkType;
+  while (type.kind === "nullable" || type.kind === "array" || type.kind === "dict") {
+    if (type.external) {
+      break;
+    }
+    type = type.kind === "nullable" ? type.type : type.valueType;
+  }
+  if (type.external) {
+    throw new AdapterError(
+      "UnsupportedTsp",
+      `external type ${type.external.identity} is not supported for ${usage}`,
+      target ?? type.__raw?.node,
+    );
+  }
+}
+
+/**
+ * collects the client API version params from the operations in the client hierarchy
+ *
+ * @param sdkClient the client whose hierarchy to inspect
+ * @returns the API version params
+ */
+function collectAPIVersionParams(
+  sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+): Array<tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter> {
+  const apiVersionParams = new Array<
+    tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter
+  >();
+  const recursiveCollect = (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void => {
+    for (const sdkMethod of client.methods) {
+      for (const opParam of sdkMethod.operation.parameters) {
+        if (
+          opParam.isApiVersionParam &&
+          opParam.onClient &&
+          (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query")
+        ) {
+          apiVersionParams.push(opParam);
+        }
+      }
+    }
+    for (const child of client.children ?? []) {
+      recursiveCollect(child);
+    }
+  };
+  recursiveCollect(sdkClient);
+  return apiVersionParams;
 }
 
 /** contains the common set of param info needed to adapt the parameter's style */

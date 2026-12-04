@@ -139,6 +139,13 @@ go mod tidy
 Generated Go fixtures are ignored by git. Commit the opt-in config and hand-written test
 files, not generated output.
 
+If generation fails with a `NameCollision` diagnostic (Go emits a single flat package, so
+same-named types in different namespaces collide), add a hand-written `client.tsp` overlay
+to the module directory. When present, `tspcompile` passes it to the compiler via
+`--import` alongside the upstream spec, so the spec's own `tspconfig.yaml` still applies.
+Rename the colliding types with `@@clientName(..., "go")`. See
+`test/http-specs/type/union/discriminated/discextendsgroup/client.tsp` for an example.
+
 ## 4. Read the Mock API and Generated Surface
 
 Read the upstream `mockapi.ts` for the selected spec:

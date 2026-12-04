@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { camelCase, getUniqueVarName } from "../../src/codegen/core/helpers.js";
+import * as go from "../../src/codemodel/index.js";
 
 describe("camelCase", () => {
   it.each([
@@ -43,5 +44,18 @@ describe("getUniqueVarName", () => {
 
   it("supports a single candidate", () => {
     expect(getUniqueVarName([{ name: "resp" }], ["resp"])).toBe("resp0");
+  });
+});
+
+describe("getQualifiedTypePackageName", () => {
+  it.each([
+    ["github.com/paulmach/go.geojson", "geojson"],
+    ["github.com/contoso/geo-go", "geo"],
+    ["github.com/contoso/geo/v2", "geo"],
+    ["github.com/contoso/geo", "geo"],
+  ])("derives the package name for %j", (importPath, expected) => {
+    expect(go.getQualifiedTypePackageName(new go.ExternalType("Feature", importPath))).toBe(
+      expected,
+    );
   });
 });
