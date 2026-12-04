@@ -680,7 +680,6 @@ describe("end-to-end tests for resource manager helpers", () => {
         @armProviderNamespace namespace Microsoft.Test;
         @subscriptionResource
         model Event is ProxyResource<{}> { ...ResourceNameParameter<Event>; }
-        @subscriptionResource
         @parentResource(Event)
         model ImpactedResource is ProxyResource<{}> { ...ResourceNameParameter<ImpactedResource>; }
 
