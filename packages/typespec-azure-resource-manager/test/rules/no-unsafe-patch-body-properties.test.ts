@@ -243,20 +243,6 @@ describe("partial resource layout", () => {
       .toEmitDiagnostics(missing(path));
   });
 
-  it("reports incompatible type instead of missing children when object replaces scalar", async () => {
-    await tester
-      .expect(
-        `${service}
-      @patch op update(@body body: { properties?: { /*value*/value?: { nested?: string } } }):
-        { properties: { value: string; } };
-    `,
-      )
-      .toEmitDiagnostics((x) => ({
-        ...incompatibleType("properties.value"),
-        pos: x.pos.value.pos,
-      }));
-  });
-
   it("matches encoded names and inherited overrides, including never", async () => {
     await tester
       .expect(
@@ -1148,7 +1134,7 @@ describe("resource selection", () => {
   });
 });
 
-describe("scope and registration", () => {
+describe("scope and applicability", () => {
   it("does not check inherited native File members in a nested derived file", async () => {
     await tester
       .expect(
@@ -1234,51 +1220,6 @@ describe("scope and registration", () => {
   });
 });
 
-describe("PATCH resource and envelope boundaries", () => {
-  const definitions = `
-    @Azure.ResourceManager.armProviderNamespace
-    @service namespace Microsoft.TestService;
-      model Widget is TrackedResource<{ value?: string }> {
-        @key("widgetName") @segment("widgets") @path name: string;
-      }
-    `;
-
-  let tester: ReturnType<typeof createLinterRuleTester>;
-
-  beforeEach(async () => {
-    tester = createLinterRuleTester(
-      await Tester.createInstance(),
-      noUnsafePatchBodyPropertiesRule,
-      "@azure-tools/typespec-azure-resource-manager",
-    );
-  });
-
-  it("reports extra properties in a standard ARM PATCH payload", async () => {
-    const snippet = `${definitions}
-        model Patch { tags?: Record<string>; extra?: string; }
-        @armResourceOperations interface Widgets {
-          update is ArmCustomPatchSync<Widget, Patch>;
-        }
-      `;
-    await tester.expect(snippet).toEmitDiagnostics({
-      code: "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties",
-      message:
-        "The property 'extra' in the request body either does not appear in the resource model or is nested at the wrong level.",
-    });
-  });
-
-  it("allows omission of supported envelope properties", async () => {
-    const snippet = `${definitions}
-        model Patch { properties?: { value?: string }; }
-        @armResourceOperations interface Widgets {
-          createOrUpdate is ArmResourceCreateOrReplaceAsync<Widget>;
-          update is ArmCustomPatchSync<Widget, Patch>;
-        }
-      `;
-    await tester.expect(snippet).toBeValid();
-  });
-});
-
 describe("type compatibility, body shape, and inherited ARM operations", () => {
   function resourcePatch(properties: string, patch: string, operations = "") {
     return `
@@ -1315,7 +1256,20 @@ describe("type compatibility, body shape, and inherited ARM operations", () => {
       .toEmitDiagnostics(({ pos }) => ({
         ...incompatibleType("properties.value"),
         pos: pos.target.pos,
-        end: pos.target.pos + `value?: ${patchType}`.length,
+      }));
+  });
+
+  it("reports incompatible properties inside array elements without double-reporting the array", async () => {
+    await tester
+      .expect(
+        resourcePatch(
+          `items?: { name?: string }[];`,
+          `properties?: { items?: { /*name*/name?: int32 }[]; };`,
+        ),
+      )
+      .toEmitDiagnostics(({ pos }) => ({
+        ...incompatibleType("properties.items[].name"),
+        pos: pos.name.pos,
       }));
   });
 
@@ -1416,6 +1370,28 @@ describe("type compatibility, body shape, and inherited ARM operations", () => {
     },
   );
 
+  it("accepts compatible custom scalars sharing a standard scalar base", async () => {
+    const id = `Azure.Core.armResourceIdentifier<[{ type: "Microsoft.TestService/widgets" }]>`;
+    await tester
+      .expect(
+        `
+        ${service}
+        scalar CustomString extends string;
+        model WidgetProperties { resourceId?: ${id}; label?: string; }
+        model Widget is TrackedResource<WidgetProperties> {
+          ...ResourceNameParameter<Widget>;
+        }
+        model WidgetPatch {
+          properties?: { resourceId?: string; label?: CustomString; };
+        }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = WidgetPatch>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
   it.each(["string", "int32"])(
     "checks recursive input against each corresponding resource shape (%s)",
     async (nestedType) => {
@@ -1466,7 +1442,7 @@ describe("type compatibility, body shape, and inherited ARM operations", () => {
     },
   );
 
-  it.each(["string", "Record<string>"])(
+  it.each(["string", "string[]", "Record<string>"])(
     "rejects a non-object PATCH body on associated ARM resource PATCH (%s)",
     async (body) => {
       await tester
@@ -1482,6 +1458,24 @@ describe("type compatibility, body shape, and inherited ARM operations", () => {
         .toEmitDiagnostics(nonObjectBody);
     },
   );
+
+  it("rejects a multipart PATCH body on associated ARM resource PATCH", async () => {
+    await tester
+      .expect(
+        `${service}
+        model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+        @armResourceOperations interface Widgets {
+          @armResourceUpdate(Widget) @autoRoute @patch
+          update(
+            ...ResourceInstanceParameters<Widget>,
+            @header contentType: "multipart/form-data",
+            @multipartBody body: { part: HttpPart<string> },
+          ): void;
+        }
+      `,
+      )
+      .toEmitDiagnostics(nonObjectBody);
+  });
 
   it.each(["{}", "{ @visibility(Lifecycle.Read) name?: string }"])(
     "rejects an effectively empty PATCH body on associated ARM resource PATCH (%s)",

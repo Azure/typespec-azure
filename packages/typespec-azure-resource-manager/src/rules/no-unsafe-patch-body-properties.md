@@ -1,4 +1,4 @@
-ARM PATCH request bodies should allow partial updates: provide an updatable object payload containing only resource properties at their original nesting level with compatible types, exclude immutable properties, and avoid required fields and defaults.
+PATCH request bodies should allow partial updates: provide an updatable object payload containing only resource properties at their original nesting level with compatible types, exclude immutable properties, and avoid required fields and defaults. Body presence and shape checks apply to ARM resource PATCH operations; property layout, type, immutability, optionality, default, and visibility checks apply to `@patch` request bodies.
 
 ## How to fix
 
@@ -10,17 +10,18 @@ ARM PATCH request bodies should allow partial updates: provide an updatable obje
 - Make PATCH fields optional and remove default values, including `false`, `0`, and `""`.
 - Exclude properties that cannot be updated. Properties exposed in PATCH input must use default visibility or explicitly include `Lifecycle.Update`.
 
-Required fields inside replacement array elements are allowed. Top-level `identity` fields need only match the resource layout and compatible property types. Check SDK optionality separately when using legacy implicit PATCH optionality.
+Required fields inside replacement array elements are allowed. Top-level `identity` fields need only match the resource layout and compatible property types. Operations using legacy `@patch(#{ implicitOptionality: true })` do not emit required-property warnings from this rule.
 
 ## ❌ Incorrect
 
-Given a `Widget` tracked resource with `displayName` and `description` in its `properties` model, this request exposes non-updatable `location`, requires `properties` and `displayName`, adds an unknown property, and supplies a default:
+Given a `Widget` tracked resource with `displayName`, `count` (`int32`), and `description` in its `properties` model, this request exposes non-updatable `location`, requires `properties` and `displayName`, uses an incompatible type for `count`, adds an unknown property, and supplies a default:
 
 ```tsp
 model UnsafeWidgetPatch {
   location?: string;
   properties: {
     displayName: string;
+    count?: string;
     extra?: string;
     description?: string = "default";
   };
@@ -34,11 +35,12 @@ interface Widgets {
 
 ## ✅ Correct
 
-Use an explicit update model with optional, default-free resource properties:
+Use an explicit update model with optional, default-free, type-compatible resource properties:
 
 ```tsp
 model WidgetProperties {
   displayName: string;
+  count?: int32;
   description?: string;
 }
 
@@ -48,6 +50,7 @@ model Widget is TrackedResource<WidgetProperties> {
 
 model WidgetPatchProperties {
   displayName?: string;
+  count?: int32;
   description?: string;
 }
 
