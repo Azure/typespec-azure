@@ -2,13 +2,23 @@ Use standard ARM paths so clients and ARM tooling can identify the resource, its
 
 Resource-path and tracked-scope checks apply only to lifecycle and list operations that resolve to an ARM resource. An operation the resolver cannot associate with a resource is not checked for path shape or tracked scope. Provider namespace checks apply to all ARM HTTP operations.
 
-## Resource paths
-
 For a single-resource operation (GET, PUT, PATCH, or DELETE), the path after the provider namespace must contain resource-type/name pairs. Resource-type segments must be literal names, not path parameters. For a collection operation, the path must end with a literal resource-type segment after its parent type/name pairs.
 
 The rule checks the overall path shape; it does not verify that each ancestor segment matches a declared parent model. When the final type segment matches the operation's resource model, a literal final name must be a declared singleton name. Use the ARM resource-operation helpers to generate standard paths where possible.
 
-### Incorrect
+A resource model with a `location` property is treated as tracked by this rule. Its single-resource lifecycle paths must be under a subscription and resource group. List paths are not checked for tracked-resource scope.
+
+Use PascalCase provider namespace components and make the last provider namespace in the path match the service's ARM provider namespace. This check also applies to ARM HTTP operations that are not resource-bound. Operations marked with REST `@action` are excluded from resource-path and tracked-scope checks, but not from provider namespace checks.
+
+## Impact
+
+- **Area:** API, SDK
+
+Nonstandard resource paths can make ARM requests target inconsistent resource identities or scopes, while provider namespace mismatches can make endpoints inconsistent with the declared service namespace.
+
+## ❌ Incorrect
+
+### Resource type and name pairs
 
 Here `{partType}` appears where the child resource type should be a literal segment:
 
@@ -39,24 +49,7 @@ interface Parts {
 }
 ```
 
-### Correct
-
-Use the resource-operation helpers to generate the resource path:
-
-```tsp
-@armResourceOperations
-interface Parts {
-  read is ArmResourceRead<Part>;
-}
-```
-
-A singleton ancestor such as `main` is a name segment in `/parents/main/children/{childName}`. The rule checks path shape, not whether that ancestor matches a particular model declaration.
-
-## Tracked-resource scope
-
-A resource model with a `location` property is treated as tracked by this rule. Its single-resource lifecycle paths must be under a subscription and resource group. List paths are not checked for tracked-resource scope.
-
-### Incorrect
+### Tracked-resource scope
 
 This route is missing the resource group scope required for a tracked-resource lifecycle operation:
 
@@ -74,7 +67,35 @@ interface Widgets {
 }
 ```
 
-### Correct
+### Provider namespace
+
+The path uses `Microsoft.contoso`, which does not match the service namespace:
+
+```tsp
+@armProviderNamespace("Microsoft.Contoso")
+namespace Microsoft.Contoso {
+  @route("/providers/Microsoft.contoso/widgets")
+  @post
+  op create(): void;
+}
+```
+
+## ✅ Correct
+
+### Resource type and name pairs
+
+Use the resource-operation helpers to generate the resource path:
+
+```tsp
+@armResourceOperations
+interface Parts {
+  read is ArmResourceRead<Part>;
+}
+```
+
+A singleton ancestor such as `main` is a name segment in `/parents/main/children/{childName}`. The rule checks path shape, not whether that ancestor matches a particular model declaration.
+
+### Tracked-resource scope
 
 Include the resource group in the lifecycle path:
 
@@ -90,24 +111,7 @@ interface Widgets {
 }
 ```
 
-## Provider namespace
-
-Use PascalCase provider namespace components and make the last provider namespace in the path match the service's ARM provider namespace. This check also applies to ARM HTTP operations that are not resource-bound. Operations marked with REST `@action` are excluded from resource-path and tracked-scope checks, but not from provider namespace checks.
-
-### Incorrect
-
-The path uses `Microsoft.contoso`, which does not match the service namespace:
-
-```tsp
-@armProviderNamespace("Microsoft.Contoso")
-namespace Microsoft.Contoso {
-  @route("/providers/Microsoft.contoso/widgets")
-  @post
-  op create(): void;
-}
-```
-
-### Correct
+### Provider namespace
 
 ```tsp
 @armProviderNamespace("Microsoft.Contoso")
