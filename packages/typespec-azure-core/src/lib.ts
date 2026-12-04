@@ -19,7 +19,7 @@ export const $lib = createTypeSpecLibrary({
     "invalid-suppression-kind": {
       severity: "warning",
       messages: {
-        default: paramMessage`Invalid 'kind' value '${"kind"}' in @breakingChangeJustification. Use a supported breaking change kind, such as 'ResponsePropertyRemoved'.`,
+        default: paramMessage`Invalid 'kind' value '${"kind"}' in @breakingChangeJustification. Use a supported breaking change kind.`,
       },
     },
     "lro-status-union-non-string": {
