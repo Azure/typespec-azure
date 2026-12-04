@@ -197,10 +197,10 @@ namespace RegionalService {
 
 #### `@breakingChangeJustification`
 
-Marks a breaking change as intentionally approved for cross-version comparison.
+Records an in-code justification for a breaking change that has already been approved.
 
-When placed on a type, property, operation, or namespace, it suppresses
-the matching breaking-change finding in the tool output.
+The decorator does not grant approval. When comparing different API versions,
+the breaking-change tool uses the justification to suppress matching findings.
 
 ```typespec
 @Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
@@ -212,10 +212,10 @@ the matching breaking-change finding in the tool output.
 
 ##### Parameters
 
-| Name    | Type                                                                                | Description                                                    |
-| ------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| reason  | `valueof string`                                                                    | A required explanation of why the breaking change is approved. |
-| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional suppression options: kind, since, and path filters.   |
+| Name    | Type                                                                                | Description                                                                                            |
+| ------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| reason  | `valueof string`                                                                    | A required explanation of why the breaking change was approved.                                        |
+| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to. |
 
 #### `@finalLocation`
 

@@ -68,7 +68,8 @@ describe("suppression decorators", () => {
     expect(diagnostics[0]).toMatchObject({
       code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
       severity: "warning",
-      message: "Invalid DiffKind 'NotAKind' specified in suppression decorator.",
+      message:
+        "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind, such as 'ResponsePropertyRemoved'.",
     });
     expect(diagnostics[0].target).toBe(widget);
     expect(getSuppressions(program, widget)).toEqual([]);
@@ -231,7 +232,8 @@ describe("suppression decorators", () => {
         expect.objectContaining({
           code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
           severity: "warning",
-          message: "Invalid DiffKind 'NotAKind' specified in suppression decorator.",
+          message:
+            "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind, such as 'ResponsePropertyRemoved'.",
         }),
       ]),
     );
