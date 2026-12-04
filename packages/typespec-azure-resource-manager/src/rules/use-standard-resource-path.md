@@ -1,24 +1,16 @@
-ARM resource paths must use valid resource-type/name pairs and scopes. Provider namespace components in every ARM HTTP path must start with an uppercase letter and contain only letters and digits. The final provider namespace must match the service's ARM provider namespace.
+Use standard ARM paths so clients and ARM tooling can identify the resource, its scope, and the provider that serves it. This rule reports paths with an invalid resource-path shape, tracked-resource lifecycle paths outside resource-group scope, or provider namespaces that do not match the service.
 
-Resource path checks apply to lifecycle and list operations associated with resolved ARM resources. Operations whose paths cannot be resolved into resource instances are not checked. Operations marked with REST `@action` are excluded from resource-path shape checks. Diagnostics are reported on each checked operation; operations that share a path are not deduplicated.
+Resource-path and tracked-scope checks apply only to lifecycle and list operations that resolve to an ARM resource. An operation the resolver cannot associate with a resource is not checked for path shape or tracked scope. Provider namespace checks apply to all ARM HTTP operations.
 
-After the final `providers/{namespace}` segment, lifecycle paths (including PATCH) must have an even number of segments, with literal resource-type segments alternating with name segments. List paths must have an odd number of segments and end in a literal collection type. The rule does not compare the path to the model's full parent hierarchy because an operation binding may not identify which path layer is its resource. When the final type segment matches the bound model's collection, a literal final name must be a declared singleton name; a literal at another name position is treated as an opaque segment rather than rejected based on uncertain hierarchy.
+## Resource paths
 
-Tracked-resource scope is determined from the resource model: a top-level `location` property, including an inherited property, marks the resource as tracked. Tracked-resource lifecycle operations must use resource-group scope. Lists are not subject to this tracked-scope check, but still undergo the resource type/name path validation above.
+For a single-resource operation (GET, PUT, PATCH, or DELETE), the path after the provider namespace must contain resource-type/name pairs. Resource-type segments must be literal names, not path parameters. For a collection operation, the path must end with a literal resource-type segment after its parent type/name pairs.
 
-Provider namespace checks apply to every ARM HTTP path, including operations not bound to a resource. Split a provider namespace on literal `.` characters; each component must begin with an uppercase letter and contain only letters and digits. Subsequent letters may be uppercase or lowercase. The final provider namespace must match the ARM service namespace. If the service namespace declaration has invalid casing, report that declaration once.
+The rule checks the overall path shape; it does not verify that each ancestor segment matches a declared parent model. When the final type segment matches the operation's resource model, a literal final name must be a declared singleton name. Use the ARM resource-operation helpers to generate standard paths where possible.
 
-## Impact
+### Incorrect
 
-- **Area:** API, SDK
-
-Nonstandard resource paths can make ARM requests target inconsistent resource identities or scopes, while provider namespace mismatches can make endpoints inconsistent with the declared service namespace.
-
-## ❌ Incorrect
-
-### Resource type and name pairs
-
-The path uses `{partType}` in a resource-type position. Resource-type positions must be literal:
+Here `{partType}` appears where the child resource type should be a literal segment:
 
 ```tsp
 @armProviderNamespace
@@ -47,13 +39,26 @@ interface Parts {
 }
 ```
 
-### Singleton names
+### Correct
 
-Literal names are accepted when declared by `@singleton` or a literal key property. The rule checks a literal final name only when it can associate the final type segment with the bound model; it does not infer singleton status for ancestor layers it cannot reliably identify.
+Use the resource-operation helpers to generate the resource path:
 
-### Tracked resource scope
+```tsp
+@armResourceOperations
+interface Parts {
+  read is ArmResourceRead<Part>;
+}
+```
 
-The model has a `location` property, so its lifecycle route must use resource-group scope:
+A singleton ancestor such as `main` is a name segment in `/parents/main/children/{childName}`. The rule checks path shape, not whether that ancestor matches a particular model declaration.
+
+## Tracked-resource scope
+
+A resource model with a `location` property is treated as tracked by this rule. Its single-resource lifecycle paths must be under a subscription and resource group. List paths are not checked for tracked-resource scope.
+
+### Incorrect
+
+This route is missing the resource group scope required for a tracked-resource lifecycle operation:
 
 ```tsp
 model Widget is ProxyResource<{}> {
@@ -69,37 +74,9 @@ interface Widgets {
 }
 ```
 
-### Provider namespace casing
+### Correct
 
-The provider components must start with uppercase letters and the final provider must match the declared ARM namespace:
-
-```tsp
-@armProviderNamespace("Microsoft.Contoso")
-namespace Microsoft.Contoso {
-  @route("/providers/Microsoft.contoso/widgets")
-  @post
-  op create(): void;
-}
-```
-
-## ✅ Correct
-
-### Nested resource paths
-
-Use the model's generated resource operations to produce the complete parent/child type and name pairs:
-
-```tsp
-@armResourceOperations
-interface Parts {
-  read is ArmResourceRead<Part>;
-}
-```
-
-A singleton ancestor such as `main` counts as a name segment in `/parents/main/children/{childName}`. The path-shape check does not require the ancestor hierarchy or its singleton metadata to match a particular model.
-
-### Tracked-resource scope
-
-Use resource-group scope for tracked-resource lifecycle operations. List paths are checked for resource type/name structure but are not subject to the tracked-scope requirement:
+Include the resource group in the lifecycle path:
 
 ```tsp
 model Widget is TrackedResource<{}> {
@@ -113,9 +90,24 @@ interface Widgets {
 }
 ```
 
-### Provider namespace
+## Provider namespace
 
-Start each provider component with an uppercase letter and match the final provider namespace to the service:
+Use PascalCase provider namespace components and make the last provider namespace in the path match the service's ARM provider namespace. This check also applies to ARM HTTP operations that are not resource-bound. Operations marked with REST `@action` are excluded from resource-path and tracked-scope checks, but not from provider namespace checks.
+
+### Incorrect
+
+The path uses `Microsoft.contoso`, which does not match the service namespace:
+
+```tsp
+@armProviderNamespace("Microsoft.Contoso")
+namespace Microsoft.Contoso {
+  @route("/providers/Microsoft.contoso/widgets")
+  @post
+  op create(): void;
+}
+```
+
+### Correct
 
 ```tsp
 @armProviderNamespace("Microsoft.Contoso")
@@ -128,7 +120,7 @@ namespace Microsoft.Contoso {
 
 ## Suppression
 
-Prefer correcting the path. Suppress only an existing API path that cannot change without breaking compatibility and has an approved exception. Place the directive before the affected operation:
+Correct the path when possible. Suppress only when a published route cannot change without breaking compatibility and an exception is approved. Put the directive before the affected operation:
 
 ```tsp
 #suppress "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path" "Preserved for compatibility with the approved published ARM route."
