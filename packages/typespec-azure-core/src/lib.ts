@@ -19,7 +19,7 @@ export const $lib = createTypeSpecLibrary({
     "invalid-suppression-kind": {
       severity: "warning",
       messages: {
-        default: paramMessage`Invalid DiffKind '${"kind"}' specified in suppression decorator.`,
+        default: paramMessage`Invalid 'kind' value '${"kind"}' in @breakingChangeJustification. Use a supported breaking change kind.`,
       },
     },
     "lro-status-union-non-string": {

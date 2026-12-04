@@ -40,11 +40,89 @@ export interface AzureServiceConfiguration {
 /**
  * Options for the breakingChangeJustification decorator.
  */
-export interface ApprovedBreakingChangeOptions {
+export interface BreakingChangeJustificationOptions {
   /**
-   * Optional DiffKind filter (e.g., "ResponsePropertyRemoved").
+   * Optional filter for the kind of breaking change the justification applies to.
    */
-  readonly kind?: string;
+  readonly kind?:
+    | "ApiVersionRemoved"
+    | "ApiVersionAdded"
+    | "AuthSchemeRemoved"
+    | "AuthSchemeAdded"
+    | "OAuthScopeAdded"
+    | "OAuthScopeRemoved"
+    | "OperationRemoved"
+    | "OperationAdded"
+    | "OperationRouteChanged"
+    | "RequestPathParameterAdded"
+    | "RequestPathParameterRemoved"
+    | "RequestQueryParameterAdded"
+    | "RequestQueryParameterRemoved"
+    | "RequestHeaderAdded"
+    | "RequestHeaderRemoved"
+    | "RequestParameterRenamed"
+    | "RequestParameterMadeRequired"
+    | "RequestParameterMadeOptional"
+    | "RequestParameterDefaultChanged"
+    | "RequestParameterLocationChanged"
+    | "RequestPropertyAdded"
+    | "RequestPropertyRemoved"
+    | "RequestPropertyRenamed"
+    | "RequestPropertyTypeChanged"
+    | "RequestPropertyTypeNarrowed"
+    | "RequestPropertyTypeWidened"
+    | "RequestPropertyMadeRequired"
+    | "RequestPropertyMadeOptional"
+    | "RequestPropertyDefaultChanged"
+    | "RequestTypeChanged"
+    | "RequestTypeNarrowed"
+    | "RequestTypeWidened"
+    | "RequestTypeKindChanged"
+    | "RequestEncodingChanged"
+    | "RequestConstraintStrengthened"
+    | "RequestConstraintRelaxed"
+    | "RequestContentTypeAdded"
+    | "RequestContentTypeRemoved"
+    | "ResponsePropertyAdded"
+    | "ResponsePropertyRemoved"
+    | "ResponsePropertyRenamed"
+    | "ResponsePropertyTypeChanged"
+    | "ResponsePropertyTypeNarrowed"
+    | "ResponsePropertyTypeWidened"
+    | "ResponsePropertyMadeRequired"
+    | "ResponsePropertyMadeOptional"
+    | "ResponseTypeChanged"
+    | "ResponseTypeNarrowed"
+    | "ResponseTypeWidened"
+    | "ResponseTypeKindChanged"
+    | "ResponseEncodingChanged"
+    | "ResponseConstraintStrengthened"
+    | "ResponseConstraintRelaxed"
+    | "ResponseStatusCodeAdded"
+    | "ResponseStatusCodeRemoved"
+    | "ResponseContentTypeAdded"
+    | "ResponseContentTypeRemoved"
+    | "ResponseHeaderAdded"
+    | "ResponseHeaderRemoved"
+    | "ErrorResponseAdded"
+    | "ErrorResponseRemoved"
+    | "TypeKindChanged"
+    | "EnumerationMemberAdded"
+    | "EnumerationMemberRemoved"
+    | "EnumerationOpened"
+    | "EnumerationClosed"
+    | "DiscriminatorChanged"
+    | "DefaultValueAdded"
+    | "DefaultValueRemoved"
+    | "DefaultValueChanged"
+    | "ResourcePropertyAdded"
+    | "ResourcePropertyRemoved"
+    | "ResourcePropertyRenamed"
+    | "ResourcePropertyTypeChanged"
+    | "ResourcePropertyTypeNarrowed"
+    | "ResourcePropertyTypeWidened"
+    | "ResourcePropertyMadeRequired"
+    | "ResourcePropertyMadeOptional";
   /**
    * Optional version lower bound — suppression applies when head version >= since.
    */
@@ -333,13 +411,13 @@ export type UniqueItemsDecorator = (
 ) => DecoratorValidatorCallbacks | void;
 
 /**
- * Marks a breaking change as intentionally approved for cross-version comparison.
+ * Records an in-code justification for a breaking change that has already been approved.
  *
- * When placed on a type, property, operation, or namespace, it suppresses
- * the matching breaking-change finding in the tool output.
+ * The decorator does not grant approval. When comparing different API versions,
+ * the breaking-change tool uses the justification to suppress matching findings.
  *
- * @param reason A required explanation of why the breaking change is approved.
- * @param options Optional suppression options: kind, since, and path filters.
+ * @param reason A required explanation of why the breaking change was approved.
+ * @param options Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to.
  */
 export type BreakingChangeJustificationDecorator = (
   context: DecoratorContext,
@@ -355,7 +433,7 @@ export type BreakingChangeJustificationDecorator = (
     | Interface
     | Namespace,
   reason: string,
-  options?: ApprovedBreakingChangeOptions,
+  options?: BreakingChangeJustificationOptions,
 ) => DecoratorValidatorCallbacks | void;
 
 export type AzureCoreDecorators = {

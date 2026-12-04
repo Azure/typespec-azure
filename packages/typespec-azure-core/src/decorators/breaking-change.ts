@@ -1,4 +1,5 @@
 import type { DecoratorContext, Program, Type } from "@typespec/compiler";
+import { useStateMap } from "@typespec/compiler/utils";
 import { isDiffKind, type DiffKind } from "../breaking-change-kinds.js";
 import { AzureCoreStateKeys as BreakingChangeStateKeys, reportDiagnostic } from "../lib.js";
 
@@ -20,6 +21,11 @@ export interface ResolvedSuppression {
   suppression: SuppressionMetadata;
   target: Type;
 }
+
+const [getSuppressionsForTarget, setSuppressionsForTarget] = useStateMap<
+  Type,
+  SuppressionMetadata[]
+>(BreakingChangeStateKeys.approvedBreakingChange);
 
 export function $breakingChangeJustification(
   context: DecoratorContext,
@@ -44,7 +50,6 @@ export function $breakingChangeJustification(
 
   addSuppression(
     context.program,
-    BreakingChangeStateKeys.approvedBreakingChange,
     target,
     resolvedKind,
     normalizedReason,
@@ -54,7 +59,7 @@ export function $breakingChangeJustification(
 }
 
 export function getSuppressions(program: Program, type: Type): SuppressionMetadata[] {
-  return program.stateMap(BreakingChangeStateKeys.approvedBreakingChange).get(type) ?? [];
+  return getSuppressionsForTarget(program, type) ?? [];
 }
 
 export function findSuppressions(program: Program, type: Type): ResolvedSuppression[] {
@@ -92,19 +97,17 @@ function validateDiffKind(
 
 function addSuppression(
   program: Program,
-  stateKey: symbol,
   target: Type,
   kind: DiffKind | undefined,
   reason: string,
   version?: string,
   path?: string,
 ): void {
-  const stateMap = program.stateMap(stateKey);
-  const existing: SuppressionMetadata[] = stateMap.get(target) ?? [];
+  const existing = getSuppressionsForTarget(program, target) ?? [];
   const metadata: SuppressionMetadata = { kind, reason };
   if (version !== undefined) metadata.version = version;
   if (path !== undefined) metadata.path = path;
-  stateMap.set(target, [...existing, metadata]);
+  setSuppressionsForTarget(program, target, [...existing, metadata]);
 }
 
 function* walkSuppressionTargets(type: Type): Generator<Type> {

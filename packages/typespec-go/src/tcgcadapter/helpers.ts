@@ -65,6 +65,7 @@ export function isPtrType<T extends Exclude<go.WireType, go.Ptr>>(
   switch (type.kind) {
     case "constant":
     case "etag":
+    case "externalType":
     case "literal":
     case "model":
     case "multipartContent":

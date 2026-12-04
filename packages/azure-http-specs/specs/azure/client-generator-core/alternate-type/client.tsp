@@ -59,6 +59,15 @@ using Azure.ClientGenerator.Core;
   "rust"
 );
 
+@@alternateType(
+  _Specs_.Azure.ClientGenerator.Core.AlternateType.ExternalType.Feature,
+  {
+    identity: "github.com/paulmach/go.geojson.Feature",
+    package: "github.com/paulmach/go.geojson",
+  },
+  "go"
+);
+
 // When https://github.com/microsoft/typespec/issues/9749 is fixed, the statement below is no longer needed.
 @@alternateType(
   _Specs_.Azure.ClientGenerator.Core.AlternateType.ExternalType.Geometry,

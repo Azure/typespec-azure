@@ -60,7 +60,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-core/no-rest-library-interfaces`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-rest-library-interfaces)                           | Resource interfaces from the TypeSpec.Rest.Resource library are incompatible with Azure.Core.                                                        |
 | [`@azure-tools/typespec-azure-core/no-unknown`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unknown)                                                           | Azure services must not have properties of type `unknown`.                                                                                           |
 | [`@azure-tools/typespec-azure-core/bad-record-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/bad-record-type)                                                 | Identify bad record definitions.                                                                                                                     |
-| [`@azure-tools/typespec-azure-core/documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)                                   | Require documentation over enums, models, and operations.                                                                                            |
+| [`@azure-tools/typespec-azure-core/documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)                                   | Require meaningful documentation over enums, models, and operations.                                                                                 |
 | [`@azure-tools/typespec-azure-core/key-visibility-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/key-visibility-required)                                 | Key properties need to have a Lifecycle visibility setting.                                                                                          |
 | [`@azure-tools/typespec-azure-core/response-schema-problem`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/response-schema-problem)                                 | Warn about operations having multiple non-error response schemas.                                                                                    |
 | [`@azure-tools/typespec-azure-core/rpc-operation-request-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/rpc-operation-request-body)                           | Warning for RPC body problems.                                                                                                                       |
@@ -98,28 +98,6 @@ Available ruleSets:
 - [`@previewVersion`](#@previewversion)
 - [`@uniqueItems`](#@uniqueitems)
 - [`@useFinalStateVia`](#@usefinalstatevia)
-
-#### `@breakingChangeJustification`
-
-Marks a breaking change as intentionally approved for cross-version comparison.
-
-When placed on a type, property, operation, or namespace, it suppresses
-the matching breaking-change finding in the tool output.
-
-```typespec
-@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.ApprovedBreakingChangeOptions)
-```
-
-##### Target
-
-`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
-
-##### Parameters
-
-| Name    | Type                                    | Description                                                    |
-| ------- | --------------------------------------- | -------------------------------------------------------------- |
-| reason  | `valueof string`                        | A required explanation of why the breaking change is approved. |
-| options | `valueof ApprovedBreakingChangeOptions` | Optional suppression options: kind, since, and path filters.   |
 
 #### `@azureServiceConfigurations`
 
@@ -216,6 +194,28 @@ namespace RegionalService {
   @get op read(): string;
 }
 ```
+
+#### `@breakingChangeJustification`
+
+Records an in-code justification for a breaking change that has already been approved.
+
+The decorator does not grant approval. When comparing different API versions,
+the breaking-change tool uses the justification to suppress matching findings.
+
+```typespec
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
+```
+
+##### Target
+
+`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
+
+##### Parameters
+
+| Name    | Type                                                                                | Description                                                                                            |
+| ------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| reason  | `valueof string`                                                                    | A required explanation of why the breaking change was approved.                                        |
+| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to. |
 
 #### `@finalLocation`
 

@@ -48,8 +48,8 @@ export function generateExamples(
     }
     const imports = new ImportManager(pkg);
     // the list of packages to import
-    if (client.methods.length > 0) {
-      // add standard imports for clients with methods.
+    if (client.methods.some((m) => m.examples.some((e) => !e.omittedReason))) {
+      // add standard imports for clients with examples.
       // clients that are purely hierarchical (i.e. having no APIs) won't need them.
       imports.add("context");
       imports.add("log");
@@ -76,7 +76,12 @@ export function generateExamples(
         exampleText += `// Generated from example definition: ${example.filePath}\n`;
         const exampleFuncNamePrefix =
           method.examples.length > 1 ? `_${helpers.camelCase(example.name)}` : "";
-        exampleText += `func Example${client.name}_${method.name}${exampleFuncNamePrefix}() {\n`;
+        const exampleFuncName = `Example${client.name}_${method.name}${exampleFuncNamePrefix}`;
+        if (example.omittedReason) {
+          exampleText += `// ${exampleFuncName} was omitted as ${example.omittedReason}.\n\n`;
+          continue;
+        }
+        exampleText += `func ${exampleFuncName}() {\n`;
 
         // create credential
         exampleText += `${indent.get()}cred, err := azidentity.NewDefaultAzureCredential(nil)\n`;
@@ -336,7 +341,7 @@ function getExampleValue(
           (<go.ConstantValue>example.type.literal).value,
         );
       } else if (example.type.kind === "etag") {
-        imports?.add(example.type.module);
+        imports?.addForType(example.type);
         exampleText = `${go.getTypeDeclaration(example.type, pkg)}("${escapeString(example.value)}")`;
       } else if (go.isScalar(example.type, "byte")) {
         exampleText = `io.NopCloser(bytes.NewReader([]byte("${escapeString(example.value)}")))`;
