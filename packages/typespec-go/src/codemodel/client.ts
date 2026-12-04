@@ -75,6 +75,13 @@ export interface Constructable {
 
   /** the client endpoint configuration */
   endpoint?: ClientEndpoint;
+
+  /**
+   * indicates that the clients manage setting the API version, effectively disabling
+   * the azcore API version policy. this is the case when the API version is in the path
+   * or the API versions within the client hierarchy span multiple locations.
+   */
+  clientManagedAPIVersion: boolean;
 }
 
 /** the possible types used for the client options type */
@@ -434,6 +441,7 @@ export class Constructable implements Constructable {
     this.kind = "constructable";
     this.options = options;
     this.constructors = new Array<Constructor>();
+    this.clientManagedAPIVersion = false;
   }
 }
 
