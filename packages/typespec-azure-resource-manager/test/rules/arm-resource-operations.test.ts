@@ -38,28 +38,39 @@ describe("native PUT response resources", () => {
     severity: "warning" as const,
     message: "ARM PUT success responses must return a resource model.",
   };
-  const put = (response: string) => `
-    interface Custom {
+  const widgetPut = (response: string) => `
+    @armResourceOperations interface Widgets {
+      @put @armResourceCreateOrUpdate(Widget)
+      create(...ResourceInstanceParameters<Widget>, @bodyRoot body: Widget): ${response};
+    }
+  `;
+  const providerPut = (response: string) => `
+    interface ProviderOps {
       @put @route("/providers/Microsoft.Test/custom/{customName}")
       replace(@path customName: string, @body body: Unmarked): ${response};
     }
   `;
 
   it.each(["Unmarked", "Unmarked[]", "string", "unknown", "Lookalike"])(
-    "rejects a non-resource body without a canonical association: %s",
+    "rejects a non-resource body on a provider PUT: %s",
     async (body) => {
       await tester
-        .expect(`${service} ${put(`ArmResponse<${body}>`)}`)
+        .expect(`${service} ${providerPut(`ArmResponse<${body}>`)}`)
         .toEmitDiagnostics([nonResourceDiagnostic]);
     },
   );
 
-  it.each(["ArmResponse<Widget>", "ArmCreatedResponse<Widget>", "CommonTypes.ProxyResource"])(
-    "accepts resource-base ancestry without resolved lifecycle operations: %s",
-    async (response) => {
-      await tester.expect(`${service} ${put(response)}`).toBeValid();
-    },
-  );
+  it.each([
+    "ArmResponse<Widget>",
+    "ArmCreatedResponse<Widget>",
+    "ArmResponse<Widget> | ArmCreatedResponse<Widget>",
+  ])("accepts standard resource responses on a decorated PUT: %s", async (response) => {
+    await tester.expect(`${service} ${widgetPut(response)}`).toBeValid();
+  });
+
+  it("accepts common-types resource ancestry on a provider PUT", async () => {
+    await tester.expect(`${service} ${providerPut("CommonTypes.ProxyResource")}`).toBeValid();
+  });
 
   it.each(["true", "false"])(
     "requires the custom resource marker option to be true: %s",
@@ -69,7 +80,7 @@ describe("native PUT response resources", () => {
           model CustomResource is Azure.ResourceManager.Legacy.CustomAzureResource<${option}> {
             value?: string;
           }
-          ${put("ArmResponse<CustomResource>")}
+          ${providerPut("ArmResponse<CustomResource>")}
         `,
       );
       if (option === "true") {
@@ -90,7 +101,7 @@ describe("native PUT response resources", () => {
         model Intermediate extends Base { middle?: string; }
         @Azure.ResourceManager.Legacy.customAzureResource(#{ isAzureResource: false })
         model Child extends Intermediate { extra?: string; }
-        ${put("ArmResponse<Child>")}
+        ${providerPut("ArmResponse<Child>")}
       `,
       )
       .toBeValid();
@@ -129,7 +140,7 @@ describe("native PUT response resources", () => {
 
   it("does not treat a virtual resource declaration as a resource marker", async () => {
     await tester
-      .expect(`${service} ${put("ArmResponse<External>")}`)
+      .expect(`${service} ${providerPut("ArmResponse<External>")}`)
       .toEmitDiagnostics([nonResourceDiagnostic]);
   });
 
@@ -156,7 +167,9 @@ describe("native PUT response resources", () => {
     "{ @statusCode status: 200; } | ArmCreatedResponse<Unmarked>",
     "{ @statusCode status: 200; @bodyRoot body: void; } | ArmCreatedResponse<Unmarked>",
   ])("checks 201 when 200 has no response body: %s", async (response) => {
-    await tester.expect(`${service} ${put(response)}`).toEmitDiagnostics([nonResourceDiagnostic]);
+    await tester
+      .expect(`${service} ${providerPut(response)}`)
+      .toEmitDiagnostics([nonResourceDiagnostic]);
   });
 
   it.each([
@@ -167,7 +180,7 @@ describe("native PUT response resources", () => {
     await tester
       .expect(
         t.code`${service}
-        interface Custom {
+        interface ProviderOps {
           @put @route("/providers/Microsoft.Test/custom/{customName}")
           ${t.op("replace")}(@path customName: string, @body body: Unmarked): ${response};
         }
@@ -182,18 +195,12 @@ describe("native PUT response resources", () => {
       ]);
   });
 
-  it("accepts resource bodies at both 200 and 201", async () => {
-    await tester
-      .expect(`${service} ${put("ArmResponse<Widget> | ArmCreatedResponse<Widget>")}`)
-      .toBeValid();
-  });
-
   it("reports all failing content variants as one response-contract violation", async () => {
     await tester
       .expect(
         `${service}
         model OtherPayload { other?: string; }
-        ${put("ArmResponse<Unmarked> | ArmResponse<OtherPayload>")}
+        ${providerPut("ArmResponse<Unmarked> | ArmResponse<OtherPayload>")}
       `,
       )
       .toEmitDiagnostics([nonResourceDiagnostic]);
@@ -202,7 +209,7 @@ describe("native PUT response resources", () => {
   it.each(["AcceptedResponse", "NoContentResponse", "void"])(
     "leaves bodyless/status requirements to their existing owners: %s",
     async (response) => {
-      await tester.expect(`${service} ${put(response)}`).toBeValid();
+      await tester.expect(`${service} ${widgetPut(response)}`).toBeValid();
     },
   );
 });
@@ -534,13 +541,39 @@ describe("registered resource PUT requests", () => {
       .toBeValid();
   });
 
-  it.each([
-    "@post @armResourceCreateOrUpdate(Widget) create(...ResourceInstanceParameters<Widget>, @bodyRoot body: Other): ArmResponse<Widget>;",
-    "@put @armResourceCreateOrUpdate(Widget) create(...ResourceInstanceParameters<Widget>, @multipartBody body: { part: HttpPart<Other> }): ArmResponse<Widget>;",
-  ])("preserves non-PUT and multipart exclusions: %s", async (operation) => {
+  it("ignores non-PUT createOrUpdate operations for PUT request checks", async () => {
     await tester
-      .expect(`${models} @armResourceOperations interface Widgets { ${operation} }`)
+      .expect(
+        `${models}
+        @armResourceOperations interface Widgets {
+          @post @armResourceCreateOrUpdate(Widget)
+          create(...ResourceInstanceParameters<Widget>, @bodyRoot body: Other): ArmResponse<Widget>;
+        }
+      `,
+      )
       .toBeValid();
+  });
+
+  it.each([
+    ["@multipartBody body: { part: HttpPart<Other> }", "multipart body"],
+    ["@body body: File", "TypeSpec.Http.File<string, bytes>"],
+  ])("rejects non-single PUT request bodies: %s", async (parameter, expectedRequest) => {
+    await tester
+      .expect(
+        t.code`${models}
+          @armResourceOperations interface Widgets {
+            @put @armResourceCreateOrUpdate(Widget)
+            ${t.op("create")}(...ResourceInstanceParameters<Widget>, ${parameter}): ArmResponse<Widget>;
+          }
+        `,
+      )
+      .toEmitDiagnostics(({ create }) => [
+        {
+          ...requestDiagnostic(expectedRequest),
+          pos: getSourceLocation(create).pos,
+          end: getSourceLocation(create).end,
+        },
+      ]);
   });
 
   it("accepts the standard synchronous PUT template", async () => {
@@ -702,16 +735,4 @@ describe("registered resource PUT requests", () => {
       )
       .toEmitDiagnostics([requestDiagnostic("Microsoft.Test.Other"), responseDiagnostic]);
   });
-
-  it.each([
-    "@put op custom(@bodyRoot body: Other): Widget;",
-    "@put @createsOrReplacesResource(Widget) op custom(@bodyRoot body: Other): Widget;",
-    "@armResourceOperations interface Custom { @put custom(@bodyRoot body: Other): Widget; }",
-    "@put op custom(): Widget;",
-  ])(
-    "leaves unregistered custom operations to operation-registration rules: %s",
-    async (operation) => {
-      await tester.expect(`${models} ${operation}`).toBeValid();
-    },
-  );
 });

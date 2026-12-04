@@ -46,34 +46,34 @@ export const armResourceOperationsRule = createRule({
         const resources = provider.resources ?? [];
         const responseFailures = new Set<Operation>();
         const checkedRequests = new Map<Operation, Set<Model>>();
+        const putCandidates = new Map<Operation, HttpOperation>();
         for (const resource of resources) {
           const model = resource.type;
-          if (isInternalTypeSpec(program, model)) continue;
-          for (const operation of resource.operations.lifecycle.read ?? []) {
-            checkResponse(model, operation);
+          if (!isInternalTypeSpec(program, model)) {
+            for (const operation of resource.operations.lifecycle.read ?? []) {
+              checkResponse(model, operation);
+            }
+            for (const operation of resource.operations.lifecycle.createOrUpdate ?? []) {
+              checkPutRequest(model, operation);
+              checkResponse(model, operation);
+            }
+            for (const operation of resource.operations.lifecycle.update ?? []) {
+              checkResponse(model, operation);
+            }
+            for (const operation of resource.operations.lists) {
+              checkResponse(model, operation, true);
+            }
           }
-          for (const operation of resource.operations.lifecycle.createOrUpdate ?? []) {
-            checkPutRequest(model, operation);
-            checkResponse(model, operation);
-          }
-          for (const operation of resource.operations.lifecycle.update ?? []) {
-            checkResponse(model, operation);
-          }
-          for (const operation of resource.operations.lists) {
-            checkResponse(model, operation, true);
-          }
+          collectPutCandidates(resource.operations.lifecycle.createOrUpdate ?? []);
+          // Legacy @put operations authored with @action are resolved under actions.
+          collectPutCandidates(resource.operations.actions);
         }
+        // Unassociated interface PUT operations are exposed as provider operations.
+        collectPutCandidates(provider.providerOperations ?? []);
         // Canonical comparisons run first so the same response is not diagnosed twice.
-        const checkedPuts = new Set<Operation>();
-        for (const resource of resources) {
-          for (const operations of Object.values(resource.operations.lifecycle)) {
-            checkPutResponses(operations);
-          }
-          checkPutResponses(resource.operations.lists);
-          checkPutResponses(resource.operations.actions);
-          checkPutResponses(resource.associatedOperations ?? []);
+        for (const [operation, httpOperation] of putCandidates) {
+          checkPutResponseMarker(operation, httpOperation);
         }
-        checkPutResponses(provider.providerOperations ?? []);
 
         function checkPutRequest(model: Model, { operation, httpOperation }: ArmResourceOperation) {
           if (httpOperation.verb !== "put" || isInternalTypeSpec(program, operation)) {
@@ -86,7 +86,16 @@ export const armResourceOperationsRule = createRule({
           const body = httpOperation.parameters.body;
           if (body === undefined || isVoidType(body.type)) {
             context.reportDiagnostic({ target: operation, messageId: "missingRequest" });
-          } else if (body.bodyKind === "single") {
+          } else if (body.bodyKind !== "single") {
+            context.reportDiagnostic({
+              target: operation,
+              messageId: "requestMismatch",
+              format: {
+                resource: getTypeName(model),
+                request: body.bodyKind === "multipart" ? "multipart body" : getTypeName(body.type),
+              },
+            });
+          } else {
             const request = metadata.getEffectivePayloadType(
               body.type,
               resolveRequestVisibility(program, operation, httpOperation.verb),
@@ -116,33 +125,36 @@ export const armResourceOperationsRule = createRule({
           }
         }
 
-        function checkPutResponses(operations: readonly ArmResourceOperation[]) {
+        function collectPutCandidates(operations: readonly ArmResourceOperation[]) {
           for (const { operation, httpOperation } of operations) {
-            if (
-              httpOperation.verb !== "put" ||
-              checkedPuts.has(operation) ||
-              responseFailures.has(operation) ||
-              getLocationContext(program, operation).type !== "project" ||
-              operation.namespace === undefined ||
-              getArmProviderNamespace(program, operation.namespace) === undefined
-            ) {
-              continue;
+            if (httpOperation.verb === "put" && !putCandidates.has(operation)) {
+              putCandidates.set(operation, httpOperation);
             }
-            checkedPuts.add(operation);
-            const bodies = httpOperation.responses
-              .filter(
-                (response) =>
-                  containsStatusCode(response.statusCodes, 200) ||
-                  containsStatusCode(response.statusCodes, 201),
-              )
-              .flatMap((response) =>
-                response.responses.flatMap(({ body }) =>
-                  body && !isVoidType(body.type) ? [body] : [],
-                ),
-              );
-            if (bodies.some((body) => !hasResourceMarker(program, body.type))) {
-              context.reportDiagnostic({ target: operation, messageId: "nonResourceResponse" });
-            }
+          }
+        }
+
+        function checkPutResponseMarker(operation: Operation, httpOperation: HttpOperation) {
+          if (
+            responseFailures.has(operation) ||
+            getLocationContext(program, operation).type !== "project" ||
+            operation.namespace === undefined ||
+            getArmProviderNamespace(program, operation.namespace) === undefined
+          ) {
+            return;
+          }
+          const bodies = httpOperation.responses
+            .filter(
+              (response) =>
+                containsStatusCode(response.statusCodes, 200) ||
+                containsStatusCode(response.statusCodes, 201),
+            )
+            .flatMap((response) =>
+              response.responses.flatMap(({ body }) =>
+                body && !isVoidType(body.type) ? [body] : [],
+              ),
+            );
+          if (bodies.some((body) => !hasResourceMarker(program, body.type))) {
+            context.reportDiagnostic({ target: operation, messageId: "nonResourceResponse" });
           }
         }
       },
