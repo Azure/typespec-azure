@@ -323,23 +323,63 @@ describe("csharp-use-on-suffix", () => {
     expectDiagnosticEmpty(diagnostics);
   });
 
-  it("allows AI projects to disable the On rule inherited from the C# ruleset", async () => {
+  it("checks At names for AI projects through options on the inherited C# rule", async () => {
     const diagnostics = await SimpleTesterWithService.diagnose(
       `
-      model Widget { createdAt: utcDateTime; }
+      model Widget {
+        @clientName("CreatedAt", "csharp") createdOn: utcDateTime;
+        expiresAt?: offsetDateTime | null;
+      }
       @get op read(@query startedAt: utcDateTime): Widget;
     `,
       {
         compilerOptions: {
           linterRuleSet: {
             extends: ["@azure-tools/typespec-client-generator-core/best-practices:csharp"],
-            disable: { [code]: "This .NET SDK library is under sdk/ai and uses At." },
+            enable: { [code]: { suffix: "At" } },
           },
         },
       },
     );
     expectDiagnosticEmpty(diagnostics);
   });
+
+  it("reports On and other suffixes when AI projects require At", async () => {
+    const diagnostics = await SimpleTesterWithService.diagnose(
+      `
+      model Widget { createdOn: utcDateTime; }
+      @get op read(@query startTime: utcDateTime): Widget;
+    `,
+      { compilerOptions: { linterRuleSet: { enable: { [code]: { suffix: "At" } } } } },
+    );
+    expectDiagnostics(diagnostics, [
+      {
+        code,
+        target: "createdOn",
+        message:
+          "Timestamp property or parameter 'createdOn' should end with 'At' for C#. Choose a meaningful name such as 'CreatedAt', 'UpdatedAt', 'StartedAt', or 'ExpiresAt'. Use a C#-scoped @clientName override to preserve the wire name.",
+      },
+      { code, target: "startTime" },
+    ]);
+  });
+
+  it("keeps On as the default when configured with an empty options object", async () => {
+    const diagnostics = await SimpleTesterWithService.diagnose(
+      `model Widget { createdAt: utcDateTime; } @get op read(): Widget;`,
+      { compilerOptions: { linterRuleSet: { enable: { [code]: {} } } } },
+    );
+    expectDiagnostics(diagnostics, [{ code, target: "createdAt" }]);
+  });
+
+  it.each([{ suffix: "Time" }, { suffix: true }, { sdk: "ai" }])(
+    "rejects invalid rule options %j",
+    async (options) => {
+      const diagnostics = await SimpleTesterWithService.diagnose(`@get op read(): void;`, {
+        compilerOptions: { linterRuleSet: { enable: { [code]: options } } },
+      });
+      expectDiagnostics(diagnostics, [{ code: "invalid-rule-options" }]);
+    },
+  );
 
   it("enables the rule through the C# ruleset without offering an unsafe automatic rename", async () => {
     const diagnostics = await SimpleTesterWithService.diagnose(

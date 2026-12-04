@@ -5,15 +5,29 @@ import { createSdkPackage } from "../package.js";
 
 export const csharpUseOnSuffixRule = createRule({
   name: "csharp-use-on-suffix",
-  description: "Timestamp properties and parameters should end with 'On' for C# SDKs.",
+  description:
+    "Timestamp properties and parameters should end with 'On' (or 'At' for AI libraries) for C# SDKs.",
   severity: "warning",
   async: true,
   url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-use-on-suffix",
   docs: fileRef.fromPackageRoot("src/rules/csharp-use-on-suffix.md"),
+  defaultOptions: { suffix: "On" as "On" | "At" },
+  optionSchema: {
+    type: "object",
+    properties: {
+      suffix: {
+        type: "string",
+        enum: ["On", "At"],
+        description: "The required timestamp suffix. Use At for .NET SDK libraries under sdk/ai.",
+      },
+    },
+    additionalProperties: false,
+  },
   messages: {
-    default: paramMessage`Timestamp property or parameter '${"propertyName"}' should end with 'On' for C#. Choose a meaningful name such as 'CreatedOn', 'UpdatedOn', 'StartedOn', or 'ExpiresOn'. Use a C#-scoped @clientName override to preserve the wire name.`,
+    default: paramMessage`Timestamp property or parameter '${"propertyName"}' should end with '${"suffix"}' for C#. Choose a meaningful name such as 'Created${"suffix"}', 'Updated${"suffix"}', 'Started${"suffix"}', or 'Expires${"suffix"}'. Use a C#-scoped @clientName override to preserve the wire name.`,
   },
   create(context) {
+    const { suffix } = context.options;
     const tcgcContext = createTCGCContext(context.program, "@azure-tools/typespec-csharp", {
       mutateNamespace: false,
     });
@@ -27,7 +41,7 @@ export const csharpUseOnSuffixRule = createRule({
       if (
         type.external ||
         (type.kind !== "utcDateTime" && type.kind !== "offsetDateTime") ||
-        property.name.endsWith("On")
+        property.name.endsWith(suffix)
       ) {
         return;
       }
@@ -40,7 +54,7 @@ export const csharpUseOnSuffixRule = createRule({
 
       context.reportDiagnostic({
         target,
-        format: { propertyName: property.name },
+        format: { propertyName: property.name, suffix },
       });
     }
 
