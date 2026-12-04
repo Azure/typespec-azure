@@ -1,5 +1,5 @@
+import type { OperationIdentityMap, ResolvedOperation } from "../diff/operation-identity.js";
 import type { OperationIdentity } from "../types.js";
-import type { ResolvedOperation, OperationIdentityMap } from "../diff/operation-identity.js";
 
 /**
  * Result of matching base operations to head operations.

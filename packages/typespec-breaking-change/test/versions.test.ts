@@ -1,6 +1,4 @@
 import type { Namespace } from "@typespec/compiler";
-import { unsafe_mutateSubgraphWithNamespace } from "@typespec/compiler/experimental";
-import { getVersioningMutators } from "@typespec/versioning";
 import { describe, expect, it } from "vitest";
 import { computeDiffs } from "../src/diff/diff-engine.js";
 import { analyzeProgram } from "../src/pipeline/orchestrator.js";
@@ -8,8 +6,8 @@ import {
   buildComparisonPairs,
   buildPhaseAPairs,
   buildPhaseBPairs,
-  enumerateVersions,
   createVersionedView,
+  enumerateVersions,
 } from "../src/pipeline/versions.js";
 import { Tester } from "./test-host.js";
 
@@ -176,10 +174,7 @@ describe("version projection", () => {
 describe("comparison pair construction", () => {
   describe("buildPhaseAPairs", () => {
     it("builds pairs for shared versions", () => {
-      const pairs = buildPhaseAPairs(
-        ["2024-01-01", "2025-01-01"],
-        ["2024-01-01", "2025-01-01"],
-      );
+      const pairs = buildPhaseAPairs(["2024-01-01", "2025-01-01"], ["2024-01-01", "2025-01-01"]);
       expect(pairs).toHaveLength(2);
       expect(pairs[0]).toEqual({
         baseVersion: "2024-01-01",
@@ -235,10 +230,7 @@ describe("comparison pair construction", () => {
     });
 
     it("no pair if no previous stable version exists", () => {
-      const pairs = buildPhaseBPairs(
-        ["2024-01-01-preview", "2025-01-01"],
-        ["2025-01-01"],
-      );
+      const pairs = buildPhaseBPairs(["2024-01-01-preview", "2025-01-01"], ["2025-01-01"]);
       // 2024-01-01-preview is preview, so no stable before 2025-01-01
       expect(pairs).toHaveLength(0);
     });
@@ -333,10 +325,7 @@ describe("comparison pair construction", () => {
 
   describe("buildComparisonPairs (combined)", () => {
     it("produces Phase A and Phase B for new version in head", () => {
-      const pairs = buildComparisonPairs(
-        ["2024-01-01"],
-        ["2024-01-01", "2025-01-01"],
-      );
+      const pairs = buildComparisonPairs(["2024-01-01"], ["2024-01-01", "2025-01-01"]);
 
       const phaseA = pairs.filter((p) => p.phase === "same-version");
       expect(phaseA).toHaveLength(1);

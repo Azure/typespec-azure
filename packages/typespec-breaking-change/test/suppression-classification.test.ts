@@ -515,6 +515,7 @@ describe("version scoping (A2)", () => {
     // So this is testing that the since-scoped approval doesn't leak to other pairs
     // The key test: the approval with since: "2024-01-01" only matches headVersion "2024-01-01"
     expect(suppressedV1V2.length).toBeGreaterThan(0);
+    expect(suppressedV2V3).toHaveLength(0);
   });
 
   it("unscoped approval matching a single baseline remains valid", async () => {

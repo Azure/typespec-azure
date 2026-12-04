@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { analyzeProgram } from "../src/pipeline/orchestrator.js";
-import { TesterWithSuppressions } from "./test-host.js";
 import type { Finding } from "../src/types.js";
 import { isOperationIdentity } from "../src/types.js";
+import { TesterWithSuppressions } from "./test-host.js";
 
 async function analyze(code: string): Promise<Finding[]> {
   const { program } = await TesterWithSuppressions.compile(code);
@@ -258,9 +258,7 @@ describe("suppression mechanics", () => {
       @breakingChangeJustification("approved", #{ path: "request.query.filter" })
       op listWidgets(@removed(Versions.v2) @query filter?: string): Widget[];
     `);
-    const errs = errors(findings).filter(
-      (f) => f.diff.kind === "RequestQueryParameterRemoved",
-    );
+    const errs = errors(findings).filter((f) => f.diff.kind === "RequestQueryParameterRemoved");
     expect(errs).toHaveLength(0);
   });
 
@@ -272,9 +270,7 @@ describe("suppression mechanics", () => {
       @breakingChangeJustification("approved", #{ path: "request.headers.x-custom" })
       op getWidget(@removed(Versions.v2) @header xCustom?: string): Widget;
     `);
-    const errs = errors(findings).filter(
-      (f) => f.diff.kind === "RequestHeaderRemoved",
-    );
+    const errs = errors(findings).filter((f) => f.diff.kind === "RequestHeaderRemoved");
     expect(errs).toHaveLength(0);
   });
 
@@ -432,8 +428,7 @@ describe("suppression mechanics", () => {
     // v1→v2 headVersion="2025-01-01" < since="2026-01-01" → NOT suppressed
     const v1v2 = findings.filter(
       (f) =>
-        f.diff.kind === "ResponsePropertyRemoved" &&
-        f.versionPair.headVersion === "2025-01-01",
+        f.diff.kind === "ResponsePropertyRemoved" && f.versionPair.headVersion === "2025-01-01",
     );
     expect(v1v2.length).toBeGreaterThan(0);
     expect(v1v2.every((f) => !f.suppressed)).toBe(true);
@@ -570,7 +565,8 @@ describe("suppression with versioning decorators", () => {
       @route("/widgets") @get op getWidget(): Outer;
     `);
     const typeChanged = findings.filter(
-      (f) => f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
+      (f) =>
+        f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
     );
     expect(typeChanged).toHaveLength(0);
     const suppList = suppressed(findings).filter(
@@ -591,7 +587,8 @@ describe("suppression with versioning decorators", () => {
       @route("/widgets") @get op getWidget(): Widget;
     `);
     const typeChanged = findings.filter(
-      (f) => f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
+      (f) =>
+        f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
     );
     expect(typeChanged).toHaveLength(0);
   });
@@ -612,7 +609,8 @@ describe("suppression with versioning decorators", () => {
       @route("/widgets") @get op getWidget(): Widget;
     `);
     const typeChanged = findings.filter(
-      (f) => f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
+      (f) =>
+        f.diff.kind === "ResponsePropertyTypeChanged" && f.severity === "error" && !f.suppressed,
     );
     expect(typeChanged).toHaveLength(0);
   });

@@ -1,10 +1,10 @@
 import { resolveCodeFix } from "@typespec/compiler";
-import { describe, it, expect } from "vitest";
+import { describe, expect, it } from "vitest";
+import { analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { createApproveBreakingChangeCodeFix } from "../src/suppression/codefixes.js";
 import { emitFindingDiagnostics } from "../src/suppression/diagnostics.js";
-import { analyzeProgram } from "../src/pipeline/orchestrator.js";
-import { Tester } from "./test-host.js";
 import type { Finding } from "../src/types.js";
+import { Tester } from "./test-host.js";
 
 describe("codefixes", () => {
   it("creates a codefix for a finding with origin", async () => {
@@ -42,7 +42,12 @@ describe("codefixes", () => {
     const mockFinding: Finding = {
       diff: {
         kind: "OperationAdded" as any,
-        identity: { operation: { method: "GET", path: "/test" }, component: "request", statusCode: undefined, element: "" },
+        identity: {
+          operation: { method: "GET", path: "/test" },
+          component: "request",
+          statusCode: undefined,
+          element: "",
+        },
         message: "test",
       },
       severity: "error",
@@ -352,7 +357,19 @@ describe("diagnostics", () => {
       ...result,
       findings: [
         {
-          diff: { kind: "OperationRemoved", message: "test", origin: undefined, headType: undefined, baseType: undefined, identity: { operation: { method: "GET", path: "/x" }, component: "request", statusCode: undefined, element: "" } },
+          diff: {
+            kind: "OperationRemoved",
+            message: "test",
+            origin: undefined,
+            headType: undefined,
+            baseType: undefined,
+            identity: {
+              operation: { method: "GET", path: "/x" },
+              component: "request",
+              statusCode: undefined,
+              element: "",
+            },
+          },
           severity: "error" as const,
           rule: "default",
           phase: "cross-version" as const,

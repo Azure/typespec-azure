@@ -47,32 +47,14 @@ const declaredOnlyKinds: ReadonlySet<DiffKind> = new Set([
 const derivedKinds = {
   ResourcePropertyAdded: ["RequestPropertyAdded", "ResponsePropertyAdded"],
   ResourcePropertyRemoved: ["RequestPropertyRemoved", "ResponsePropertyRemoved"],
-  ResourcePropertyTypeChanged: [
-    "RequestPropertyTypeChanged",
-    "ResponsePropertyTypeChanged",
-  ],
-  ResourcePropertyTypeNarrowed: [
-    "RequestPropertyTypeNarrowed",
-    "ResponsePropertyTypeNarrowed",
-  ],
-  ResourcePropertyTypeWidened: [
-    "RequestPropertyTypeWidened",
-    "ResponsePropertyTypeWidened",
-  ],
-  ResourcePropertyMadeRequired: [
-    "RequestPropertyMadeRequired",
-    "ResponsePropertyMadeRequired",
-  ],
-  ResourcePropertyMadeOptional: [
-    "RequestPropertyMadeOptional",
-    "ResponsePropertyMadeOptional",
-  ],
+  ResourcePropertyTypeChanged: ["RequestPropertyTypeChanged", "ResponsePropertyTypeChanged"],
+  ResourcePropertyTypeNarrowed: ["RequestPropertyTypeNarrowed", "ResponsePropertyTypeNarrowed"],
+  ResourcePropertyTypeWidened: ["RequestPropertyTypeWidened", "ResponsePropertyTypeWidened"],
+  ResourcePropertyMadeRequired: ["RequestPropertyMadeRequired", "ResponsePropertyMadeRequired"],
+  ResourcePropertyMadeOptional: ["RequestPropertyMadeOptional", "ResponsePropertyMadeOptional"],
 } as const satisfies Partial<Record<DiffKind, readonly DiffKind[]>>;
 
-const operationDiffKinds: ReadonlySet<DiffKind> = new Set([
-  "OperationRemoved",
-  "OperationAdded",
-]);
+const operationDiffKinds: ReadonlySet<DiffKind> = new Set(["OperationRemoved", "OperationAdded"]);
 
 const operationStructureDiffKinds: ReadonlySet<DiffKind> = new Set([
   "RequestPathParameterAdded",

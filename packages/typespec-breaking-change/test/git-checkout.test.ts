@@ -1,5 +1,5 @@
 import { execFile } from "child_process";
-import { mkdtemp, mkdir, rm, writeFile } from "fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
 import { promisify } from "util";
@@ -141,7 +141,9 @@ describe("git-checkout", () => {
     await writeFile(join(otherDir, "main.tsp"), "// other service\n");
     await execFileAsync("git", ["add", "."], { cwd: repoRoot });
     await execFileAsync("git", ["commit", "-m", "add other-service"], { cwd: repoRoot });
-    const sha = (await execFileAsync("git", ["rev-parse", "HEAD"], { cwd: repoRoot })).stdout.trim();
+    const sha = (
+      await execFileAsync("git", ["rev-parse", "HEAD"], { cwd: repoRoot })
+    ).stdout.trim();
 
     const { worktreePath, cleanup } = await checkoutRevision(sha, repoRoot, {
       sparsePaths: ["specification/widget"],

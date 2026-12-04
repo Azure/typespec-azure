@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-console */
 
 import { formatDiagnostic, type Program } from "@typespec/compiler";
 import { mkdir, stat, writeFile } from "fs/promises";
@@ -395,7 +396,7 @@ const isDirectInvocation =
   typeof process !== "undefined" && process.argv[1] && resolve(process.argv[1]).includes("cli");
 
 if (isDirectInvocation) {
-  main(process.argv.slice(2)).then((code) => {
+  void main(process.argv.slice(2)).then((code) => {
     process.exit(code);
   });
 }

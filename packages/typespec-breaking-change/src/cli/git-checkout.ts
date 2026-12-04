@@ -1,5 +1,5 @@
 import { execFile } from "child_process";
-import { mkdtemp, rm, stat, symlink } from "fs/promises";
+import { mkdtemp, realpath, rm, stat, symlink } from "fs/promises";
 import { tmpdir } from "os";
 import { dirname, join, relative, resolve } from "path";
 import { promisify } from "util";
@@ -143,6 +143,7 @@ export async function checkoutRevision(
     throw new Error(
       `Failed to check out revision "${commitish}" (resolved to ${sha}) as a git worktree: ` +
         `${error instanceof Error ? error.message : String(error)}`,
+      { cause: error },
     );
   }
 
@@ -178,9 +179,18 @@ export async function mapPathIntoWorktree(
   repoPath: string,
   worktreePath: string,
 ): Promise<string> {
-  const repoRoot = await getRepoRoot(repoPath);
-  const relativePath = relative(repoRoot, resolve(originalPath));
+  const repoRoot = await canonicalPath(await getRepoRoot(repoPath));
+  const relativePath = relative(repoRoot, await canonicalPath(resolve(originalPath)));
   return join(worktreePath, relativePath);
+}
+
+/**
+ * Resolve symlinks and, on Windows, 8.3 short names (e.g. `RUNNER~1`) so that
+ * paths reported by git and paths supplied by callers can be compared.
+ * Falls back to the input when the path does not exist.
+ */
+async function canonicalPath(path: string): Promise<string> {
+  return realpath(path).catch(() => path);
 }
 
 /**

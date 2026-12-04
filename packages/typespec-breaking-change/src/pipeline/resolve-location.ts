@@ -86,9 +86,12 @@ function resolvedLocation(
  * - Property is on an anonymous model
  * - Type has a synthetic/unknown location
  */
-function resolveTypeLocationWithModelFallback(
-  type: Type,
-): { location: SourceLocation; traceLevel: Extract<SourceTraceLevel, "direct" | "origin" | "parentModel"> } | undefined {
+function resolveTypeLocationWithModelFallback(type: Type):
+  | {
+      location: SourceLocation;
+      traceLevel: Extract<SourceTraceLevel, "direct" | "origin" | "parentModel">;
+    }
+  | undefined {
   // Try direct location on the type
   const typeLoc = safeGetSourceLocation(type);
   if (typeLoc && isValidSourceLocation(typeLoc)) {
@@ -236,12 +239,12 @@ export function resolveBaseSourceLocations(findings: Finding[], baseProgram?: Pr
   }
 }
 
-function resolveBaseTypeSourceLocation(
-  baseType: Type | undefined,
-): {
-  location: SourceLocation;
-  traceLevel: Extract<SourceTraceLevel, "direct" | "ancestor" | "operation">;
-} | undefined {
+function resolveBaseTypeSourceLocation(baseType: Type | undefined):
+  | {
+      location: SourceLocation;
+      traceLevel: Extract<SourceTraceLevel, "direct" | "ancestor" | "operation">;
+    }
+  | undefined {
   if (!baseType) {
     return undefined;
   }
@@ -293,9 +296,9 @@ function resolveBaseNamespaceSourceLocation(
   baseProgram?: Program,
 ): { location: SourceLocation; traceLevel: Extract<SourceTraceLevel, "namespace"> } | undefined {
   const namespace = finding.serviceNamespace
-    ? (baseProgram
-        ? findMatchingNamespace(baseProgram, finding.serviceNamespace) ?? finding.serviceNamespace
-        : finding.serviceNamespace)
+    ? baseProgram
+      ? (findMatchingNamespace(baseProgram, finding.serviceNamespace) ?? finding.serviceNamespace)
+      : finding.serviceNamespace
     : undefined;
 
   if (!namespace) {
@@ -309,7 +312,10 @@ function resolveBaseNamespaceSourceLocation(
   return undefined;
 }
 
-function findModelFromOrigin(program: Program, declarationPath: string | undefined): Model | undefined {
+function findModelFromOrigin(
+  program: Program,
+  declarationPath: string | undefined,
+): Model | undefined {
   if (!declarationPath) {
     return undefined;
   }

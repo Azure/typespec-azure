@@ -1,9 +1,16 @@
 import { mkdtemp, rm } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("CLI main module", () => {
+  // The shared Vitest config runs with `isolate: false`, so another test file
+  // may already have loaded cli.js with the real dependencies. Reset the
+  // module registry so each dynamic import picks up the `vi.doMock` stubs.
+  beforeEach(() => {
+    vi.resetModules();
+  });
+
   afterEach(() => {
     vi.restoreAllMocks();
     vi.resetModules();
@@ -194,13 +201,7 @@ describe("CLI main module", () => {
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const { main } = await import("../src/cli/cli.js");
 
-    const code = await main([
-      "spec-folder",
-      "--base",
-      "base-folder",
-      "--base-ref",
-      "origin/main",
-    ]);
+    const code = await main(["spec-folder", "--base", "base-folder", "--base-ref", "origin/main"]);
 
     expect(code).toBe(0);
     expect(checkoutRevision).not.toHaveBeenCalled();
@@ -269,7 +270,9 @@ describe("CLI main module", () => {
     process.argv = ["node", "typespec-breaking-change-cli", "head.tsp"];
 
     try {
-      const exitSpy = vi.spyOn(process, "exit").mockImplementation((() => undefined) as typeof process.exit);
+      const exitSpy = vi
+        .spyOn(process, "exit")
+        .mockImplementation((() => undefined) as typeof process.exit);
       const logSpy = vi.spyOn(console, "log").mockImplementation(() => undefined);
 
       await import("../src/cli/cli.js");

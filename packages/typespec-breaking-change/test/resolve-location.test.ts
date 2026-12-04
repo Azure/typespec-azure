@@ -783,10 +783,9 @@ describe("resolveFindingLocation", () => {
       );
       // This tests the path through resolveTypeLocationWithModelFallback
       // The compiler may return a synthetic location for mock nodes
-      const location = resolveFindingLocation(finding);
       // Either returns a synthetic location or undefined — both are acceptable
       // The important thing is this exercises the sourceProperty chain + model fallback code paths
-      expect(true).toBe(true); // Code path exercised without throwing
+      expect(() => resolveFindingLocation(finding)).not.toThrow();
     });
 
     it("exercises EnumMember fallback with mock type", () => {
@@ -815,10 +814,9 @@ describe("resolveFindingLocation", () => {
         },
         {} as any,
       );
-      const location = resolveFindingLocation(finding);
       // EnumMember fallback to parent enum exercised
       // Result depends on whether compiler can resolve location from mock
-      expect(true).toBe(true);
+      expect(() => resolveFindingLocation(finding)).not.toThrow();
     });
 
     it("exercises UnionVariant fallback with mock type", () => {
@@ -847,9 +845,8 @@ describe("resolveFindingLocation", () => {
         },
         {} as any,
       );
-      const location = resolveFindingLocation(finding);
       // UnionVariant fallback to parent union exercised
-      expect(true).toBe(true);
+      expect(() => resolveFindingLocation(finding)).not.toThrow();
     });
 
     it("exercises EnumMember without parent enum", () => {
