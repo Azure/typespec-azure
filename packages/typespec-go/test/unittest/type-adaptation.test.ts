@@ -280,6 +280,75 @@ describe("Recursive type adaptation", () => {
     ).rejects.toThrow(/cloud endpoint parameter "port" has conflicting definitions/);
   });
 
+  it("rejects a token-auth client whose audience conflicts with another client's public service configuration", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace First;
+
+        model PublicAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/public/token";
+          scopes: ["https://first.example.com/.default"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "{endpoint}",
+            parameters: typeref({ endpoint: url }),
+            authentication: typeref(PublicAuth),
+          },
+        };
+
+        @route("/read") @get op read(): void;
+
+        @service
+        @server("{endpoint}", "", { endpoint: url })
+        @useAuth(OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/token";
+          scopes: ["https://second.example.com/.default"];
+        }]>)
+        namespace Second {
+          @route("/write") @get op write(): void;
+        }
+      `),
+    ).rejects.toThrow(
+      /client SecondClient uses OAuth2 audience "https:\/\/second.example.com" which conflicts with audience "https:\/\/first.example.com"/,
+    );
+  });
+
+  it("rejects token-auth clients with conflicting audiences in the same module", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @server("{endpoint}", "", { endpoint: url })
+        @useAuth(OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/token";
+          scopes: ["https://first.example.com/.default"];
+        }]>)
+        namespace First {
+          @route("/read") @get op read(): void;
+        }
+
+        @service
+        @server("{endpoint}", "", { endpoint: url })
+        @useAuth(OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/token";
+          scopes: ["https://second.example.com/.default"];
+        }]>)
+        namespace Second {
+          @route("/write") @get op write(): void;
+        }
+      `),
+    ).rejects.toThrow(
+      /client SecondClient uses OAuth2 audience "https:\/\/second.example.com" which conflicts with audience "https:\/\/first.example.com" of client \w+/,
+    );
+  });
+
   it(
     "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, and token supplemental endpoints",
     { timeout: 240_000 },

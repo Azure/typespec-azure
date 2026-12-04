@@ -51,15 +51,7 @@ export interface Client {
   parent?: Client;
 }
 
-/** well-known azcore cloud configuration identifiers */
-export type WellKnownCloudName = "AzureChina" | "AzureGovernment" | "AzurePublic";
-
-/** target cloud configuration in zz_cloud_config.go */
-export type ServiceConfigurationTarget =
-  | { kind: "wellKnown"; cloudName: WellKnownCloudName }
-  | { kind: "custom"; exportedVarName: string };
-
-/** binds an adapted cloud endpoint template parameter to a placeholder in a specific service configuration */
+/** binds a cloud endpoint template parameter to a placeholder in a specific service configuration */
 export interface CloudEndpointParameterBinding {
   /** the merged URI parameter on the constructor or client options */
   parameter: param.URIParameter;
@@ -67,51 +59,41 @@ export interface CloudEndpointParameterBinding {
   /** the placeholder segment name in this configuration's endpoint URL (without braces) */
   uriPathSegment: string;
 
-  /** whether this placeholder is required without a default when this configuration is selected */
-  required: boolean;
-
-  /** configuration-specific default value when this configuration defines a clientDefaultValue */
-  defaultValue?: type.Literal;
+  /** the placeholder's style when this configuration is selected */
+  style: "required" | "optional" | param.ClientSideDefault;
 }
 
-/** paired endpoint and OAuth audience metadata for a named service configuration */
-export interface ServiceConfiguration {
-  /** authored configuration name (e.g. "public", "government") */
-  name: string;
+/** the template placeholder bindings a cloud-resolved endpoint uses for a specific service configuration */
+export interface CloudEndpointBindings {
+  /** the module-level service configuration these bindings apply to */
+  configuration: module.ServiceConfiguration;
 
-  /** target cloud configuration in zz_cloud_config.go */
-  target: ServiceConfigurationTarget;
-
-  /** OAuth2 resource/audience prefix (without scope suffix such as "/.default") */
-  audience: string;
-
-  /** cloud-bound endpoint URL or host template when the endpoint is provided by the cloud configuration */
-  endpoint?: string;
-
-  /** per-configuration template placeholder bindings when endpoint contains URI placeholders */
-  templateBindings?: Array<CloudEndpointParameterBinding>;
+  /** the placeholder bindings in configuration.endpoint. empty when the endpoint has no placeholders */
+  parameters: Array<CloudEndpointParameterBinding>;
 }
 
-/** contains cloud-resolved client endpoint configuration */
+/** a client endpoint that's resolved from the service configuration in options.Cloud */
 export interface CloudEndpoint {
+  kind: "cloudEndpoint";
+
   /** the client struct field parameter that stores the resolved service endpoint */
   parameter: param.URIParameter;
 
   /** ephemeral URI template parameters substituted into c.Endpoint during construction */
   parameters: Array<param.URIParameter>;
+
+  /**
+   * the placeholder bindings for each service configuration that can supply the endpoint.
+   * present only when the placeholders or their styles differ across configurations.
+   * when absent, parameters are substituted as-is regardless of the selected configuration.
+   */
+  bindings?: Array<CloudEndpointBindings>;
 }
 
-/** contains paired cloud service configurations and optional cloud-resolved endpoint metadata */
-export interface ServiceConfigurations {
-  /** paired cloud service configurations from TCGC serviceConfigurations */
-  entries: Array<ServiceConfiguration>;
-
-  /** cloud-resolved endpoint configuration when serviceConfigurations supplies endpoints */
-  cloudEndpoint?: CloudEndpoint;
-}
-
-/** contains client endpoint configuration */
+/** a client endpoint that's provided by the caller */
 export interface ClientEndpoint {
+  kind: "clientEndpoint";
+
   /** the parameter that contains the service endpoint */
   parameter: param.URIParameter;
 
@@ -133,7 +115,7 @@ export interface Constructable {
   constructors: Array<Constructor>;
 
   /** the client endpoint configuration */
-  endpoint?: ClientEndpoint;
+  endpoint?: ClientEndpoint | CloudEndpoint;
 
   /**
    * indicates that the clients manage setting the API version, effectively disabling
@@ -141,9 +123,6 @@ export interface Constructable {
    * or the API versions within the client hierarchy span multiple locations.
    */
   clientManagedAPIVersion: boolean;
-
-  /** paired cloud service configurations from TCGC serviceConfigurations */
-  serviceConfigurations?: ServiceConfigurations;
 }
 
 /** the possible types used for the client options type */
@@ -486,21 +465,21 @@ export class Client implements Client {
 
 export class ClientEndpoint implements ClientEndpoint {
   constructor(parameter: param.URIParameter) {
+    this.kind = "clientEndpoint";
     this.parameter = parameter;
   }
 }
 
 export class CloudEndpoint implements CloudEndpoint {
-  constructor(parameter: param.URIParameter, parameters: Array<param.URIParameter> = []) {
+  constructor(
+    parameter: param.URIParameter,
+    parameters: Array<param.URIParameter>,
+    bindings?: Array<CloudEndpointBindings>,
+  ) {
+    this.kind = "cloudEndpoint";
     this.parameter = parameter;
     this.parameters = parameters;
-  }
-}
-
-export class ServiceConfigurations implements ServiceConfigurations {
-  constructor(entries: Array<ServiceConfiguration>, cloudEndpoint?: CloudEndpoint) {
-    this.entries = entries;
-    this.cloudEndpoint = cloudEndpoint;
+    this.bindings = bindings;
   }
 }
 

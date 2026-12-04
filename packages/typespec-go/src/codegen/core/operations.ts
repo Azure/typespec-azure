@@ -269,8 +269,10 @@ function generateConstructors(
     const paramDocs = new Array<string>();
 
     // ctor params can also be present in the supplemental or cloud endpoint parameters
-    const serviceConfigurations = client.instance.serviceConfigurations;
-    const cloudEndpoint = serviceConfigurations?.cloudEndpoint;
+    const clientEndpoint =
+      client.instance.endpoint?.kind === "clientEndpoint" ? client.instance.endpoint : undefined;
+    const cloudEndpoint =
+      client.instance.endpoint?.kind === "cloudEndpoint" ? client.instance.endpoint : undefined;
     const consolidatedCtorParams = helpers.getConsolidatedCtorParams(
       client.instance,
       constructor,
@@ -517,67 +519,41 @@ function generateConstructors(
     };
 
     // construct the supplemental path and join it to the endpoint
-    if (client.instance.endpoint?.supplemental) {
-      const endpointParam = client.instance.endpoint.parameter;
-      if (client.instance.endpoint.supplemental.parameters.length > 0) {
+    if (clientEndpoint?.supplemental) {
+      const endpointParam = clientEndpoint.parameter;
+      if (clientEndpoint.supplemental.parameters.length > 0) {
         imports.add("strings");
-        ctorText += `${indent.get()}host := "${client.instance.endpoint.supplemental.path}"\n`;
-        for (const param of client.instance.endpoint.supplemental.parameters) {
+        ctorText += `${indent.get()}host := "${clientEndpoint.supplemental.path}"\n`;
+        for (const param of clientEndpoint.supplemental.parameters) {
           emitEndpointTemplateReplacement("host", param);
         }
         ctorText += `${indent.get()}${endpointParam.name} = runtime.JoinPaths(${endpointParam.name}, host)\n`;
       } else {
         // there are no params for the supplemental host, so just append it
-        ctorText += `${indent.get()}${endpointParam.name} = runtime.JoinPaths(${endpointParam.name}, "${client.instance.endpoint.supplemental.path}")\n`;
+        ctorText += `${indent.get()}${endpointParam.name} = runtime.JoinPaths(${endpointParam.name}, "${clientEndpoint.supplemental.path}")\n`;
       }
     } else if (cloudEndpoint) {
       const targetVar = cloudEndpoint.parameter.name;
       ctorText += `${indent.get()}${targetVar} := c.Endpoint\n`;
       if (cloudEndpoint.parameters.length > 0) {
         imports.add("strings");
-        const entries = serviceConfigurations?.entries ?? [];
-        const hasUniformBindings =
-          entries.length > 0 &&
-          entries.every((entry) => {
-            if (entry.templateBindings?.length !== cloudEndpoint.parameters.length) {
-              return false;
-            }
-            return entry.templateBindings.every((binding, idx) => {
-              const param = cloudEndpoint.parameters[idx];
-              if (
-                binding.parameter !== param ||
-                binding.uriPathSegment !== param.uriPathSegment ||
-                binding.required !== go.isRequiredParameter(param.style)
-              ) {
-                return false;
-              }
-              if (go.isClientSideDefault(param.style)) {
-                return (
-                  binding.defaultValue !== undefined &&
-                  helpers.formatLiteralValue(binding.defaultValue, true) ===
-                    helpers.formatLiteralValue(param.style.defaultValue, true)
-                );
-              }
-              return binding.defaultValue === undefined;
-            });
-          });
-
-        if (hasUniformBindings) {
+        const bindings = cloudEndpoint.bindings;
+        if (!bindings) {
           for (const param of cloudEndpoint.parameters) {
             emitEndpointTemplateReplacement(targetVar, param);
           }
         } else {
-          const endpointSet = new Set(entries.map((entry) => entry.endpoint));
-          const uniqueEndpoints = endpointSet.size === entries.length;
+          const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
+          const uniqueEndpoints = endpointSet.size === bindings.length;
           ctorText += `${indent.get()}switch${uniqueEndpoints ? " c.Endpoint" : ""} {\n`;
-          for (const entry of entries) {
+          for (const { configuration, parameters } of bindings) {
             const caseExpr = uniqueEndpoints
-              ? `"${entry.endpoint}"`
-              : `c.Endpoint == "${entry.endpoint}" && c.Audience == "${entry.audience}"`;
+              ? `"${configuration.endpoint}"`
+              : `c.Endpoint == "${configuration.endpoint}" && c.Audience == "${configuration.audience}"`;
             ctorText += `${indent.get()}case ${caseExpr}:\n`;
-            if (entry.templateBindings && entry.templateBindings.length > 0) {
+            if (parameters.length > 0) {
               indent.push();
-              for (const binding of entry.templateBindings) {
+              for (const binding of parameters) {
                 const param = binding.parameter;
                 if (go.isRequiredParameter(param.style) || go.isClientSideDefault(param.style)) {
                   ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${helpers.formatValue(param.name, param.type, imports)})\n`;
@@ -587,16 +563,16 @@ function generateConstructors(
                 const formattedOption = go.isAPIVersionParameter(param)
                   ? optionField
                   : helpers.formatValue(optionField, param.type, imports);
-                if (binding.required) {
+                if (binding.style === "required") {
                   imports.add("errors");
                   ctorText += `${indent.get()}if ${optionField} == ${helpers.zeroValue(param)} {\n`;
                   ctorText += `${indent.push().get()}return nil, errors.New("${optionField} is required for the selected cloud configuration")\n`;
                   ctorText += `${indent.pop().get()}}\n`;
                   ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
                 } else {
-                  const fallbackValue = binding.defaultValue
+                  const fallbackValue = go.isClientSideDefault(binding.style)
                     ? helpers.formatValue(
-                        helpers.formatLiteralValue(binding.defaultValue, false),
+                        helpers.formatLiteralValue(binding.style.defaultValue, false),
                         go.unwrapPtr(param.type),
                         imports,
                       )
@@ -614,8 +590,8 @@ function generateConstructors(
           ctorText += `${indent.get()}default:\n`;
           indent.push();
           const emittedDefaultSegments = new Set<string>();
-          for (const entry of entries) {
-            for (const binding of entry.templateBindings ?? []) {
+          for (const { parameters } of bindings) {
+            for (const binding of parameters) {
               const key = `${binding.parameter.name}:${binding.uriPathSegment}`;
               if (emittedDefaultSegments.has(key)) {
                 continue;

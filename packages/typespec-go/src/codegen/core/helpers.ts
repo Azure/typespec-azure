@@ -221,13 +221,16 @@ export function getConsolidatedCtorParams(
   type: go.CodeModelType,
 ): Array<go.ClientParameter> {
   const consolidatedCtorParams = new Array<go.ClientParameter>();
-  if (constructable.endpoint) {
-    consolidatedCtorParams.push(constructable.endpoint.parameter);
-    if (constructable.endpoint.supplemental) {
-      consolidatedCtorParams.push(...constructable.endpoint.supplemental.parameters);
-    }
-  } else if (constructable.serviceConfigurations?.cloudEndpoint) {
-    consolidatedCtorParams.push(...constructable.serviceConfigurations.cloudEndpoint.parameters);
+  switch (constructable.endpoint?.kind) {
+    case "clientEndpoint":
+      consolidatedCtorParams.push(constructable.endpoint.parameter);
+      if (constructable.endpoint.supplemental) {
+        consolidatedCtorParams.push(...constructable.endpoint.supplemental.parameters);
+      }
+      break;
+    case "cloudEndpoint":
+      consolidatedCtorParams.push(...constructable.endpoint.parameters);
+      break;
   }
 
   for (const param of sortClientParameters([...constructor.parameters], type)) {

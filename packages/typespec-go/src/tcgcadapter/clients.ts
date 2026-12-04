@@ -38,11 +38,22 @@ export class ClientAdapter {
   // the instantiable clients whose client hierarchy sets the API version on each request
   private readonly clientManagedAPIVersions: Set<go.Client>;
 
+  // the module-level cloud service configurations, keyed by target cloud
+  private readonly cloudConfigurations: Map<string, go.ServiceConfiguration>;
+
+  // token credential audiences of constructable clients without service configurations
+  private readonly legacyAudiences: Array<{
+    audience: string;
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>;
+  }>;
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
     this.clientManagedAPIVersions = new Set<go.Client>();
+    this.cloudConfigurations = new Map<string, go.ServiceConfiguration>();
+    this.legacyAudiences = [];
   }
 
   /**
@@ -72,6 +83,8 @@ export class ClientAdapter {
         this.ta.getPkg().paramGroups.push(this.adaptParameterGroup(paramGroup));
       }
     }
+
+    this.adaptCloudConfig();
   }
 
   private recursiveAdaptClient(
@@ -228,7 +241,7 @@ export class ClientAdapter {
           go.newClientOptions(this.ta.getPkg(), this.ta.codeModel.type, clientName),
         );
       }
-      const adaptedServiceConfigs =
+      const cloudEndpoint =
         this.ta.codeModel.type !== "azure-arm"
           ? this.adaptServiceConfigurations(sdkClient, constructable)
           : undefined;
@@ -272,8 +285,8 @@ export class ClientAdapter {
               continue;
             }
 
-            if (adaptedServiceConfigs?.usesCloudEndpoint) {
-              goClient.parameters.push(adaptedServiceConfigs.endpointFieldParam);
+            if (cloudEndpoint) {
+              goClient.parameters.push(cloudEndpoint.parameter);
               break;
             }
 
@@ -328,7 +341,9 @@ export class ClientAdapter {
                 adaptedParam.docs.summary = templateArg.summary;
                 adaptedParam.docs.description = templateArg.doc;
                 adaptedParam.isApiVersion = templateArg.isApiVersionParam;
-                constructable.endpoint?.supplemental?.parameters.push(adaptedParam);
+                if (constructable.endpoint?.kind === "clientEndpoint") {
+                  constructable.endpoint.supplemental?.parameters.push(adaptedParam);
+                }
                 if (!go.isRequiredParameter(adaptedParam.style)) {
                   if (constructable.options.kind === "clientOptions") {
                     constructable.options.parameters.push(adaptedParam);
@@ -370,17 +385,15 @@ export class ClientAdapter {
       if (constructable) {
         goClient.instance = constructable;
         constructable.clientManagedAPIVersion = clientManagedAPIVersion !== undefined;
+        if (cloudEndpoint) {
+          constructable.endpoint = cloudEndpoint;
+        }
 
-        if (adaptedServiceConfigs) {
-          constructable.serviceConfigurations = new go.ServiceConfigurations(
-            adaptedServiceConfigs.entries,
-            adaptedServiceConfigs.usesCloudEndpoint
-              ? new go.CloudEndpoint(
-                  adaptedServiceConfigs.endpointFieldParam,
-                  adaptedServiceConfigs.templateParams,
-                )
-              : undefined,
-          );
+        if (
+          this.ta.codeModel.type !== "azure-arm" &&
+          !sdkClient.clientInitialization.serviceConfigurations?.configurations.length
+        ) {
+          this.recordLegacyAudience(sdkClient, constructable);
         }
 
         // if no authentication type was specified, or the noAuth scheme was
@@ -392,7 +405,6 @@ export class ClientAdapter {
         }
 
         // propagate ctor params to all client ctors, omitting any cloud-resolved endpoint field
-        const cloudEndpoint = constructable.serviceConfigurations?.cloudEndpoint;
         const cloudEndpointField = cloudEndpoint?.parameter;
         const cloudTemplateCtorParams =
           cloudEndpoint?.parameters.filter((param) => go.isRequiredParameter(param.style)) ?? [];
@@ -459,23 +471,15 @@ export class ClientAdapter {
   }
 
   /**
-   * adapts paired TCGC serviceConfigurations for cloud configuration and endpoint resolution
+   * adapts paired TCGC serviceConfigurations for cloud configuration and endpoint resolution.
+   * the configurations are registered in the module's cloud config when constructable is defined.
+   *
+   * @returns the cloud-resolved endpoint when the configurations supply the endpoint
    */
   private adaptServiceConfigurations(
     sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
     constructable?: go.Constructable,
-  ):
-    | {
-        entries: Array<go.ServiceConfiguration>;
-        usesCloudEndpoint: false;
-      }
-    | {
-        entries: Array<go.ServiceConfiguration>;
-        usesCloudEndpoint: true;
-        endpointFieldParam: go.URIParameter;
-        templateParams: Array<go.URIParameter>;
-      }
-    | undefined {
+  ): go.CloudEndpoint | undefined {
     const catalog = sdkClient.clientInitialization.serviceConfigurations;
     if (!catalog || catalog.configurations.length === 0) {
       return undefined;
@@ -550,7 +554,6 @@ export class ClientAdapter {
       }
     }
 
-    const entries = new Array<go.ServiceConfiguration>();
     const dedupedConfigs = new Array<{
       config: tcgc.SdkServiceConfiguration;
       entry: go.ServiceConfiguration;
@@ -631,16 +634,13 @@ export class ClientAdapter {
       }
 
       const target = this.resolveServiceConfigurationTarget(config.name);
-      const targetKey =
-        target.kind === "wellKnown"
-          ? `wellKnown:${target.cloudName}`
-          : `custom:${target.exportedVarName}`;
-      const entry: go.ServiceConfiguration = {
-        name: config.name,
+      const targetKey = getServiceConfigurationTargetKey(target);
+      const entry = new go.ServiceConfiguration(
+        config.name,
         target,
-        audience: configAudience!,
-        endpoint: usesCloudEndpoint ? config.endpoint.serverUrl : undefined,
-      };
+        configAudience!,
+        usesCloudEndpoint ? config.endpoint.serverUrl : undefined,
+      );
       const existing = seenTargets.get(targetKey);
       if (existing) {
         const sameTemplateArgs =
@@ -665,26 +665,25 @@ export class ClientAdapter {
           );
         }
       } else {
-        const record = { config, entry };
+        // bindings must reference the module-level configuration shared by all clients
+        const record = {
+          config,
+          entry: constructable ? this.registerServiceConfiguration(entry, sdkClient) : entry,
+        };
         seenTargets.set(targetKey, record);
-        entries.push(entry);
         dedupedConfigs.push(record);
       }
     }
 
     if (!usesCloudEndpoint) {
-      return {
-        entries,
-        usesCloudEndpoint: false,
-      };
+      return undefined;
     }
 
     interface AdaptedTemplateArgOccurrence {
       rawArg: tcgc.SdkPathParameter;
       param: go.URIParameter;
       baseType: go.URIParameterWireType;
-      required: boolean;
-      defaultValue?: go.Literal;
+      style: go.CloudEndpointParameterBinding["style"];
     }
 
     const occurrencesByParam = new Map<string, Array<AdaptedTemplateArgOccurrence>>();
@@ -702,10 +701,11 @@ export class ClientAdapter {
           rawArg: templateArg,
           param: adapted,
           baseType: unwrapped,
-          required: go.isRequiredParameter(adapted.style),
-          defaultValue: go.isClientSideDefault(adapted.style)
-            ? adapted.style.defaultValue
-            : undefined,
+          style: go.isRequiredParameter(adapted.style)
+            ? "required"
+            : go.isClientSideDefault(adapted.style)
+              ? adapted.style
+              : "optional",
         };
         configOccurrences.push(occurrence);
         let group = occurrencesByParam.get(adapted.name);
@@ -738,17 +738,18 @@ export class ClientAdapter {
       }
 
       const presentInAllConfigs = occurrences.length === dedupedConfigs.length;
+      const firstStyle = first.style;
       let mergedStyle: go.ParameterStyle;
       let mergedType: go.URIParameterType;
-      if (presentInAllConfigs && occurrences.every((occ) => occ.required)) {
+      if (presentInAllConfigs && occurrences.every((occ) => occ.style === "required")) {
         mergedStyle = "required";
         mergedType = first.baseType;
       } else if (
         presentInAllConfigs &&
-        first.defaultValue !== undefined &&
-        occurrences.every((occ) => occ.defaultValue === first.defaultValue)
+        go.isClientSideDefault(firstStyle) &&
+        occurrences.every((occ) => areBindingStylesEqual(occ.style, firstStyle))
       ) {
-        mergedStyle = new go.ClientSideDefault(first.defaultValue);
+        mergedStyle = firstStyle;
         mergedType = first.baseType;
       } else {
         mergedStyle = "optional";
@@ -781,16 +782,28 @@ export class ClientAdapter {
       }
     }
 
-    for (const { entry, occurrences } of perConfigOccurrences) {
-      if (occurrences.length > 0) {
-        entry.templateBindings = occurrences.map((occ) => ({
-          parameter: mergedParamByName.get(occ.param.name)!,
-          uriPathSegment: occ.param.uriPathSegment,
-          required: occ.required,
-          defaultValue: occ.defaultValue,
+    // per-configuration bindings are only needed when a placeholder's segment or style varies by cloud
+    const hasUniformBindings = perConfigOccurrences.every(
+      ({ occurrences }) =>
+        occurrences.length === templateParams.length &&
+        occurrences.every((occ) => {
+          const merged = mergedParamByName.get(occ.param.name)!;
+          return (
+            occ.param.uriPathSegment === merged.uriPathSegment &&
+            areBindingStylesEqual(occ.style, merged.style)
+          );
+        }),
+    );
+    const bindings = hasUniformBindings
+      ? undefined
+      : perConfigOccurrences.map(({ entry, occurrences }): go.CloudEndpointBindings => ({
+          configuration: entry,
+          parameters: occurrences.map((occ) => ({
+            parameter: mergedParamByName.get(occ.param.name)!,
+            uriPathSegment: occ.param.uriPathSegment,
+            style: occ.style,
+          })),
         }));
-      }
-    }
 
     const reservedNames = new Set<string>([
       "internal",
@@ -859,12 +872,99 @@ export class ClientAdapter {
       "client",
     );
 
-    return {
-      entries,
-      usesCloudEndpoint: true,
-      endpointFieldParam,
-      templateParams,
-    };
+    return new go.CloudEndpoint(endpointFieldParam, templateParams, bindings);
+  }
+
+  /**
+   * registers a client's service configuration in the module-level cloud config.
+   * clients that target the same cloud must agree on its audience and endpoint.
+   *
+   * @returns the module-level configuration shared by all clients targeting the same cloud
+   */
+  private registerServiceConfiguration(
+    entry: go.ServiceConfiguration,
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): go.ServiceConfiguration {
+    const targetKey = getServiceConfigurationTargetKey(entry.target);
+    const existing = this.cloudConfigurations.get(targetKey);
+    if (!existing) {
+      this.cloudConfigurations.set(targetKey, entry);
+      return entry;
+    }
+    if (existing.audience !== entry.audience || existing.endpoint !== entry.endpoint) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `client ${sdkClient.name} defines service configuration "${entry.name}" which conflicts with the "${existing.name}" service configuration of another client targeting the same cloud`,
+        sdkClient.__raw.type,
+      );
+    }
+    return existing;
+  }
+
+  /**
+   * records the token credential audience of a constructable client that
+   * doesn't use service configurations so it can be registered for cloud.AzurePublic.
+   */
+  private recordLegacyAudience(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    constructable: go.Constructable,
+  ): void {
+    for (const constructor of constructable.constructors) {
+      for (const param of constructor.parameters) {
+        if (param.kind === "credentialParam" && param.type.kind === "tokenCredential") {
+          // we assume a single scope. this is enforced in createTokenCredentialCtor
+          const scope = param.type.scopes[0];
+          this.legacyAudiences.push({
+            audience: scope.substring(0, scope.lastIndexOf("/")),
+            sdkClient,
+          });
+          return;
+        }
+      }
+    }
+  }
+
+  /** builds the module-level cloud config from all registered service configurations and legacy audiences */
+  private adaptCloudConfig(): void {
+    const root = this.ta.codeModel.root;
+    if (root.kind !== "module") {
+      return;
+    }
+
+    const configurations = [...this.cloudConfigurations.values()];
+    let publicConfig = this.cloudConfigurations.get(
+      getServiceConfigurationTargetKey({ kind: "wellKnown", cloudName: "AzurePublic" }),
+    );
+    let publicSource = publicConfig ? `the "${publicConfig.name}" service configuration` : "";
+    for (const legacy of this.legacyAudiences) {
+      if (!publicConfig) {
+        publicConfig = new go.ServiceConfiguration(
+          "public",
+          { kind: "wellKnown", cloudName: "AzurePublic" },
+          legacy.audience,
+        );
+        publicSource = `client ${legacy.sdkClient.name}`;
+        configurations.push(publicConfig);
+      } else if (legacy.audience !== publicConfig.audience) {
+        // all clients read the same cloud.AzurePublic entry so the audiences must agree
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `client ${legacy.sdkClient.name} uses OAuth2 audience "${legacy.audience}" which conflicts with audience "${publicConfig.audience}" of ${publicSource}`,
+          legacy.sdkClient.__raw.type,
+        );
+      }
+    }
+
+    if (configurations.length === 0) {
+      return;
+    }
+
+    let serviceName = root.identity;
+    const azureSdkPrefix = "github.com/Azure/azure-sdk-for-go/sdk/";
+    if (serviceName.startsWith(azureSdkPrefix)) {
+      serviceName = serviceName.substring(azureSdkPrefix.length);
+    }
+    root.cloudConfig = new go.CloudConfig(serviceName, configurations);
   }
 
   private resolveServiceConfigurationTarget(name: string): go.ServiceConfigurationTarget {
@@ -3485,6 +3585,25 @@ function isHttpStatusCodeRange(
   statusCode: HttpStatusCodeRange | number,
 ): statusCode is HttpStatusCodeRange {
   return (<HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+/** returns a key that uniquely identifies the target cloud configuration */
+function getServiceConfigurationTargetKey(target: go.ServiceConfigurationTarget): string {
+  return target.kind === "wellKnown"
+    ? `wellKnown:${target.cloudName}`
+    : `custom:${target.exportedVarName}`;
+}
+
+/** returns true if a placeholder's style in a configuration matches the specified parameter style */
+function areBindingStylesEqual(
+  bindingStyle: go.CloudEndpointParameterBinding["style"],
+  style: go.ParameterStyle,
+): boolean {
+  if (go.isClientSideDefault(bindingStyle) && go.isClientSideDefault(style)) {
+    // literals are cached by value, so identical defaults share the same instance
+    return bindingStyle.defaultValue === style.defaultValue;
+  }
+  return bindingStyle === style;
 }
 
 /**
