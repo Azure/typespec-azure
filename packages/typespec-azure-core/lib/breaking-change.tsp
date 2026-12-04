@@ -2,12 +2,95 @@ using TypeSpec.Reflection;
 
 namespace Azure.Core;
 
+/** Supported kinds of breaking changes that can be justified by the decorator. */
+union BreakingChangeKind {
+
+    | "ApiVersionRemoved"
+    | "ApiVersionAdded"
+    | "AuthSchemeRemoved"
+    | "AuthSchemeAdded"
+    | "OAuthScopeAdded"
+    | "OAuthScopeRemoved"
+    | "OperationRemoved"
+    | "OperationAdded"
+    | "OperationRouteChanged"
+    | "RequestPathParameterAdded"
+    | "RequestPathParameterRemoved"
+    | "RequestQueryParameterAdded"
+    | "RequestQueryParameterRemoved"
+    | "RequestHeaderAdded"
+    | "RequestHeaderRemoved"
+    | "RequestParameterRenamed"
+    | "RequestParameterMadeRequired"
+    | "RequestParameterMadeOptional"
+    | "RequestParameterDefaultChanged"
+    | "RequestParameterLocationChanged"
+    | "RequestPropertyAdded"
+    | "RequestPropertyRemoved"
+    | "RequestPropertyRenamed"
+    | "RequestPropertyTypeChanged"
+    | "RequestPropertyTypeNarrowed"
+    | "RequestPropertyTypeWidened"
+    | "RequestPropertyMadeRequired"
+    | "RequestPropertyMadeOptional"
+    | "RequestPropertyDefaultChanged"
+    | "RequestTypeChanged"
+    | "RequestTypeNarrowed"
+    | "RequestTypeWidened"
+    | "RequestTypeKindChanged"
+    | "RequestEncodingChanged"
+    | "RequestConstraintStrengthened"
+    | "RequestConstraintRelaxed"
+    | "RequestContentTypeAdded"
+    | "RequestContentTypeRemoved"
+    | "ResponsePropertyAdded"
+    | "ResponsePropertyRemoved"
+    | "ResponsePropertyRenamed"
+    | "ResponsePropertyTypeChanged"
+    | "ResponsePropertyTypeNarrowed"
+    | "ResponsePropertyTypeWidened"
+    | "ResponsePropertyMadeRequired"
+    | "ResponsePropertyMadeOptional"
+    | "ResponseTypeChanged"
+    | "ResponseTypeNarrowed"
+    | "ResponseTypeWidened"
+    | "ResponseTypeKindChanged"
+    | "ResponseEncodingChanged"
+    | "ResponseConstraintStrengthened"
+    | "ResponseConstraintRelaxed"
+    | "ResponseStatusCodeAdded"
+    | "ResponseStatusCodeRemoved"
+    | "ResponseContentTypeAdded"
+    | "ResponseContentTypeRemoved"
+    | "ResponseHeaderAdded"
+    | "ResponseHeaderRemoved"
+    | "ErrorResponseAdded"
+    | "ErrorResponseRemoved"
+    | "TypeKindChanged"
+    | "EnumerationMemberAdded"
+    | "EnumerationMemberRemoved"
+    | "EnumerationOpened"
+    | "EnumerationClosed"
+    | "DiscriminatorChanged"
+    | "DefaultValueAdded"
+    | "DefaultValueRemoved"
+    | "DefaultValueChanged"
+    | "ResourcePropertyAdded"
+    | "ResourcePropertyRemoved"
+    | "ResourcePropertyRenamed"
+    | "ResourcePropertyTypeChanged"
+    | "ResourcePropertyTypeNarrowed"
+    | "ResourcePropertyTypeWidened"
+    | "ResourcePropertyMadeRequired"
+    | "ResourcePropertyMadeOptional",
+}
+
 /**
  * Options for the breakingChangeJustification decorator.
  */
 model BreakingChangeJustificationOptions {
-  /** Optional DiffKind filter (e.g., "ResponsePropertyRemoved"). */
-  kind?: string;
+  /** Optional filter for the kind of breaking change the justification applies to. */
+  kind?: BreakingChangeKind;
 
   /** Optional version lower bound — suppression applies when head version >= since. */
   since?: string;

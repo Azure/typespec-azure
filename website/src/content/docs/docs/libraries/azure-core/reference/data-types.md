@@ -113,11 +113,11 @@ model Azure.Core.BreakingChangeJustificationOptions
 
 #### Properties
 
-| Name   | Type     | Description                                                                                                                                                                                                                                                                          |
-| ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| kind?  | `string` | Optional DiffKind filter (e.g., "ResponsePropertyRemoved").                                                                                                                                                                                                                          |
-| since? | `string` | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
-| path?  | `string` | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
+| Name   | Type                                                                  | Description                                                                                                                                                                                                                                                                          |
+| ------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| kind?  | [`BreakingChangeKind`](./data-types.md#Azure.Core.BreakingChangeKind) | Optional filter for the kind of breaking change the justification applies to.                                                                                                                                                                                                        |
+| since? | `string`                                                              | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
+| path?  | `string`                                                              | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
 
 ### `ClientRequestIdHeader` {#Azure.Core.ClientRequestIdHeader}
 
@@ -512,6 +512,14 @@ The deployment scopes in which an Azure Resource Manager resource identifier may
 
 ```typespec
 union Azure.Core.ArmResourceDeploymentScope
+```
+
+### `BreakingChangeKind` {#Azure.Core.BreakingChangeKind}
+
+Supported kinds of breaking changes that can be justified by the decorator.
+
+```typespec
+union Azure.Core.BreakingChangeKind
 ```
 
 ### `PollingOptionKind` {#Azure.Core.PollingOptionKind}
