@@ -14,6 +14,24 @@ import type {
 } from "@typespec/compiler";
 
 /**
+ * Named Azure service deployment configurations for standard Azure clouds.
+ */
+export interface AzureServiceConfigurations {
+  /**
+   * Azure Public Cloud configuration.
+   */
+  readonly public: AzureServiceConfiguration;
+  /**
+   * Azure Government cloud configuration.
+   */
+  readonly government?: AzureServiceConfiguration;
+  /**
+   * Azure China cloud configuration.
+   */
+  readonly china?: AzureServiceConfiguration;
+}
+
+/**
  * A deployment's HTTP endpoint and OAuth authentication requirements.
  */
 export interface AzureServiceConfiguration {
@@ -104,7 +122,7 @@ export type PollingLocationDecorator = (
  *   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
  * >;
  *
- * const Configurations: Record<AzureServiceConfiguration> = #{
+ * const Configurations: AzureServiceConfigurations = #{
  *   public: #{
  *     endpoint: "https://api.loganalytics.io",
  *     authentication: typeref(PublicAuth),
@@ -134,7 +152,7 @@ export type PollingLocationDecorator = (
  *
  * model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
  *
- * const Configurations: Record<AzureServiceConfiguration> = #{
+ * const Configurations: AzureServiceConfigurations = #{
  *   public: #{
  *     endpoint: "https://{account}.{region}.example.com",
  *     authentication: typeref(ServiceAuth),
@@ -159,7 +177,7 @@ export type PollingLocationDecorator = (
 export type AzureServiceConfigurationsDecorator = (
   context: DecoratorContext,
   target: Namespace,
-  configurations: Record<string, AzureServiceConfiguration>,
+  configurations: AzureServiceConfigurations | Record<string, AzureServiceConfiguration>,
 ) => DecoratorValidatorCallbacks | void;
 
 /**

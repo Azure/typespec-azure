@@ -29,7 +29,7 @@ features:
 ```
 
 ```typespec
-@Azure.Core.azureServiceConfigurations(configurations: valueof Record<Azure.Core.AzureServiceConfiguration>)
+@Azure.Core.azureServiceConfigurations(configurations: valueof Azure.Core.AzureServiceConfigurations | Record<Azure.Core.AzureServiceConfiguration>)
 ```
 
 #### Target
@@ -39,9 +39,9 @@ The namespace using these configurations.
 
 #### Parameters
 
-| Name           | Type                                                   | Description                                    |
-| -------------- | ------------------------------------------------------ | ---------------------------------------------- |
-| configurations | `valueof Record<Azure.Core.AzureServiceConfiguration>` | The named endpoint and authentication records. |
+| Name           | Type                                                                                            | Description                                    |
+| -------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| configurations | `valueof Azure.Core.AzureServiceConfigurations \| Record<Azure.Core.AzureServiceConfiguration>` | The named endpoint and authentication records. |
 
 #### Examples
 
@@ -57,7 +57,7 @@ model GovernmentAuth is AadOauth2Auth<
   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
 >;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   public: #{ endpoint: "https://api.loganalytics.io", authentication: typeref(PublicAuth) },
   government: #{ endpoint: "https://api.loganalytics.us", authentication: typeref(GovernmentAuth) },
 };
@@ -82,7 +82,7 @@ using Azure.Core;
 
 model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   public: #{
     endpoint: "https://{account}.{region}.example.com",
     authentication: typeref(ServiceAuth),
