@@ -69,7 +69,7 @@ describe("suppression decorators", () => {
       code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
       severity: "warning",
       message:
-        "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind, such as 'ResponsePropertyRemoved'.",
+        "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind.",
     });
     expect(diagnostics[0].target).toBe(widget);
     expect(getSuppressions(program, widget)).toEqual([]);
@@ -233,7 +233,7 @@ describe("suppression decorators", () => {
           code: "@azure-tools/typespec-azure-core/invalid-suppression-kind",
           severity: "warning",
           message:
-            "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind, such as 'ResponsePropertyRemoved'.",
+            "Invalid 'kind' value 'NotAKind' in @breakingChangeJustification. Use a supported breaking change kind.",
         }),
       ]),
     );
