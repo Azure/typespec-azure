@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- uses TCGC APIs marked deprecated (correspondingMethodParams). */
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
-import { type ModelProperty, NoTarget } from "@typespec/compiler";
+import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
 import * as go from "../codemodel/index.js";
 import {
@@ -35,10 +35,14 @@ export class ClientAdapter {
   // to avoid duplicates when the same parameter group is used in multiple methods
   private readonly parameterGroups: Map<string, go.ParameterGroup>;
 
+  // the instantiable clients whose client hierarchy sets the API version on each request
+  private readonly clientManagedAPIVersions: Set<go.Client>;
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
+    this.clientManagedAPIVersions = new Set<go.Client>();
   }
 
   /**
@@ -182,7 +186,11 @@ export class ClientAdapter {
         case "noAuth":
           return AuthTypes.NoAuth;
         case "oauth2": {
-          constructable.constructors.push(this.createTokenCredentialCtor(goClient, cred));
+          const ctor = this.createTokenCredentialCtor(goClient, cred);
+          // OAuth2 variants share a TokenCredential constructor; cloud options select the audience.
+          if (!constructable.constructors.some((existing) => existing.name === ctor.name)) {
+            constructable.constructors.push(ctor);
+          }
           return AuthTypes.WithAuth;
         }
         default:
@@ -333,18 +341,25 @@ export class ClientAdapter {
             // these get propagated to sdkMethod.operation.parameters thus they
             // will be adapted in adaptMethodParameters()
 
-            // for path-based API version params, we need to emit the field on the client
-            // and handle it like a regular client parameter.
-            //
-            // for header/query API version params, we need to emit the correct values
-            // for the APIVersionOptions{} struct so the policy can work. in this case,
-            // no field should be emitted on the client.
+            // when the azcore API version policy is used, header/query API version
+            // params are emitted inline as literals and no field is emitted on the client.
+            // otherwise, the client hierarchy has an API version field. see
+            // getClientManagedAPIVersionParam() for when this is the case.
             continue;
         }
       }
 
+      // when the clients manage the API version, all clients in the hierarchy
+      // share a single API version field that's initialized by the constructor.
+      const clientManagedAPIVersion = this.getClientManagedAPIVersionParam(sdkClient);
+      if (clientManagedAPIVersion) {
+        this.clientManagedAPIVersions.add(goClient);
+        goClient.parameters.push(this.adaptAPIVersionParameter(goClient, clientManagedAPIVersion));
+      }
+
       if (constructable) {
         goClient.instance = constructable;
+        constructable.clientManagedAPIVersion = clientManagedAPIVersion !== undefined;
 
         // if no authentication type was specified, or the noAuth scheme was
         // explicitly specified, then include the WithNoCredential constructor
@@ -371,6 +386,13 @@ export class ClientAdapter {
       // client method params from being shared across clients
       // as not all client method params might be uniform.
       goClient.parameters = new Array<go.ClientParameter>(...parent.parameters);
+      if (
+        this.isClientManagedAPIVersion(parent) &&
+        collectAPIVersionParams(sdkClient).length === 0
+      ) {
+        // no operations in this client hierarchy use the API version
+        goClient.parameters = goClient.parameters.filter((p) => !go.isAPIVersionParameter(p));
+      }
     } else {
       throw new AdapterError(
         "InternalError",
@@ -496,6 +518,7 @@ export class ClientAdapter {
    * @returns the adapted URI parameter
    */
   private adaptURIParam(sdkParam: tcgc.SdkPathParameter, forceRequired: boolean): go.URIParameter {
+    rejectExternalType(sdkParam.type, `endpoint parameter ${sdkParam.name}`, sdkParam.__raw?.node);
     const paramType = sdkParam.isApiVersionParam
       ? this.ta.getStringType()
       : this.ta.getWireType(sdkParam.type, true, false);
@@ -570,12 +593,22 @@ export class ClientAdapter {
         goMethod.finalStateVia = <go.FinalStateVia>lroOptions["finalState"];
       }
       if (sdkMethod.lroMetadata.finalResponse?.resultSegments) {
-        // 'resultSegments' is designed for future extensibility, currently only has one segment
-        goMethod.operationLocationResultPath = sdkMethod.lroMetadata.finalResponse.resultSegments
-          .map((segment) => {
-            return segment.serializationOptions.json?.name;
-          })
-          .join(".");
+        const resultPath = sdkMethod.lroMetadata.finalResponse.resultSegments.map((segment) => {
+          return segment.serializationOptions.json?.name ?? segment.name;
+        });
+        const finalStep = sdkMethod.lroMetadata.finalStep;
+        // azcore's OperationLocationResultPath does not apply when the LRO fetches a separate final response
+        const usesFinalResponse =
+          finalStep?.kind === "finalOperationLink" ||
+          finalStep?.kind === "finalOperationReference" ||
+          sdkMethod.lroMetadata.finalStateVia === "original-uri" ||
+          sdkMethod.lroMetadata.finalStateVia === "location";
+        if (usesFinalResponse) {
+          goMethod.finalResponseResultPath = resultPath;
+        } else {
+          // 'resultSegments' is designed for future extensibility, currently only has one segment
+          goMethod.operationLocationResultPath = resultPath.join(".");
+        }
       }
     };
 
@@ -1423,74 +1456,14 @@ export class ClientAdapter {
       | tcgc.SdkQueryParameter,
   ): go.MethodParameter {
     if (opParam.isApiVersionParam) {
-      // we emit the api version param inline as a literal, never as a param.
-      // the ClientOptions.APIVersion setting is used to change the version.
-      let paramType: go.Literal | go.String;
-      let paramStyle: go.ParameterStyle;
-      if (opParam.clientDefaultValue) {
-        const client = method.receiver.type;
-        // check if we already have a ConstantDef for this API version.
-        let versionConst = client.apiVersions.find(
-          (e) => e.literal.literal === opParam.clientDefaultValue,
+      if (opParam.kind !== "header" && opParam.kind !== "path" && opParam.kind !== "query") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unsupported API version param kind ${opParam.kind}`,
+          opParam.__raw?.node,
         );
-        if (!versionConst) {
-          const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
-          versionConst = new go.ConstantDef(
-            `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
-            literalValue,
-          );
-          client.apiVersions.push(versionConst);
-        }
-        paramType = new go.Literal(versionConst, versionConst.name);
-        paramStyle = "literal";
-      } else {
-        paramType = this.ta.getStringType();
-        paramStyle = opParam.optional ? "optional" : "required";
       }
-
-      const paramLoc = opParam.onClient ? "client" : "method";
-      let apiVersionParam:
-        go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
-      switch (opParam.kind) {
-        case "header":
-          apiVersionParam = new go.HeaderScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        case "path":
-          apiVersionParam = new go.PathScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramType.kind === "literal" ? new go.ClientSideDefault(paramType) : paramStyle,
-            paramLoc,
-            "simple",
-          );
-          break;
-        case "query":
-          apiVersionParam = new go.QueryScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        default:
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `unsupported API version param kind ${opParam.kind}`,
-            opParam.__raw?.node,
-          );
-      }
-      apiVersionParam.isApiVersion = true;
-      return apiVersionParam;
+      return this.adaptAPIVersionParameter(method.receiver.type, opParam);
     }
 
     let location: go.ParameterLocation = "method";
@@ -1534,6 +1507,13 @@ export class ClientAdapter {
     }
 
     const methodParam = opParam.correspondingMethodParams[0];
+    if (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query") {
+      rejectExternalType(
+        methodParam.type,
+        `${opParam.kind} parameter ${methodParam.name}`,
+        opParam.__raw?.node,
+      );
+    }
 
     let paramStyle = this.adaptParameterStyle(methodParam);
     if (opParam.kind === "body") {
@@ -1782,6 +1762,134 @@ export class ClientAdapter {
   }
 
   /**
+   * adapts an API version parameter. the ClientOptions.APIVersion setting is used to change the version.
+   * when the azcore API version policy is used, the API version is emitted inline as a literal.
+   * otherwise, it's a client field that's initialized by the constructor.
+   *
+   * @param client the client to which the parameter belongs
+   * @param opParam the API version parameter to adapt
+   * @returns the adapted Go API version parameter
+   */
+  private adaptAPIVersionParameter(
+    client: go.Client,
+    opParam: tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter,
+  ): go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter {
+    let versionConst: go.ConstantDef | undefined;
+    if (opParam.clientDefaultValue) {
+      // check if we already have a ConstantDef for this API version.
+      versionConst = client.apiVersions.find(
+        (e) => e.literal.literal === opParam.clientDefaultValue,
+      );
+      if (!versionConst) {
+        const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
+        versionConst = new go.ConstantDef(
+          `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
+          literalValue,
+        );
+        client.apiVersions.push(versionConst);
+      }
+    }
+
+    let paramType: go.Literal | go.String;
+    let paramStyle: go.ParameterStyle;
+    if (opParam.onClient && this.isClientManagedAPIVersion(client)) {
+      paramType = this.ta.getStringType();
+      paramStyle = versionConst
+        ? new go.ClientSideDefault(new go.Literal(versionConst, versionConst.name))
+        : opParam.optional
+          ? "optional"
+          : "required";
+    } else if (versionConst) {
+      paramType = new go.Literal(versionConst, versionConst.name);
+      paramStyle = opParam.kind === "path" ? new go.ClientSideDefault(paramType) : "literal";
+    } else {
+      paramType = this.ta.getStringType();
+      paramStyle = opParam.optional ? "optional" : "required";
+    }
+
+    const paramLoc = opParam.onClient ? "client" : "method";
+    let apiVersionParam:
+      go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
+    switch (opParam.kind) {
+      case "header":
+        apiVersionParam = new go.HeaderScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+      case "path":
+        apiVersionParam = new go.PathScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+          "simple",
+        );
+        break;
+      case "query":
+        apiVersionParam = new go.QueryScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+    }
+    apiVersionParam.isApiVersion = true;
+    return apiVersionParam;
+  }
+
+  /**
+   * returns true if the client, or any of its parents, sets the API version on each request
+   *
+   * @param client the client to inspect
+   * @returns true if the API version is managed by the client hierarchy
+   */
+  private isClientManagedAPIVersion(client: go.Client): boolean {
+    for (let cur: go.Client | undefined = client; cur; cur = cur.parent) {
+      if (this.clientManagedAPIVersions.has(cur)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * determines if the clients in the hierarchy must set the API version on each request
+   * instead of using the azcore API version policy. this is the case when the API version
+   * is in the path, or when the API versions span multiple query/header params.
+   *
+   * @param sdkClient the instantiable client whose hierarchy to inspect
+   * @returns the first API version param in the hierarchy, or undefined if the policy can be used
+   */
+  private getClientManagedAPIVersionParam(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter | undefined {
+    if (this.ta.codeModel.type === "azure-arm") {
+      // ARM clients always use the policy as arm.NewClient doesn't expose its configuration
+      return undefined;
+    }
+
+    const apiVersionParams = collectAPIVersionParams(sdkClient);
+    const locations = new Set(apiVersionParams.map((p) => `${p.kind}-${p.serializedName}`));
+    // the policy can only set the API version in a single query/header param.
+    // NOTE: operations without an API version intentionally don't disable the policy.
+    // the policy applies a ClientOptions.APIVersion override to all requests, including
+    // next link pages, so disabling it would stop overriding the API version on those.
+    if (apiVersionParams.some((p) => p.kind === "path") || locations.size > 1) {
+      return apiVersionParams[0];
+    }
+    return undefined;
+  }
+
+  /**
    * adapts a multipart form body parameter from its tcgc representation.
    * for generated wrapper types (isGeneratedName), unwraps to the inner property.
    * for file parts with a fixed content type (e.g. HttpPart<File<"image/png">>),
@@ -1927,6 +2035,12 @@ export class ClientAdapter {
             continue;
           }
 
+          rejectExternalType(
+            httpHeader.type,
+            `response header ${httpHeader.serializedName}`,
+            httpHeader.__raw?.node,
+          );
+
           const type = this.ta.getWireType(httpHeader.type, httpHeader.type.kind !== "dict", false);
           let headerResp: go.HeaderScalarResponse | go.HeaderMapResponse;
           if (type.kind === "map") {
@@ -2032,10 +2146,15 @@ export class ClientAdapter {
       };
     }
 
-    if (sdkResponseType.kind === "nullable") {
-      // unwrap the nullable type, this will only happen for operations with two responses and one of them does not have a body
+    if (sdkResponseType.kind === "nullable" && !sdkResponseType.external) {
+      // unwrap the nullable type, this will only happen for operations whose response body is T | null.
+      // a nullable with an external alternate type is handled as an external type below.
       sdkResponseType = sdkResponseType.type;
     }
+
+    // the response body is optional when some success responses have no body (e.g. a 200 with a body or a 204 without one).
+    // this is only meaningful for models as all other response types are already nil-able in the response envelope.
+    const isOptionalBody = sdkMethod.kind === "basic" && sdkMethod.response.optional === true;
 
     // for paged methods, tcgc models the method response type as an Array<T>.
     // however, we want the synthesized paged response envelope as that's what Go returns.
@@ -2076,7 +2195,7 @@ export class ClientAdapter {
     ) {
       // bytes type with bytes encoding, or a TypeSpec.Http.File type, indicates a streaming binary response
       contentType = "binary";
-    } else if (sdkResponseType.kind === "union") {
+    } else if (sdkResponseType.kind === "union" && !sdkResponseType.external) {
       // this is a multi-response operation, we assume the content-type to be JSON
       contentType = "JSON";
     } else {
@@ -2111,6 +2230,27 @@ export class ClientAdapter {
         respEnv: respEnv,
         respHeaders: pageableRespHeadersMap,
       };
+    } else if (sdkResponseType.external) {
+      if (contentType !== "JSON" && contentType !== "XML") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unexpected content type ${contentType} for external type ${sdkResponseType.external.identity}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      // external types are returned in a named field as embedding them would
+      // promote their methods (e.g. MarshalJSON) onto the response envelope.
+      const externalType = this.ta.getExternalType(
+        sdkResponseType.external,
+        sdkResponseType.__raw?.node,
+      );
+      respEnv.result = new go.MonomorphicResult(
+        externalType.name,
+        contentType,
+        this.ta.getPtrType(externalType),
+      );
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "model") {
       let modelType: go.Model | go.PolymorphicModel | undefined;
       const modelName = helpers.getEffectiveName(sdkResponseType).toUpperCase();
@@ -2145,8 +2285,29 @@ export class ClientAdapter {
             `unexpected content type ${contentType} for model ${modelType.name}`,
           );
         }
-        respEnv.result = new go.ModelResult(modelType, contentType);
+        if (isOptionalBody) {
+          // use a named pointer field so callers can distinguish the absence of a body
+          respEnv.result = new go.MonomorphicResult(
+            modelType.name,
+            contentType,
+            this.ta.getPtrType(modelType),
+          );
+        } else {
+          respEnv.result = new go.ModelResult(modelType, contentType);
+        }
       }
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
+    } else if (sdkResponseType.kind === "union" && sdkResponseType.discriminatedOptions) {
+      const type = this.ta.getWireType(sdkResponseType, false, true);
+      if (type.kind !== "interface") {
+        throw new AdapterError(
+          "InternalError",
+          `expected interface for discriminated union ${sdkResponseType.name}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      respEnv.result = new go.PolymorphicResult(type);
       respEnv.result.docs.summary = sdkResponseType.summary;
       respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "union") {
@@ -2257,6 +2418,7 @@ export class ClientAdapter {
         return "ByteArray";
       case "enum":
       case "model":
+      case "union":
         return helpers.getEffectiveName(type);
       case "utcDateTime":
       case "offsetDateTime":
@@ -2341,6 +2503,7 @@ export class ClientAdapter {
         );
       }
       const type = this.adaptPathQueryType(prop.type);
+      rejectExternalType(prop.type, `query parameter field ${prop.name}`, prop.__raw?.node);
       const style = this.adaptParameterStyle(required ? prop : { ...prop, optional: true });
       const byVal = go.isRequiredParameter(style) || go.isLiteralParameter(style);
       const fieldName = helpers.getEffectiveName(prop);
@@ -2615,6 +2778,23 @@ export class ClientAdapter {
           }
           method.examples.push(goExample);
         } catch (error) {
+          if (error instanceof ExternalTypeExampleError) {
+            // the emitter doesn't know how to construct values of external types
+            const omitted = new go.MethodExample(
+              example.name,
+              { summary: example.doc },
+              example.filePath,
+            );
+            omitted.omittedReason = `it contains a value for external type ${error.identity}`;
+            method.examples.push(omitted);
+            this.ta.ctx.program.reportDiagnostic({
+              code: "UnsupportedExample",
+              severity: "warning",
+              message: `example '${example.name}' for method ${this.getFullyQualifiedMethodName(method)} was omitted as ${omitted.omittedReason} (example file: '${example.filePath}')`,
+              target: sdkMethod.__raw?.node ?? NoTarget,
+            });
+            continue;
+          }
           // Only added try-catch block to output error message and example file path
           if (error instanceof AdapterError) {
             throw new AdapterError(
@@ -2629,85 +2809,146 @@ export class ClientAdapter {
   }
 
   private adaptExampleType(
-    exampleType: tcgc.SdkExampleValue,
+    exampleType: tcgc.SdkExampleValue | RawExampleValue,
     goType: go.WireType,
   ): Exclude<go.ExampleType, go.TokenCredentialExample> {
     goType = go.unwrapPtr(goType);
-    switch (exampleType.kind) {
-      case "string":
-        switch (goType.kind) {
-          case "constant":
-          case "encodedBytes":
-          case "etag":
-          case "literal":
-          case "readSeekCloser":
-          case "scalar":
-          case "string":
-          case "time":
-            return new go.StringExample(exampleType.value, goType);
-        }
-        break;
-      case "number":
-        switch (goType.kind) {
-          case "constant":
-          case "literal":
-          case "scalar":
-          case "time":
-            return new go.NumberExample(exampleType.value, goType);
-        }
-        break;
-      case "boolean":
-        switch (goType.kind) {
-          case "constant":
-          case "literal":
-          case "scalar":
-            return new go.BooleanExample(exampleType.value, goType);
-        }
-        break;
-      case "null":
-        return new go.NullExample(goType);
-      case "unknown":
-        if (goType.kind === "any") {
-          return new go.AnyExample(exampleType.value);
-        }
-        break;
-      case "array":
-        if (goType.kind === "slice") {
-          const ret = new go.ArrayExample(goType);
-          for (const v of exampleType.value) {
-            ret.value.push(this.adaptExampleType(v, goType.itemType));
-          }
-          return ret;
-        }
-        break;
-      case "dict":
-        if (goType.kind === "map") {
-          const ret = new go.DictionaryExample(goType);
-          for (const [k, v] of Object.entries(exampleType.value)) {
-            ret.value[k] = this.adaptExampleType(v, goType.itemType);
-          }
-          return ret;
-        }
-        break;
-      case "union":
+    if (goType.kind === "externalType") {
+      throw new ExternalTypeExampleError(`${goType.importPath}.${goType.name}`);
+    }
+    if (exampleType.kind === "union") {
+      if (!exampleType.type.discriminatedOptions || goType.kind !== "interface") {
         throw new AdapterError("UnsupportedTsp", "unsupported example type kind union");
-      case "model":
+      }
+      // TCGC leaves union examples as raw JSON rather than recursively typed values.
+      exampleType = { kind: "raw", value: exampleType.value };
+    }
+    let value = exampleType.value;
+    if (exampleType.kind === "raw" && typeof value === "string") {
+      const scalar = goType.kind === "literal" ? goType.type : goType;
+      if (scalar.kind === "scalar" || scalar.kind === "constant") {
+        if (scalar.type === "bool") {
+          const boolean = value.trim().toLowerCase();
+          if (boolean !== "true" && boolean !== "false") {
+            throw new AdapterError("UnsupportedTsp", `cannot map example value '${value}' to bool`);
+          }
+          value = boolean === "true";
+        } else if (scalar.type !== "string" && scalar.type !== "byte") {
+          const number = Number(value);
+          if (value.trim() === "" || !Number.isFinite(number)) {
+            throw new AdapterError(
+              "UnsupportedTsp",
+              `cannot map example value '${value}' to ${scalar.type}`,
+            );
+          }
+          value = number;
+        }
+      }
+    }
+    if (exampleType.kind === "null" || (exampleType.kind === "raw" && value === null)) {
+      return new go.NullExample(goType);
+    }
+    switch (goType.kind) {
+      case "any":
+        if (exampleType.kind === "unknown" || exampleType.kind === "raw") {
+          return new go.AnyExample(value);
+        }
+        break;
+      case "constant":
+      case "encodedBytes":
+      case "etag":
+      case "literal":
+      case "readSeekCloser":
+      case "scalar":
+      case "string":
+      case "time":
         if (
-          goType.kind === "interface" ||
-          goType.kind === "model" ||
-          goType.kind === "polymorphicModel"
+          (exampleType.kind === "string" || exampleType.kind === "raw") &&
+          typeof value === "string"
         ) {
+          return new go.StringExample(value, goType);
+        }
+        if (
+          (exampleType.kind === "number" || exampleType.kind === "raw") &&
+          typeof value === "number" &&
+          (goType.kind === "constant" ||
+            goType.kind === "literal" ||
+            goType.kind === "scalar" ||
+            goType.kind === "time")
+        ) {
+          return new go.NumberExample(value, goType);
+        }
+        if (
+          (exampleType.kind === "boolean" || exampleType.kind === "raw") &&
+          typeof value === "boolean" &&
+          (goType.kind === "constant" || goType.kind === "literal" || goType.kind === "scalar")
+        ) {
+          return new go.BooleanExample(value, goType);
+        }
+        break;
+      case "slice":
+        if ((exampleType.kind === "array" || exampleType.kind === "raw") && Array.isArray(value)) {
+          const items =
+            exampleType.kind === "array"
+              ? exampleType.value
+              : value.map((value: unknown): RawExampleValue => ({ kind: "raw", value }));
+          const ret = new go.ArrayExample(goType);
+          for (const item of items) {
+            ret.value.push(this.adaptExampleType(item, goType.itemType));
+          }
+          return ret;
+        }
+        break;
+      case "map":
+      case "interface":
+      case "model":
+      case "polymorphicModel":
+        if (
+          (exampleType.kind === "raw" ||
+            (exampleType.kind === "dict" && goType.kind === "map") ||
+            (exampleType.kind === "model" && goType.kind !== "map")) &&
+          typeof value === "object" &&
+          value !== null &&
+          !Array.isArray(value)
+        ) {
+          const entries =
+            exampleType.kind === "raw"
+              ? Object.entries(value).map(([key, value]): [string, RawExampleValue] => [
+                  key,
+                  { kind: "raw", value },
+                ])
+              : Object.entries(exampleType.value);
+          if (goType.kind === "map") {
+            const ret = new go.DictionaryExample(goType);
+            for (const [key, item] of entries) {
+              ret.value[key] = this.adaptExampleType(item, goType.itemType);
+            }
+            return ret;
+          }
           let concreteType: go.Model | go.PolymorphicModel | undefined;
           if (goType.kind === "interface") {
-            concreteType = goType.possibleTypes.find(
-              (t) =>
-                t.discriminatorValue?.literal === exampleType.type.discriminatorValue ||
-                (<go.ConstantValue>t.discriminatorValue?.literal).value ===
-                  exampleType.type.discriminatorValue,
-            );
+            const tag =
+              exampleType.kind === "model"
+                ? exampleType.type.discriminatorValue
+                : entries.find(([key]) => key === goType.discriminatorField)?.[1].value;
+            concreteType = goType.possibleTypes.find((t) => {
+              const literal = t.discriminatorValue;
+              return (
+                literal &&
+                (literal.type.kind === "constant"
+                  ? (<go.ConstantValue>literal.literal).value
+                  : literal.literal) === tag
+              );
+            });
             if (concreteType === undefined) {
               // can't find the sub type of a discriminated type, fallback to the base type
               concreteType = goType.rootType;
+            }
+            if (concreteType === undefined && exampleType.kind === "raw") {
+              throw new AdapterError(
+                "UnsupportedTsp",
+                `unrecognized discriminator value ${String(tag)} in example for ${goType.name}`,
+              );
             }
           } else {
             concreteType = goType;
@@ -2715,13 +2956,21 @@ export class ClientAdapter {
           if (concreteType === undefined) {
             throw new AdapterError(
               "InternalError",
-              `can not find concrete type for example type ${exampleType.type.name}`,
+              `can not find concrete type for example type ${exampleType.kind === "model" ? exampleType.type.name : goType.name}`,
             );
           }
           const ret = new go.StructExample(concreteType);
-          for (const [k, v] of Object.entries(exampleType.value)) {
+          const additionalProperties: Array<[string, tcgc.SdkExampleValue | RawExampleValue]> =
+            exampleType.kind === "model"
+              ? Object.entries(exampleType.additionalPropertiesValue ?? {})
+              : [];
+          for (const [k, v] of entries) {
             const field = concreteType.fields.find((f) => f.serializedName === k);
             if (!field) {
+              if (exampleType.kind === "raw") {
+                additionalProperties.push([k, v]);
+                continue;
+              }
               throw new AdapterError(
                 "InternalError",
                 `field with serializedName '${k}' not found in model '${concreteType.name}'.`,
@@ -2729,22 +2978,29 @@ export class ClientAdapter {
             }
             ret.value[field.name] = this.adaptExampleType(v, field.type);
           }
-          if (exampleType.additionalPropertiesValue) {
-            ret.additionalProperties = {};
-            for (const [k, v] of Object.entries(exampleType.additionalPropertiesValue)) {
-              const field = concreteType.fields.find((f) => go.isAdditionalProperties(f));
-              if (!field) {
+          for (const [k, v] of additionalProperties) {
+            const field = concreteType.fields.find(go.isAdditionalProperties);
+            if (!field) {
+              if (exampleType.kind === "raw") {
                 throw new AdapterError(
-                  "InternalError",
-                  `additional properties field not found in model '${concreteType.name}'.`,
+                  "UnsupportedTsp",
+                  `field ${k} not found in example model ${concreteType.name}`,
                 );
               }
-              ret.additionalProperties[k] = this.adaptExampleType(v, field.type.itemType);
+              throw new AdapterError(
+                "InternalError",
+                `additional properties field not found in model '${concreteType.name}'.`,
+              );
             }
+            ret.additionalProperties ??= {};
+            ret.additionalProperties[k] = this.adaptExampleType(v, field.type.itemType);
           }
           return ret;
         }
         break;
+    }
+    if (exampleType.kind === "raw") {
+      throw new AdapterError("UnsupportedTsp", `cannot map example value to type ${goType.kind}`);
     }
     throw new AdapterError(
       "InternalError",
@@ -2753,15 +3009,89 @@ export class ClientAdapter {
   }
 }
 
+interface RawExampleValue {
+  kind: "raw";
+  value: unknown;
+}
+
 interface HttpStatusCodeRange {
   start: number;
   end: number;
+}
+
+/** thrown when an example contains a value for an external type, which the emitter can't construct */
+class ExternalTypeExampleError extends Error {
+  constructor(readonly identity: string) {
+    super(`example contains a value for external type ${identity}`);
+  }
 }
 
 function isHttpStatusCodeRange(
   statusCode: HttpStatusCodeRange | number,
 ): statusCode is HttpStatusCodeRange {
   return (<HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+/**
+ * throws an UnsupportedTsp error if the type, or its element type, has an external alternate type.
+ * values in headers, paths, and queries are formatted as strings, which isn't possible for an
+ * arbitrary external type.
+ *
+ * @param sdkType the type to check
+ * @param usage describes where the type is used (e.g. query parameter foo)
+ * @param target the usage site to use for diagnostics
+ */
+function rejectExternalType(
+  sdkType: tcgc.SdkType,
+  usage: string,
+  target: DiagnosticTarget | undefined,
+): void {
+  let type = sdkType;
+  while (type.kind === "nullable" || type.kind === "array" || type.kind === "dict") {
+    if (type.external) {
+      break;
+    }
+    type = type.kind === "nullable" ? type.type : type.valueType;
+  }
+  if (type.external) {
+    throw new AdapterError(
+      "UnsupportedTsp",
+      `external type ${type.external.identity} is not supported for ${usage}`,
+      target ?? type.__raw?.node,
+    );
+  }
+}
+
+/**
+ * collects the client API version params from the operations in the client hierarchy
+ *
+ * @param sdkClient the client whose hierarchy to inspect
+ * @returns the API version params
+ */
+function collectAPIVersionParams(
+  sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+): Array<tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter> {
+  const apiVersionParams = new Array<
+    tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter
+  >();
+  const recursiveCollect = (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void => {
+    for (const sdkMethod of client.methods) {
+      for (const opParam of sdkMethod.operation.parameters) {
+        if (
+          opParam.isApiVersionParam &&
+          opParam.onClient &&
+          (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query")
+        ) {
+          apiVersionParams.push(opParam);
+        }
+      }
+    }
+    for (const child of client.children ?? []) {
+      recursiveCollect(child);
+    }
+  };
+  recursiveCollect(sdkClient);
+  return apiVersionParams;
 }
 
 /** contains the common set of param info needed to adapt the parameter's style */

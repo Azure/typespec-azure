@@ -48,8 +48,8 @@ export function generateExamples(
     }
     const imports = new ImportManager(pkg);
     // the list of packages to import
-    if (client.methods.length > 0) {
-      // add standard imports for clients with methods.
+    if (client.methods.some((m) => m.examples.some((e) => !e.omittedReason))) {
+      // add standard imports for clients with examples.
       // clients that are purely hierarchical (i.e. having no APIs) won't need them.
       imports.add("context");
       imports.add("log");
@@ -76,7 +76,12 @@ export function generateExamples(
         exampleText += `// Generated from example definition: ${example.filePath}\n`;
         const exampleFuncNamePrefix =
           method.examples.length > 1 ? `_${helpers.camelCase(example.name)}` : "";
-        exampleText += `func Example${client.name}_${method.name}${exampleFuncNamePrefix}() {\n`;
+        const exampleFuncName = `Example${client.name}_${method.name}${exampleFuncNamePrefix}`;
+        if (example.omittedReason) {
+          exampleText += `// ${exampleFuncName} was omitted as ${example.omittedReason}.\n\n`;
+          continue;
+        }
+        exampleText += `func ${exampleFuncName}() {\n`;
 
         // create credential
         exampleText += `${indent.get()}cred, err := azidentity.NewDefaultAzureCredential(nil)\n`;
@@ -336,7 +341,7 @@ function getExampleValue(
           (<go.ConstantValue>example.type.literal).value,
         );
       } else if (example.type.kind === "etag") {
-        imports?.add(example.type.module);
+        imports?.addForType(example.type);
         exampleText = `${go.getTypeDeclaration(example.type, pkg)}("${escapeString(example.value)}")`;
       } else if (go.isScalar(example.type, "byte")) {
         exampleText = `io.NopCloser(bytes.NewReader([]byte("${escapeString(example.value)}")))`;
@@ -395,12 +400,31 @@ function getExampleValue(
       return exampleText;
     }
     case "model": {
+      // Response comments omit imports and keep nil instead of azcore.NullValue.
+      const isRequest = imports !== undefined;
       let exampleText = `${indent}${getRef(byValue)}${go.getTypeDeclaration(example.type, pkg)}{\n`;
       if (inArray) {
         exampleText = `${indent}{\n`;
       }
       for (const field in example.value) {
         const goField = example.type.fields.find((f) => f.name === field)!;
+        const fieldExample = example.value[field];
+        const isNullField =
+          fieldExample.kind === "null" ||
+          (fieldExample.kind === "any" && fieldExample.value === null);
+        if (isRequest && isNullField) {
+          // NullValue[T] requires a concrete pointer, slice, or map type.
+          const nullType =
+            goField.type.kind === "interface"
+              ? new go.Ptr(getConcreteInterfaceModel(goField.type))
+              : goField.type;
+          imports?.add("github.com/Azure/azure-sdk-for-go/sdk/azcore");
+          imports?.addForType(nullType);
+          const nullTypeName =
+            nullType.kind === "any" ? "*any" : go.getTypeDeclaration(nullType, pkg);
+          exampleText += `${indent}\t${field}: azcore.NullValue[${nullTypeName}](),\n`;
+          continue;
+        }
         const isFieldByValue = goField.type.kind !== "ptr";
         const isFieldPolymorphic = goField.type.kind === "interface";
         exampleText += `${indent}\t${field}: ${getExampleValue(pkg, example.value[field], indent + "\t", imports, isFieldByValue && !isFieldPolymorphic).slice(indent.length + 1)},\n`;
@@ -782,11 +806,18 @@ function generateFakeExample(goType: go.Type, name?: string): go.ExampleType {
       // return an empty map example for map types
       return new go.DictionaryExample(goType);
     case "interface":
-      // for interface types, use the root type (which is a PolymorphicModel) to create an example
-      return new go.StructExample(goType.rootType);
+      return new go.StructExample(getConcreteInterfaceModel(goType));
     default:
       throw new CodegenError("InternalError", `unhandled fake example kind ${goType.kind}`);
   }
+}
+
+function getConcreteInterfaceModel(goType: go.Interface): go.PolymorphicModel {
+  const model = goType.rootType ?? goType.possibleTypes[0];
+  if (!model) {
+    throw new CodegenError("InternalError", `no concrete type for interface ${goType.name}`);
+  }
+  return model;
 }
 
 function escapeString(str: string): string {
@@ -866,5 +897,11 @@ function getParamExampleValue(
     ).slice(1);
   }
   const fakeValue = generateFakeExample(param.type, param.name);
-  return getExampleValue(pkg, fakeValue, "\t", imports, param.type.kind !== "ptr").slice(1);
+  return getExampleValue(
+    pkg,
+    fakeValue,
+    "\t",
+    imports,
+    isParamByValue({ parameter: param, value: fakeValue }),
+  ).slice(1);
 }

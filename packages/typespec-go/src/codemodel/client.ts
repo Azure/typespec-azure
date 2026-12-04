@@ -75,6 +75,13 @@ export interface Constructable {
 
   /** the client endpoint configuration */
   endpoint?: ClientEndpoint;
+
+  /**
+   * indicates that the clients manage setting the API version, effectively disabling
+   * the azcore API version policy. this is the case when the API version is in the path
+   * or the API versions within the client hierarchy span multiple locations.
+   */
+  clientManagedAPIVersion: boolean;
 }
 
 /** the possible types used for the client options type */
@@ -327,6 +334,8 @@ interface LROMethodBase extends HttpMethodBase {
   finalStateVia?: FinalStateVia;
 
   operationLocationResultPath?: string;
+
+  finalResponseResultPath: string[];
 }
 
 interface HttpMethodBase extends method.Method<Client, result.ResponseEnvelope> {
@@ -432,6 +441,7 @@ export class Constructable implements Constructable {
     this.kind = "constructable";
     this.options = options;
     this.constructors = new Array<Constructor>();
+    this.clientManagedAPIVersion = false;
   }
 }
 
@@ -475,6 +485,7 @@ export class LROMethod extends HttpMethodBase implements LROMethod {
   ) {
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroMethod";
+    this.finalResponseResultPath = [];
   }
 }
 
@@ -490,6 +501,7 @@ export class LROPageableMethod extends HttpMethodBase implements LROPageableMeth
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroPageableMethod";
     this.nextLinkVerb = "get";
+    this.finalResponseResultPath = [];
   }
 }
 

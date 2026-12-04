@@ -1,5 +1,7 @@
 Azure services should not define anonymous models, union expressions, enum expressions, or scalar expressions inline. Instead, types must be defined as named declarations.
 
+Define a named model for each custom response payload.
+
 ## Impact
 
 - **Area:** SDK, API
@@ -16,7 +18,9 @@ Many target languages cannot represent inline union types or anonymous models di
 
 ## Examples
 
-#### ❌ Incorrect
+### ❌ Incorrect
+
+#### Property types
 
 Using inline union expressions:
 
@@ -36,6 +40,8 @@ model Outer {
 }
 ```
 
+#### Request bodies
+
 Using an anonymous request body as a template argument:
 
 ```tsp
@@ -45,7 +51,36 @@ op send is Send<{
 }>;
 ```
 
-#### ✅ Correct
+#### Response bodies
+
+Anonymous operation response bodies, such as `@get op read(): { value: string };`, are also discouraged.
+
+Define a named model for the response payload instead of an inline model. These excerpts assume an ARM provider context with `Widget` already declared and the HTTP and ARM namespaces in scope:
+
+```tsp
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<
+    Widget,
+    Response = ArmResponse<{
+      etag: string;
+    }>
+  >;
+}
+```
+
+A generic HTTP envelope does not name its payload. The following customization still returns an unnamed dictionary:
+
+```tsp
+@armResourceOperations
+interface Widgets {
+  getSettings is ArmResourceRead<Widget, Response = ArmResponse<Record<string>>>;
+}
+```
+
+### ✅ Correct
+
+#### Property types
 
 Define unions as named types:
 
@@ -73,6 +108,8 @@ model Outer {
 }
 ```
 
+#### Request bodies
+
 Define a named request model before passing it to an operation template:
 
 ```tsp
@@ -83,6 +120,34 @@ model Request {
 @post op Send<T>(@body body: T): void;
 op send is Send<Request>;
 ```
+
+#### Response bodies
+
+Declare the customized payload as a named model:
+
+```tsp
+model WidgetResponse extends Widget {
+  etag: string;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget, Response = ArmResponse<WidgetResponse>>;
+}
+```
+
+For dictionaries, declare the concrete model rather than an alias:
+
+```tsp
+model Settings is Record<string>;
+
+@armResourceOperations
+interface Widgets {
+  getSettings is ArmResourceRead<Widget, Response = ArmResponse<Settings>>;
+}
+```
+
+Use standard response templates such as `ArmResponse<Widget>` with a named payload.
 
 :::note
 Enums are also discouraged, see [no-enum rule](./no-enum.md) for more details.
@@ -95,15 +160,10 @@ The following patterns are **not** flagged:
 - Nullable unions (e.g. `MyModel | null`)
 - Status code unions (e.g. `@statusCode _: 200 | 400`)
 - Content-type header unions (e.g. `@header contentType: "application/json" | "text/plain"`)
-- HTTP response envelope models (containing `@statusCode`, `@body`, `@header`, etc.)
-- Anonymous models used as template arguments outside request bodies, such as OAuth2 flow configuration
-- Types defined inside standard library namespaces (`TypeSpec.*`, `Azure.*`)
+- HTTP response metadata and envelopes themselves; their actual payloads are still checked
 - Unions where all non-null variants are scalars (e.g. `string | int32`)
 
-The template-argument exception does not apply to nonempty anonymous models used as
-the actual request body through `@body` or `@bodyRoot`, including ARM action templates.
-This includes unnamed models composed with intersections or model spreads; define a
-named model for the composed request body.
+For request bodies passed through `@body` or `@bodyRoot`, including ARM action templates, define a named model instead of a nonempty anonymous model. Generic request-body and property types do not require a separate named declaration.
 
 ## Suppression
 
@@ -113,6 +173,7 @@ Suppress only when required to match an existing API; otherwise define the type 
 
 The request-body check partially covers
 [AvoidAnonymousParameter](https://github.com/Azure/azure-openapi-validator/blob/main/docs/anonymous-body-parameter.md).
-This rule checks native TypeSpec names, not emitted schema names. Named dictionary
-types such as `Record<string>` remain valid even when an emitter inlines their schemas
-and the Swagger validator reports them.
+Generic dictionaries such as `Record<string>` remain valid in request bodies.
+
+The response check partially covers
+[AvoidAnonymousTypes](https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-anonymous-types.md).
