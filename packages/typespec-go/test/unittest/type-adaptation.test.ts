@@ -280,6 +280,39 @@ describe("Recursive type adaptation", () => {
     ).rejects.toThrow(/cloud endpoint parameter "port" has conflicting definitions/);
   });
 
+  it("rejects service configurations that share an endpoint and audience but bind placeholders differently", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        model SharedAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/token";
+          scopes: ["https://api.example.com/.default"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "https://{region}.example.com",
+            parameters: typeref({ region?: string = "eastus" }),
+            authentication: typeref(SharedAuth),
+          },
+          government: #{
+            endpoint: "https://{region}.example.com",
+            parameters: typeref({ region?: string = "usgovvirginia" }),
+            authentication: typeref(SharedAuth),
+          },
+        };
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /service configurations "public" and "government" share endpoint "https:\/\/\{region\}.example.com" and audience "https:\/\/api.example.com" but bind its placeholders differently/,
+    );
+  });
+
   it("rejects a token-auth client whose audience conflicts with another client's public service configuration", async () => {
     await expect(
       emitGoFor(`
@@ -350,7 +383,7 @@ describe("Recursive type adaptation", () => {
   });
 
   it(
-    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, and token supplemental endpoints",
+    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, token supplemental endpoints, and numeric template defaults",
     { timeout: 240_000 },
     async () => {
       const templateModDir = path.resolve(import.meta.dirname, "../local/containingmod");
@@ -360,7 +393,7 @@ describe("Recursive type adaptation", () => {
       );
       const goSum = readFileSync(path.join(templateModDir, "go.sum"), "utf8");
 
-      const [cloudFiles, supplementalTokenFiles] = await Promise.all([
+      const [cloudFiles, supplementalTokenFiles, collisionFiles] = await Promise.all([
         emitGoFor(
           `
       @service
@@ -438,6 +471,55 @@ describe("Recursive type adaptation", () => {
             module: "testmodule/supplementalpkg",
           },
         ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/government/token";
+        scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "https://{c}.{options}.{credential}.{cloud}.public.example.com:{port}",
+          parameters: typeref({
+            c: string,
+            options: string,
+            credential: string,
+            cloud?: string,
+            port?: int32 = 443,
+          }),
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "https://{c}.{options}.{credential}.{cloud}.government.example.us:{port}",
+          parameters: typeref({
+            c: string,
+            options: string,
+            credential: string,
+            cloud?: string,
+            port?: int32 = 443,
+          }),
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/collisionpkg",
+          },
+        ),
       ]);
 
       const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsp-go-svccfg-"));
@@ -447,6 +529,7 @@ describe("Recursive type adaptation", () => {
         for (const [subpkg, files] of [
           ["cloudpkg", cloudFiles],
           ["supplementalpkg", supplementalTokenFiles],
+          ["collisionpkg", collisionFiles],
         ] as const) {
           for (const [relPath, content] of files) {
             if (relPath === "go.mod") {
@@ -467,6 +550,7 @@ import (
 	"strings"
 	"testing"
 	"testmodule/cloudpkg"
+	"testmodule/collisionpkg"
 	"testmodule/supplementalpkg"
 	"time"
 
@@ -581,6 +665,42 @@ func TestSupplementalEndpointWithTokenAuth(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if tr.lastURL != "https://custom.example.com/v1/items" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestTemplateParameterNameCollisions(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+	client, err := collisionpkg.NewTestClient("a", "b", "d", cred, &collisionpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+		CloudParam:    to.Ptr("x"),
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://a.b.d.x.public.example.com:443/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	client, err = collisionpkg.NewTestClient("a", "b", "d", cred, &collisionpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     cloud.AzureGovernment,
+			Transport: tr,
+		},
+		CloudParam: to.Ptr("x"),
+		Port:       to.Ptr[int32](8443),
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://a.b.d.x.government.example.us:8443/ping" {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }

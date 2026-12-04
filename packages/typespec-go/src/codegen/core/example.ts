@@ -174,8 +174,8 @@ export function generateExamples(
               getExampleValue(pkg, value, "\t", imports, ctorParam.type.kind !== "ptr").slice(1),
             );
           }
-          renderedCtorArgs.push("nil");
-          exampleText += `${indent.get()}client, err := ${go.getPackageName(ctor.pkg)}.${ctor.name}(${renderedCtorArgs.join(", ")})\n`;
+          renderedCtorArgs.push(getCtorOptionsExample(pkg, client.instance, imports));
+          exampleText += `${indent.get()}client, err := ${go.getPackageName(ctor.pkg)}.${ctor.name}(${renderedCtorArgs.join(", ").split("\n").join("\n" + indent.get())})\n`;
           exampleText += `${indent.get()}if err != nil {\n`;
           exampleText += `${indent.push().get()}log.Fatalf("failed to create client: %v", err)\n`;
           exampleText += `${indent.pop().get()}}\n`;
@@ -898,6 +898,48 @@ function findParamExample(
         p.parameter.group === param.group &&
         p.parameter.name === param.name),
   );
+}
+
+/**
+ * returns the client options argument for a client constructor example.
+ * the default cloud configuration can require placeholders that are only settable
+ * through client options when other clouds don't require them.
+ */
+function getCtorOptionsExample(
+  pkg: go.TestPackage,
+  constructable: go.Constructable,
+  imports: ImportManager,
+): string {
+  if (
+    constructable.endpoint?.kind !== "cloudEndpoint" ||
+    constructable.options.kind !== "clientOptions"
+  ) {
+    return "nil";
+  }
+  const defaultBindings = constructable.endpoint.bindings?.find(
+    (binding) =>
+      binding.configuration.target.kind === "wellKnown" &&
+      binding.configuration.target.cloudName === "AzurePublic",
+  );
+  const requiredOptions =
+    defaultBindings?.parameters.filter(
+      (binding) =>
+        binding.style === "required" &&
+        !go.isRequiredParameter(binding.parameter.style) &&
+        !go.isAPIVersionParameter(binding.parameter),
+    ) ?? [];
+  if (requiredOptions.length === 0) {
+    return "nil";
+  }
+  let optionsText = `&${go.getPackageName(constructable.options.pkg)}.${constructable.options.name}{\n`;
+  optionsText += requiredOptions
+    .map(({ parameter }) => {
+      const value = generateFakeExample(go.unwrapPtr(parameter.type), parameter.name);
+      return `${naming.ensureNameCase(parameter.name)}: ${getExampleValue(pkg, value, "\t", imports).slice(1)}`;
+    })
+    .join(",\n");
+  optionsText += `}`;
+  return optionsText;
 }
 
 /**

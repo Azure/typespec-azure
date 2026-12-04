@@ -718,6 +718,55 @@ export class ClientAdapter {
       perConfigOccurrences.push({ entry, occurrences: configOccurrences });
     }
 
+    // identifiers declared by the generated constructor, plus the client parameters that share
+    // its scope. template parameters and the endpoint field must not collide with any of these.
+    const reservedNames = new Set<string>([
+      "internal",
+      "options",
+      "c",
+      "ok",
+      "cl",
+      "err",
+      "client",
+      "credential",
+    ]);
+    const collectClientReservedNames = (
+      client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    ): void => {
+      reservedNames.add(ensureNameCase(client.name, true));
+      for (const initParam of client.clientInitialization.parameters) {
+        if (initParam.kind === "method") {
+          reservedNames.add(initParam.name);
+          reservedNames.add(
+            getEscapedReservedName(helpers.getEffectiveName(initParam, true), "Param"),
+          );
+        }
+      }
+      for (const sdkMethod of client.methods) {
+        for (const opParam of sdkMethod.operation.parameters) {
+          if (opParam.onClient) {
+            reservedNames.add(opParam.name);
+            reservedNames.add(
+              getEscapedReservedName(helpers.getEffectiveName(opParam, true), "Param"),
+            );
+          }
+        }
+        if (sdkMethod.operation.bodyParam?.onClient) {
+          reservedNames.add(sdkMethod.operation.bodyParam.name);
+          reservedNames.add(
+            getEscapedReservedName(
+              helpers.getEffectiveName(sdkMethod.operation.bodyParam, true),
+              "Param",
+            ),
+          );
+        }
+      }
+      for (const child of client.children ?? []) {
+        collectClientReservedNames(child);
+      }
+    };
+    collectClientReservedNames(sdkClient);
+
     const templateParams = new Array<go.URIParameter>();
     const mergedParamByName = new Map<string, go.URIParameter>();
     for (const [paramName, occurrences] of occurrencesByParam) {
@@ -756,8 +805,26 @@ export class ClientAdapter {
         mergedType = first.param.isApiVersion ? first.baseType : this.ta.getPtrType(first.baseType);
       }
 
+      // the Go identifier can differ from the TCGC name; the placeholder is preserved in uriPathSegment.
+      // optional parameters become client options fields, so they must not shadow azcore.ClientOptions fields.
+      const isReserved = (name: string): boolean =>
+        reservedNames.has(name) ||
+        (!go.isRequiredParameter(mergedStyle) &&
+          !first.param.isApiVersion &&
+          reservedClientOptionsFields.has(ensureNameCase(name)));
+      let goName = getEscapedReservedName(paramName, "Param");
+      if (isReserved(goName)) {
+        goName = `${paramName}Param`;
+        let suffix = 1;
+        while (isReserved(goName)) {
+          goName = `${paramName}Param${suffix}`;
+          ++suffix;
+        }
+      }
+      reservedNames.add(goName);
+
       const mergedParam = new go.URIParameter(
-        paramName,
+        goName,
         first.param.uriPathSegment,
         mergedType,
         mergedStyle,
@@ -794,66 +861,36 @@ export class ClientAdapter {
           );
         }),
     );
-    const bindings = hasUniformBindings
-      ? undefined
-      : perConfigOccurrences.map(({ entry, occurrences }): go.CloudEndpointBindings => ({
+    let bindings: Array<go.CloudEndpointBindings> | undefined;
+    if (!hasUniformBindings) {
+      bindings = new Array<go.CloudEndpointBindings>();
+      for (const { entry, occurrences } of perConfigOccurrences) {
+        const configBindings: go.CloudEndpointBindings = {
           configuration: entry,
           parameters: occurrences.map((occ) => ({
             parameter: mergedParamByName.get(occ.param.name)!,
             uriPathSegment: occ.param.uriPathSegment,
             style: occ.style,
           })),
-        }));
-
-    const reservedNames = new Set<string>([
-      "internal",
-      "options",
-      "c",
-      "ok",
-      "cl",
-      "err",
-      "client",
-      "credential",
-    ]);
-    for (const param of templateParams) {
-      reservedNames.add(param.name);
+        };
+        // the constructor selects bindings by matching c.Endpoint and c.Audience, so
+        // configurations that share both must also share their bindings.
+        const sameSelector = bindings.find(
+          (other) =>
+            other.configuration.endpoint === entry.endpoint &&
+            other.configuration.audience === entry.audience,
+        );
+        if (!sameSelector) {
+          bindings.push(configBindings);
+        } else if (!areCloudEndpointBindingsEqual(sameSelector, configBindings)) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `service configurations "${sameSelector.configuration.name}" and "${entry.name}" share endpoint "${entry.endpoint}" and audience "${entry.audience}" but bind its placeholders differently`,
+            sdkClient.__raw.type,
+          );
+        }
+      }
     }
-    const collectClientReservedNames = (
-      client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
-    ): void => {
-      reservedNames.add(ensureNameCase(client.name, true));
-      for (const initParam of client.clientInitialization.parameters) {
-        if (initParam.kind === "method") {
-          reservedNames.add(initParam.name);
-          reservedNames.add(
-            getEscapedReservedName(helpers.getEffectiveName(initParam, true), "Param"),
-          );
-        }
-      }
-      for (const sdkMethod of client.methods) {
-        for (const opParam of sdkMethod.operation.parameters) {
-          if (opParam.onClient) {
-            reservedNames.add(opParam.name);
-            reservedNames.add(
-              getEscapedReservedName(helpers.getEffectiveName(opParam, true), "Param"),
-            );
-          }
-        }
-        if (sdkMethod.operation.bodyParam?.onClient) {
-          reservedNames.add(sdkMethod.operation.bodyParam.name);
-          reservedNames.add(
-            getEscapedReservedName(
-              helpers.getEffectiveName(sdkMethod.operation.bodyParam, true),
-              "Param",
-            ),
-          );
-        }
-      }
-      for (const child of client.children ?? []) {
-        collectClientReservedNames(child);
-      }
-    };
-    collectClientReservedNames(sdkClient);
 
     let endpointFieldName = "endpoint";
     if (reservedNames.has(endpointFieldName)) {
@@ -3594,6 +3631,21 @@ function getServiceConfigurationTargetKey(target: go.ServiceConfigurationTarget)
     : `custom:${target.exportedVarName}`;
 }
 
+/** fields of the generated client options type, including those promoted from the embedded azcore.ClientOptions */
+const reservedClientOptionsFields = new Set<string>([
+  "ClientOptions",
+  "APIVersion",
+  "Cloud",
+  "InsecureAllowCredentialWithHTTP",
+  "Logging",
+  "Retry",
+  "Telemetry",
+  "TracingProvider",
+  "Transport",
+  "PerCallPolicies",
+  "PerRetryPolicies",
+]);
+
 /** returns true if a placeholder's style in a configuration matches the specified parameter style */
 function areBindingStylesEqual(
   bindingStyle: go.CloudEndpointParameterBinding["style"],
@@ -3604,6 +3656,24 @@ function areBindingStylesEqual(
     return bindingStyle.defaultValue === style.defaultValue;
   }
   return bindingStyle === style;
+}
+
+/** returns true if both bindings substitute the same parameters into the same placeholders with the same styles */
+function areCloudEndpointBindingsEqual(
+  a: go.CloudEndpointBindings,
+  b: go.CloudEndpointBindings,
+): boolean {
+  return (
+    a.parameters.length === b.parameters.length &&
+    a.parameters.every((aParam) =>
+      b.parameters.some(
+        (bParam) =>
+          aParam.parameter === bParam.parameter &&
+          aParam.uriPathSegment === bParam.uriPathSegment &&
+          areBindingStylesEqual(aParam.style, bParam.style),
+      ),
+    )
+  );
 }
 
 /**

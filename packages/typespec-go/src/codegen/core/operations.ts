@@ -479,7 +479,7 @@ function generateConstructors(
         } else {
           name = naming.ensureNameCase(param.name);
         }
-        ctorText += `${indent.get()}${param.name} := ${helpers.formatLiteralValue(param.style.defaultValue, false)}\n`;
+        ctorText += `${indent.get()}${param.name} := ${helpers.formatLiteralValue(param.style.defaultValue, true)}\n`;
         ctorText += `${indent.get()}if options.${name} != ${helpers.zeroValue(param)} {\n`;
         ctorText += `${indent.push().get()}${param.name} = ${go.isAPIVersionParameter(param) ? "" : "*"}options.${name}\n`;
         ctorText += `${indent.pop().get()}}\n`;
