@@ -428,7 +428,7 @@ it("checks resource-group scope for a bound resource model with location", async
     )
     .toEmitDiagnostics(
       diagnostic(
-        "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+        "Tracked resource lifecycle operation paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
       ),
     );
 });

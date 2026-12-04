@@ -136,7 +136,7 @@ export const useStandardResourcePathRule = createRule({
       "The path for a bound lifecycle operation must contain a resource type after the provider namespace.",
     nested: "The path for a resource operation must use the declared resource type/name structure.",
     tracked:
-      "Tracked resource lifecycle paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
+      "Tracked resource lifecycle operation paths must use resource-group scope under /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}.",
     providerCase: paramMessage`Provider namespace '${"namespaces"}' in path '${"path"}' must use PascalCase.`,
     providerNamespaceCase: paramMessage`ARM provider namespace '${"namespace"}' must use PascalCase.`,
     providerNamespace: paramMessage`The last provider namespace '${"pathNamespace"}' in path '${"path"}' must match the ARM service namespace '${"serviceNamespace"}'.`,
