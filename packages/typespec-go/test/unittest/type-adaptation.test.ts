@@ -528,25 +528,31 @@ describe("Recursive type adaptation", () => {
 
       const Configurations: Record<AzureServiceConfiguration> = #{
         public: #{
-          endpoint: "https://{c}.{options}.{credential}.{runtime}.{cloud}.public.example.com:{port}",
+          endpoint: "https://{c}.{options}.{credential}.{runtime}.{ServiceName}.{cloud}{region_name}{regionName}.public.example.com:{port}",
           parameters: typeref({
             c: string,
             options: string,
             credential: string,
             runtime: string,
+            ServiceName: string,
             cloud?: string,
+            region_name?: string,
+            regionName?: string,
             port?: uint16 = 443,
           }),
           authentication: typeref(PublicAuth),
         },
         government: #{
-          endpoint: "https://{c}.{options}.{credential}.{runtime}.{cloud}.government.example.us:{port}",
+          endpoint: "https://{c}.{options}.{credential}.{runtime}.{ServiceName}.{cloud}{region_name}{regionName}.government.example.us:{port}",
           parameters: typeref({
             c: string,
             options: string,
             credential: string,
             runtime: string,
+            ServiceName: string,
             cloud?: string,
+            region_name?: string,
+            regionName?: string,
             port?: uint16 = 443,
           }),
           authentication: typeref(GovernmentAuth),
@@ -712,9 +718,10 @@ func TestSupplementalEndpointWithTokenAuth(t *testing.T) {
 func TestTemplateParameterNameCollisions(t *testing.T) {
 	cred := &captureCred{}
 	tr := &captureTransport{}
-	client, err := collisionpkg.NewTestClient("a", "b", "d", "r", cred, &collisionpkg.TestClientOptions{
+	client, err := collisionpkg.NewTestClient("a", "b", "d", "r", "s", cred, &collisionpkg.TestClientOptions{
 		ClientOptions: azcore.ClientOptions{Transport: tr},
 		CloudParam:    to.Ptr("x"),
+		RegionName:    to.Ptr("1"),
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -722,17 +729,19 @@ func TestTemplateParameterNameCollisions(t *testing.T) {
 	if _, err = client.Ping(context.Background(), nil); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if tr.lastURL != "https://a.b.d.r.x.public.example.com:443/ping" {
+	if tr.lastURL != "https://a.b.d.r.s.x1.public.example.com:443/ping" {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 
-	client, err = collisionpkg.NewTestClient("a", "b", "d", "r", cred, &collisionpkg.TestClientOptions{
+	client, err = collisionpkg.NewTestClient("a", "b", "d", "r", "s", cred, &collisionpkg.TestClientOptions{
 		ClientOptions: azcore.ClientOptions{
 			Cloud:     cloud.AzureGovernment,
 			Transport: tr,
 		},
-		CloudParam: to.Ptr("x"),
-		Port:       to.Ptr[uint16](8443),
+		CloudParam:      to.Ptr("x"),
+		Port:            to.Ptr[uint16](8443),
+		RegionName:      to.Ptr("1"),
+		RegionNameParam: to.Ptr("2"),
 	})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -740,7 +749,7 @@ func TestTemplateParameterNameCollisions(t *testing.T) {
 	if _, err = client.Ping(context.Background(), nil); err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if tr.lastURL != "https://a.b.d.r.x.government.example.us:8443/ping" {
+	if tr.lastURL != "https://a.b.d.r.s.x12.government.example.us:8443/ping" {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }

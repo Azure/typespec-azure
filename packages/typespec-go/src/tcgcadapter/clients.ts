@@ -249,7 +249,7 @@ export class ClientAdapter {
       }
       const cloudEndpoint =
         this.ta.codeModel.type !== "azure-arm"
-          ? this.adaptServiceConfigurations(sdkClient, constructable)
+          ? this.adaptServiceConfigurations(sdkClient, clientName, constructable)
           : undefined;
 
       for (const param of sdkClient.clientInitialization.parameters) {
@@ -480,10 +480,14 @@ export class ClientAdapter {
    * adapts paired TCGC serviceConfigurations for cloud configuration and endpoint resolution.
    * the configurations are registered in the module's cloud config when constructable is defined.
    *
+   * @param sdkClient the client whose service configurations to adapt
+   * @param clientName the name of the Go client type
+   * @param constructable the constructable for the Go client, if constructors are emitted
    * @returns the cloud-resolved endpoint when the configurations supply the endpoint
    */
   private adaptServiceConfigurations(
     sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    clientName: string,
     constructable?: go.Constructable,
   ): go.CloudEndpoint | undefined {
     const catalog = sdkClient.clientInitialization.serviceConfigurations;
@@ -724,9 +728,9 @@ export class ClientAdapter {
       perConfigOccurrences.push({ entry, occurrences: configOccurrences });
     }
 
-    // identifiers declared by the generated constructor, the packages it references, plus the
-    // client parameters that share its scope. template parameters and the endpoint field must
-    // not collide with any of these.
+    // identifiers declared by the generated constructor, the packages and package-level
+    // declarations it references, plus the client parameters that share its scope.
+    // template parameters and the endpoint field must not collide with any of these.
     const reservedNames = new Set<string>([
       "internal",
       "options",
@@ -747,15 +751,29 @@ export class ClientAdapter {
       "strconv",
       "strings",
       "time",
+      "ServiceName",
+      "moduleName",
+      "moduleVersion",
+      clientName,
+      ...getPackageSymbols(this.ta.getPkg()),
     ]);
+    if (constructable?.options.kind === "clientOptions") {
+      reservedNames.add(constructable.options.name);
+    }
+    // optional parameters become client options fields, which are named via ensureNameCase
+    const reservedFieldNames = new Set<string>(reservedClientOptionsFields);
+    const reserveClientParamName = (name: string): void => {
+      reservedNames.add(name);
+      reservedFieldNames.add(ensureNameCase(name));
+    };
     const collectClientReservedNames = (
       client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
     ): void => {
       reservedNames.add(ensureNameCase(client.name, true));
       for (const initParam of client.clientInitialization.parameters) {
         if (initParam.kind === "method") {
-          reservedNames.add(initParam.name);
-          reservedNames.add(
+          reserveClientParamName(initParam.name);
+          reserveClientParamName(
             getEscapedReservedName(helpers.getEffectiveName(initParam, true), "Param"),
           );
         }
@@ -763,15 +781,15 @@ export class ClientAdapter {
       for (const sdkMethod of client.methods) {
         for (const opParam of sdkMethod.operation.parameters) {
           if (opParam.onClient) {
-            reservedNames.add(opParam.name);
-            reservedNames.add(
+            reserveClientParamName(opParam.name);
+            reserveClientParamName(
               getEscapedReservedName(helpers.getEffectiveName(opParam, true), "Param"),
             );
           }
         }
         if (sdkMethod.operation.bodyParam?.onClient) {
-          reservedNames.add(sdkMethod.operation.bodyParam.name);
-          reservedNames.add(
+          reserveClientParamName(sdkMethod.operation.bodyParam.name);
+          reserveClientParamName(
             getEscapedReservedName(
               helpers.getEffectiveName(sdkMethod.operation.bodyParam, true),
               "Param",
@@ -824,12 +842,10 @@ export class ClientAdapter {
       }
 
       // the Go identifier can differ from the TCGC name; the placeholder is preserved in uriPathSegment.
-      // optional parameters become client options fields, so they must not shadow azcore.ClientOptions fields.
+      // the API version is intentionally read from azcore.ClientOptions.APIVersion, so it's exempt from field checks.
+      const isOptionsField = !go.isRequiredParameter(mergedStyle) && !first.param.isApiVersion;
       const isReserved = (name: string): boolean =>
-        reservedNames.has(name) ||
-        (!go.isRequiredParameter(mergedStyle) &&
-          !first.param.isApiVersion &&
-          reservedClientOptionsFields.has(ensureNameCase(name)));
+        reservedNames.has(name) || (isOptionsField && reservedFieldNames.has(ensureNameCase(name)));
       let goName = getEscapedReservedName(paramName, "Param");
       if (isReserved(goName)) {
         goName = `${paramName}Param`;
@@ -840,6 +856,9 @@ export class ClientAdapter {
         }
       }
       reservedNames.add(goName);
+      if (isOptionsField) {
+        reservedFieldNames.add(ensureNameCase(goName));
+      }
 
       const mergedParam = new go.URIParameter(
         goName,
