@@ -53,6 +53,7 @@ import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
 import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
+import { resourceRequiredOperationsRule } from "./rules/resource-required-operations.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
@@ -141,6 +142,7 @@ const rules = [
   noResourceNameConflictRule,
   noResourceDuplicatesRule,
   requireErrorDecoratorRule,
+  resourceRequiredOperationsRule,
 ];
 
 export const $linter = defineLinter({

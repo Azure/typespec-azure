@@ -303,4 +303,9 @@ describe("expect all rules to be defined", () => {
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });
+
+  it("keeps required tracked-resource operations opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-required-operations";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+  });
 });
