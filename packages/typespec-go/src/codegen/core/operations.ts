@@ -548,8 +548,8 @@ function generateConstructors(
           ctorText += `${indent.get()}switch${uniqueEndpoints ? " c.Endpoint" : ""} {\n`;
           for (const { configuration, parameters } of bindings) {
             const caseExpr = uniqueEndpoints
-              ? `"${configuration.endpoint}"`
-              : `c.Endpoint == "${configuration.endpoint}" && c.Audience == "${configuration.audience}"`;
+              ? JSON.stringify(configuration.endpoint)
+              : `c.Endpoint == ${JSON.stringify(configuration.endpoint)} && c.Audience == ${JSON.stringify(configuration.audience)}`;
             ctorText += `${indent.get()}case ${caseExpr}:\n`;
             if (parameters.length > 0) {
               indent.push();

@@ -44,9 +44,9 @@ export function generateCloudConfig(module: go.Module): string {
     cloudConfig += `var ${varName} = cloud.Configuration{\n`;
     cloudConfig += `${indent.get()}Services: map[cloud.ServiceName]cloud.ServiceConfiguration{\n`;
     cloudConfig += `${indent.push().get()}ServiceName: {\n`;
-    cloudConfig += `${indent.push().get()}Audience: "${entry.audience}",\n`;
+    cloudConfig += `${indent.push().get()}Audience: ${JSON.stringify(entry.audience)},\n`;
     if (entry.endpoint !== undefined) {
-      cloudConfig += `${indent.get()}Endpoint: "${entry.endpoint}",\n`;
+      cloudConfig += `${indent.get()}Endpoint: ${JSON.stringify(entry.endpoint)},\n`;
     }
     cloudConfig += `${indent.pop().get()}},\n`;
     cloudConfig += `${indent.pop().get()}},\n`;
@@ -59,9 +59,9 @@ export function generateCloudConfig(module: go.Module): string {
       a.cloudName.localeCompare(b.cloudName),
     )) {
       cloudConfig += `${indent.get()}cloud.${cloudName}.Services[ServiceName] = cloud.ServiceConfiguration{\n`;
-      cloudConfig += `${indent.push().get()}Audience: "${entry.audience}",\n`;
+      cloudConfig += `${indent.push().get()}Audience: ${JSON.stringify(entry.audience)},\n`;
       if (entry.endpoint !== undefined) {
-        cloudConfig += `${indent.get()}Endpoint: "${entry.endpoint}",\n`;
+        cloudConfig += `${indent.get()}Endpoint: ${JSON.stringify(entry.endpoint)},\n`;
       }
       cloudConfig += `${indent.pop().get()}}\n`;
     }

@@ -846,12 +846,13 @@ export class ClientAdapter {
       const isOptionsField = !go.isRequiredParameter(mergedStyle) && !first.param.isApiVersion;
       const isReserved = (name: string): boolean =>
         reservedNames.has(name) || (isOptionsField && reservedFieldNames.has(ensureNameCase(name)));
-      let goName = getEscapedReservedName(paramName, "Param");
+      let goName = getEscapedReservedName(helpers.getEffectiveName(first.rawArg, true), "Param");
       if (isReserved(goName)) {
-        goName = `${paramName}Param`;
+        const baseName = goName;
+        goName = `${baseName}Param`;
         let suffix = 1;
         while (isReserved(goName)) {
-          goName = `${paramName}Param${suffix}`;
+          goName = `${baseName}Param${suffix}`;
           ++suffix;
         }
       }

@@ -421,7 +421,7 @@ describe("Recursive type adaptation", () => {
   });
 
   it(
-    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, token supplemental endpoints, and numeric template defaults",
+    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, token supplemental endpoints, numeric template defaults, escaped endpoints, and hyphenated placeholders",
     { timeout: 240_000 },
     async () => {
       const templateModDir = path.resolve(import.meta.dirname, "../local/containingmod");
@@ -431,7 +431,7 @@ describe("Recursive type adaptation", () => {
       );
       const goSum = readFileSync(path.join(templateModDir, "go.sum"), "utf8");
 
-      const [cloudFiles, supplementalTokenFiles, collisionFiles] = await Promise.all([
+      const [cloudFiles, supplementalTokenFiles, collisionFiles, escapeFiles] = await Promise.all([
         emitGoFor(
           `
       @service
@@ -566,6 +566,43 @@ describe("Recursive type adaptation", () => {
             module: "testmodule/collisionpkg",
           },
         ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://public.example.com/.default"];
+      }]>;
+      model SovereignAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/sovereign/token";
+        scopes: ["https://sovereign.example.org/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "https://{account-name}.{region}.public.example.com/\\"p\\"",
+          parameters: typeref({ \`account-name\`: string, region?: string = "eastus" }),
+          authentication: typeref(PublicAuth),
+        },
+        sovereign: #{
+          endpoint: "https://{account-name}.{region}.sovereign.example.org/\\"s\\"",
+          parameters: typeref({ \`account-name\`: string, region?: string = "sovereigneast" }),
+          authentication: typeref(SovereignAuth),
+        },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/escapepkg",
+          },
+        ),
       ]);
 
       const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsp-go-svccfg-"));
@@ -576,6 +613,7 @@ describe("Recursive type adaptation", () => {
           ["cloudpkg", cloudFiles],
           ["supplementalpkg", supplementalTokenFiles],
           ["collisionpkg", collisionFiles],
+          ["escapepkg", escapeFiles],
         ] as const) {
           for (const [relPath, content] of files) {
             if (relPath === "go.mod") {
@@ -597,6 +635,7 @@ import (
 	"testing"
 	"testmodule/cloudpkg"
 	"testmodule/collisionpkg"
+	"testmodule/escapepkg"
 	"testmodule/supplementalpkg"
 	"time"
 
@@ -753,7 +792,39 @@ func TestTemplateParameterNameCollisions(t *testing.T) {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }
-`,
+
+func TestEscapedEndpointsAndHyphenatedPlaceholders(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+	client, err := escapepkg.NewTestClient("acct", cred, &escapepkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://acct.eastus.public.example.com/%22p%22/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	client, err = escapepkg.NewTestClient("acct", cred, &escapepkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     escapepkg.CloudSovereign,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://acct.sovereigneast.sovereign.example.org/%22s%22/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}`,
           "utf8",
         );
         execFileSync("go", ["test", "-mod=readonly", "."], {
