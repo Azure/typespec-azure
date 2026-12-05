@@ -2045,6 +2045,47 @@ describe("resolveFindingLocation", () => {
       expect(removal!.diff.baseSourceTraceLevel).toBe("direct");
     });
 
+    it("reports distinct removed response headers at their base declarations", async () => {
+      const spec = (headers: string) => `
+        @versioned(Versions)
+        @service
+        namespace TestService;
+
+        enum Versions { v1: "2024-01-01" }
+
+        model Result {
+          @statusCode code: 200;
+          ${headers}
+          @body body: string;
+        }
+
+        @route("/widgets")
+        @get
+        op getWidget(): Result;
+      `;
+      const { program: baseProgram } = await Tester.compile(
+        spec(`
+          @header("x-request-id") requestId: string;
+          @header("x-correlation-id") correlationId: string;
+        `),
+      );
+      const { program: headProgram } = await Tester.compile(spec(""));
+      const { findings } = analyzeBaseAndHead(baseProgram, headProgram, { phase: "same-version" });
+      const removals = findings.filter((f) => f.diff.kind === "ResponseHeaderRemoved");
+
+      expect(removals).toHaveLength(2);
+      for (const [header, property] of [
+        ["x-request-id", "requestId"],
+        ["x-correlation-id", "correlationId"],
+      ]) {
+        const removal = removals.find(({ diff }) => diff.identity.element === `headers.${header}`);
+        expect(removal?.diff.identity).toMatchObject({ component: "response", statusCode: "200" });
+        expect(getLineAtLocation(resolveFindingLocation(removal!)!)).toContain(
+          `${property}: string`,
+        );
+      }
+    });
+
     it("analyzeProgram populates base locations for Phase B removals", async () => {
       const { program } = await Tester.compile(`
         @versioned(Versions)

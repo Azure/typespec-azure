@@ -15,7 +15,8 @@ import type { Finding, ResolvedLocation, SourceTraceLevel } from "../types.js";
  * that guarantees a location is always returned when possible.
  *
  * Fallback chain (in priority order):
- * 1. Direct source location on the diff (headSourceLocation)
+ * 1. Head source location (except a parent-model fallback for a removed response
+ *    header with a known origin)
  * 2. Origin source location (named type/property declaration)
  * 3. Base source location
  * 4. Parent model/type fallback
@@ -27,16 +28,26 @@ import type { Finding, ResolvedLocation, SourceTraceLevel } from "../types.js";
  */
 export function resolveFindingLocation(finding: Finding): ResolvedLocation | undefined {
   const diff = finding.diff;
+  const originLocation = diff.origin?.sourceLocation;
+  const hasOriginLocation = originLocation !== undefined && isValidSourceLocation(originLocation);
 
   // 1. Head source location (highest priority — set by resolveHeadSourceLocations
   // for cross-compilation findings, or by the diff engine for same-program findings)
-  if (diff.headSourceLocation && isValidSourceLocation(diff.headSourceLocation)) {
+  if (
+    diff.headSourceLocation &&
+    isValidSourceLocation(diff.headSourceLocation) &&
+    !(
+      hasOriginLocation &&
+      diff.kind === "ResponseHeaderRemoved" &&
+      diff.headSourceTraceLevel === "parentModel"
+    )
+  ) {
     return resolvedLocation(diff.headSourceLocation, diff.headSourceTraceLevel ?? "direct");
   }
 
   // 2. Origin source location (property/type declaration in user code)
-  if (diff.origin?.sourceLocation && isValidSourceLocation(diff.origin.sourceLocation)) {
-    return resolvedLocation(diff.origin.sourceLocation, "origin");
+  if (hasOriginLocation) {
+    return resolvedLocation(originLocation, "origin");
   }
 
   // 3. Base source location fallback
