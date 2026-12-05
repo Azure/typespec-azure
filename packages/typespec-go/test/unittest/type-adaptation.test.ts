@@ -486,6 +486,10 @@ describe("Recursive type adaptation", () => {
 
       @route("/ping")
       @get op ping(): void;
+
+      @access(Access.internal)
+      @route("/internal")
+      @get op hostEndpoint1(): void;
     `,
           {
             module: "testmodule/cloudpkg",

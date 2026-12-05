@@ -779,6 +779,8 @@ export class ClientAdapter {
         }
       }
       for (const sdkMethod of client.methods) {
+        // the endpoint field and the client's methods share the client type's selector namespace
+        reservedNames.add(this.getMethodName(sdkMethod));
         for (const opParam of sdkMethod.operation.parameters) {
           if (opParam.onClient) {
             reserveClientParamName(opParam.name);
