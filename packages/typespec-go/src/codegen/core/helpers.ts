@@ -695,13 +695,16 @@ export function formatLiteralValue(value: go.Literal, withCast: boolean): string
       }
       switch (value.type.type) {
         case "float32":
-          return `float32(${value.literal})`;
         case "float64":
-          return `float64(${value.literal})`;
+        case "int8":
+        case "int16":
         case "int32":
-          return `int32(${value.literal})`;
         case "int64":
-          return `int64(${value.literal})`;
+        case "uint8":
+        case "uint16":
+        case "uint32":
+        case "uint64":
+          return `${value.type.type}(${value.literal})`;
         default:
           return <string>value.literal;
       }

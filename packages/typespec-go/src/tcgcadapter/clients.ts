@@ -39,7 +39,13 @@ export class ClientAdapter {
   private readonly clientManagedAPIVersions: Set<go.Client>;
 
   // the module-level cloud service configurations, keyed by target cloud
-  private readonly cloudConfigurations: Map<string, go.ServiceConfiguration>;
+  private readonly cloudConfigurations: Map<
+    string,
+    {
+      configuration: go.ServiceConfiguration;
+      sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>;
+    }
+  >;
 
   // token credential audiences of constructable clients without service configurations
   private readonly legacyAudiences: Array<{
@@ -52,7 +58,7 @@ export class ClientAdapter {
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
     this.clientManagedAPIVersions = new Set<go.Client>();
-    this.cloudConfigurations = new Map<string, go.ServiceConfiguration>();
+    this.cloudConfigurations = new Map();
     this.legacyAudiences = [];
   }
 
@@ -718,8 +724,9 @@ export class ClientAdapter {
       perConfigOccurrences.push({ entry, occurrences: configOccurrences });
     }
 
-    // identifiers declared by the generated constructor, plus the client parameters that share
-    // its scope. template parameters and the endpoint field must not collide with any of these.
+    // identifiers declared by the generated constructor, the packages it references, plus the
+    // client parameters that share its scope. template parameters and the endpoint field must
+    // not collide with any of these.
     const reservedNames = new Set<string>([
       "internal",
       "options",
@@ -729,6 +736,17 @@ export class ClientAdapter {
       "err",
       "client",
       "credential",
+      "azcore",
+      "base64",
+      "cloud",
+      "errors",
+      "fmt",
+      "policy",
+      "reflect",
+      "runtime",
+      "strconv",
+      "strings",
+      "time",
     ]);
     const collectClientReservedNames = (
       client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
@@ -923,9 +941,9 @@ export class ClientAdapter {
     sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
   ): go.ServiceConfiguration {
     const targetKey = getServiceConfigurationTargetKey(entry.target);
-    const existing = this.cloudConfigurations.get(targetKey);
+    const existing = this.cloudConfigurations.get(targetKey)?.configuration;
     if (!existing) {
-      this.cloudConfigurations.set(targetKey, entry);
+      this.cloudConfigurations.set(targetKey, { configuration: entry, sdkClient });
       return entry;
     }
     if (existing.audience !== entry.audience || existing.endpoint !== entry.endpoint) {
@@ -968,10 +986,12 @@ export class ClientAdapter {
       return;
     }
 
-    const configurations = [...this.cloudConfigurations.values()];
+    const configurations = [...this.cloudConfigurations.values()].map(
+      ({ configuration }) => configuration,
+    );
     let publicConfig = this.cloudConfigurations.get(
       getServiceConfigurationTargetKey({ kind: "wellKnown", cloudName: "AzurePublic" }),
-    );
+    )?.configuration;
     let publicSource = publicConfig ? `the "${publicConfig.name}" service configuration` : "";
     for (const legacy of this.legacyAudiences) {
       if (!publicConfig) {
@@ -994,6 +1014,21 @@ export class ClientAdapter {
 
     if (configurations.length === 0) {
       return;
+    }
+
+    // custom cloud variables share the package namespace with all other generated declarations
+    const packageSymbols = getPackageSymbols(root);
+    for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
+      if (
+        configuration.target.kind === "custom" &&
+        packageSymbols.has(configuration.target.exportedVarName)
+      ) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `the Go variable ${configuration.target.exportedVarName} for service configuration "${configuration.name}" collides with another declaration in the package; rename the conflicting declaration for Go with @clientName`,
+          sdkClient.__raw.type,
+        );
+      }
     }
 
     let serviceName = root.identity;
@@ -3629,6 +3664,39 @@ function getServiceConfigurationTargetKey(target: go.ServiceConfigurationTarget)
   return target.kind === "wellKnown"
     ? `wellKnown:${target.cloudName}`
     : `custom:${target.exportedVarName}`;
+}
+
+/** returns the names of the package-level declarations generated for the package's content */
+function getPackageSymbols(pkg: go.PackageContent): Set<string> {
+  const symbols = new Set<string>();
+  for (const constant of pkg.constants) {
+    symbols.add(constant.name);
+    symbols.add(constant.valuesFuncName);
+    for (const value of constant.values) {
+      symbols.add(value.name);
+    }
+  }
+  for (const declaration of [
+    ...pkg.models,
+    ...pkg.interfaces,
+    ...pkg.unions,
+    ...pkg.paramGroups,
+    ...pkg.responseEnvelopes,
+  ]) {
+    symbols.add(declaration.name);
+  }
+  for (const client of pkg.clients) {
+    symbols.add(client.name);
+    if (client.instance?.kind === "constructable") {
+      if (client.instance.options.kind === "clientOptions") {
+        symbols.add(client.instance.options.name);
+      }
+      for (const constructor of client.instance.constructors) {
+        symbols.add(constructor.name);
+      }
+    }
+  }
+  return symbols;
 }
 
 /** fields of the generated client options type, including those promoted from the embedded azcore.ClientOptions */
