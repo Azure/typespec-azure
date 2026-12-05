@@ -20,7 +20,7 @@ beforeEach(async () => {
   );
 });
 
-describe("resource name filed should be marked with 'read' visibility and an @path decorator", () => {
+describe("resource name field should be marked with an @path decorator", () => {
   it("is valid if resource name has all decorators", async () => {
     await tester
       .expect(
@@ -55,8 +55,26 @@ describe("resource name filed should be marked with 'read' visibility and an @pa
       )
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/resource-name",
-        message: `The resource 'name' field should be marked with 'read' visibility and an @path decorator.`,
+        message: `The resource 'name' field should be marked with an @path decorator.`,
       });
+  });
+
+  it("does not report writable names with @path", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        @Azure.ResourceManager.Private.armResourceWithParameter({}, "widgets", "widgetName")
+        model Widget {
+          @path
+          @visibility(Lifecycle.Read, Lifecycle.Create)
+          name: string;
+        }
+        `,
+      )
+      .toBeValid();
   });
 });
 
