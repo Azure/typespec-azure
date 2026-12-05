@@ -67,6 +67,7 @@ import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js"
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
 
@@ -136,6 +137,7 @@ const rules = [
   noTenantLevelApisRule,
   noQueryInPointOpRule,
   useResourcePathForPutRule,
+  useStandardResourcePathRule,
   useScopeForExtensionRoutingRule,
   useScopePathStandardNameRule,
   noResourceNameConflictRule,
@@ -150,7 +152,7 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
-          rule !== useScopeForExtensionRoutingRule,
+          rule !== useScopeForExtensionRoutingRule && rule !== useStandardResourcePathRule,
         ]),
       ),
     },
