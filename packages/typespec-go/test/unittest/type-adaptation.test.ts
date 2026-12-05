@@ -421,7 +421,7 @@ describe("Recursive type adaptation", () => {
   });
 
   it(
-    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, token supplemental endpoints, numeric template defaults, escaped endpoints, and hyphenated placeholders",
+    "compiles and executes generated Go clients for colliding template names, per-cloud defaults, cloud-only placeholders, token supplemental endpoints, numeric template defaults, escaped endpoints, hyphenated placeholders, and individually and parent initialized children",
     { timeout: 240_000 },
     async () => {
       const templateModDir = path.resolve(import.meta.dirname, "../local/containingmod");
@@ -431,9 +431,10 @@ describe("Recursive type adaptation", () => {
       );
       const goSum = readFileSync(path.join(templateModDir, "go.sum"), "utf8");
 
-      const [cloudFiles, supplementalTokenFiles, collisionFiles, escapeFiles] = await Promise.all([
-        emitGoFor(
-          `
+      const [cloudFiles, supplementalTokenFiles, collisionFiles, escapeFiles, hierarchyFiles] =
+        await Promise.all([
+          emitGoFor(
+            `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -491,12 +492,12 @@ describe("Recursive type adaptation", () => {
       @route("/internal")
       @get op hostEndpoint1(): void;
     `,
-          {
-            module: "testmodule/cloudpkg",
-          },
-        ),
-        emitGoFor(
-          `
+            {
+              module: "testmodule/cloudpkg",
+            },
+          ),
+          emitGoFor(
+            `
       @service
       @server("{endpoint}/v1", "Versioned endpoint", { endpoint: url })
       @useAuth(OAuth2Auth<[{
@@ -509,12 +510,12 @@ describe("Recursive type adaptation", () => {
       @route("/items")
       @get op list(): void;
     `,
-          {
-            module: "testmodule/supplementalpkg",
-          },
-        ),
-        emitGoFor(
-          `
+            {
+              module: "testmodule/supplementalpkg",
+            },
+          ),
+          emitGoFor(
+            `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -566,12 +567,12 @@ describe("Recursive type adaptation", () => {
       @route("/ping")
       @get op ping(): void;
     `,
-          {
-            module: "testmodule/collisionpkg",
-          },
-        ),
-        emitGoFor(
-          `
+            {
+              module: "testmodule/collisionpkg",
+            },
+          ),
+          emitGoFor(
+            `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -603,11 +604,53 @@ describe("Recursive type adaptation", () => {
       @route("/ping")
       @get op ping(): void;
     `,
-          {
-            module: "testmodule/escapepkg",
-          },
-        ),
-      ]);
+            {
+              module: "testmodule/escapepkg",
+            },
+          ),
+          emitGoFor(
+            `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/government/token";
+        scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "https://public.example.com",
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "https://government.example.us",
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+
+      @access(Access.internal)
+      @route("/endpoint")
+      @get op endpoint(): void;
+
+      @clientInitialization({ initializedBy: InitializedBy.individually | InitializedBy.parent })
+      @route("/child")
+      interface Child {
+        @get op ping(): void;
+      }
+    `,
+            {
+              module: "testmodule/hierarchypkg",
+            },
+          ),
+        ]);
 
       const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsp-go-svccfg-"));
       try {
@@ -618,6 +661,7 @@ describe("Recursive type adaptation", () => {
           ["supplementalpkg", supplementalTokenFiles],
           ["collisionpkg", collisionFiles],
           ["escapepkg", escapeFiles],
+          ["hierarchypkg", hierarchyFiles],
         ] as const) {
           for (const [relPath, content] of files) {
             if (relPath === "go.mod") {
@@ -640,6 +684,7 @@ import (
 	"testmodule/cloudpkg"
 	"testmodule/collisionpkg"
 	"testmodule/escapepkg"
+	"testmodule/hierarchypkg"
 	"testmodule/supplementalpkg"
 	"time"
 
@@ -826,6 +871,39 @@ func TestEscapedEndpointsAndHyphenatedPlaceholders(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if tr.lastURL != "https://acct.sovereigneast.sovereign.example.org/%22s%22/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestIndividuallyAndParentInitializedChildEndpoint(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+	parent, err := hierarchypkg.NewTestClient(cred, &hierarchypkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = parent.NewTestChildClient().Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://public.example.com/child" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	child, err := hierarchypkg.NewTestChildClient(cred, &hierarchypkg.TestChildClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     cloud.AzureGovernment,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = child.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://government.example.us/child" {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }`,

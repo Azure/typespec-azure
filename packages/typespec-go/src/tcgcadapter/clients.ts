@@ -249,7 +249,7 @@ export class ClientAdapter {
       }
       const cloudEndpoint =
         this.ta.codeModel.type !== "azure-arm"
-          ? this.adaptServiceConfigurations(sdkClient, clientName, constructable)
+          ? this.adaptServiceConfigurations(sdkClient, clientName, parent, constructable)
           : undefined;
 
       for (const param of sdkClient.clientInitialization.parameters) {
@@ -482,12 +482,14 @@ export class ClientAdapter {
    *
    * @param sdkClient the client whose service configurations to adapt
    * @param clientName the name of the Go client type
+   * @param parent the Go client's parent in a hierarchical client
    * @param constructable the constructable for the Go client, if constructors are emitted
    * @returns the cloud-resolved endpoint when the configurations supply the endpoint
    */
   private adaptServiceConfigurations(
     sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
     clientName: string,
+    parent: go.Client | undefined,
     constructable?: go.Constructable,
   ): go.CloudEndpoint | undefined {
     const catalog = sdkClient.clientInitialization.serviceConfigurations;
@@ -805,6 +807,21 @@ export class ClientAdapter {
     };
     collectClientReservedNames(sdkClient);
 
+    // a client that's both individually constructable and created by its parent's accessor gets
+    // its endpoint field copied by name, so it must reuse the nearest cloud-resolved ancestor's
+    // field. the ancestor's name is collision-free here as it was allocated against this subtree.
+    let inheritedEndpointField: go.URIParameter | undefined;
+    for (let ancestor = parent; ancestor; ancestor = ancestor.parent) {
+      if (
+        ancestor.instance?.kind === "constructable" &&
+        ancestor.instance.endpoint?.kind === "cloudEndpoint"
+      ) {
+        inheritedEndpointField = ancestor.instance.endpoint.parameter;
+        reservedNames.add(inheritedEndpointField.name);
+        break;
+      }
+    }
+
     const templateParams = new Array<go.URIParameter>();
     const mergedParamByName = new Map<string, go.URIParameter>();
     for (const [paramName, occurrences] of occurrencesByParam) {
@@ -932,22 +949,25 @@ export class ClientAdapter {
       }
     }
 
-    let endpointFieldName = "endpoint";
-    if (reservedNames.has(endpointFieldName)) {
-      endpointFieldName = "hostEndpoint";
-      let suffix = 1;
-      while (reservedNames.has(endpointFieldName)) {
-        endpointFieldName = `hostEndpoint${suffix}`;
-        ++suffix;
+    let endpointFieldParam = inheritedEndpointField;
+    if (!endpointFieldParam) {
+      let endpointFieldName = "endpoint";
+      if (reservedNames.has(endpointFieldName)) {
+        endpointFieldName = "hostEndpoint";
+        let suffix = 1;
+        while (reservedNames.has(endpointFieldName)) {
+          endpointFieldName = `hostEndpoint${suffix}`;
+          ++suffix;
+        }
       }
+      endpointFieldParam = new go.URIParameter(
+        endpointFieldName,
+        endpointFieldName,
+        this.ta.getStringType(),
+        "required",
+        "client",
+      );
     }
-    const endpointFieldParam = new go.URIParameter(
-      endpointFieldName,
-      endpointFieldName,
-      this.ta.getStringType(),
-      "required",
-      "client",
-    );
 
     return new go.CloudEndpoint(endpointFieldParam, templateParams, bindings);
   }
