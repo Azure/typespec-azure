@@ -488,6 +488,9 @@ None
 
 Overrides the final state value for an operation
 
+Header-based values require the corresponding header in an operation response.
+Add it through the operation template's header customization parameter or the response model.
+
 ```typespec
 @Azure.Core.useFinalStateVia(finalState: valueof "original-uri" | "operation-location" | "location" | "azure-async-operation")
 ```
