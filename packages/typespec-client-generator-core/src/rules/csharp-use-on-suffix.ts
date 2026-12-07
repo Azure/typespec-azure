@@ -1,14 +1,31 @@
-import { createRule, fileRef, paramMessage, type ModelProperty } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  ListenerFlow,
+  navigateType,
+  paramMessage,
+  type Model,
+  type ModelProperty,
+  type Type,
+} from "@typespec/compiler";
+import { $ } from "@typespec/compiler/typekit";
 import { createTCGCContext } from "../context.js";
-import type { SdkModelPropertyTypeBase } from "../interfaces.js";
-import { createSdkPackage } from "../package.js";
+import {
+  getAccessOverride,
+  getAlternateType,
+  getClientInitializationOptions,
+  getUsageOverride,
+  isInScope,
+  shouldGenerateConvenient,
+} from "../decorators.js";
+import { getNonNullOptions, hasNoneVisibility } from "../internal-utils.js";
+import { getLibraryName } from "../public-utils.js";
 
 export const csharpUseOnSuffixRule = createRule({
   name: "csharp-use-on-suffix",
   description:
     "Timestamp properties and parameters should end with 'On' (or 'At' for AI libraries) for C# SDKs.",
   severity: "warning",
-  async: true,
   url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-use-on-suffix",
   docs: fileRef.fromPackageRoot("src/rules/csharp-use-on-suffix.md"),
   defaultOptions: { suffix: "On" as "On" | "At" },
@@ -31,54 +48,130 @@ export const csharpUseOnSuffixRule = createRule({
     const tcgcContext = createTCGCContext(context.program, "@azure-tools/typespec-csharp", {
       mutateNamespace: false,
     });
+    const clients = tcgcContext.getClients();
+    const operations = new Set(
+      clients.flatMap((client) => tcgcContext.getOperationsForClient(client)),
+    );
+    const scalar = $(context.program).scalar;
+    const parameterModels = new Set<Model>();
+    const reachableModels = new Set<Model>();
+    const properties: ModelProperty[] = [];
     const reportedNames = new Map<ModelProperty["node"], Set<string>>();
 
-    function checkProperty(property: SdkModelPropertyTypeBase) {
-      const target = property.__raw;
-      if (!target?.node || property.access !== "public") return;
+    function includeType(type: Type) {
+      // Unlike operation usage resolution, this also follows inherited properties.
+      navigateType(
+        type,
+        {
+          model(model) {
+            if (reachableModels.has(model)) return ListenerFlow.NoRecursion;
+            reachableModels.add(model);
+            return undefined;
+          },
+        },
+        { visitDerivedTypes: true },
+      );
+    }
 
-      const type = property.type.kind === "nullable" ? property.type.type : property.type;
+    function isTimestamp(type: Type, visiting = new Set<Type>()): boolean {
+      if (visiting.has(type)) return false;
+      visiting.add(type);
       if (
-        type.external ||
-        (type.kind !== "utcDateTime" && type.kind !== "offsetDateTime") ||
-        property.name.endsWith(suffix)
+        type.kind === "ModelProperty" ||
+        type.kind === "Scalar" ||
+        type.kind === "Union" ||
+        type.kind === "Model" ||
+        type.kind === "Enum"
+      ) {
+        const alternate = getAlternateType(tcgcContext, type);
+        if (alternate) {
+          return alternate.kind !== "externalTypeInfo" && isTimestamp(alternate, visiting);
+        }
+      }
+      if (type.kind === "ModelProperty") return isTimestamp(type.type, visiting);
+      if (type.kind === "Scalar") {
+        const { baseScalar } = type;
+        return (
+          scalar.isUtcDateTime(type) ||
+          scalar.isOffsetDateTime(type) ||
+          (baseScalar !== undefined && isTimestamp(baseScalar, visiting))
+        );
+      }
+      if (type.kind === "Union") {
+        const variants = getNonNullOptions(type);
+        return variants.length === 1 && isTimestamp(variants[0], visiting);
+      }
+      return false;
+    }
+
+    function checkProperty(property: ModelProperty) {
+      if (
+        !property.node ||
+        getAccessOverride(tcgcContext, property) === "internal" ||
+        !isInScope(tcgcContext, property) ||
+        hasNoneVisibility(tcgcContext, property) ||
+        !isTimestamp(property)
       ) {
         return;
       }
+      const propertyName = getLibraryName(tcgcContext, property, "csharp");
+      if (propertyName.endsWith(suffix)) return;
 
       // Spread, inheritance, and parameter copies can share the same source declaration.
-      const names = reportedNames.get(target.node) ?? new Set<string>();
-      if (names.has(property.name)) return;
-      names.add(property.name);
-      reportedNames.set(target.node, names);
+      const names = reportedNames.get(property.node) ?? new Set<string>();
+      if (names.has(propertyName)) return;
+      names.add(propertyName);
+      reportedNames.set(property.node, names);
 
       context.reportDiagnostic({
-        target,
-        format: { propertyName: property.name, suffix },
+        target: property,
+        format: { propertyName, suffix },
       });
     }
 
     return {
-      async exit() {
-        // Use the effective C# SDK surface, including access, scope, and alternate types.
-        // SDK-generation diagnostics are not diagnostics of this naming rule.
-        const [sdkPackage] = await createSdkPackage(tcgcContext);
-        for (const model of sdkPackage.models) {
-          if (model.access !== "public" || model.external) continue;
-          for (const property of model.properties) checkProperty(property);
+      operation(operation) {
+        parameterModels.add(operation.parameters);
+        if (
+          !operations.has(operation) ||
+          getAccessOverride(tcgcContext, operation) === "internal" ||
+          !isInScope(tcgcContext, operation) ||
+          !shouldGenerateConvenient(tcgcContext, operation)
+        ) {
+          return;
         }
-
-        const clients = [...sdkPackage.clients];
-        for (let i = 0; i < clients.length; i++) {
-          const client = clients[i];
-          clients.push(...(client.children ?? []));
-          for (const parameter of client.clientInitialization.parameters) checkProperty(parameter);
-          for (const method of client.methods) {
-            if (method.access !== "public" || !method.generateConvenient) {
-              continue;
-            }
-            for (const parameter of method.parameters) checkProperty(parameter);
+        includeType(operation.parameters);
+        includeType(operation.returnType);
+        for (const parameter of operation.parameters.properties.values()) checkProperty(parameter);
+      },
+      model(model) {
+        if (getUsageOverride(tcgcContext, model)) includeType(model);
+      },
+      union(union) {
+        if (getUsageOverride(tcgcContext, union)) includeType(union);
+      },
+      modelProperty(property) {
+        properties.push(property);
+      },
+      exit() {
+        for (const client of clients) {
+          if (!client.type) continue;
+          const parameters = getClientInitializationOptions(tcgcContext, client.type)?.parameters;
+          if (parameters) includeType(parameters);
+        }
+        // Declarations can be visited before the operations or usage overrides that include them.
+        for (const property of properties) {
+          const model = property.model;
+          if (
+            !model ||
+            !reachableModels.has(model) ||
+            parameterModels.has(model) ||
+            getAccessOverride(tcgcContext, model) === "internal" ||
+            getAlternateType(tcgcContext, model) !== undefined
+          ) {
+            continue;
           }
+          checkProperty(property);
         }
       },
     };
