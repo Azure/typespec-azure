@@ -1920,9 +1920,16 @@ export class ClientAdapter {
             adaptedPropertyParam.docs.summary = property.summary;
             adaptedPropertyParam.docs.description = property.doc;
 
+            if (go.isRuntimeValue(adaptedPropertyParam.style)) {
+              // there's no formal parameter so it doesn't belong to the group.
+              // if the group contains only such params then it evaporates.
+              addParameterToMethod(adaptedPropertyParam, propertyOpParam);
+              continue;
+            }
+
             if (
               adaptedPropertyParam.style === "required" ||
-              adaptedPropertyParam.style === "literal"
+              go.isLiteralParameter(adaptedPropertyParam.style)
             ) {
               // Required params stay in the named parameter group
               // Create the param group if it doesn't exist yet
@@ -2000,7 +2007,7 @@ export class ClientAdapter {
 
       addParameterToMethod(adaptedParam, opParam);
 
-      if (adaptedParam.style !== "required" && adaptedParam.style !== "literal") {
+      if (adaptedParam.style !== "required" && !go.isLiteralParameter(adaptedParam.style)) {
         // add optional method param to the options param group
         if (!optionalGroup) {
           throw new AdapterError(
@@ -2185,7 +2192,12 @@ export class ClientAdapter {
     }
 
     let paramStyle = this.adaptParameterStyle(methodParam);
-    if (opParam.kind === "body") {
+    if (opParam.kind === "header") {
+      const runtimeValue = getRuntimeHeaderValue(opParam);
+      if (runtimeValue) {
+        paramStyle = new go.RuntimeValue(runtimeValue);
+      }
+    } else if (opParam.kind === "body") {
       const contentType = this.adaptContentType(opParam.defaultContentType);
       // only force modeled body params to be required (binary payloads can be optional)
       if (
@@ -2202,7 +2214,7 @@ export class ClientAdapter {
       method.kind === "sseMethod" ? ["streaming"] : undefined,
     );
     // required and literal params are always passed by value
-    const byVal = go.isRequiredParameter(paramStyle) || paramStyle === "literal";
+    const byVal = go.isRequiredParameter(paramStyle) || go.isLiteralParameter(paramStyle);
 
     let adaptedParam: go.MethodParameter;
     switch (opParam.kind) {
@@ -3125,7 +3137,7 @@ export class ClientAdapter {
     const structType = new go.Struct(this.ta.getPkg(), paramGroup.groupName);
     structType.docs = paramGroup.docs;
     for (const param of paramGroup.params) {
-      if (param.style === "literal") {
+      if (go.isLiteralParameter(param.style)) {
         continue;
       }
       const field = new go.StructField(param.name, param.type);
@@ -3846,6 +3858,25 @@ function collectAPIVersionParams(
   };
   recursiveCollect(sdkClient);
   return apiVersionParams;
+}
+
+/**
+ * returns the kind of value computed at runtime for the specified header or
+ * undefined if the header's value isn't computed by the generated code.
+ * these are the OASIS repeatable requests headers which the SDK sets.
+ *
+ * @param header the header parameter to inspect
+ * @returns the runtime value kind or undefined
+ */
+function getRuntimeHeaderValue(header: tcgc.SdkHeaderParameter): go.RuntimeValueKind | undefined {
+  switch (header.serializedName.toLowerCase()) {
+    case "repeatability-first-sent":
+      return "now";
+    case "repeatability-request-id":
+      return "uuid";
+    default:
+      return undefined;
+  }
 }
 
 /** contains the common set of param info needed to adapt the parameter's style */

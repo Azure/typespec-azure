@@ -206,7 +206,17 @@ export function hasDecorator(
  * @param literal the literal for which to create the doc comment
  * @returns the doc comment
  */
-export function getClientDefaultValueDoc(literal: go.Literal): string {
+export function getClientDefaultValueDoc(defaultValue: go.Literal | go.RuntimeValue): string {
+  if (defaultValue.kind === "runtimeValue") {
+    switch (defaultValue.value) {
+      case "now":
+        return "If not specified, the current time is used.";
+      case "uuid":
+        return "If not specified, a new UUID is generated.";
+    }
+  }
+
+  const literal = defaultValue;
   let value = <string>literal.literal;
   switch (literal.type.kind) {
     case "constant":

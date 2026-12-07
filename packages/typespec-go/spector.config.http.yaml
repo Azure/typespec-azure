@@ -40,6 +40,7 @@ specs:
   "server/versions/not-versioned": { options: { module: unversionedgroup } }
   "server/versions/versioned": { options: { module: versionedgroup } }
   "special-headers/conditional-request": { options: { module: condreqgroup } }
+  "special-headers/repeatability": { options: { module: repeatabilitygroup } }
   "special-words": { options: { module: specialwordsgroup } }
   "streaming/sse": { options: { module: ssegroup } }
   "type/array": { options: { module: arraygroup, slice-elements-byval: true } }
@@ -74,8 +75,6 @@ specs:
   # --- Not generated yet (tracked skips) ---
   # TODO: https://github.com/Azure/typespec-azure/issues/4946
   "response/status-code-range": false
-  # TODO: https://github.com/Azure/typespec-azure/issues/4957
-  "special-headers/repeatability": false
   # TODO: https://github.com/Azure/typespec-azure/issues/4934
   "streaming/jsonl": false
   # not a real scenario

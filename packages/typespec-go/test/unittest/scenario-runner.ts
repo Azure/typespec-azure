@@ -31,7 +31,7 @@ const SCENARIOS_UPDATE = process.env["SCENARIOS_UPDATE"] === "true";
  * Requires `gofmt` (part of the Go toolchain) on PATH; a clear error is thrown
  * otherwise since the expected snapshots are formatted.
  */
-function gofmt(source: string): string {
+export function gofmt(source: string): string {
   try {
     return execFileSync("gofmt", ["-s"], { input: source, encoding: "utf8" });
   } catch (err) {
@@ -126,6 +126,8 @@ export async function emitGoFor(
   code: string,
   options: GoEmitterOptions = {},
   inputFiles: Record<string, string> = {},
+  // modifies the adapted code model before codegen, for code model shapes the adapter doesn't produce
+  transformCodeModel?: (codeModel: ReturnType<Adapter["tcgcToGoCodeModel"]>) => void,
 ): Promise<Map<string, string>> {
   // Additional input files (for example the `examples/**.json` that drive
   // sample generation) are injected into the in-memory file system at the exact
@@ -181,6 +183,7 @@ export async function emitGoFor(
 
   const adapter = await Adapter.create(context);
   const codeModel = adapter.tcgcToGoCodeModel();
+  transformCodeModel?.(codeModel);
 
   let filePrefix = (emitterOptions["file-prefix"] as string | undefined) ?? "zz_";
   if (filePrefix.length > 0 && !filePrefix.endsWith("_")) {

@@ -257,7 +257,7 @@ function generateConstructors(
         if (!param.docs.description && !param.docs.summary) {
           ctorText += "\n";
         }
-        ctorText += `${indent.get()}${helpers.comment(`The default value is ${helpers.formatLiteralValue(param.style.defaultValue, false)}`, "// ")}.\n`;
+        ctorText += `${indent.get()}${helpers.comment(`The default value is ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(param.style), false)}`, "// ")}.\n`;
       }
       ctorText += `${indent.get()}${naming.ensureNameCase(param.name)} ${param.type.kind === "ptr" ? "" : "*"}${go.getTypeDeclaration(param.type, client.pkg)}\n`;
     }
@@ -479,7 +479,7 @@ function generateConstructors(
         } else {
           name = naming.ensureNameCase(param.name);
         }
-        ctorText += `${indent.get()}${param.name} := ${helpers.formatLiteralValue(param.style.defaultValue, true)}\n`;
+        ctorText += `${indent.get()}${param.name} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(param.style), true)}\n`;
         ctorText += `${indent.get()}if options.${name} != ${helpers.zeroValue(param)} {\n`;
         ctorText += `${indent.push().get()}${param.name} = ${go.isAPIVersionParameter(param) ? "" : "*"}options.${name}\n`;
         ctorText += `${indent.pop().get()}}\n`;
@@ -572,7 +572,10 @@ function generateConstructors(
                 } else {
                   const fallbackValue = go.isClientSideDefault(binding.style)
                     ? helpers.formatValue(
-                        helpers.formatLiteralValue(binding.style.defaultValue, false),
+                        helpers.formatLiteralValue(
+                          helpers.getLiteralDefaultValue(binding.style),
+                          false,
+                        ),
                         go.unwrapPtr(param.type),
                         imports,
                       )

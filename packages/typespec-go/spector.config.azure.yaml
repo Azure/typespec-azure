@@ -60,6 +60,7 @@ specs:
   "azure/core/model": { options: { module: coremodelgroup } }
   "azure/core/page/client.tsp": { options: { module: azurepagegroup } }
   "azure/core/scalar": { options: { module: corescalargroup } }
+  "azure/core/traits": { options: { module: coretraitsgroup } }
   "azure/encode/duration": { options: { module: encodedurationgroup } }
   "azure/example/basic": { options: { module: examplebasicgroup } }
   "azure/payload/pageable": { options: { module: pageablegroup } }
@@ -89,7 +90,3 @@ specs:
   "client/structure/two-operation-group/client.tsp": { options: { module: twoopgroup } }
   "resiliency/srv-driven": { options: { module: srvdrivennewgroup } }
   "resiliency/srv-driven/old.tsp": { options: { module: srvdrivenoldgroup } }
-
-  # --- Not generated yet (tracked skips) ---
-  # TODO: https://github.com/Azure/typespec-azure/issues/4957
-  "azure/core/traits": false
