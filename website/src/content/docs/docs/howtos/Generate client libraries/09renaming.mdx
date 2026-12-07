@@ -115,12 +115,9 @@ func (client *PetStoreNamespaceClient) Get(ctx context.Context, name string, opt
 
 ### Renaming models and attributes
 
-You can rename models and attributes. [Renames have a target](https://microsoft.github.io/typespec/standard-library/projected-names#known-targets):
+You can rename models and attributes with `@clientName`. An unscoped rename applies to all emitters; a language-scoped rename, such as `csharp`, `javascript`, `python`, `java`, or `go`, takes priority for that emitter. `client` is not a special scope for all client emitters. See [Language scopes](./01setup.mdx#language-scopes) for supported names and syntax.
 
-- `client` means that all client will use that name
-- `csharp`, `javascript`, `python`, `java` means you target this specific language
-
-Language target takes priority over `client` target. By default, an unscoped `@clientName` applies to all emitters. To resolve a naming collision only in a generated SDK, scope the rename to that emitter; exclude `autorest` with `"!autorest"` when you also need to preserve the name emitted in OpenAPI.
+To resolve a naming collision only in a generated SDK, scope the rename to that emitter; exclude `autorest` with `"!autorest"` when you also need to preserve the name emitted in OpenAPI.
 
 > **NOTE:** As model name do not get serialized as JSON, sometimes the best choice is to rename the main TYPESPEC for clarity. Talk to your emitter contact is you're unsure
 > if you should rename the model in the main TYPESPEC or customize it.
@@ -438,6 +435,8 @@ The `exact()` function marks a client name so that the TCGC type graph sets `isE
 
 `exact()` supports language scoping, so you can preserve exact casing for a specific language while letting others apply their own conventions.
 
+Exact naming is also preserved on named unions and on the nullable wrappers of named nullable unions. If `@alternateType` introduces an anonymous nullable wrapper around an exact-named union, the inner union keeps its exact name while the generated wrapper is not itself exact-named. For a string `@clientLocation` target, use `exact("vMHost")` to preserve the subclient name; it can create a virtual subclient or reuse an existing group with the same normalized name. These flags still require support from the consuming emitter.
+
 <ClientTabs>
 
 ```typespec title=main.tsp
@@ -515,4 +514,6 @@ For determining the final name of a TypeSpec entity when used in a client SDK (e
 3. Check the friendly name
 4. Use the original name in the spec
 
-**Note: If the object name is from `@clientName` decorator, do not apply your language's casing rules on it. If it's not, apply your language's heuristics (i.e. for Python, apply snake casing)**
+When a `@friendlyName` template uses `{name}` from a source type, TCGC uses that source type's scoped `@clientName` by default. For example, renaming a source model to `AIGateway` also changes a `{name}ListResult` friendly name to `AIGatewayListResult` for that scope. An explicit `@clientName` on the resulting type still takes priority. Emitters can preserve friendly names based on the original TypeSpec source names by setting `use-client-name-for-friendly-name-source: false`.
+
+**Note: Language emitters may apply idiomatic casing to names supplied by `@clientName`. Only a name wrapped with `exact()` sets `isExactName` and asks the emitter to preserve it unchanged.**
