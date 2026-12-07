@@ -163,7 +163,7 @@ const libDef = {
     NameCollision: {
       severity: "error",
       messages: {
-        default: paramMessage`The emitter automatically renamed one or more types which resulted in a type name collision. Please update the client.tsp to rename the type(s) to avoid the collision: ${"msg"}`,
+        default: paramMessage`One or more types map to the same Go type name. Please update the client.tsp to rename the type(s) to avoid the collision: ${"msg"}`,
       },
     },
     UnsupportedTsp: {

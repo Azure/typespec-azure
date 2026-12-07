@@ -89,6 +89,13 @@ describe("expect all rules to be defined", () => {
     strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
   });
 
+  it("keeps standard resource path validation opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
   it("keeps combined SDK naming guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/use-correct-verb";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
@@ -307,6 +314,15 @@ describe("expect all rules to be defined", () => {
 
   it("keeps ARM resource-group path guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps ARM PATCH body safety guidance opt-in in the resource-manager preset", () => {
+    const name = "no-unsafe-patch-body-properties";
+    const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });

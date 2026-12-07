@@ -115,6 +115,7 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
     "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info": false,
     "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint": true,
+    "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties": false,
     "@azure-tools/typespec-azure-resource-manager/patch-envelope": true,
     "@azure-tools/typespec-azure-resource-manager/private-endpoint-apis-missing": false,
     "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema": false,
@@ -131,6 +132,7 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing": false,
     "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes": false,
     "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": false,
+    "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path": false,
 
     // TCGC rules
     "@azure-tools/typespec-client-generator-core/require-client-suffix": true,
