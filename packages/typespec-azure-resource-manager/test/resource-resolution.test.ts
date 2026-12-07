@@ -1517,7 +1517,7 @@ interface ExplicitLegacies {
     expectResolvedResourceNames(baseline, [
       ["DefaultStandard", paths.defaultStandard, "DefaultStandard"],
       ["ExplicitStandard", paths.explicitStandard, "ExplicitStandardName"],
-      ["DefaultLegacy", paths.defaultLegacy, "DefaultLegacies"],
+      ["DefaultLegacy", paths.defaultLegacy, "DefaultLegacy"],
       ["ExplicitLegacy", paths.explicitLegacy, "ExplicitLegacyName"],
     ]);
 
@@ -1530,7 +1530,7 @@ interface ExplicitLegacies {
     expectResolvedResourceNames(modelNames, [
       ["DefaultStandard", paths.defaultStandard, "ClientDefaultStandard"],
       ["ExplicitStandard", paths.explicitStandard, "ExplicitStandardName"],
-      ["DefaultLegacy", paths.defaultLegacy, "DefaultLegacies"],
+      ["DefaultLegacy", paths.defaultLegacy, "DefaultLegacy"],
       ["ExplicitLegacy", paths.explicitLegacy, "ExplicitLegacyName"],
     ]);
 
@@ -4367,7 +4367,7 @@ model MoveResponse {
         provider: "Microsoft.ContosoProviderHub",
         types: ["buildings", "employeeResources"],
       },
-      resourceName: "BuildingsEmployeeResources",
+      resourceName: "BuildingEmployeeResource",
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/buildings/{buildingName}/employeeResources/{employeeId}",
     });
@@ -4407,7 +4407,7 @@ model MoveResponse {
         provider: "Microsoft.ContosoProviderHub",
         types: ["buildings", "rooms", "employeeResources"],
       },
-      resourceName: "RoomsEmployeeResources",
+      resourceName: "RoomEmployeeResource",
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/buildings/{buildingName}/rooms/{roomId}/employeeResources/{employeeId}",
     });
@@ -4801,7 +4801,7 @@ model MoveResponse {
       },
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/buildings/{buildingName}/employeeResources/{employeeId}",
-      resourceName: "BuildingsEmployeeResources",
+      resourceName: "BuildingEmployeeResource",
     });
 
     const roomScope = provider.resources[1];
@@ -4841,7 +4841,7 @@ model MoveResponse {
       },
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/buildings/{buildingName}/rooms/{roomId}/employeeResources/{employeeId}",
-      resourceName: "RoomsEmployeeResources",
+      resourceName: "RoomEmployeeResource",
     });
     const building = provider.resources[2];
     ok(building);

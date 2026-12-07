@@ -276,7 +276,7 @@ describe("no-resource-name-conflict", () => {
     async (crossScope) => {
       await tester.expect(legacySpec(false, crossScope)).toEmitDiagnostics({
         ...diagnostic,
-        message: /Resource name 'VirtualMachinesRunCommands'/,
+        message: /Resource name 'VirtualMachineRunCommand'/,
       });
     },
   );

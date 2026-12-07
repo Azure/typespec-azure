@@ -180,7 +180,7 @@ For existing specifications using `Azure.ResourceManager.Legacy.LegacyOperations
 so different paths can produce the same name. For example, both
 `Microsoft.Compute/virtualMachines/runCommands` and
 `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands` default to
-`VirtualMachinesRunCommands`.
+`VirtualMachineRunCommand`.
 
 The following example supplies explicit names at subscription and tenant scope:
 
