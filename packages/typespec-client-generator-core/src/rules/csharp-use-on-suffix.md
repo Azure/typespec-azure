@@ -5,9 +5,6 @@ It applies to public C# timestamp properties and parameters of type `utcDateTime
 #### ❌ Incorrect
 
 ```tsp
-@service
-namespace Example;
-
 model Widget {
   creationTime: utcDateTime;
   expirationTime: offsetDateTime;
@@ -20,9 +17,6 @@ op read(@query startTime: utcDateTime): Widget;
 #### ✅ Correct
 
 ```tsp
-@service
-namespace Example;
-
 model Widget {
   createdOn: utcDateTime;
   expiresOn: offsetDateTime;
@@ -35,9 +29,9 @@ op read(@query startedOn: utcDateTime): Widget;
 When the wire name or the name used by other languages is intentional, prefer C#-scoped overrides in your client customization file rather than renaming the TypeSpec member:
 
 ```tsp
-@@clientName(Example.Widget.creationTime, "CreatedOn", "csharp");
-@@clientName(Example.Widget.expirationTime, "ExpiresOn", "csharp");
-@@clientName(Example.read::parameters.startTime, "startedOn", "csharp");
+@@clientName(Widget.creationTime, "CreatedOn", "csharp");
+@@clientName(Widget.expirationTime, "ExpiresOn", "csharp");
+@@clientName(read::parameters.startTime, "startedOn", "csharp");
 ```
 
 ## AI SDK libraries
