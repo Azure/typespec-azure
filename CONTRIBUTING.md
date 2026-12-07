@@ -1,4 +1,22 @@
-# Common contributing steps
+# Contributing
+
+## Table of contents
+
+- [Common contributing steps](#common-contributing-steps)
+- [Prerequisites](#prerequisites)
+- [Adding a new package](#adding-a-new-package)
+- [Testing a change in repo azure-rest-api-specs](#testing-a-change-in-repo-azure-rest-api-specs)
+- [Breaking changes](#breaking-changes)
+- [Working with the core submodule](#working-with-the-core-submodule)
+- [Testing, formatting, and linting](#testing-formatting-and-linting)
+- [E2E tests](#e2e-tests)
+- [Publishing](#publishing)
+- [Make a patch release](#make-a-patch-release)
+- [Creating release notes](#creating-release-notes)
+- [llms.txt](#llmstxt)
+- [Labels](#labels)
+
+## Common contributing steps
 
 Most of the steps for working in this repo are the same as those for working
 in https://github.com/microsoft/typespec. Refer to
@@ -6,7 +24,7 @@ https://github.com/microsoft/typespec/blob/main/CONTRIBUTING.md for most common
 day-to-day operations. The rest of this document only covers the things that
 are unique to this repo.
 
-# Prerequisites
+## Prerequisites
 
 [mise](https://mise.jdx.dev/getting-started.html) is the recommended way to
 install the repository's development tools consistently across platforms.
@@ -44,7 +62,126 @@ that load the `typescript` package see TypeScript 6. A workspace package extensi
 also gives Alloy's CLI native TypeScript because it resolves `typescript/bin/tsc`
 directly.
 
-# Testing a change in repo azure-rest-api-specs
+## Adding a new package
+
+Follow these steps to add a new npm package to this repo and prepare it for publishing.
+
+> [!IMPORTANT]
+> Every package under `packages/` that is not marked private is published to npm automatically when its changes merge to `main`. Mark a new package `"private": true` until it is ready for its first public release.
+
+### 1. Create the package
+
+Create a new folder under `packages/` that follows the layout of the existing packages:
+
+| Item                                   | Purpose                                                             |
+| -------------------------------------- | ------------------------------------------------------------------- |
+| `package.json`                         | Package name, version, scripts, dependencies and the `private` flag |
+| `src/`                                 | Source code                                                         |
+| `test/`                                | Tests                                                               |
+| `scripts/`                             | Package-specific scripts (optional)                                 |
+| `tsconfig.json`, `tsconfig.build.json` | TypeScript configuration for development and build                  |
+| `vitest.config.ts`                     | Test configuration                                                  |
+| `README.md`                            | What the package does and how to use it                             |
+| `CHANGELOG.md`                         | Release history, updated by the release tooling                     |
+| `LICENSE`                              | MIT license, matching the repo                                      |
+
+Requirements:
+
+- Name the package under the `@azure-tools/` scope.
+- Reference other packages in this repo with workspace dependencies (`"workspace:^"`).
+- Add `README.md`, `CHANGELOG.md` and `LICENSE` before the first release. They are published with the package and populate its npmjs.com page.
+
+### 2. Mark the package private
+
+Set `private` to `true` in the new package's `package.json`:
+
+```json
+{
+  "name": "@azure-tools/<package-name>",
+  "private": true
+}
+```
+
+A private package is excluded from publishing. Keep the flag in place until the package is ready for its first public release (see [step 6](#6-publish-the-first-release)).
+
+### 3. Choose a versioning strategy
+
+Decide how the package is versioned:
+
+- **Lockstep**: the package releases on the same schedule and version step as the core Azure libraries. Use this for packages that depend closely on the core libraries or must ship with them.
+- **Independent**: the package releases on its own schedule, like an emitter. Use this only when the package has a clear reason to ship separately. Coordinate with the repo maintainers on how version updates are automated for it.
+
+When in doubt, start with lockstep. A package can move to independent versioning later.
+
+### 4. Register the package in the Chronus config
+
+Releases are managed by [Chronus](https://github.com/timotheeguerin/chronus) through [`.chronus/config.yaml`](.chronus/config.yaml).
+
+For a lockstep package, add the package name to the `packages` list of the `typespec-azure` version policy:
+
+```yaml
+versionPolicies:
+  - name: typespec-azure
+    type: lockstep
+    step: minor
+    packages:
+      - "@azure-tools/typespec-autorest"
+      - "@azure-tools/typespec-azure-core"
+      # ...
+      - "@azure-tools/<package-name>"
+```
+
+For an independent package, do not add it to the lockstep policy. Its version is driven by its own change entries.
+
+The Chronus config controls how versions are bumped. Publishing is driven by the package version: when a release bumps the version, the publishing pipeline publishes the package.
+
+### 5. Add change entries
+
+Every pull request that changes a package must include a change entry. Run:
+
+```bash
+pnpm change add
+```
+
+Select the package and the change kind:
+
+| Change kind    | Version bump | Use for                              |
+| -------------- | ------------ | ------------------------------------ |
+| `internal`     | None         | Changes that are not user facing     |
+| `dependencies` | None         | Dependency bumps                     |
+| `fix`          | Patch        | Fixes to existing features           |
+| `feature`      | Minor        | New features                         |
+| `deprecation`  | Minor        | Deprecations that are not breaking   |
+| `breaking`     | Major        | Changes that break existing features |
+
+Changes limited to Markdown files (`*.md`) and test files (`*.test.ts`, `*.e2e.ts`) do not require a change entry.
+
+### 6. Publish the first release
+
+Split the work into two pull requests:
+
+1. **Package pull request**: the package code, tests, `README.md`, `CHANGELOG.md`, `LICENSE` and `"private": true`. Merging it publishes nothing.
+2. **Release pull request**: remove `"private": true` and add the Chronus config change. Merge it so the first version ships with the intended release.
+
+Coordinate the first release with the current release owner, either in the monthly release or in an out-of-band release.
+
+Packages merged to `main` are also published to the nightly dev feed. A change is available there before it reaches the latest stable release on npm.
+
+After the release, confirm that the package's npmjs.com page shows the expected version, README and license.
+
+### Checklist
+
+- [ ] Package folder created under `packages/` with an `@azure-tools/` name
+- [ ] `"private": true` set in `package.json`
+- [ ] `README.md`, `CHANGELOG.md` and `LICENSE` added
+- [ ] Versioning strategy chosen (lockstep or independent)
+- [ ] Package registered in `.chronus/config.yaml` (lockstep only)
+- [ ] Change entries included in every pull request
+- [ ] `"private": true` removed in the release pull request
+- [ ] First release coordinated with the release owner
+- [ ] npmjs.com package page verified after publishing
+
+## Testing a change in repo azure-rest-api-specs
 
 If you are proposing a change that is likely to impact existing specs, it's
 recommended to test a private of the change before merging.
@@ -84,11 +221,11 @@ recommended to test a private of the change before merging.
 
 Example: https://github.com/Azure/azure-rest-api-specs/pull/26684
 
-# Breaking changes
+## Breaking changes
 
 See [docs/breaking-changes.md](docs/breaking-changes.md) for guidelines on rolling out breaking changes across TypeSpec, the spec repo, and SDK repos.
 
-# Working with the core submodule
+## Working with the core submodule
 
 This repository uses a git
 [submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules) for the
@@ -99,7 +236,7 @@ below are are really just one possible workflow. There's more than one way
 to accomplish these tasks and if you prefer to do it differently, that's
 fine too!
 
-## Configuring git to recurse submodules automatically for most commands
+### Configuring git to recurse submodules automatically for most commands
 
 Run the following command:
 
@@ -113,7 +250,7 @@ submodules.
 
 NOTE: git clone is exceptional, see below.
 
-## Cloning recursively
+### Cloning recursively
 
 `git clone` does not recurse submodules automatically, even with
 submodule.recurse=true as configured above.
@@ -124,7 +261,7 @@ Fork the repo, then clone recursively as follows:
 git clone --recurse-submodules https://github.com/(your_username)/typespec-azure
 ```
 
-## Updating and initializing the submodule
+### Updating and initializing the submodule
 
 In some situations, even with the above setting, you may still end up with the core/ folder
 being uninitialized and not having a good clone of microsoft/typespec, or with the core/ folder
@@ -135,7 +272,7 @@ following command to update and initialize the submodule:
 git submodule update --init
 ```
 
-## Point the submodule origin remote to your fork
+### Point the submodule origin remote to your fork
 
 You can change the remotes of the submodule so that `origin` is your fork of
 microsoft/typespec rather than microsoft/typespec itself, and microsoft/typespec is
@@ -149,7 +286,7 @@ git remote add origin https://github.com/(your_username)/typespec
 git remote add upstream https://github.com/microsoft/typespec
 ```
 
-## Forcing dependabot to send a submodule update PR
+### Forcing dependabot to send a submodule update PR
 
 Normally, the submodule is updated automatically once per day (except on
 weekends) by automated PRs from dependabot. If you would like dependabot to
@@ -159,7 +296,7 @@ perform an update right away, you can:
 - Click on "Last updated X hours ago" link
 - Click on "Check for updates button"
 
-## Making a cross-cutting change across both repos
+### Making a cross-cutting change across both repos
 
 1. Make matching branches:
 
