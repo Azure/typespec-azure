@@ -58,4 +58,40 @@ describe("Runtime values", () => {
     expect(files.get("zz_options.go")).toContain("ClientRequestID *string");
     gofmt(files.get("fake/zz_widgets_server.go")!);
   });
+
+  it("uses local names that don't collide with existing locals", async () => {
+    const files = await emitGoFor(`
+      @service
+      namespace Widgets;
+
+      @post op action(@header("Repeatability-Request-ID") req?: string): void;
+    `);
+
+    const client = files.get("zz_widgets_client.go")!;
+    expect(client).toContain("reqValue, reqValueErr := runtime.NewUUID()");
+    expect(client).toContain('req.Raw().Header["Repeatability-Request-ID"] = []string{reqValue}');
+  });
+
+  it("removes a parameter group that only contains runtime values", async () => {
+    const files = await emitGoFor(
+      `
+      @service
+      namespace Widgets;
+
+      model RepeatHeaders {
+        @header("Repeatability-Request-ID") repeatabilityRequestId?: string;
+        @header("Repeatability-First-Sent") repeatabilityFirstSent?: utcDateTime;
+      }
+
+      @post op action(headers: RepeatHeaders): void;
+    `,
+      { "generate-fakes": true },
+    );
+
+    expect(files.get("zz_widgets_client.go")).toContain(
+      "func (client *WidgetsClient) Action(ctx context.Context, options *WidgetsClientActionOptions)",
+    );
+    expect(files.get("zz_options.go")).not.toContain("RepeatHeaders");
+    expect(files.get("fake/zz_widgets_server.go")).toContain("w.srv.Action(req.Context(), nil)");
+  });
 });

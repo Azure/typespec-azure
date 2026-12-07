@@ -503,6 +503,34 @@ export function createRequestHandler(
   }
 
   let contentType: string | undefined;
+  // names in scope that locals declared when setting headers must not collide with
+  const headerLocals = [
+    "body",
+    "client",
+    "ctx",
+    "err",
+    "firstPage",
+    "formData",
+    "host",
+    "nextLink",
+    "options",
+    "req",
+    "reqQP",
+    "unencodedParams",
+    "urlPath",
+    rawQueryValues,
+    queryErr,
+    queryURL,
+  ].map((name) => ({ name }));
+  for (const param of method.parameters) {
+    const paramName = naming.uncapitalize(param.name);
+    if (param.group) {
+      headerLocals.push({ name: naming.uncapitalize(param.group.name) });
+    } else if (!go.isLiteralParameter(param.style)) {
+      headerLocals.push({ name: param.name });
+    }
+    headerLocals.push({ name: `${paramName}Default` }, { name: `${paramName}Param` });
+  }
   for (const param of methodParamGroups.headerParams.sort(
     (a: go.HeaderParameter, b: go.HeaderParameter) => {
       return helpers.sortAscending(a.headerName, b.headerName);
@@ -545,18 +573,18 @@ export function createRequestHandler(
       go.isLiteralParameter(param.style) ||
       go.isClientSideDefault(param.style)
     ) {
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, headerLocals, imports, indent);
     } else if (param.location === "client" && !param.group) {
       // global optional param
       text += `${indent.get()}if client.${param.name} != nil {\n`;
       indent.push();
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, headerLocals, imports, indent);
       indent.pop();
       text += `${indent.get()}}\n`;
     } else {
       text += emitParamGroupCheck(param, indent);
       indent.push();
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, headerLocals, imports, indent);
       indent.pop();
       text += `${indent.get()}}\n`;
     }
@@ -915,12 +943,14 @@ function emitClientSideDefault(
  * it includes handling for client-side defaults.
  *
  * @param headerParam the header param to be set
+ * @param locals the names in scope. any locals declared are added to it
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
  * @returns the code for setting a header
  */
 function emitHeaderSet(
   headerParam: go.HeaderParameter,
+  locals: Array<{ name: string }>,
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
@@ -933,7 +963,7 @@ function emitHeaderSet(
     return headerText;
   } else if (go.isRuntimeValue(headerParam.style)) {
     // there's no formal parameter, the value is always computed
-    return emitRuntimeValueHeaderSet(headerParam, headerParam.style, imports, indent);
+    return emitRuntimeValueHeaderSet(headerParam, headerParam.style, locals, imports, indent);
   } else if (
     headerParam.location === "method" &&
     go.isClientSideDefault(headerParam.style) &&
@@ -948,6 +978,7 @@ function emitHeaderSet(
     headerText += emitRuntimeValueHeaderSet(
       headerParam,
       headerParam.style.defaultValue,
+      locals,
       imports,
       indent,
     );
@@ -967,6 +998,7 @@ function emitHeaderSet(
  *
  * @param headerParam the header param to be set
  * @param runtimeValue the value to compute
+ * @param locals the names in scope. any locals declared are added to it
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
  * @returns the code for setting the header
@@ -974,6 +1006,7 @@ function emitHeaderSet(
 function emitRuntimeValueHeaderSet(
   headerParam: go.HeaderParameter,
   runtimeValue: go.RuntimeValue,
+  locals: Array<{ name: string }>,
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
@@ -999,9 +1032,11 @@ function emitRuntimeValueHeaderSet(
         );
       }
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      // there's no formal parameter with this name so it's safe to use as a local
-      value = naming.uncapitalize(headerParam.name);
-      const errVar = `${value}Err`;
+      const localName = naming.uncapitalize(headerParam.name);
+      value = helpers.getUniqueVarName(locals, [localName, `${localName}Value`]);
+      locals.push({ name: value });
+      const errVar = helpers.getUniqueVarName(locals, [`${value}Err`]);
+      locals.push({ name: errVar });
       text += `${indent.get()}${value}, ${errVar} := runtime.NewUUID()\n`;
       text += `${indent.get()}if ${errVar} != nil {\n`;
       text += `${indent.push().get()}return nil, ${errVar}\n`;

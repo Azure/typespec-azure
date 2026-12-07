@@ -1920,6 +1920,13 @@ export class ClientAdapter {
             adaptedPropertyParam.docs.summary = property.summary;
             adaptedPropertyParam.docs.description = property.doc;
 
+            if (go.isRuntimeValue(adaptedPropertyParam.style)) {
+              // there's no formal parameter so it doesn't belong to the group.
+              // if the group contains only such params then it evaporates.
+              addParameterToMethod(adaptedPropertyParam, propertyOpParam);
+              continue;
+            }
+
             if (
               adaptedPropertyParam.style === "required" ||
               go.isLiteralParameter(adaptedPropertyParam.style)
