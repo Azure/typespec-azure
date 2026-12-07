@@ -326,8 +326,8 @@ export function getMethodParameters(
       if (!paramGroups.includes(param.group)) {
         paramGroups.push(param.group);
       }
-    } else if (param.type.kind === "literal") {
-      // don't generate a parameter for a constant
+    } else if (param.type.kind === "literal" || go.isRuntimeValue(param.style)) {
+      // don't generate a parameter for a constant or a value computed at runtime
       // NOTE: this check must come last as non-required optional constants
       // in header/query params get dumped into the optional params group
       continue;
@@ -668,6 +668,18 @@ export function formatValue(paramName: string, type: go.WireType, imports: Impor
     default:
       return `${star}${paramName}`;
   }
+}
+
+// returns the literal value of the specified client-side default.
+// runtime values are only supported for method header params which are handled separately.
+export function getLiteralDefaultValue(csd: go.ClientSideDefault): go.Literal {
+  if (csd.defaultValue.kind === "runtimeValue") {
+    throw new CodegenError(
+      "InternalError",
+      `unexpected runtime client-side default value ${csd.defaultValue.value}`,
+    );
+  }
+  return csd.defaultValue;
 }
 
 // returns the clientDefaultValue of the specified param.

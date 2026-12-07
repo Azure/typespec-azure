@@ -1,0 +1,61 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See License.txt in the project root for license information.
+
+import { describe, expect, it } from "vitest";
+import * as go from "../../src/codemodel/index.js";
+import { emitGoFor, gofmt } from "./scenario-runner.js";
+
+describe("Runtime values", () => {
+  // the adapter doesn't (yet) produce client-side defaults with runtime values,
+  // so the optional headers are converted after adaptation.
+  it("computes client-side default header values only when the option isn't specified", async () => {
+    const files = await emitGoFor(
+      `
+      @service
+      namespace Widgets;
+
+      @get op read(
+        @header("x-ms-client-request-id") clientRequestId?: string,
+        @header("x-ms-sent") sent?: utcDateTime,
+      ): void;
+    `,
+      { "generate-fakes": true },
+      {},
+      (codeModel) => {
+        for (const client of codeModel.root.clients) {
+          for (const method of client.methods) {
+            for (const param of method.parameters) {
+              if (param.kind !== "headerScalarParam") {
+                continue;
+              }
+              const value = param.headerName === "x-ms-sent" ? "now" : "uuid";
+              param.style = new go.ClientSideDefault(new go.RuntimeValue(value));
+            }
+          }
+        }
+      },
+    );
+
+    // gofmt fails on syntax errors
+    const client = gofmt(files.get("zz_widgets_client.go")!);
+    expect(client).toContain(
+      `	if options != nil && options.ClientRequestID != nil {
+		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{*options.ClientRequestID}
+	} else {
+		clientRequestID, clientRequestIDErr := runtime.NewUUID()
+		if clientRequestIDErr != nil {
+			return nil, clientRequestIDErr
+		}
+		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{clientRequestID}
+	}
+	if options != nil && options.Sent != nil {
+		req.Raw().Header["x-ms-sent"] = []string{datetime.RFC7231(*options.Sent).String()}
+	} else {
+		req.Raw().Header["x-ms-sent"] = []string{datetime.RFC7231(time.Now()).String()}
+	}
+`,
+    );
+    expect(files.get("zz_options.go")).toContain("ClientRequestID *string");
+    gofmt(files.get("fake/zz_widgets_server.go")!);
+  });
+});
