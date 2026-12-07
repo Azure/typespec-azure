@@ -57,7 +57,7 @@ model LocationResourceParameter {
  * ```typespec
  * @parentResource(TenantLocationResource)
  * model Employee is TrackedResource<EmployeeProperties> {
- *  ...ResourceNameParameter<Employee>
+ *  ...ResourceNameParameter<Employee>;
  * }
  * ```
  */
@@ -202,7 +202,7 @@ model SubscriptionActionScope {
 }
 
 /**
- * Template used by ArmTenantAction templates.
+ * Scope used by ArmProviderAction templates for tenant-level actions.
  *
  *  @example
  * ```typespec
@@ -227,7 +227,7 @@ model TenantActionScope {
  *
  * @example
  * ```typespec
- * op getStatus is GetResourceOperationStatus<ArmOperationStatus, TenantLocationActionScope>;
+ * op getStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = TenantLocationActionScope>;
  * ```
  */
 @armVirtualResource
@@ -243,7 +243,7 @@ model TenantLocationActionScope {
  *
  * @example
  * ```typespec
- * op getStatus is GetResourceOperationStatus<ArmOperationStatus, SubscriptionLocationActionScope>;
+ * op getStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionLocationActionScope>;
  * ```
  */
 @armVirtualResource

@@ -61,7 +61,8 @@ model ProxyResource extends Resource {}
 model ExtensionResource extends Resource {}
 
 /**
- * The resource model definition containing the full set of allowed properties for a resource. Except properties bag, there cannot be a top level property outside of this set.
+ * A resource model with a predefined set of common envelope properties.
+ * This model is not an exhaustive list of supported envelope properties; use the corresponding resource property spread models for additional properties such as `extendedLocation` and `zones`.
  */
 model ResourceModelWithAllowedPropertySet extends TrackedResource {
   /** The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource.
@@ -483,9 +484,8 @@ model LocationData {
  *
  * @example
  * ```typespec
- * model Employee is TrackedResource<EmployeeProperties> {
- *  ...ResourceNameParameter<Employee>;
- * }
+ * @get
+ * op getWidget(...ApiVersionParameter): ArmResponse<Widget> | ErrorResponse;
  * ```
  */
 model ApiVersionParameter {

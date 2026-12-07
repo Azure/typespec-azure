@@ -70,11 +70,11 @@ interface TrackedResourceOperations<
     ResourceCollectionOperations<Resource, BaseParameters> {}
 
 /**
- * A composite interface for Proxy resources that include `ResourceInstanceOperations<Resource, Properties>`
- * and `ResourceListByParent<Resource>`. It includes: `GET`, `PUT`, `PATCH`, `DELETE`, ListByParent operations.
+ * A composite interface for Proxy resources that includes `ResourceRead<Resource>`, `ResourceCreate<Resource>`,
+ * `ResourceDelete<Resource>`, and `ResourceListByParent<Resource>`. It includes `GET`, `PUT`, `DELETE`, and ListByParent operations, but not `PATCH`.
  *
  * The actual route depends on the resource model but would have started with
- *   `/subscriptions/{id}/resourcegroups/{rg}/providers/Microsoft.XXX/...`
+ *   `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/...`
  *
  * This is the most common API pattern for Proxy Resources to use.
  * @template Resource the ArmResource that provides these operations
@@ -117,7 +117,7 @@ interface TenantResourceOperations<
  * @template Resource The ArmResource that provides these operations
  * @template Properties RP-specific property bag for the resource
  * @template BaseParameters The http parameters that are part of the request
- * @template PatchModel The model used for PATCH operations
+ * @template PatchModel Retained for compatibility; this parameter is not used. PATCH operations use `ResourceUpdateModel<Resource, Properties>`.
  */
 #suppress "deprecated" "This should be deprecated in a future release"
 interface ResourceInstanceOperations<

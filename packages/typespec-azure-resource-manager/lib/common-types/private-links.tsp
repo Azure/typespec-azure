@@ -144,7 +144,7 @@ model PrivateEndpointConnectionParameter {
  * @template KeyName The name of the private endpoint connection name parameter (default is "privateEndpointConnectionName")
  * @template ResourceNamePattern The regex pattern for the private endpoint connection name (default is "^[a-z][a-zA-Z0-9]*$")
  * @template MinLength The minimum length for the private endpoint connection name (default is 3)
- * @template MaxLength The maximum length for the private endpoint connection name (default is 63
+ * @template MaxLength The maximum length for the private endpoint connection name (default is 63)
  */
 model PrivateEndpointConnectionNameParameter<
   KeyName extends valueof string = string("privateEndpointConnectionName"),
@@ -179,7 +179,7 @@ model PrivateLinkResourceParameter<Segment extends valueof string = "privateLink
  * @template Segment The resource type name for private links (default is privateLinkResources)
  * @template ResourceNamePattern The regex pattern for the private link resource name (default is "^[a-z][a-zA-Z0-9]*$")
  * @template MinLength The minimum length for the private link resource name (default is 3)
- * @template MaxLength The maximum length for the private link resource name (default is 63
+ * @template MaxLength The maximum length for the private link resource name (default is 63)
  */
 model PrivateLinkResourceNameParameter<
   Segment extends valueof string = "privateLinkResources",
@@ -202,7 +202,7 @@ model PrivateLinkResourceNameParameter<
  *
  * This model represents the standard `PrivateLinkResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
  *
- * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+ * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
  *
  * If you are migrating to v6 or above, use `PrivateLinkResourceListResult` directly.
  *
@@ -223,7 +223,7 @@ model PrivateLinkResourceNameParameter<
  * }
  * ```
  */
-#deprecated "Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Version.v6 or beyond."
+#deprecated "Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Versions.v6 or beyond."
 @friendlyName("PrivateLinkResourceListResult")
 @removed(Versions.v6)
 model PrivateLinkResourceListResultV5 {
@@ -236,11 +236,11 @@ model PrivateLinkResourceListResultV5 {
 /**
  * List of private endpoint connections associated with the specified resource before version v6.
  *
- * This model represents the standard `PrivateEndpointConnectionResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
+ * This model represents the standard `PrivateEndpointConnectionListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
  *
- * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+ * Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
  *
- * If you are migrating to v6 or above, use `PrivateEndpointConnectionResourceListResult` directly.
+ * If you are migrating to v6 or above, use `PrivateEndpointConnectionListResult` directly.
  *
  * @example
  * Version: v3,v4,v5
@@ -250,7 +250,7 @@ model PrivateLinkResourceListResultV5 {
  *   createConnection is ArmResourceActionAsync<
  *     Employee,
  *     PrivateEndpointConnection,
- *     PrivateEndpointConnectionResourceListResultV5
+ *     CommonTypes.PrivateEndpointConnectionListResultV5
  *   >;
  * }
  * ```
@@ -262,12 +262,12 @@ model PrivateLinkResourceListResultV5 {
  *   createConnection is ArmResourceActionAsync<
  *     Employee,
  *     PrivateEndpointConnection,
- *     PrivateEndpointConnectionResourceListResult
+ *     CommonTypes.PrivateEndpointConnectionListResult
  *   >;
  * }
  * ```
  */
-#deprecated "Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Version.v6 or beyond."
+#deprecated "Avoid using this model. Instead, use PrivateEndpointConnectionListResult available in CommonTypes.Versions.v6 or beyond."
 @friendlyName("PrivateEndpointConnectionListResult")
 @removed(Versions.v6)
 model PrivateEndpointConnectionListResultV5 {

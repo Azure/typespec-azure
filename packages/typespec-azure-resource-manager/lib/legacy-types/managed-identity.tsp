@@ -12,14 +12,14 @@ namespace Azure.ResourceManager.Legacy;
  * Please note that this is only included for legacy specs with mixed v3 and v4 types, which would cause
  * breaking changes due to the ManagedServiceIdentityType.SystemAndUserAssigned value changes.
  *
- * Do not use this if you are already on CommonTypes.Version.v4 or beyond.
+ * Do not use this if you are already on CommonTypes.Versions.v4 or beyond.
  *
  * @example
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
  *   ...ResourceNameParameter<Foo>;
- *   ...Legacy.ManagedServiceIdentityV4Property;
+ *   ...Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property;
  * }
  * ```
  */

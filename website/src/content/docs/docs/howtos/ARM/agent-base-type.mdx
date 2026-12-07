@@ -39,7 +39,7 @@ The agent definition describes the model and behavior of the agent. Derive it fr
 `AgentDefinitionAppliance` or `AgentDefinitionPlatform`. Each template takes boolean value
 parameters that control whether the optional definition properties are present:
 
-```typespec
+```text
 model AgentDefinitionAppliance<HasInstructions extends valueof boolean = false>
 
 model AgentDefinitionPlatform<
@@ -157,16 +157,18 @@ interface ApplianceConversations {
 ## Applying `@azureBaseType` directly
 
 The `Agent` template applies `@azureBaseType` for you. If you need to declare base-type conformance
-on a properties model directly, apply the decorator with a `BaseTypeInfo` value. It may be applied
+on a resource model directly, apply the decorator with a `BaseTypeInfo` value. It may be applied
 multiple times to declare conformance to multiple base types; duplicate entries are ignored:
 
 ```typespec
+#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "Experimental BaseTypes"
 @azureBaseType(#{ baseType: "Agent", version: "2026-04-01" })
-model MyAgentProperties {
-  ...AgentPropertiesPlatform<MyDefinition>;
-  ...DefaultProvisioningStateProperty;
+model MyAgent is TrackedResource<ContosoPlatformAgentProperties> {
+  ...ResourceNameParameter<MyAgent>;
 }
 ```
+
+Declare the Conversation and Response children for this resource just as for an `Agent` template instantiation. Applying the decorator only to a properties model does not mark its containing resource for these conformance checks.
 
 ## Complete example
 

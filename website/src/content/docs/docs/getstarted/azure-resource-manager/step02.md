@@ -21,6 +21,8 @@ Each resource type must have a properties type which defines its custom properti
 ```typespec
 /** The properties of User */
 model UserProperties {
+  ...DefaultProvisioningStateProperty;
+
   /** The user's full name */
   fullName: string;
 
@@ -28,6 +30,8 @@ model UserProperties {
   emailAddress: string;
 }
 ```
+
+`DefaultProvisioningStateProperty` adds an optional, read-only `provisioningState` with the standard terminal states. Keep this property read-only so it is excluded from create and update requests.
 
 ## 2. **Define a model representing the resource type**
 

@@ -10,13 +10,13 @@ To generate an OpenAPI v2 (Swagger) specification from the service definition, r
 tsp compile . --emit @azure-tools/typespec-autorest
 ```
 
-This will create a file in the `tsp-output` subfolder called `openapi.json`.
+The compiler prints the emitted file path. By default, the AutoRest emitter writes `openapi.json` under `tsp-output/@azure-tools/typespec-autorest/`, adding `stable` or `preview` and the API version for a versioned service. The project's `tspconfig.yaml` can override this location.
 
 You can learn more about the `typespec-autorest` emitter and its options by reading its [README.md](https://github.com/Azure/typespec-azure/blob/main/packages/typespec-autorest/README.md).
 
 ## A Complete Example
 
-Here's a complete example `main.tsp` file based on all of the snippets in this README:
+Here's a complete example `main.tsp` file based on the tutorial, including additional nonterminal provisioning states:
 
 ```typespec
 import "@typespec/rest";
@@ -33,8 +33,15 @@ using Azure.ResourceManager;
 /** Contoso Resource Provider management API */
 @armProviderNamespace
 @service(#{ title: "ContosoProviderHubClient" })
+@versioned(Versions)
 @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
 namespace Microsoft.ContosoProviderHub;
+
+/** Supported API versions. */
+enum Versions {
+  /** Initial API version. */
+  v1: "2025-01-01",
+}
 
 interface Operations extends Azure.ResourceManager.Operations {}
 
@@ -66,6 +73,7 @@ model UserProperties {
   emailAddress: string;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 
@@ -95,7 +103,7 @@ interface Users {
   listByResourceGroup is ArmResourceListByParent<User>;
   listBySubscription is ArmListBySubscription<User>;
   /** Send a notification to the user */
-  @segment("notify")
+  @action("notify")
   NotifyUser is ArmResourceActionNoContentSync<User, NotificationDetails>;
 }
 
@@ -120,6 +128,7 @@ model AddressResourceProperties {
   zip: int32;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 

@@ -125,8 +125,8 @@ to clients, and `ResourceType` is the type of the resource being created (or upd
 
 ARM Requires that all `Tracked` resources implement PATCH for ARM tags, which are contained in the
 envelope of every `TrackedResource`. ARM recommends that you also allow PATCH of other envelope
-properties and resource-specific properties. Unless marked with a specific visibility, any property
-in your rp-specific properties will be automatically included in the PATCH schema.
+properties and resource-specific properties. With the recommended custom PATCH templates, your
+explicit PATCH request model determines which properties clients can update.
 
 TypeSpec Provides both Synchronous and Asynchronous PATCH Operations, and allows you to specify a
 PATCH for Resource tags only, a PATCH for all updateable properties, or a custom patch. Generally,
@@ -142,7 +142,9 @@ choosing another PATCH operation.
 
 The `ArmCustomPatch*` templates are the recommended choice for PATCH operations. They take the
 resource type and your custom PATCH request type as parameters, giving you full control over the
-PATCH schema. The `ArmTagsPatch*` templates take the resource type as a parameter and only allow
+PATCH schema. Use `Azure.ResourceManager.Foundations.ResourceUpdateModel<Resource, Properties>`
+to build an optional update model from the resource and its property bag, respecting property
+visibility. The `ArmTagsPatch*` templates take the resource type as a parameter and only allow
 updating ARM tags.
 
 > **Note:** The `ArmTagsPatch*` and `ArmResourcePatch*` templates use implicit optionality, which
@@ -257,9 +259,9 @@ Parameters to the template are the ResourceType and the model for the operation 
 
 ### Actions that take no input but produce output (data retrieval actions)
 
-Some operations return data or paged lists of data. TypeSpec does not yet provide templates for
-these kinds of actions, but here are two templates that you could reuse in your own specification,
-described in the next section of the document:
+Some operations return data or paged lists of data without a request body. Pass `void` as the
+request type to the existing action templates. For paged data that is not an ARM resource, use
+`ResourceListCustomResult<T>` and mark the action with `@list`, as shown below:
 
 - [Synchronous Resource List Actions](#synchronous-list-action)
 - [Asynchronous List Action](#asynchronous-list-action)
@@ -275,7 +277,7 @@ configuration or subscription-level actions that are not tied to a particular re
 | Synchronous Provider Action       | `myAction is ArmProviderActionSync<Request, Response>`                          |
 | Asynchronous Provider Action      | `myAction is ArmProviderActionAsync<Request, Response>`                         |
 | Provider Action with custom scope | `myAction is ArmProviderActionSync<Request, Response, SubscriptionActionScope>` |
-| Provider Action with no request   | `myAction is ArmProviderActionSync<void, Response>`                             |
+| Provider Action with no request   | `myAction is ArmProviderActionSync<Response = ResponseModel>`                   |
 
 By default, provider actions use `TenantActionScope`. You can specify a different scope such as
 `SubscriptionActionScope` or `ExtensionResourceActionScope` using the `Scope` template parameter.
@@ -318,92 +320,61 @@ The building blocks are described in the sections below:
 Custom operations in ARM still need to respect the correct response schema. This library provides
 standard ARM response types to help with reusability and compliance.
 
-| Model                               | Code | Description                                   |
-| ----------------------------------- | ---- | --------------------------------------------- |
-| `ArmResponse<T>`                    | 200  | Base Arm 200 response.                        |
-| `ArmResourceUpdatedResponse<T>`     | 200  | Resource updated (PUT) response.              |
-| `ArmResourceCreatedResponse<T>`     | 201  | Resource created response for an lro.         |
-| `ArmResourceCreatedSyncResponse<T>` | 201  | Resource created synchronously.               |
-| `ArmAcceptedResponse`               | 202  | Base Arm Accepted response.                   |
-| `ArmNoContentResponse`              | 204  | Base Arm No Content response.                 |
-| `ArmDeletedResponse`                | 200  | Resource deleted response.                    |
-| `ArmDeleteAcceptedResponse`         | 202  | Resource deletion in progress response.       |
-| `ResourceListResult<T>`             | 200  | Return a list of resource with ARM pagination |
-| `ErrorResponse`                     | x    | Error response                                |
+| Model                               | Code | Description                                                           |
+| ----------------------------------- | ---- | --------------------------------------------------------------------- |
+| `ArmResponse<T>`                    | 200  | Base Arm 200 response.                                                |
+| `ArmResourceUpdatedResponse<T>`     | 200  | Resource updated (PUT) response.                                      |
+| `ArmResourceCreatedResponse<T>`     | 201  | Resource created response for an lro.                                 |
+| `ArmResourceCreatedSyncResponse<T>` | 201  | Resource created synchronously.                                       |
+| `ArmAcceptedResponse`               | 202  | Base Arm Accepted response.                                           |
+| `ArmNoContentResponse`              | 204  | Base Arm No Content response.                                         |
+| `ArmDeletedResponse`                | 200  | Resource deleted response.                                            |
+| `ArmDeleteAcceptedResponse`         | 202  | Resource deletion in progress response.                               |
+| `ResourceListResult<T>`             | —    | ARM page envelope; wrap in `ArmResponse` for an explicit 200 response |
+| `ErrorResponse`                     | x    | Error response                                                        |
 
 ### Common Operation Parameters
 
 There are a number of model types which specify common parameters which are used in resource type
 operations:
 
-| Model                           | In           | Description                                                 |
-| ------------------------------- | ------------ | ----------------------------------------------------------- |
-| `ApiVersionParameter`           | query        | api-version parameter                                       |
-| `SubscriptionIdParameter`       | path         | Subscription ID path parameter                              |
-| `ResourceGroupNameParameter`    | path         | Resource Group Name path parameter                          |
-| `ResourceInstanceParameters<T>` | path & query | Identity parameters for a resource, with api-version        |
-| `ResourceParentParameters<T>`   | path & query | Identity Parameters for listing by parent, with api-version |
-| `ResourceUriParameter`          | path         | Resource uri path parameter for Extension resources         |
-| `OperationIdParameter`          | path         | Operation Id path parameter                                 |
+| Model                                                    | In           | Description                                                 |
+| -------------------------------------------------------- | ------------ | ----------------------------------------------------------- |
+| `ApiVersionParameter`                                    | query        | api-version parameter                                       |
+| `SubscriptionIdParameter`                                | path         | Subscription ID path parameter                              |
+| `ResourceGroupParameter`                                 | path         | Resource Group Name path parameter                          |
+| `ResourceInstanceParameters<T>`                          | path & query | Identity parameters for a resource, with api-version        |
+| `ResourceParentParameters<T>`                            | path & query | Identity Parameters for listing by parent, with api-version |
+| `ResourceUriParameter`                                   | path         | Resource uri path parameter for Extension resources         |
+| `Azure.ResourceManager.CommonTypes.OperationIdParameter` | path         | Operation Id path parameter                                 |
 
 ### Synchronous List Action
 
-Here is a sample template for resource list actions that return synchronously, using the common
-building blocks.
+Use the standard synchronous action template with no request body and a pageable result:
 
 ```typespec
-// Template definition
-@autoRoute
-@armResourceAction(TResource)
-@post
-op ArmResourceListActionSync<
-  TResource extends Foundations.SimpleResource,
-  TResponse extends object
->(...ResourceInstanceParameters<TResource>): ArmResponse<TResponse> | ErrorResponse;
-
-// Usage
-
-// The model for each data record
 model Widget {
   name: string;
   color: string;
 }
-@armResourceOperations(MyResource)
+
+@armResourceOperations
 interface MyResourceOperations {
-  // ResourceListResult<T> produces a Pageable list of T
-  listWidgets is ArmResourceListActionSync<MyResource, ResourceListResult<Widget>>;
+  @list
+  listWidgets is ArmResourceActionSync<MyResource, void, ResourceListCustomResult<Widget>>;
 }
 ```
 
 ### Asynchronous List Action
 
-Here is a sample template for resource list actions that return asynchronously, using the common
-building blocks.
+Use the asynchronous action template to retain native LRO polling metadata. Reuse the `Widget`
+model above:
 
 ```typespec
-// Template definition
-@autoRoute
-@armResourceAction(TResource)
-@post
-op ArmResourceListActionAsync<
-  TResource extends Foundations.SimpleResource,
-  TResponse extends object
->(...ResourceInstanceParameters<TResource>):
-  | ArmResponse<TResponse>
-  | ArmAcceptedResponse
-  | ErrorResponse;
-
-// Usage
-
-// The model for each data record
-model Widget {
-  name: string;
-  color: string;
-}
-@armResourceOperations(MyResource)
-interface MyResourceOperations {
-  // ResourceListResult<T> produces a Pageable list of T
-  listWidgets is ArmResourceListActionAsync<MyResource, ResourceListResult<Widget>>;
+@armResourceOperations
+interface AsyncMyResourceOperations {
+  @list
+  listWidgets is ArmResourceActionAsync<MyResource, void, ResourceListCustomResult<Widget>>;
 }
 ```
 
@@ -426,7 +397,7 @@ standardized enough for this to be blanket guidance for new APIs.
 field is not marked as a path parameter, so it is always included in the response body. This makes
 it suitable for use as both the status monitor type and as the final LRO result.
 
-```typespec
+```text
 model ArmOperationStatus<
   Properties extends {} = never,
   StatusValues extends TypeSpec.Reflection.Union = ResourceProvisioningState
@@ -452,22 +423,16 @@ select the desired path:
 @armResourceOperations
 interface OperationStatuses {
   // Tenant scope (default)
-  getTenantStatus is GetResourceOperationStatus;
+  getTenantStatus is Azure.ResourceManager.GetResourceOperationStatus;
 
   // Subscription scope
-  getSubscriptionStatus is GetResourceOperationStatus<ArmOperationStatus, SubscriptionActionScope>;
+  getSubscriptionStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionActionScope>;
 
   // Tenant + location scope
-  getTenantLocationStatus is GetResourceOperationStatus<
-    ArmOperationStatus,
-    TenantLocationActionScope
-  >;
+  getTenantLocationStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = TenantLocationActionScope>;
 
   // Subscription + location scope
-  getSubscriptionLocationStatus is GetResourceOperationStatus<
-    ArmOperationStatus,
-    SubscriptionLocationActionScope
-  >;
+  getSubscriptionLocationStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionLocationActionScope>;
 }
 ```
 
@@ -491,6 +456,9 @@ model WidgetOperationStatusProperties {
 
 @armResourceOperations
 interface OperationStatuses {
-  getStatus is GetResourceOperationStatus<WidgetOperationStatus, SubscriptionActionScope>;
+  getStatus is Azure.ResourceManager.GetResourceOperationStatus<
+    WidgetOperationStatus,
+    SubscriptionActionScope
+  >;
 }
 ```

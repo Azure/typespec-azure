@@ -17,6 +17,8 @@ model AddressResource is ProxyResource<AddressResourceProperties> {
 
 /** The properties of AddressResource */
 model AddressResourceProperties {
+  ...DefaultProvisioningStateProperty;
+
   /** The street address */
   streetAddress: string;
 

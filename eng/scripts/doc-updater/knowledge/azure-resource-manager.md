@@ -45,6 +45,7 @@ The `use-relationship-required-properties`, `use-api-version`, `use-operation-de
 - `pnpm regen-docs` from `packages/typespec-azure-resource-manager/` generates reference files (data-types.md, decorators.md, interfaces.md, index.mdx, linter.md) and ignored rule pages under `rules/`.
 - Rule content changes must be made in `packages/typespec-azure-resource-manager/src/rules/*.md`, not in the generated website pages.
 - The package must be built before running `pnpm regen-docs`.
+- After adding or changing rules, rebuild the package and run `pnpm regen-docs` to update the generated linter reference; do not hand-edit its rule listings.
 
 ## Sample Paths
 
@@ -76,16 +77,18 @@ Old paths like `dynatrace/`, `tenantResource/`, `arm-scenarios/singleton/`, `ope
 
 ## Build Requirements
 
-- Node.js >= 22 is required for `pnpm install` and `pnpm build`.
+- Use the repository-pinned tools from `mise.toml`, `mise.lock`, and the `packageManager` field in `package.json`. When mise is available, trust the repository configuration if needed, run `mise install`, and prefix commands with `mise exec --`.
 - Build the ARM package with: `pnpm -r --filter "@azure-tools/typespec-azure-resource-manager..." build`
 - Format with: `pnpm format`
-- If the default Node.js is too old, download Node 22 manually and prepend to PATH.
+- If mise is unavailable, fallback tools must match the pinned versions and `packageManager`; do not work around version mismatches by manually downloading a different Node.js version.
 
 ## Operation Templates (Not Deprecated)
 
 `ArmResourcePatchAsync` and `ArmResourcePatchSync` exist and are not deprecated, though they are noted as "not recommended" in resource-operations.md. `ArmCustomPatchSync` and `ArmCustomPatchAsync` are the preferred alternatives.
 
 `TrackedResourceOperations` interface is current. `ResourceOperations` is deprecated (use `TrackedResourceOperations` instead).
+
+`ArmResourceCreateOrUpdateAsync` is current and is not deprecated. Do not confuse it with deprecated `ArmResourceCreateOrUpdateSync`, whose replacement is `ArmResourceCreateOrReplaceSync`.
 
 ## ArmTagsPatch Suppress Requirement
 
@@ -118,17 +121,16 @@ All standard envelope properties (`EntityTagProperty`, `ExtendedLocationProperty
 
 The library provides an experimental **Agent** base type in `lib/base-types/agent.tsp` (namespaces `Azure.ResourceManager.BaseTypes` and `Azure.ResourceManager.BaseTypes.Agents`). Key facts:
 
-- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks a properties model as conforming to a base type. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
+- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks a resource model, not its properties bag, as conforming to a base type. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
 - `Agent<Properties>` is a `TrackedResource` template that applies `@azureBaseType` automatically. Child templates: `AgentConversation<Properties, AgentResource>` and `AgentResponse<Properties, AgentResource>` (both `ProxyResource`, `@parentResource(AgentResource)`).
 - Two deployment variants differ only by property visibility: **Appliance** (service-owned, read-only) and **Platform** (client-owned, writable; `baseTypes` always read-only). Models: `AgentDefinitionAppliance<HasInstructions>`/`AgentDefinitionPlatform<HasModelDeploymentRef, HasInstructions>` (boolean value params gate the optional properties), `AgentPropertiesAppliance`/`AgentPropertiesPlatform<AgentDefinitionType>`, `AgentToolTypeAppliance`/`AgentToolTypePlatform`. `modelDeploymentRef` exists only in the Platform variant; the Appliance variant has no such property and `AgentPropertiesAppliance.definition` is `@visibility(Lifecycle.Read)`.
 - Child property bases: `ConversationProperties`, `ResponseProperties`; both require `input: InputItem` on create. `InputItem` replaced the former `ConversationItem` name, and its `id`, `role`, and `status` properties are read-only. Mix-ins include `PreviousResponseProperty`, `ResponseOutputProperty`, `ResponseInstructionsProperty`, and `InputTypeProperty`.
 - `@baseTypeOptional(isPresent, isAppliance)` (private decorator) controls base-type property visibility (invisible when not present; read-only when appliance). `AgentDefinitionPlatform.modelDeploymentRef` passes `isAppliance: false` so it stays writable for the client.
 - The Agent base type contract version is `2026-04-01`.
-- New linting rules (registered in `src/linter.ts`, docs already exist under `rules/`): `arm-agent-base-type-child-resources` (Agent must have both a Conversation and a Response child), `arm-agent-base-type-lifecycle-operations` (those children need full CRUD), `no-reserved-resource-property`, `arm-custom-resource-usage-discourage`, `arm-feature-file-usage-discourage`.
+- Linting rules (registered in `src/linter.ts`, docs exist under `rules/`): `arm-agent-base-type-child-resources` (Agent must have both a Conversation and a Response child), `arm-agent-base-type-lifecycle-operations` (those children need full CRUD), `no-reserved-resource-property`, `arm-custom-resource-usage-discourage`, `arm-feature-file-usage-discourage`.
 - Canonical sample: `packages/samples/specs/resource-manager/resource-types/agent/main.tsp`.
 - How-to guide added: `website/src/content/docs/docs/howtos/ARM/agent-base-type.mdx`.
 - The ARM howtos sidebar is auto-generated from the directory (`current-sidebar.ts` → `autogenerate` on `howtos`), so new how-to files need no manual sidebar registration.
-- Reference docs (`reference/*.md`) for these lib additions were already regenerated in-commit; no `regen-docs` diff was needed for this batch.
 
 ## Relationship Base Type (Experimental)
 
@@ -141,6 +143,7 @@ The library provides an experimental **Agent** base type in `lib/base-types/agen
 ## Billing Data and Availability Zones
 
 - `BillingDataProperty` adds required `billingData: CommonTypes.BillingData` to a resource properties bag. It is available with ARM common types v6.
+- Standard `...BillingDataProperty` belongs in the properties bag, requires ARM common types v6, and needs no suppression. The compiler filters diagnostics originating in library spreads. A locally handwritten `billingData` property triggers `no-reserved-resource-property`; a targeted suppression on that property works.
 - `BillingData` represents product, quantity, billing state, term dates, tokens, renewal, and scheduled billing changes for prepaid resources.
 - `AvailabilityZonesProperty` adds optional `zones: string[]` to the resource envelope.
 
@@ -158,14 +161,24 @@ Concrete ARM resource identities are seeded only by registered read or createOrU
 
 Identity paths are matched case-insensitively for literal segments and by position for variable segments. A createOrUpdate operation can establish a resource without a read operation; list-only and action-only operation sets cannot.
 
+## Ruleset Scope
+
+Rule registration does not imply enablement in every ruleset. Check `src/linter.ts` when documenting whether a rule is enabled by default for a selected ruleset.
+
+The general ARM `@azure-tools/typespec-azure-resource-manager/all` ruleset enables the registered rules except `use-standard-resource-path` and `use-scope-for-extension-routing`, which require explicit enablement. Only `use-scope-for-extension-routing` is RPaaS-specific.
+
+The shared `@azure-tools/typespec-azure-rulesets/resource-manager` ruleset disables new migration rules, including `use-standard-response-codes`; it retains existing rules such as `no-response-body`, `no-reserved-resource-property`, and `arm-common-types-version`. Do not equate its enabled checks with the ARM package's `all` ruleset or infer that overlapping older rules were removed.
+
+`arm-common-types-version` requires an explicit common-types version, not necessarily the latest version. The default fallback remains v3; do not describe the rule as a latest-version requirement or imply that the fallback was removed.
+
 ## ARM Request and Response Rules
 
 - `no-query-in-collection` allows only `api-version` and case-sensitive `$filter` on collection GET operations.
 - `no-query-in-point-op` allows only `api-version` (case-insensitively) on GET, PUT, PATCH, and DELETE resource-instance paths.
 - `no-query-in-post` allows only `api-version` on POST operations; other inputs belong in the request body.
-- `list-response-envelope` requires collection GET operations to use `@list` and checks paging metadata and the standard `value` array and `nextLink` response envelope. Standard ARM list templates supply these. The former `list-operation-missing-pageable` rule ID is retired; migrate configurations and suppressions to `list-response-envelope`.
+- `list-response-envelope` validates that list operations have an array-typed `value` property and a `nextLink` property with appropriate decoration. Standard ARM list templates supply these. The former `list-operation-missing-pageable` rule ID is retired; migrate configurations and suppressions to `list-response-envelope`.
 - `resource-missing-read` requires a resource with a registered createOrUpdate or update operation to also have a registered read operation.
-- `scope-path-segment-casing` checks every complete path segment case-insensitively and requires exact `subscriptions` and `resourceGroups` casing.
+- `scope-path-segment-casing` requires canonical `subscriptions` and `resourceGroups` casing.
 - `use-application-json-content-type` requires `application/json` request and response bodies in ARM provider namespaces.
 - `use-model-request-body` requires non-multipart request bodies to use plain models without indexers.
 - `no-tenant-level-apis` reports ARM PUT routes beginning with `/providers`, except the `/operations` endpoint.
@@ -192,3 +205,9 @@ The internal `getFeatureFileSet` accessor returns the enum configured by `@featu
 ## Documentation Feedback
 
 Use rendered documentation URLs for canonical sample links and link to canonical samples through the published samples site (`https://azure.github.io/typespec-azure/docs/samples/...`) rather than the repository source tree. In examples, omit every template argument that is equal to its declared default, including inferred `ResourceNameParameter` key, segment, and name-pattern values.
+
+Keep manual RPC coverage tables concise and service-team-focused: describe the validated contract, not implementation edge cases, traversal details, or emitted diagnostic counts. Preserve human simplifications instead of reintroducing internal details during later audits.
+
+Feedback arrays can include unrelated merge or source diffs. Extract durable lessons only from relevant human documentation corrections; do not treat every included change as feedback on the documentation PR.
+
+Verify observable lint behavior with the compiler, not source checks alone: compiler filtering of library-origin diagnostics can make standard spreads behave differently from locally handwritten properties.

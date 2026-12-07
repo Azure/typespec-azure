@@ -12,7 +12,7 @@ namespace Azure.ResourceManager;
  *
  * @example
  * ```typespec
- *  op get is ArmResourceRead<Employee, Response = ArmResponse<Employee>>;
+ * op get is ArmResourceRead<Employee>;
  * ```
  */
 @doc("Azure operation completed successfully.")
@@ -210,22 +210,20 @@ model ArmAsyncOperationHeader<
 }
 
 /**
- * The default header for lro PUT and DELETE polling
+ * The Location header for long-running operation polling.
+ * Used by default for asynchronous PATCH, POST, and DELETE operations; asynchronous PUT templates use `ArmAsyncOperationHeader` by default.
  * @template LroPollingOptions The polling options when polling the url in the location header
  * @template FinalResult The ultimate final result of the logical operation
  * @template UrlValue The value type for the location header
- * 
+ *
  * @example
  * ```typespec
  * op update is ArmResourceActionAsync<
  *  Employee,
  *  Employee,
  *  OkResponse,
- *  LroHeaders = ArmLroLocationHeader<
- *    Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
- *    Employee
- *  >
-  >;
+ *  LroHeaders = ArmLroLocationHeader<FinalResult = Employee>
+ * >;
  * ```
  */
 model ArmLroLocationHeader<
@@ -386,7 +384,7 @@ model ArmResourceExistsResponse {
  * Resource is not found response
  * ```typespec
  * @head
- * op head(...ResourceInstanceParameters<Employee>): ArmResponse<Employee>  | ArmResourceNotFoundResponse;
+ * op head(...ResourceInstanceParameters<Employee>): ArmResourceExistsResponse | ArmResourceNotFoundResponse;
  * ```
  */
 @doc("The Azure resource is not found")

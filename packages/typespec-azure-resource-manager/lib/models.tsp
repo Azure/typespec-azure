@@ -7,9 +7,9 @@ using Azure.ResourceManager.Private;
 namespace Azure.ResourceManager;
 
 /**
- * Spread this model into ARM resource models to specify resource name parameter for its operations. If `Resource` parameter
- * is specified, the resource name will be properly camel cased and pluralized for `@key` and `@segment`
- * automatically. You can also apply explicit override with `KeyName` and `SegmentName` template parameters.
+ * Spread this model into ARM resource models to specify the resource name parameter for their operations.
+ * The required `Resource` parameter determines the defaults: its camel-cased model name plus `Name` for `@key`,
+ * and its pluralized camel-cased model name for `@segment`. You can override these defaults with `KeyName` and `SegmentName`.
  *
  * For additional decorators such as `@minLength`, you can use either augment decorator on `[Resource].name` or passing in a scalar string type with decorators.
  *
@@ -17,15 +17,13 @@ namespace Azure.ResourceManager;
  * @template KeyName Override default key name of the resource.
  * @template SegmentName Override default segment name of the resource.
  * @template NamePattern The RegEx pattern of the name. Default is `^[a-zA-Z0-9-]{3,24}$`.
- * @template Type The type of the name property. Default type is string. However you can pass an union with string values.
+ * @template Type The type of the name property. Default type is string. However you can pass a union with string values.
  *
  * @example
  * ```typespec
  * model Employee is TrackedResource<EmployeeProperties> {
  *  ...ResourceNameParameter<
- *    Resource = Employee,
- *    KeyName = "employeeName",
- *    SegmentName = "employees",
+ *    Employee,
  *    NamePattern = "^[^<>%&:?#/\\\\]+$"
  *  >;
  * }
@@ -56,7 +54,7 @@ model ResourceNameParameter<
  * @example
  * ```typespec
  * model Employee is TrackedResource<EmployeeProperties> {
- *  ...ResourceNameParameter<Employee>
+ *  ...ResourceNameParameter<Employee>;
  * }
  * ```
  */
@@ -204,8 +202,8 @@ union ResourceProvisioningState {
  *
  * ```typespec
  * model FooProperties {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...DefaultProvisioningStateProperty,
+ *   // Only have standard Succeeded, Failed, Canceled states
+ *   ...DefaultProvisioningStateProperty;
  * }
  * ```
  */
@@ -287,7 +285,7 @@ alias EntityTag = EntityTagProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...EntityTagProperty;
  * }
  * ```
@@ -310,7 +308,7 @@ alias ResourceKind = ResourceKindProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceKindProperty;
  * }
  * ```
@@ -366,7 +364,7 @@ alias ResourcePlan = ResourcePlanProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourcePlanProperty;
  * }
  * ```
@@ -387,7 +385,7 @@ alias ResourceSku = ResourceSkuProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceSkuProperty;
  * }
  * ```
@@ -408,7 +406,7 @@ alias ManagedBy = ManagedByProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ManagedByProperty;
  * }
  * ```
@@ -427,7 +425,8 @@ alias Encryption = EncryptionProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   ...Encryption;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...EncryptionProperty;
  * }
  * ```
  */
@@ -444,6 +443,7 @@ model EncryptionProperty {
  * @example
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
+ *  ...ResourceNameParameter<Foo>;
  *  ...AvailabilityZonesProperty;
  * }
  * ```
@@ -455,7 +455,12 @@ model AvailabilityZonesProperty {
 
 /**
  * Standard resource billing data property to represent the resource's current billing state.
- * Spread this model directly into your resource properties model when modeling, for example, prepaid resources.
+ * Spread this model into the resource-specific `properties` model when modeling, for example, prepaid resources.
+ * The `BillingData` common type is available starting with common-types v6.
+ *
+ * The `no-reserved-resource-property` rule currently reports a locally declared `billingData` member in the properties bag.
+ * The standard spread below does not emit that warning, because its property declaration originates in this library.
+ * Moving an existing property to the resource envelope would change the API contract.
  *
  * @example
  *

@@ -10,6 +10,8 @@ If you use Visual Studio or Visual Studio code, the TypeSpec extensions are an i
 
 ## Creating a Service
 
+First, [create a TypeSpec project](../createproject.md) and select the **standalone Azure Resource Manager Service Project** template for a local project, or the ARM template for `azure-rest-api-specs` when contributing there. Install the project dependencies with `tsp install` for a standalone project, or `npm ci` in `azure-rest-api-specs`.
+
 The Azure Resource Manager Service Project will create a very basic TypeSpec file in `main.tsp`:
 
 ```typespec

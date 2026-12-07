@@ -21,13 +21,15 @@ Define your API versions in an enum. For each version, specify dependencies and 
 enum Versions {
   /** 2021-10-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v1,
+  v1: "2021-10-01-preview",
 
   /** 2022-11-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v2,
+  v2: "2022-11-01-preview",
 }
 ```
+
+Use date-valued versions, declare them in increasing date order, and do not reuse a date for preview and stable versions. The common-types selection must be explicit but does not have to be the latest version.
 
 After defining your enum, link it to your namespace using the `@versioned` decorator:
 
@@ -83,14 +85,18 @@ interface Employees {
   get is ArmResourceRead<
     Employee,
     Parameters = {
+      @header("x-name")
       name: string;
 
       @added(Versions.v2)
+      @header("x-department")
       department?: string;
     }
   >;
 }
 ```
+
+These additional inputs are headers, not body properties; ARM GET operations should not have a request body.
 
 ### Add a new operation in v2
 
@@ -162,9 +168,14 @@ In version `v2`, you want to:
 - Make the `location` header parameter optional.
 - Add the standard optional `$filter` query parameter.
 
-You can achieve this using the `@madeOptional` and `@added` decorators:
+You can achieve this using `@madeOptional`, and apply `@added` to the standard `ArmFilterParameter` spread through a named model:
 
 ```tsp
+model VersionedFilterParameter {
+  ...ArmFilterParameter;
+}
+@@added(VersionedFilterParameter.filter, Versions.v2);
+
 @armResourceOperations
 interface Employees {
   listBySubscription is ArmListBySubscription<
@@ -174,9 +185,7 @@ interface Employees {
       @header
       location?: string;
 
-      @added(Versions.v2)
-      @query("$filter")
-      filter?: string;
+      ...VersionedFilterParameter;
     }
   >;
 }
@@ -186,7 +195,7 @@ interface Employees {
 
 - `@madeOptional(Versions.v2)` makes `location` optional starting in v2.
 - `@added(Versions.v2)` adds the `$filter` query parameter in v2 and later. ARM collection GET
-  operations do not allow other query parameters besides `api-version`.
+  operations allow only `api-version` and `$filter` query parameters.
 
 ### Converting an Operation from Synchronous to Asynchronous
 
@@ -238,17 +247,10 @@ You can add new models, properties, or operations in a specific version and all 
 For example, suppose you want to add a new model and then add a property to it in a later version:
 
 ```tsp
-// v1: No Employee model exists
-
-// v2: Add Employee model
+// No Employee model in v1; Employee appears in v2; city appears in v3.
 @added(Versions.v2)
 model Employee {
   name?: string;
-}
-
-// v3: Add 'city' property to Employee
-model Employee {
-  name: string;
 
   @added(Versions.v3)
   city?: string;
@@ -279,24 +281,13 @@ To remove models, properties, or operations starting from a specific version, us
 For example:
 
 ```tsp
-// v1: Employee model with 'city' property
-model Employee {
-  name: string;
-  city?: string;
-}
-
-// v2: Remove 'city' property
+// Employee has city in v1, loses city in v2, and is absent from v3 onward.
+@removed(Versions.v3)
 model Employee {
   name: string;
 
   @removed(Versions.v2)
   city?: string;
-}
-
-// v3: Remove Employee model entirely
-@removed(Versions.v3)
-model Employee {
-  name: string;
 }
 ```
 
@@ -318,17 +309,12 @@ Use these decorators to change whether a property is required or optional in a s
 - Use `@madeOptional(Versions.version)` to make a property optional starting in that version.
 - Use `@madeRequired(Versions.version)` to make a property required starting in that version.
 
-**Example: Changing a property from required to optional, then back to required**
+**Example: Changing a property from required to optional**
 
 For example:
 
 ```tsp
-// v1: movingStatus is required
-model MoveResponse {
-  movingStatus: string;
-}
-
-// v2: movingStatus becomes optional
+// movingStatus is required in v1 and becomes optional in v2.
 model MoveResponse {
   @madeOptional(Versions.v2)
   movingStatus?: string;
@@ -347,18 +333,8 @@ Use `@renamedFrom` to rename models, properties, operations, enums, etc., in a s
 For example:
 
 ```tsp
-// v1: Model and property have original names
-model WorkerProperties {
-  state?: string;
-}
-
-// v2: Rename property 'state' to 'city'
-model WorkerProperties {
-  @renamedFrom(Versions.v2, "state")
-  city?: string;
-}
-
-// v3: Rename model 'WorkerProperties' to 'EmployeeProperties'
+// The property is state in v1 and city from v2 onward.
+// The model is WorkerProperties before v3 and EmployeeProperties from v3 onward.
 @renamedFrom(Versions.v3, "WorkerProperties")
 model EmployeeProperties {
   @renamedFrom(Versions.v2, "state")

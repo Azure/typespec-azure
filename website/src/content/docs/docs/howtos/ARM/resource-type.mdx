@@ -37,7 +37,7 @@ Resources are modeled in TypeSpec by choosing a _base resource type_, defining _
 
 ### Tracked Resources
 
-Tracked resources use the `TrackedResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
+Tracked resources use the `TrackedResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
 
 ```typespec
 model Employee is TrackedResource<EmployeeProperties> {
@@ -53,7 +53,7 @@ You can find a complete sample of Tracked Resources below.
 
 ### Tenant Resources
 
-Tenant resources use the `ProxyResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
+Tenant resources use the `ProxyResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
 
 ```typespec
 @tenantResource
@@ -71,7 +71,7 @@ You can find a complete sample of Tenant Resources below.
 
 ### Extension Resource
 
-Extension resources use the `ExtensionResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Extension resources augment or alter the functionality of other resources, and can be scoped to specific target resource types using the templates in the `Extension` namespace.
+Extension resources use the `ExtensionResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Extension resources augment or alter the functionality of other resources, and can be scoped to specific target resource types using the templates in the `Extension` namespace.
 
 #### Defining the Resource Model
 
@@ -248,7 +248,7 @@ You can find the complete sample of Extension Resources below.
 
 ### Child Resource
 
-Child resources usually use the `ProxyResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
+Child resources usually use the `ProxyResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
 
 ```typespec
 @parentResource(Employee)
@@ -266,7 +266,7 @@ You can find a complete sample of Child Resources below.
 
 ### Subscription-based Resource
 
-Subscription-based resources use the `ProxyResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
+Subscription-based resources use the `ProxyResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
 
 ```typespec
 @subscriptionResource
@@ -278,7 +278,19 @@ model Employee is ProxyResource<EmployeeProperties> {
 `@subscriptionResource`: designates this resource as being a cross-subscription resource, with scope across all resource groups in the subscription.
 `...ResourceNameParameter<Employee>`: spreads in the standard resource name parameter, which automatically defines the resource type name, parameter name, and path segment based on the resource model.
 
-You can find a complete sample of Subscription Resources below.
+Use the standard operations with this subscription-scoped resource:
+
+```typespec
+@armResourceOperations
+interface Employees {
+  get is ArmResourceRead<Employee>;
+  create is ArmResourceCreateOrReplaceAsync<Employee>;
+  delete is ArmResourceDeleteSync<Employee>;
+  listBySubscription is ArmResourceListByParent<Employee>;
+}
+```
+
+For a complete provider setup, see the tracked-resource sample below, replacing its resource declaration with the subscription-scoped declaration above.
 
 <ExampleRef path="resource-manager/resource-types/tracked" collapsed />
 
@@ -308,7 +320,7 @@ You can find a complete sample of Location Resources below.
 
 ### Singleton Resource
 
-Singleton resources can use any resource base type, but most often use `ProxyResource<TProperties/>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
+Singleton resources can use any resource base type, but most often use `ProxyResource<TProperties>` as their base resource type, where `TProperties` is the properties model for the rp-specific properties of the resource. Here is an example:
 
 ```typespec
 @singleton
@@ -344,8 +356,10 @@ model Employee is TrackedResource<EmployeeProperties> {
   ...ResourceNameParameter<Employee>;
 }
 
+@Azure.Core.lroStatus
 union EmployeeProvisioningState {
   string,
+  ResourceProvisioningState,
 
   /** The resource create request has been accepted */
   Accepted: "Accepted",
@@ -355,15 +369,6 @@ union EmployeeProvisioningState {
 
   /** The resource is updating */
   Updating: "Updating",
-
-  /** Resource has been created. */
-  Succeeded: "Succeeded",
-
-  /** Resource creation failed. */
-  Failed: "Failed",
-
-  /** Resource creation was canceled. */
-  Canceled: "Canceled",
 
   /** The resource is being deleted */
   Deleting: "Deleting",
@@ -409,6 +414,7 @@ model EmployeeProperties {
   @visibility(Lifecycle.Create)
   password: Password;
 
+  @visibility(Lifecycle.Read)
   provisioningState?: EmployeeProvisioningState;
 }
 ```
@@ -419,11 +425,11 @@ Note that _documentation comments on all models and model properties are require
 
 ### The `provisioningState` Property for Tracked Resources
 
-All Tracked Resources are required to implement a 'provisioningState' property in their rp-specific property bag. This is used by ARM and some ARM clients to track the provisioning state of a resource as it is created and deleted. At minimum, the provisioning state must contain the standard terminal values that ARM is looking for. There are contained in the `ResourceProvisioningState` enumeration in the Azure.ResourceManager library. If RPs have other provisioning states they would like to track, they can define their own provisioning state enum, and mix in the value, as shown in the sample above, or they may simply use the standard provisioning state as shown in the sample below:
+ARM resources should include an optional, read-only `provisioningState` property in their rp-specific property bag, including read-only resources. ARM and its clients use it to track provisioning state. At minimum, include the standard terminal values from the `ResourceProvisioningState` union. If your service has additional states, include that union in a custom union as shown above. Otherwise, spread the standard property model:
 
 ```typespec
 model ResourceProperties {
-  ...ResourceProvisioningState;
+  ...DefaultProvisioningStateProperty;
 }
 ```
 
@@ -476,7 +482,7 @@ Mode details on what to consider when using complex types in an array are discus
 
 ### Using Resource identifiers
 
-It is often the case that resources need to reference other resources to provide specific pieces of functionality. For example, resources may need to reference a storage account to use for storing user data, or a NIC to attach to a Network. The `Azure.ResourceManager` library defines a `ResourceIdentifier` template that allows you to easily represent references to resources in your API. The template allows you to specify one or more acceptable resource types, automatically designating the value as a resource reference, and providing the appropriate pattern validation - which helps in generating better code, better ARM templates, and better documentation for your API.
+It is often the case that resources need to reference other resources to provide specific pieces of functionality. For example, resources may need to reference a storage account to use for storing user data, or a NIC to attach to a Network. Use the `Azure.Core.armResourceIdentifier` scalar template to represent these references. Its template argument can describe the allowed resource types and scopes, helping tooling generate SDKs and ARM templates. The older `Azure.ResourceManager.ResourceIdentifier` alias is deprecated.
 
 ```typespec
 scalar EmployeeResourceId
@@ -537,6 +543,7 @@ In addition to the resource-specific property bag, a resource may configure on o
 - **ExtendedLocation**: Enabling deployment to custom locations such as Azure Arc-connected environments.
 - **Availability Zones**: Identifying the availability zones where a resource is deployed.
 - **Billing Data**: A standard mechanism for specifying billing properties for prepaid resources.
+- **Encryption**: Standard configuration for customer-managed keys and infrastructure encryption.
 
 ### Availability Zones
 
@@ -554,6 +561,8 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 Billing Data provides a standard description of resource's billing state, including a reference to a product in the Marketplace Catalog. It is strongly recommended for Resource Providers with prepaid billing (where a customer is charged _before_ the product is provisioned/fulfilled) to utilize this pattern, allowing customers to interact with such resources through central experiences.
 
+`BillingData` is available in common-types `v6` or later. Unlike the envelope additions above, spread `BillingDataProperty` into the resource's **properties model**, matching the [billing-data sample](https://github.com/Azure/typespec-azure/tree/main/packages/samples/specs/resource-manager/resource-common-properties/billing-data).
+
 ```typespec
 model Employee is TrackedResource<EmployeeProperties> {
   ...ResourceNameParameter<Employee>;
@@ -563,6 +572,30 @@ model EmployeeProperties {
   ...BillingDataProperty;
 }
 ```
+
+The standard library spread above needs no suppression from [`no-reserved-resource-property`](/docs/libraries/azure-resource-manager/rules/no-reserved-resource-property). Preserve the established `properties.billingData` contract rather than moving the property into the envelope to silence linting.
+
+If an existing specification declares `billingData` locally instead of spreading the helper, that declaration does report a warning. Put an ARM-reviewed suppression directly on the property:
+
+```typespec
+model EmployeeProperties {
+  #suppress "@azure-tools/typespec-azure-resource-manager/no-reserved-resource-property" "Standard ARM billing data is intentionally included for approved platform billing integration."
+  billingData: Azure.ResourceManager.CommonTypes.BillingData;
+}
+```
+
+### Encryption
+
+Use `EncryptionProperty` for the standard customer-managed-key and infrastructure-encryption configuration. The [encryption sample](https://github.com/Azure/typespec-azure/tree/main/packages/samples/specs/resource-manager/resource-common-properties/encryption) places this configuration in the resource-specific properties model:
+
+```typespec
+model EmployeeProperties {
+  ...DefaultProvisioningStateProperty;
+  ...EncryptionProperty;
+}
+```
+
+The encryption common types are available from `v4`; select a common-types version that supports the fields your service uses. `EncryptionProperty` adds a required `encryption` property, so preserve your existing API's requiredness and placement when adopting it.
 
 ### Managed Identity
 

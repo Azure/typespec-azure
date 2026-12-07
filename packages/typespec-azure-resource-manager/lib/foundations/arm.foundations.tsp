@@ -103,7 +103,7 @@ model ResourceUpdateModelProperties<
 
 /**
  * Defines a model type used to create named resource update models
- * e.g. `model MyResourceUpdate is ResourceUpdate<MyResourceProperties> {}`
+ * e.g. `model MyResourceUpdate is ResourceUpdateModel<MyResource, MyResourceProperties>;`
  * @template Resource The type of the resource.
  * @template Properties The type of the properties.
  */

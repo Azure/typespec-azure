@@ -184,7 +184,7 @@ for use in documentation, resource validation, and downstream emitters.
 ### `@armResourceDelete` {#@Azure.ResourceManager.armResourceDelete}
 
 Marks the operation as a delete (DELETE) operation for a specific Azure Resource Manager resource type.
-This decorator identifies the operation as a Delete lifecycle operation over the resource for us in documentation,
+This decorator identifies the operation as a Delete lifecycle operation over the resource for use in documentation,
 resource validation, and downstream emitters.
 
 ```typespec
@@ -422,7 +422,7 @@ The properties that are used as identifiers for the object needs to be provided 
 ```typespec
 model Pet {
   @identifiers(#["size"])
-  dog: Dog;
+  dogs: Dog[];
 }
 ```
 
@@ -473,7 +473,7 @@ Azure Resource Manager hierarchy the resource is located.
 This is the default option for Azure Resource Manager resources. It is provided for symmetry and clarity, and
 you typically do not need to specify it.
 
-`/subscription/{id}/resourcegroups/{rg}/providers/Microsoft.Contoso/employees`
+`/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/employees`
 
 See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
 
@@ -517,7 +517,7 @@ See more details on [different Azure Resource Manager resource type here.](https
 `@subscriptionResource` marks an Azure Resource Manager resource model as a subscription resource.
 
 Subscription resources have REST API paths like:
-`/subscription/{id}/providers/Microsoft.Contoso/employees`
+`/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/employees`
 
 See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
 
@@ -538,7 +538,7 @@ None
 `@tenantResource` marks an Azure Resource Manager resource model as a Tenant resource/Root resource/Top-Level resource.
 
 Tenant resources have REST API paths like:
-`/provider/Microsoft.Contoso/FooResources`
+`/providers/Microsoft.Contoso/fooResources`
 
 See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
 
@@ -577,7 +577,7 @@ This allows sharing Azure Resource Manager resource types across specifications
 
 ### `@azureBaseType` {#@Azure.ResourceManager.BaseTypes.azureBaseType}
 
-`@azureBaseType` marks an Azure Resource Manager resource properties model as implementing
+`@azureBaseType` marks an Azure Resource Manager resource model as implementing
 a base type. Base types define structured constraints including required and
 optional properties that conforming resources must implement.
 

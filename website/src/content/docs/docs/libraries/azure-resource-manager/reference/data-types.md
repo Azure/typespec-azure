@@ -325,7 +325,8 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 ### `ArmLroLocationHeader` {#Azure.ResourceManager.ArmLroLocationHeader}
 
-The default header for lro PUT and DELETE polling
+The Location header for long-running operation polling.
+Used by default for asynchronous PATCH, POST, and DELETE operations; asynchronous PUT templates use `ArmAsyncOperationHeader` by default.
 
 ```typespec
 model Azure.ResourceManager.ArmLroLocationHeader<LroPollingOptions, FinalResult, UrlValue>
@@ -346,10 +347,7 @@ op update is ArmResourceActionAsync<
   Employee,
   Employee,
   OkResponse,
-  LroHeaders = ArmLroLocationHeader<
-    Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
-    Employee
-  >
+  LroHeaders = ArmLroLocationHeader<FinalResult = Employee>
 >;
 ```
 
@@ -510,7 +508,7 @@ Resource is not found response
 ```typespec
 @head
 op head(...ResourceInstanceParameters<Employee>):
-  | ArmResponse<Employee>
+  | ArmResourceExistsResponse
   | ArmResourceNotFoundResponse;
 ```
 
@@ -569,7 +567,7 @@ model Azure.ResourceManager.ArmResponse<ResponseBody>
 #### Examples
 
 ```typespec
-op get is ArmResourceRead<Employee, Response = ArmResponse<Employee>>;
+op get is ArmResourceRead<Employee>;
 ```
 
 #### Properties
@@ -620,6 +618,7 @@ model Azure.ResourceManager.AvailabilityZonesProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
+  ...ResourceNameParameter<Foo>;
   ...AvailabilityZonesProperty;
 }
 ```
@@ -633,7 +632,12 @@ model Foo is TrackedResource<FooProperties> {
 ### `BillingDataProperty` {#Azure.ResourceManager.BillingDataProperty}
 
 Standard resource billing data property to represent the resource's current billing state.
-Spread this model directly into your resource properties model when modeling, for example, prepaid resources.
+Spread this model into the resource-specific `properties` model when modeling, for example, prepaid resources.
+The `BillingData` common type is available starting with common-types v6.
+
+The `no-reserved-resource-property` rule currently reports a locally declared `billingData` member in the properties bag.
+The standard spread below does not emit that warning, because its property declaration originates in this library.
+Moving an existing property to the resource envelope would change the API contract.
 
 ```typespec
 model Azure.ResourceManager.BillingDataProperty
@@ -666,7 +670,7 @@ model Azure.ResourceManager.DefaultProvisioningStateProperty
 
 ```typespec
 model FooProperties {
-  // Only have standard Succeeded, Failed, Cancelled states
+  // Only have standard Succeeded, Failed, Canceled states
   ...DefaultProvisioningStateProperty;
 }
 ```
@@ -690,7 +694,8 @@ model Azure.ResourceManager.EncryptionProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  ...Encryption;
+  ...ResourceNameParameter<Foo>;
+  ...EncryptionProperty;
 }
 ```
 
@@ -712,7 +717,7 @@ model Azure.ResourceManager.EntityTagProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...EntityTagProperty;
 }
 ```
@@ -879,7 +884,7 @@ model Azure.ResourceManager.ManagedByProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ManagedByProperty;
 }
 ```
@@ -969,20 +974,20 @@ model Azure.ResourceManager.PrivateEndpointConnectionResource<Description>
 
 #### Template Parameters
 
-| Name        | Description                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------- |
-| Description | Optional. The documentary description of the private endpoint connection resource name parameter. |
+| Name        | Description                                                                  |
+| ----------- | ---------------------------------------------------------------------------- |
+| Description | Optional. The description of the private endpoint connection resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model PrivateEndpointConnection is PrivateEndpointConnectionResource {}
-alias EmployeeConnectionOps is PrivateEndpoints<PrivateEndpointConnection>;
+model PrivateEndpointConnection is PrivateEndpointConnectionResource;
+alias EmployeeConnectionOps = PrivateEndpoints<PrivateEndpointConnection>;
 @armResourceOperations
 interface Employees {
- @doc("get a private endpoint connection for resource employee")
- getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+  @doc("get a private endpoint connection for resource employee")
+  getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
 }
 ```
 
@@ -1018,20 +1023,20 @@ model Azure.ResourceManager.PrivateLink<Description>
 
 #### Template Parameters
 
-| Name        | Description                                                                        |
-| ----------- | ---------------------------------------------------------------------------------- |
-| Description | Optional. The documentary description of the private link resource name parameter. |
+| Name        | Description                                                   |
+| ----------- | ------------------------------------------------------------- |
+| Description | Optional. The description of the private link resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model PrivateLink is PrivateLinkResource {}
-alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+model MyPrivateLink is PrivateLink;
+alias EmployeeLinkOps = PrivateLinks<MyPrivateLink>;
 @armResourceOperations
 interface Employees {
- @doc("get a private endpoint connection for resource employee")
- getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+  @doc("Get a private link for resource employee")
+  getPrivateLink is EmployeeLinkOps.Read<Employee>;
 }
 ```
 
@@ -1153,7 +1158,7 @@ model Azure.ResourceManager.ResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourceKindProperty;
 }
 ```
@@ -1218,9 +1223,9 @@ op list is ArmResourceActionSync<
 
 ### `ResourceNameParameter` {#Azure.ResourceManager.ResourceNameParameter}
 
-Spread this model into ARM resource models to specify resource name parameter for its operations. If `Resource` parameter
-is specified, the resource name will be properly camel cased and pluralized for `@key` and `@segment`
-automatically. You can also apply explicit override with `KeyName` and `SegmentName` template parameters.
+Spread this model into ARM resource models to specify the resource name parameter for their operations.
+The required `Resource` parameter determines the defaults: its camel-cased model name plus `Name` for `@key`,
+and its pluralized camel-cased model name for `@segment`. You can override these defaults with `KeyName` and `SegmentName`.
 
 For additional decorators such as `@minLength`, you can use either augment decorator on `[Resource].name` or passing in a scalar string type with decorators.
 
@@ -1230,24 +1235,19 @@ model Azure.ResourceManager.ResourceNameParameter<Resource, KeyName, SegmentName
 
 #### Template Parameters
 
-| Name        | Description                                                                                              |
-| ----------- | -------------------------------------------------------------------------------------------------------- |
-| Resource    | The ARM resource this name parameter is applying to.                                                     |
-| KeyName     | Override default key name of the resource.                                                               |
-| SegmentName | Override default segment name of the resource.                                                           |
-| NamePattern | The RegEx pattern of the name. Default is `^[a-zA-Z0-9-]{3,24}$`.                                        |
-| Type        | The type of the name property. Default type is string. However you can pass an union with string values. |
+| Name        | Description                                                                                             |
+| ----------- | ------------------------------------------------------------------------------------------------------- |
+| Resource    | The ARM resource this name parameter is applying to.                                                    |
+| KeyName     | Override default key name of the resource.                                                              |
+| SegmentName | Override default segment name of the resource.                                                          |
+| NamePattern | The RegEx pattern of the name. Default is `^[a-zA-Z0-9-]{3,24}$`.                                       |
+| Type        | The type of the name property. Default type is string. However you can pass a union with string values. |
 
 #### Examples
 
 ```typespec
 model Employee is TrackedResource<EmployeeProperties> {
-  ...ResourceNameParameter<
-    Resource = Employee,
-    KeyName = "employeeName",
-    SegmentName = "employees",
-    NamePattern = "^[^<>%&:?#/\\\\]+$"
-  >;
+  ...ResourceNameParameter<Employee, NamePattern = "^[^<>%&:?#/\\\\]+$">;
 }
 ```
 
@@ -1307,7 +1307,7 @@ model Azure.ResourceManager.ResourcePlanProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourcePlanProperty;
 }
 ```
@@ -1331,7 +1331,7 @@ model Azure.ResourceManager.ResourceSkuProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourceSkuProperty;
 }
 ```
@@ -1411,7 +1411,7 @@ model Azure.ResourceManager.SubscriptionLocationActionScope
 #### Examples
 
 ```typespec
-op getStatus is GetResourceOperationStatus<ArmOperationStatus, SubscriptionLocationActionScope>;
+op getStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionLocationActionScope>;
 ```
 
 #### Properties
@@ -1446,7 +1446,7 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 ### `TenantActionScope` {#Azure.ResourceManager.TenantActionScope}
 
-Template used by ArmTenantAction templates.
+Scope used by ArmProviderAction templates for tenant-level actions.
 
 ```typespec
 model Azure.ResourceManager.TenantActionScope
@@ -1477,7 +1477,7 @@ model Azure.ResourceManager.TenantLocationActionScope
 #### Examples
 
 ```typespec
-op getStatus is GetResourceOperationStatus<ArmOperationStatus, TenantLocationActionScope>;
+op getStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = TenantLocationActionScope>;
 ```
 
 #### Properties
@@ -2086,9 +2086,8 @@ model Azure.ResourceManager.CommonTypes.ApiVersionParameter
 #### Examples
 
 ```typespec
-model Employee is TrackedResource<EmployeeProperties> {
-  ...ResourceNameParameter<Employee>;
-}
+@get
+op getWidget(...ApiVersionParameter): ArmResponse<Widget> | ErrorResponse;
 ```
 
 #### Properties
@@ -2405,12 +2404,12 @@ model Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentity
 
 #### Properties
 
-| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                                                             |
-| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.                                          |
-| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                                                            |
-| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. |
+| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                    |
+| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity. |
+| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                   |
+| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | The client ID of the delegated identity to use for accessing the key encryption key URL. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.                                              |
 
 ### `KeyVaultProperties` {#Azure.ResourceManager.CommonTypes.KeyVaultProperties}
 
@@ -2647,12 +2646,12 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationNameParameter<KeyName, R
 
 #### Template Parameters
 
-| Name                | Description                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| KeyName             | The name of the network security perimeter configuration resource name parameter.                                   |
-| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is "^[a-z][a-zA-Z0-9]*$") |
-| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                    |
-| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                  |
+| Name                | Description                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| KeyName             | The name of the network security perimeter configuration resource name parameter.                                                              |
+| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is an empty string, imposing no pattern restriction) |
+| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                                               |
+| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                                             |
 
 #### Properties
 
@@ -2671,21 +2670,21 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationResource<KeyName, Descri
 
 #### Template Parameters
 
-| Name        | Description                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| KeyName     | Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`. |
-| Description | Optional. The documentary description of the NSP configuration resource name parameter.                                               |
+| Name        | Description                                                        |
+| ----------- | ------------------------------------------------------------------ |
+| KeyName     | The name of the NSP configuration resource name parameter.         |
+| Description | Optional. The description of the NSP configuration resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model NspConfiguration is NspConfigurationResource {}
-alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
+model MyNspConfiguration is Azure.ResourceManager.NspConfiguration;
+alias EmployeeConfigOps = Azure.ResourceManager.NspConfigurations<MyNspConfiguration>;
 @armResourceOperations
 interface Employees {
- @doc("get a network security perimeter configuration for resource employee")
- getNspConfiguration is EmployeeConfigOps.Read<Employee>;
+  @doc("get a network security perimeter configuration for resource employee")
+  getNspConfiguration is EmployeeConfigOps.Read<Employee>;
 }
 ```
 
@@ -2845,16 +2844,16 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResult
 ### `PrivateEndpointConnectionListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 List of private endpoint connections associated with the specified resource before version v6.
 
-This model represents the standard `PrivateEndpointConnectionResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
+This model represents the standard `PrivateEndpointConnectionListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
-If you are migrating to v6 or above, use `PrivateEndpointConnectionResourceListResult` directly.
+If you are migrating to v6 or above, use `PrivateEndpointConnectionListResult` directly.
 
 ```typespec
 model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResultV5
@@ -2870,7 +2869,7 @@ interface Employees {
   createConnection is ArmResourceActionAsync<
     Employee,
     PrivateEndpointConnection,
-    PrivateEndpointConnectionResourceListResultV5
+    CommonTypes.PrivateEndpointConnectionListResultV5
   >;
 }
 ```
@@ -2883,7 +2882,7 @@ interface Employees {
   createConnection is ArmResourceActionAsync<
     Employee,
     PrivateEndpointConnection,
-    PrivateEndpointConnectionResourceListResult
+    CommonTypes.PrivateEndpointConnectionListResult
   >;
 }
 ```
@@ -2909,7 +2908,7 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionNameParameter<K
 | KeyName             | The name of the private endpoint connection name parameter (default is "privateEndpointConnectionName") |
 | ResourceNamePattern | The regex pattern for the private endpoint connection name (default is "^[a-z][a-zA-Z0-9]*$")           |
 | MinLength           | The minimum length for the private endpoint connection name (default is 3)                              |
-| MaxLength           | The maximum length for the private endpoint connection name (default is 63                              |
+| MaxLength           | The maximum length for the private endpoint connection name (default is 63)                             |
 
 #### Properties
 
@@ -2980,14 +2979,14 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResult
 ### `PrivateLinkResourceListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 A list of private link resources for versions before v6.
 
 This model represents the standard `PrivateLinkResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
 If you are migrating to v6 or above, use `PrivateLinkResourceListResult` directly.
 
@@ -3036,7 +3035,7 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceNameParameter<Segment
 | Segment             | The resource type name for private links (default is privateLinkResources)              |
 | ResourceNamePattern | The regex pattern for the private link resource name (default is "^[a-z][a-zA-Z0-9]*$") |
 | MinLength           | The minimum length for the private link resource name (default is 3)                    |
-| MaxLength           | The maximum length for the private link resource name (default is 63                    |
+| MaxLength           | The maximum length for the private link resource name (default is 63)                   |
 
 #### Properties
 
@@ -3189,7 +3188,8 @@ model Azure.ResourceManager.CommonTypes.ResourceGroupNameParameter
 
 ### `ResourceModelWithAllowedPropertySet` {#Azure.ResourceManager.CommonTypes.ResourceModelWithAllowedPropertySet}
 
-The resource model definition containing the full set of allowed properties for a resource. Except properties bag, there cannot be a top level property outside of this set.
+A resource model with a predefined set of common envelope properties.
+This model is not an exhaustive list of supported envelope properties; use the corresponding resource property spread models for additional properties such as `extendedLocation` and `zones`.
 
 ```typespec
 model Azure.ResourceManager.CommonTypes.ResourceModelWithAllowedPropertySet
@@ -3782,10 +3782,10 @@ model Azure.ResourceManager.Extension.ExtensionInstanceParameters<TargetResource
 
 #### Template Parameters
 
-| Name           | Description                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetResource | The target of the extension resource (Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.Scope, Extension.ManagementGroup, Extension.ServiceGroup or another resource). |
-| Resource       | The extension resource.                                                                                                                                                                           |
+| Name           | Description                                                                                                                                                                                                |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TargetResource | The target of the extension resource (Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.ScopeParameter, Extension.ManagementGroup, Extension.ServiceGroup or another resource). |
+| Resource       | The extension resource.                                                                                                                                                                                    |
 
 #### Properties
 
@@ -3807,10 +3807,10 @@ model Azure.ResourceManager.Extension.ExtensionParentParameters<TargetResource, 
 
 #### Template Parameters
 
-| Name              | Description                                                                                                                                                                                       |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| TargetResource    | The target of the extension resource (Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.Scope, Extension.ManagementGroup, Extension.ServiceGroup or another resource). |
-| ExtensionResource | The extension resource.                                                                                                                                                                           |
+| Name              | Description                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TargetResource    | The target of the extension resource (Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.ScopeParameter, Extension.ManagementGroup, Extension.ServiceGroup or another resource). |
+| ExtensionResource | The extension resource.                                                                                                                                                                                    |
 
 #### Properties
 
@@ -3864,7 +3864,7 @@ model Azure.ResourceManager.Extension.ExternalChildResource<ParentModel, Resourc
 #### Examples
 
 ```typespec
-alias VirtualMachine = ExternalResource<"Microsoft.Compute", "virtualMachines", "vmName">;
+alias VirtualMachine = Extension.ExternalResource<"Microsoft.Compute", "virtualMachines", "vmName">;
 ```
 
 ```typespec
@@ -3910,7 +3910,7 @@ model Azure.ResourceManager.Extension.ExternalResource<TargetNamespace, Resource
 #### Examples
 
 ```typespec
-alias VirtualMachine = ExternalResource<"Microsoft.Compute", "virtualMachines", "vmName">;
+alias VirtualMachine = Extension.ExternalResource<"Microsoft.Compute", "virtualMachines", "vmName">;
 ```
 
 ```typespec
@@ -3977,7 +3977,7 @@ model Azure.ResourceManager.Extension.ScopeParameter<Type>
 
 ```typespec
 model Employee {
-  ...ResourceUriParameter;
+  ...Extension.ScopeParameter;
 }
 ```
 
@@ -4029,9 +4029,9 @@ model Azure.ResourceManager.Extension.TargetBaseParameters<Resource>
 
 #### Template Parameters
 
-| Name     | Description                                                                                                                                                                                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.Scope, Extension.ManagementGroup, Extension.ServiceGroup or an external resource). |
+| Name     | Description                                                                                                                                                                                                                  |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.ScopeParameter, Extension.ManagementGroup, Extension.ServiceGroup or an external resource). |
 
 #### Properties
 
@@ -4052,9 +4052,9 @@ model Azure.ResourceManager.Extension.TargetParameters<Resource>
 
 #### Template Parameters
 
-| Name     | Description                                                                                                                                                                                                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.Scope, Extension.ManagementGroup, Extension.ServiceGroup or an external resource). |
+| Name     | Description                                                                                                                                                                                                                  |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.ScopeParameter, Extension.ManagementGroup, Extension.ServiceGroup or an external resource). |
 
 #### Properties
 
@@ -4075,9 +4075,9 @@ model Azure.ResourceManager.Extension.TargetProviderNamespace<Resource>
 
 #### Template Parameters
 
-| Name     | Description                                                                                                                                                                                                        |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.Scope, Extension.ManagementGroup, Extension.ServiceGroup or an external resource) |
+| Name     | Description                                                                                                                                                                                                                 |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resource | The resource model for an extension target (usually Extension.Tenant, Extension.Subscription, Extension.ResourceGroup, Extension.ScopeParameter, Extension.ManagementGroup, Extension.ServiceGroup or an external resource) |
 
 #### Properties
 
@@ -4281,7 +4281,7 @@ model Azure.ResourceManager.Foundations.ResourceGroupScope<Resource>
 ### `ResourceUpdateModel` {#Azure.ResourceManager.Foundations.ResourceUpdateModel}
 
 Defines a model type used to create named resource update models
-e.g. `model MyResourceUpdate is ResourceUpdate<MyResourceProperties> {}`
+e.g. `model MyResourceUpdate is ResourceUpdateModel<MyResource, MyResourceProperties>;`
 
 ```typespec
 model Azure.ResourceManager.Foundations.ResourceUpdateModel<Resource, Properties>
@@ -4537,7 +4537,9 @@ model Azure.ResourceManager.Legacy.DiscriminatedExtensionResource<KindType, Desc
 #### Examples
 
 ```typespec
-model Pet is DiscriminatedExtensionResource;
+model Pet is DiscriminatedExtensionResource {
+  ...ResourceNameParameter<Pet>;
+}
 
 model Dog extends Pet {
   kind: "dog";
@@ -4571,7 +4573,9 @@ model Azure.ResourceManager.Legacy.DiscriminatedProxyResource<KindType, Descript
 #### Examples
 
 ```typespec
-model Pet is DiscriminatedProxyResource;
+model Pet is DiscriminatedProxyResource {
+  ...ResourceNameParameter<Pet>;
+}
 
 model Dog extends Pet {
   kind: "dog";
@@ -4605,7 +4609,9 @@ model Azure.ResourceManager.Legacy.DiscriminatedTrackedResource<KindType, Descri
 #### Examples
 
 ```typespec
-model Pet is DiscriminatedTrackedResource;
+model Pet is DiscriminatedTrackedResource {
+  ...ResourceNameParameter<Pet>;
+}
 
 model Dog extends Pet {
   kind: "dog";
@@ -4713,7 +4719,7 @@ Model representing the standard `ManagedServiceIdentity` envelope property from 
 Please note that this is only included for legacy specs with mixed v3 and v4 types, which would cause
 breaking changes due to the ManagedServiceIdentityType.SystemAndUserAssigned value changes.
 
-Do not use this if you are already on CommonTypes.Version.v4 or beyond.
+Do not use this if you are already on CommonTypes.Versions.v4 or beyond.
 
 ```typespec
 model Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property
@@ -4724,7 +4730,7 @@ model Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property
 ```typespec
 model Foo is TrackedResource<FooProperties> {
   ...ResourceNameParameter<Foo>;
-  ...Legacy.ManagedServiceIdentityV4Property;
+  ...Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property;
 }
 ```
 
@@ -4753,7 +4759,7 @@ model Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...PolymorphicResourceKindProperty;
 }
 ```

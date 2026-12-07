@@ -337,7 +337,7 @@ op ArmResourceCreateOrReplaceAsync<
 /**
  * A long-running resource update that only allows updating resource tags (the minimum)
  * @template Resource the resource being patched
- * @template Properties Optional. Exists for parallelism with ArmResourcePatch.
+ * @template Properties Optional. Exists for parallelism with ArmResourcePatchAsync; this parameter is not used.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template LroHeaders Optional.  Allows overriding the lro headers that appear in the Accepted response
  * @template Parameters Optional. Additional parameters after the path parameters
@@ -634,7 +634,7 @@ op ArmResourceDeleteSync<
  * @template Resource The resource being acted upon
  * @template Request The request model for the action
  * @template Response The response type for the action
- * @template BaseParameters Optional. Allows overriding the parameters for the operation
+ * @template BaseParameters The base parameters for the operation
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Error Optional. The error response, if non-standard.
  * @template OptionalRequestBody Optional. Indicates whether the request body is optional.

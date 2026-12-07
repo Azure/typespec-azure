@@ -61,7 +61,7 @@ extern dec singleton(target: Model, keyValue?: valueof string | "default");
  * `@tenantResource` marks an Azure Resource Manager resource model as a Tenant resource/Root resource/Top-Level resource.
  *
  * Tenant resources have REST API paths like:
- *   `/provider/Microsoft.Contoso/FooResources`
+ *   `/providers/Microsoft.Contoso/fooResources`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -71,7 +71,7 @@ extern dec tenantResource(target: Model);
  * `@subscriptionResource` marks an Azure Resource Manager resource model as a subscription resource.
  *
  * Subscription resources have REST API paths like:
- *  `/subscription/{id}/providers/Microsoft.Contoso/employees`
+ *  `/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/employees`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -93,7 +93,7 @@ extern dec locationResource(target: Model);
  * This is the default option for Azure Resource Manager resources. It is provided for symmetry and clarity, and
  * you typically do not need to specify it.
  *
- *   `/subscription/{id}/resourcegroups/{rg}/providers/Microsoft.Contoso/employees`
+ *   `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/employees`
  *
  * See more details on [different Azure Resource Manager resource type here.](https://azure.github.io/typespec-azure/docs/howtos/ARM/resource-type)
  */
@@ -179,7 +179,7 @@ extern dec armResourceUpdate(
 
 /**
  * Marks the operation as a delete (DELETE) operation for a specific Azure Resource Manager resource type.
- * This decorator identifies the operation as a Delete lifecycle operation over the resource for us in documentation,
+ * This decorator identifies the operation as a Delete lifecycle operation over the resource for use in documentation,
  * resource validation, and downstream emitters.
  *
  * @param resourceModel Resource model
@@ -298,7 +298,7 @@ extern dec resourceBaseType(
  * ```typespec
  * model Pet {
  *  @identifiers(#["size"])
- *  dog: Dog;
+ *  dogs: Dog[];
  * }
  * ```
  */

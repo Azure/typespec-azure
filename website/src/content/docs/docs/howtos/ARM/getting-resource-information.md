@@ -81,6 +81,19 @@ for (const operation of provider.providerOperations ?? []) {
 }
 ```
 
+## Inspect resource information in the IDE
+
+Hover over an ARM resource model to see its kind, provider, collection, scope, parent, and declared operations with their HTTP routes. The library contributes the same display information through the compiler's type-info API:
+
+```ts
+for (const resource of provider.resources ?? []) {
+  const info = context.program.getTypeInfo(resource.type);
+  console.log(info?.content);
+}
+```
+
+Use this display information for inspection; use `resolveArmResources` and its structured metadata for generation.
+
 ## How list operations are associated
 
 List operations do not create resource identities. The resolver first detects occurrences from read and create/update operations, then associates each registered list with existing occurrences of its resource model:
@@ -279,6 +292,8 @@ The naming callback changes consumer-facing logical metadata only:
 - `ResolvedResource.resourceName`;
 - `ArmResourceOperation.name`; and
 - `ArmResourceOperation.operationGroup`.
+
+Associated operations also keep their `resourceName` and `resourceModelName` fields synchronized with the resolved logical resource name.
 
 It does not change:
 
