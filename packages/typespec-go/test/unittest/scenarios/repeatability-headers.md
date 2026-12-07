@@ -237,11 +237,11 @@ func (client *WidgetsClient) restartCreateRequest(ctx context.Context, apiVersio
 	reqQP.Set("api-version", apiVersion)
 	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Repeatability-First-Sent"] = []string{datetime.RFC7231(time.Now()).String()}
-	repeatabilityRequestID, repeatabilityRequestIDErr := runtime.NewUUID()
-	if repeatabilityRequestIDErr != nil {
-		return nil, repeatabilityRequestIDErr
+	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
 	}
-	req.Raw().Header["Repeatability-Request-ID"] = []string{repeatabilityRequestID}
 	if options != nil && options.Foo != nil {
 		req.Raw().Header["x-foo"] = []string{*options.Foo}
 	}

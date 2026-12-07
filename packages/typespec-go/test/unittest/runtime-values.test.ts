@@ -42,11 +42,11 @@ describe("Runtime values", () => {
       `	if options != nil && options.ClientRequestID != nil {
 		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{*options.ClientRequestID}
 	} else {
-		clientRequestID, clientRequestIDErr := runtime.NewUUID()
-		if clientRequestIDErr != nil {
-			return nil, clientRequestIDErr
+		if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+			return nil, uuidErr
+		} else {
+			req.Raw().Header["X-Ms-Client-Request-Id"] = []string{uuidV}
 		}
-		req.Raw().Header["X-Ms-Client-Request-Id"] = []string{clientRequestID}
 	}
 	if options != nil && options.Sent != nil {
 		req.Raw().Header["x-ms-sent"] = []string{datetime.RFC7231(*options.Sent).String()}
@@ -59,17 +59,28 @@ describe("Runtime values", () => {
     gofmt(files.get("fake/zz_widgets_server.go")!);
   });
 
-  it("uses local names that don't collide with existing locals", async () => {
+  it("scopes its locals so they can't collide with params, keywords, or other locals", async () => {
     const files = await emitGoFor(`
       @service
       namespace Widgets;
 
-      @post op action(@header("Repeatability-Request-ID") req?: string): void;
+      @post op action(
+        @header("Repeatability-Request-ID") map?: string,
+        @header("Repeatability-First-Sent") runtime?: utcDateTime,
+        @body aux: utcDateTime[],
+      ): void;
     `);
 
-    const client = files.get("zz_widgets_client.go")!;
-    expect(client).toContain("reqValue, reqValueErr := runtime.NewUUID()");
-    expect(client).toContain('req.Raw().Header["Repeatability-Request-ID"] = []string{reqValue}');
+    // gofmt fails on syntax errors (e.g. a local named map)
+    const client = gofmt(files.get("zz_widgets_client.go")!);
+    expect(client).toContain(
+      `	if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {
+		return nil, uuidErr
+	} else {
+		req.Raw().Header["Repeatability-Request-ID"] = []string{uuidV}
+	}
+`,
+    );
   });
 
   it("removes a parameter group that only contains runtime values", async () => {
