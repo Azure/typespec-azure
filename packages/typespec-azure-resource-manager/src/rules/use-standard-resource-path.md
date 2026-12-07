@@ -1,14 +1,12 @@
 Use standard ARM paths so clients and ARM tooling can identify the resource, its scope, and the provider that serves it. This rule reports paths with an invalid resource-path shape, tracked-resource lifecycle paths outside resource-group scope, or provider namespaces that do not match the service.
 
-Resource-path and tracked-scope checks apply only to lifecycle and list operations that resolve to an ARM resource. An operation the resolver cannot associate with a resource is not checked for path shape or tracked scope. Provider namespace checks apply to all ARM HTTP operations.
-
 For a single-resource operation (GET, PUT, PATCH, or DELETE), the path after the provider namespace must contain resource-type/name pairs. Resource-type segments must be literal names, not path parameters. For a collection operation, the path must end with a literal resource-type segment after its parent type/name pairs.
 
-The rule checks the overall path shape; it does not verify that each ancestor segment matches a declared parent model. When the final type segment matches the operation's resource model, a literal final name must be a declared singleton name. Use the ARM resource-operation helpers to generate standard paths where possible.
+Use the ARM resource-operation helpers to generate standard paths where possible.
 
 A resource model with a `location` property is treated as tracked by this rule. Its single-resource lifecycle paths must be under a subscription and resource group. List paths are not checked for tracked-resource scope.
 
-Use PascalCase provider namespace components and make the last provider namespace in the path match the service's ARM provider namespace. This check also applies to ARM HTTP operations that are not resource-bound. Operations marked with REST `@action` are excluded from resource-path and tracked-scope checks, but not from provider namespace checks.
+Use PascalCase provider namespace components and make the last provider namespace in the path match the service's ARM provider namespace.
 
 ## Impact
 
@@ -93,7 +91,7 @@ interface Parts {
 }
 ```
 
-A singleton ancestor such as `main` is a name segment in `/parents/main/children/{childName}`. The rule checks path shape, not whether that ancestor matches a particular model declaration.
+A singleton ancestor such as `main` is a name segment in `/parents/main/children/{childName}`.
 
 ### Tracked-resource scope
 
