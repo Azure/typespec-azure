@@ -370,6 +370,8 @@ The LRO method's return type is `lroMetadata.finalResponse.result`, or absent wh
 
 Azure.Core remains responsible for polling links, parameter bindings, terminal states, `finalStateVia`, and required final HTTP requests. Client-result selection must not replace or discard a `finalOperationLink` or `finalOperationReference`. The `finalStep` union also retains success-property and no-result variants.
 
+`SdkOperationLink.serializedName` provides the HTTP header wire name when `location` is `"ResponseHeader"`, including explicit `@header` names and default kebab-case names. Emitters can use it for polling and final-operation links without reading `property.__raw`. The existing `property` remains unchanged and carries the SDK-facing property name, including any `@clientName` override. `serializedName` is absent for `"ResponseBody"` and `"Self"` links.
+
 `lroMetadata.finalResponse.envelopeResult` is the intact response type and `resultSegments` describes extraction of the client result. Existing LRO-only extraction uses a single result property; nested paging paths belong to the paging metadata and remain separate when an operation combines LRO and paging.
 
 The Core `getLroMetadata` API, `lroMetadata.__raw`, and the method's `__raw_lro_metadata` retain their existing shapes. TCGC assembles the raw-compatible fields from protocol facts and its client-result policy; new emitter logic should use the SDK metadata rather than assume raw compatibility fields are an independent client contract. Existing result-type defaults are preserved, but inconsistent resource PUT result/envelope/path combinations are corrected.

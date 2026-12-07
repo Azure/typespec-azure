@@ -19,6 +19,7 @@ import {
   type Operation,
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
+import { getHeaderFieldName } from "@typespec/http";
 import {
   getAccess,
   getDisablePageable,
@@ -550,6 +551,9 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
       kind: "link",
       location: link.location,
       property: diagnostics.pipe(getSdkModelPropertyType(context, link.property)),
+      ...(link.location === "ResponseHeader"
+        ? { serializedName: getHeaderFieldName(context.program, link.property) }
+        : {}),
     };
   }
 

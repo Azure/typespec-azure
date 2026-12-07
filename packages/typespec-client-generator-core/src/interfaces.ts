@@ -1340,6 +1340,8 @@ export interface SdkOperationLink {
   location: "ResponseHeader" | "ResponseBody" | "Self";
   /** The property that contains the link */
   property: SdkModelPropertyType;
+  /** The HTTP header wire name for a ResponseHeader link; absent for ResponseBody and Self links. */
+  serializedName?: string;
 }
 
 interface SdkLogicalOperationStep {

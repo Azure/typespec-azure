@@ -17,6 +17,70 @@ function hasFlag<T extends number>(value: T, flag: T): boolean {
   return (value & flag) !== 0;
 }
 
+describe("operation link serialized names", () => {
+  it.each([
+    ['@header("X-Polling-URL")', "X-Polling-URL"],
+    ["@header", "operation-location"],
+    ['@header(#{name: "X-Polling-URL"})', "X-Polling-URL"],
+  ])("exposes polling and final header wire names with %s", async (header, wireName) => {
+    const { program } = await AzureCoreTester.compile(`
+      @service namespace TestService;
+      model Result { value: string; }
+      model Status { @lroStatus status: "Running" | "Succeeded" | "Failed" | "Canceled"; }
+      @route("/jobs") @post op start(): {
+        @statusCode statusCode: 202;
+        @pollingLocation(StatusMonitorPollingOptions<Status>)
+        @clientName("pollingUrl")
+        ${header}
+        operationLocation: string;
+        @finalLocation(Result)
+        @header("X-Final-Result")
+        @clientName("resultUrl")
+        finalLocation: string;
+      };
+    `);
+    const context = await createSdkContextForTester(program);
+    const method = context.sdkPackage.clients[0].methods[0];
+    strictEqual(method.kind, "lro");
+    const { statusMonitorStep, finalStep } = method.lroMetadata;
+    strictEqual(statusMonitorStep?.kind, "nextOperationLink");
+    strictEqual(statusMonitorStep.target.location, "ResponseHeader");
+    strictEqual(statusMonitorStep.target.serializedName, wireName);
+    strictEqual(statusMonitorStep.target.property.kind, "property");
+    strictEqual(statusMonitorStep.target.property.name, "pollingUrl");
+    strictEqual(finalStep?.kind, "finalOperationLink");
+    strictEqual(finalStep.target.location, "ResponseHeader");
+    strictEqual(finalStep.target.serializedName, "X-Final-Result");
+    strictEqual(finalStep.target.property.name, "resultUrl");
+  });
+
+  it.each([
+    ["", "ResponseBody"],
+    ["@body", "Self"],
+    ["@bodyRoot", "Self"],
+  ])("does not add a header wire name for %s body links", async (bodyDecorator, location) => {
+    const { program } = await AzureCoreTester.compile(`
+      @service namespace TestService;
+      model Status { @lroStatus status: "Running" | "Succeeded" | "Failed" | "Canceled"; }
+      @route("/jobs") @post op start(): {
+        @statusCode statusCode: 202;
+        @pollingLocation(StatusMonitorPollingOptions<Status>)
+        @clientName("pollingUrl")
+        ${bodyDecorator}
+        operationLocation: string;
+      };
+    `);
+    const context = await createSdkContextForTester(program);
+    const method = context.sdkPackage.clients[0].methods[0];
+    strictEqual(method.kind, "lro");
+    const step = method.lroMetadata.statusMonitorStep;
+    strictEqual(step?.kind, "nextOperationLink");
+    strictEqual(step.target.location, location);
+    strictEqual(step.target.serializedName, undefined);
+    strictEqual(step.target.property.name, "pollingUrl");
+  });
+});
+
 it("keeps the resource PUT result, envelope, and extraction path coherent", async () => {
   const { program } = await AzureCoreTester.compile(`
     @service namespace TestService;
