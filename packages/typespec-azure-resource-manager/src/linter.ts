@@ -29,6 +29,7 @@ import { listResponseEnvelopeRule } from "./rules/list-response-envelope.js";
 import { lroLocationHeaderRule } from "./rules/lro-location-header.js";
 import { lroMissingPollingMetadataRule } from "./rules/lro-missing-polling-metadata.js";
 import { lroResponseMismatchRule } from "./rules/lro-response-mismatch.js";
+import { missingErrorResponseRule } from "./rules/missing-error-response.js";
 import { missingXmsIdentifiersRule } from "./rules/missing-x-ms-identifiers.js";
 import { noEmptyModel } from "./rules/no-empty-model.js";
 import { noEmptyPostResponseRule } from "./rules/no-empty-post-response.js";
@@ -44,10 +45,13 @@ import { noResourceNameConflictRule } from "./rules/no-resource-name-conflict.js
 import { noResponseBodyRule } from "./rules/no-response-body.js";
 import { noTagsOnProxyResourceRule } from "./rules/no-tags-on-proxy-resource.js";
 import { noTenantLevelApisRule } from "./rules/no-tenant-level-apis.js";
+import { noUnsafePatchBodyPropertiesRule } from "./rules/no-unsafe-patch-body-properties.js";
 import { operationsInterfaceMissingRule } from "./rules/operations-interface-missing.js";
 import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.js";
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
+import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
+import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
@@ -81,6 +85,7 @@ const rules = [
   armPutResponseCodesRule,
   armPostResponseCodesRule,
   lroResponseMismatchRule,
+  missingErrorResponseRule,
   useStandardErrorRule,
   armResourceActionNoSegmentRule,
   armResourceDuplicatePropertiesRule,
@@ -114,10 +119,13 @@ const rules = [
   noQueryInPostRule,
   noRepeatedPathInfoRule,
   operationsInterfaceMissingRule,
+  noUnsafePatchBodyPropertiesRule,
   patchEnvelopePropertiesRules,
   patchOperationsRule,
   privateEndpointApisMissingRule,
+  privateLinkResourceSchemaRule,
   resourceNameRule,
+  resourceEnvelopeSchemaRule,
   resourceMissingReadRule,
   retryAfterRule,
   unsupportedTypeRule,
