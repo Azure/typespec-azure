@@ -312,11 +312,11 @@ compatibility-lro: true
 ```ts classicOperations interface JobsOperations
 /** Interface representing a Jobs operations. */
 export interface JobsOperations {
-  run: (options?: JobsRunOptionalParams) => PollerLike<RunOperationState, Result>;
+  run: (options?: JobsRunOptionalParams) => PollerLike<JobsRunOperationState, Result>;
   /** @deprecated use run instead */
   beginRun: (
     options?: JobsRunOptionalParams,
-  ) => Promise<SimplePollerLike<RunOperationState, Result>>;
+  ) => Promise<SimplePollerLike<JobsRunOperationState, Result>>;
   /** @deprecated use run instead */
   beginRunAndWait: (options?: JobsRunOptionalParams) => Promise<Result>;
 }

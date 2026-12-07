@@ -1646,7 +1646,11 @@ function getLroOperationMetadataMembers(
   const members: LroOperationMetadataMember[] = [];
   if (operationId.length > 0) {
     // Prefer the value from the latest status-monitor response, then fall back to the polling URL.
-    const values = [...operationId].reverse().map((selection) => {
+    const orderedSelections = [
+      ...operationId.filter((selection) => selection.kind === "property"),
+      ...operationId.filter((selection) => selection.kind === "path"),
+    ];
+    const values = orderedSelections.map((selection) => {
       if (selection.kind === "property") {
         return getLroStatusMonitorValue(
           context,
@@ -1757,6 +1761,9 @@ export function getLroOperationMetadataDeclarations(
   );
   const members = getLroOperationMetadataMembers(context, operation, !!monitorDeserializer);
   const { name } = getOperationName(operation, context, method[0]);
+  const prefix = !operation.name.includes("_")
+    ? getClassicalLayerPrefix(method[0], NameType.Interface)
+    : "";
   const pathUncheckedResponseReference = resolveReference(useDependencies().PathUncheckedResponse);
   const { shouldWrap } = checkWrapNonModelReturn(context, operation);
   const resultType = shouldWrap
@@ -1784,7 +1791,7 @@ export function getLroOperationMetadataDeclarations(
     state: {
       kind: StructureKind.Interface,
       isExported: true,
-      name: `${normalizeName(name, NameType.Interface)}OperationState`,
+      name: `${prefix}${normalizeName(name, NameType.Interface)}OperationState`,
       extends: [`${resolveReference(AzurePollingDependencies.OperationState)}<${resultType}>`],
       docs: [
         "Metadata values are live, non-enumerable getters omitted by object spread, JSON serialization, and continuation tokens.",

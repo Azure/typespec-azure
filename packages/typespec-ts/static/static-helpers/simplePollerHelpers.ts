@@ -72,9 +72,10 @@ export interface SimplePollerLike<TState extends OperationState<TResult>, TResul
  * @param poller PollerLike to convert
  * @returns SimplePollerLike
  */
-export function getSimplePoller<TResult, TState extends OperationState<TResult>>(
-  poller: PollerLike<TState, TResult>,
-): SimplePollerLike<TState, TResult> {
+export function getSimplePoller<
+  TResult,
+  TState extends OperationState<TResult> = OperationState<TResult>,
+>(poller: PollerLike<TState, TResult>): SimplePollerLike<TState, TResult> {
   const simplePoller: SimplePollerLike<TState, TResult> = {
     isDone() {
       return poller.isDone;
