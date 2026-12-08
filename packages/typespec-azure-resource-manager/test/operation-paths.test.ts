@@ -47,10 +47,17 @@ it("Generates armResourceAction paths correctly", async () => {
   );
 });
 
-it("supports configuring action segment appending for legacy GET actions", async () => {
+it("overrides metadata for legacy GET actions", async () => {
   const { getBackup, getCommandAsync, getDiagnostics, program } = await Tester.compile(t.code`
     @armProviderNamespace
     namespace Microsoft.Contoso;
+
+    model Parent is ProxyResource<{}> {
+      @key("parentName")
+      @segment("parents")
+      @path
+      name: string;
+    }
 
     model Cluster is ProxyResource<{}> {
       @key("clusterName")
@@ -60,10 +67,20 @@ it("supports configuring action segment appending for legacy GET actions", async
     }
 
     @armResourceOperations
+    interface Parents {
+      read is ArmResourceRead<Parent>;
+    }
+
+    @armResourceOperations
     interface Clusters {
+      @Azure.ResourceManager.Legacy.resourceOperation(
+        Cluster,
+        #{ operationType: "read", resourceName: "ClusterOverride" }
+      )
       read is ArmResourceRead<Cluster>;
 
-      @Azure.ResourceManager.Legacy.legacyResourceOperation(Cluster, "action")
+      @Azure.ResourceManager.Legacy.resourceOperation(Cluster, #{ operationType: "action" })
+      @armResourceRead(Parent)
       @autoRoute
       @get
       ${t.op("getCommandAsync")} is Azure.ResourceManager.Foundations.ArmReadOperation<
@@ -76,10 +93,9 @@ it("supports configuring action segment appending for legacy GET actions", async
         ErrorResponse
       >;
 
-      @Azure.ResourceManager.Legacy.legacyResourceOperation(
+      @Azure.ResourceManager.Legacy.resourceOperation(
         Cluster,
-        "action",
-        #{ appendActionSegment: false }
+        #{ operationType: "action", appendActionSegment: false }
       )
       @autoRoute
       @get
@@ -93,10 +109,9 @@ it("supports configuring action segment appending for legacy GET actions", async
         ErrorResponse
       >;
 
-      @Azure.ResourceManager.Legacy.legacyResourceOperation(
+      @Azure.ResourceManager.Legacy.resourceOperation(
         Cluster,
-        "action",
-        #{ appendActionSegment: true }
+        #{ operationType: "action", appendActionSegment: true }
       )
       @autoRoute
       @get
@@ -121,12 +136,19 @@ it("supports configuring action segment appending for legacy GET actions", async
   const cluster = resolveArmResources(program).resources.find(
     (resource) => resource.type.name === "Cluster",
   );
+  expect(cluster?.resourceName).toBe("ClusterOverride");
   expect(cluster?.operations.actions.map((operation) => operation.name).sort()).toEqual([
     "getBackup",
     "getCommandAsync",
     "getDiagnostics",
   ]);
   expect(cluster?.operations.lifecycle.read?.map((operation) => operation.name)).toEqual(["read"]);
+
+  const parent = resolveArmResources(program).resources.find(
+    (resource) => resource.type.name === "Parent",
+  );
+  expect(parent?.operations.lifecycle.read?.map((operation) => operation.name)).toEqual(["read"]);
+  expect(parent?.operations.actions).toEqual([]);
 });
 
 it("Generates provider paths correctly", async () => {

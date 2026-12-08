@@ -13,10 +13,18 @@ model ArmOperationOptions {
   route?: string;
 }
 
-/**
- * Options for a legacy resource operation.
- */
-model LegacyResourceOperationOptions {
+/** Options for overriding ARM resource operation metadata. */
+model ResourceOperationOverrideOptions {
+  /** The ARM operation type. */
+  operationType:
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence";
+
   /** Optional resource name override. */
   resourceName?: string;
 
@@ -28,24 +36,15 @@ model LegacyResourceOperationOptions {
 }
 
 /**
- * Marks an operation with its associated resource and ARM operation type.
+ * Overrides the ARM resource metadata associated with an operation.
  * @param target The operation to associate with the resource.
  * @param resourceType The associated resource model.
- * @param operationType The ARM operation type.
- * @param options Options for the resource name and action segment.
+ * @param options ARM resource operation metadata.
  */
-extern dec legacyResourceOperation(
+extern dec resourceOperation(
   target: Operation,
   resourceType: Model,
-  operationType: valueof
-    | "read"
-    | "createOrUpdate"
-    | "update"
-    | "delete"
-    | "list"
-    | "action"
-    | "checkExistence",
-  options?: valueof LegacyResourceOperationOptions
+  options: valueof ResourceOperationOverrideOptions
 );
 
 /** Options for customizing the behavior of a custom azure resource */

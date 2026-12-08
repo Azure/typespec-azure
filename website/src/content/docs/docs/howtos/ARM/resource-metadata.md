@@ -17,15 +17,14 @@ For the API used by emitter authors to read this metadata, see
 | Logical resource name  | `ResolvedResource.resourceName`, used by metadata consumers | `VmEmployee`                                                                           |
 | ARM resource type      | Provider and collection segments on the wire                | `Microsoft.Contoso/employees`                                                          |
 | Resource instance path | Full path, including scope and parent parameters            | `/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/employees/{employeeName}` |
-| Resource instance name | A particular deployed resource's `name` value               | `alice`                                                                                |
 
 One resource model can describe several occurrences, such as a resource available at both tenant
 and subscription scope, or an extension applied to several target resource types. Those occurrences
 can have the same ARM resource type but must have distinct logical resource names.
 
-Explicit logical names do not change HTTP paths, ARM resource type segments, resource instance
-names, serialized properties, or scope relationships. Changing a collection segment or key parameter
-to resolve a logical-name collision is not the correct fix.
+Explicit logical names do not change HTTP paths, ARM resource type segments, serialized properties,
+or scope relationships. Changing a collection segment or key parameter to resolve a logical-name
+collision is not the correct fix.
 
 ## Instantiate a resource and its operations
 
@@ -262,17 +261,96 @@ Forward an explicit interface-level name consistently to all operations. A per-o
 for one occurrence inconsistent names. Use supported standard or specific-extension templates for
 new specifications rather than introducing legacy templates solely for naming.
 
-## Check names before consuming the metadata
+## Resolve name conflicts in metadata
 
 The [`no-resource-name-conflict`](../../libraries/azure-resource-manager/rules/no-resource-name-conflict.md)
-rule checks exact logical-name collisions across the ARM services in a compiled program. It uses
-the declaration view, not a selected API version, and excludes synthetic external parents without
-resource operations.
+rule identifies duplicate logical resource names. Enable it explicitly because it is disabled by
+default in the Azure `resource-manager` ruleset.
 
-The rule is disabled by default in the Azure `resource-manager` ruleset. Enable it explicitly to
-check resource metadata names.
+For existing specifications whose templates or decorators produce incorrect ARM metadata, apply
+`Azure.ResourceManager.Legacy.resourceOperation` as the outermost operation decorator. Pass the
+resource model as the first argument and put the operation type and other overrides in the options
+object:
 
-Do not suppress this rule. Bicep and provisioning consumers may use resource names as type names,
-file names, or keys. Duplicate names can overwrite generated declarations or drop a resource from
-the generated output. Fix collisions by supplying unique logical names, without changing the wire
-contract.
+```typespec
+@Azure.ResourceManager.Legacy.resourceOperation(
+  Employee,
+  #{
+    operationType: "read",
+    resourceName: "ManagedEmployee",
+  }
+)
+```
+
+The decorator changes ARM metadata only. It does not change the HTTP verb, route, serialized
+payload, or ARM resource type.
+
+### Register unregistered resources
+
+Add `@resourceOperation` when a resource has an instance route but no operation decorator that
+registers it in ARM metadata. Register its read or create-or-update operation so the resource has
+an identity path:
+
+```typespec
+@Azure.ResourceManager.Legacy.resourceOperation(Employee, #{ operationType: "read" })
+@autoRoute
+@get
+op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+```
+
+### Reassociate operations registered on a parent resource
+
+If an existing decorator associates an operation with its parent resource, place
+`@resourceOperation` above it and specify the child model. The outer decorator replaces the earlier
+ARM association:
+
+```typespec
+model Department is ProxyResource<{}> {
+  ...ResourceNameParameter<Department>;
+}
+
+@Azure.ResourceManager.Legacy.resourceOperation(Employee, #{ operationType: "read" })
+@armResourceRead(Department)
+@autoRoute
+@get
+op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+```
+
+Set `resourceName` in the same options object when the corrected resource occurrence also needs a
+distinct logical name:
+
+```typespec
+@Azure.ResourceManager.Legacy.resourceOperation(
+  Employee,
+  #{
+    operationType: "read",
+    resourceName: "DepartmentEmployee",
+  }
+)
+```
+
+### Correct the resource operation type
+
+Use the `operationType` option when the HTTP verb does not describe the intended ARM metadata. For
+example, a GET route below an existing resource can be an action rather than the resource's
+lifecycle read:
+
+```typespec
+@Azure.ResourceManager.Legacy.resourceOperation(
+  Employee,
+  #{ operationType: "action", appendActionSegment: false }
+)
+@armResourceRead(Employee)
+@autoRoute
+@get
+op getCommand(
+  ...ResourceInstanceParameters<Employee>,
+
+  @path
+  @segment("commands")
+  commandId: string,
+): ArmResponse<{}> | ErrorResponse;
+```
+
+`appendActionSegment` defaults to `false`, preserving an existing route. Set it to `true` only when
+the operation name should be appended as the action segment.
