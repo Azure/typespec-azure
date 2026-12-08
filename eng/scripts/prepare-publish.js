@@ -1,7 +1,15 @@
+import { existsSync } from "fs";
+import { resolve } from "path";
 import pc from "picocolors";
 import { parseArgs } from "util";
 import { runOrExit } from "../../core/packages/internal-build-utils/dist/src/common.js";
-import { CommandFailedError, checkForChangedFiles, coreRepoRoot, repoRoot } from "./helpers.js";
+import {
+  CommandFailedError,
+  checkForChangedFiles,
+  coreRepoRoot,
+  repoRoot,
+  run,
+} from "./helpers.js";
 
 const columns = process.stdout.columns;
 function log(...args) {
@@ -26,6 +34,7 @@ const args = parseArgs({
   options: {
     noCommit: { type: "boolean" },
     onlyBumpVersions: { type: "boolean" }, // Only bump version, skip any extra steps like updating the docs and regenerating samples
+    aiReleaseNotes: { type: "boolean" }, // Generate release notes with Copilot before consuming changesets
     skipUpToDateCheck: { type: "boolean" }, // Skip the pre-publish state check (clean repo, changelogs present)
   },
   args: process.argv.slice(2),
@@ -62,6 +71,21 @@ await typespecRun("git", "fetch", "https://github.com/microsoft/typespec", "main
 if (production) {
   await typespecRun("git", "merge", "--ff-only", "FETCH_HEAD");
 }
+
+if (args.values.aiReleaseNotes) {
+  await generateReleaseNotes(
+    coreRepoRoot,
+    (context) =>
+      `website/src/content/docs/release-notes/typespec-${context.version.replaceAll(".", "-")}.mdx`,
+    typespecRun,
+  );
+  await generateReleaseNotes(
+    repoRoot,
+    (context) => `website/src/content/docs/docs/release-notes/release-${context.releaseDate}.mdx`,
+    typespecAzureRun,
+  );
+}
+
 // Stage the typespec core publish
 await typespecRun("pnpm", "change", "version", "--exclude", "standalone");
 if (!args.values.onlyBumpVersions) {
@@ -129,6 +153,39 @@ async function checkPrePublishState() {
   }
 
   logSuccess("Repo state is clean");
+}
+
+async function generateReleaseNotes(cwd, getOutputPath, runInRepo) {
+  const contextResult = run(
+    "pnpm",
+    ["exec", "chronus", "ai-release-notes", "--context-only", "--format", "json"],
+    {
+      cwd,
+      encoding: "utf-8",
+      silent: true,
+      stdio: ["ignore", "pipe", "inherit"],
+    },
+  );
+  const context = JSON.parse(contextResult.stdout);
+  if (!context.version || !context.releaseDate) {
+    throw new Error(`Chronus did not return a release version and date for ${cwd}.`);
+  }
+
+  const outputPath = resolve(cwd, getOutputPath(context));
+  if (existsSync(outputPath)) {
+    throw new Error(`Release notes already exist at ${outputPath}; refusing to overwrite them.`);
+  }
+
+  await runInRepo(
+    "pnpm",
+    "exec",
+    "chronus",
+    "ai-release-notes",
+    "--tool",
+    "copilot",
+    "--output",
+    outputPath,
+  );
 }
 
 async function doubleRun(command, ...args) {
