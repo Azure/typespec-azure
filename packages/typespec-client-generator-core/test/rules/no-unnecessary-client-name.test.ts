@@ -454,6 +454,50 @@ describe("allows necessary @clientName", () => {
       .toBeValid();
   });
 
+  it("allows @clientName on nested-namespace schema types when removing it changes AutoRest namespaced fallback", async () => {
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {
+          namespace LiftrBase {
+            @clientName("MarketplaceDetails")
+            model MarketplaceDetails {}
+          }
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {
+          namespace LiftrBase {
+            @clientName("MarketplaceDetails", "autorest")
+            model MarketplaceDetails {}
+          }
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {
+          namespace LiftrBase {
+            @clientName("MarketplaceDetails", "python")
+            model MarketplaceDetails {}
+          }
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("MarketplaceDetails"));
+  });
+
   it("allows @clientName on reserved-word operations when it suppresses JavaScript disambiguation", async () => {
     await tester
       .expect(

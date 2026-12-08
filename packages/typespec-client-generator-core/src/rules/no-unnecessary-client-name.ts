@@ -10,6 +10,7 @@ import {
   paramMessage,
   type DecoratorApplication,
   type Model,
+  type Namespace,
   type Operation,
   type Program,
   type Type,
@@ -308,6 +309,29 @@ function isImplicitServiceClient(
   );
 }
 
+function isSchemaType(type: Type): type is Type & { namespace?: Namespace } {
+  return (
+    type.kind === "Model" || type.kind === "Enum" || type.kind === "Union" || type.kind === "Scalar"
+  );
+}
+
+function hasAutoRestNamespacePrefix(program: Program, type: Type): boolean {
+  if (!isSchemaType(type)) {
+    return false;
+  }
+  if (getFriendlyName(program, type)) {
+    return false;
+  }
+  let ns = type.namespace;
+  while (ns && ns.name !== "") {
+    if (!isService(program, ns)) {
+      return true;
+    }
+    ns = ns.namespace;
+  }
+  return false;
+}
+
 function getEffectiveSdkName(
   entry: ScopedDecoratorData | undefined,
   typeName: string,
@@ -541,6 +565,16 @@ export const noUnnecessaryClientNameRule = createRule({
                   jsReservedMethodNames.has(friendlyCtx.baseFriendlyName.toLowerCase())));
 
             if (changesJsReservedDisambiguation) {
+              if (targetNode) necessaryNodes.add(targetNode);
+              continue;
+            }
+
+            const changesAutoRestNamespacedFallback =
+              hasAutoRestNamespacePrefix(program, type) &&
+              resolveScopedDecoratorData<string>(currentState, "autorest") !== undefined &&
+              resolveScopedDecoratorData<string>(stateWithout, "autorest") === undefined;
+
+            if (changesAutoRestNamespacedFallback) {
               if (targetNode) necessaryNodes.add(targetNode);
               continue;
             }
