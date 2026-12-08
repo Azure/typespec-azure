@@ -1,10 +1,7 @@
 import {
   createRule,
   fileRef,
-  ListenerFlow,
-  navigateType,
   paramMessage,
-  type Model,
   type ModelProperty,
   type Type,
 } from "@typespec/compiler";
@@ -13,8 +10,6 @@ import { createTCGCContext } from "../context.js";
 import {
   getAccessOverride,
   getAlternateType,
-  getClientInitializationOptions,
-  getUsageOverride,
   isInScope,
   shouldGenerateConvenient,
 } from "../decorators.js";
@@ -48,30 +43,11 @@ export const csharpUseOnSuffixRule = createRule({
     const tcgcContext = createTCGCContext(context.program, "@azure-tools/typespec-csharp", {
       mutateNamespace: false,
     });
-    const clients = tcgcContext.getClients();
     const operations = new Set(
-      clients.flatMap((client) => tcgcContext.getOperationsForClient(client)),
+      tcgcContext.getClients().flatMap((client) => tcgcContext.getOperationsForClient(client)),
     );
     const scalar = $(context.program).scalar;
-    const parameterModels = new Set<Model>();
-    const reachableModels = new Set<Model>();
-    const properties: ModelProperty[] = [];
     const reportedNames = new Map<ModelProperty["node"], Set<string>>();
-
-    function includeType(type: Type) {
-      // Unlike operation usage resolution, this also follows inherited properties.
-      navigateType(
-        type,
-        {
-          model(model) {
-            if (reachableModels.has(model)) return ListenerFlow.NoRecursion;
-            reachableModels.add(model);
-            return undefined;
-          },
-        },
-        { visitDerivedTypes: true },
-      );
-    }
 
     function isTimestamp(type: Type, visiting = new Set<Type>()): boolean {
       if (visiting.has(type)) return false;
@@ -131,7 +107,6 @@ export const csharpUseOnSuffixRule = createRule({
 
     return {
       operation(operation) {
-        parameterModels.add(operation.parameters);
         if (
           !operations.has(operation) ||
           getAccessOverride(tcgcContext, operation) === "internal" ||
@@ -140,39 +115,16 @@ export const csharpUseOnSuffixRule = createRule({
         ) {
           return;
         }
-        includeType(operation.parameters);
-        includeType(operation.returnType);
         for (const parameter of operation.parameters.properties.values()) checkProperty(parameter);
       },
       model(model) {
-        if (getUsageOverride(tcgcContext, model)) includeType(model);
-      },
-      union(union) {
-        if (getUsageOverride(tcgcContext, union)) includeType(union);
-      },
-      modelProperty(property) {
-        properties.push(property);
-      },
-      exit() {
-        for (const client of clients) {
-          if (!client.type) continue;
-          const parameters = getClientInitializationOptions(tcgcContext, client.type)?.parameters;
-          if (parameters) includeType(parameters);
+        if (
+          getAccessOverride(tcgcContext, model) === "internal" ||
+          getAlternateType(tcgcContext, model) !== undefined
+        ) {
+          return;
         }
-        // Declarations can be visited before the operations or usage overrides that include them.
-        for (const property of properties) {
-          const model = property.model;
-          if (
-            !model ||
-            !reachableModels.has(model) ||
-            parameterModels.has(model) ||
-            getAccessOverride(tcgcContext, model) === "internal" ||
-            getAlternateType(tcgcContext, model) !== undefined
-          ) {
-            continue;
-          }
-          checkProperty(property);
-        }
+        for (const property of model.properties.values()) checkProperty(property);
       },
     };
   },

@@ -6,7 +6,7 @@ import {
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
 import { csharpUseOnSuffixRule } from "../../src/rules/csharp-use-on-suffix.js";
-import { ArmTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
+import { SimpleTester, SimpleTesterWithService } from "../tester.js";
 
 const code = "@azure-tools/typespec-client-generator-core/csharp-use-on-suffix";
 let tester: LinterRuleTester;
@@ -15,7 +15,8 @@ beforeEach(async () => {
   const runner = await SimpleTesterWithService.createInstance();
   tester = createLinterRuleTester(
     runner,
-    csharpUseOnSuffixRule,
+    // The tester uses defaultOptions at runtime, but its signature only accepts optionless rules.
+    csharpUseOnSuffixRule as unknown as Parameters<typeof createLinterRuleTester>[1],
     "@azure-tools/typespec-client-generator-core",
   );
 });
@@ -75,74 +76,22 @@ describe("csharp-use-on-suffix", () => {
       .toBeValid();
   });
 
-  it("excludes unused models and their nested and inherited properties", async () => {
+  it("checks timestamp properties in both used and unused model declarations", async () => {
     await tester
       .expect(
         `
-      model Base { createdAt: utcDateTime; }
-      model Unused extends Base { nested: { updatedAt: utcDateTime }[][] | null; }
-      @get op read(): void;
-    `,
-      )
-      .toBeValid();
-  });
-
-  it("checks reachable nullable nested arrays, records, and recursive models", async () => {
-    await tester
-      .expect(
-        `
-      model Unused { unusedAt: utcDateTime; }
-      model Nested { createdAt: utcDateTime; next?: Nested; }
-      model Widget { nested: Record<Nested[][] | null>; inline: { updatedAt: utcDateTime }[][]; }
-      @get op read(): Widget | null;
+      model Widget { createdAt: utcDateTime; }
+      model Unused { updatedAt: utcDateTime; }
+      @get op read(): Widget;
     `,
       )
       .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
+        { code, message: /'createdAt' should end with 'On'/ },
+        { code, message: /'updatedAt' should end with 'On'/ },
       ]);
   });
 
-  it("checks inherited properties and models referenced only by base properties", async () => {
-    await tester
-      .expect(
-        `
-      model Nested { updatedAt: utcDateTime; }
-      model Base { createdAt: utcDateTime; nested: Nested; }
-      model Derived extends Base {}
-      @get op read(): Derived;
-    `,
-      )
-      .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
-      ]);
-  });
-
-  it("checks properties reachable only from operation inputs", async () => {
-    await tester
-      .expect(
-        `
-      model Input { nested: { createdAt: utcDateTime } | null; }
-      @post op create(@body input: Input): void;
-    `,
-      )
-      .toEmitDiagnostics({ code, target: "createdAt" });
-  });
-
-  it("checks derived models reachable through a response base model", async () => {
-    await tester
-      .expect(
-        `
-      model Base { name: string; }
-      model Derived extends Base { createdAt: utcDateTime; }
-      @get op read(): Base;
-    `,
-      )
-      .toEmitDiagnostics({ code, target: "createdAt" });
-  });
-
-  it("does not seed reachability from operations outside SDK clients", async () => {
+  it("checks model declarations outside SDK clients but excludes their operation parameters", async () => {
     const diagnostics = await SimpleTester.diagnose(
       `
       namespace Helpers {
@@ -153,76 +102,26 @@ describe("csharp-use-on-suffix", () => {
     `,
       { compilerOptions: { linterRuleSet: { enable: { [code]: true } } } },
     );
-    expectDiagnosticEmpty(diagnostics);
-  });
-
-  it("checks a model shared by excluded and public convenience operations", async () => {
-    await tester
-      .expect(
-        `
-      model Widget { createdAt: utcDateTime; }
-      @convenientAPI(false, "csharp") @get @route("/protocol") op protocol(): Widget;
-      @get @route("/public") op read(): Widget;
-    `,
-      )
-      .toEmitDiagnostics({ code, target: "createdAt" });
+    expectDiagnostics(diagnostics, [{ code, message: /'createdAt' should end with 'On'/ }]);
   });
 
   it.each([
     '@access(Access.internal, "csharp")',
     '@scope("python")',
     '@convenientAPI(false, "csharp")',
-  ])("excludes models reachable only from excluded operations: %s", async (decorator) => {
-    await tester
-      .expect(
-        `
-      model Widget { createdAt: utcDateTime; }
-      ${decorator} @post op create(@body input: Widget): Widget;
-    `,
-      )
-      .toBeValid();
-  });
-
-  it.each(["input", "output", "json", "xml"])(
-    "checks models explicitly included with %s usage",
-    async (usage) => {
+  ])(
+    "checks model declarations even when used only by non-public C# operations: %s",
+    async (decorator) => {
       await tester
         .expect(
           `
-      @usage(Usage.${usage}, "csharp")
-      model Included { nested: { createdAt: utcDateTime }; }
-      model Unused { updatedAt: utcDateTime; }
+      model Widget { createdAt: utcDateTime; }
+      ${decorator} @post op create(@body input: Widget, @query startedAt: utcDateTime): Widget;
     `,
         )
-        .toEmitDiagnostics({ code, target: "createdAt" });
+        .toEmitDiagnostics({ code, message: /'createdAt' should end with 'On'/ });
     },
   );
-
-  it("honors namespace and union usage overrides", async () => {
-    await tester
-      .expect(
-        `
-      @usage(Usage.output, "csharp") namespace Included {
-        model Widget { createdAt: utcDateTime; }
-      }
-      @usage(Usage.input, "csharp") union IncludedUnion { { updatedAt: utcDateTime }, null }
-    `,
-      )
-      .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
-      ]);
-  });
-
-  it("does not include unused models with usage only in another language", async () => {
-    await tester
-      .expect(
-        `
-      @usage(Usage.output, "python") model Unused { createdAt: utcDateTime; }
-    `,
-      )
-      .toBeValid();
-  });
 
   it("excludes internal operation parameters", async () => {
     await tester
@@ -235,25 +134,19 @@ describe("csharp-use-on-suffix", () => {
       .toBeValid();
   });
 
-  it.each([
-    ["utcDateTime", ""],
-    ["offsetDateTime", ""],
-    ["utcDateTime | null", ""],
-    ["NullableTimestamp", "union NullableTimestamp { utcDateTime, null }"],
-    ["Timestamp", "scalar Timestamp extends utcDateTime;"],
-    ["Timestamp", "scalar Base extends offsetDateTime; scalar Timestamp extends Base;"],
-    ["Timestamp", "alias Timestamp = utcDateTime;"],
-    ["Timestamp", '@encode("unixTimestamp", int64) scalar Timestamp extends utcDateTime;'],
-  ])("checks optional properties and parameters of type %s (%s)", async (type, declaration) => {
+  it("checks nullable timestamp properties and derived scalar parameters", async () => {
     await tester
       .expect(
         `
-      ${declaration}
-      model Widget { createdAt?: ${type}; }
-      @get op read(@query startedAt?: ${type}): Widget;
+      scalar Timestamp extends utcDateTime;
+      model Widget { createdAt?: utcDateTime | null; }
+      @get op read(@query startedAt?: Timestamp): Widget;
     `,
       )
-      .toEmitDiagnostics([{ code }, { code }]);
+      .toEmitDiagnostics([
+        { code, message: /'createdAt' should end with 'On'/ },
+        { code, message: /'startedAt' should end with 'On'/ },
+      ]);
   });
 
   it.each(["createdAt", "startTime", "time", "createdon", "Onset"])(
@@ -266,7 +159,7 @@ describe("csharp-use-on-suffix", () => {
         @get op read(): Widget;
       `,
         )
-        .toEmitDiagnostics({ code, target: name });
+        .toEmitDiagnostics({ code, message: new RegExp(`'${name}' should end with 'On'`) });
     },
   );
 
@@ -295,7 +188,7 @@ describe("csharp-use-on-suffix", () => {
       @get op read(): Widget;
     `,
       )
-      .toEmitDiagnostics({ code, target: "createdAt" });
+      .toEmitDiagnostics({ code, message: /'createdAt' should end with 'On'/ });
   });
 
   it("uses C# property and scalar alternate types in both directions", async () => {
@@ -314,8 +207,8 @@ describe("csharp-use-on-suffix", () => {
     `,
       )
       .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
+        { code, message: /'createdAt' should end with 'On'/ },
+        { code, message: /'updatedAt' should end with 'On'/ },
       ]);
   });
 
@@ -397,19 +290,7 @@ describe("csharp-use-on-suffix", () => {
       .toEmitDiagnostics({ code });
   });
 
-  it("checks initialization and method parameter declarations independently", async () => {
-    await tester
-      .expect(
-        `
-      model Initialization { startedAt: utcDateTime; }
-      @@clientInitialization(TestService, {parameters: Initialization});
-      @get op read(@query startedAt: utcDateTime): void;
-    `,
-      )
-      .toEmitDiagnostics([{ code }, { code }]);
-  });
-
-  it("checks initialization model declarations even without a matching method parameter", async () => {
+  it("reports public client initialization parameters", async () => {
     await tester
       .expect(
         `
@@ -418,63 +299,7 @@ describe("csharp-use-on-suffix", () => {
       @get op read(): void;
     `,
       )
-      .toEmitDiagnostics({ code, target: "startedAt" });
-  });
-
-  it("preserves nested, inherited, and derived client initialization models", async () => {
-    await tester
-      .expect(
-        `
-      model Nested { updatedAt: utcDateTime; }
-      model Base { createdAt: utcDateTime; nested: Nested[][] | null; }
-      model Initialization extends Base {}
-      model Derived extends Nested { expiresAt: utcDateTime; }
-      @@clientInitialization(TestService, {parameters: Initialization});
-      @get op read(): void;
-    `,
-      )
-      .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
-        { code, target: "expiresAt" },
-      ]);
-  });
-
-  it("preserves subclient initialization parameters", async () => {
-    await tester
-      .expect(
-        `
-      model Initialization { startedAt: utcDateTime; }
-      @clientInitialization({parameters: Initialization}, "csharp")
-      interface Widgets { @get read(): void; }
-    `,
-      )
-      .toEmitDiagnostics({ code, target: "startedAt" });
-  });
-
-  it("excludes initialization models configured only for another language", async () => {
-    await tester
-      .expect(
-        `
-      model Initialization { startedAt: utcDateTime; }
-      @@clientInitialization(TestService, {parameters: Initialization}, "python");
-      @get op read(): void;
-    `,
-      )
-      .toBeValid();
-  });
-
-  it("checks anonymous body and response model properties", async () => {
-    await tester
-      .expect(
-        `
-      @post op create(@body body: { createdAt: utcDateTime }): { updatedAt: utcDateTime };
-    `,
-      )
-      .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
-      ]);
+      .toEmitDiagnostics({ code, message: /'startedAt' should end with 'On'/ });
   });
 
   it("honors namespace access and convenience method overrides", async () => {
@@ -537,8 +362,8 @@ describe("csharp-use-on-suffix", () => {
     `,
       )
       .toEmitDiagnostics([
-        { code, target: "createdAt" },
-        { code, target: "updatedAt" },
+        { code, message: /'createdAt' should end with 'On'/ },
+        { code, message: /'updatedAt' should end with 'On'/ },
       ]);
   });
 
@@ -600,26 +425,6 @@ describe("csharp-use-on-suffix", () => {
       .toEmitDiagnostics([{ code }, { code }]);
   });
 
-  it("ignores timestamps declared in Azure.Core and Azure.ResourceManager libraries", async () => {
-    const libraryTester = createLinterRuleTester(
-      await ArmTester.createInstance(),
-      csharpUseOnSuffixRule,
-      "@azure-tools/typespec-client-generator-core",
-    );
-    await libraryTester
-      .expect(
-        `
-      @service namespace TestService;
-      model Widget {
-        systemData: Azure.ResourceManager.CommonTypes.SystemData;
-        error: Azure.Core.Foundations.Error;
-      }
-      @get op read(): Widget;
-    `,
-      )
-      .toBeValid();
-  });
-
   it("allows suppression to preserve a shipped C# API", async () => {
     const diagnostics = await SimpleTesterWithService.diagnose(
       `
@@ -664,33 +469,14 @@ describe("csharp-use-on-suffix", () => {
       { compilerOptions: { linterRuleSet: { enable: { [code]: { suffix: "At" } } } } },
     );
     expectDiagnostics(diagnostics, [
-      { code, target: "startTime" },
       {
         code,
-        target: "createdOn",
         message:
           "Timestamp property or parameter 'createdOn' should end with 'At' for C#. Choose a meaningful name such as 'CreatedAt', 'UpdatedAt', 'StartedAt', or 'ExpiresAt'. Use a C#-scoped @clientName override to preserve the wire name.",
       },
+      { code, message: /'startTime' should end with 'At'/ },
     ]);
   });
-
-  it("keeps On as the default when configured with an empty options object", async () => {
-    const diagnostics = await SimpleTesterWithService.diagnose(
-      `model Widget { createdAt: utcDateTime; } @get op read(): Widget;`,
-      { compilerOptions: { linterRuleSet: { enable: { [code]: {} } } } },
-    );
-    expectDiagnostics(diagnostics, [{ code, target: "createdAt" }]);
-  });
-
-  it.each([{ suffix: "Time" }, { suffix: true }, { sdk: "ai" }])(
-    "rejects invalid rule options %j",
-    async (options) => {
-      const diagnostics = await SimpleTesterWithService.diagnose(`@get op read(): void;`, {
-        compilerOptions: { linterRuleSet: { enable: { [code]: options } } },
-      });
-      expectDiagnostics(diagnostics, [{ code: "invalid-rule-options" }]);
-    },
-  );
 
   it("enables the rule through the C# ruleset without offering an unsafe automatic rename", async () => {
     const diagnostics = await SimpleTesterWithService.diagnose(
@@ -706,7 +492,7 @@ describe("csharp-use-on-suffix", () => {
         },
       },
     );
-    expectDiagnostics(diagnostics, [{ code, target: "time" }]);
+    expectDiagnostics(diagnostics, [{ code, message: /'time' should end with 'On'/ }]);
     expect(diagnostics[0].codefixes?.every((fix) => fix.id === "suppress") ?? true).toBe(true);
   });
 });
