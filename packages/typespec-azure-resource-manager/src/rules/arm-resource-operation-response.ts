@@ -15,6 +15,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { createMetadataInfo, resolveRequestVisibility, type HttpOperation } from "@typespec/http";
+import { getActionDetails } from "@typespec/rest";
 
 import { getArmProviderNamespace } from "../namespace.js";
 import { getArmResourceOperationList, type ArmResourceOperation } from "../operations.js";
@@ -71,10 +72,23 @@ export const armResourceOperationsRule = createRule({
             }
             if (!checkedListModels.has(model)) {
               checkedListModels.add(model);
-              for (const registration of getArmResourceOperationList(program, model)) {
+              const registrations = getArmResourceOperationList(program, model);
+              const actions = new Set(
+                [...registrations]
+                  .filter((registration) => registration.kind === "action")
+                  .map((registration) => registration.operation),
+              );
+              for (const registration of registrations) {
                 if (registration.kind !== "list") continue;
                 const list = unmatchedLists.get(registration.operation);
-                if (list !== undefined) checkResponse(model, list, true);
+                if (
+                  list !== undefined &&
+                  list.httpOperation.verb === "get" &&
+                  !actions.has(list.operation) &&
+                  getActionDetails(program, list.operation) === undefined
+                ) {
+                  checkResponse(model, list, true);
+                }
               }
             }
           }

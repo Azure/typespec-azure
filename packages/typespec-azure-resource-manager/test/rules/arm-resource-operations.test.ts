@@ -418,6 +418,28 @@ describe("unassociated resource lists", () => {
       )
       .toBeValid();
   });
+
+  it("does not treat POST operations or explicit actions as unassociated resource lists", async () => {
+    await tester
+      .expect(
+        `${declarations}
+        interface WidgetOperations {
+          @post @armResourceList(Widget)
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets/schema")
+          op schema(@path subscriptionId: string): ResourceListResult<Other>;
+
+          @get @action("status") @armResourceList(Widget)
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets/status")
+          op status(@path subscriptionId: string): ResourceListResult<Other>;
+
+          @get @armResourceList(Widget) @armResourceAction(Widget)
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets/endpoints")
+          op endpoints(@path subscriptionId: string): ResourceListResult<Other>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
 });
 
 it("preserves resolved lifecycle and list response validation", async () => {
