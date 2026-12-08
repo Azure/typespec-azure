@@ -1,7 +1,7 @@
 import { Tester } from "#test/tester.js";
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
-import { resourceRequiredOperationsRule } from "../../src/rules/resource-required-operations.js";
+import { trackedResourceRequiredOperationsRule } from "../../src/rules/tracked-resource-required-operations.js";
 
 let tester: LinterRuleTester;
 
@@ -9,12 +9,12 @@ beforeEach(async () => {
   const runner = await Tester.createInstance();
   tester = createLinterRuleTester(
     runner,
-    resourceRequiredOperationsRule,
+    trackedResourceRequiredOperationsRule,
     "@azure-tools/typespec-azure-resource-manager",
   );
 });
 
-describe("resource-required-operations", () => {
+describe("tracked-resource-required-operations", () => {
   it("requires PATCH for tracked resources with PUT", async () => {
     await tester
       .expect(
@@ -32,7 +32,7 @@ describe("resource-required-operations", () => {
         `,
       )
       .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+        code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
         message: "Tracked resource 'Widget' must have a PATCH operation.",
       });
   });
@@ -55,7 +55,7 @@ describe("resource-required-operations", () => {
         `,
       )
       .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+        code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
         message: "Tracked resource 'Widget' must have a PUT operation.",
       });
   });
@@ -83,7 +83,7 @@ describe("resource-required-operations", () => {
         `,
       )
       .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+        code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
         message: "Tracked resource 'WidgetWithLocation' must have a PATCH operation.",
       });
   });
@@ -105,7 +105,7 @@ describe("resource-required-operations", () => {
         `,
       )
       .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+        code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
         message: "Tracked resource 'Widget' must have a PUT operation.",
       });
   });
@@ -135,11 +135,11 @@ describe("resource-required-operations", () => {
       )
       .toEmitDiagnostics([
         {
-          code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
           message: "Tracked resource 'Widget' must have a PUT operation for 2024-01-01.",
         },
         {
-          code: "@azure-tools/typespec-azure-resource-manager/resource-required-operations",
+          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
           message: "Tracked resource 'Widget' must have a PATCH operation for 2024-01-01.",
         },
       ]);

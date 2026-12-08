@@ -29,6 +29,10 @@ interface Widgets {
 }
 ```
 
+## Suppression
+
+Prefer adding the missing operation. Suppress this rule only for an intentional exception approved by an ARM reviewer.
+
 ## LintDiff Equivalent
 
 This rule covers the PUT and PATCH requirements from [TrackedResourcesMustHavePut](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resources-must-have-put.md) and [TrackedResourcePatchOperation](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-patch-operation.md).

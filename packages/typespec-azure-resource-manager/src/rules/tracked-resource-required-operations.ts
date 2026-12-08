@@ -23,12 +23,12 @@ import {
   type ResolvedResource,
 } from "../resource.js";
 
-export const resourceRequiredOperationsRule = createRule({
-  name: "resource-required-operations",
+export const trackedResourceRequiredOperationsRule = createRule({
+  name: "tracked-resource-required-operations",
   description: "Tracked ARM resources must define PUT and PATCH lifecycle operations.",
   severity: "warning",
-  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-required-operations",
-  docs: fileRef.fromPackageRoot("src/rules/resource-required-operations.md"),
+  url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/tracked-resource-required-operations",
+  docs: fileRef.fromPackageRoot("src/rules/tracked-resource-required-operations.md"),
   messages: {
     missingPut: paramMessage`Tracked resource '${"name"}' must have a PUT operation.`,
     missingPatch: paramMessage`Tracked resource '${"name"}' must have a PATCH operation.`,

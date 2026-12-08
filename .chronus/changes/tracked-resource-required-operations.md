@@ -5,4 +5,4 @@ packages:
   - "@azure-tools/typespec-azure-rulesets"
 ---
 
-Add an opt-in rule requiring PUT and PATCH operations for tracked ARM resources.
+Add the opt-in `tracked-resource-required-operations` rule for PUT and PATCH operations.

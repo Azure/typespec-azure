@@ -263,7 +263,8 @@ describe("expect all rules to be defined", () => {
   });
 
   it("keeps required tracked-resource operations opt-in", () => {
-    const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-required-operations";
+    const ruleName =
+      "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations";
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
   });
 });
