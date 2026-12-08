@@ -3,6 +3,7 @@ import type { AzureResourceManagerDecorators } from "../generated-defs/Azure.Res
 import type { AzureResourceManagerLegacyDecorators } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import { $azureBaseType } from "./base-types.js";
 import { $armCommonTypesVersion, $externalTypeRef } from "./common-types.js";
+import { $legacyResourceOperation } from "./legacy.decorators.js";
 import { $armLibraryNamespace, $armProviderNamespace, $useLibraryNamespace } from "./namespace.js";
 import {
   $armOperationRoute,
@@ -79,6 +80,7 @@ export const $decorators = {
     externalTypeRef: $externalTypeRef,
     armOperationRoute: $armOperationRoute,
     armExternalType: $armExternalType,
+    legacyResourceOperation: $legacyResourceOperation,
     renamePathParameter: $renamePathParameter,
     feature: $feature,
     features: $features,

@@ -143,7 +143,7 @@ describe("Private ARM resource decorators", () => {
 
   it("doesn't emit a diagnostic for operations with @legacyResourceOperation", async () => {
     const content = buildPrivateDecoratorTestSpec(`
-      @legacyResourceOperation(FooResource, "read")
+      @Azure.ResourceManager.Private.legacyResourceOperation(FooResource, "read")
       @get
       getLegacy(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource> | ErrorResponse;
     `);
@@ -183,7 +183,7 @@ describe("Private ARM resource decorators", () => {
 
   it("emits diagnostic when @legacyResourceOperation operationType doesn't match the HTTP verb", async () => {
     const content = buildPrivateDecoratorTestSpec(`
-      @legacyResourceOperation(FooResource, "createOrUpdate")
+      @Azure.ResourceManager.Private.legacyResourceOperation(FooResource, "createOrUpdate")
       @post
       doAction(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource> | ErrorResponse;
     `);

@@ -11,6 +11,21 @@ import type {
 } from "@typespec/compiler";
 
 /**
+ * Options for a legacy resource operation.
+ */
+export interface LegacyResourceOperationOptions {
+  /**
+   * Optional resource name override.
+   */
+  readonly resourceName?: string;
+  /**
+   * Whether to append the operation name as the action segment when no segment is defined.
+   * Defaults to `false`.
+   */
+  readonly appendActionSegment?: boolean;
+}
+
+/**
  * Options for customizing the behavior of a custom azure resource
  */
 export interface CustomResourceOptions {
@@ -59,6 +74,23 @@ export interface ArmFeatureOptions {
    */
   readonly termsOfService?: string;
 }
+
+/**
+ * Marks an operation with its associated resource and ARM operation type.
+ *
+ * @param target The operation to associate with the resource.
+ * @param resourceType The associated resource model.
+ * @param operationType The ARM operation type.
+ * @param options Options for the resource name and action segment.
+ */
+export type LegacyResourceOperationDecorator = (
+  context: DecoratorContext,
+  target: Operation,
+  resourceType: Model,
+  operationType:
+    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+  options?: LegacyResourceOperationOptions,
+) => DecoratorValidatorCallbacks | void;
 
 /**
  * This decorator is used on resources that do not satisfy the definition of a resource
@@ -157,6 +189,7 @@ export type FeatureDecorator = (
 ) => DecoratorValidatorCallbacks | void;
 
 export type AzureResourceManagerLegacyDecorators = {
+  legacyResourceOperation: LegacyResourceOperationDecorator;
   customAzureResource: CustomAzureResourceDecorator;
   externalTypeRef: ExternalTypeRefDecorator;
   armOperationRoute: ArmOperationRouteDecorator;

@@ -917,14 +917,15 @@ const $builtInResourceOperation: BuiltInResourceOperationDecorator = (
   setResourceNameExpression(context.program, target, resourceNameExpression);
 };
 
-const $legacyResourceOperation: LegacyResourceOperationDecorator = (
+export function applyLegacyResourceOperation(
   context: DecoratorContext,
   target: Operation,
   resourceType: Model,
   operationType:
     "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
   resourceName?: string,
-) => {
+  appendActionSegment = true,
+) {
   if (
     target.interface === undefined ||
     target.interface.node === undefined ||
@@ -975,13 +976,23 @@ const $legacyResourceOperation: LegacyResourceOperationDecorator = (
 
   const { program } = context;
   callLifecycleDecorator(context, target, resourceType, operationType);
-  if (operationType === "action") {
+  if (operationType === "action" && appendActionSegment) {
     const segment = getSegment(program, target) ?? getActionSegment(program, target);
     if (!segment) {
       // Also apply the @actionSegment decorator to the operation
       context.call($actionSegment, target, uncapitalize(target.name));
     }
   }
+}
+
+const $legacyResourceOperation: LegacyResourceOperationDecorator = (
+  context,
+  target,
+  resourceType,
+  operationType,
+  resourceName,
+) => {
+  applyLegacyResourceOperation(context, target, resourceType, operationType, resourceName, true);
 };
 
 function uncapitalize(str: string): string {

@@ -13,6 +13,41 @@ model ArmOperationOptions {
   route?: string;
 }
 
+/**
+ * Options for a legacy resource operation.
+ */
+model LegacyResourceOperationOptions {
+  /** Optional resource name override. */
+  resourceName?: string;
+
+  /**
+   * Whether to append the operation name as the action segment when no segment is defined.
+   * Defaults to `false`.
+   */
+  appendActionSegment?: boolean = false;
+}
+
+/**
+ * Marks an operation with its associated resource and ARM operation type.
+ * @param target The operation to associate with the resource.
+ * @param resourceType The associated resource model.
+ * @param operationType The ARM operation type.
+ * @param options Options for the resource name and action segment.
+ */
+extern dec legacyResourceOperation(
+  target: Operation,
+  resourceType: Model,
+  operationType: valueof
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
+  options?: valueof LegacyResourceOperationOptions
+);
+
 /** Options for customizing the behavior of a custom azure resource */
 model CustomResourceOptions {
   /** Should the resource be marked as an Azure resource */
