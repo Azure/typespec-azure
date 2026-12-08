@@ -330,6 +330,7 @@ Do the following to publish a new release:
    - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
    - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos.
    - If it works you'll get a message like this: `Success! Push publish/kvd01q9v branches and send PRs.`
+   - Progress headings identify each phase, and command output is labeled with its repository. Success is reported only after builds, sample regeneration, and commits finish.
 
    - Double-check that updated version numbers are correct. Running the tool multiple times will increment the version number multiple times as well.
 
