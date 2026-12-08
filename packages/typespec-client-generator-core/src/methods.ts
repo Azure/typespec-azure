@@ -19,6 +19,7 @@ import {
   type Operation,
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
+import { getHeaderFieldName } from "@typespec/http";
 import {
   getAccess,
   getDisablePageable,
@@ -97,6 +98,7 @@ import {
   getSdkModelPropertyType,
   getSdkModelPropertyTypeBase,
   getSdkModelWithDiagnostics,
+  setSerializationOptions,
 } from "./types.js";
 
 function getSdkServiceOperation<TServiceOperation extends SdkServiceOperation>(
@@ -440,6 +442,8 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
     if (!pollingResponseBody) continue;
     const property = getEffectiveSdkModelProperty(pollingResponseBody, selection.property);
     if (property) {
+      // Ensure JSON wire metadata exists even when the polling model is not otherwise emitted.
+      setSerializationOptions(context, property, ["application/json"]);
       operationId.push({ kind: "property", property, propertySegments: [property] });
     }
   }
@@ -546,10 +550,29 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
   }
 
   function getSdkOperationLink(context: TCGCContext, link: OperationLink): SdkOperationLink {
+    const property = diagnostics.pipe(getSdkModelPropertyType(context, link.property));
+    if (link.location === "ResponseHeader") {
+      // ResponseHeader links map to HTTP header wire names rather than JSON property names.
+      const serializedName =
+        context.__responseHeaderCache.get(link.property)?.serializedName ??
+        getHeaderFieldName(context.program, link.property) ??
+        // eslint-disable-next-line @typescript-eslint/no-deprecated -- ResponseHeader links expose wire name via serializedName
+        property.serializedName;
+      return {
+        kind: "link",
+        location: link.location,
+        property:
+          // eslint-disable-next-line @typescript-eslint/no-deprecated -- ResponseHeader links expose wire name via serializedName
+          serializedName === property.serializedName ? property : { ...property, serializedName },
+      };
+    }
+    if (link.location === "ResponseBody") {
+      setSerializationOptions(context, property, ["application/json"]);
+    }
     return {
       kind: "link",
       location: link.location,
-      property: diagnostics.pipe(getSdkModelPropertyType(context, link.property)),
+      property,
     };
   }
 

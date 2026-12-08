@@ -687,4 +687,88 @@ op createWidget(): {
     strictEqual(method.kind, "lro");
     strictEqual(method.lroMetadata.operationId, undefined);
   });
+
+  it("exposes header wire name on ResponseHeader operation links", async () => {
+    const { program } = await Tester.compile(`
+model PollingStatus {
+  @lroStatus status: LroStatus;
+}
+@route("/widgets/operations/{operationId}")
+@get op getStatus(@lroOperationId @path operationId: string): PollingStatus;
+@pollingOperation(getStatus)
+@route("/widgets")
+@post
+op createWidget(): {
+  @statusCode _: 202;
+  @pollingLocation
+  @header("Operation-Location")
+  operationLocation: ResourceLocation<PollingStatus>;
+};
+`);
+    const context = await createSdkContextForTester(program);
+    const method = context.sdkPackage.clients[0].methods.find((x) => x.name === "createWidget");
+    ok(method);
+    strictEqual(method.kind, "lro");
+    strictEqual(method.lroMetadata.operationId?.[0].kind, "path");
+    if (method.lroMetadata.operationId?.[0].kind === "path") {
+      strictEqual(method.lroMetadata.operationId[0].source.location, "ResponseHeader");
+      strictEqual(
+        method.lroMetadata.operationId[0].source.property.serializedName,
+        "Operation-Location",
+      );
+    }
+  });
+
+  it("populates JSON serializationOptions for un-emitted polling models when convenience methods are disabled", async () => {
+    const { program } = await Tester.compile(`
+model UnemittedStatus {
+  @lroOperationId
+  @encodedName("application/json", "job_id")
+  operationId: string;
+  @lroStatusMetadata
+  @encodedName("application/json", "progress_pct")
+  progress?: int32;
+  status: LroStatus;
+}
+
+@route("/jobs/status")
+@get
+op getJobStatus(): UnemittedStatus;
+
+@route("/jobs")
+@pollingOperation(getJobStatus)
+op startJob(): {
+  @statusCode _: 202;
+  @pollingLocation
+  @encodedName("application/json", "status_url")
+  statusUrl: ResourceLocation<UnemittedStatus>;
+};
+`);
+    const context = await createSdkContextForTester(program, {
+      emitterName: "@azure-tools/typespec-csharp",
+      "generate-convenience-methods": false,
+    });
+    const method = context.sdkPackage.clients[0].methods.find((x) => x.name === "startJob");
+    ok(method);
+    strictEqual(method.kind, "lro");
+    strictEqual(method.lroMetadata.operationId?.[0].kind, "property");
+    if (method.lroMetadata.operationId?.[0].kind === "property") {
+      strictEqual(
+        method.lroMetadata.operationId[0].property.serializationOptions.json?.name,
+        "job_id",
+      );
+    }
+    strictEqual(
+      method.lroMetadata.statusMetadata?.[0].property.serializationOptions.json?.name,
+      "progress_pct",
+    );
+    strictEqual(method.lroMetadata.statusMonitorStep?.kind, "nextOperationReference");
+    if (method.lroMetadata.statusMonitorStep?.kind === "nextOperationReference") {
+      strictEqual(method.lroMetadata.statusMonitorStep.target.link?.location, "ResponseBody");
+      strictEqual(
+        method.lroMetadata.statusMonitorStep.target.link?.property.serializationOptions.json?.name,
+        "status_url",
+      );
+    }
+  });
 });

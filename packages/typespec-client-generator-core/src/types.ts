@@ -3036,7 +3036,7 @@ function updateSerializationOptions(
   return diagnostics.wrap(undefined);
 }
 
-function setSerializationOptions(
+export function setSerializationOptions(
   context: TCGCContext,
   type: SdkModelType | SdkModelPropertyType | SdkArrayType | SdkDictionaryType | SdkEnumValueType,
   contentTypes: string[],
