@@ -614,7 +614,7 @@ export function getSdkHttpParameter(
       allowReserved:
         (httpParam as HttpOperationPathParameter)?.allowReserved ??
         $(program).type.isAssignableTo(param.type, $(program).builtin.url, param.type),
-      serializedName: getPathParamName(program, param) ?? base.name,
+      serializedName: getPathParamName(program, param) ?? param.name,
       correspondingMethodParams: [],
       methodParameterSegments: [],
       optional: param.optional,
