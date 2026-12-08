@@ -104,6 +104,7 @@ export function _deserializeJobGetOperationMetadata(
   };
 }
 
+/** Performs the deserializeJob operation. */
 export function deserializeJob(
   context: Client,
   options: DeserializeJobOptionalParams = { requestOptions: {} },
@@ -147,6 +148,7 @@ export async function _getStatusDeserialize(result: PathUncheckedResponse): Prom
   return monitorDeserializer(result.body);
 }
 
+/** Performs the getStatus operation. */
 export async function getStatus(
   context: Client,
   id: string,
@@ -228,16 +230,19 @@ import { Pipeline } from "@azure/core-rest-pipeline";
 
 export type { MetadataServiceClientOptionalParams } from "./api/metadataServiceContext.js";
 
+/** Client for MetadataService. */
 export class MetadataServiceClient {
   private _client: MetadataServiceContext;
   /** The pipeline used by this client to make requests */
   public readonly pipeline: Pipeline;
 
+  /** Creates an instance of MetadataServiceClient. */
   constructor(endpointParam: string, options: MetadataServiceClientOptionalParams = {}) {
     this._client = createMetadataService(endpointParam, options);
     this.pipeline = this._client.pipeline;
   }
 
+  /** Performs the deserializeJob operation. */
   deserializeJob(
     options: DeserializeJobOptionalParams = { requestOptions: {} },
   ): PollerLike<DeserializeJobOperationState, Result> {
@@ -260,6 +265,7 @@ export class MetadataServiceClient {
     return await deserializeJob(this._client, options);
   }
 
+  /** Performs the getStatus operation. */
   getStatus(
     id: string,
     options: GetStatusOptionalParams = { requestOptions: {} },
@@ -312,6 +318,7 @@ compatibility-lro: true
 ```ts classicOperations interface JobsOperations
 /** Interface representing a Jobs operations. */
 export interface JobsOperations {
+  /** Performs the run operation. */
   run: (options?: JobsRunOptionalParams) => PollerLike<JobsRunOperationState, Result>;
   /** @deprecated use run instead */
   beginRun: (
