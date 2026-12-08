@@ -1,0 +1,401 @@
+import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
+import { beforeEach, describe, it } from "vitest";
+import { noUnnecessaryClientNameRule } from "../../src/rules/no-unnecessary-client-name.js";
+import { SimpleTester } from "../tester.js";
+
+let tester: LinterRuleTester;
+
+beforeEach(async () => {
+  tester = createLinterRuleTester(
+    await SimpleTester.createInstance(),
+    noUnnecessaryClientNameRule,
+    "@azure-tools/typespec-client-generator-core",
+  );
+});
+
+const diagnostic = (name: string) => ({
+  code: "@azure-tools/typespec-client-generator-core/no-unnecessary-client-name",
+  severity: "warning" as const,
+  message: `The '@clientName("${name}")' decorator is unnecessary because it matches the existing name and removing it does not change the generated SDK name.`,
+});
+
+describe("reports unnecessary @clientName", () => {
+  it("reports on model property matching its own name", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("name")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+
+  it("reports on operation parameters matching their own names", async () => {
+    await tester
+      .expect(
+        `
+        @get
+        @route("/widgets/{id}")
+        op getWidget(
+          @path @clientName("id") id: string,
+          @query @clientName("filter") filter?: string,
+          @header @clientName("traceId") traceId?: string,
+        ): void;
+      `,
+      )
+      .toEmitDiagnostics([diagnostic("id"), diagnostic("filter"), diagnostic("traceId")]);
+  });
+
+  it("reports on models, operations, interfaces, namespaces, enums, unions, and scalars", async () => {
+    await tester
+      .expect(
+        `
+        @clientName("MyService")
+        @service
+        namespace MyService {
+          @clientName("MyScalar")
+          scalar MyScalar extends string;
+
+          @clientName("Status")
+          enum Status {
+            @clientName("Active")
+            Active: "active",
+          }
+
+          @clientName("Payload")
+          union Payload {
+            @clientName("text")
+            text: string,
+          }
+
+          @clientName("Widget")
+          model Widget {
+            id: string;
+          }
+
+          @clientName("Widgets")
+          interface Widgets {
+            @clientName("list")
+            @get
+            op list(): Widget[];
+          }
+        }
+      `,
+      )
+      .toEmitDiagnostics([
+        diagnostic("MyService"),
+        diagnostic("MyScalar"),
+        diagnostic("Active"),
+        diagnostic("Status"),
+        diagnostic("text"),
+        diagnostic("Payload"),
+        diagnostic("Widget"),
+        diagnostic("list"),
+        diagnostic("Widgets"),
+      ]);
+  });
+
+  it("reports on @@clientName augment decorator", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          name: string;
+        }
+        @@clientName(Widget.name, "name");
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+
+  it("reports language-scoped @clientName when no broader override exists", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("name", "python")
+          name: string;
+
+          @clientName("sku", #{ scope: "csharp" })
+          sku: string;
+
+          @clientName("kind", "!java")
+          kind: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics([diagnostic("name"), diagnostic("sku"), diagnostic("kind")]);
+  });
+
+  it("reports scoped @clientName when broader override excludes that scope", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("renamed", "!csharp")
+          @clientName("name", "csharp")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+
+  it("reports unscoped redundant @clientName even when another language has a real rename", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("name")
+          @clientName("widgetName", "python")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+
+  it("reports @clientName matching type name or @friendlyName when removing it does not change SDK name", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyWidget")
+        @clientName("Widget")
+        model Widget {}
+
+        @friendlyName("FriendlyGadget")
+        @clientName("FriendlyGadget")
+        model Gadget {}
+      `,
+      )
+      .toEmitDiagnostics([diagnostic("Widget"), diagnostic("FriendlyGadget")]);
+  });
+
+  it("reports even when wire name differs via @encodedName or HTTP parameter name", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @encodedName("application/json", "wire_name")
+          @clientName("name")
+          name: string;
+        }
+
+        @get
+        op list(@query("$filter") @clientName("filter") filter?: string): void;
+      `,
+      )
+      .toEmitDiagnostics([diagnostic("name"), diagnostic("filter")]);
+  });
+
+  it("reports only once for spread or template-instantiated properties", async () => {
+    await tester
+      .expect(
+        `
+        model Base<T> {
+          @clientName("value")
+          value: T;
+        }
+        model First {
+          ...Base<string>;
+        }
+        model Second {
+          ...Base<int32>;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("value"));
+  });
+});
+
+describe("allows necessary @clientName", () => {
+  it("allows real renames and case-only renames", async () => {
+    await tester
+      .expect(
+        `
+        @clientName("widget")
+        model Widget {
+          @clientName("widgetName")
+          name: string;
+
+          @clientName("Sku")
+          sku: string;
+        }
+
+        @get
+        op list(@query @clientName("Filter") filter?: string): void;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows @clientName with exact() even when the inner name matches", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName(exact("name"))
+          name: string;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows scoped @clientName restoring the original name over an unscoped rename in either order", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("widgetName")
+          @clientName("name", "python")
+          name: string;
+
+          @clientName("sku", "python")
+          @clientName("widgetSku")
+          sku: string;
+        }
+
+        model Gadget {
+          a: string;
+          b: string;
+        }
+        @@clientName(Gadget.a, "renamedA");
+        @@clientName(Gadget.a, "a", "python");
+        @@clientName(Gadget.b, "b", "python");
+        @@clientName(Gadget.b, "renamedB");
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows multi-scope @clientName when removing it changes at least one targeted language", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("name", "csharp, python")
+          @clientName("renamed", "!csharp")
+          name: string;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("reports multi-scope @clientName when a later negated scope overwrites the non-excluded language", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("renamed", "!csharp")
+          @clientName("name", "csharp, python")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+
+  it("allows @clientName that overrides @friendlyName with a different name", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyWidget")
+        @clientName("CustomWidget")
+        model Widget {}
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("does not report inherited model @clientName copied via model is", async () => {
+    await tester
+      .expect(
+        `
+        namespace Other {
+          @clientName("Derived")
+          model Base {
+            id: string;
+          }
+        }
+        model Derived is Other.Base;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("handles @friendlyName referencing a source type with @clientName", async () => {
+    await tester
+      .expect(
+        `
+        @clientName("CustomWidget")
+        model Widget {}
+
+        @friendlyName("{name}Response", Widget)
+        @clientName("WidgetResponse")
+        model Resp {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @clientName("CustomWidget")
+        model Widget {}
+
+        @friendlyName("{name}Response", Widget)
+        @clientName("CustomWidgetResponse")
+        model Resp {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("CustomWidgetResponse"));
+  });
+
+  it("handles @client({ name }) targets when @clientName restores or duplicates the client name", async () => {
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {}
+
+        @client({ service: MyService, name: "CustomClient" })
+        @clientName("Foo", "python")
+        interface Foo {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {}
+
+        @client({ service: MyService, name: "CustomClient" })
+        @clientName("CustomClient")
+        interface Foo {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("CustomClient"));
+  });
+
+  it("flags only the shadowed duplicate when two restoring @clientName decorators exist", async () => {
+    await tester
+      .expect(
+        `
+        model Widget {
+          @clientName("name", "python")
+          @clientName("name", "python")
+          @clientName("widgetName")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("name"));
+  });
+});

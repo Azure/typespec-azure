@@ -7,6 +7,7 @@ import { getOperationNameRule } from "./rules/get-operation-name.rule.js";
 import { noGetLroRule } from "./rules/no-get-lro.js";
 import { noOperationGroupNameConflictRule } from "./rules/no-operation-group-name-conflict.rule.js";
 import { noRepeatedClientNameRule } from "./rules/no-repeated-client-name.js";
+import { noUnnecessaryClientNameRule } from "./rules/no-unnecessary-client-name.js";
 import { propertyNameConflictRule } from "./rules/property-name-conflict.rule.js";
 import { requireClientSuffixRule } from "./rules/require-client-suffix.rule.js";
 import { unsupportedScopeRule } from "./rules/unsupported-scope.js";
@@ -26,6 +27,7 @@ const rules = [
   useUnionHierarchyRule,
   useValidClientLroResultRule,
   noRepeatedClientNameRule,
+  noUnnecessaryClientNameRule,
   csharpUseBoolPrefixRule,
   noGetLroRule,
   unsupportedScopeRule,
