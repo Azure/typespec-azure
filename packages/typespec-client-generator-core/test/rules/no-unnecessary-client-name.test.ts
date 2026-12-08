@@ -496,6 +496,20 @@ describe("allows necessary @clientName", () => {
       `,
       )
       .toEmitDiagnostics(diagnostic("MarketplaceDetails"));
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace Microsoft.Widgets {
+          @clientName("Widget")
+          model Widget {
+            id: string;
+          }
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("Widget"));
   });
 
   it("allows @clientName on reserved-word operations when it suppresses JavaScript disambiguation", async () => {
@@ -591,7 +605,130 @@ describe("allows necessary @clientName", () => {
         interface Foo {}
       `,
       )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {}
+
+        @client({ service: MyService, name: "CustomClient" })
+        @clientName("CustomClient", "autorest")
+        interface Foo {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        namespace MyService {}
+
+        @client({ service: MyService, name: "CustomClient" })
+        @clientName("CustomClient", "python")
+        interface Foo {}
+      `,
+      )
       .toEmitDiagnostics(diagnostic("CustomClient"));
+  });
+
+  it("retains @clientName on operations, enums, and unions when removing it changes AutoRest raw-name fallback", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("fetch")
+        @clientName("fetch")
+        op read(): void;
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("fetch")
+        @clientName("fetch", "python")
+        op read(): void;
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("fetch"));
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus")
+        enum Status {
+          a,
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus", "autorest")
+        enum Status {
+          a,
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus", "python")
+        enum Status {
+          a,
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("FriendlyStatus"));
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus")
+        union Status {
+          a: "a",
+          string,
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus", "autorest")
+        union Status {
+          a: "a",
+          string,
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyStatus")
+        @clientName("FriendlyStatus", "python")
+        union Status {
+          a: "a",
+          string,
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("FriendlyStatus"));
   });
 
   it("flags only the shadowed duplicate when two restoring @clientName decorators exist", async () => {
@@ -655,6 +792,26 @@ describe("allows necessary @clientName", () => {
         model Holder {
           same: Box<string, "value">;
           renamed: Box<string, "other">;
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        model Box<T, Name extends valueof string> {
+          @clientName("renamed")
+          @clientName("value", "!java")
+          @clientName(Name, "python")
+          @clientName("special", "java")
+          value: T;
+        }
+        model First {
+          ...Box<string, "value">;
+        }
+        model Second {
+          ...Box<string, "renamed">;
         }
       `,
       )
