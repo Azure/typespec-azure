@@ -10,6 +10,18 @@ export const $lib = createTypeSpecLibrary({
         default: paramMessage`${"reason"}`,
       },
     },
+    "breaking-change": {
+      severity: "error",
+      messages: {
+        default: paramMessage`Breaking change detected: ${"message"}`,
+      },
+    },
+    "invalid-suppression-kind": {
+      severity: "warning",
+      messages: {
+        default: paramMessage`Invalid 'kind' value '${"kind"}' in @breakingChangeJustification. Use a supported breaking change kind.`,
+      },
+    },
     "lro-status-union-non-string": {
       severity: "error",
       messages: {
@@ -287,6 +299,7 @@ export const $lib = createTypeSpecLibrary({
   },
 
   state: {
+    approvedBreakingChange: { description: "Approved breaking change suppressions" },
     azureServiceConfigurations: {
       description: "Paired Azure service endpoints and OAuth settings",
     },

@@ -11,6 +11,7 @@ export default {
     "@azure-tools/typespec-azure-core/composition-over-inheritance": true,
     "@azure-tools/typespec-azure-core/use-known-enum-default": false,
     "@azure-tools/typespec-azure-core/no-boolean": false,
+    "@azure-tools/typespec-azure-core/no-localized-doc-links": false,
     "@azure-tools/typespec-azure-core/no-redundant-summary": false,
     "@azure-tools/typespec-azure-core/no-request-body": false,
     "@azure-tools/typespec-azure-core/known-encoding": true,
@@ -114,12 +115,14 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/no-query-in-post": true,
     "@azure-tools/typespec-azure-resource-manager/no-repeated-path-info": false,
     "@azure-tools/typespec-azure-resource-manager/missing-operations-endpoint": true,
+    "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties": false,
     "@azure-tools/typespec-azure-resource-manager/patch-envelope": true,
     "@azure-tools/typespec-azure-resource-manager/private-endpoint-apis-missing": false,
     "@azure-tools/typespec-azure-resource-manager/private-link-resource-schema": false,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-patch": true,
     "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations": false,
     "@azure-tools/typespec-azure-resource-manager/resource-name": true,
+    "@azure-tools/typespec-azure-resource-manager/resource-envelope-schema": false,
     "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name": false,
     "@azure-tools/typespec-azure-resource-manager/retry-after": false, // Disable https://github.com/Azure/typespec-azure/issues/3351
     "@azure-tools/typespec-azure-resource-manager/secret-prop": true,
@@ -130,6 +133,7 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing": false,
     "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes": false,
     "@azure-tools/typespec-azure-resource-manager/use-resource-path-for-put": false,
+    "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path": false,
 
     // TCGC rules
     "@azure-tools/typespec-client-generator-core/require-client-suffix": true,

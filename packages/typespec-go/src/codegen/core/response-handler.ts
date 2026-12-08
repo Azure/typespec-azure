@@ -58,6 +58,7 @@ export function createResponseHandler(
             // the operation contains a mix of schemas and non-schema responses
             continue;
           }
+          imports.addForType(resultType);
           text += `${indent.get()}var val ${go.getTypeDeclaration(resultType, method.receiver.type.pkg)}\n`;
           text += generateResponseUnmarshaller(
             method,

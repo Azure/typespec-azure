@@ -45,11 +45,13 @@ import { noResourceNameConflictRule } from "./rules/no-resource-name-conflict.js
 import { noResponseBodyRule } from "./rules/no-response-body.js";
 import { noTagsOnProxyResourceRule } from "./rules/no-tags-on-proxy-resource.js";
 import { noTenantLevelApisRule } from "./rules/no-tenant-level-apis.js";
+import { noUnsafePatchBodyPropertiesRule } from "./rules/no-unsafe-patch-body-properties.js";
 import { operationsInterfaceMissingRule } from "./rules/operations-interface-missing.js";
 import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.js";
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
 import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
+import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
@@ -67,6 +69,7 @@ import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js"
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
 
@@ -117,11 +120,13 @@ const rules = [
   noQueryInPostRule,
   noRepeatedPathInfoRule,
   operationsInterfaceMissingRule,
+  noUnsafePatchBodyPropertiesRule,
   patchEnvelopePropertiesRules,
   patchOperationsRule,
   privateEndpointApisMissingRule,
   privateLinkResourceSchemaRule,
   resourceNameRule,
+  resourceEnvelopeSchemaRule,
   resourceMissingReadRule,
   retryAfterRule,
   unsupportedTypeRule,
@@ -135,6 +140,7 @@ const rules = [
   noTenantLevelApisRule,
   noQueryInPointOpRule,
   useResourcePathForPutRule,
+  useStandardResourcePathRule,
   useScopeForExtensionRoutingRule,
   useScopePathStandardNameRule,
   noResourceNameConflictRule,
@@ -150,7 +156,7 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
-          rule !== useScopeForExtensionRoutingRule,
+          rule !== useScopeForExtensionRoutingRule && rule !== useStandardResourcePathRule,
         ]),
       ),
     },
