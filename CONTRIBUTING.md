@@ -325,7 +325,7 @@ Do the following to publish a new release:
    1. Can [trigger](https://github.com/Azure/typespec-azure/network/updates/18647270/jobs) dependabot via `Insights > Dependency graph > Dependabot`.
 
 4. Once the full list of changes is in, run `pnpm prepare-publish --aiReleaseNotes` in the TypeSpec-Azure repo.
-   - This runs `chronus ai-release-notes --tool copilot` in both repos before consuming their changesets and writes the generated notes into each publish branch.
+   - Before consuming changesets, this runs `chronus ai-release-notes --tool copilot` for TypeSpec core and `chronus changelog --policy typespec-azure` for TypeSpec Azure, writing the notes into each publish branch.
    - The GitHub Copilot CLI must be installed and authenticated.
    - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
    - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos.

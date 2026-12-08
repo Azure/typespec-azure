@@ -1,4 +1,4 @@
-import { existsSync } from "fs";
+import { existsSync, readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import pc from "picocolors";
 import { parseArgs } from "util";
@@ -34,7 +34,7 @@ const args = parseArgs({
   options: {
     noCommit: { type: "boolean" },
     onlyBumpVersions: { type: "boolean" }, // Only bump version, skip any extra steps like updating the docs and regenerating samples
-    aiReleaseNotes: { type: "boolean" }, // Generate release notes with Copilot before consuming changesets
+    aiReleaseNotes: { type: "boolean" }, // Generate core AI notes and the Azure changelog before consuming changesets
     skipUpToDateCheck: { type: "boolean" }, // Skip the pre-publish state check (clean repo, changelogs present)
   },
   args: process.argv.slice(2),
@@ -73,17 +73,57 @@ if (production) {
 }
 
 if (args.values.aiReleaseNotes) {
-  await generateReleaseNotes(
+  const coreContext = getReleaseNotesContext(coreRepoRoot, ["--package", "@typespec/compiler"]);
+  const coreSlug = `typespec-${coreContext.version.replaceAll(".", "-")}`;
+  const coreOutputPath = resolve(
     coreRepoRoot,
-    (context) =>
-      `website/src/content/docs/release-notes/typespec-${context.version.replaceAll(".", "-")}.mdx`,
-    typespecRun,
+    `website/src/content/docs/release-notes/${coreSlug}.mdx`,
   );
-  await generateReleaseNotes(
+  const azureContext = getReleaseNotesContext(repoRoot, ["--policy", "typespec-azure"]);
+  const azureOutputPath = resolve(
     repoRoot,
-    (context) => `website/src/content/docs/docs/release-notes/release-${context.releaseDate}.mdx`,
-    typespecAzureRun,
+    `website/src/content/docs/docs/release-notes/release-${azureContext.releaseDate}.mdx`,
   );
+  for (const outputPath of [coreOutputPath, azureOutputPath]) {
+    if (existsSync(outputPath)) {
+      throw new Error(`Release notes already exist at ${outputPath}; refusing to overwrite them.`);
+    }
+  }
+
+  await typespecRun(
+    "pnpm",
+    "exec",
+    "chronus",
+    "ai-release-notes",
+    "--tool",
+    "copilot",
+    "--policy",
+    "typespec-stable",
+    "--policy",
+    "typespec-preview",
+    "--output",
+    coreOutputPath,
+  );
+  const coreNotes = readFileSync(coreOutputPath, "utf-8");
+  if (!coreNotes.trim()) {
+    throw new Error("Chronus generated empty TypeSpec release notes.");
+  }
+  writeFileSync(
+    coreOutputPath,
+    `---\nslug: release-notes/${coreSlug}\ntitle: "${coreContext.version}"\nreleaseDate: ${coreContext.releaseDate}\nversion: "${coreContext.version}"\n---\n\n${coreNotes}`,
+  );
+
+  const azureNotes = run("pnpm", ["exec", "chronus", "changelog", "--policy", "typespec-azure"], {
+    cwd: repoRoot,
+    encoding: "utf-8",
+    stdio: ["ignore", "pipe", "inherit"],
+  }).stdout;
+  if (!azureNotes.trim()) {
+    throw new Error("Chronus generated an empty TypeSpec Azure changelog.");
+  }
+  writeFileSync(azureOutputPath, `---\ntitle: "${azureContext.version}"\n---\n\n${azureNotes}`, {
+    flag: "wx",
+  });
 }
 
 // Stage the typespec core publish
@@ -155,10 +195,10 @@ async function checkPrePublishState() {
   logSuccess("Repo state is clean");
 }
 
-async function generateReleaseNotes(cwd, getOutputPath, runInRepo) {
+function getReleaseNotesContext(cwd, scope) {
   const contextResult = run(
     "pnpm",
-    ["exec", "chronus", "ai-release-notes", "--context-only", "--format", "json"],
+    ["exec", "chronus", "ai-release-notes", "--context-only", "--format", "json", ...scope],
     {
       cwd,
       encoding: "utf-8",
@@ -170,22 +210,7 @@ async function generateReleaseNotes(cwd, getOutputPath, runInRepo) {
   if (!context.version || !context.releaseDate) {
     throw new Error(`Chronus did not return a release version and date for ${cwd}.`);
   }
-
-  const outputPath = resolve(cwd, getOutputPath(context));
-  if (existsSync(outputPath)) {
-    throw new Error(`Release notes already exist at ${outputPath}; refusing to overwrite them.`);
-  }
-
-  await runInRepo(
-    "pnpm",
-    "exec",
-    "chronus",
-    "ai-release-notes",
-    "--tool",
-    "copilot",
-    "--output",
-    outputPath,
-  );
+  return context;
 }
 
 async function doubleRun(command, ...args) {
