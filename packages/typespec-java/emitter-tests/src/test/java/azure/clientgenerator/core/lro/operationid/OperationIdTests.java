@@ -13,7 +13,6 @@ import com.azure.core.util.polling.LongRunningOperationStatus;
 import com.azure.core.util.polling.PollResponse;
 import com.azure.core.util.polling.SyncPoller;
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 public class OperationIdTests {
@@ -58,15 +57,17 @@ public class OperationIdTests {
         Assertions.assertNotNull(poller.getFinalResult());
     }
 
-    // The Spector mock registers "translations:start" before "translations:start-with-path"; Express treats ":start"
-    // as a route parameter, so the start-with-path request is served by the "start" handler.
-    @Disabled("Spector mock route collision: 'translations:start' shadows 'translations:start-with-path'")
     @Test
     public void testStartTranslationWithPath() {
         OperationIdClient client = new OperationIdClientBuilder().buildClient();
         SyncPoller<TranslationWithPathStatus, TranslationResult> poller = client.beginStartTranslationWithPath();
 
-        PollResponse<TranslationWithPathStatus> response = poller.waitForCompletion();
+        PollResponse<TranslationWithPathStatus> response = poller.poll();
+        Assertions.assertEquals(LongRunningOperationStatus.IN_PROGRESS, response.getStatus());
+        Assertions.assertEquals("translation-456", response.getValue().getOperationId());
+        Assertions.assertEquals(response.getValue().getId(), response.getValue().getOperationId());
+
+        response = poller.waitForCompletion();
         Assertions.assertEquals(LongRunningOperationStatus.SUCCESSFULLY_COMPLETED, response.getStatus());
         Assertions.assertEquals("translation-456", response.getValue().getOperationId());
         Assertions.assertNotNull(poller.getFinalResult());
