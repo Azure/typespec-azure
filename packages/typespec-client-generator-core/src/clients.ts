@@ -445,19 +445,22 @@ function getServiceAudienceEnum(
       takenIds.add(existingAudience.crossLanguageDefinitionId);
     }
   }
+  let crossLanguageName = rawDefaultTypeName;
+  let idCount = 1;
+  while (takenIds.has(`${serviceCrossLanguageId}.${crossLanguageName}`)) {
+    crossLanguageName = `${rawDefaultTypeName}${idCount++}`;
+  }
+  const enumCrossLanguageId = `${serviceCrossLanguageId}.${crossLanguageName}`;
+
   let defaultTypeName = rawDefaultTypeName;
-  let duplicateCount = 1;
-  while (
-    takenNames.has(defaultTypeName) ||
-    takenIds.has(`${serviceCrossLanguageId}.${defaultTypeName}`)
-  ) {
-    defaultTypeName = `${rawDefaultTypeName}${duplicateCount++}`;
+  let nameCount = 1;
+  while (takenNames.has(defaultTypeName)) {
+    defaultTypeName = `${rawDefaultTypeName}${nameCount++}`;
   }
   const normalizedOverrideName =
     audienceOptions?.name !== undefined ? normalizeExactName(audienceOptions.name) : undefined;
   const hasNameOverride =
     normalizedOverrideName !== undefined && normalizedOverrideName.name.trim() !== "";
-  const enumCrossLanguageId = `${serviceCrossLanguageId}.${defaultTypeName}`;
 
   const audienceEnum: SdkEnumType = {
     kind: "enum",

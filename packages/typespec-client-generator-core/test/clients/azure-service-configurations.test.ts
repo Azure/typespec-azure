@@ -1096,4 +1096,35 @@ it("avoids name and crossLanguageDefinitionId collisions with a user-declared au
     "Service.ServiceAudience1.government",
   ]);
   expect(context.sdkPackage.enums).not.toContain(audience);
+
+  const scopedNameCollision = await AzureCoreTester.compile(`
+    ${definitions}
+    @service @azureServiceConfigurations(Configurations)
+    namespace Service {
+      enum Other {
+        default: "default",
+      }
+      @get op read(): Other;
+    }
+    @@clientName(Service.Other, "ServiceAudience", "java");
+  `);
+  const javaContext = await createSdkContextForTester(scopedNameCollision.program, {
+    emitterName: "@azure-tools/typespec-java",
+  });
+  const csharpContext = await createSdkContextForTester(scopedNameCollision.program, {
+    emitterName: "@azure-tools/typespec-csharp",
+  });
+  const javaAudience =
+    javaContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  const csharpAudience =
+    csharpContext.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(javaAudience && csharpAudience);
+  expect(javaAudience).toMatchObject({
+    name: "ServiceAudience1",
+    crossLanguageDefinitionId: "Service.ServiceAudience",
+  });
+  expect(csharpAudience).toMatchObject({
+    name: "ServiceAudience",
+    crossLanguageDefinitionId: "Service.ServiceAudience",
+  });
 });
