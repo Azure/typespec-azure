@@ -75,6 +75,7 @@ import {
 } from "./interfaces.js";
 import {
   AllScopes,
+  applyScopedDecoratorData,
   clientKey,
   clientLocationKey,
   clientLroResultKey,
@@ -241,45 +242,9 @@ function setScopedDecoratorData(
 ) {
   const scope = normalizeScope(scopeArg);
   const targetEntry = context.program.stateMap(key).get(target);
-  // if no scope specified, then set with the new value
-  if (!scope) {
-    if (targetEntry && targetEntry[AllScopes]) {
-      targetEntry[AllScopes] = value;
-    } else {
-      const newObject = Object.fromEntries([[AllScopes, value]]);
-      context.program
-        .stateMap(key)
-        .set(target, !targetEntry ? newObject : { ...targetEntry, ...newObject });
-    }
-    return;
-  }
-
-  const [negationScopes, scopes] = parseScopes(scope);
-  if (negationScopes !== undefined && negationScopes.length > 0) {
-    // override the previous value for negation scopes
-    const newObject: Record<string | symbol, any> =
-      scopes !== undefined && scopes.length > 0
-        ? Object.fromEntries([AllScopes, ...scopes].map((scope) => [scope, value]))
-        : Object.fromEntries([[AllScopes, value]]);
-    newObject[negationScopesKey] = negationScopes;
-    context.program.stateMap(key).set(target, newObject);
-
-    // if a scope exists in the target entry and it overlaps with the negation scope, it means negation scope doesn't override it
-    if (targetEntry !== undefined) {
-      const existingScopes = Object.getOwnPropertyNames(targetEntry);
-      const intersections = existingScopes.filter((x) => negationScopes.includes(x));
-      if (intersections !== undefined && intersections.length > 0) {
-        for (const scopeToKeep of intersections) {
-          newObject[scopeToKeep] = targetEntry[scopeToKeep];
-        }
-      }
-    }
-  } else if (scopes !== undefined && scopes.length > 0) {
-    // for normal scopes, add them incrementally
-    const newObject = Object.fromEntries(scopes.map((scope) => [scope, value]));
-    context.program
-      .stateMap(key)
-      .set(target, !targetEntry ? newObject : { ...targetEntry, ...newObject });
+  const updated = applyScopedDecoratorData(targetEntry, value, scope);
+  if (updated !== undefined) {
+    context.program.stateMap(key).set(target, updated);
   }
 }
 

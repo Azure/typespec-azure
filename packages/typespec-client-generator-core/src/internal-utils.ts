@@ -168,29 +168,79 @@ export function listScopedDecoratorData(
   return retval;
 }
 
+export type ScopedDecoratorData = Record<string | symbol, any>;
+
+export function applyScopedDecoratorData(
+  current: ScopedDecoratorData | undefined,
+  value: unknown,
+  scope?: string,
+): ScopedDecoratorData | undefined {
+  // if no scope specified, then set with the new value
+  if (!scope) {
+    return current ? { ...current, [AllScopes]: value } : { [AllScopes]: value };
+  }
+
+  const [negationScopes, scopes] = parseScopes(scope);
+  if (negationScopes !== undefined && negationScopes.length > 0) {
+    // override the previous value for negation scopes
+    const newObject: ScopedDecoratorData =
+      scopes !== undefined && scopes.length > 0
+        ? Object.fromEntries([AllScopes, ...scopes].map((s) => [s, value]))
+        : { [AllScopes]: value };
+    newObject[negationScopesKey] = negationScopes;
+
+    // if a scope exists in the target entry and it overlaps with the negation scope, it means negation scope doesn't override it
+    if (current !== undefined) {
+      for (const existingScope of Object.getOwnPropertyNames(current)) {
+        if (negationScopes.includes(existingScope)) {
+          newObject[existingScope] = current[existingScope];
+        }
+      }
+    }
+    return newObject;
+  }
+
+  if (scopes !== undefined && scopes.length > 0) {
+    // for normal scopes, add them incrementally
+    const newObject = Object.fromEntries(scopes.map((s) => [s, value]));
+    return current ? { ...current, ...newObject } : newObject;
+  }
+
+  return current;
+}
+
+export function resolveScopedDecoratorData<T = any>(
+  entry: ScopedDecoratorData | undefined,
+  scope?: string | typeof AllScopes,
+): T | undefined {
+  if (entry === undefined) return undefined;
+  if (scope === AllScopes) {
+    return entry[AllScopes] as T | undefined;
+  }
+  if (scope !== undefined) {
+    if (scope in entry) return entry[scope] as T | undefined;
+
+    // if the scope is negated, we should return undefined
+    // if the scope is not negated, we should return the value for AllScopes
+    const negationScopes = entry[negationScopesKey] as string[] | undefined;
+    if (negationScopes !== undefined && negationScopes.includes(scope)) {
+      return undefined;
+    }
+  }
+  return entry[AllScopes] as T | undefined; // in this case it applies to all languages
+}
+
 export function getScopedDecoratorData(
   context: TCGCContext,
   key: symbol,
   target: Type,
   languageScope?: string | typeof AllScopes,
 ): any {
-  const retval: Record<string | symbol, any> = context.program.stateMap(key).get(target);
-  if (retval === undefined) return retval;
-  if (languageScope === AllScopes) {
-    return retval[languageScope];
-  }
-  if (languageScope === undefined || typeof languageScope === "string") {
-    const scope = languageScope ?? context.emitterName;
-    if (scope in retval) return retval[scope];
-
-    // if the scope is negated, we should return undefined
-    // if the scope is not negated, we should return the value for AllScopes
-    const negationScopes = retval[negationScopesKey];
-    if (negationScopes !== undefined && negationScopes.includes(scope)) {
-      return undefined;
-    }
-  }
-  return retval[AllScopes]; // in this case it applies to all languages
+  const retval: ScopedDecoratorData | undefined = context.program.stateMap(key).get(target);
+  return resolveScopedDecoratorData(
+    retval,
+    languageScope === AllScopes ? AllScopes : (languageScope ?? context.emitterName),
+  );
 }
 
 /**

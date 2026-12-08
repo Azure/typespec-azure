@@ -485,4 +485,56 @@ describe("allows necessary @clientName", () => {
       )
       .toEmitDiagnostics(diagnostic("name"));
   });
+
+  it("retains @clientName on @renamedFrom types when removing it changes an earlier api-version name", async () => {
+    await tester
+      .expect(
+        `
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          model Widget {
+            @renamedFrom(Versions.v2, "oldName")
+            @clientName("name")
+            name: string;
+          }
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("retains shared @clientName node when a cloned property or template instance requires it", async () => {
+    await tester
+      .expect(
+        `
+        model Base {
+          @clientName("value", "python")
+          value: string;
+        }
+        model Derived is Base;
+        @@clientName(Derived.value, "derivedValue");
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        model Box<T, Name extends valueof string> {
+          @clientName(Name)
+          value: T;
+        }
+        model Holder {
+          same: Box<string, "value">;
+          renamed: Box<string, "other">;
+        }
+      `,
+      )
+      .toBeValid();
+  });
 });
