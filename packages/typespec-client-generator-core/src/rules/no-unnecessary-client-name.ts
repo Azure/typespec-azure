@@ -7,6 +7,7 @@ import {
   ignoreDiagnostics,
   isService,
   navigateProgram,
+  navigateType,
   paramMessage,
   type DecoratorApplication,
   type Model,
@@ -229,18 +230,26 @@ function collectDependentFriendlyNames(
     if (visited.has(type)) return;
     visited.add(type);
     const friendlyCtx = getFriendlyNameContext(program, type);
-    if (!friendlyCtx.source || !clientNameMap.has(friendlyCtx.source)) {
-      return;
+    if (friendlyCtx.source && clientNameMap.has(friendlyCtx.source)) {
+      let list = result.get(friendlyCtx.source);
+      if (!list) {
+        list = [];
+        result.set(friendlyCtx.source, list);
+      }
+      list.push({ type, friendlyCtx });
     }
-    let list = result.get(friendlyCtx.source);
-    if (!list) {
-      list = [];
-      result.set(friendlyCtx.source, list);
+    if ("decorators" in type) {
+      for (const dec of type.decorators) {
+        for (const arg of dec.args) {
+          if (arg.value?.entityKind === "Type" && !visited.has(arg.value)) {
+            navigateType(arg.value, listeners, {});
+          }
+        }
+      }
     }
-    list.push({ type, friendlyCtx });
   };
 
-  navigateProgram(program, {
+  const listeners = {
     namespace: visit,
     interface: visit,
     model: visit,
@@ -251,7 +260,9 @@ function collectDependentFriendlyNames(
     union: visit,
     unionVariant: visit,
     scalar: visit,
-  });
+  };
+
+  navigateProgram(program, listeners);
 
   return result;
 }
@@ -717,8 +728,51 @@ export const noUnnecessaryClientNameRule = createRule({
                 resolveScopedDecoratorData<string>(currentState, "javascript") !== undefined &&
                 resolveScopedDecoratorData<string>(stateWithout, "javascript") === undefined &&
                 (candidateTypeNames.some((n) => jsReservedMethodNames.has(n.toLowerCase())) ||
-                  (friendlyCtx.baseFriendlyName !== undefined &&
-                    jsReservedMethodNames.has(friendlyCtx.baseFriendlyName.toLowerCase())));
+                  candidateFriendlyContexts.some((candidateFriendlyCtx) =>
+                    [true, false].some((useClientNameForFriendlyNameSource) => {
+                      const resolvedFriendlyName = resolveClientFriendlyName(
+                        candidateFriendlyCtx,
+                        "javascript",
+                        useClientNameForFriendlyNameSource,
+                      );
+                      return (
+                        resolvedFriendlyName !== undefined &&
+                        jsReservedMethodNames.has(resolvedFriendlyName.toLowerCase())
+                      );
+                    }),
+                  ) ||
+                  candidateTypeNames.some((candidateName) =>
+                    candidateFriendlyContexts.some((candidateFriendlyCtx) =>
+                      [true, false].some((useClientNameForFriendlyNameSource) => {
+                        const before = getEffectiveSdkName(
+                          currentState,
+                          candidateName,
+                          typeName,
+                          candidateFriendlyCtx,
+                          clientEntry,
+                          clientExplicitNameEntry,
+                          false,
+                          "javascript",
+                          useClientNameForFriendlyNameSource,
+                        );
+                        const after = getEffectiveSdkName(
+                          stateWithout,
+                          candidateName,
+                          typeName,
+                          candidateFriendlyCtx,
+                          clientEntry,
+                          clientExplicitNameEntry,
+                          false,
+                          "javascript",
+                          useClientNameForFriendlyNameSource,
+                        );
+                        return (
+                          jsReservedMethodNames.has(before.name.toLowerCase()) ||
+                          jsReservedMethodNames.has(after.name.toLowerCase())
+                        );
+                      }),
+                    ),
+                  ));
 
               if (changesJsReservedDisambiguation) {
                 markNecessary();

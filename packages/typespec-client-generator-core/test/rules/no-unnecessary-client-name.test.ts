@@ -1028,4 +1028,66 @@ describe("allows necessary @clientName", () => {
       )
       .toBeValid();
   });
+
+  it("retains @clientName when a decorator-reachable template instance depends on it via @friendlyName", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyGadget")
+        @clientName("FriendlyGadget")
+        model Gadget {}
+
+        @friendlyName("{name}Response", T)
+        model Envelope<T> {
+          value: T;
+        }
+
+        @alternateType(Envelope<Gadget>, "python")
+        model Target {}
+
+        op getTarget(): Target;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("retains @clientName on an operation when its resolved JavaScript @friendlyName is a reserved method name", async () => {
+    await tester
+      .expect(
+        `
+        @clientName("delete", "javascript")
+        model Widget {}
+
+        interface Conversations {
+          @friendlyName("{name}", Widget)
+          @clientName("read", "javascript")
+          op read(): void;
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          @renamedFrom(Versions.v2, "delete")
+          model Widget {}
+
+          interface Conversations {
+            @friendlyName("{name}", Widget)
+            @clientName("read", "javascript")
+            op read(): void;
+          }
+        }
+      `,
+      )
+      .toBeValid();
+  });
 });
