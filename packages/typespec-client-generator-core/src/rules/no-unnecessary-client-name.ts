@@ -5,6 +5,8 @@ import {
   getFriendlyName,
   getNamespaceFullName,
   ignoreDiagnostics,
+  isService,
+  navigateProgram,
   paramMessage,
   type DecoratorApplication,
   type Model,
@@ -199,12 +201,58 @@ function getFriendlyNameContext(program: Program, type: Type): FriendlyNameConte
   };
 }
 
+interface DependentFriendlyName {
+  type: Type;
+  friendlyCtx: FriendlyNameContext;
+}
+
+function collectDependentFriendlyNames(
+  program: Program,
+  clientNameMap: Map<Type, any>,
+): Map<Type, DependentFriendlyName[]> {
+  const result = new Map<Type, DependentFriendlyName[]>();
+  const visited = new Set<Type>();
+
+  const visit = (type: Type) => {
+    if (visited.has(type)) return;
+    visited.add(type);
+    const friendlyCtx = getFriendlyNameContext(program, type);
+    if (!friendlyCtx.source || !clientNameMap.has(friendlyCtx.source)) {
+      return;
+    }
+    let list = result.get(friendlyCtx.source);
+    if (!list) {
+      list = [];
+      result.set(friendlyCtx.source, list);
+    }
+    list.push({ type, friendlyCtx });
+  };
+
+  navigateProgram(program, {
+    namespace: visit,
+    interface: visit,
+    model: visit,
+    modelProperty: visit,
+    operation: visit,
+    enum: visit,
+    enumMember: visit,
+    union: visit,
+    unionVariant: visit,
+    scalar: visit,
+  });
+
+  return result;
+}
+
 function resolveClientFriendlyName(
   friendlyCtx: FriendlyNameContext,
   scope: string | typeof AllScopes,
+  useClientNameForFriendlyNameSource: boolean,
 ): string | undefined {
   if (!friendlyCtx.baseFriendlyName) return undefined;
-  if (!friendlyCtx.format || !friendlyCtx.source) return friendlyCtx.baseFriendlyName;
+  if (!useClientNameForFriendlyNameSource || !friendlyCtx.format || !friendlyCtx.source) {
+    return friendlyCtx.baseFriendlyName;
+  }
   const sourceClientName = resolveScopedValue<string>(friendlyCtx.sourceClientNameEntry, scope);
   if (!sourceClientName) return friendlyCtx.baseFriendlyName;
   return friendlyCtx.format.replace(/{(\w+)}/g, (_, property: string) =>
@@ -214,26 +262,67 @@ function resolveClientFriendlyName(
   );
 }
 
+function hasExplicitClientInScope(
+  clientMap: Map<Type, any>,
+  scope: string | typeof AllScopes,
+): boolean {
+  for (const entry of clientMap.values()) {
+    if (resolveScopedValue(entry as ScopedEntry | undefined, scope) !== undefined) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function isImplicitServiceClient(
+  program: Program,
+  type: Type,
+  clientMap: Map<Type, any>,
+  scope: string | typeof AllScopes,
+): boolean {
+  return (
+    type.kind === "Namespace" &&
+    isService(program, type) &&
+    !hasExplicitClientInScope(clientMap, scope)
+  );
+}
+
 function getEffectiveSdkName(
   entry: ScopedEntry | undefined,
   typeName: string,
   friendlyCtx: FriendlyNameContext,
   clientEntry: ScopedEntry | undefined,
+  implicitServiceClient: boolean,
   scope: string | typeof AllScopes,
+  useClientNameForFriendlyNameSource: boolean,
 ): { name: string; isExactName: boolean } {
   const override = resolveScopedValue<string>(entry, scope);
   if (override) {
     if (override !== typeName) {
       return normalizeExactName(override);
     }
-    const friendlyName = resolveClientFriendlyName(friendlyCtx, scope);
+    const friendlyName = resolveClientFriendlyName(
+      friendlyCtx,
+      scope,
+      useClientNameForFriendlyNameSource,
+    );
     return { name: friendlyName ?? typeName, isExactName: false };
   }
   const explicitClient = resolveScopedValue<{ name?: string }>(clientEntry, scope);
   if (explicitClient?.name) {
     return { name: explicitClient.name, isExactName: false };
   }
-  const friendlyName = resolveClientFriendlyName(friendlyCtx, scope);
+  if (implicitServiceClient) {
+    return {
+      name: typeName.endsWith("Client") ? typeName : `${typeName}Client`,
+      isExactName: false,
+    };
+  }
+  const friendlyName = resolveClientFriendlyName(
+    friendlyCtx,
+    scope,
+    useClientNameForFriendlyNameSource,
+  );
   return { name: friendlyName ?? typeName, isExactName: false };
 }
 
@@ -254,9 +343,14 @@ function addEntryScopes(
 }
 
 function collectRelevantScopes(
+  program: Program,
+  type: Type,
   applications: readonly ClientNameApplication[],
   friendlyCtx: FriendlyNameContext,
   clientEntry: ScopedEntry | undefined,
+  clientMap: Map<Type, any>,
+  clientNameMap: Map<Type, any>,
+  dependents: readonly DependentFriendlyName[],
 ): (string | typeof AllScopes)[] {
   const scopes = new Set<string | typeof AllScopes>([AllScopes, unmentionedScopeSentinel]);
   for (const app of applications) {
@@ -271,6 +365,15 @@ function collectRelevantScopes(
   }
   addEntryScopes(scopes, friendlyCtx.sourceClientNameEntry);
   addEntryScopes(scopes, clientEntry);
+  if (type.kind === "Namespace" && isService(program, type)) {
+    for (const entry of clientMap.values()) {
+      addEntryScopes(scopes, entry as ScopedEntry | undefined);
+    }
+  }
+  for (const dep of dependents) {
+    addEntryScopes(scopes, clientNameMap.get(dep.type) as ScopedEntry | undefined);
+    addEntryScopes(scopes, clientMap.get(dep.type) as ScopedEntry | undefined);
+  }
   return [...scopes];
 }
 
@@ -290,7 +393,14 @@ export const noUnnecessaryClientNameRule = createRule({
     return {
       root(program) {
         const clientNameMap = program.stateMap(clientNameKey);
+        if (clientNameMap.size === 0) {
+          return;
+        }
         const clientMap = program.stateMap(clientKey);
+        const dependentFriendlyNamesBySource = collectDependentFriendlyNames(
+          program,
+          clientNameMap,
+        );
         for (const type of clientNameMap.keys()) {
           if (!("name" in type) || typeof type.name !== "string" || type.name.length === 0) {
             continue;
@@ -303,7 +413,17 @@ export const noUnnecessaryClientNameRule = createRule({
           const typeName = type.name;
           const friendlyCtx = getFriendlyNameContext(program, type);
           const clientEntry = clientMap.get(type) as ScopedEntry | undefined;
-          const scopes = collectRelevantScopes(applications, friendlyCtx, clientEntry);
+          const dependents = dependentFriendlyNamesBySource.get(type) ?? [];
+          const scopes = collectRelevantScopes(
+            program,
+            type,
+            applications,
+            friendlyCtx,
+            clientEntry,
+            clientMap,
+            clientNameMap,
+            dependents,
+          );
           const removedIndices = new Set<number>();
 
           for (let i = 0; i < applications.length; i++) {
@@ -313,8 +433,10 @@ export const noUnnecessaryClientNameRule = createRule({
             }
             const matchesExistingName =
               app.value === typeName ||
+              (friendlyCtx.baseFriendlyName !== undefined &&
+                app.value === friendlyCtx.baseFriendlyName) ||
               scopes.some((scope) => {
-                const friendlyName = resolveClientFriendlyName(friendlyCtx, scope);
+                const friendlyName = resolveClientFriendlyName(friendlyCtx, scope, true);
                 if (friendlyName !== undefined && app.value === friendlyName) {
                   return true;
                 }
@@ -327,25 +449,90 @@ export const noUnnecessaryClientNameRule = createRule({
 
             const currentState = simulateClientNameState(applications, removedIndices);
             const stateWithout = simulateClientNameState(applications, removedIndices, i);
-            const changesSdkName = scopes.some((scope) => {
-              const before = getEffectiveSdkName(
-                currentState,
-                typeName,
-                friendlyCtx,
-                clientEntry,
+            const changesOwnSdkName = scopes.some((scope) => {
+              const implicitServiceClient = isImplicitServiceClient(
+                program,
+                type,
+                clientMap,
                 scope,
               );
-              const after = getEffectiveSdkName(
-                stateWithout,
-                typeName,
-                friendlyCtx,
-                clientEntry,
-                scope,
-              );
-              return before.name !== after.name || before.isExactName !== after.isExactName;
+              return [true, false].some((useClientNameForFriendlyNameSource) => {
+                const before = getEffectiveSdkName(
+                  currentState,
+                  typeName,
+                  friendlyCtx,
+                  clientEntry,
+                  implicitServiceClient,
+                  scope,
+                  useClientNameForFriendlyNameSource,
+                );
+                const after = getEffectiveSdkName(
+                  stateWithout,
+                  typeName,
+                  friendlyCtx,
+                  clientEntry,
+                  implicitServiceClient,
+                  scope,
+                  useClientNameForFriendlyNameSource,
+                );
+                return before.name !== after.name || before.isExactName !== after.isExactName;
+              });
             });
 
-            if (changesSdkName) {
+            if (changesOwnSdkName) {
+              continue;
+            }
+
+            const changesDependentSdkName = dependents.some((dep) => {
+              const depName =
+                "name" in dep.type && typeof dep.type.name === "string" ? dep.type.name : "";
+              const depClientEntry = clientMap.get(dep.type) as ScopedEntry | undefined;
+              const depFriendlyCtxBefore: FriendlyNameContext = {
+                ...dep.friendlyCtx,
+                sourceClientNameEntry: currentState,
+              };
+              const depFriendlyCtxAfter: FriendlyNameContext = {
+                ...dep.friendlyCtx,
+                sourceClientNameEntry: stateWithout,
+              };
+              return scopes.some((scope) => {
+                const depImplicitServiceClient = isImplicitServiceClient(
+                  program,
+                  dep.type,
+                  clientMap,
+                  scope,
+                );
+                const depEntryBefore =
+                  dep.type === type
+                    ? currentState
+                    : (clientNameMap.get(dep.type) as ScopedEntry | undefined);
+                const depEntryAfter =
+                  dep.type === type
+                    ? stateWithout
+                    : (clientNameMap.get(dep.type) as ScopedEntry | undefined);
+                const before = getEffectiveSdkName(
+                  depEntryBefore,
+                  depName,
+                  depFriendlyCtxBefore,
+                  depClientEntry,
+                  depImplicitServiceClient,
+                  scope,
+                  true,
+                );
+                const after = getEffectiveSdkName(
+                  depEntryAfter,
+                  depName,
+                  depFriendlyCtxAfter,
+                  depClientEntry,
+                  depImplicitServiceClient,
+                  scope,
+                  true,
+                );
+                return before.name !== after.name || before.isExactName !== after.isExactName;
+              });
+            });
+
+            if (changesDependentSdkName) {
               continue;
             }
 

@@ -53,9 +53,12 @@ describe("reports unnecessary @clientName", () => {
     await tester
       .expect(
         `
-        @clientName("MyService")
+        @clientName("MyServiceClient")
         @service
-        namespace MyService {
+        namespace MyServiceClient {
+          @clientName("Sub")
+          namespace Sub {}
+
           @clientName("MyScalar")
           scalar MyScalar extends string;
 
@@ -86,7 +89,8 @@ describe("reports unnecessary @clientName", () => {
       `,
       )
       .toEmitDiagnostics([
-        diagnostic("MyService"),
+        diagnostic("MyServiceClient"),
+        diagnostic("Sub"),
         diagnostic("MyScalar"),
         diagnostic("Active"),
         diagnostic("Status"),
@@ -328,7 +332,78 @@ describe("allows necessary @clientName", () => {
       .toBeValid();
   });
 
-  it("handles @friendlyName referencing a source type with @clientName", async () => {
+  it("allows @clientName on @service namespace when removing it would add the implicit Client suffix", async () => {
+    await tester
+      .expect(
+        `
+        @clientName("MyService")
+        @service
+        namespace MyService {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @clientName("MyService")
+        @service
+        namespace MyService {}
+
+        @client({ service: MyService })
+        interface CustomClient {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("MyService"));
+  });
+
+  it("retains @clientName when removing it changes a dependent @friendlyName target", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyGadget")
+        @clientName("FriendlyGadget")
+        model Gadget {}
+
+        @friendlyName("{name}Response", Gadget)
+        model Resp {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyGadget")
+        @clientName("FriendlyGadget")
+        model Gadget {}
+
+        @friendlyName("{name}Response", T)
+        model Envelope<T> {
+          value: T;
+        }
+
+        model Holder {
+          resp: Envelope<Gadget>;
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @clientName("Gadget")
+        model Gadget {}
+
+        @friendlyName("{name}Response", Gadget)
+        model Resp {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("Gadget"));
+  });
+
+  it("handles @friendlyName referencing a source type with @clientName under both naming modes", async () => {
     await tester
       .expect(
         `
@@ -353,7 +428,19 @@ describe("allows necessary @clientName", () => {
         model Resp {}
       `,
       )
-      .toEmitDiagnostics(diagnostic("CustomWidgetResponse"));
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        model Widget {}
+
+        @friendlyName("{name}Response", Widget)
+        @clientName("WidgetResponse")
+        model Resp {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("WidgetResponse"));
   });
 
   it("handles @client({ name }) targets when @clientName restores or duplicates the client name", async () => {
