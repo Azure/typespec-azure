@@ -719,9 +719,9 @@ op createWidget(): {
     }
   });
 
-  it("populates JSON serializationOptions for un-emitted polling models when convenience methods are disabled", async () => {
+  it("populates JSON serializationOptions for protocol-only polling models when convenience methods are disabled", async () => {
     const { program } = await Tester.compile(`
-model UnemittedStatus {
+model ProtocolStatus {
   @lroOperationId
   @encodedName("application/json", "job_id")
   operationId: string;
@@ -733,7 +733,7 @@ model UnemittedStatus {
 
 @route("/jobs/status")
 @get
-op getJobStatus(): UnemittedStatus;
+op getJobStatus(): ProtocolStatus;
 
 @route("/jobs")
 @pollingOperation(getJobStatus)
@@ -741,7 +741,7 @@ op startJob(): {
   @statusCode _: 202;
   @pollingLocation
   @encodedName("application/json", "status_url")
-  statusUrl: ResourceLocation<UnemittedStatus>;
+  statusUrl: ResourceLocation<ProtocolStatus>;
 };
 `);
     const context = await createSdkContextForTester(program, {
