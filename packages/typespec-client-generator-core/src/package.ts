@@ -1,11 +1,15 @@
-import type { ResolvedResource } from "@azure-tools/typespec-azure-resource-manager";
+import {
+  getArmProviderNamespace,
+  isArmProviderNamespace,
+  resolveArmResources,
+  resolveProviderNamespace,
+} from "@azure-tools/typespec-azure-resource-manager";
 import {
   createDiagnosticCollector,
   getNamespaceFullName,
   ignoreDiagnostics,
   listServices,
   type Diagnostic,
-  type Namespace,
 } from "@typespec/compiler";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { getAllVersions } from "@typespec/versioning";
@@ -58,7 +62,7 @@ export async function createSdkPackage<TServiceOperation extends SdkServiceOpera
     }
   }
 
-  const resourceProviders = await resolveResourceProvidersMetadata(context, apiVersionsMap);
+  const resourceProviders = resolveResourceProvidersMetadata(context, apiVersionsMap);
 
   const sdkPackage: SdkPackage<TServiceOperation> = {
     clients: listClients(context).map((c) => diagnostics.pipe(createSdkClientType(context, c))),
@@ -91,53 +95,30 @@ export async function createSdkPackage<TServiceOperation extends SdkServiceOpera
   return diagnostics.wrap(sdkPackage);
 }
 
-function compareOrdinal(a: string, b: string): number {
-  return a < b ? -1 : a > b ? 1 : 0;
-}
-
-function hasResourceOperations(resource: ResolvedResource): boolean {
-  const { lifecycle, lists, actions } = resource.operations;
-  return Boolean(
-    Object.values(lifecycle).some((ops) => ops && ops.length > 0) ||
-    lists.length > 0 ||
-    actions.length > 0 ||
-    (resource.associatedOperations && resource.associatedOperations.length > 0),
-  );
-}
-
-async function resolveResourceProvidersMetadata(
+function resolveResourceProvidersMetadata(
   context: TCGCContext,
   apiVersionsMap: Map<string, string>,
-): Promise<SdkResourceProviderMetadata[] | undefined> {
+): SdkResourceProviderMetadata[] | undefined {
   if (!context.arm) {
     return undefined;
   }
 
-  let armLib: typeof import("@azure-tools/typespec-azure-resource-manager");
-  try {
-    armLib = await import("@azure-tools/typespec-azure-resource-manager");
-  } catch {
-    return undefined;
-  }
-
   // resolveArmResources requires unmutated service namespaces and their original Version objects.
-  const originalServicesByFullName = new Map<string, Namespace>();
-  for (const service of listServices(context.program)) {
-    if (!unsafe_Realm.realmForType.has(service.type)) {
-      originalServicesByFullName.set(getNamespaceFullName(service.type), service.type);
-    }
-  }
+  const originalServices = new Map(
+    listServices(context.program)
+      .filter((s) => !unsafe_Realm.realmForType.has(s.type))
+      .map((s) => [getNamespaceFullName(s.type), s.type]),
+  );
 
   const grouped = new Map<
     string,
     { providerNamespace: string; apiVersion?: string; resourceTypes: Set<string> }
   >();
-
-  const ensureGroup = (providerNamespace: string, apiVersion?: string) => {
+  const getGroup = (providerNamespace: string, apiVersion?: string) => {
     const key = `${providerNamespace}\0${apiVersion ?? ""}`;
     let entry = grouped.get(key);
     if (!entry) {
-      entry = { providerNamespace, apiVersion, resourceTypes: new Set<string>() };
+      entry = { providerNamespace, apiVersion, resourceTypes: new Set() };
       grouped.set(key, entry);
     }
     return entry;
@@ -145,45 +126,48 @@ async function resolveResourceProvidersMetadata(
 
   for (const serviceNs of context.getPackageVersions().keys()) {
     const fullName = getNamespaceFullName(serviceNs);
-    const originalNs = !unsafe_Realm.realmForType.has(serviceNs)
-      ? serviceNs
-      : originalServicesByFullName.get(fullName);
-    if (!originalNs || !armLib.isArmProviderNamespace(context.program, originalNs)) {
+    const originalNs = originalServices.get(fullName);
+    if (!originalNs || !isArmProviderNamespace(context.program, originalNs)) {
       continue;
     }
 
-    const providerNamespace = armLib.getArmProviderNamespace(context.program, originalNs);
+    const providerNamespace = getArmProviderNamespace(context.program, originalNs);
     if (!providerNamespace) {
       continue;
     }
 
     const apiVersion = apiVersionsMap.get(fullName);
-    ensureGroup(providerNamespace, apiVersion);
+    getGroup(providerNamespace, apiVersion);
 
-    let provider;
-    if (apiVersion !== undefined && apiVersion !== "all") {
-      const exactVersion = getAllVersions(context.program, originalNs)?.find(
-        (v) => v.value === apiVersion,
-      );
-      if (exactVersion) {
-        provider = armLib.resolveArmResources(context.program, {
+    const exactVersion =
+      apiVersion && apiVersion !== "all"
+        ? getAllVersions(context.program, originalNs)?.find((v) => v.value === apiVersion)
+        : undefined;
+    const provider = exactVersion
+      ? resolveArmResources(context.program, {
           serviceVersions: [{ namespace: originalNs, version: exactVersion }],
-        });
-      }
-    } else if (armLib.resolveProviderNamespace(context.program) === originalNs) {
-      provider = armLib.resolveArmResources(context.program);
-    }
+        })
+      : (!apiVersion || apiVersion === "all") &&
+          resolveProviderNamespace(context.program) === originalNs
+        ? resolveArmResources(context.program)
+        : undefined;
 
     for (const resource of provider?.resources ?? []) {
-      if (!hasResourceOperations(resource)) {
+      const { lifecycle, lists, actions } = resource.operations;
+      if (
+        !lists.length &&
+        !actions.length &&
+        !resource.associatedOperations?.length &&
+        !Object.values(lifecycle).some((ops) => ops?.length)
+      ) {
         continue;
       }
-      const resourceProvider = resource.resourceType.provider || providerNamespace;
       const resourceType = resource.resourceType.types.join("/");
-      if (!resourceProvider || !resourceType) {
-        continue;
+      if (resourceType) {
+        getGroup(resource.resourceType.provider || providerNamespace, apiVersion).resourceTypes.add(
+          resourceType,
+        );
       }
-      ensureGroup(resourceProvider, apiVersion).resourceTypes.add(resourceType);
     }
   }
 
@@ -191,16 +175,12 @@ async function resolveResourceProvidersMetadata(
     return undefined;
   }
 
-  return [...grouped.values()]
-    .sort(
-      (a, b) =>
-        compareOrdinal(a.providerNamespace, b.providerNamespace) ||
-        compareOrdinal(a.apiVersion ?? "", b.apiVersion ?? ""),
-    )
-    .map(({ providerNamespace, apiVersion, resourceTypes }) => ({
+  return [...grouped.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([, { providerNamespace, apiVersion, resourceTypes }]) => ({
       providerNamespace,
       ...(apiVersion !== undefined ? { apiVersion } : {}),
-      resourceTypes: [...resourceTypes].sort(compareOrdinal),
+      resourceTypes: [...resourceTypes].sort(),
     }));
 }
 

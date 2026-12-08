@@ -73,11 +73,6 @@
     "@typespec/versioning": "workspace:^",
     "@typespec/xml": "workspace:^"
   },
-  "peerDependenciesMeta": {
-    "@azure-tools/typespec-azure-resource-manager": {
-      "optional": true
-    }
-  },
   "devDependencies": {
     "@azure-tools/typespec-azure-core": "workspace:^",
     "@azure-tools/typespec-azure-resource-manager": "workspace:^",
