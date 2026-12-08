@@ -7,10 +7,13 @@ export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../.."
 export const coreRepoRoot = resolve(repoRoot, "core");
 export const autorest = resolve(repoRoot, "eng/scripts/node_modules/.bin/autorest");
 
-// We could use { shell: true } to let Windows find .cmd, but that causes other issues.
-// It breaks ENOENT checking for command-not-found and also handles command/args with spaces
-// poorly.
+// These resolve to .cmd shims on Windows, which Node refuses to spawn without a shell
+// (EINVAL, CVE-2024-27980). They are run through the shell with a pre-quoted command line.
 const isCmdOnWindows = ["pnpm", "npm", "code", "code-insiders", autorest];
+
+function quoteWindowsShellArg(arg) {
+  return /[\s"&|<>^()%!]/.test(arg) ? `"${arg.replace(/"/g, '""')}"` : arg;
+}
 
 export class CommandFailedError extends Error {
   constructor(msg, proc) {
@@ -33,7 +36,9 @@ export function run(command, args, options) {
   };
 
   if (process.platform === "win32" && isCmdOnWindows.includes(command)) {
-    command += ".cmd";
+    command = [command + ".cmd", ...args].map(quoteWindowsShellArg).join(" ");
+    args = [];
+    options.shell = true;
   }
 
   const proc = (options.sync ? spawnSync : spawn)(command, args, options);
