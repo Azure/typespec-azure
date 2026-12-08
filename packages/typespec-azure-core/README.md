@@ -53,6 +53,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-core/no-openapi`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-openapi)                                                           | Azure specs should not be using decorators from @typespec/openapi or @azure-tools/typespec-autorest                                                  |
 | [`@azure-tools/typespec-azure-core/no-unnamed-types`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unnamed-types)                                               | Azure services should not have anonymous models, union expressions, enum expressions, or scalar expressions. Define them as named declarations.      |
 | [`@azure-tools/typespec-azure-core/no-header-explode`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-header-explode)                                             | It is recommended to serialize header parameter without explode: true                                                                                |
+| [`@azure-tools/typespec-azure-core/no-localized-doc-links`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-localized-doc-links)                                   | Documentation links must not force a locale.                                                                                                         |
 | [`@azure-tools/typespec-azure-core/no-redundant-summary`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-redundant-summary)                                       | Summary must not repeat the documentation.                                                                                                           |
 | [`@azure-tools/typespec-azure-core/no-request-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-request-body)                                                 | GET and DELETE operations must not have a request body.                                                                                              |
 | [`@azure-tools/typespec-azure-core/no-format`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-format)                                                             | Azure services should not use the `@format` decorator.                                                                                               |
@@ -60,7 +61,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-core/no-rest-library-interfaces`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-rest-library-interfaces)                           | Resource interfaces from the TypeSpec.Rest.Resource library are incompatible with Azure.Core.                                                        |
 | [`@azure-tools/typespec-azure-core/no-unknown`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/no-unknown)                                                           | Azure services must not have properties of type `unknown`.                                                                                           |
 | [`@azure-tools/typespec-azure-core/bad-record-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/bad-record-type)                                                 | Identify bad record definitions.                                                                                                                     |
-| [`@azure-tools/typespec-azure-core/documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)                                   | Require documentation over enums, models, and operations.                                                                                            |
+| [`@azure-tools/typespec-azure-core/documentation-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/documentation-required)                                   | Require meaningful documentation over enums, models, and operations.                                                                                 |
 | [`@azure-tools/typespec-azure-core/key-visibility-required`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/key-visibility-required)                                 | Key properties need to have a Lifecycle visibility setting.                                                                                          |
 | [`@azure-tools/typespec-azure-core/response-schema-problem`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/response-schema-problem)                                 | Warn about operations having multiple non-error response schemas.                                                                                    |
 | [`@azure-tools/typespec-azure-core/rpc-operation-request-body`](https://azure.github.io/typespec-azure/docs/libraries/azure-core/rules/rpc-operation-request-body)                           | Warning for RPC body problems.                                                                                                                       |
@@ -82,6 +83,7 @@ Available ruleSets:
 ### Azure.Core
 
 - [`@azureServiceConfigurations`](#@azureserviceconfigurations)
+- [`@breakingChangeJustification`](#@breakingchangejustification)
 - [`@finalLocation`](#@finallocation)
 - [`@finalOperation`](#@finaloperation)
 - [`@lroCanceled`](#@lrocanceled)
@@ -193,6 +195,28 @@ namespace RegionalService {
   @get op read(): string;
 }
 ```
+
+#### `@breakingChangeJustification`
+
+Records an in-code justification for a breaking change that has already been approved.
+
+The decorator does not grant approval. When comparing different API versions,
+the breaking-change tool uses the justification to suppress matching findings.
+
+```typespec
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
+```
+
+##### Target
+
+`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
+
+##### Parameters
+
+| Name    | Type                                                                                | Description                                                                                            |
+| ------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| reason  | `valueof string`                                                                    | A required explanation of why the breaking change was approved.                                        |
+| options | [valueof `BreakingChangeJustificationOptions`](#breakingchangejustificationoptions) | Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to. |
 
 #### `@finalLocation`
 

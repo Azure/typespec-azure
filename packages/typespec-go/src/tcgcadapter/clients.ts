@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-deprecated -- uses TCGC APIs marked deprecated (correspondingMethodParams). */
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
-import { type ModelProperty, NoTarget } from "@typespec/compiler";
+import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
 import * as go from "../codemodel/index.js";
 import {
@@ -35,10 +35,31 @@ export class ClientAdapter {
   // to avoid duplicates when the same parameter group is used in multiple methods
   private readonly parameterGroups: Map<string, go.ParameterGroup>;
 
+  // the instantiable clients whose client hierarchy sets the API version on each request
+  private readonly clientManagedAPIVersions: Set<go.Client>;
+
+  // the module-level cloud service configurations, keyed by target cloud
+  private readonly cloudConfigurations: Map<
+    string,
+    {
+      configuration: go.ServiceConfiguration;
+      sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>;
+    }
+  >;
+
+  // token credential audiences of constructable clients without service configurations
+  private readonly legacyAudiences: Array<{
+    audience: string;
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>;
+  }>;
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
     this.parameterGroups = new Map<string, go.ParameterGroup>();
+    this.clientManagedAPIVersions = new Set<go.Client>();
+    this.cloudConfigurations = new Map();
+    this.legacyAudiences = [];
   }
 
   /**
@@ -68,6 +89,8 @@ export class ClientAdapter {
         this.ta.getPkg().paramGroups.push(this.adaptParameterGroup(paramGroup));
       }
     }
+
+    this.adaptCloudConfig();
   }
 
   private recursiveAdaptClient(
@@ -182,7 +205,11 @@ export class ClientAdapter {
         case "noAuth":
           return AuthTypes.NoAuth;
         case "oauth2": {
-          constructable.constructors.push(this.createTokenCredentialCtor(goClient, cred));
+          const ctor = this.createTokenCredentialCtor(goClient, cred);
+          // OAuth2 variants share a TokenCredential constructor; cloud options select the audience.
+          if (!constructable.constructors.some((existing) => existing.name === ctor.name)) {
+            constructable.constructors.push(ctor);
+          }
           return AuthTypes.WithAuth;
         }
         default:
@@ -220,6 +247,11 @@ export class ClientAdapter {
           go.newClientOptions(this.ta.getPkg(), this.ta.codeModel.type, clientName),
         );
       }
+      const cloudEndpoint =
+        this.ta.codeModel.type !== "azure-arm"
+          ? this.adaptServiceConfigurations(sdkClient, clientName, parent, constructable)
+          : undefined;
+
       for (const param of sdkClient.clientInitialization.parameters) {
         switch (param.kind) {
           case "credential":
@@ -257,6 +289,11 @@ export class ClientAdapter {
               // for ARM, the endpoint is handled via the azcore/arm.Client
               // so we don't need to adapt it.
               continue;
+            }
+
+            if (cloudEndpoint) {
+              goClient.parameters.push(cloudEndpoint.parameter);
+              break;
             }
 
             let endpointType: tcgc.SdkEndpointType;
@@ -310,7 +347,9 @@ export class ClientAdapter {
                 adaptedParam.docs.summary = templateArg.summary;
                 adaptedParam.docs.description = templateArg.doc;
                 adaptedParam.isApiVersion = templateArg.isApiVersionParam;
-                constructable.endpoint?.supplemental?.parameters.push(adaptedParam);
+                if (constructable.endpoint?.kind === "clientEndpoint") {
+                  constructable.endpoint.supplemental?.parameters.push(adaptedParam);
+                }
                 if (!go.isRequiredParameter(adaptedParam.style)) {
                   if (constructable.options.kind === "clientOptions") {
                     constructable.options.parameters.push(adaptedParam);
@@ -333,18 +372,35 @@ export class ClientAdapter {
             // these get propagated to sdkMethod.operation.parameters thus they
             // will be adapted in adaptMethodParameters()
 
-            // for path-based API version params, we need to emit the field on the client
-            // and handle it like a regular client parameter.
-            //
-            // for header/query API version params, we need to emit the correct values
-            // for the APIVersionOptions{} struct so the policy can work. in this case,
-            // no field should be emitted on the client.
+            // when the azcore API version policy is used, header/query API version
+            // params are emitted inline as literals and no field is emitted on the client.
+            // otherwise, the client hierarchy has an API version field. see
+            // getClientManagedAPIVersionParam() for when this is the case.
             continue;
         }
       }
 
+      // when the clients manage the API version, all clients in the hierarchy
+      // share a single API version field that's initialized by the constructor.
+      const clientManagedAPIVersion = this.getClientManagedAPIVersionParam(sdkClient);
+      if (clientManagedAPIVersion) {
+        this.clientManagedAPIVersions.add(goClient);
+        goClient.parameters.push(this.adaptAPIVersionParameter(goClient, clientManagedAPIVersion));
+      }
+
       if (constructable) {
         goClient.instance = constructable;
+        constructable.clientManagedAPIVersion = clientManagedAPIVersion !== undefined;
+        if (cloudEndpoint) {
+          constructable.endpoint = cloudEndpoint;
+        }
+
+        if (
+          this.ta.codeModel.type !== "azure-arm" &&
+          !sdkClient.clientInitialization.serviceConfigurations?.configurations.length
+        ) {
+          this.recordLegacyAudience(sdkClient, constructable);
+        }
 
         // if no authentication type was specified, or the noAuth scheme was
         // explicitly specified, then include the WithNoCredential constructor
@@ -354,9 +410,15 @@ export class ClientAdapter {
           );
         }
 
-        // propagate ctor params to all client ctors
+        // propagate ctor params to all client ctors, omitting any cloud-resolved endpoint field
+        const cloudEndpointField = cloudEndpoint?.parameter;
+        const cloudTemplateCtorParams =
+          cloudEndpoint?.parameters.filter((param) => go.isRequiredParameter(param.style)) ?? [];
         for (const constructor of goClient.instance.constructors) {
-          constructor.parameters.push(...goClient.parameters);
+          constructor.parameters.push(
+            ...cloudTemplateCtorParams,
+            ...goClient.parameters.filter((param) => param !== cloudEndpointField),
+          );
         }
       }
     } else if (parent) {
@@ -371,6 +433,13 @@ export class ClientAdapter {
       // client method params from being shared across clients
       // as not all client method params might be uniform.
       goClient.parameters = new Array<go.ClientParameter>(...parent.parameters);
+      if (
+        this.isClientManagedAPIVersion(parent) &&
+        collectAPIVersionParams(sdkClient).length === 0
+      ) {
+        // no operations in this client hierarchy use the API version
+        goClient.parameters = goClient.parameters.filter((p) => !go.isAPIVersionParameter(p));
+      }
     } else {
       throw new AdapterError(
         "InternalError",
@@ -405,6 +474,626 @@ export class ClientAdapter {
       this.ta.getPkg().clients.push(goClient);
     }
     return goClient;
+  }
+
+  /**
+   * adapts paired TCGC serviceConfigurations for cloud configuration and endpoint resolution.
+   * the configurations are registered in the module's cloud config when constructable is defined.
+   *
+   * @param sdkClient the client whose service configurations to adapt
+   * @param clientName the name of the Go client type
+   * @param parent the Go client's parent in a hierarchical client
+   * @param constructable the constructable for the Go client, if constructors are emitted
+   * @returns the cloud-resolved endpoint when the configurations supply the endpoint
+   */
+  private adaptServiceConfigurations(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    clientName: string,
+    parent: go.Client | undefined,
+    constructable?: go.Constructable,
+  ): go.CloudEndpoint | undefined {
+    const catalog = sdkClient.clientInitialization.serviceConfigurations;
+    if (!catalog || catalog.configurations.length === 0) {
+      return undefined;
+    }
+
+    const isCallerSuppliedEndpoint = (endpoint: tcgc.SdkEndpointType): boolean => {
+      if (endpoint.templateArguments.length === 0) {
+        return false;
+      }
+      const firstPlaceholder = `{${endpoint.templateArguments[0].serializedName}}`;
+      return (
+        endpoint.serverUrl === firstPlaceholder ||
+        endpoint.serverUrl.startsWith(`${firstPlaceholder}/`)
+      );
+    };
+
+    const defaultConfig = catalog.configurations[0];
+    const usesCloudEndpoint = !isCallerSuppliedEndpoint(defaultConfig.endpoint);
+
+    // verify that all configurations use a consistent endpoint mode
+    for (const config of catalog.configurations) {
+      if (!isCallerSuppliedEndpoint(config.endpoint) !== usesCloudEndpoint) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          "service configurations must consistently use either cloud endpoints or an explicit endpoint parameter",
+          sdkClient.__raw.type,
+        );
+      }
+    }
+
+    const areURIParamsEquivalent = (a: go.URIParameter, b: go.URIParameter): boolean => {
+      const sameDefault =
+        go.isClientSideDefault(a.style) && go.isClientSideDefault(b.style)
+          ? a.style.defaultValue === b.style.defaultValue
+          : a.style === b.style;
+      return (
+        a.name === b.name &&
+        a.uriPathSegment === b.uriPathSegment &&
+        a.isApiVersion === b.isApiVersion &&
+        a.type.kind === b.type.kind &&
+        go.getTypeDeclaration(a.type, this.ta.getPkg()) ===
+          go.getTypeDeclaration(b.type, this.ta.getPkg()) &&
+        sameDefault
+      );
+    };
+
+    if (!usesCloudEndpoint) {
+      const baseEndpoint = defaultConfig.endpoint;
+      for (const config of catalog.configurations.slice(1)) {
+        const candidate = config.endpoint;
+        if (
+          candidate.serverUrl !== baseEndpoint.serverUrl ||
+          candidate.templateArguments.length !== baseEndpoint.templateArguments.length
+        ) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            "caller-supplied endpoint service configurations must use an identical endpoint template and parameters across clouds",
+            sdkClient.__raw.type,
+          );
+        }
+        for (let i = 0; i < baseEndpoint.templateArguments.length; ++i) {
+          const baseParam = this.adaptURIParam(baseEndpoint.templateArguments[i], i === 0);
+          const candidateParam = this.adaptURIParam(candidate.templateArguments[i], i === 0);
+          if (!areURIParamsEquivalent(baseParam, candidateParam)) {
+            throw new AdapterError(
+              "UnsupportedTsp",
+              "caller-supplied endpoint service configurations must use an identical endpoint template and parameters across clouds",
+              sdkClient.__raw.type,
+            );
+          }
+        }
+      }
+    }
+
+    const dedupedConfigs = new Array<{
+      config: tcgc.SdkServiceConfiguration;
+      entry: go.ServiceConfiguration;
+    }>();
+    const seenTargets = new Map<
+      string,
+      { config: tcgc.SdkServiceConfiguration; entry: go.ServiceConfiguration }
+    >();
+    let sharedScopeSuffix: string | undefined;
+
+    for (const config of catalog.configurations) {
+      const oauth2Schemes = new Array<http.Oauth2Auth<http.OAuth2Flow[]>>();
+      for (const option of config.authentication.options) {
+        for (const scheme of option.schemes) {
+          if (scheme.type === "oauth2") {
+            oauth2Schemes.push(scheme);
+          }
+        }
+      }
+      if (oauth2Schemes.length === 0) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `service configuration "${config.name}" must define an OAuth2 authentication scheme`,
+          sdkClient.__raw.type,
+        );
+      }
+
+      let configAudience: string | undefined;
+      for (const scheme of oauth2Schemes) {
+        if (scheme.flows.length === 0) {
+          throw new AdapterError(
+            "InternalError",
+            `no flows defined for credential type ${scheme.type}`,
+            scheme.model,
+          );
+        } else if (scheme.flows[0].scopes.length === 0) {
+          throw new AdapterError(
+            "InternalError",
+            `no scopes defined for credential type ${scheme.type}`,
+            scheme.model,
+          );
+        } else if (scheme.flows[0].scopes.length > 1) {
+          throw new AdapterError(
+            "InternalError",
+            `too many scopes defined for credential type ${scheme.type}`,
+            scheme.model,
+          );
+        }
+        const rawScope = scheme.flows[0].scopes[0].value;
+        const lastSlash = rawScope.lastIndexOf("/");
+        const audience = lastSlash > 0 ? rawScope.substring(0, lastSlash) : "";
+        const scopeSuffix = lastSlash > 0 ? rawScope.substring(lastSlash) : "";
+        if (!audience || /^[a-z][a-z0-9+.-]*:\/$/i.test(audience) || scopeSuffix.length <= 1) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `OAuth2 scope "${rawScope}" must have the form "<audience>/<scope>"`,
+            scheme.model,
+          );
+        }
+        if (sharedScopeSuffix === undefined) {
+          sharedScopeSuffix = scopeSuffix;
+        } else if (sharedScopeSuffix !== scopeSuffix) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `service configurations must share a uniform OAuth2 scope suffix, got "${sharedScopeSuffix}" and "${scopeSuffix}"`,
+            scheme.model,
+          );
+        }
+        if (configAudience === undefined) {
+          configAudience = audience;
+        } else if (configAudience !== audience) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `service configuration "${config.name}" defines multiple conflicting OAuth2 audiences`,
+            scheme.model,
+          );
+        }
+      }
+
+      const target = this.resolveServiceConfigurationTarget(config.name);
+      const targetKey = getServiceConfigurationTargetKey(target);
+      const entry = new go.ServiceConfiguration(
+        config.name,
+        target,
+        configAudience!,
+        usesCloudEndpoint ? config.endpoint.serverUrl : undefined,
+      );
+      const existing = seenTargets.get(targetKey);
+      if (existing) {
+        const sameTemplateArgs =
+          !usesCloudEndpoint ||
+          (existing.config.endpoint.templateArguments.length ===
+            config.endpoint.templateArguments.length &&
+            existing.config.endpoint.templateArguments.every((baseArg, idx) =>
+              areURIParamsEquivalent(
+                this.adaptURIParam(baseArg, false),
+                this.adaptURIParam(config.endpoint.templateArguments[idx], false),
+              ),
+            ));
+        if (
+          existing.entry.audience !== entry.audience ||
+          existing.entry.endpoint !== entry.endpoint ||
+          !sameTemplateArgs
+        ) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `service configurations "${existing.entry.name}" and "${entry.name}" map to the same Go cloud target with conflicting values`,
+            sdkClient.__raw.type,
+          );
+        }
+      } else {
+        // bindings must reference the module-level configuration shared by all clients
+        const record = {
+          config,
+          entry: constructable ? this.registerServiceConfiguration(entry, sdkClient) : entry,
+        };
+        seenTargets.set(targetKey, record);
+        dedupedConfigs.push(record);
+      }
+    }
+
+    if (!usesCloudEndpoint) {
+      return undefined;
+    }
+
+    interface AdaptedTemplateArgOccurrence {
+      rawArg: tcgc.SdkPathParameter;
+      param: go.URIParameter;
+      baseType: go.URIParameterWireType;
+      style: go.CloudEndpointParameterBinding["style"];
+    }
+
+    const occurrencesByParam = new Map<string, Array<AdaptedTemplateArgOccurrence>>();
+    const perConfigOccurrences = new Array<{
+      entry: go.ServiceConfiguration;
+      occurrences: Array<AdaptedTemplateArgOccurrence>;
+    }>();
+
+    for (const { config, entry } of dedupedConfigs) {
+      const configOccurrences = new Array<AdaptedTemplateArgOccurrence>();
+      for (const templateArg of config.endpoint.templateArguments) {
+        const adapted = this.adaptURIParam(templateArg, false);
+        const unwrapped = go.unwrapPtr(adapted.type);
+        const occurrence: AdaptedTemplateArgOccurrence = {
+          rawArg: templateArg,
+          param: adapted,
+          baseType: unwrapped,
+          style: go.isRequiredParameter(adapted.style)
+            ? "required"
+            : go.isClientSideDefault(adapted.style)
+              ? adapted.style
+              : "optional",
+        };
+        configOccurrences.push(occurrence);
+        let group = occurrencesByParam.get(adapted.name);
+        if (!group) {
+          group = new Array<AdaptedTemplateArgOccurrence>();
+          occurrencesByParam.set(adapted.name, group);
+        }
+        group.push(occurrence);
+      }
+      perConfigOccurrences.push({ entry, occurrences: configOccurrences });
+    }
+
+    // identifiers declared by the generated constructor, the packages and package-level
+    // declarations it references, plus the client parameters that share its scope.
+    // template parameters and the endpoint field must not collide with any of these.
+    const reservedNames = new Set<string>([
+      "internal",
+      "options",
+      "c",
+      "ok",
+      "cl",
+      "err",
+      "client",
+      "credential",
+      "azcore",
+      "base64",
+      "cloud",
+      "errors",
+      "fmt",
+      "policy",
+      "reflect",
+      "runtime",
+      "strconv",
+      "strings",
+      "time",
+      "ServiceName",
+      "moduleName",
+      "moduleVersion",
+      clientName,
+      ...getPackageSymbols(this.ta.getPkg()),
+    ]);
+    if (constructable?.options.kind === "clientOptions") {
+      reservedNames.add(constructable.options.name);
+    }
+    // optional parameters become client options fields, which are named via ensureNameCase
+    const reservedFieldNames = new Set<string>(reservedClientOptionsFields);
+    const reserveClientParamName = (name: string): void => {
+      reservedNames.add(name);
+      reservedFieldNames.add(ensureNameCase(name));
+    };
+    const collectClientReservedNames = (
+      client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    ): void => {
+      reservedNames.add(ensureNameCase(client.name, true));
+      for (const initParam of client.clientInitialization.parameters) {
+        if (initParam.kind === "method") {
+          reserveClientParamName(initParam.name);
+          reserveClientParamName(
+            getEscapedReservedName(helpers.getEffectiveName(initParam, true), "Param"),
+          );
+        }
+      }
+      for (const sdkMethod of client.methods) {
+        // the endpoint field and the client's methods share the client type's selector namespace
+        reservedNames.add(this.getMethodName(sdkMethod));
+        for (const opParam of sdkMethod.operation.parameters) {
+          if (opParam.onClient) {
+            reserveClientParamName(opParam.name);
+            reserveClientParamName(
+              getEscapedReservedName(helpers.getEffectiveName(opParam, true), "Param"),
+            );
+          }
+        }
+        if (sdkMethod.operation.bodyParam?.onClient) {
+          reserveClientParamName(sdkMethod.operation.bodyParam.name);
+          reserveClientParamName(
+            getEscapedReservedName(
+              helpers.getEffectiveName(sdkMethod.operation.bodyParam, true),
+              "Param",
+            ),
+          );
+        }
+      }
+      for (const child of client.children ?? []) {
+        collectClientReservedNames(child);
+      }
+    };
+    collectClientReservedNames(sdkClient);
+
+    // a client that's both individually constructable and created by its parent's accessor gets
+    // its endpoint field copied by name, so it must reuse the nearest cloud-resolved ancestor's
+    // field. the ancestor's name is collision-free here as it was allocated against this subtree.
+    let inheritedEndpointField: go.URIParameter | undefined;
+    for (let ancestor = parent; ancestor; ancestor = ancestor.parent) {
+      if (
+        ancestor.instance?.kind === "constructable" &&
+        ancestor.instance.endpoint?.kind === "cloudEndpoint"
+      ) {
+        inheritedEndpointField = ancestor.instance.endpoint.parameter;
+        reservedNames.add(inheritedEndpointField.name);
+        break;
+      }
+    }
+
+    const templateParams = new Array<go.URIParameter>();
+    const mergedParamByName = new Map<string, go.URIParameter>();
+    for (const [paramName, occurrences] of occurrencesByParam) {
+      const first = occurrences[0];
+      const firstTypeDecl = go.getTypeDeclaration(first.baseType, this.ta.getPkg());
+      for (const occ of occurrences.slice(1)) {
+        if (
+          occ.baseType.kind !== first.baseType.kind ||
+          go.getTypeDeclaration(occ.baseType, this.ta.getPkg()) !== firstTypeDecl ||
+          occ.param.isApiVersion !== first.param.isApiVersion
+        ) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `cloud endpoint parameter "${paramName}" has conflicting definitions across service configurations`,
+            occ.rawArg.__raw?.node ?? sdkClient.__raw.type,
+          );
+        }
+      }
+
+      const presentInAllConfigs = occurrences.length === dedupedConfigs.length;
+      const firstStyle = first.style;
+      let mergedStyle: go.ParameterStyle;
+      let mergedType: go.URIParameterType;
+      if (presentInAllConfigs && occurrences.every((occ) => occ.style === "required")) {
+        mergedStyle = "required";
+        mergedType = first.baseType;
+      } else if (
+        presentInAllConfigs &&
+        go.isClientSideDefault(firstStyle) &&
+        occurrences.every((occ) => areBindingStylesEqual(occ.style, firstStyle))
+      ) {
+        mergedStyle = firstStyle;
+        mergedType = first.baseType;
+      } else {
+        mergedStyle = "optional";
+        mergedType = first.param.isApiVersion ? first.baseType : this.ta.getPtrType(first.baseType);
+      }
+
+      // the Go identifier can differ from the TCGC name; the placeholder is preserved in uriPathSegment.
+      // the API version is intentionally read from azcore.ClientOptions.APIVersion, so it's exempt from field checks.
+      const isOptionsField = !go.isRequiredParameter(mergedStyle) && !first.param.isApiVersion;
+      const isReserved = (name: string): boolean =>
+        reservedNames.has(name) || (isOptionsField && reservedFieldNames.has(ensureNameCase(name)));
+      let goName = getEscapedReservedName(helpers.getEffectiveName(first.rawArg, true), "Param");
+      if (isReserved(goName)) {
+        const baseName = goName;
+        goName = `${baseName}Param`;
+        let suffix = 1;
+        while (isReserved(goName)) {
+          goName = `${baseName}Param${suffix}`;
+          ++suffix;
+        }
+      }
+      reservedNames.add(goName);
+      if (isOptionsField) {
+        reservedFieldNames.add(ensureNameCase(goName));
+      }
+
+      const mergedParam = new go.URIParameter(
+        goName,
+        first.param.uriPathSegment,
+        mergedType,
+        mergedStyle,
+        "client",
+      );
+      mergedParam.docs.summary = occurrences.find((occ) => occ.rawArg.summary)?.rawArg.summary;
+      mergedParam.docs.description = occurrences.find((occ) => occ.rawArg.doc)?.rawArg.doc;
+      mergedParam.isApiVersion = first.param.isApiVersion;
+      templateParams.push(mergedParam);
+      mergedParamByName.set(paramName, mergedParam);
+
+      if (constructable && !go.isRequiredParameter(mergedParam.style)) {
+        if (constructable.options.kind === "clientOptions") {
+          constructable.options.parameters.push(mergedParam);
+        } else {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            "optional client parameters for ARM is not supported",
+            first.rawArg.__raw?.node,
+          );
+        }
+      }
+    }
+
+    // per-configuration bindings are only needed when a placeholder's segment or style varies by cloud
+    const hasUniformBindings = perConfigOccurrences.every(
+      ({ occurrences }) =>
+        occurrences.length === templateParams.length &&
+        occurrences.every((occ) => {
+          const merged = mergedParamByName.get(occ.param.name)!;
+          return (
+            occ.param.uriPathSegment === merged.uriPathSegment &&
+            areBindingStylesEqual(occ.style, merged.style)
+          );
+        }),
+    );
+    let bindings: Array<go.CloudEndpointBindings> | undefined;
+    if (!hasUniformBindings) {
+      bindings = new Array<go.CloudEndpointBindings>();
+      for (const { entry, occurrences } of perConfigOccurrences) {
+        const configBindings: go.CloudEndpointBindings = {
+          configuration: entry,
+          parameters: occurrences.map((occ) => ({
+            parameter: mergedParamByName.get(occ.param.name)!,
+            uriPathSegment: occ.param.uriPathSegment,
+            style: occ.style,
+          })),
+        };
+        // the constructor selects bindings by matching c.Endpoint and c.Audience, so
+        // configurations that share both must also share their bindings.
+        const sameSelector = bindings.find(
+          (other) =>
+            other.configuration.endpoint === entry.endpoint &&
+            other.configuration.audience === entry.audience,
+        );
+        if (!sameSelector) {
+          bindings.push(configBindings);
+        } else if (!areCloudEndpointBindingsEqual(sameSelector, configBindings)) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `service configurations "${sameSelector.configuration.name}" and "${entry.name}" share endpoint "${entry.endpoint}" and audience "${entry.audience}" but bind its placeholders differently`,
+            sdkClient.__raw.type,
+          );
+        }
+      }
+    }
+
+    let endpointFieldParam = inheritedEndpointField;
+    if (!endpointFieldParam) {
+      let endpointFieldName = "endpoint";
+      if (reservedNames.has(endpointFieldName)) {
+        endpointFieldName = "hostEndpoint";
+        let suffix = 1;
+        while (reservedNames.has(endpointFieldName)) {
+          endpointFieldName = `hostEndpoint${suffix}`;
+          ++suffix;
+        }
+      }
+      endpointFieldParam = new go.URIParameter(
+        endpointFieldName,
+        endpointFieldName,
+        this.ta.getStringType(),
+        "required",
+        "client",
+      );
+    }
+
+    return new go.CloudEndpoint(endpointFieldParam, templateParams, bindings);
+  }
+
+  /**
+   * registers a client's service configuration in the module-level cloud config.
+   * clients that target the same cloud must agree on its audience and endpoint.
+   *
+   * @returns the module-level configuration shared by all clients targeting the same cloud
+   */
+  private registerServiceConfiguration(
+    entry: go.ServiceConfiguration,
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): go.ServiceConfiguration {
+    const targetKey = getServiceConfigurationTargetKey(entry.target);
+    const existing = this.cloudConfigurations.get(targetKey)?.configuration;
+    if (!existing) {
+      this.cloudConfigurations.set(targetKey, { configuration: entry, sdkClient });
+      return entry;
+    }
+    if (existing.audience !== entry.audience || existing.endpoint !== entry.endpoint) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `client ${sdkClient.name} defines service configuration "${entry.name}" which conflicts with the "${existing.name}" service configuration of another client targeting the same cloud`,
+        sdkClient.__raw.type,
+      );
+    }
+    return existing;
+  }
+
+  /**
+   * records the token credential audience of a constructable client that
+   * doesn't use service configurations so it can be registered for cloud.AzurePublic.
+   */
+  private recordLegacyAudience(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    constructable: go.Constructable,
+  ): void {
+    for (const constructor of constructable.constructors) {
+      for (const param of constructor.parameters) {
+        if (param.kind === "credentialParam" && param.type.kind === "tokenCredential") {
+          // we assume a single scope. this is enforced in createTokenCredentialCtor
+          const scope = param.type.scopes[0];
+          this.legacyAudiences.push({
+            audience: scope.substring(0, scope.lastIndexOf("/")),
+            sdkClient,
+          });
+          return;
+        }
+      }
+    }
+  }
+
+  /** builds the module-level cloud config from all registered service configurations and legacy audiences */
+  private adaptCloudConfig(): void {
+    const root = this.ta.codeModel.root;
+    if (root.kind !== "module") {
+      return;
+    }
+
+    const configurations = [...this.cloudConfigurations.values()].map(
+      ({ configuration }) => configuration,
+    );
+    let publicConfig = this.cloudConfigurations.get(
+      getServiceConfigurationTargetKey({ kind: "wellKnown", cloudName: "AzurePublic" }),
+    )?.configuration;
+    let publicSource = publicConfig ? `the "${publicConfig.name}" service configuration` : "";
+    for (const legacy of this.legacyAudiences) {
+      if (!publicConfig) {
+        publicConfig = new go.ServiceConfiguration(
+          "public",
+          { kind: "wellKnown", cloudName: "AzurePublic" },
+          legacy.audience,
+        );
+        publicSource = `client ${legacy.sdkClient.name}`;
+        configurations.push(publicConfig);
+      } else if (legacy.audience !== publicConfig.audience) {
+        // all clients read the same cloud.AzurePublic entry so the audiences must agree
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `client ${legacy.sdkClient.name} uses OAuth2 audience "${legacy.audience}" which conflicts with audience "${publicConfig.audience}" of ${publicSource}`,
+          legacy.sdkClient.__raw.type,
+        );
+      }
+    }
+
+    if (configurations.length === 0) {
+      return;
+    }
+
+    // custom cloud variables share the package namespace with all other generated declarations
+    const packageSymbols = getPackageSymbols(root);
+    for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
+      if (
+        configuration.target.kind === "custom" &&
+        packageSymbols.has(configuration.target.exportedVarName)
+      ) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `the Go variable ${configuration.target.exportedVarName} for service configuration "${configuration.name}" collides with another declaration in the package; rename the conflicting declaration for Go with @clientName`,
+          sdkClient.__raw.type,
+        );
+      }
+    }
+
+    let serviceName = root.identity;
+    const azureSdkPrefix = "github.com/Azure/azure-sdk-for-go/sdk/";
+    if (serviceName.startsWith(azureSdkPrefix)) {
+      serviceName = serviceName.substring(azureSdkPrefix.length);
+    }
+    root.cloudConfig = new go.CloudConfig(serviceName, configurations);
+  }
+
+  private resolveServiceConfigurationTarget(name: string): go.ServiceConfigurationTarget {
+    switch (name.toLowerCase()) {
+      case "public":
+        return { kind: "wellKnown", cloudName: "AzurePublic" };
+      // cspell:ignore usgovernment
+      case "government":
+      case "usgovernment":
+        return { kind: "wellKnown", cloudName: "AzureGovernment" };
+      case "china":
+        return { kind: "wellKnown", cloudName: "AzureChina" };
+      default:
+        return { kind: "custom", exportedVarName: `Cloud${ensureNameCase(name)}` };
+    }
   }
 
   /**
@@ -496,6 +1185,7 @@ export class ClientAdapter {
    * @returns the adapted URI parameter
    */
   private adaptURIParam(sdkParam: tcgc.SdkPathParameter, forceRequired: boolean): go.URIParameter {
+    rejectExternalType(sdkParam.type, `endpoint parameter ${sdkParam.name}`, sdkParam.__raw?.node);
     const paramType = sdkParam.isApiVersionParam
       ? this.ta.getStringType()
       : this.ta.getWireType(sdkParam.type, true, false);
@@ -512,7 +1202,9 @@ export class ClientAdapter {
       const uriParam = new go.URIParameter(
         sdkParam.name,
         sdkParam.serializedName,
-        sdkParam.optional ? this.ta.getPtrType(paramType) : paramType,
+        sdkParam.optional && !forceRequired && !go.isClientSideDefault(style)
+          ? this.ta.getPtrType(paramType)
+          : paramType,
         style,
         "client",
       );
@@ -570,12 +1262,22 @@ export class ClientAdapter {
         goMethod.finalStateVia = <go.FinalStateVia>lroOptions["finalState"];
       }
       if (sdkMethod.lroMetadata.finalResponse?.resultSegments) {
-        // 'resultSegments' is designed for future extensibility, currently only has one segment
-        goMethod.operationLocationResultPath = sdkMethod.lroMetadata.finalResponse.resultSegments
-          .map((segment) => {
-            return segment.serializationOptions.json?.name;
-          })
-          .join(".");
+        const resultPath = sdkMethod.lroMetadata.finalResponse.resultSegments.map((segment) => {
+          return segment.serializationOptions.json?.name ?? segment.name;
+        });
+        const finalStep = sdkMethod.lroMetadata.finalStep;
+        // azcore's OperationLocationResultPath does not apply when the LRO fetches a separate final response
+        const usesFinalResponse =
+          finalStep?.kind === "finalOperationLink" ||
+          finalStep?.kind === "finalOperationReference" ||
+          sdkMethod.lroMetadata.finalStateVia === "original-uri" ||
+          sdkMethod.lroMetadata.finalStateVia === "location";
+        if (usesFinalResponse) {
+          goMethod.finalResponseResultPath = resultPath;
+        } else {
+          // 'resultSegments' is designed for future extensibility, currently only has one segment
+          goMethod.operationLocationResultPath = resultPath.join(".");
+        }
       }
     };
 
@@ -1218,9 +1920,16 @@ export class ClientAdapter {
             adaptedPropertyParam.docs.summary = property.summary;
             adaptedPropertyParam.docs.description = property.doc;
 
+            if (go.isRuntimeValue(adaptedPropertyParam.style)) {
+              // there's no formal parameter so it doesn't belong to the group.
+              // if the group contains only such params then it evaporates.
+              addParameterToMethod(adaptedPropertyParam, propertyOpParam);
+              continue;
+            }
+
             if (
               adaptedPropertyParam.style === "required" ||
-              adaptedPropertyParam.style === "literal"
+              go.isLiteralParameter(adaptedPropertyParam.style)
             ) {
               // Required params stay in the named parameter group
               // Create the param group if it doesn't exist yet
@@ -1298,7 +2007,7 @@ export class ClientAdapter {
 
       addParameterToMethod(adaptedParam, opParam);
 
-      if (adaptedParam.style !== "required" && adaptedParam.style !== "literal") {
+      if (adaptedParam.style !== "required" && !go.isLiteralParameter(adaptedParam.style)) {
         // add optional method param to the options param group
         if (!optionalGroup) {
           throw new AdapterError(
@@ -1423,74 +2132,14 @@ export class ClientAdapter {
       | tcgc.SdkQueryParameter,
   ): go.MethodParameter {
     if (opParam.isApiVersionParam) {
-      // we emit the api version param inline as a literal, never as a param.
-      // the ClientOptions.APIVersion setting is used to change the version.
-      let paramType: go.Literal | go.String;
-      let paramStyle: go.ParameterStyle;
-      if (opParam.clientDefaultValue) {
-        const client = method.receiver.type;
-        // check if we already have a ConstantDef for this API version.
-        let versionConst = client.apiVersions.find(
-          (e) => e.literal.literal === opParam.clientDefaultValue,
+      if (opParam.kind !== "header" && opParam.kind !== "path" && opParam.kind !== "query") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unsupported API version param kind ${opParam.kind}`,
+          opParam.__raw?.node,
         );
-        if (!versionConst) {
-          const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
-          versionConst = new go.ConstantDef(
-            `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
-            literalValue,
-          );
-          client.apiVersions.push(versionConst);
-        }
-        paramType = new go.Literal(versionConst, versionConst.name);
-        paramStyle = "literal";
-      } else {
-        paramType = this.ta.getStringType();
-        paramStyle = opParam.optional ? "optional" : "required";
       }
-
-      const paramLoc = opParam.onClient ? "client" : "method";
-      let apiVersionParam:
-        go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
-      switch (opParam.kind) {
-        case "header":
-          apiVersionParam = new go.HeaderScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        case "path":
-          apiVersionParam = new go.PathScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramType.kind === "literal" ? new go.ClientSideDefault(paramType) : paramStyle,
-            paramLoc,
-            "simple",
-          );
-          break;
-        case "query":
-          apiVersionParam = new go.QueryScalarParameter(
-            "apiVersion",
-            opParam.serializedName,
-            true,
-            paramType,
-            paramStyle,
-            paramLoc,
-          );
-          break;
-        default:
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `unsupported API version param kind ${opParam.kind}`,
-            opParam.__raw?.node,
-          );
-      }
-      apiVersionParam.isApiVersion = true;
-      return apiVersionParam;
+      return this.adaptAPIVersionParameter(method.receiver.type, opParam);
     }
 
     let location: go.ParameterLocation = "method";
@@ -1534,9 +2183,21 @@ export class ClientAdapter {
     }
 
     const methodParam = opParam.correspondingMethodParams[0];
+    if (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query") {
+      rejectExternalType(
+        methodParam.type,
+        `${opParam.kind} parameter ${methodParam.name}`,
+        opParam.__raw?.node,
+      );
+    }
 
     let paramStyle = this.adaptParameterStyle(methodParam);
-    if (opParam.kind === "body") {
+    if (opParam.kind === "header") {
+      const runtimeValue = getRuntimeHeaderValue(opParam);
+      if (runtimeValue) {
+        paramStyle = new go.RuntimeValue(runtimeValue);
+      }
+    } else if (opParam.kind === "body") {
       const contentType = this.adaptContentType(opParam.defaultContentType);
       // only force modeled body params to be required (binary payloads can be optional)
       if (
@@ -1553,7 +2214,7 @@ export class ClientAdapter {
       method.kind === "sseMethod" ? ["streaming"] : undefined,
     );
     // required and literal params are always passed by value
-    const byVal = go.isRequiredParameter(paramStyle) || paramStyle === "literal";
+    const byVal = go.isRequiredParameter(paramStyle) || go.isLiteralParameter(paramStyle);
 
     let adaptedParam: go.MethodParameter;
     switch (opParam.kind) {
@@ -1782,6 +2443,134 @@ export class ClientAdapter {
   }
 
   /**
+   * adapts an API version parameter. the ClientOptions.APIVersion setting is used to change the version.
+   * when the azcore API version policy is used, the API version is emitted inline as a literal.
+   * otherwise, it's a client field that's initialized by the constructor.
+   *
+   * @param client the client to which the parameter belongs
+   * @param opParam the API version parameter to adapt
+   * @returns the adapted Go API version parameter
+   */
+  private adaptAPIVersionParameter(
+    client: go.Client,
+    opParam: tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter,
+  ): go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter {
+    let versionConst: go.ConstantDef | undefined;
+    if (opParam.clientDefaultValue) {
+      // check if we already have a ConstantDef for this API version.
+      versionConst = client.apiVersions.find(
+        (e) => e.literal.literal === opParam.clientDefaultValue,
+      );
+      if (!versionConst) {
+        const literalValue = new go.Literal(this.ta.getStringType(), opParam.clientDefaultValue);
+        versionConst = new go.ConstantDef(
+          `version${ensureNameCase(<string>opParam.clientDefaultValue)}`,
+          literalValue,
+        );
+        client.apiVersions.push(versionConst);
+      }
+    }
+
+    let paramType: go.Literal | go.String;
+    let paramStyle: go.ParameterStyle;
+    if (opParam.onClient && this.isClientManagedAPIVersion(client)) {
+      paramType = this.ta.getStringType();
+      paramStyle = versionConst
+        ? new go.ClientSideDefault(new go.Literal(versionConst, versionConst.name))
+        : opParam.optional
+          ? "optional"
+          : "required";
+    } else if (versionConst) {
+      paramType = new go.Literal(versionConst, versionConst.name);
+      paramStyle = opParam.kind === "path" ? new go.ClientSideDefault(paramType) : "literal";
+    } else {
+      paramType = this.ta.getStringType();
+      paramStyle = opParam.optional ? "optional" : "required";
+    }
+
+    const paramLoc = opParam.onClient ? "client" : "method";
+    let apiVersionParam:
+      go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
+    switch (opParam.kind) {
+      case "header":
+        apiVersionParam = new go.HeaderScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+      case "path":
+        apiVersionParam = new go.PathScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+          "simple",
+        );
+        break;
+      case "query":
+        apiVersionParam = new go.QueryScalarParameter(
+          "apiVersion",
+          opParam.serializedName,
+          true,
+          paramType,
+          paramStyle,
+          paramLoc,
+        );
+        break;
+    }
+    apiVersionParam.isApiVersion = true;
+    return apiVersionParam;
+  }
+
+  /**
+   * returns true if the client, or any of its parents, sets the API version on each request
+   *
+   * @param client the client to inspect
+   * @returns true if the API version is managed by the client hierarchy
+   */
+  private isClientManagedAPIVersion(client: go.Client): boolean {
+    for (let cur: go.Client | undefined = client; cur; cur = cur.parent) {
+      if (this.clientManagedAPIVersions.has(cur)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * determines if the clients in the hierarchy must set the API version on each request
+   * instead of using the azcore API version policy. this is the case when the API version
+   * is in the path, or when the API versions span multiple query/header params.
+   *
+   * @param sdkClient the instantiable client whose hierarchy to inspect
+   * @returns the first API version param in the hierarchy, or undefined if the policy can be used
+   */
+  private getClientManagedAPIVersionParam(
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+  ): tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter | undefined {
+    if (this.ta.codeModel.type === "azure-arm") {
+      // ARM clients always use the policy as arm.NewClient doesn't expose its configuration
+      return undefined;
+    }
+
+    const apiVersionParams = collectAPIVersionParams(sdkClient);
+    const locations = new Set(apiVersionParams.map((p) => `${p.kind}-${p.serializedName}`));
+    // the policy can only set the API version in a single query/header param.
+    // NOTE: operations without an API version intentionally don't disable the policy.
+    // the policy applies a ClientOptions.APIVersion override to all requests, including
+    // next link pages, so disabling it would stop overriding the API version on those.
+    if (apiVersionParams.some((p) => p.kind === "path") || locations.size > 1) {
+      return apiVersionParams[0];
+    }
+    return undefined;
+  }
+
+  /**
    * adapts a multipart form body parameter from its tcgc representation.
    * for generated wrapper types (isGeneratedName), unwraps to the inner property.
    * for file parts with a fixed content type (e.g. HttpPart<File<"image/png">>),
@@ -1927,6 +2716,12 @@ export class ClientAdapter {
             continue;
           }
 
+          rejectExternalType(
+            httpHeader.type,
+            `response header ${httpHeader.serializedName}`,
+            httpHeader.__raw?.node,
+          );
+
           const type = this.ta.getWireType(httpHeader.type, httpHeader.type.kind !== "dict", false);
           let headerResp: go.HeaderScalarResponse | go.HeaderMapResponse;
           if (type.kind === "map") {
@@ -2032,10 +2827,15 @@ export class ClientAdapter {
       };
     }
 
-    if (sdkResponseType.kind === "nullable") {
-      // unwrap the nullable type, this will only happen for operations with two responses and one of them does not have a body
+    if (sdkResponseType.kind === "nullable" && !sdkResponseType.external) {
+      // unwrap the nullable type, this will only happen for operations whose response body is T | null.
+      // a nullable with an external alternate type is handled as an external type below.
       sdkResponseType = sdkResponseType.type;
     }
+
+    // the response body is optional when some success responses have no body (e.g. a 200 with a body or a 204 without one).
+    // this is only meaningful for models as all other response types are already nil-able in the response envelope.
+    const isOptionalBody = sdkMethod.kind === "basic" && sdkMethod.response.optional === true;
 
     // for paged methods, tcgc models the method response type as an Array<T>.
     // however, we want the synthesized paged response envelope as that's what Go returns.
@@ -2076,7 +2876,7 @@ export class ClientAdapter {
     ) {
       // bytes type with bytes encoding, or a TypeSpec.Http.File type, indicates a streaming binary response
       contentType = "binary";
-    } else if (sdkResponseType.kind === "union") {
+    } else if (sdkResponseType.kind === "union" && !sdkResponseType.external) {
       // this is a multi-response operation, we assume the content-type to be JSON
       contentType = "JSON";
     } else {
@@ -2111,6 +2911,27 @@ export class ClientAdapter {
         respEnv: respEnv,
         respHeaders: pageableRespHeadersMap,
       };
+    } else if (sdkResponseType.external) {
+      if (contentType !== "JSON" && contentType !== "XML") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `unexpected content type ${contentType} for external type ${sdkResponseType.external.identity}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      // external types are returned in a named field as embedding them would
+      // promote their methods (e.g. MarshalJSON) onto the response envelope.
+      const externalType = this.ta.getExternalType(
+        sdkResponseType.external,
+        sdkResponseType.__raw?.node,
+      );
+      respEnv.result = new go.MonomorphicResult(
+        externalType.name,
+        contentType,
+        this.ta.getPtrType(externalType),
+      );
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "model") {
       let modelType: go.Model | go.PolymorphicModel | undefined;
       const modelName = helpers.getEffectiveName(sdkResponseType).toUpperCase();
@@ -2145,8 +2966,29 @@ export class ClientAdapter {
             `unexpected content type ${contentType} for model ${modelType.name}`,
           );
         }
-        respEnv.result = new go.ModelResult(modelType, contentType);
+        if (isOptionalBody) {
+          // use a named pointer field so callers can distinguish the absence of a body
+          respEnv.result = new go.MonomorphicResult(
+            modelType.name,
+            contentType,
+            this.ta.getPtrType(modelType),
+          );
+        } else {
+          respEnv.result = new go.ModelResult(modelType, contentType);
+        }
       }
+      respEnv.result.docs.summary = sdkResponseType.summary;
+      respEnv.result.docs.description = sdkResponseType.doc;
+    } else if (sdkResponseType.kind === "union" && sdkResponseType.discriminatedOptions) {
+      const type = this.ta.getWireType(sdkResponseType, false, true);
+      if (type.kind !== "interface") {
+        throw new AdapterError(
+          "InternalError",
+          `expected interface for discriminated union ${sdkResponseType.name}`,
+          sdkResponseType.__raw?.node,
+        );
+      }
+      respEnv.result = new go.PolymorphicResult(type);
       respEnv.result.docs.summary = sdkResponseType.summary;
       respEnv.result.docs.description = sdkResponseType.doc;
     } else if (sdkResponseType.kind === "union") {
@@ -2257,6 +3099,7 @@ export class ClientAdapter {
         return "ByteArray";
       case "enum":
       case "model":
+      case "union":
         return helpers.getEffectiveName(type);
       case "utcDateTime":
       case "offsetDateTime":
@@ -2294,7 +3137,7 @@ export class ClientAdapter {
     const structType = new go.Struct(this.ta.getPkg(), paramGroup.groupName);
     structType.docs = paramGroup.docs;
     for (const param of paramGroup.params) {
-      if (param.style === "literal") {
+      if (go.isLiteralParameter(param.style)) {
         continue;
       }
       const field = new go.StructField(param.name, param.type);
@@ -2341,6 +3184,7 @@ export class ClientAdapter {
         );
       }
       const type = this.adaptPathQueryType(prop.type);
+      rejectExternalType(prop.type, `query parameter field ${prop.name}`, prop.__raw?.node);
       const style = this.adaptParameterStyle(required ? prop : { ...prop, optional: true });
       const byVal = go.isRequiredParameter(style) || go.isLiteralParameter(style);
       const fieldName = helpers.getEffectiveName(prop);
@@ -2615,6 +3459,23 @@ export class ClientAdapter {
           }
           method.examples.push(goExample);
         } catch (error) {
+          if (error instanceof ExternalTypeExampleError) {
+            // the emitter doesn't know how to construct values of external types
+            const omitted = new go.MethodExample(
+              example.name,
+              { summary: example.doc },
+              example.filePath,
+            );
+            omitted.omittedReason = `it contains a value for external type ${error.identity}`;
+            method.examples.push(omitted);
+            this.ta.ctx.program.reportDiagnostic({
+              code: "UnsupportedExample",
+              severity: "warning",
+              message: `example '${example.name}' for method ${this.getFullyQualifiedMethodName(method)} was omitted as ${omitted.omittedReason} (example file: '${example.filePath}')`,
+              target: sdkMethod.__raw?.node ?? NoTarget,
+            });
+            continue;
+          }
           // Only added try-catch block to output error message and example file path
           if (error instanceof AdapterError) {
             throw new AdapterError(
@@ -2629,85 +3490,146 @@ export class ClientAdapter {
   }
 
   private adaptExampleType(
-    exampleType: tcgc.SdkExampleValue,
+    exampleType: tcgc.SdkExampleValue | RawExampleValue,
     goType: go.WireType,
   ): Exclude<go.ExampleType, go.TokenCredentialExample> {
     goType = go.unwrapPtr(goType);
-    switch (exampleType.kind) {
-      case "string":
-        switch (goType.kind) {
-          case "constant":
-          case "encodedBytes":
-          case "etag":
-          case "literal":
-          case "readSeekCloser":
-          case "scalar":
-          case "string":
-          case "time":
-            return new go.StringExample(exampleType.value, goType);
-        }
-        break;
-      case "number":
-        switch (goType.kind) {
-          case "constant":
-          case "literal":
-          case "scalar":
-          case "time":
-            return new go.NumberExample(exampleType.value, goType);
-        }
-        break;
-      case "boolean":
-        switch (goType.kind) {
-          case "constant":
-          case "literal":
-          case "scalar":
-            return new go.BooleanExample(exampleType.value, goType);
-        }
-        break;
-      case "null":
-        return new go.NullExample(goType);
-      case "unknown":
-        if (goType.kind === "any") {
-          return new go.AnyExample(exampleType.value);
-        }
-        break;
-      case "array":
-        if (goType.kind === "slice") {
-          const ret = new go.ArrayExample(goType);
-          for (const v of exampleType.value) {
-            ret.value.push(this.adaptExampleType(v, goType.itemType));
-          }
-          return ret;
-        }
-        break;
-      case "dict":
-        if (goType.kind === "map") {
-          const ret = new go.DictionaryExample(goType);
-          for (const [k, v] of Object.entries(exampleType.value)) {
-            ret.value[k] = this.adaptExampleType(v, goType.itemType);
-          }
-          return ret;
-        }
-        break;
-      case "union":
+    if (goType.kind === "externalType") {
+      throw new ExternalTypeExampleError(`${goType.importPath}.${goType.name}`);
+    }
+    if (exampleType.kind === "union") {
+      if (!exampleType.type.discriminatedOptions || goType.kind !== "interface") {
         throw new AdapterError("UnsupportedTsp", "unsupported example type kind union");
-      case "model":
+      }
+      // TCGC leaves union examples as raw JSON rather than recursively typed values.
+      exampleType = { kind: "raw", value: exampleType.value };
+    }
+    let value = exampleType.value;
+    if (exampleType.kind === "raw" && typeof value === "string") {
+      const scalar = goType.kind === "literal" ? goType.type : goType;
+      if (scalar.kind === "scalar" || scalar.kind === "constant") {
+        if (scalar.type === "bool") {
+          const boolean = value.trim().toLowerCase();
+          if (boolean !== "true" && boolean !== "false") {
+            throw new AdapterError("UnsupportedTsp", `cannot map example value '${value}' to bool`);
+          }
+          value = boolean === "true";
+        } else if (scalar.type !== "string" && scalar.type !== "byte") {
+          const number = Number(value);
+          if (value.trim() === "" || !Number.isFinite(number)) {
+            throw new AdapterError(
+              "UnsupportedTsp",
+              `cannot map example value '${value}' to ${scalar.type}`,
+            );
+          }
+          value = number;
+        }
+      }
+    }
+    if (exampleType.kind === "null" || (exampleType.kind === "raw" && value === null)) {
+      return new go.NullExample(goType);
+    }
+    switch (goType.kind) {
+      case "any":
+        if (exampleType.kind === "unknown" || exampleType.kind === "raw") {
+          return new go.AnyExample(value);
+        }
+        break;
+      case "constant":
+      case "encodedBytes":
+      case "etag":
+      case "literal":
+      case "readSeekCloser":
+      case "scalar":
+      case "string":
+      case "time":
         if (
-          goType.kind === "interface" ||
-          goType.kind === "model" ||
-          goType.kind === "polymorphicModel"
+          (exampleType.kind === "string" || exampleType.kind === "raw") &&
+          typeof value === "string"
         ) {
+          return new go.StringExample(value, goType);
+        }
+        if (
+          (exampleType.kind === "number" || exampleType.kind === "raw") &&
+          typeof value === "number" &&
+          (goType.kind === "constant" ||
+            goType.kind === "literal" ||
+            goType.kind === "scalar" ||
+            goType.kind === "time")
+        ) {
+          return new go.NumberExample(value, goType);
+        }
+        if (
+          (exampleType.kind === "boolean" || exampleType.kind === "raw") &&
+          typeof value === "boolean" &&
+          (goType.kind === "constant" || goType.kind === "literal" || goType.kind === "scalar")
+        ) {
+          return new go.BooleanExample(value, goType);
+        }
+        break;
+      case "slice":
+        if ((exampleType.kind === "array" || exampleType.kind === "raw") && Array.isArray(value)) {
+          const items =
+            exampleType.kind === "array"
+              ? exampleType.value
+              : value.map((value: unknown): RawExampleValue => ({ kind: "raw", value }));
+          const ret = new go.ArrayExample(goType);
+          for (const item of items) {
+            ret.value.push(this.adaptExampleType(item, goType.itemType));
+          }
+          return ret;
+        }
+        break;
+      case "map":
+      case "interface":
+      case "model":
+      case "polymorphicModel":
+        if (
+          (exampleType.kind === "raw" ||
+            (exampleType.kind === "dict" && goType.kind === "map") ||
+            (exampleType.kind === "model" && goType.kind !== "map")) &&
+          typeof value === "object" &&
+          value !== null &&
+          !Array.isArray(value)
+        ) {
+          const entries =
+            exampleType.kind === "raw"
+              ? Object.entries(value).map(([key, value]): [string, RawExampleValue] => [
+                  key,
+                  { kind: "raw", value },
+                ])
+              : Object.entries(exampleType.value);
+          if (goType.kind === "map") {
+            const ret = new go.DictionaryExample(goType);
+            for (const [key, item] of entries) {
+              ret.value[key] = this.adaptExampleType(item, goType.itemType);
+            }
+            return ret;
+          }
           let concreteType: go.Model | go.PolymorphicModel | undefined;
           if (goType.kind === "interface") {
-            concreteType = goType.possibleTypes.find(
-              (t) =>
-                t.discriminatorValue?.literal === exampleType.type.discriminatorValue ||
-                (<go.ConstantValue>t.discriminatorValue?.literal).value ===
-                  exampleType.type.discriminatorValue,
-            );
+            const tag =
+              exampleType.kind === "model"
+                ? exampleType.type.discriminatorValue
+                : entries.find(([key]) => key === goType.discriminatorField)?.[1].value;
+            concreteType = goType.possibleTypes.find((t) => {
+              const literal = t.discriminatorValue;
+              return (
+                literal &&
+                (literal.type.kind === "constant"
+                  ? (<go.ConstantValue>literal.literal).value
+                  : literal.literal) === tag
+              );
+            });
             if (concreteType === undefined) {
               // can't find the sub type of a discriminated type, fallback to the base type
               concreteType = goType.rootType;
+            }
+            if (concreteType === undefined && exampleType.kind === "raw") {
+              throw new AdapterError(
+                "UnsupportedTsp",
+                `unrecognized discriminator value ${String(tag)} in example for ${goType.name}`,
+              );
             }
           } else {
             concreteType = goType;
@@ -2715,13 +3637,21 @@ export class ClientAdapter {
           if (concreteType === undefined) {
             throw new AdapterError(
               "InternalError",
-              `can not find concrete type for example type ${exampleType.type.name}`,
+              `can not find concrete type for example type ${exampleType.kind === "model" ? exampleType.type.name : goType.name}`,
             );
           }
           const ret = new go.StructExample(concreteType);
-          for (const [k, v] of Object.entries(exampleType.value)) {
+          const additionalProperties: Array<[string, tcgc.SdkExampleValue | RawExampleValue]> =
+            exampleType.kind === "model"
+              ? Object.entries(exampleType.additionalPropertiesValue ?? {})
+              : [];
+          for (const [k, v] of entries) {
             const field = concreteType.fields.find((f) => f.serializedName === k);
             if (!field) {
+              if (exampleType.kind === "raw") {
+                additionalProperties.push([k, v]);
+                continue;
+              }
               throw new AdapterError(
                 "InternalError",
                 `field with serializedName '${k}' not found in model '${concreteType.name}'.`,
@@ -2729,22 +3659,29 @@ export class ClientAdapter {
             }
             ret.value[field.name] = this.adaptExampleType(v, field.type);
           }
-          if (exampleType.additionalPropertiesValue) {
-            ret.additionalProperties = {};
-            for (const [k, v] of Object.entries(exampleType.additionalPropertiesValue)) {
-              const field = concreteType.fields.find((f) => go.isAdditionalProperties(f));
-              if (!field) {
+          for (const [k, v] of additionalProperties) {
+            const field = concreteType.fields.find(go.isAdditionalProperties);
+            if (!field) {
+              if (exampleType.kind === "raw") {
                 throw new AdapterError(
-                  "InternalError",
-                  `additional properties field not found in model '${concreteType.name}'.`,
+                  "UnsupportedTsp",
+                  `field ${k} not found in example model ${concreteType.name}`,
                 );
               }
-              ret.additionalProperties[k] = this.adaptExampleType(v, field.type.itemType);
+              throw new AdapterError(
+                "InternalError",
+                `additional properties field not found in model '${concreteType.name}'.`,
+              );
             }
+            ret.additionalProperties ??= {};
+            ret.additionalProperties[k] = this.adaptExampleType(v, field.type.itemType);
           }
           return ret;
         }
         break;
+    }
+    if (exampleType.kind === "raw") {
+      throw new AdapterError("UnsupportedTsp", `cannot map example value to type ${goType.kind}`);
     }
     throw new AdapterError(
       "InternalError",
@@ -2753,15 +3690,193 @@ export class ClientAdapter {
   }
 }
 
+interface RawExampleValue {
+  kind: "raw";
+  value: unknown;
+}
+
 interface HttpStatusCodeRange {
   start: number;
   end: number;
+}
+
+/** thrown when an example contains a value for an external type, which the emitter can't construct */
+class ExternalTypeExampleError extends Error {
+  constructor(readonly identity: string) {
+    super(`example contains a value for external type ${identity}`);
+  }
 }
 
 function isHttpStatusCodeRange(
   statusCode: HttpStatusCodeRange | number,
 ): statusCode is HttpStatusCodeRange {
   return (<HttpStatusCodeRange>statusCode).start !== undefined;
+}
+
+/** returns a key that uniquely identifies the target cloud configuration */
+function getServiceConfigurationTargetKey(target: go.ServiceConfigurationTarget): string {
+  return target.kind === "wellKnown"
+    ? `wellKnown:${target.cloudName}`
+    : `custom:${target.exportedVarName}`;
+}
+
+/** returns the names of the package-level declarations generated for the package's content */
+function getPackageSymbols(pkg: go.PackageContent): Set<string> {
+  const symbols = new Set<string>();
+  for (const constant of pkg.constants) {
+    symbols.add(constant.name);
+    symbols.add(constant.valuesFuncName);
+    for (const value of constant.values) {
+      symbols.add(value.name);
+    }
+  }
+  for (const declaration of [
+    ...pkg.models,
+    ...pkg.interfaces,
+    ...pkg.unions,
+    ...pkg.paramGroups,
+    ...pkg.responseEnvelopes,
+  ]) {
+    symbols.add(declaration.name);
+  }
+  for (const client of pkg.clients) {
+    symbols.add(client.name);
+    if (client.instance?.kind === "constructable") {
+      if (client.instance.options.kind === "clientOptions") {
+        symbols.add(client.instance.options.name);
+      }
+      for (const constructor of client.instance.constructors) {
+        symbols.add(constructor.name);
+      }
+    }
+  }
+  return symbols;
+}
+
+/** fields of the generated client options type, including those promoted from the embedded azcore.ClientOptions */
+const reservedClientOptionsFields = new Set<string>([
+  "ClientOptions",
+  "APIVersion",
+  "Cloud",
+  "InsecureAllowCredentialWithHTTP",
+  "Logging",
+  "Retry",
+  "Telemetry",
+  "TracingProvider",
+  "Transport",
+  "PerCallPolicies",
+  "PerRetryPolicies",
+]);
+
+/** returns true if a placeholder's style in a configuration matches the specified parameter style */
+function areBindingStylesEqual(
+  bindingStyle: go.CloudEndpointParameterBinding["style"],
+  style: go.ParameterStyle,
+): boolean {
+  if (go.isClientSideDefault(bindingStyle) && go.isClientSideDefault(style)) {
+    // literals are cached by value, so identical defaults share the same instance
+    return bindingStyle.defaultValue === style.defaultValue;
+  }
+  return bindingStyle === style;
+}
+
+/** returns true if both bindings substitute the same parameters into the same placeholders with the same styles */
+function areCloudEndpointBindingsEqual(
+  a: go.CloudEndpointBindings,
+  b: go.CloudEndpointBindings,
+): boolean {
+  return (
+    a.parameters.length === b.parameters.length &&
+    a.parameters.every((aParam) =>
+      b.parameters.some(
+        (bParam) =>
+          aParam.parameter === bParam.parameter &&
+          aParam.uriPathSegment === bParam.uriPathSegment &&
+          areBindingStylesEqual(aParam.style, bParam.style),
+      ),
+    )
+  );
+}
+
+/**
+ * throws an UnsupportedTsp error if the type, or its element type, has an external alternate type.
+ * values in headers, paths, and queries are formatted as strings, which isn't possible for an
+ * arbitrary external type.
+ *
+ * @param sdkType the type to check
+ * @param usage describes where the type is used (e.g. query parameter foo)
+ * @param target the usage site to use for diagnostics
+ */
+function rejectExternalType(
+  sdkType: tcgc.SdkType,
+  usage: string,
+  target: DiagnosticTarget | undefined,
+): void {
+  let type = sdkType;
+  while (type.kind === "nullable" || type.kind === "array" || type.kind === "dict") {
+    if (type.external) {
+      break;
+    }
+    type = type.kind === "nullable" ? type.type : type.valueType;
+  }
+  if (type.external) {
+    throw new AdapterError(
+      "UnsupportedTsp",
+      `external type ${type.external.identity} is not supported for ${usage}`,
+      target ?? type.__raw?.node,
+    );
+  }
+}
+
+/**
+ * collects the client API version params from the operations in the client hierarchy
+ *
+ * @param sdkClient the client whose hierarchy to inspect
+ * @returns the API version params
+ */
+function collectAPIVersionParams(
+  sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+): Array<tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter> {
+  const apiVersionParams = new Array<
+    tcgc.SdkHeaderParameter | tcgc.SdkPathParameter | tcgc.SdkQueryParameter
+  >();
+  const recursiveCollect = (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void => {
+    for (const sdkMethod of client.methods) {
+      for (const opParam of sdkMethod.operation.parameters) {
+        if (
+          opParam.isApiVersionParam &&
+          opParam.onClient &&
+          (opParam.kind === "header" || opParam.kind === "path" || opParam.kind === "query")
+        ) {
+          apiVersionParams.push(opParam);
+        }
+      }
+    }
+    for (const child of client.children ?? []) {
+      recursiveCollect(child);
+    }
+  };
+  recursiveCollect(sdkClient);
+  return apiVersionParams;
+}
+
+/**
+ * returns the kind of value computed at runtime for the specified header or
+ * undefined if the header's value isn't computed by the generated code.
+ * these are the OASIS repeatable requests headers which the SDK sets.
+ *
+ * @param header the header parameter to inspect
+ * @returns the runtime value kind or undefined
+ */
+function getRuntimeHeaderValue(header: tcgc.SdkHeaderParameter): go.RuntimeValueKind | undefined {
+  switch (header.serializedName.toLowerCase()) {
+    case "repeatability-first-sent":
+      return "now";
+    case "repeatability-request-id":
+      return "uuid";
+    default:
+      return undefined;
+  }
 }
 
 /** contains the common set of param info needed to adapt the parameter's style */

@@ -185,7 +185,7 @@ export function createRequestHandler(
         }
       } else if (go.isClientSideDefault(pp.style)) {
         const defaultValue = naming.uncapitalize(pp.name) + "Default";
-        text += `${indent.get()}${defaultValue} := ${helpers.formatLiteralValue(pp.style.defaultValue, true)}\n`;
+        text += `${indent.get()}${defaultValue} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(pp.style), true)}\n`;
         text += emitParamGroupCheck(pp, indent);
         text += `${indent.push().get()}${defaultValue} = ${helpers.getParamName(pp)}\n`;
         text += `${indent.pop().get()}}\n`;
@@ -617,7 +617,7 @@ function emitBody(
         } else {
           tagName = go.getTypeDeclaration(bodyParam.type, method.receiver.type.pkg);
         }
-        text += `${indent.get()}XMLName xml.Name \`xml:"${tagName}"\`\n`;
+        text += `${indent.get()}XMLName xml.Name ${helpers.formatXMLStructTag(tagName)}\n`;
         const fieldName = naming.capitalize(bodyParam.name);
         let tag = go.getTypeDeclaration(
           go.unwrapPtr(bodyParam.type.itemType),
@@ -626,7 +626,7 @@ function emitBody(
         if (bodyParam.type.itemType.kind === "model" && bodyParam.type.itemType.xmlName) {
           tag = bodyParam.type.itemType.xmlName;
         }
-        text += `${indent.get()}${fieldName} *${go.getTypeDeclaration(bodyParam.type, method.receiver.type.pkg)} \`xml:"${tag}"\`\n`;
+        text += `${indent.get()}${fieldName} *${go.getTypeDeclaration(bodyParam.type, method.receiver.type.pkg)} ${helpers.formatXMLStructTag(tag)}\n`;
         text += `${indent.pop().get()}}\n`;
         body = `wrapper{${fieldName}: &${body}}`;
       } else if (bodyParam.type.kind === "time") {
@@ -755,6 +755,7 @@ function emitBody(
     text += `${indent.get()}body := struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
+      imports.addForType(partialBodyParam.type);
       text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
     }
     indent.pop();
@@ -875,7 +876,7 @@ function emitClientSideDefault(
   setterFormat: (name: string, val: string) => string,
 ): string {
   const defaultVar = getClientSideDefaultVarName(param);
-  let text = `${indent.get()}${defaultVar} := ${helpers.formatLiteralValue(csd.defaultValue, true)}\n`;
+  let text = `${indent.get()}${defaultVar} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(csd), true)}\n`;
   text += `${indent.get()}if options != nil && options.${naming.capitalize(param.name)} != nil {\n`;
   text += `${indent.push().get()}${defaultVar} = *options.${naming.capitalize(param.name)}\n`;
   text += `${indent.pop().get()}}\n`;
@@ -884,7 +885,7 @@ function emitClientSideDefault(
   switch (param.kind) {
     case "headerCollectionParam":
     case "headerScalarParam":
-      serializedName = param.headerName;
+      serializedName = getRequestHeaderName(param.headerName);
       break;
     case "queryCollectionParam":
     case "queryMapParam":
@@ -930,13 +931,98 @@ function emitHeaderSet(
     headerText += `${indent.pop().get()}}\n`;
     headerText += `${indent.pop().get()}}\n`;
     return headerText;
+  } else if (go.isRuntimeValue(headerParam.style)) {
+    // there's no formal parameter, the value is always computed
+    return emitRuntimeValueHeaderSet(headerParam, headerParam.style, imports, indent);
+  } else if (
+    headerParam.location === "method" &&
+    go.isClientSideDefault(headerParam.style) &&
+    headerParam.style.defaultValue.kind === "runtimeValue"
+  ) {
+    // use the caller's value if specified, else compute the value
+    let headerText = emitParamGroupCheck(headerParam, indent);
+    indent.push();
+    headerText += `${indent.get()}req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent)}}\n`;
+    headerText += `${indent.pop().get()}} else {\n`;
+    indent.push();
+    headerText += emitRuntimeValueHeaderSet(
+      headerParam,
+      headerParam.style.defaultValue,
+      imports,
+      indent,
+    );
+    headerText += `${indent.pop().get()}}\n`;
+    return headerText;
   } else if (headerParam.location === "method" && go.isClientSideDefault(headerParam.style)) {
     return emitClientSideDefault(headerParam, headerParam.style, imports, indent, (name, val) => {
       return `${indent.get()}req.Raw().Header[${name}] = []string{${val}}`;
     });
   } else {
-    return `${indent.get()}req.Raw().Header["${headerParam.headerName}"] = []string{${helpers.formatParamValue(headerParam, imports, indent)}}\n`;
+    return `${indent.get()}req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent)}}\n`;
   }
+}
+
+/**
+ * emits code to set a header to a value computed at runtime.
+ *
+ * @param headerParam the header param to be set
+ * @param runtimeValue the value to compute
+ * @param imports the import manager currently in scope
+ * @param indent the indentation helper currently in scope
+ * @returns the code for setting the header
+ */
+function emitRuntimeValueHeaderSet(
+  headerParam: go.HeaderParameter,
+  runtimeValue: go.RuntimeValue,
+  imports: ImportManager,
+  indent: helpers.Indentation,
+): string {
+  const paramType = go.unwrapPtr(headerParam.type);
+  const setHeader = (value: string): string =>
+    `req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatValue(value, paramType, imports)}}\n`;
+  switch (runtimeValue.value) {
+    case "now":
+      if (paramType.kind !== "time") {
+        throw new CodegenError(
+          "InternalError",
+          `runtime value now requires a time type for header ${headerParam.headerName}`,
+        );
+      }
+      imports.add("time");
+      return `${indent.get()}${setHeader("time.Now()")}`;
+    case "uuid": {
+      if (paramType.kind !== "string") {
+        throw new CodegenError(
+          "InternalError",
+          `runtime value uuid requires a string type for header ${headerParam.headerName}`,
+        );
+      }
+      imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
+      // the locals are scoped to the if/else so they can't collide with any other locals.
+      // they're not derived from the param name to avoid Go keywords and package names.
+      let text = `${indent.get()}if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {\n`;
+      text += `${indent.push().get()}return nil, uuidErr\n`;
+      text += `${indent.pop().get()}} else {\n`;
+      text += `${indent.push().get()}${setHeader("uuidV")}`;
+      text += `${indent.pop().get()}}\n`;
+      return text;
+    }
+  }
+}
+
+/**
+ * returns the header name used when setting a request header.
+ * x-ms-client-request-id is canonicalized so that it's visible to
+ * http.Header.Get (e.g. if azcore's request ID policy is in the pipeline).
+ *
+ * @param headerName the header name from the code model
+ * @returns the header name to emit
+ */
+function getRequestHeaderName(headerName: string): string {
+  if (headerName.match(/^x-ms-client-request-id$/i)) {
+    return helpers.canonicalizeHeaderName(headerName);
+  }
+  return headerName;
 }
 
 /**

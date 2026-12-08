@@ -60,6 +60,7 @@ export function buildRestorePoller(
     : "";
   const stateType = hasOperationMetadata ? "TState" : `${operationStateReference}<TResult>`;
   const restorePollerHelperContent = `
+    /** Options for restoring a long-running operation poller. */
     export interface RestorePollerOptions<
       TResult,
       TResponse extends ${pathUncheckedReference} = ${pathUncheckedReference}

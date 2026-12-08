@@ -211,6 +211,36 @@ export function sortClientParameters(
   return params;
 }
 
+/**
+ * returns all client constructor parameters in declaration order, including
+ * endpoint, supplemental host, and cloud host template parameters.
+ */
+export function getConsolidatedCtorParams(
+  constructable: go.Constructable,
+  constructor: go.Constructor,
+  type: go.CodeModelType,
+): Array<go.ClientParameter> {
+  const consolidatedCtorParams = new Array<go.ClientParameter>();
+  switch (constructable.endpoint?.kind) {
+    case "clientEndpoint":
+      consolidatedCtorParams.push(constructable.endpoint.parameter);
+      if (constructable.endpoint.supplemental) {
+        consolidatedCtorParams.push(...constructable.endpoint.supplemental.parameters);
+      }
+      break;
+    case "cloudEndpoint":
+      consolidatedCtorParams.push(...constructable.endpoint.parameters);
+      break;
+  }
+
+  for (const param of sortClientParameters([...constructor.parameters], type)) {
+    if (!consolidatedCtorParams.includes(param)) {
+      consolidatedCtorParams.push(param);
+    }
+  }
+  return consolidatedCtorParams;
+}
+
 // returns the parameters for the internal request creator method.
 // e.g. "i int, s string"
 export function getCreateRequestParametersSig(method: go.MethodType | go.NextPageMethod): string {
@@ -296,8 +326,8 @@ export function getMethodParameters(
       if (!paramGroups.includes(param.group)) {
         paramGroups.push(param.group);
       }
-    } else if (param.type.kind === "literal") {
-      // don't generate a parameter for a constant
+    } else if (param.type.kind === "literal" || go.isRuntimeValue(param.style)) {
+      // don't generate a parameter for a constant or a value computed at runtime
       // NOTE: this check must come last as non-required optional constants
       // in header/query params get dumped into the optional params group
       continue;
@@ -640,6 +670,18 @@ export function formatValue(paramName: string, type: go.WireType, imports: Impor
   }
 }
 
+// returns the literal value of the specified client-side default.
+// runtime values are only supported for method header params which are handled separately.
+export function getLiteralDefaultValue(csd: go.ClientSideDefault): go.Literal {
+  if (csd.defaultValue.kind === "runtimeValue") {
+    throw new CodegenError(
+      "InternalError",
+      `unexpected runtime client-side default value ${csd.defaultValue.value}`,
+    );
+  }
+  return csd.defaultValue;
+}
+
 // returns the clientDefaultValue of the specified param.
 // this is usually the value in quotes (i.e. a string) however
 // it could also be a constant.
@@ -665,13 +707,16 @@ export function formatLiteralValue(value: go.Literal, withCast: boolean): string
       }
       switch (value.type.type) {
         case "float32":
-          return `float32(${value.literal})`;
         case "float64":
-          return `float64(${value.literal})`;
+        case "int8":
+        case "int16":
         case "int32":
-          return `int32(${value.literal})`;
         case "int64":
-          return `int64(${value.literal})`;
+        case "uint8":
+        case "uint16":
+        case "uint32":
+        case "uint64":
+          return `${value.type.type}(${value.literal})`;
         default:
           return <string>value.literal;
       }
@@ -1023,6 +1068,23 @@ export function getBitSizeForNumber(
   }
 }
 
+/** returns the discriminator decoder name for an interface or a collection of interfaces */
+export function getDiscriminatorUnmarshallerName(type: go.WireType): string {
+  switch (type.kind) {
+    case "interface":
+      return `unmarshal${type.name}`;
+    case "slice":
+      return `${getDiscriminatorUnmarshallerName(type.itemType)}Array`;
+    case "map":
+      return `${getDiscriminatorUnmarshallerName(type.itemType)}Map`;
+    default:
+      throw new CodegenError(
+        "InternalError",
+        `unsupported discriminator decoder type ${type.kind}`,
+      );
+  }
+}
+
 // returns the underlying map/slice element/value type
 // if item isn't a map or slice, item is returned
 export function recursiveUnwrapMapSlice(item: go.WireType): go.WireType {
@@ -1093,7 +1155,9 @@ export function getSerDeFormat(
     type = recursiveUnwrapMapSlice(type);
     switch (type.kind) {
       case "interface":
-        recursiveWalkModelFields(type.rootType, serDeFormat);
+        if (type.rootType) {
+          recursiveWalkModelFields(type.rootType, serDeFormat);
+        }
         for (const possibleType of type.possibleTypes) {
           recursiveWalkModelFields(possibleType, serDeFormat);
         }
@@ -1541,6 +1605,33 @@ export function clientHasNoExportedMethods(client: go.Client): boolean {
 }
 
 /**
+ * formats a string value as a Go interpreted string literal.
+ *
+ * @param value the raw string value
+ * @returns a quoted and escaped Go string literal
+ */
+export function formatGoStringLiteral(value: string): string {
+  const escaped = value
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n")
+    .replace(/\r/g, "\\r")
+    .replace(/\t/g, "\\t");
+  return `"${escaped}"`;
+}
+
+/**
+ * formats an XML struct tag value as a Go struct tag literal.
+ *
+ * @param value the XML tag contents
+ * @returns a backtick or interpreted Go string literal for the xml struct tag
+ */
+export function formatXMLStructTag(value: string): string {
+  const tag = `xml:${formatGoStringLiteral(value)}`;
+  return tag.includes("`") ? formatGoStringLiteral(tag) : `\`${tag}\``;
+}
+
+/**
  * provides access to the next link field, handling nested fields as required.
  * e.g. var.Foo.Bar
  *
@@ -1640,7 +1731,7 @@ function deconstruct(identifier: string | Array<string>): Array<string> {
     .replace(/(\d+)([a-z|A-Z]+)/g, "$1 $2")
     .replace(/\b([A-Z]+)([A-Z])([a-z])/, "$1 $2$3")
     .split(/[\W|_]+/)
-    .map((each) => each.toLowerCase());
+    .filter((each) => each.length > 0);
 }
 
 function fixLeadingNumber(identifier: Array<string>): Array<string> {
@@ -1658,9 +1749,9 @@ export function camelCase(identifier: string | Array<string>): string {
     case 0:
       return "";
     case 1:
-      return naming.uncapitalize(identifier[0]);
+      return identifier[0].toLowerCase();
   }
-  return `${naming.uncapitalize(identifier[0])}${pascalCase(identifier.slice(1))}`;
+  return `${identifier[0].toLowerCase()}${pascalCase(identifier.slice(1))}`;
 }
 
 function pascalCase(identifier: string | Array<string>): string {
