@@ -57,21 +57,24 @@ describe("resource-missing-list", () => {
       .toBeValid();
   });
 
-  it("requires a resource-group list even when a subscription list exists", async () => {
-    await tester
-      .expect(
-        `${service}
+  it.each(["get is ArmResourceRead<Widget>;", "create is ArmResourceCreateOrReplaceSync<Widget>;"])(
+    "requires a resource-group list even when a subscription list exists: %s",
+    async (identity) => {
+      await tester
+        .expect(
+          `${service}
         @armResourceOperations interface Widgets {
-          get is ArmResourceRead<Widget>;
+          ${identity}
           listBySubscription is ArmListBySubscriptionScope<Widget>;
         }
       `,
-      )
-      .toEmitDiagnostics((result) => ({
-        ...missing("Widget", groupPath),
-        pos: result.pos.widget.pos,
-      }));
-  });
+        )
+        .toEmitDiagnostics((result) => ({
+          ...missing("Widget", groupPath),
+          pos: result.pos.widget.pos,
+        }));
+    },
+  );
 
   it("does not require an additional subscription list for a resource-group resource", async () => {
     await tester
@@ -149,6 +152,48 @@ describe("resource-missing-list", () => {
       )
       .toBeValid();
   });
+
+  it("checks an instance path with differently cased provider segments", async () => {
+    const collectionPath =
+      "/Subscriptions/{subscriptionId}/ResourceGroups/{resourceGroupName}/Providers/Microsoft.Foo/Widgets";
+    const instancePath = `${collectionPath}/{widgetName}`;
+    await tester
+      .expect(
+        `${service}
+        interface Widgets {
+          @route("${instancePath}") @get @armResourceRead(Widget)
+          op get(${pathParameters(instancePath)}): Widget;
+        }
+      `,
+      )
+      .toEmitDiagnostics(missing("Widget", collectionPath));
+  });
+
+  it.each([
+    { instanceParent: "id-{parent}", listParent: "id-{otherParent}", valid: true },
+    { instanceParent: "id-{parent}", listParent: "other-{otherParent}", valid: false },
+    { instanceParent: "{first}-{second}", listParent: "{only}", valid: false },
+  ])(
+    "matches embedded parent parameters while preserving literals: $listParent",
+    async ({ instanceParent, listParent, valid }) => {
+      const collectionPath = `${groupPath}/${instanceParent}/parts`;
+      const instancePath = `${collectionPath}/{part}`;
+      const listPath = `${groupPath}/${listParent}/parts`;
+      const expectation = tester.expect(`${service}
+        interface Widgets {
+          @route("${instancePath}") @get @armResourceRead(Widget)
+          op get(${pathParameters(instancePath)}): Widget;
+          @route("${listPath}") @get @armResourceList(Widget)
+          op list(${pathParameters(listPath)}): ResourceListResult<Widget>;
+        }
+      `);
+      if (valid) {
+        await expectation.toBeValid();
+      } else {
+        await expectation.toEmitDiagnostics(missing("Widget", collectionPath));
+      }
+    },
+  );
 
   it.each([
     { parentName: "current", valid: true },

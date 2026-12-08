@@ -22,10 +22,5 @@ export function isReadonlyProperty(program: Program, property: ModelProperty) {
 }
 
 export function normalizeArmResourcePath(path: string): string {
-  return path
-    .split("/")
-    .map((segment) =>
-      segment.startsWith("{") && segment.endsWith("}") ? "{}" : segment.toLowerCase(),
-    )
-    .join("/");
+  return path.toLowerCase().replace(/\{[^{}]+\}/g, "{}");
 }

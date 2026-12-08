@@ -1228,7 +1228,7 @@ function getResourceScope(
   if (resource.scope !== undefined) return resource.scope;
   if (resource.parent !== undefined)
     return getResourceScope(knownResources, resource.parent, resourcesToProcess);
-  const partsIndex = resource.resourceInstancePath.lastIndexOf("/providers");
+  const partsIndex = getLastProviderIndex(resource.resourceInstancePath);
   if (partsIndex === 0) return "Tenant";
 
   const segments = resource.resourceInstancePath
@@ -1326,6 +1326,10 @@ function isVariableSegment(segment: string): boolean {
   return segment.startsWith("{") && segment.endsWith("}");
 }
 
+function getLastProviderIndex(path: string): number {
+  return [...path.matchAll(/\/providers(?=\/|$)/gi)].at(-1)?.index ?? -1;
+}
+
 /**
  * Extracts the scope prefix from a resource instance path.
  * The scope prefix is the portion of the path before the last `/providers/` occurrence.
@@ -1334,7 +1338,7 @@ function isVariableSegment(segment: string): boolean {
  *   - `/providers/Microsoft.Foo/bars/{name}` → `` (empty)
  */
 function getScopePrefix(resourceInstancePath: string): string {
-  const lastProviders = resourceInstancePath.lastIndexOf("/providers/");
+  const lastProviders = getLastProviderIndex(resourceInstancePath);
   if (lastProviders <= 0) return "";
   return resourceInstancePath.slice(0, lastProviders);
 }
@@ -1367,7 +1371,7 @@ function getResourceInfo(operation: ArmResourceOperation): ResolvedResourceInfo 
 
 export function parseArmResourceInstancePath(path: string): ResourcePathInfo | undefined {
   const segments = path.split("/").filter((s) => s.length > 0);
-  const providerIndex = segments.findLastIndex((s) => s === "providers");
+  const providerIndex = segments.findLastIndex((s) => s.toLowerCase() === "providers");
 
   if (providerIndex === -1) {
     return parseKnownProviderlessResourcePath(path, segments);
