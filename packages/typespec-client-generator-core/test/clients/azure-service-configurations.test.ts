@@ -733,14 +733,14 @@ it("synthesizes a shared extensible audience enum with canonical cloud defaults"
       value: "https://api.loganalytics.io",
       isExactName: false,
       doc: "Azure Public cloud",
-      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzurePublicCloud",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.public",
     },
     {
       name: "AzureChina",
       value: "https://api.loganalytics.azure.cn",
       isExactName: false,
       doc: "Azure China cloud",
-      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzureChina",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.china",
     },
     {
       name: "sovereign",
@@ -754,7 +754,7 @@ it("synthesizes a shared extensible audience enum with canonical cloud defaults"
       value: "https://api.loganalytics.us",
       isExactName: false,
       doc: undefined,
-      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.AzureGovernment",
+      crossLanguageDefinitionId: "Azure.Search.Documents.DocumentsAudience.government",
     },
   ]);
   expect(audience.values.every((v) => v.enumType === audience)).toBe(true);
@@ -878,12 +878,12 @@ it("applies language-scoped @clientServiceAudience name, member, and exact overr
     {
       name: "AzurePublicCloud",
       isExactName: false,
-      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.AzurePublicCloud",
+      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.public",
     },
     {
       name: "AzureUsGovernment",
       isExactName: false,
-      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.AzureGovernment",
+      crossLanguageDefinitionId: "Azure.Monitor.Query.Metrics.MetricsAudience.government",
     },
   ]);
 
@@ -949,7 +949,7 @@ it("preserves custom configuration keys that match Object.prototype property nam
     {
       name: "PublicCloud",
       value: "https://api.loganalytics.io",
-      crossLanguageDefinitionId: "Service.ServiceAudience.AzurePublicCloud",
+      crossLanguageDefinitionId: "Service.ServiceAudience.public",
     },
     {
       name: "constructor",
@@ -1029,4 +1029,40 @@ it("reports duplicate-client-name when resolved audience member names collide", 
     }
   `);
   expect(inheritedCatalogDiagnostics).toEqual([]);
+});
+
+it("keeps audience member crossLanguageDefinitionId distinct when renaming resolves a key collision", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    ${definitions}
+    const RenamedCollisionConfigurations = #{
+      public: #{ endpoint: "https://public.example.com", authentication: typeref(PublicAuth) },
+      AzurePublicCloud: #{ endpoint: "https://other.example.com", authentication: typeref(GovernmentAuth) },
+    };
+    @service @azureServiceConfigurations(RenamedCollisionConfigurations)
+    namespace Service { @get op read(): void; }
+    @@clientServiceAudience(Service, #{ members: #{ public: "PublicCloud" } });
+  `);
+  const context = await createSdkContextForTester(program);
+  expect(context.diagnostics).toEqual([]);
+  const audience =
+    context.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(audience);
+  expect(
+    audience.values.map(({ name, value, crossLanguageDefinitionId }) => ({
+      name,
+      value,
+      crossLanguageDefinitionId,
+    })),
+  ).toEqual([
+    {
+      name: "PublicCloud",
+      value: "https://api.loganalytics.io",
+      crossLanguageDefinitionId: "Service.ServiceAudience.public",
+    },
+    {
+      name: "AzurePublicCloud",
+      value: "https://api.loganalytics.us",
+      crossLanguageDefinitionId: "Service.ServiceAudience.AzurePublicCloud",
+    },
+  ]);
 });

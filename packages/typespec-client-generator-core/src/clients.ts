@@ -395,7 +395,6 @@ export function resolveServiceAudienceMemberName(
   configurationName: string,
   memberOverrides?: Record<string, string>,
 ): {
-  defaultMemberName: string;
   name: string;
   isExactName: boolean;
   hasMemberOverride: boolean;
@@ -410,7 +409,6 @@ export function resolveServiceAudienceMemberName(
     rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
   const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
   return {
-    defaultMemberName,
     name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
     isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
     hasMemberOverride,
@@ -459,7 +457,7 @@ function getServiceAudienceEnum(
   };
 
   for (const { configuration, audience } of entries) {
-    const { defaultMemberName, name, isExactName } = resolveServiceAudienceMemberName(
+    const { name, isExactName } = resolveServiceAudienceMemberName(
       configuration.name,
       audienceOptions?.members,
     );
@@ -470,7 +468,7 @@ function getServiceAudienceEnum(
       value: audience,
       valueType: stringType,
       enumType: audienceEnum,
-      crossLanguageDefinitionId: `${enumCrossLanguageId}.${defaultMemberName}`,
+      crossLanguageDefinitionId: `${enumCrossLanguageId}.${configuration.name}`,
       decorators: [],
       ...(configuration.server.description ? { doc: configuration.server.description } : {}),
     };
