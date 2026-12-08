@@ -162,20 +162,16 @@ describe("reports unnecessary @clientName", () => {
       .toEmitDiagnostics(diagnostic("name"));
   });
 
-  it("reports @clientName matching type name or @friendlyName when removing it does not change SDK name", async () => {
+  it("reports @clientName matching @friendlyName when removing it does not change SDK name", async () => {
     await tester
       .expect(
         `
-        @friendlyName("FriendlyWidget")
-        @clientName("Widget")
-        model Widget {}
-
         @friendlyName("FriendlyGadget")
         @clientName("FriendlyGadget")
         model Gadget {}
       `,
       )
-      .toEmitDiagnostics([diagnostic("Widget"), diagnostic("FriendlyGadget")]);
+      .toEmitDiagnostics(diagnostic("FriendlyGadget"));
   });
 
   it("reports even when wire name differs via @encodedName or HTTP parameter name", async () => {
@@ -346,6 +342,26 @@ describe("allows necessary @clientName", () => {
     await tester
       .expect(
         `
+        @versioned(Versions)
+        @clientName("MyService")
+        @service
+        namespace MyService {
+          enum Versions {
+            v1,
+            v2,
+          }
+        }
+
+        @added(MyService.Versions.v2)
+        @client({ service: MyService })
+        interface VersionedClient {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
         @clientName("MyService")
         @service
         namespace MyService {}
@@ -401,6 +417,69 @@ describe("allows necessary @clientName", () => {
       `,
       )
       .toEmitDiagnostics(diagnostic("Gadget"));
+
+    await tester
+      .expect(
+        `
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          @friendlyName("FriendlyGadget")
+          @clientName("FriendlyGadget")
+          model Gadget {}
+
+          @renamedFrom(Versions.v2, "OldResp")
+          @friendlyName("{name}Response", Gadget)
+          @clientName("OldResp")
+          model Resp {}
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows @clientName matching type name when @friendlyName differs (AutoRest override precedence)", async () => {
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyWidget")
+        @clientName("Widget")
+        model Widget {}
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows @clientName on reserved-word operations when it suppresses JavaScript disambiguation", async () => {
+    await tester
+      .expect(
+        `
+        @route("/conversations")
+        interface Conversations {
+          @delete
+          @clientName("delete")
+          delete(@path conversationName: string): void;
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @route("/conversations")
+        interface Conversations {
+          @delete
+          @clientName("delete", "python")
+          delete(@path conversationName: string): void;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("delete"));
   });
 
   it("handles @friendlyName referencing a source type with @clientName under both naming modes", async () => {
