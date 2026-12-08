@@ -336,7 +336,10 @@ function usesAutoRestRawNameFallback(type: Type): boolean {
     type.kind === "Interface" ||
     type.kind === "Namespace" ||
     type.kind === "Enum" ||
-    type.kind === "Union"
+    type.kind === "Union" ||
+    type.kind === "ModelProperty" ||
+    type.kind === "EnumMember" ||
+    type.kind === "UnionVariant"
   );
 }
 

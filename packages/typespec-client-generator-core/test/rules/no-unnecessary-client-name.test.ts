@@ -729,6 +729,90 @@ describe("allows necessary @clientName", () => {
       `,
       )
       .toEmitDiagnostics(diagnostic("FriendlyStatus"));
+
+    await tester
+      .expect(
+        `
+        model Widget {
+          @friendlyName("sdkName")
+          @clientName("sdkName")
+          name: string;
+
+          @friendlyName("autorestName")
+          @clientName("autorestName", "autorest")
+          title: string;
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        model Widget {
+          @friendlyName("sdkName")
+          @clientName("sdkName", "python")
+          name: string;
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("sdkName"));
+
+    await tester
+      .expect(
+        `
+        enum Status {
+          @friendlyName("FriendlyActive")
+          @clientName("FriendlyActive")
+          Active,
+
+          @friendlyName("FriendlyIdle")
+          @clientName("FriendlyIdle", "autorest")
+          Idle,
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        enum Status {
+          @friendlyName("FriendlyActive")
+          @clientName("FriendlyActive", "python")
+          Active,
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("FriendlyActive"));
+
+    await tester
+      .expect(
+        `
+        union Payload {
+          @friendlyName("friendlyText")
+          @clientName("friendlyText")
+          text: "text",
+
+          @friendlyName("friendlyNumber")
+          @clientName("friendlyNumber", "autorest")
+          num: "num",
+        }
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        union Payload {
+          @friendlyName("friendlyText")
+          @clientName("friendlyText", "python")
+          text: "text",
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("friendlyText"));
   });
 
   it("flags only the shadowed duplicate when two restoring @clientName decorators exist", async () => {
