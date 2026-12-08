@@ -60,3 +60,4 @@ Partial native coverage of the following Swagger checks:
 - [PutRequestResponseSchemeArm](https://github.com/Azure/azure-openapi-validator/blob/main/docs/put-request-response-scheme-arm.md)
 - [XmsResourceInPutResponse](https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-resource-in-put-response.md)
 - [ConsistentResponseSchemaForPut](https://github.com/Azure/azure-openapi-validator/blob/main/docs/consistent-response-schema-for-put.md), together with Azure Core `response-schema-problem`.
+- [GetCollectionResponseSchema](https://github.com/Azure/azure-openapi-validator/blob/main/docs/get-collection-response-schema.md), together with `list-response-envelope` for the collection envelope.

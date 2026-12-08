@@ -17,7 +17,7 @@ import {
 import { createMetadataInfo, resolveRequestVisibility, type HttpOperation } from "@typespec/http";
 
 import { getArmProviderNamespace } from "../namespace.js";
-import type { ArmResourceOperation } from "../operations.js";
+import { getArmResourceOperationList, type ArmResourceOperation } from "../operations.js";
 import { isAzureResource } from "../private.decorators.js";
 import { getCustomResourceOptions, resolveArmResources } from "../resource.js";
 import { containsStatusCode } from "./http-response-utils.js";
@@ -47,6 +47,12 @@ export const armResourceOperationsRule = createRule({
         const responseFailures = new Set<Operation>();
         const checkedRequests = new Map<Operation, Set<Model>>();
         const putCandidates = new Map<Operation, HttpOperation>();
+        const unmatchedLists = new Map<Operation, ArmResourceOperation>(
+          (provider.providerOperations ?? [])
+            .filter((operation) => operation.kind === "list")
+            .map((operation) => [operation.operation, operation]),
+        );
+        const checkedListModels = new Set<Model>();
         for (const resource of resources) {
           const model = resource.type;
           if (!isInternalTypeSpec(program, model)) {
@@ -62,6 +68,14 @@ export const armResourceOperationsRule = createRule({
             }
             for (const operation of resource.operations.lists) {
               checkResponse(model, operation, true);
+            }
+            if (!checkedListModels.has(model)) {
+              checkedListModels.add(model);
+              for (const registration of getArmResourceOperationList(program, model)) {
+                if (registration.kind !== "list") continue;
+                const list = unmatchedLists.get(registration.operation);
+                if (list !== undefined) checkResponse(model, list, true);
+              }
             }
           }
           collectPutCandidates(resource.operations.lifecycle.createOrUpdate ?? []);

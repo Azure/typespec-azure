@@ -335,6 +335,91 @@ describe("resource models used at multiple scopes", () => {
   });
 });
 
+describe("unassociated resource lists", () => {
+  const declarations = `
+    @armProviderNamespace namespace Microsoft.Test;
+    model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
+    model Other is ProxyResource<{}> { ...ResourceNameParameter<Other>; }
+    interface Widgets {
+      @get @armResourceRead(Widget)
+      @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/widgets/{widgetName}")
+      op read(@path subscriptionId: string, @path resourceGroupName: string, @path widgetName: string): Widget;
+    }
+  `;
+  const listRoute = `
+    @get @armResourceList(Widget)
+    @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/widgets")
+  `;
+
+  it("reports a mismatched subscription list for a resource-group proxy resource", async () => {
+    await tester
+      .expect(
+        t.code`${declarations}
+        interface SubscriptionWidgets {
+          ${listRoute}
+          ${t.op("list")}(@path subscriptionId: string): ResourceListResult<Other>;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ list }) => [
+        {
+          ...responseDiagnostic,
+          pos: getSourceLocation(list).pos,
+          end: getSourceLocation(list).end,
+        },
+      ]);
+  });
+
+  it("accepts a matching list without associating it with a different resource", async () => {
+    await tester
+      .expect(
+        `${declarations}
+        interface OtherResources {
+          @get @armResourceRead(Other)
+          @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/others/{otherName}")
+          op readOther(@path subscriptionId: string, @path resourceGroupName: string, @path otherName: string): Other;
+        }
+        interface SubscriptionWidgets {
+          ${listRoute}
+          op list(@path subscriptionId: string): ResourceListResult<Widget>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("reports a shared unassociated list only once for multiple resource scopes", async () => {
+    await tester
+      .expect(
+        `${declarations}
+        interface TenantWidgets {
+          @get @armResourceRead(Widget)
+          @route("/providers/Microsoft.Test/widgets/{widgetName}")
+          op readTenant(@path widgetName: string): Widget;
+        }
+        interface SubscriptionWidgets {
+          ${listRoute}
+          op list(@path subscriptionId: string): ResourceListResult<Other>;
+        }
+      `,
+      )
+      .toEmitDiagnostics([responseDiagnostic]);
+  });
+
+  it("does not infer resource lists from actions", async () => {
+    await tester
+      .expect(
+        `${declarations}
+        @armResourceOperations interface WidgetActions {
+          @get @action("items")
+          listItems is ArmResourceActionSync<Widget, void, ArmResponse<ResourceListResult<Other>>>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+});
+
 it("preserves resolved lifecycle and list response validation", async () => {
   await tester
     .expect(
