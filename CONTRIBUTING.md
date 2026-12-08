@@ -137,24 +137,15 @@ The Chronus config controls how versions are bumped. Publishing is driven by the
 
 ### 5. Add change entries
 
-Every pull request that changes a package must include a change entry. Run:
+Before the first release, the package only needs one change entry that introduces the new package. Run:
 
 ```bash
 pnpm change add
 ```
 
-Select the package and the change kind:
+Select the package and the `feature` change kind, and describe what the package does. Additional pull requests to the package before its first release do not need their own change entries.
 
-| Change kind    | Version bump | Use for                              |
-| -------------- | ------------ | ------------------------------------ |
-| `internal`     | None         | Changes that are not user facing     |
-| `dependencies` | None         | Dependency bumps                     |
-| `fix`          | Patch        | Fixes to existing features           |
-| `feature`      | Minor        | New features                         |
-| `deprecation`  | Minor        | Deprecations that are not breaking   |
-| `breaking`     | Major        | Changes that break existing features |
-
-Changes limited to Markdown files (`*.md`) and test files (`*.test.ts`, `*.e2e.ts`) do not require a change entry.
+After the package is published, add a change entry to every pull request that changes it. See [`.chronus/config.yaml`](.chronus/config.yaml) for the available change kinds.
 
 ### 6. Publish the first release
 
@@ -176,7 +167,8 @@ After the release, confirm that the package's npmjs.com page shows the expected 
 - [ ] `README.md`, `CHANGELOG.md` and `LICENSE` added
 - [ ] Versioning strategy chosen (lockstep or independent)
 - [ ] Package registered in `.chronus/config.yaml` (lockstep only)
-- [ ] Change entries included in every pull request
+- [ ] One change entry added that introduces the package
+- [ ] Change entries added to every pull request after the first release
 - [ ] `"private": true` removed in the release pull request
 - [ ] First release coordinated with the release owner
 - [ ] npmjs.com package page verified after publishing
