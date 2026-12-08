@@ -145,6 +145,11 @@ export function getLroOperationIdDecorator(
   return getScopedDecoratorData(context, lroOperationIdKey, target);
 }
 
+interface StoredClientServiceAudienceMembers {
+  members: Record<string, string>;
+  target: DiagnosticTarget;
+}
+
 const clientServiceAudienceNameKey = createStateSymbol("clientServiceAudienceName");
 export const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
 
@@ -170,7 +175,10 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
       $clientServiceAudience,
       clientServiceAudienceMembersKey,
       target,
-      options.members,
+      {
+        members: options.members,
+        target: context.decoratorTarget,
+      } satisfies StoredClientServiceAudienceMembers,
       scope,
     );
   }
@@ -187,12 +195,13 @@ export function getClientServiceAudienceOptions(
     target,
     scope,
   );
-  const members: Record<string, string> | undefined = getScopedDecoratorData(
+  const storedMembers: StoredClientServiceAudienceMembers | undefined = getScopedDecoratorData(
     context,
     clientServiceAudienceMembersKey,
     target,
     scope,
   );
+  const members = storedMembers?.members;
   if (name === undefined && members === undefined) {
     return undefined;
   }
@@ -200,6 +209,20 @@ export function getClientServiceAudienceOptions(
     ...(name !== undefined && { name }),
     ...(members !== undefined && { members }),
   };
+}
+
+export function getClientServiceAudienceMembersTarget(
+  context: TCGCContext,
+  target: Namespace,
+  scope?: string | typeof AllScopes,
+): DiagnosticTarget | undefined {
+  const storedMembers: StoredClientServiceAudienceMembers | undefined = getScopedDecoratorData(
+    context,
+    clientServiceAudienceMembersKey,
+    target,
+    scope,
+  );
+  return storedMembers?.target;
 }
 
 /**

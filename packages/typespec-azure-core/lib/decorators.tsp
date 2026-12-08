@@ -12,7 +12,7 @@ namespace Azure.Core {
    *
    * OAuth URL metadata does not change a caller-owned credential's authority or tenant.
    *
-   * Declare a value record and use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
+   * Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds. Use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
    *
    * ```yaml
    * kind: project
@@ -21,7 +21,7 @@ namespace Azure.Core {
    * ```
    *
    * @param target The namespace using these configurations.
-   * @param configurations The named endpoint and authentication records.
+   * @param configurations The named endpoint and authentication configurations. Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds.
    * @example
    * ```typespec
    * model PublicAuth is AadOauth2Auth<

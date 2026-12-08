@@ -1,4 +1,5 @@
 import { getAzureServiceConfigurations } from "@azure-tools/typespec-azure-core";
+import { getSourceLocation } from "@typespec/compiler";
 import { expectDiagnostics, resolveVirtualPath } from "@typespec/compiler/testing";
 import { getAuthentication, getHttpOperation, getServers } from "@typespec/http";
 import { ok } from "assert";
@@ -983,12 +984,20 @@ it("reports duplicate-client-name when resolved audience member names collide", 
     ${definitions}
     @service @azureServiceConfigurations(Configurations)
     namespace Service { @get op read(): void; }
+    @@clientServiceAudience(Service, #{ name: "CustomAudience" });
     @@clientServiceAudience(Service, #{ members: #{ government: "AzurePublicCloud" } }, "java");
   `);
   expectDiagnostics(overrideCollisionDiagnostics, {
     code: "@azure-tools/typespec-client-generator-core/duplicate-client-name",
     message: 'Client name: "AzurePublicCloud" is duplicated in language scope: "java"',
   });
+  const overrideLocation = getSourceLocation(overrideCollisionDiagnostics[0].target);
+  const overrideSource = overrideLocation.file.text.slice(
+    overrideLocation.pos,
+    overrideLocation.end,
+  );
+  expect(overrideSource).toContain('members: #{ government: "AzurePublicCloud" }');
+  expect(overrideSource).toContain('"java"');
 
   const [, negatedCollisionDiagnostics] = await AzureCoreTester.compileAndDiagnose(`
     ${definitions}

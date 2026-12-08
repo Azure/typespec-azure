@@ -23,6 +23,7 @@ import { getEligibleServiceAudienceEntries, resolveServiceAudienceMemberName } f
 import {
   clientServiceAudienceMembersKey,
   getClientNameOverride,
+  getClientServiceAudienceMembersTarget,
   getClientServiceAudienceOptions,
 } from "../decorators.js";
 import type { TCGCContext } from "../interfaces.js";
@@ -156,16 +157,16 @@ function validateServiceAudienceMemberNames(tcgcContext: TCGCContext) {
       }
       for (const [name, duplicates] of duplicateTracker.entries()) {
         const hasOverride = duplicates.some(Boolean);
-        const decoratorNode = hasOverride
-          ? service.decorators.find((x) => x.definition?.name === "@clientServiceAudience")?.node
+        const decoratorTarget = hasOverride
+          ? getClientServiceAudienceMembersTarget(tcgcContext, service, scope)
           : undefined;
         tcgcContext.program.reportDiagnostic(
           createDuplicateClientNameDiagnostic(
             name,
             scope,
-            decoratorNode ?? service,
+            decoratorTarget ?? service,
             false,
-            decoratorNode ? "default" : "nonDecorator",
+            decoratorTarget ? "default" : "nonDecorator",
           ),
         );
       }
