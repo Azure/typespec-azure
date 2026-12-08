@@ -472,7 +472,11 @@ function collectRelevantScopes(
   clientNameMap: Map<Type, any>,
   dependents: readonly DependentFriendlyName[],
 ): (string | typeof AllScopes)[] {
-  const scopes = new Set<string | typeof AllScopes>([AllScopes, unmentionedScopeSentinel]);
+  const scopes = new Set<string | typeof AllScopes>([
+    AllScopes,
+    unmentionedScopeSentinel,
+    "autorest",
+  ]);
   for (const app of applications) {
     if (!app.scope) continue;
     const [negations = [], positives = []] = parseScopes(app.scope);
@@ -665,10 +669,11 @@ export const noUnnecessaryClientNameRule = createRule({
                     clientMap,
                     scope,
                   );
+                  const overridePrecedenceModes = scope === "autorest" ? [false, true] : [false];
                   return candidateTypeNames.some((candidateName) =>
                     candidateFriendlyContexts.some((candidateFriendlyCtx) =>
                       [true, false].some((useClientNameForFriendlyNameSource) =>
-                        [false, true].some((overridePrecedesFriendlyName) => {
+                        overridePrecedenceModes.some((overridePrecedesFriendlyName) => {
                           const before = getEffectiveSdkName(
                             currentState,
                             candidateName,

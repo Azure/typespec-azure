@@ -454,6 +454,26 @@ describe("allows necessary @clientName", () => {
       `,
       )
       .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyWidget")
+        @clientName("Widget", "autorest")
+        model Widget {}
+      `,
+      )
+      .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @friendlyName("FriendlyWidget")
+        @clientName("Widget", "python")
+        model Widget {}
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("Widget"));
   });
 
   it("allows @clientName on nested-namespace schema types when removing it changes AutoRest namespaced fallback", async () => {
