@@ -149,6 +149,9 @@ export type HeaderScalarWireType = type.EncodedBytes | HeaderScalarPtrType;
 /** parameter goes in multipart/form body */
 export interface MultipartFormBodyParameter extends HttpParameterBase {
   kind: "multipartFormBodyParam";
+
+  /** the name of the part in the multipart payload */
+  partName: string;
 }
 
 /**
@@ -685,9 +688,10 @@ export class MultipartFormBodyParameter
   extends HttpParameterBase
   implements MultipartFormBodyParameter
 {
-  constructor(name: string, type: type.WireType, style: ParameterStyle) {
+  constructor(name: string, partName: string, type: type.WireType, style: ParameterStyle) {
     super(name, type, style, "method");
     this.kind = "multipartFormBodyParam";
+    this.partName = partName;
   }
 }
 

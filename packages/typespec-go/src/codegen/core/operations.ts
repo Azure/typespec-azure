@@ -10,6 +10,7 @@ import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
 import { createRequestHandler } from "./request-handler.js";
 import { createResponseHandler } from "./response-handler.js";
+import { Scope } from "./scope.js";
 
 // represents the generated content for an operation group
 export class OperationGroupContent {
@@ -144,16 +145,21 @@ export function generateOperations(
     for (const clientAccessor of client.clientAccessors) {
       imports.addForType(clientAccessor.returns);
       const subClientDecl = go.getTypeDeclaration(clientAccessor.returns, pkg);
-      opText += helpers.formatDocComment(clientAccessor.docs);
-      opText += `func (client *${client.name}) ${clientAccessor.name}(${getAPIParametersSig(clientAccessor, imports)}) *${subClientDecl} {\n`;
-      opText += `${indent.get()}return &${subClientDecl}{\n`;
+      // the params are named after the sub-client's fields but must not collide with the receiver
+      const scope = Scope.forFunction(client.pkg, ["client"]);
+      const accessorParams = new Array<string>();
       const initFields = new Array<string>("internal: client.internal");
-      // propagate all client params
       for (const param of clientAccessor.parameters) {
+        imports.addForType(param.type);
+        const local = scope.declare(param.name, `${param.name}Param`);
+        accessorParams.push(`${local} ${go.getTypeDeclaration(param.type, client.pkg)}`);
         // by convention, the client accessor params have the
         // same name as their corresponding client fields.
-        initFields.push(`${param.name}: ${param.name}`);
+        initFields.push(`${param.name}: ${local}`);
       }
+      opText += helpers.formatDocComment(clientAccessor.docs);
+      opText += `func (client *${client.name}) ${clientAccessor.name}(${accessorParams.join(", ")}) *${subClientDecl} {\n`;
+      opText += `${indent.get()}return &${subClientDecl}{\n`;
 
       // accessor params and client fields are mutually exclusive
       // so we don't need to worry about potentials for duplication.
@@ -279,19 +285,45 @@ function generateConstructors(
       type,
     );
 
-    for (const ctorParam of consolidatedCtorParams) {
-      if (!go.isRequiredParameter(ctorParam.style)) {
-        // param is part of the options group
-        continue;
-      }
-      imports.addForType(ctorParam.type);
-      ctorParams.push(
-        `${ctorParam.name} ${helpers.formatParameterTypeName(client.pkg, ctorParam)}`,
-      );
-      if (ctorParam.docs.summary || ctorParam.docs.description) {
-        paramDocs.push(helpers.formatCommentAsBulletItem(ctorParam.name, ctorParam.docs));
+    // the params keep their names, anything the constructor introduces yields to them.
+    // a param's local can differ from its field's name so always use localFor().
+    const scope = Scope.forFunction(client.pkg, []);
+    const ctorLocals = new Map<string, string>();
+    const requiredCtorParams = consolidatedCtorParams.filter((param) =>
+      go.isRequiredParameter(param.style),
+    );
+    // the credential yields to the other params
+    for (const ctorParam of [
+      ...requiredCtorParams.filter((param) => param.kind !== "credentialParam"),
+      ...requiredCtorParams.filter((param) => param.kind === "credentialParam"),
+    ]) {
+      const local = scope.declareFor(ctorParam, ctorParam.name, `${ctorParam.name}Param`);
+      if (ctorParam.kind !== "credentialParam") {
+        ctorLocals.set(ctorParam.name, local);
       }
     }
+    const localFor = (param: go.ClientParameter): string =>
+      scope.lookup(param) ?? ctorLocals.get(param.name) ?? param.name;
+    for (const ctorParam of requiredCtorParams) {
+      imports.addForType(ctorParam.type);
+      ctorParams.push(
+        `${localFor(ctorParam)} ${helpers.formatParameterTypeName(client.pkg, ctorParam)}`,
+      );
+      if (ctorParam.docs.summary || ctorParam.docs.description) {
+        paramDocs.push(helpers.formatCommentAsBulletItem(localFor(ctorParam), ctorParam.docs));
+      }
+    }
+    const options = scope.declare("options", "opts");
+    const cl = scope.declare("cl");
+    const err = scope.declare("err");
+    const usesCloudConfig =
+      !!cloudEndpoint ||
+      (clientOptions.kind === "clientOptions" &&
+        constructor.parameters.some(
+          (param) => param.kind === "credentialParam" && param.type.kind === "tokenCredential",
+        ));
+    const cloudCfg = usesCloudConfig ? scope.declare("c") : "c";
+    const ok = usesCloudConfig ? scope.declare("ok") : "ok";
 
     const emitProlog = function (
       optionsTypeName: string,
@@ -299,8 +331,8 @@ function generateConstructors(
       plOpts?: string,
     ): string {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      let bodyText = `${indent.get()}if options == nil {\n`;
-      bodyText += `${indent.push().get()}options = ${optionsTypeName}{}\n`;
+      let bodyText = `${indent.get()}if ${options} == nil {\n`;
+      bodyText += `${indent.push().get()}${options} = ${optionsTypeName}{}\n`;
       bodyText += `${indent.pop().get()}}\n`;
       let apiVersionConfig = "";
       // check if there's an api version parameter
@@ -314,7 +346,13 @@ function generateConstructors(
         // emit empty path param checks
         if (param.kind === "pathScalarParam") {
           if (!param.isApiVersion) {
-            bodyText += helpers.emitEmptyPathParamCheck(param, "ctor", imports, indent);
+            bodyText += helpers.emitEmptyPathParamCheck(
+              param,
+              "ctor",
+              imports,
+              indent,
+              localFor(param),
+            );
           }
         }
 
@@ -333,18 +371,18 @@ function generateConstructors(
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud");
         imports.add("fmt");
         imports.add("reflect");
-        bodyText += `${indent.get()}if reflect.ValueOf(options.Cloud).IsZero() {\n`;
-        bodyText += `${indent.push().get()}options.Cloud = cloud.AzurePublic\n`;
+        bodyText += `${indent.get()}if reflect.ValueOf(${options}.Cloud).IsZero() {\n`;
+        bodyText += `${indent.push().get()}${options}.Cloud = cloud.AzurePublic\n`;
         bodyText += `${indent.pop().get()}}\n`;
-        bodyText += `${indent.get()}c, ok := options.Cloud.Services[ServiceName]\n`;
-        bodyText += `${indent.get()}if !ok {\n`;
+        bodyText += `${indent.get()}${cloudCfg}, ${ok} := ${options}.Cloud.Services[ServiceName]\n`;
+        bodyText += `${indent.get()}if !${ok} {\n`;
         bodyText += `${indent.push().get()}return nil, fmt.Errorf("provided Cloud field is missing configuration for %s", ServiceName)\n`;
         if (tokenAuth) {
-          bodyText += `${indent.pop().get()}} else if c.Audience == "" {\n`;
+          bodyText += `${indent.pop().get()}} else if ${cloudCfg}.Audience == "" {\n`;
           bodyText += `${indent.push().get()}return nil, fmt.Errorf("provided Cloud field is missing Audience for %s", ServiceName)\n`;
         }
         if (cloudEndpoint) {
-          bodyText += `${indent.pop().get()}} else if c.Endpoint == "" {\n`;
+          bodyText += `${indent.pop().get()}} else if ${cloudCfg}.Endpoint == "" {\n`;
           bodyText += `${indent.push().get()}return nil, fmt.Errorf("provided Cloud field is missing Endpoint for %s", ServiceName)\n`;
         }
         bodyText += `${indent.pop().get()}}\n`;
@@ -392,7 +430,7 @@ function generateConstructors(
           apiVersionConfig += "\n";
         }
       }
-      bodyText += `${indent.get()}cl, err := azcore.NewClient(moduleName, moduleVersion, runtime.PipelineOptions{${apiVersionConfig}${plOpts ?? ""}}, &options.ClientOptions)\n`;
+      bodyText += `${indent.get()}${cl}, ${err} := azcore.NewClient(moduleName, moduleVersion, runtime.PipelineOptions{${apiVersionConfig}${plOpts ?? ""}}, &${options}.ClientOptions)\n`;
       return bodyText;
     };
 
@@ -407,11 +445,12 @@ function generateConstructors(
 
     let prolog: string;
     if (credentialParam) {
+      const credential = localFor(credentialParam);
       switch (credentialParam.type.kind) {
         case "tokenCredential":
           imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore");
           paramDocs.push(
-            helpers.formatCommentAsBulletItem("credential", {
+            helpers.formatCommentAsBulletItem(credential, {
               summary: "used to authorize requests. Usually a credential from azidentity.",
             }),
           );
@@ -420,9 +459,9 @@ function generateConstructors(
               imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/policy");
               indent.push(); // level 2 for PipelineOptions fields
               indent.push(); // level 3 for BearerTokenOptions fields
-              const tokenPolicyOpts = `&policy.BearerTokenOptions{\n${indent.get()}InsecureAllowCredentialWithHTTP: options.InsecureAllowCredentialWithHTTP,\n${indent.pop().get()}}`;
+              const tokenPolicyOpts = `&policy.BearerTokenOptions{\n${indent.get()}InsecureAllowCredentialWithHTTP: ${options}.InsecureAllowCredentialWithHTTP,\n${indent.pop().get()}}`;
               // we assume a single scope. this is enforced when adapting the data from tcgc
-              const tokenPolicy = `\n${indent.get()}PerCall: []policy.Policy{\n${indent.get()}runtime.NewBearerTokenPolicy(credential, []string{c.Audience + "${helpers.splitScope(credentialParam.type.scopes[0]).scope}"}, ${tokenPolicyOpts}),\n${indent.get()}},\n`;
+              const tokenPolicy = `\n${indent.get()}PerCall: []policy.Policy{\n${indent.get()}runtime.NewBearerTokenPolicy(${credential}, []string{${cloudCfg}.Audience + "${helpers.splitScope(credentialParam.type.scopes[0]).scope}"}, ${tokenPolicyOpts}),\n${indent.get()}},\n`;
               indent.pop(); // back to level 1
               prolog = emitProlog(
                 go.getTypeDeclaration(clientOptions, client.pkg, true),
@@ -439,11 +478,17 @@ function generateConstructors(
                 // emit empty path param checks
                 if (param.kind === "pathScalarParam") {
                   if (!param.isApiVersion) {
-                    prolog += helpers.emitEmptyPathParamCheck(param, "ctor", imports, indent);
+                    prolog += helpers.emitEmptyPathParamCheck(
+                      param,
+                      "ctor",
+                      imports,
+                      indent,
+                      localFor(param),
+                    );
                   }
                 }
               }
-              prolog += `${indent.get()}cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)\n`;
+              prolog += `${indent.get()}${cl}, ${err} := arm.NewClient(moduleName, moduleVersion, ${credential}, ${options})\n`;
               break;
           }
           break;
@@ -453,9 +498,9 @@ function generateConstructors(
     }
 
     // add client options last
-    ctorParams.push(`options ${helpers.formatParameterTypeName(client.pkg, clientOptions)}`);
+    ctorParams.push(`${options} ${helpers.formatParameterTypeName(client.pkg, clientOptions)}`);
     paramDocs.push(
-      helpers.formatCommentAsBulletItem("options", {
+      helpers.formatCommentAsBulletItem(options, {
         summary: "Contains optional client configuration. Pass nil to accept the default values.",
       }),
     );
@@ -467,8 +512,8 @@ function generateConstructors(
 
     ctorText += `func ${constructor.name}(${ctorParams.join(", ")}) (*${client.name}, error) {\n`;
     ctorText += prolog;
-    ctorText += `${indent.get()}if err != nil {\n`;
-    ctorText += `${indent.push().get()}return nil, err\n`;
+    ctorText += `${indent.get()}if ${err} != nil {\n`;
+    ctorText += `${indent.push().get()}return nil, ${err}\n`;
     ctorText += `${indent.pop().get()}}\n`;
 
     const emitClientSideDefaults = function (param: go.ClientParameter): void {
@@ -479,9 +524,10 @@ function generateConstructors(
         } else {
           name = naming.ensureNameCase(param.name);
         }
-        ctorText += `${indent.get()}${param.name} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(param.style), true)}\n`;
-        ctorText += `${indent.get()}if options.${name} != ${helpers.zeroValue(param)} {\n`;
-        ctorText += `${indent.push().get()}${param.name} = ${go.isAPIVersionParameter(param) ? "" : "*"}options.${name}\n`;
+        const local = scope.declareFor(param, param.name);
+        ctorText += `${indent.get()}${local} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(param.style), true)}\n`;
+        ctorText += `${indent.get()}if ${options}.${name} != ${helpers.zeroValue(param)} {\n`;
+        ctorText += `${indent.push().get()}${local} = ${go.isAPIVersionParameter(param) ? "" : "*"}${options}.${name}\n`;
         ctorText += `${indent.pop().get()}}\n`;
       }
     };
@@ -504,7 +550,7 @@ function generateConstructors(
       uriPathSegment: string = param.uriPathSegment,
     ): void {
       if (!go.isRequiredParameter(param.style) && !go.isClientSideDefault(param.style)) {
-        const optionField = `options.${go.isAPIVersionParameter(param) ? "APIVersion" : naming.ensureNameCase(param.name)}`;
+        const optionField = `${options}.${go.isAPIVersionParameter(param) ? "APIVersion" : naming.ensureNameCase(param.name)}`;
         const formattedOption = go.isAPIVersionParameter(param)
           ? optionField
           : helpers.formatValue(optionField, param.type, imports);
@@ -515,26 +561,27 @@ function generateConstructors(
         ctorText += `${indent.pop().get()}}\n`;
         return;
       }
-      ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${uriPathSegment}}", ${helpers.formatValue(param.name, param.type, imports)})\n`;
+      ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${uriPathSegment}}", ${helpers.formatValue(localFor(param), param.type, imports)})\n`;
     };
 
     // construct the supplemental path and join it to the endpoint
     if (clientEndpoint?.supplemental) {
-      const endpointParam = clientEndpoint.parameter;
+      const endpoint = localFor(clientEndpoint.parameter);
       if (clientEndpoint.supplemental.parameters.length > 0) {
         imports.add("strings");
-        ctorText += `${indent.get()}host := "${clientEndpoint.supplemental.path}"\n`;
+        const host = scope.declare("host");
+        ctorText += `${indent.get()}${host} := "${clientEndpoint.supplemental.path}"\n`;
         for (const param of clientEndpoint.supplemental.parameters) {
-          emitEndpointTemplateReplacement("host", param);
+          emitEndpointTemplateReplacement(host, param);
         }
-        ctorText += `${indent.get()}${endpointParam.name} = runtime.JoinPaths(${endpointParam.name}, host)\n`;
+        ctorText += `${indent.get()}${endpoint} = runtime.JoinPaths(${endpoint}, ${host})\n`;
       } else {
         // there are no params for the supplemental host, so just append it
-        ctorText += `${indent.get()}${endpointParam.name} = runtime.JoinPaths(${endpointParam.name}, "${clientEndpoint.supplemental.path}")\n`;
+        ctorText += `${indent.get()}${endpoint} = runtime.JoinPaths(${endpoint}, "${clientEndpoint.supplemental.path}")\n`;
       }
     } else if (cloudEndpoint) {
-      const targetVar = cloudEndpoint.parameter.name;
-      ctorText += `${indent.get()}${targetVar} := c.Endpoint\n`;
+      const targetVar = scope.declareFor(cloudEndpoint.parameter, cloudEndpoint.parameter.name);
+      ctorText += `${indent.get()}${targetVar} := ${cloudCfg}.Endpoint\n`;
       if (cloudEndpoint.parameters.length > 0) {
         imports.add("strings");
         const bindings = cloudEndpoint.bindings;
@@ -545,28 +592,32 @@ function generateConstructors(
         } else {
           const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
           const uniqueEndpoints = endpointSet.size === bindings.length;
-          ctorText += `${indent.get()}switch${uniqueEndpoints ? " c.Endpoint" : ""} {\n`;
+          ctorText += `${indent.get()}switch${uniqueEndpoints ? ` ${cloudCfg}.Endpoint` : ""} {\n`;
           for (const { configuration, parameters } of bindings) {
             const caseExpr = uniqueEndpoints
               ? JSON.stringify(configuration.endpoint)
-              : `c.Endpoint == ${JSON.stringify(configuration.endpoint)} && c.Audience == ${JSON.stringify(configuration.audience)}`;
+              : `${cloudCfg}.Endpoint == ${JSON.stringify(configuration.endpoint)} && ${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`;
             ctorText += `${indent.get()}case ${caseExpr}:\n`;
             if (parameters.length > 0) {
               indent.push();
               for (const binding of parameters) {
                 const param = binding.parameter;
                 if (go.isRequiredParameter(param.style) || go.isClientSideDefault(param.style)) {
-                  ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${helpers.formatValue(param.name, param.type, imports)})\n`;
+                  ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${helpers.formatValue(localFor(param), param.type, imports)})\n`;
                   continue;
                 }
-                const optionField = `options.${go.isAPIVersionParameter(param) ? "APIVersion" : naming.ensureNameCase(param.name)}`;
+                const fieldName = go.isAPIVersionParameter(param)
+                  ? "APIVersion"
+                  : naming.ensureNameCase(param.name);
+                const optionField = `${options}.${fieldName}`;
                 const formattedOption = go.isAPIVersionParameter(param)
                   ? optionField
                   : helpers.formatValue(optionField, param.type, imports);
                 if (binding.style === "required") {
                   imports.add("errors");
                   ctorText += `${indent.get()}if ${optionField} == ${helpers.zeroValue(param)} {\n`;
-                  ctorText += `${indent.push().get()}return nil, errors.New("${optionField} is required for the selected cloud configuration")\n`;
+                  // the message names the public options field, not the local
+                  ctorText += `${indent.push().get()}return nil, errors.New("options.${fieldName} is required for the selected cloud configuration")\n`;
                   ctorText += `${indent.pop().get()}}\n`;
                   ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
                 } else {
@@ -610,15 +661,7 @@ function generateConstructors(
     }
 
     // construct client literal
-    let clientVar = "client";
-    // ensure clientVar doesn't collide with any params
-    for (const param of consolidatedCtorParams) {
-      if (param.name === clientVar) {
-        clientVar = naming.ensureNameCase(client.name, true);
-        break;
-      }
-    }
-
+    const clientVar = scope.declare("client", naming.ensureNameCase(client.name, true));
     ctorText += `${indent.get()}${clientVar} := &${client.name}{\n`;
     // NOTE: we don't enumerate consolidatedCtorParams here
     // as any supplemental endpoint params are ephemeral and
@@ -628,10 +671,10 @@ function generateConstructors(
       if (go.isLiteralParameter(parameter.style)) {
         continue;
       }
-      // each client field will have a matching parameter with the same name
-      ctorText += `${indent.get()}${parameter.name}: ${parameter.name},\n`;
+      // each client field is populated from its ctor param or a local of the same name
+      ctorText += `${indent.get()}${parameter.name}: ${localFor(parameter)},\n`;
     }
-    ctorText += `${indent.get()}internal: cl,\n`;
+    ctorText += `${indent.get()}internal: ${cl},\n`;
     indent.pop();
     ctorText += `${indent.get()}}\n`;
     ctorText += `${indent.get()}return ${clientVar}, nil\n`;
@@ -667,14 +710,14 @@ function getZeroReturnValue(method: go.MethodType, forFetcher: boolean): string 
  * e.g. page.Foo != nil && page.Foo.Bar != nil
  *
  * @param segments the field segments
- * @param varName optional variable name containing the fields
+ * @param varName the variable name containing the fields
  * @param omitLastSegment when true, omits the last item in segments.
  *   note that this can cause the function to return the empty string when segments.length === 1
  * @returns the sequence of nil checks
  */
 function generateNilChecks(
   segments: Array<go.ModelField>,
-  varName: string = "page",
+  varName: string,
   omitLastSegment = false,
 ): string {
   const checks: string[] = [];
@@ -701,6 +744,7 @@ function generateNilChecks(
  * @param options emitter options
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param scope the scope of the function that creates the pager
  * @returns the complete call to runtime.NewPager(...)
  */
 function emitPagerDefinition(
@@ -708,19 +752,21 @@ function emitPagerDefinition(
   options: go.Options,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
   imports.add("context");
   // BEGIN runtime.NewPager
   let text = `runtime.NewPager(runtime.PagingHandler[${method.returns.name}]{\n`;
 
   // BEGIN More func
-  text += `${indent.push().get()}More: func(page ${method.returns.name}) bool {\n`;
+  const morePage = scope.child().declare("page");
+  text += `${indent.push().get()}More: func(${morePage} ${method.returns.name}) bool {\n`;
   indent.push();
   if (method.strategy) {
     const moreForNextLinkPath = function (strategy: go.PageableStrategyNextLink): void {
-      const nilChecks = generateNilChecks(strategy.nextLinkPath);
+      const nilChecks = generateNilChecks(strategy.nextLinkPath, morePage);
       const nextLinkPath = helpers.buildNextLinkPath(strategy);
-      text += `${indent.get()}return ${nilChecks} && len(*page.${nextLinkPath}) > 0\n`;
+      text += `${indent.get()}return ${nilChecks} && len(*${morePage}.${nextLinkPath}) > 0\n`;
     };
 
     switch (method.strategy.kind) {
@@ -728,7 +774,7 @@ function emitPagerDefinition(
         switch (method.strategy.responseToken.kind) {
           case "headerScalarResponse":
             const tokenRespField = method.strategy.responseToken.fieldName;
-            text += `${indent.get()}return page.${tokenRespField} != nil && len(*page.${tokenRespField}) > 0\n`;
+            text += `${indent.get()}return ${morePage}.${tokenRespField} != nil && len(*${morePage}.${tokenRespField}) > 0\n`;
             break;
           case "nextLink":
             moreForNextLinkPath(method.strategy.responseToken);
@@ -753,7 +799,11 @@ function emitPagerDefinition(
   // END More func
 
   // BEGIN Fetcher func
-  text += `${indent.get()}Fetcher: func(ctx context.Context, page *${method.returns.name}) (${method.returns.name}, error) {\n`;
+  const fetcher = scope.child();
+  const page = fetcher.declare("page");
+  // NOTE: ctx intentionally replaces any enclosing ctx (e.g. an LRO's) as it's the same logical
+  // value. the method's params can't be named ctx (they're renamed during adaptation).
+  text += `${indent.get()}Fetcher: func(ctx context.Context, ${page} *${method.returns.name}) (${method.returns.name}, error) {\n`;
   indent.push();
   if (options["generate-fakes"]) {
     text += `${indent.get()}ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "${method.receiver.type.name}.${method.name}")\n`;
@@ -765,7 +815,7 @@ function emitPagerDefinition(
     switch (method.strategy.kind) {
       case "continuationToken": {
         const ms = method.strategy;
-        const optionsCopy = "nextOpts";
+        const optionsCopy = fetcher.declare("nextOpts");
         text += `${indent.get()}${optionsCopy} := ${method.optionalParamsGroup.groupName}{}\n`;
         text += `${indent.get()}${helpers.buildIfBlock(indent, {
           condition: `${method.optionalParamsGroup.name} != nil`,
@@ -783,15 +833,15 @@ function emitPagerDefinition(
             if (ms.responseToken.nextLinkPath.length > 1) {
               // we don't need to check the last field for nil as we'll just
               // assign it to the corresponding field in the options param
-              nestedNilChecks = ` && ${generateNilChecks(ms.responseToken.nextLinkPath, "page", true)}`;
+              nestedNilChecks = ` && ${generateNilChecks(ms.responseToken.nextLinkPath, page, true)}`;
             }
             break;
         }
 
         text += `${indent.get()}${helpers.buildIfBlock(indent, {
-          condition: `page != nil${nestedNilChecks}`,
+          condition: `${page} != nil${nestedNilChecks}`,
           body: (indent) =>
-            `${indent.get()}${optionsCopy}.${ms.requestToken.name} = page.${respToken}\n`,
+            `${indent.get()}${optionsCopy}.${ms.requestToken.name} = ${page}.${respToken}\n`,
         })}\n`;
 
         optionsParam = `&${optionsCopy}`;
@@ -800,25 +850,29 @@ function emitPagerDefinition(
       case "nextLink": {
         const nextLinkPath = helpers.buildNextLinkPath(method.strategy);
         if (method.kind === "pageableMethod") {
-          text += `${indent.get()}nextLink := ""\n`;
-          nextLinkParam = "nextLink";
-          text += `${indent.get()}if page != nil {\n`;
-          text += `${indent.push().get()}nextLink = *page.${nextLinkPath}\n`;
+          const nextLink = fetcher.declare("nextLink");
+          text += `${indent.get()}${nextLink} := ""\n`;
+          nextLinkParam = nextLink;
+          text += `${indent.get()}if ${page} != nil {\n`;
+          text += `${indent.push().get()}${nextLink} = *${page}.${nextLinkPath}\n`;
           text += `${indent.pop().get()}}\n`;
         } else {
-          nextLinkParam = `*page.${nextLinkPath}`;
+          nextLinkParam = `*${page}.${nextLinkPath}`;
         }
       }
     }
   }
 
+  const req = fetcher.declare("req");
+  const err = fetcher.declare("err");
+  const resp = fetcher.declare("resp");
   const reqParams = helpers.getCreateRequestParameters(method, nextLinkParam, optionsParam);
-  text += `${indent.get()}req, err := client.${method.naming.requestMethod}(${reqParams})\n`;
-  text += `${indent.get()}${helpers.buildErrCheck(indent, "err", getZeroReturnValue(method, true))}\n`;
+  text += `${indent.get()}${req}, ${err} := client.${method.naming.requestMethod}(${reqParams})\n`;
+  text += `${indent.get()}${helpers.buildErrCheck(indent, err, getZeroReturnValue(method, true))}\n`;
 
-  text += `${indent.get()}resp, err := client.internal.Pipeline().Do(req)\n`;
-  text += `${indent.get()}${helpers.buildErrCheck(indent, "err", getZeroReturnValue(method, true))}\n`;
-  text += `${indent.get()}return client.${method.naming.responseMethod}(resp, ${helpers.formatStatusCodes(method.httpStatusCodes)})\n`;
+  text += `${indent.get()}${resp}, ${fetcher.reuse(err)} := client.internal.Pipeline().Do(${req})\n`;
+  text += `${indent.get()}${helpers.buildErrCheck(indent, err, getZeroReturnValue(method, true))}\n`;
+  text += `${indent.get()}return client.${method.naming.responseMethod}(${resp}, ${helpers.formatStatusCodes(method.httpStatusCodes)})\n`;
   text += `${indent.pop().get()}},\n`;
   // END Fetcher func
 
@@ -870,45 +924,48 @@ function generateOperation(
   }
 
   text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${methodName}(${params}) (${returns.join(", ")}) {\n`;
+  const scope = getMethodScope(method);
   if (method.kind === "pageableMethod") {
     text += `${indent.get()}return `;
-    text += emitPagerDefinition(method, options, imports, indent);
+    text += emitPagerDefinition(method, options, imports, indent, scope);
     text += "}\n\n";
     return text;
   }
 
-  text += `${indent.get()}var err error\n`;
-  text += emitFakeAndSpanSupport(method, options, indent);
+  // the deferred call to endSpan observes this error so it must never be shadowed.
+  // any := that assigns it must use scope.reuse() which ensures it's in this scope.
+  const err = scope.declare("err");
+  text += `${indent.get()}var ${err} error\n`;
+  text += emitFakeAndSpanSupport(method, options, indent, scope, err);
 
   if (method.kind === "sseMethod") {
-    text += emitSseBody(method, imports, indent);
+    text += emitSseBody(method, imports, indent, scope, err);
     text += "}\n\n";
     return text;
   }
 
+  const req = scope.declare("req");
+  const httpResp = scope.declare("httpResp");
   const reqParams = helpers.getCreateRequestParameters(
     method,
     method.kind === "lroPageableMethod" ? `""` : undefined,
   );
-  text += `${indent.get()}req, err := client.${method.naming.requestMethod}(${reqParams})\n`;
-  text += `${indent.get()}${helpers.buildErrCheck(indent, "err", getZeroReturnValue(method, false))}\n`;
+  text += `${indent.get()}${req}, ${scope.reuse(err)} := client.${method.naming.requestMethod}(${reqParams})\n`;
+  text += `${indent.get()}${helpers.buildErrCheck(indent, err, getZeroReturnValue(method, false))}\n`;
 
-  text += `${indent.get()}httpResp, err := client.internal.Pipeline().Do(req)\n`;
-  text += `${indent.get()}${helpers.buildErrCheck(indent, "err", getZeroReturnValue(method, false))}\n`;
+  text += `${indent.get()}${httpResp}, ${scope.reuse(err)} := client.internal.Pipeline().Do(${req})\n`;
+  text += `${indent.get()}${helpers.buildErrCheck(indent, err, getZeroReturnValue(method, false))}\n`;
 
   // NOTE: for an LRO's op method we never invoke the response handler.
   // for vanilla LRO's we don't emit one, only for pageable LROs and in
   // that case the response handler is invoked by the fetcher.
   if (needsResponseHandler(method) && !go.isLROMethod(method)) {
     // methods that return a modeled type, headers, or both call the method's response handler
-    const responseCall = `client.${method.naming.responseMethod}(httpResp, ${helpers.formatStatusCodes(method.httpStatusCodes)})`;
+    const responseCall = `client.${method.naming.responseMethod}(${httpResp}, ${helpers.formatStatusCodes(method.httpStatusCodes)})`;
     if (options["inject-spans"]) {
-      const responseVar = helpers.getUniqueVarName(helpers.getMethodParameters(method), [
-        "resp",
-        "response",
-      ]);
-      text += `${indent.get()}${responseVar}, err := ${responseCall}\n`;
-      text += `${indent.get()}return ${responseVar}, err\n`;
+      const responseVar = scope.declare("resp", "response");
+      text += `${indent.get()}${responseVar}, ${scope.reuse(err)} := ${responseCall}\n`;
+      text += `${indent.get()}return ${responseVar}, ${err}\n`;
     } else {
       text += `${indent.get()}return ${responseCall}\n`;
     }
@@ -916,22 +973,22 @@ function generateOperation(
     // no response handler so we emit the status code check here
     const zeroResp = getZeroReturnValue(method, false);
     text += `${indent.get()}${helpers.buildIfBlock(indent, {
-      condition: `!runtime.HasStatusCode(httpResp, ${helpers.formatStatusCodes(method.httpStatusCodes)})`,
+      condition: `!runtime.HasStatusCode(${httpResp}, ${helpers.formatStatusCodes(method.httpStatusCodes)})`,
       body: (indent) =>
         options["inject-spans"]
-          ? `${indent.get()}err = runtime.NewResponseError(httpResp)\n${indent.get()}return ${zeroResp}, err\n`
-          : `${indent.get()}return ${zeroResp}, runtime.NewResponseError(httpResp)\n`,
+          ? `${indent.get()}${err} = runtime.NewResponseError(${httpResp})\n${indent.get()}return ${zeroResp}, ${err}\n`
+          : `${indent.get()}return ${zeroResp}, runtime.NewResponseError(${httpResp})\n`,
     })}\n`;
 
     if (go.isLROMethod(method)) {
-      text += `${indent.get()}return httpResp, nil\n`;
+      text += `${indent.get()}return ${httpResp}, nil\n`;
     } else if (method.returns.result) {
       switch (method.returns.result.kind) {
         case "binaryResult":
-          text += `${indent.get()}return ${method.returns.name}{${method.returns.result.fieldName}: httpResp.Body}, nil\n`;
+          text += `${indent.get()}return ${method.returns.name}{${method.returns.result.fieldName}: ${httpResp}.Body}, nil\n`;
           break;
         case "headAsBooleanResult":
-          text += `${indent.get()}return ${method.returns.name}{${method.returns.result.fieldName}: httpResp.StatusCode >= 200 && httpResp.StatusCode < 300}, nil\n`;
+          text += `${indent.get()}return ${method.returns.name}{${method.returns.result.fieldName}: ${httpResp}.StatusCode >= 200 && ${httpResp}.StatusCode < 300}, nil\n`;
           break;
         default:
           // we should never get here as the remaining kinds are all modeled results
@@ -957,27 +1014,48 @@ function generateOperation(
  * @param method the method for which to emit the setup
  * @param options the emitter options
  * @param indent the indentation helper currently in scope
+ * @param scope the scope of the method's body
+ * @param err the name of the method's error variable
  * @returns the text for the context setup
  */
 function emitFakeAndSpanSupport(
   method: go.MethodType,
   options: go.Options,
   indent: helpers.Indentation,
+  scope: Scope,
+  err: string,
 ): string {
   let text = "";
   let operationName = `"${method.receiver.type.name}.${method.name}"`;
   if (options["generate-fakes"] && options["inject-spans"]) {
-    text += `${indent.get()}const operationName = ${operationName}\n`;
-    operationName = "operationName";
+    const operationNameConst = scope.declare("operationName");
+    text += `${indent.get()}const ${operationNameConst} = ${operationName}\n`;
+    operationName = operationNameConst;
   }
   if (options["generate-fakes"]) {
     text += `${indent.get()}ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, ${operationName})\n`;
   }
   if (options["inject-spans"]) {
-    text += `${indent.get()}ctx, endSpan := runtime.StartSpan(ctx, ${operationName}, client.internal.Tracer(), nil)\n`;
-    text += `${indent.get()}defer func() { endSpan(err) }()\n`;
+    const endSpan = scope.declare("endSpan");
+    text += `${indent.get()}${scope.reuse("ctx")}, ${endSpan} := runtime.StartSpan(ctx, ${operationName}, client.internal.Tracer(), nil)\n`;
+    text += `${indent.get()}defer func() { ${endSpan}(${err}) }()\n`;
   }
   return text;
+}
+
+/**
+ * creates the scope for the body of a method's public API
+ *
+ * @param method the method for which to create the scope
+ * @returns the scope containing the receiver and the method's params
+ */
+function getMethodScope(method: go.MethodType): Scope {
+  const names = [method.receiver.name];
+  if (method.kind !== "pageableMethod") {
+    names.push("ctx");
+  }
+  names.push(...helpers.getMethodParameters(method).map((param) => param.name));
+  return Scope.forFunction(method.receiver.type.pkg, names);
 }
 
 /**
@@ -1011,22 +1089,8 @@ function needsResponseHandler(method: go.MethodType): boolean {
  * @param imports the import manager currently in scope
  * @returns the text for the method parameters
  */
-function getAPIParametersSig(
-  method: go.ClientAccessor | go.MethodType,
-  imports: ImportManager,
-): string {
-  let params = new Array<string>();
-  if (method.kind === "clientAccessor") {
-    // client accessor params don't have a concept
-    // of optionality nor do they contain literals
-    for (const param of method.parameters) {
-      imports.addForType(param.type);
-      params.push(`${param.name} ${go.getTypeDeclaration(param.type, method.receiver.type.pkg)}`);
-    }
-  } else {
-    params = getAPIParameters(method, imports);
-  }
-  return params.join(", ");
+function getAPIParametersSig(method: go.MethodType, imports: ImportManager): string {
+  return getAPIParameters(method, imports).join(", ");
 }
 
 /**
@@ -1104,25 +1168,32 @@ function generateLROBeginMethod(
     text += helpers.formatCommentAsBulletItem(param.name, param.docs);
   }
   text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${method.name}(${params}) (${returns.join(", ")}) {\n`;
+  const scope = getMethodScope(method);
   let pollerType = "nil";
   let pollerTypeParam = `[${method.returns.name}]`;
   if (method.kind === "lroPageableMethod") {
     // for paged LROs, we construct a pager and pass it to the LRO ctor.
+    const pager = scope.declare("pager");
     pollerTypeParam = `[*runtime.Pager${pollerTypeParam}]`;
-    pollerType = "&pager";
-    text += `${indent.get()}pager := `;
-    text += emitPagerDefinition(method, options, imports, indent);
+    pollerType = `&${pager}`;
+    text += `${indent.get()}${pager} := `;
+    text += emitPagerDefinition(method, options, imports, indent, scope);
   }
 
-  text += `${indent.get()}if options == nil || options.ResumeToken == "" {\n`;
+  const optionsName = method.optionalParamsGroup.name;
+  text += `${indent.get()}if ${optionsName} == nil || ${optionsName}.ResumeToken == "" {\n`;
   indent.push();
 
   // creating the poller from response branch
+  const newPollerScope = scope.child();
+  const resp = newPollerScope.declare("resp");
+  const err = newPollerScope.declare("err");
+  const poller = newPollerScope.declare("poller");
 
   const opName = naming.getEscapedReservedName(method.naming.operationMethod, "Operation");
-  text += `${indent.get()}resp, err := client.${opName}(${helpers.getCreateRequestParameters(method)})\n`;
-  text += `${indent.get()}if err != nil {\n`;
-  text += `${indent.push().get()}return ${zeroResp}, err\n`;
+  text += `${indent.get()}${resp}, ${err} := client.${opName}(${helpers.getCreateRequestParameters(method)})\n`;
+  text += `${indent.get()}if ${err} != nil {\n`;
+  text += `${indent.push().get()}return ${zeroResp}, ${err}\n`;
   text += `${indent.pop().get()}}\n`;
 
   let finalStateVia = "";
@@ -1147,13 +1218,13 @@ function generateLROBeginMethod(
     }
   }
 
-  text += `${indent.get()}poller, err := runtime.NewPoller`;
+  text += `${indent.get()}${poller}, ${newPollerScope.reuse(err)} := runtime.NewPoller`;
   if (finalStateVia === "" && pollerType === "nil" && !options["inject-spans"]) {
     // the generic type param is redundant when it's also specified in the
     // options struct so we only include it when there's no options.
     text += pollerTypeParam;
   }
-  text += "(resp, client.internal.Pipeline(), ";
+  text += `(${resp}, client.internal.Pipeline(), `;
   if (
     finalStateVia === "" &&
     pollerType === "nil" &&
@@ -1181,7 +1252,7 @@ function generateLROBeginMethod(
     indent.pop();
     text += `${indent.get()}})\n`;
   }
-  text += `${indent.get()}return poller, err\n`;
+  text += `${indent.get()}return ${poller}, ${err}\n`;
   indent.pop();
   text += `${indent.get()}} else {\n`;
   indent.push();
@@ -1192,7 +1263,7 @@ function generateLROBeginMethod(
   if (pollerType === "nil" && !options["inject-spans"]) {
     text += pollerTypeParam;
   }
-  text += "(options.ResumeToken, client.internal.Pipeline(), ";
+  text += `(${optionsName}.ResumeToken, client.internal.Pipeline(), `;
   if (pollerType === "nil" && !options["inject-spans"]) {
     text += "nil)\n";
   } else {
@@ -1226,24 +1297,19 @@ function emitSseBody(
   method: go.SseMethod,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
+  err: string,
 ): string {
   const lastEventID = getSseLastEventID(method);
-  const usedNames = new Set(helpers.getMethodParameters(method).map((param) => param.name));
-  const variableName = (base: string): string => {
-    let name = base;
-    let suffix = 0;
-    while (usedNames.has(name)) {
-      name = `${base}${++suffix}`;
-    }
-    usedNames.add(name);
-    return name;
-  };
-  const optionsCopy = variableName("connectionOptions");
-  const connect = variableName("connect");
-  const cursor = variableName("lastEventID");
-  const reader = variableName("reader");
-  const initialResponse = variableName("initialResponse");
-  const result = variableName("result");
+  const optionsCopy = scope.declare("connectionOptions");
+  const connect = scope.declare("connect");
+  const reader = scope.declare("reader");
+  const initialResponse = scope.declare("initialResponse");
+  const result = scope.declare("result");
+  const connectScope = scope.child();
+  const cursor = connectScope.declare("lastEventID");
+  const httpResp = connectScope.declare("httpResp");
+  const respErr = connectScope.declare("respErr");
   const hasHeaders = method.returns.headers.length > 0;
   const optionsName = method.optionalParamsGroup.name;
   let body = `${indent.get()}${optionsCopy} := ${method.optionalParamsGroup.groupName}{}\n`;
@@ -1255,31 +1321,32 @@ function emitSseBody(
     body += `${indent.get()}var ${initialResponse} *http.Response\n`;
   }
   imports.add("io");
+  // NOTE: ctx intentionally replaces the method's ctx as it's the same logical value
   body += `${indent.get()}${connect} := func(ctx context.Context, ${cursor} string) (io.ReadCloser, error) {\n`;
   body += `${indent.push().get()}${optionsCopy}.${lastEventID.name} = ${cursor}\n`;
-  body += `${indent.get()}httpResp, respErr := client.${method.naming.operationMethod}(${helpers.getCreateRequestParameters(method, undefined, `&${optionsCopy}`)})\n`;
+  body += `${indent.get()}${httpResp}, ${respErr} := client.${method.naming.operationMethod}(${helpers.getCreateRequestParameters(method, undefined, `&${optionsCopy}`)})\n`;
   if (hasHeaders) {
     body += `${indent.get()}${helpers.buildIfBlock(indent, {
       condition: `${initialResponse} == nil`,
-      body: (indent) => `${indent.get()}${initialResponse} = httpResp\n`,
+      body: (indent) => `${indent.get()}${initialResponse} = ${httpResp}\n`,
     })}\n`;
   }
-  body += `${indent.get()}return runtime.SSEResponse(httpResp, respErr, ${helpers.formatStatusCodes(method.httpStatusCodes)})\n`;
+  body += `${indent.get()}return runtime.SSEResponse(${httpResp}, ${respErr}, ${helpers.formatStatusCodes(method.httpStatusCodes)})\n`;
   body += `${indent.pop().get()}}\n`;
   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
   if (!method.returns.result || method.returns.result.kind !== "sseResult") {
     throw new Error("missing result");
   }
-  body += `${indent.get()}${reader}, err := streaming.NewSSEReader(ctx, ${connect}, streaming.SSEHandler[${go.getTypeDeclaration(method.returns.result.type.eventType, method.receiver.type.pkg)}]{\n`;
-  body += `${indent.push().get()}Decode: decode${method.returns.result.type.eventType.name},\n`;
+  body += `${indent.get()}${reader}, ${scope.reuse(err)} := streaming.NewSSEReader(ctx, ${connect}, streaming.SSEHandler[${go.getTypeDeclaration(method.returns.result.type.eventType, method.receiver.type.pkg)}]{\n`;
+  body += `${indent.push().get()}Decode: ${go.getSseDecoderName(method.returns.result.type.eventType)},\n`;
   body += `${indent.pop().get()}}, &streaming.SSEReaderOptions{LastEventID: ${optionsCopy}.${lastEventID.name}})\n`;
-  body += `${indent.get()}${helpers.buildErrCheck(indent, "err", getZeroReturnValue(method, false))}\n`;
+  body += `${indent.get()}${helpers.buildErrCheck(indent, err, getZeroReturnValue(method, false))}\n`;
   if (hasHeaders) {
-    body += `${indent.get()}${result}, err := client.${method.naming.responseMethod}(${initialResponse})\n`;
+    body += `${indent.get()}${result}, ${scope.reuse(err)} := client.${method.naming.responseMethod}(${initialResponse})\n`;
     body += `${indent.get()}${helpers.buildIfBlock(indent, {
-      condition: "err != nil",
+      condition: `${err} != nil`,
       body: (indent) =>
-        `${indent.get()}_ = ${reader}.Close()\n${indent.get()}return ${getZeroReturnValue(method, false)}, err\n`,
+        `${indent.get()}_ = ${reader}.Close()\n${indent.get()}return ${getZeroReturnValue(method, false)}, ${err}\n`,
     })}\n`;
     body += `${indent.get()}${result}.Stream = ${reader}\n`;
     body += `${indent.get()}return ${result}, nil\n`;
@@ -1324,18 +1391,21 @@ function generateSseOperation(
   let text = `// ${method.naming.operationMethod} opens a connection for the ${method.name} stream.\n`;
   text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${method.naming.operationMethod}(${params.join(", ")}) (*http.Response, error) {\n`;
 
-  text += `${indent.get()}req, err := client.${method.naming.requestMethod}(${helpers.getCreateRequestParameters(method)})\n`;
-  text += `${indent.get()}${helpers.buildErrCheck(indent, "err", "nil")}\n`;
+  const scope = getMethodScope(method);
+  const req = scope.declare("req");
+  const err = scope.declare("err");
+  text += `${indent.get()}${req}, ${err} := client.${method.naming.requestMethod}(${helpers.getCreateRequestParameters(method)})\n`;
+  text += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
 
   const lastEventID = getSseLastEventID(method);
   const optionsName = method.optionalParamsGroup.name;
   text += `${indent.get()}${helpers.buildIfBlock(indent, {
     condition: `${optionsName} != nil && ${optionsName}.${lastEventID.name} != ""`,
     body: (indent) =>
-      `${indent.get()}req.Raw().Header.Set("Last-Event-ID", ${optionsName}.${lastEventID.name})\n`,
+      `${indent.get()}${req}.Raw().Header.Set("Last-Event-ID", ${optionsName}.${lastEventID.name})\n`,
   })}\n`;
 
-  text += `${indent.get()}return client.internal.Pipeline().Do(req)\n`;
+  text += `${indent.get()}return client.internal.Pipeline().Do(${req})\n`;
   text += "}\n\n"; // end func
   return text;
 }

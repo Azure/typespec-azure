@@ -9,6 +9,7 @@ import * as tcgc from "@azure-tools/typespec-client-generator-core";
 import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
 import * as go from "../codemodel/index.js";
+import { AzcorePackageNames, GeneratedHelperNames } from "../naming/mappings.js";
 import {
   capitalize,
   createOptionsTypeDescription,
@@ -31,8 +32,8 @@ export class ClientAdapter {
   // across multiple operations
   private readonly clientParams: Map<string, go.MethodParameter>;
 
-  // track parameter groups created from model types across all operations
-  // to avoid duplicates when the same parameter group is used in multiple methods
+  // track parameter groups created from model types across all operations to avoid duplicate
+  // group types. each method has its own group instance as the argument name is per method.
   private readonly parameterGroups: Map<string, go.ParameterGroup>;
 
   // the instantiable clients whose client hierarchy sets the API version on each request
@@ -733,6 +734,9 @@ export class ClientAdapter {
     // identifiers declared by the generated constructor, the packages and package-level
     // declarations it references, plus the client parameters that share its scope.
     // template parameters and the endpoint field must not collide with any of these.
+    // the constructor's locals yield to its params in codegen but are kept here as they
+    // determine existing public names. the standard library packages are reserved words
+    // so getEscapedReservedName has already renamed them.
     const reservedNames = new Set<string>([
       "internal",
       "options",
@@ -742,22 +746,10 @@ export class ClientAdapter {
       "err",
       "client",
       "credential",
-      "azcore",
-      "base64",
-      "cloud",
-      "errors",
-      "fmt",
-      "policy",
-      "reflect",
-      "runtime",
-      "strconv",
-      "strings",
-      "time",
-      "ServiceName",
-      "moduleName",
-      "moduleVersion",
+      ...AzcorePackageNames,
+      ...GeneratedHelperNames,
       clientName,
-      ...getPackageSymbols(this.ta.getPkg()),
+      ...go.getPackageSymbols(this.ta.getPkg()),
     ]);
     if (constructable?.options.kind === "clientOptions") {
       reservedNames.add(constructable.options.name);
@@ -1059,7 +1051,7 @@ export class ClientAdapter {
     }
 
     // custom cloud variables share the package namespace with all other generated declarations
-    const packageSymbols = getPackageSymbols(root);
+    const packageSymbols = go.getPackageSymbols(root);
     for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
       if (
         configuration.target.kind === "custom" &&
@@ -1573,18 +1565,9 @@ export class ClientAdapter {
     if (sdkMethod.access === "internal") {
       optionalParamsGroupName = ensureNameCase(optionalParamsGroupName, true);
     }
-    let optsGroupName = "options";
-    // if there's an existing required parameter with the name options then pick something else.
-    // optional params will be inside the options type, so they can never collide.
-    for (const param of sdkMethod.parameters) {
-      if (!param.optional && param.name === optsGroupName) {
-        optsGroupName = "opts";
-        break;
-      }
-    }
     method.optionalParamsGroup = new go.ParameterGroup(
       this.ta.getPkg(),
-      optsGroupName,
+      "options",
       optionalParamsGroupName,
       false,
       "method",
@@ -1597,6 +1580,9 @@ export class ClientAdapter {
     method.returns = respInfo.respEnv;
 
     const paramMapping = this.adaptMethodParameters(sdkMethod, method);
+
+    // must happen before anything captures a parameter's name (e.g. ParameterRef)
+    ensureUniqueSignatureNames(method, this.ta.getPkg());
 
     // check if the method takes a binary body with an explicit content-type param.
     // if it does, then we need to fix up the body param to reference it. we must
@@ -1909,8 +1895,9 @@ export class ClientAdapter {
             this.ta.getPkg().models.splice(modelIndex, 1);
           }
 
-          // Check if parameter group already exists
-          let paramGroup = this.parameterGroups.get(paramGroupName);
+          // the group type is shared across methods but the argument name is per method
+          const sharedGroup = this.parameterGroups.get(paramGroupName);
+          let paramGroup: go.ParameterGroup | undefined;
 
           // Add each property as a method parameter and associate with the group
           for (let i = 0; i < modelProperties.length; i++) {
@@ -1948,14 +1935,19 @@ export class ClientAdapter {
                   true, // param group with required params is always required
                   "method",
                 );
-                // Use docs from model if present, otherwise generate default description
-                if (param.type.summary || param.type.doc) {
+                if (sharedGroup) {
+                  paramGroup.params = sharedGroup.params;
+                  paramGroup.docs = sharedGroup.docs;
+                } else if (param.type.summary || param.type.doc) {
+                  // Use docs from model if present, otherwise generate default description
                   paramGroup.docs.summary = param.type.summary;
                   paramGroup.docs.description = param.type.doc;
                 } else {
                   paramGroup.docs.summary = `${paramGroupName} contains a group of parameters for the ${method.receiver.type.name}.${method.name} method.`;
                 }
-                this.parameterGroups.set(paramGroupName, paramGroup);
+                if (!sharedGroup) {
+                  this.parameterGroups.set(paramGroupName, paramGroup);
+                }
               }
 
               adaptedPropertyParam.group = paramGroup;
@@ -2585,6 +2577,7 @@ export class ClientAdapter {
     let paramAsSdkType: tcgc.SdkType = paramType;
     let multipartOptions: tcgc.MultipartOptions | undefined;
     let isExactName = false;
+    let partName: string | undefined;
     if (paramType.isGeneratedName) {
       // tcgc wraps inline multipart params in a generated model with a single property.
       // unwrap to the inner property to get the actual param name and type.
@@ -2599,6 +2592,7 @@ export class ClientAdapter {
       paramName = prop.name;
       isExactName = prop.isExactName;
       multipartOptions = prop.serializationOptions.multipart;
+      partName = multipartOptions?.name ?? prop.serializedName;
       paramAsSdkType = prop.type;
     }
 
@@ -2628,7 +2622,8 @@ export class ClientAdapter {
       helpers.getEffectiveName({ name: paramName, isExactName }, paramStyle === "required"),
       "Param",
     );
-    return new go.MultipartFormBodyParameter(paramName, type, paramStyle);
+    // the Go name can be renamed (e.g. to avoid collisions) so the part name is tracked separately
+    return new go.MultipartFormBodyParameter(paramName, partName ?? paramName, type, paramStyle);
   }
 
   private getMethodName(sdkMethod: tcgc.SdkServiceMethod<tcgc.SdkHttpOperation>): string {
@@ -3720,37 +3715,75 @@ function getServiceConfigurationTargetKey(target: go.ServiceConfigurationTarget)
     : `custom:${target.exportedVarName}`;
 }
 
-/** returns the names of the package-level declarations generated for the package's content */
-function getPackageSymbols(pkg: go.PackageContent): Set<string> {
-  const symbols = new Set<string>();
-  for (const constant of pkg.constants) {
-    symbols.add(constant.name);
-    symbols.add(constant.valuesFuncName);
-    for (const value of constant.values) {
-      symbols.add(value.name);
+/**
+ * renames the method's formal parameters as required so their names are unique within the
+ * method's public signature. the receiver, ctx, and the identifiers the method body can
+ * reference (azcore packages, generated helpers, and the package's declarations) are reserved
+ * (the Go standard library packages are already reserved words). the package's types have
+ * been adapted before its methods so its declarations are known. names the generator introduces
+ * elsewhere (e.g. the request handler's nextLink param or the fake server's named results)
+ * yield to the parameters. names are suffixed with Param, Param1, ... and the optional
+ * parameters group yields to all other parameters (options, opts, opts1, ...).
+ *
+ * @param method the method whose parameter names to make unique
+ * @param pkg the package that contains the method
+ */
+function ensureUniqueSignatureNames(method: go.MethodType, pkg: go.PackageContent): void {
+  const used = new Set<string>([
+    method.receiver.name,
+    "ctx",
+    ...AzcorePackageNames,
+    ...GeneratedHelperNames,
+    ...go.getPackageSymbols(pkg),
+  ]);
+
+  const renamable = new Array<go.MethodParameter>();
+  const groups = new Array<go.ParameterGroup>();
+  for (const param of method.parameters) {
+    if (param.location === "client") {
+      // accessed through the receiver
+      continue;
+    } else if (param.group) {
+      // accessed through the group
+      if (param.group !== method.optionalParamsGroup && !groups.includes(param.group)) {
+        groups.push(param.group);
+      }
+    } else if (param.type.kind === "literal") {
+      // not a formal parameter
+      continue;
+    } else {
+      renamable.push(param);
     }
   }
-  for (const declaration of [
-    ...pkg.models,
-    ...pkg.interfaces,
-    ...pkg.unions,
-    ...pkg.paramGroups,
-    ...pkg.responseEnvelopes,
-  ]) {
-    symbols.add(declaration.name);
-  }
-  for (const client of pkg.clients) {
-    symbols.add(client.name);
-    if (client.instance?.kind === "constructable") {
-      if (client.instance.options.kind === "clientOptions") {
-        symbols.add(client.instance.options.name);
-      }
-      for (const constructor of client.instance.constructors) {
-        symbols.add(constructor.name);
+
+  const allocate = (name: string): string => {
+    if (used.has(name)) {
+      const baseName = name;
+      name = `${baseName}Param`;
+      for (let suffix = 1; used.has(name); ++suffix) {
+        name = `${baseName}Param${suffix}`;
       }
     }
+    used.add(name);
+    return name;
+  };
+
+  for (const param of renamable) {
+    param.name = allocate(param.name);
   }
-  return symbols;
+  // groups are per method (only their types are shared) so renaming one doesn't affect other methods
+  for (const group of groups) {
+    group.name = allocate(group.name);
+  }
+
+  let optionsName = "options";
+  if (used.has(optionsName)) {
+    optionsName = "opts";
+    for (let suffix = 1; used.has(optionsName); ++suffix) {
+      optionsName = `opts${suffix}`;
+    }
+  }
+  method.optionalParamsGroup.name = optionsName;
 }
 
 /** fields of the generated client options type, including those promoted from the embedded azcore.ClientOptions */
