@@ -133,6 +133,7 @@ function resolveResourceProvidersMetadata(
         })
       : resolveArmResources(context.program);
 
+    // Keep only resources owned by this provider (excludes external parents of extension resources).
     const resourceTypes = [
       ...new Set(
         (resolved.resources ?? [])
@@ -143,6 +144,7 @@ function resolveResourceProvidersMetadata(
       ),
     ].sort();
 
+    // Merge resource types when multiple services share the same provider namespace and API version.
     const existing = providers.find(
       (p) => p.providerNamespace === providerNamespace && p.apiVersion === apiVersion,
     );
@@ -157,6 +159,7 @@ function resolveResourceProvidersMetadata(
     }
   }
 
+  // Sort deterministically by providerNamespace, then apiVersion (ordinal order).
   return providers.length > 0
     ? providers.sort(
         (a, b) =>
