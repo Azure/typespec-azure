@@ -104,6 +104,28 @@ namespace RegionalService {
 }
 ```
 
+### `@breakingChangeJustification` {#@Azure.Core.breakingChangeJustification}
+
+Records an in-code justification for a breaking change that has already been approved.
+
+The decorator does not grant approval. When comparing different API versions,
+the breaking-change tool uses the justification to suppress matching findings.
+
+```typespec
+@Azure.Core.breakingChangeJustification(reason: valueof string, options?: valueof Azure.Core.BreakingChangeJustificationOptions)
+```
+
+#### Target
+
+`Model | ModelProperty | Operation | Enum | EnumMember | Union | UnionVariant | Scalar | Interface | Namespace`
+
+#### Parameters
+
+| Name    | Type                                                                                                          | Description                                                                                            |
+| ------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| reason  | `valueof string`                                                                                              | A required explanation of why the breaking change was approved.                                        |
+| options | [valueof `BreakingChangeJustificationOptions`](./data-types.md#Azure.Core.BreakingChangeJustificationOptions) | Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to. |
+
 ### `@finalLocation` {#@Azure.Core.finalLocation}
 
 Identifies a ModelProperty as containing the final location for the operation result.
