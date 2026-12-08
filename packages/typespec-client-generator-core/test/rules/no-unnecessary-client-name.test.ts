@@ -366,8 +366,10 @@ describe("allows necessary @clientName", () => {
         @service
         namespace MyService {}
 
-        @client({ service: MyService })
-        interface CustomClient {}
+        namespace Customizations {
+          @client({ service: MyService })
+          interface CustomClient {}
+        }
       `,
       )
       .toEmitDiagnostics(diagnostic("MyService"));
@@ -847,6 +849,91 @@ describe("allows necessary @clientName", () => {
             name: string;
           }
         }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("retains @clientName on @friendlyName target when its source has @renamedFrom", async () => {
+    await tester
+      .expect(
+        `
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          @renamedFrom(Versions.v2, "OldWidget")
+          model Widget {}
+
+          @friendlyName("{name}Response", Widget)
+          @clientName("WidgetResponse", "python")
+          model Resp {}
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("retains @clientName on @renamedFrom explicit @client with inferred name", async () => {
+    await tester
+      .expect(
+        `
+        @service
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          @client({ service: VersionedService })
+          @renamedFrom(Versions.v2, "OldClient")
+          @clientName("NewClient", "python")
+          interface NewClient {}
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("ignores imported-library @client declarations when checking implicit service clients", async () => {
+    const runner = await SimpleTester.files({
+      "node_modules/imported-clients/package.json": JSON.stringify({
+        name: "imported-clients",
+        exports: {
+          ".": { typespec: "./main.tsp" },
+        },
+      }),
+      "node_modules/imported-clients/main.tsp": `
+        import "@azure-tools/typespec-client-generator-core";
+        using Azure.ClientGenerator.Core;
+
+        namespace ImportedLib {
+          @service
+          namespace ImportedService {}
+
+          @client({ service: ImportedService })
+          interface ImportedClient {}
+        }
+      `,
+    })
+      .import("imported-clients")
+      .createInstance();
+    const importedTester = createLinterRuleTester(
+      runner,
+      noUnnecessaryClientNameRule,
+      "@azure-tools/typespec-client-generator-core",
+    );
+
+    await importedTester
+      .expect(
+        `
+        @service
+        @clientName("MyService")
+        namespace MyService {}
       `,
       )
       .toBeValid();
