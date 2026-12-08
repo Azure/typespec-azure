@@ -88,9 +88,6 @@ func TestOperationIDClient_BeginStartTranslation(t *testing.T) {
 }
 
 func TestOperationIDClient_BeginStartTranslationWithPath(t *testing.T) {
-	// the mock server's Express route for translations:start also matches translations:start-with-path,
-	// so this request receives the startTranslation polling URL that doesn't contain the operation ID.
-	t.Skip("blocked on the azure-http-specs mock routing for translations:start-with-path")
 	client := newOperationIDClient(t)
 	poller, err := client.BeginStartTranslationWithPath(context.Background(), nil)
 	require.NoError(t, err)
