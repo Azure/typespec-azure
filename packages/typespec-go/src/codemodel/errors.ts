@@ -12,7 +12,8 @@ export type ErrorCode =
   | "InvalidArgument"
 
   /**
-   * renaming types resulted in one or more name collisions.
+   * multiple types map to the same Go type name (e.g. same-named types in
+   * different namespaces, or renaming types to remove stuttering).
    * this will likely require an update to client.tsp to resolve.
    */
   | "NameCollision"

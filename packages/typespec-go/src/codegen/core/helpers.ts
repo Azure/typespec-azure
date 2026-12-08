@@ -211,6 +211,36 @@ export function sortClientParameters(
   return params;
 }
 
+/**
+ * returns all client constructor parameters in declaration order, including
+ * endpoint, supplemental host, and cloud host template parameters.
+ */
+export function getConsolidatedCtorParams(
+  constructable: go.Constructable,
+  constructor: go.Constructor,
+  type: go.CodeModelType,
+): Array<go.ClientParameter> {
+  const consolidatedCtorParams = new Array<go.ClientParameter>();
+  switch (constructable.endpoint?.kind) {
+    case "clientEndpoint":
+      consolidatedCtorParams.push(constructable.endpoint.parameter);
+      if (constructable.endpoint.supplemental) {
+        consolidatedCtorParams.push(...constructable.endpoint.supplemental.parameters);
+      }
+      break;
+    case "cloudEndpoint":
+      consolidatedCtorParams.push(...constructable.endpoint.parameters);
+      break;
+  }
+
+  for (const param of sortClientParameters([...constructor.parameters], type)) {
+    if (!consolidatedCtorParams.includes(param)) {
+      consolidatedCtorParams.push(param);
+    }
+  }
+  return consolidatedCtorParams;
+}
+
 // returns the parameters for the internal request creator method.
 // e.g. "i int, s string"
 export function getCreateRequestParametersSig(method: go.MethodType | go.NextPageMethod): string {
@@ -296,8 +326,8 @@ export function getMethodParameters(
       if (!paramGroups.includes(param.group)) {
         paramGroups.push(param.group);
       }
-    } else if (param.type.kind === "literal") {
-      // don't generate a parameter for a constant
+    } else if (param.type.kind === "literal" || go.isRuntimeValue(param.style)) {
+      // don't generate a parameter for a constant or a value computed at runtime
       // NOTE: this check must come last as non-required optional constants
       // in header/query params get dumped into the optional params group
       continue;
@@ -640,6 +670,18 @@ export function formatValue(paramName: string, type: go.WireType, imports: Impor
   }
 }
 
+// returns the literal value of the specified client-side default.
+// runtime values are only supported for method header params which are handled separately.
+export function getLiteralDefaultValue(csd: go.ClientSideDefault): go.Literal {
+  if (csd.defaultValue.kind === "runtimeValue") {
+    throw new CodegenError(
+      "InternalError",
+      `unexpected runtime client-side default value ${csd.defaultValue.value}`,
+    );
+  }
+  return csd.defaultValue;
+}
+
 // returns the clientDefaultValue of the specified param.
 // this is usually the value in quotes (i.e. a string) however
 // it could also be a constant.
@@ -665,13 +707,16 @@ export function formatLiteralValue(value: go.Literal, withCast: boolean): string
       }
       switch (value.type.type) {
         case "float32":
-          return `float32(${value.literal})`;
         case "float64":
-          return `float64(${value.literal})`;
+        case "int8":
+        case "int16":
         case "int32":
-          return `int32(${value.literal})`;
         case "int64":
-          return `int64(${value.literal})`;
+        case "uint8":
+        case "uint16":
+        case "uint32":
+        case "uint64":
+          return `${value.type.type}(${value.literal})`;
         default:
           return <string>value.literal;
       }
