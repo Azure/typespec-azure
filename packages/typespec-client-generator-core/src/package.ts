@@ -2,7 +2,6 @@ import {
   getArmProviderNamespace,
   isArmProviderNamespace,
   resolveArmResources,
-  resolveProviderNamespace,
 } from "@azure-tools/typespec-azure-resource-manager";
 import {
   createDiagnosticCollector,
@@ -110,20 +109,7 @@ function resolveResourceProvidersMetadata(
       .map((s) => [getNamespaceFullName(s.type), s.type]),
   );
 
-  const grouped = new Map<
-    string,
-    { providerNamespace: string; apiVersion?: string; resourceTypes: Set<string> }
-  >();
-  const getGroup = (providerNamespace: string, apiVersion?: string) => {
-    const key = `${providerNamespace}\0${apiVersion ?? ""}`;
-    let entry = grouped.get(key);
-    if (!entry) {
-      entry = { providerNamespace, apiVersion, resourceTypes: new Set() };
-      grouped.set(key, entry);
-    }
-    return entry;
-  };
-
+  const providers: SdkResourceProviderMetadata[] = [];
   for (const serviceNs of context.getPackageVersions().keys()) {
     const fullName = getNamespaceFullName(serviceNs);
     const originalNs = originalServices.get(fullName);
@@ -137,51 +123,55 @@ function resolveResourceProvidersMetadata(
     }
 
     const apiVersion = apiVersionsMap.get(fullName);
-    getGroup(providerNamespace, apiVersion);
-
     const exactVersion =
       apiVersion && apiVersion !== "all"
         ? getAllVersions(context.program, originalNs)?.find((v) => v.value === apiVersion)
         : undefined;
-    const provider = exactVersion
+    const resolved = exactVersion
       ? resolveArmResources(context.program, {
           serviceVersions: [{ namespace: originalNs, version: exactVersion }],
         })
-      : (!apiVersion || apiVersion === "all") &&
-          resolveProviderNamespace(context.program) === originalNs
-        ? resolveArmResources(context.program)
-        : undefined;
+      : resolveArmResources(context.program);
 
-    for (const resource of provider?.resources ?? []) {
-      const { lifecycle, lists, actions } = resource.operations;
-      if (
-        !lists.length &&
-        !actions.length &&
-        !resource.associatedOperations?.length &&
-        !Object.values(lifecycle).some((ops) => ops?.length)
-      ) {
-        continue;
-      }
-      const resourceType = resource.resourceType.types.join("/");
-      if (resourceType) {
-        getGroup(resource.resourceType.provider || providerNamespace, apiVersion).resourceTypes.add(
-          resourceType,
-        );
-      }
+    const resourceTypes = [
+      ...new Set(
+        (resolved.resources ?? [])
+          .filter(
+            (r) => r.resourceType.provider === providerNamespace && r.resourceType.types.length > 0,
+          )
+          .map((r) => r.resourceType.types.join("/")),
+      ),
+    ].sort();
+
+    const existing = providers.find(
+      (p) => p.providerNamespace === providerNamespace && p.apiVersion === apiVersion,
+    );
+    if (existing) {
+      existing.resourceTypes = [...new Set([...existing.resourceTypes, ...resourceTypes])].sort();
+    } else {
+      providers.push({
+        providerNamespace,
+        ...(apiVersion !== undefined ? { apiVersion } : {}),
+        resourceTypes,
+      });
     }
   }
 
-  if (grouped.size === 0) {
-    return undefined;
-  }
-
-  return [...grouped.entries()]
-    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    .map(([, { providerNamespace, apiVersion, resourceTypes }]) => ({
-      providerNamespace,
-      ...(apiVersion !== undefined ? { apiVersion } : {}),
-      resourceTypes: [...resourceTypes].sort(),
-    }));
+  return providers.length > 0
+    ? providers.sort(
+        (a, b) =>
+          (a.providerNamespace < b.providerNamespace
+            ? -1
+            : a.providerNamespace > b.providerNamespace
+              ? 1
+              : 0) ||
+          ((a.apiVersion ?? "") < (b.apiVersion ?? "")
+            ? -1
+            : (a.apiVersion ?? "") > (b.apiVersion ?? "")
+              ? 1
+              : 0),
+      )
+    : undefined;
 }
 
 function organizeNamespaces<TServiceOperation extends SdkServiceOperation>(
