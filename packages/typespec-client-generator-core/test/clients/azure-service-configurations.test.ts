@@ -1066,3 +1066,34 @@ it("keeps audience member crossLanguageDefinitionId distinct when renaming resol
     },
   ]);
 });
+
+it("avoids name and crossLanguageDefinitionId collisions with a user-declared audience enum", async () => {
+  const { program } = await AzureCoreTester.compile(`
+    ${definitions}
+    @service @azureServiceConfigurations(Configurations)
+    namespace Service {
+      enum ServiceAudience {
+        default: "default",
+      }
+      @get op read(): ServiceAudience;
+    }
+  `);
+  const context = await createSdkContextForTester(program);
+  expect(context.diagnostics).toEqual([]);
+  const userEnum = context.sdkPackage.enums.find((e) => e.name === "ServiceAudience");
+  ok(userEnum);
+  expect(userEnum.crossLanguageDefinitionId).toBe("Service.ServiceAudience");
+  const audience =
+    context.sdkPackage.clients[0].clientInitialization.serviceConfigurations?.audience;
+  ok(audience);
+  expect(audience).toMatchObject({
+    name: "ServiceAudience1",
+    isGeneratedName: true,
+    crossLanguageDefinitionId: "Service.ServiceAudience1",
+  });
+  expect(audience.values.map((v) => v.crossLanguageDefinitionId)).toEqual([
+    "Service.ServiceAudience1.public",
+    "Service.ServiceAudience1.government",
+  ]);
+  expect(context.sdkPackage.enums).not.toContain(audience);
+});

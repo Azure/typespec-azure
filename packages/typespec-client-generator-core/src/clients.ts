@@ -431,12 +431,33 @@ function getServiceAudienceEnum(
 
   const stringType = getTypeSpecBuiltInType(context, "string");
   const audienceOptions = getClientServiceAudienceOptions(context, service);
-  const defaultTypeName = createGeneratedName(context, service, "Audience");
+  const rawDefaultTypeName = createGeneratedName(context, service, "Audience");
+  const serviceCrossLanguageId = getCrossLanguageDefinitionId(context, service);
+  const takenNames = new Set<string>(context.__generatedNames.values());
+  const takenIds = new Set<string>();
+  for (const sdkType of context.__referencedTypeCache.values()) {
+    takenNames.add(sdkType.name);
+    takenIds.add(sdkType.crossLanguageDefinitionId);
+  }
+  for (const existingAudience of context.__serviceAudienceEnumCache.values()) {
+    if (existingAudience) {
+      takenNames.add(existingAudience.name);
+      takenIds.add(existingAudience.crossLanguageDefinitionId);
+    }
+  }
+  let defaultTypeName = rawDefaultTypeName;
+  let duplicateCount = 1;
+  while (
+    takenNames.has(defaultTypeName) ||
+    takenIds.has(`${serviceCrossLanguageId}.${defaultTypeName}`)
+  ) {
+    defaultTypeName = `${rawDefaultTypeName}${duplicateCount++}`;
+  }
   const normalizedOverrideName =
     audienceOptions?.name !== undefined ? normalizeExactName(audienceOptions.name) : undefined;
   const hasNameOverride =
     normalizedOverrideName !== undefined && normalizedOverrideName.name.trim() !== "";
-  const enumCrossLanguageId = `${getCrossLanguageDefinitionId(context, service)}.${defaultTypeName}`;
+  const enumCrossLanguageId = `${serviceCrossLanguageId}.${defaultTypeName}`;
 
   const audienceEnum: SdkEnumType = {
     kind: "enum",
