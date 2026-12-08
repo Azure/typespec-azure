@@ -325,7 +325,9 @@ describe("expect all rules to be defined", () => {
   it("keeps required tracked-resource operations opt-in", () => {
     const ruleName =
       "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });
 
   it("keeps ARM PATCH body safety guidance opt-in in the resource-manager preset", () => {

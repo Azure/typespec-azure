@@ -9,11 +9,17 @@ const source = `
   op read(@path parentName: string, @path bindingName: string): void;
 `;
 
-it("keeps only RPaaS-specific routing outside the general ARM all ruleset", () => {
+it("keeps opt-in rules outside the general ARM all ruleset", () => {
   for (const rule of $linter.rules) {
     expect(
       $linter.ruleSets?.all.enable?.[`@azure-tools/typespec-azure-resource-manager/${rule.name}`],
-    ).toBe(!["use-scope-for-extension-routing", "use-standard-resource-path"].includes(rule.name));
+    ).toBe(
+      ![
+        "use-scope-for-extension-routing",
+        "use-standard-resource-path",
+        "tracked-resource-required-operations",
+      ].includes(rule.name),
+    );
   }
 });
 
