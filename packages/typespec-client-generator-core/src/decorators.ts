@@ -76,6 +76,7 @@ import {
 import {
   AllScopes,
   applyScopedDecoratorData,
+  clientExplicitNameKey,
   clientKey,
   clientLocationKey,
   clientLroResultKey,
@@ -266,7 +267,8 @@ export const $client: ClientDecorator = (
   // honored, consistently with how `scope` resolves below.
   const explicitName =
     options?.kind === "Model" ? getInheritedOptionType(options, "name") : undefined;
-  const name: string = explicitName?.kind === "String" ? explicitName.value : target.name;
+  const hasExplicitName = explicitName?.kind === "String";
+  const name: string = hasExplicitName ? explicitName.value : target.name;
   let services: Namespace[];
   const serviceConfig =
     options?.kind === "Model" ? getInheritedOptionType(options, "service") : undefined;
@@ -320,6 +322,14 @@ export const $client: ClientDecorator = (
       autoMergeServiceConfig?.kind === "Boolean" ? autoMergeServiceConfig.value : false,
   };
   setScopedDecoratorData(context, $client, clientKey, target, client, effectiveScope);
+  setScopedDecoratorData(
+    context,
+    $client,
+    clientExplicitNameKey,
+    target,
+    hasExplicitName,
+    effectiveScope,
+  );
 };
 
 /**

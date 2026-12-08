@@ -22,6 +22,7 @@ import { hasExactNameMarker, normalizeExactName } from "../functions.js";
 import {
   AllScopes,
   applyScopedDecoratorData,
+  clientExplicitNameKey,
   clientKey,
   clientNameKey,
   negationScopesKey,
@@ -405,6 +406,7 @@ function getEffectiveSdkName(
   currentTypeName: string,
   friendlyCtx: FriendlyNameContext,
   clientEntry: ScopedDecoratorData | undefined,
+  clientExplicitNameEntry: ScopedDecoratorData | undefined,
   implicitServiceClient: boolean,
   scope: string | typeof AllScopes,
   useClientNameForFriendlyNameSource: boolean,
@@ -424,10 +426,10 @@ function getEffectiveSdkName(
   }
   const explicitClient = resolveScopedDecoratorData<{ name?: string }>(clientEntry, scope);
   if (explicitClient?.name) {
+    const hasExplicitClientName =
+      resolveScopedDecoratorData<boolean>(clientExplicitNameEntry, scope) === true;
     const effectiveClientName =
-      typeName !== currentTypeName && explicitClient.name === currentTypeName
-        ? typeName
-        : explicitClient.name;
+      !hasExplicitClientName && typeName !== currentTypeName ? typeName : explicitClient.name;
     return { name: effectiveClientName, isExactName: false };
   }
   if (implicitServiceClient) {
@@ -515,6 +517,7 @@ export const noUnnecessaryClientNameRule = createRule({
           return;
         }
         const clientMap = program.stateMap(clientKey);
+        const clientExplicitNameMap = program.stateMap(clientExplicitNameKey);
         const dependentFriendlyNamesBySource = collectDependentFriendlyNames(
           program,
           clientNameMap,
@@ -528,6 +531,7 @@ export const noUnnecessaryClientNameRule = createRule({
           friendlyCtx: FriendlyNameContext;
           candidateFriendlyContexts: FriendlyNameContext[];
           clientEntry: ScopedDecoratorData | undefined;
+          clientExplicitNameEntry: ScopedDecoratorData | undefined;
           dependents: DependentFriendlyName[];
           scopes: (string | typeof AllScopes)[];
         }
@@ -553,6 +557,8 @@ export const noUnnecessaryClientNameRule = createRule({
           const friendlyCtx = getFriendlyNameContext(program, type);
           const candidateFriendlyContexts = getCandidateFriendlyNameContexts(program, friendlyCtx);
           const clientEntry = clientMap.get(type) as ScopedDecoratorData | undefined;
+          const clientExplicitNameEntry = clientExplicitNameMap.get(type) as
+            ScopedDecoratorData | undefined;
           const dependents = dependentFriendlyNamesBySource.get(type) ?? [];
           const scopes = collectRelevantScopes(
             program,
@@ -572,6 +578,7 @@ export const noUnnecessaryClientNameRule = createRule({
             friendlyCtx,
             candidateFriendlyContexts,
             clientEntry,
+            clientExplicitNameEntry,
             dependents,
             scopes,
           });
@@ -598,6 +605,7 @@ export const noUnnecessaryClientNameRule = createRule({
               friendlyCtx,
               candidateFriendlyContexts,
               clientEntry,
+              clientExplicitNameEntry,
               dependents,
               scopes,
             } = entry;
@@ -667,6 +675,7 @@ export const noUnnecessaryClientNameRule = createRule({
                             typeName,
                             candidateFriendlyCtx,
                             clientEntry,
+                            clientExplicitNameEntry,
                             implicitServiceClient,
                             scope,
                             useClientNameForFriendlyNameSource,
@@ -678,6 +687,7 @@ export const noUnnecessaryClientNameRule = createRule({
                             typeName,
                             candidateFriendlyCtx,
                             clientEntry,
+                            clientExplicitNameEntry,
                             implicitServiceClient,
                             scope,
                             useClientNameForFriendlyNameSource,
@@ -731,6 +741,8 @@ export const noUnnecessaryClientNameRule = createRule({
                   ? getCandidateTypeNames(program, dep.type as Type & { name: string })
                   : [""];
                 const depClientEntry = clientMap.get(dep.type) as ScopedDecoratorData | undefined;
+                const depClientExplicitNameEntry = clientExplicitNameMap.get(dep.type) as
+                  ScopedDecoratorData | undefined;
                 const depCandidateFriendlyContexts = getCandidateFriendlyNameContexts(
                   program,
                   dep.friendlyCtx,
@@ -766,6 +778,7 @@ export const noUnnecessaryClientNameRule = createRule({
                         depCurrentName,
                         depFriendlyCtxBefore,
                         depClientEntry,
+                        depClientExplicitNameEntry,
                         depImplicitServiceClient,
                         scope,
                         true,
@@ -776,6 +789,7 @@ export const noUnnecessaryClientNameRule = createRule({
                         depCurrentName,
                         depFriendlyCtxAfter,
                         depClientEntry,
+                        depClientExplicitNameEntry,
                         depImplicitServiceClient,
                         scope,
                         true,

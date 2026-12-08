@@ -897,6 +897,26 @@ describe("allows necessary @clientName", () => {
       `,
       )
       .toBeValid();
+
+    await tester
+      .expect(
+        `
+        @service
+        @versioned(Versions)
+        namespace VersionedService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          @client({ service: VersionedService, name: "NewClient" })
+          @renamedFrom(Versions.v2, "OldClient")
+          @clientName("NewClient", "python")
+          interface NewClient {}
+        }
+      `,
+      )
+      .toEmitDiagnostics(diagnostic("NewClient"));
   });
 
   it("ignores imported-library @client declarations when checking implicit service clients", async () => {
