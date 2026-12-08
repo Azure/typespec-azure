@@ -20,3 +20,12 @@ export function isReadonlyProperty(program: Program, property: ModelProperty) {
   // readonly: true, but using separate schemas.
   return visibility.size === 1 && visibility.has(Lifecycle.members.get("Read")!);
 }
+
+export function normalizeArmResourcePath(path: string): string {
+  return path
+    .split("/")
+    .map((segment) =>
+      segment.startsWith("{") && segment.endsWith("}") ? "{}" : segment.toLowerCase(),
+    )
+    .join("/");
+}
