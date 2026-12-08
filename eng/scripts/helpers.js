@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "child_process";
+import { spawn, spawnSync } from "cross-spawn";
 import { lstatSync, readdirSync } from "fs";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
@@ -6,14 +6,6 @@ import { fileURLToPath } from "url";
 export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const coreRepoRoot = resolve(repoRoot, "core");
 export const autorest = resolve(repoRoot, "eng/scripts/node_modules/.bin/autorest");
-
-// These resolve to .cmd shims on Windows, which Node refuses to spawn without a shell
-// (EINVAL, CVE-2024-27980). They are run through the shell with a pre-quoted command line.
-const isCmdOnWindows = ["pnpm", "npm", "code", "code-insiders", autorest];
-
-function quoteWindowsShellArg(arg) {
-  return /[\s"&|<>^()%!]/.test(arg) ? `"${arg.replace(/"/g, '""')}"` : arg;
-}
 
 export class CommandFailedError extends Error {
   constructor(msg, proc) {
@@ -34,12 +26,6 @@ export function run(command, args, options) {
     throwOnNonZeroExit: true,
     ...options,
   };
-
-  if (process.platform === "win32" && isCmdOnWindows.includes(command)) {
-    command = [command + ".cmd", ...args].map(quoteWindowsShellArg).join(" ");
-    args = [];
-    options.shell = true;
-  }
 
   const proc = (options.sync ? spawnSync : spawn)(command, args, options);
   if (proc.error) {
