@@ -5,6 +5,8 @@ llmstxt: true
 
 When the last api-version in your TypeSpec spec is a preview, adding a new preview version is simply replacing the latest preview version with a new preview version.
 
+If the older preview's OpenAPI files must remain published, also [retain its `service.yaml` entry](../rest-api-publish/service-yaml.md#retaining-a-published-preview-removed-from-typespec).
+
 ## The Simplest Case: No Stable api-versions
 
 If your spec is in preview and has not ever had a stable api-version, then there is no need to have versioning decoration in your TypeSpec at all:

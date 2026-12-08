@@ -9,6 +9,8 @@ This document applies specifically to **Azure Resource Manager (ARM) APIs**. Dat
 
 For some Resource Providers, whenever a new stable version is released, a new preview version is created, because some preview features are not ready to be stable, but may become stable in a future version. To accommodate this need and account for the limitations of breaking change checks, which require a single version change for any PR into the rest-api-specs repo, the recommended solution is to introduce a stable and subsequent preview _together_ in your TypeSpec API description and then split this change into two PRs: one representing the new stable and the second representing the subsequent preview. This involves the following steps described in the sections below:
 
+If the older preview's OpenAPI files must remain published, also [retain its `service.yaml` entry](../../rest-api-publish/service-yaml.md#retaining-a-published-preview-removed-from-typespec).
+
 - Create the new preview version based on the latest preview version
 - Create the stable version (which should immediately precede the new preview version)
 - Fill in examples for each

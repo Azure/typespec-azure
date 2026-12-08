@@ -6,6 +6,8 @@ llmstxt: true
 Converting a spec with multiple preview versions into a spec with a single, latest preview version is complex because the changes that occur in any
 preview version are carried over into the next version by default. This means that each versioning decorator referencing a preview version must be dealt with _in order_ to end with the correct decoration.
 
+If an older preview's OpenAPI files must remain published after conversion, also [retain its `service.yaml` entry](../../rest-api-publish/service-yaml.md#retaining-a-published-preview-removed-from-typespec).
+
 For each type decorated with a versioning decorator that references a preview version, follow these steps. If the type is decorated with _more than one instance_ of a versioning decorator referencing different preview versions, each of these must be processed _in version order (earliest version first)_
 
 A conversion consists of the following steps, outlined in the sections below

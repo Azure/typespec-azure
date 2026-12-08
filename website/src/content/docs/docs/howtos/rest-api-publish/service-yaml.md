@@ -50,6 +50,29 @@ Regeneration updates the file in place: comments and unrelated keys are preserve
 hand-authored `source: swagger` entries are left untouched — only `source: typespec` entries are
 managed by the emitter.
 
+## Retaining a published preview removed from TypeSpec
+
+When an older preview is removed from the `Versions` enum but its OpenAPI files must remain
+published, compiling removes its `source: typespec` entry from `service.yaml`. To retain that
+version in the manifest, restore or add its entry with `source: swagger`, keeping the original
+`version` and `swagger-files` paths. Paths are relative to `service.yaml`.
+
+For example:
+
+```yaml title="service.yaml"
+versions:
+  - version: "2025-10-01-preview"
+    source: swagger
+    swagger-files:
+      - preview/2025-10-01-preview/openapi.json
+```
+
+Use the paths of the retained files in your project and keep versions ordered oldest to newest.
+Recompile and verify the entry is still present. Here `source: swagger` means the version is no
+longer managed by the TypeSpec emitter; it does not mean the retained OpenAPI was hand-authored.
+This workaround is for versions no longer in the enum: the emitter manages versions still defined
+in TypeSpec as `source: typespec`.
+
 :::caution
 A project defining multiple services can't be described by a single manifest. The emitter warns and
 includes only the first service.

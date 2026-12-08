@@ -5,6 +5,8 @@ llmstxt: true
 
 When the last api-version in your TypeSpec spec is a preview, adding a new stable version means you must remove any preview types or other API changes from the preview and only leave those type changes that are now stable.
 
+If the older preview's OpenAPI files must remain published, also [retain its `service.yaml` entry](../rest-api-publish/service-yaml.md#retaining-a-published-preview-removed-from-typespec).
+
 This includes the following steps:
 
 ## Making Changes to your TypeSpec spec
