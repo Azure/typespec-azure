@@ -116,10 +116,11 @@ Clients, models, enums, and unions include namespace information. Emitters can u
 
 ### Package Metadata
 
-Emitters can get package metadata from `SdkPackage.metadata`. The metadata currently contains API version information:
+Emitters can get package metadata from `SdkPackage.metadata`. The metadata contains API version information and, for ARM management-plane packages, resource provider metadata:
 
 - **`apiVersion`** _(deprecated)_: A single string representing the resolved API version for single-service packages. For multi-service packages this is `undefined`. Use `apiVersions` instead.
 - **`apiVersions`**: A `Map<string, string>` where each key is a service namespace's full qualified name and each value is the resolved API version for that service. For single-service packages, the map has one entry. For multi-service packages, each service has its own entry. If the `api-version` config is set to `"all"` (single-service only), the value is the string `"all"`.
+- **`resourceProviders`**: An optional `SdkResourceProviderMetadata[]` array populated for ARM management-plane packages and omitted (`undefined`) for non-ARM packages. Each entry contains `providerNamespace`, optional `apiVersion` (omitted when unversioned), and sorted, deduplicated `resourceTypes` relative to the provider (or `[]` when a provider defines only non-resource operations). Multi-service packages that share one provider across different API versions produce one entry per `(providerNamespace, apiVersion)` pair.
 
 For a multi-service package, the `api-version` emitter option accepts a nested map. Each namespace segment must be represented as a nested object in `tspconfig.yaml`; omitted services resolve to their latest version. TCGC uses the resolved version both for the generated API surface and when loading versioned example files.
 

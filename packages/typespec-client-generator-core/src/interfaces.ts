@@ -1479,7 +1479,24 @@ export interface SdkPackage<TServiceOperation extends SdkServiceOperation> {
      * If value is a string, the service is versioned with the specified version.
      */
     apiVersions?: Map<string, string>;
+    /**
+     * ARM resource providers and resource types for management-plane packages.
+     * Omitted for non-ARM packages.
+     */
+    resourceProviders?: SdkResourceProviderMetadata[];
   };
+}
+
+/**
+ * ARM resource provider metadata for management-plane packages.
+ */
+export interface SdkResourceProviderMetadata {
+  /** ARM provider namespace, for example `"Microsoft.Storage"`. */
+  providerNamespace: string;
+  /** Resolved API version for these resource types, for example `"2024-01-01"` or `"all"`. Omitted when unversioned. */
+  apiVersion?: string;
+  /** Sorted, deduplicated resource types relative to the provider, for example `["storageAccounts", "storageAccounts/blobServices"]`. */
+  resourceTypes: string[];
 }
 
 /**
