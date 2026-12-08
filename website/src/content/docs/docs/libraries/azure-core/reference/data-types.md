@@ -103,21 +103,21 @@ model Azure.Core.AzureServiceConfiguration
 | parameters?    | `TypeRef` | A reference to the parameter model used in the endpoint URL template.                          |
 | description?   | `string`  | Description of the server.                                                                     |
 
-### `AzureServiceConfigurations` {#Azure.Core.AzureServiceConfigurations}
+### `BreakingChangeJustificationOptions` {#Azure.Core.BreakingChangeJustificationOptions}
 
-Named Azure service deployment configurations for standard Azure clouds.
+Options for the breakingChangeJustification decorator.
 
 ```typespec
-model Azure.Core.AzureServiceConfigurations
+model Azure.Core.BreakingChangeJustificationOptions
 ```
 
 #### Properties
 
-| Name        | Type                                                                                | Description                           |
-| ----------- | ----------------------------------------------------------------------------------- | ------------------------------------- |
-| public      | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure Public Cloud configuration.     |
-| government? | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure Government cloud configuration. |
-| china?      | [`AzureServiceConfiguration`](./data-types.md#Azure.Core.AzureServiceConfiguration) | Azure China cloud configuration.      |
+| Name   | Type                                                                  | Description                                                                                                                                                                                                                                                                          |
+| ------ | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| kind?  | [`BreakingChangeKind`](./data-types.md#Azure.Core.BreakingChangeKind) | Optional filter for the kind of breaking change the justification applies to.                                                                                                                                                                                                        |
+| since? | `string`                                                              | Optional version lower bound — suppression applies when head version >= since.                                                                                                                                                                                                       |
+| path?  | `string`                                                              | Identity path from the suppression site to the violation target.<br />Required when the suppression is not on the target node itself.<br />Uses dot-separated segments matching the finding's element path<br />(e.g., "body.properties.legacy", "query.filter", "properties.name"). |
 
 ### `ClientRequestIdHeader` {#Azure.Core.ClientRequestIdHeader}
 
@@ -512,6 +512,14 @@ The deployment scopes in which an Azure Resource Manager resource identifier may
 
 ```typespec
 union Azure.Core.ArmResourceDeploymentScope
+```
+
+### `BreakingChangeKind` {#Azure.Core.BreakingChangeKind}
+
+Supported kinds of breaking changes that can be justified by the decorator.
+
+```typespec
+union Azure.Core.BreakingChangeKind
 ```
 
 ### `PollingOptionKind` {#Azure.Core.PollingOptionKind}

@@ -3,10 +3,12 @@ import type {
   DecoratorValidatorCallbacks,
   Enum,
   EnumMember,
+  Interface,
   Model,
   ModelProperty,
   Namespace,
   Operation,
+  Scalar,
   Type,
   TypeRefValue,
   Union,
@@ -51,6 +53,105 @@ export interface AzureServiceConfiguration {
    * Description of the server.
    */
   readonly description?: string;
+}
+
+/**
+ * Options for the breakingChangeJustification decorator.
+ */
+export interface BreakingChangeJustificationOptions {
+  /**
+   * Optional filter for the kind of breaking change the justification applies to.
+   */
+  readonly kind?:
+    | "ApiVersionRemoved"
+    | "ApiVersionAdded"
+    | "AuthSchemeRemoved"
+    | "AuthSchemeAdded"
+    | "OAuthScopeAdded"
+    | "OAuthScopeRemoved"
+    | "OperationRemoved"
+    | "OperationAdded"
+    | "OperationRouteChanged"
+    | "RequestPathParameterAdded"
+    | "RequestPathParameterRemoved"
+    | "RequestQueryParameterAdded"
+    | "RequestQueryParameterRemoved"
+    | "RequestHeaderAdded"
+    | "RequestHeaderRemoved"
+    | "RequestParameterRenamed"
+    | "RequestParameterMadeRequired"
+    | "RequestParameterMadeOptional"
+    | "RequestParameterDefaultChanged"
+    | "RequestParameterLocationChanged"
+    | "RequestPropertyAdded"
+    | "RequestPropertyRemoved"
+    | "RequestPropertyRenamed"
+    | "RequestPropertyTypeChanged"
+    | "RequestPropertyTypeNarrowed"
+    | "RequestPropertyTypeWidened"
+    | "RequestPropertyMadeRequired"
+    | "RequestPropertyMadeOptional"
+    | "RequestPropertyDefaultChanged"
+    | "RequestTypeChanged"
+    | "RequestTypeNarrowed"
+    | "RequestTypeWidened"
+    | "RequestTypeKindChanged"
+    | "RequestEncodingChanged"
+    | "RequestConstraintStrengthened"
+    | "RequestConstraintRelaxed"
+    | "RequestContentTypeAdded"
+    | "RequestContentTypeRemoved"
+    | "ResponsePropertyAdded"
+    | "ResponsePropertyRemoved"
+    | "ResponsePropertyRenamed"
+    | "ResponsePropertyTypeChanged"
+    | "ResponsePropertyTypeNarrowed"
+    | "ResponsePropertyTypeWidened"
+    | "ResponsePropertyMadeRequired"
+    | "ResponsePropertyMadeOptional"
+    | "ResponseTypeChanged"
+    | "ResponseTypeNarrowed"
+    | "ResponseTypeWidened"
+    | "ResponseTypeKindChanged"
+    | "ResponseEncodingChanged"
+    | "ResponseConstraintStrengthened"
+    | "ResponseConstraintRelaxed"
+    | "ResponseStatusCodeAdded"
+    | "ResponseStatusCodeRemoved"
+    | "ResponseContentTypeAdded"
+    | "ResponseContentTypeRemoved"
+    | "ResponseHeaderAdded"
+    | "ResponseHeaderRemoved"
+    | "ErrorResponseAdded"
+    | "ErrorResponseRemoved"
+    | "TypeKindChanged"
+    | "EnumerationMemberAdded"
+    | "EnumerationMemberRemoved"
+    | "EnumerationOpened"
+    | "EnumerationClosed"
+    | "DiscriminatorChanged"
+    | "DefaultValueAdded"
+    | "DefaultValueRemoved"
+    | "DefaultValueChanged"
+    | "ResourcePropertyAdded"
+    | "ResourcePropertyRemoved"
+    | "ResourcePropertyRenamed"
+    | "ResourcePropertyTypeChanged"
+    | "ResourcePropertyTypeNarrowed"
+    | "ResourcePropertyTypeWidened"
+    | "ResourcePropertyMadeRequired"
+    | "ResourcePropertyMadeOptional";
+  /**
+   * Optional version lower bound — suppression applies when head version >= since.
+   */
+  readonly since?: string;
+  /**
+   * Identity path from the suppression site to the violation target.
+   * Required when the suppression is not on the target node itself.
+   * Uses dot-separated segments matching the finding's element path
+   * (e.g., "body.properties.legacy", "query.filter", "properties.name").
+   */
+  readonly path?: string;
 }
 
 /**
@@ -327,6 +428,32 @@ export type UniqueItemsDecorator = (
   entity: ModelProperty | Model,
 ) => DecoratorValidatorCallbacks | void;
 
+/**
+ * Records an in-code justification for a breaking change that has already been approved.
+ *
+ * The decorator does not grant approval. When comparing different API versions,
+ * the breaking-change tool uses the justification to suppress matching findings.
+ *
+ * @param reason A required explanation of why the breaking change was approved.
+ * @param options Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to.
+ */
+export type BreakingChangeJustificationDecorator = (
+  context: DecoratorContext,
+  target:
+    | Model
+    | ModelProperty
+    | Operation
+    | Enum
+    | EnumMember
+    | Union
+    | UnionVariant
+    | Scalar
+    | Interface
+    | Namespace,
+  reason: string,
+  options?: BreakingChangeJustificationOptions,
+) => DecoratorValidatorCallbacks | void;
+
 export type AzureCoreDecorators = {
   lroStatus: LroStatusDecorator;
   finalLocation: FinalLocationDecorator;
@@ -344,4 +471,5 @@ export type AzureCoreDecorators = {
   finalOperation: FinalOperationDecorator;
   useFinalStateVia: UseFinalStateViaDecorator;
   uniqueItems: UniqueItemsDecorator;
+  breakingChangeJustification: BreakingChangeJustificationDecorator;
 };
