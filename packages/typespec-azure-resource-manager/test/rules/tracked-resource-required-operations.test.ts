@@ -88,28 +88,6 @@ describe("tracked-resource-required-operations", () => {
       });
   });
 
-  it("finds tracked resources when PATCH is their only lifecycle operation", async () => {
-    await tester
-      .expect(
-        `
-        @armProviderNamespace @service namespace Microsoft.Foo {
-          model Widget is TrackedResource<{}> {
-            ...ResourceNameParameter<Widget>;
-          }
-
-          @armResourceOperations
-          interface Widgets {
-            update is ArmResourcePatchSync<Widget, {}>;
-          }
-        }
-        `,
-      )
-      .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
-        message: "Tracked resource 'Widget' must have a PUT operation.",
-      });
-  });
-
   it("accepts declared operations even when they were added in a later API version", async () => {
     await tester
       .expect(

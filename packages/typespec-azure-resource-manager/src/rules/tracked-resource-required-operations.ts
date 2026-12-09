@@ -1,19 +1,6 @@
 import { getAllProperties } from "@azure-tools/typespec-azure-core";
-import {
-  createRule,
-  fileRef,
-  getEffectiveModelType,
-  ignoreDiagnostics,
-  isErrorType,
-  isType,
-  paramMessage,
-  type Model,
-  type Operation,
-  type Program,
-} from "@typespec/compiler";
-import { getAllHttpServices } from "@typespec/http";
-import { getArmResourceOperationData } from "../operations.js";
-import { parseArmResourceInstancePath, resolveArmResources } from "../resource.js";
+import { createRule, fileRef, paramMessage, type Model } from "@typespec/compiler";
+import { resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";
 
 export const trackedResourceRequiredOperationsRule = createRule({
@@ -33,7 +20,6 @@ export const trackedResourceRequiredOperationsRule = createRule({
         const program = context.program;
         const provider = resolveArmResources(program);
         const resources = provider.resources ?? [];
-        const resolvedModels = new Set<Model>();
         const reportedMissingPut = new Set<Model>();
         const reportedMissingPatch = new Set<Model>();
 
@@ -42,7 +28,6 @@ export const trackedResourceRequiredOperationsRule = createRule({
           if (isInternalTypeSpec(program, model) || !hasLocationProperty(model)) {
             continue;
           }
-          resolvedModels.add(model);
 
           const hasPut = (resource.operations.lifecycle.createOrUpdate ?? []).some(
             (operation) => operation.httpOperation.verb.toLowerCase() === "put",
@@ -72,72 +57,10 @@ export const trackedResourceRequiredOperationsRule = createRule({
             });
           }
         }
-
-        for (const model of findPatchOnlyResources(program)) {
-          if (
-            isInternalTypeSpec(program, model) ||
-            resolvedModels.has(model) ||
-            reportedMissingPut.has(model)
-          ) {
-            continue;
-          }
-          reportedMissingPut.add(model);
-          context.reportDiagnostic({
-            target: model,
-            messageId: "missingPut",
-            format: { name: model.name },
-          });
-        }
       },
     };
   },
 });
-
-function findPatchOnlyResources(program: Program): Model[] {
-  const candidates = new Set<Model>();
-  for (const service of ignoreDiagnostics(getAllHttpServices(program))) {
-    for (const httpOperation of service.operations) {
-      if (httpOperation.verb.toLowerCase() !== "patch") continue;
-      let source: Operation | undefined = httpOperation.operation;
-      while (
-        source !== undefined &&
-        getArmResourceOperationData(program, source)?.kind !== "update"
-      ) {
-        source = source.sourceOperation;
-      }
-      if (source === undefined) continue;
-
-      const type = getResponseResourceModel(program, httpOperation.operation);
-      const path = parseArmResourceInstancePath(httpOperation.path);
-      if (
-        type === undefined ||
-        type.name === "" ||
-        path === undefined ||
-        !hasLocationProperty(type)
-      ) {
-        continue;
-      }
-
-      candidates.add(type);
-    }
-  }
-  return [...candidates];
-}
-
-function getResponseResourceModel(program: Program, operation: Operation): Model | undefined {
-  if (operation.returnType.kind !== "Union") return undefined;
-  for (const variant of operation.returnType.variants.values()) {
-    if (isErrorType(variant.type) || variant.type.kind !== "Model") continue;
-    const candidate = getEffectiveModelType(program, variant.type);
-    if (hasLocationProperty(candidate)) return candidate;
-    for (const argument of candidate.templateMapper?.args ?? []) {
-      if (isType(argument) && argument.kind === "Model" && hasLocationProperty(argument)) {
-        return argument;
-      }
-    }
-  }
-  return undefined;
-}
 
 function hasLocationProperty(model: Model): boolean {
   return getAllProperties(model).has("location");
