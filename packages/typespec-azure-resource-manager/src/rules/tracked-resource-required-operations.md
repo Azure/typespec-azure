@@ -1,4 +1,4 @@
-ARM resource models with a `location` property must declare create-or-replace with PUT and partial updates with PATCH. The rule checks the TypeSpec declarations, not operation availability in individual API versions. This matches Swagger's tracked-resource selection, which is based on the `location` property. PATCH is not required for private endpoint connection proxy item paths. The PATCH request body is validated separately by `arm-resource-patch`.
+Tracked ARM resources must define both create-or-replace (PUT) and partial update (PATCH) operations. Private endpoint connection proxy resources do not require a PATCH operation.
 
 ## Impact
 
