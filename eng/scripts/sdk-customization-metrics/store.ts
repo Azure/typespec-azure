@@ -550,10 +550,29 @@ export async function createOverride(
 ): Promise<Override> {
   validate(overrideRequestSchema, request);
   const { scans, overrides } = await readState(directory);
-  const dataset = effectiveDataset(scans, overrides);
-  const packageRow = dataset.packages.find((item) => item.identity === request.identity);
-  if (!packageRow) throw new Error("Override requires a previously collected public package");
-  const scan = scans.find((item) => item.id === packageRow.scanId)!;
+  let scan: Scan;
+  let dataset: Dataset;
+  if (request.scanId) {
+    const target = scans.find(
+      (item) =>
+        item.id === request.scanId &&
+        item.identity === request.identity &&
+        item.provenance.origin !== "fixture",
+    );
+    if (!target) throw new Error("Override references unknown scan");
+    scan = target;
+    // Evaluate findings as of the reviewed scan so newer scans cannot silently rebind a judgment.
+    const cutoff = Date.parse(scan.observedAt);
+    dataset = effectiveDataset(
+      scans.filter((item) => item.id === scan.id || Date.parse(item.observedAt) <= cutoff),
+      overrides.filter((item) => Date.parse(item.createdAt) <= cutoff),
+    );
+  } else {
+    dataset = effectiveDataset(scans, overrides);
+    const packageRow = dataset.packages.find((item) => item.identity === request.identity);
+    if (!packageRow) throw new Error("Override requires a previously collected public package");
+    scan = scans.find((item) => item.id === packageRow.scanId)!;
+  }
   const existing = dataset.findings.find(
     (item) => item.identity === request.identity && item.key === request.key,
   );

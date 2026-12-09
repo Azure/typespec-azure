@@ -412,7 +412,15 @@ function safeHref(raw: string): string {
   const parsed = new URL(raw);
   if (parsed.protocol !== "https:" || parsed.hostname !== "github.com")
     throw new Error("Unsupported link target");
-  return `https://github.com${parsed.pathname}${parsed.search}${parsed.hash}`;
+  const path = parsed.pathname
+    .split("/")
+    .map((segment) => encodeURIComponent(decodeURIComponent(segment)))
+    .join("/");
+  const query = parsed.searchParams.toString();
+  const hash = parsed.hash
+    ? `#${encodeURIComponent(decodeURIComponent(parsed.hash.slice(1)))}`
+    : "";
+  return `https://github.com${path}${query ? `?${query}` : ""}${hash}`;
 }
 function externalLink(url: string, label: string) {
   const link = el("a", "", label);
@@ -554,7 +562,7 @@ function renderPackage(item: PackageRecord) {
   );
 }
 
-function renderFinding(item: FindingRecord, inspect?: (id: string) => void) {
+function renderFinding(item: FindingRecord, inspect?: (id: string) => void, scanId?: string) {
   const items = linkedItems((target) => target.finding === item.id);
   const track = el(
     "p",
@@ -668,7 +676,7 @@ function renderFinding(item: FindingRecord, inspect?: (id: string) => void) {
       ),
     ),
     track,
-    reviewState && findingReview(item, reviewState, rerender),
+    reviewState && findingReview(item, reviewState, rerender, scanId),
   );
 }
 
@@ -2639,8 +2647,12 @@ export async function start() {
         findingLimit,
         findings.findIndex((item) => item.id === instance) + 1,
       );
+      const scanIdFor = (identity: string) =>
+        snapshot.packages.find((pkg) => pkg.identity === identity)?.scanId;
       byId("findings").replaceChildren(
-        ...findings.slice(0, shownFindings).map((item) => renderFinding(item, inspect)),
+        ...findings
+          .slice(0, shownFindings)
+          .map((item) => renderFinding(item, inspect, scanIdFor(item.identity))),
       );
       if (findings.length > shownFindings)
         byId("findings").append(
@@ -2707,8 +2719,8 @@ export async function start() {
       if (!instance) {
         detail.append(element("p", "Select “Preview code” on a file to read it here.", "muted"));
       } else if (finding) {
-        detail.append(renderFinding(finding));
         const item = snapshot.packages.find((pkg) => pkg.identity === finding.identity)!;
+        detail.append(renderFinding(finding, undefined, item.scanId));
         detail.append(
           element(
             "p",

@@ -172,11 +172,12 @@ export const overrideRequestSchema = object(
   {
     identity: str(),
     action: choice("confirm", "correct", "reject", "add", "exclude", "include"),
+    scanId: str(),
     key: str(),
     reason: str(),
     finding: findingSchema,
   },
-  ["key", "finding"],
+  ["scanId", "key", "finding"],
 );
 export const overrideSchema = object(
   {

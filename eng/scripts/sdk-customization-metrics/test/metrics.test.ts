@@ -2303,6 +2303,31 @@ test("applying web reviews uses the review id, is idempotent, and logs failures"
   assert.match(log["00000000-0000-4000-8000-000000000002"].error, /does not exist/);
   const again = await applyReviews(state, reviews);
   assert.deepEqual(again, { applied: [], failed: [], skipped: 2 });
+  // A review bound to an older scan requires revalidation if a newer scan changed the code.
+  const newer = reviewed(
+    fixture({
+      origin: "public-github",
+      text: sourceText.replace("waitForFixture()", "waitForUpdatedFixture()"),
+      date: "2026-10-05T00:00:00.000Z",
+    }),
+  );
+  await save(state, newer);
+  const stale = await applyReviews(state, [
+    review(
+      "00000000-0000-4000-8000-000000000003",
+      { action: "reject", key, scanId: scan.id },
+      "2026-10-06T00:00:00.000Z",
+    ),
+  ]);
+  assert.deepEqual(stale.applied, ["00000000-0000-4000-8000-000000000003"]);
+  const after = await readState(state);
+  assert.equal(
+    after.overrides.find((item) => item.id === "00000000-0000-4000-8000-000000000003")?.scanId,
+    scan.id,
+  );
+  const latestView = effectiveDataset(after.scans, after.overrides);
+  assert.equal(latestView.findings[0].status, "needs-revalidation");
+  assert.equal(latestView.findings[0].counted, false);
   await assert.rejects(() =>
     applyReviews(state, [
       review("../escape", { action: "confirm", key }, "2026-10-03T00:00:00.000Z"),
@@ -2313,6 +2338,8 @@ test("applying web reviews uses the review id, is idempotent, and logs failures"
 test("review server trusts sign-in headers only when told to, and serves only the site folder", async (t) => {
   const site = await directory(t);
   await writeFile(join(site, "index.html"), "<p>site</p>");
+  await mkdir(join(site, "sdk-customization-metrics"), { recursive: true });
+  await writeFile(join(site, "sdk-customization-metrics", "index.html"), "<p>dashboard</p>");
   const store = new FileReviewStore(await directory(t));
   const listen = async (options: { trustAuthHeaders?: boolean }) => {
     const server = createReviewServer({ siteDirectory: site, store, reviewers: ["*"], ...options });
@@ -2332,6 +2359,15 @@ test("review server trusts sign-in headers only when told to, and serves only th
   const signedIn = await (await fetch(`${trusted}/api/me`, { headers })).json();
   assert.deepEqual(signedIn, { signedIn: true, name: "someone@example.com", reviewer: true });
   assert.equal(await (await fetch(`${trusted}/`)).text(), "<p>site</p>");
+  const dirRedirect = await fetch(`${trusted}/sdk-customization-metrics?language=java`, {
+    redirect: "manual",
+  });
+  assert.equal(dirRedirect.status, 308);
+  assert.equal(dirRedirect.headers.get("location"), "/sdk-customization-metrics/?language=java");
+  assert.equal(
+    await (await fetch(`${trusted}/sdk-customization-metrics/`)).text(),
+    "<p>dashboard</p>",
+  );
   assert.equal((await fetch(`${trusted}/%2e%2e/%2e%2e/etc/passwd`)).status, 404);
   assert.equal((await fetch(`${trusted}/.auth/login/aad`)).status, 404, "no fake sign-in in Azure");
 });

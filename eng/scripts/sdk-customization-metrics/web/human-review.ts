@@ -306,6 +306,7 @@ export function findingReview(
   item: FindingRecord,
   state: ReviewState,
   rerender: () => void,
+  scanId?: string,
 ): HTMLElement {
   const box = el("div", undefined, "review-box");
   const history = reviewHistory(
@@ -337,6 +338,7 @@ export function findingReview(
         (form, reason) => ({
           identity: item.identity,
           action,
+          ...(scanId ? { scanId } : {}),
           key: item.key,
           reason,
           ...(action === "correct"
@@ -462,6 +464,7 @@ export function libraryReview(
               return {
                 identity: pkg.identity,
                 action: "add",
+                scanId: pkg.scanId,
                 reason,
                 finding: readFinding(form, {
                   key: "new",
@@ -486,7 +489,7 @@ export function libraryReview(
               state,
               pkg.excluded ? "Count this library again" : "Exclude this library from the metrics",
               () => {},
-              (_, reason) => ({ identity: pkg.identity, action, reason }),
+              (_, reason) => ({ identity: pkg.identity, action, scanId: pkg.scanId, reason }),
               rerender,
             ),
           );

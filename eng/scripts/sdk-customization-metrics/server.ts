@@ -6,7 +6,7 @@
 // emulates the /.auth endpoints the page uses.
 import { readFile, stat } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { extname, join, normalize, resolve, sep } from "node:path";
+import { extname, join, normalize, relative as relativePath, resolve, sep } from "node:path";
 import { canReview, handleReviews, type Principal, type ReviewStore } from "./reviews.ts";
 
 export interface ServerOptions {
@@ -69,18 +69,34 @@ async function body(request: IncomingMessage, limit = 128 * 1024): Promise<strin
   return Buffer.concat(chunks).toString("utf8");
 }
 
-async function serveFile(response: ServerResponse, root: string, pathname: string): Promise<void> {
-  let relative: string;
+async function serveFile(response: ServerResponse, root: string, url: URL): Promise<void> {
+  let decoded: string;
   try {
-    relative = decodeURIComponent(pathname);
+    decoded = decodeURIComponent(url.pathname);
   } catch {
     return send(response, 400, { error: "Bad path" });
   }
-  let file = normalize(join(root, relative));
+  let file = normalize(join(root, decoded));
   if (file !== root && !file.startsWith(root + sep))
     return send(response, 404, "Not found", "text/plain");
   try {
-    if ((await stat(file)).isDirectory()) file = join(file, "index.html");
+    if ((await stat(file)).isDirectory()) {
+      if (!url.pathname.endsWith("/")) {
+        const dirPath = relativePath(root, file)
+          .split(sep)
+          .filter(Boolean)
+          .map(encodeURIComponent)
+          .join("/");
+        const query = url.searchParams.toString();
+        response.writeHead(308, {
+          ...SECURITY_HEADERS,
+          location: `/${dirPath ? `${dirPath}/` : ""}${query ? `?${query}` : ""}`,
+        });
+        response.end();
+        return;
+      }
+      file = join(file, "index.html");
+    }
     send(response, 200, await readFile(file), TYPES[extname(file)] ?? "application/octet-stream");
   } catch {
     send(response, 404, "Not found", "text/plain; charset=utf-8");
@@ -122,7 +138,7 @@ export function createReviewServer(options: ServerOptions): Server {
       }
       if (request.method !== "GET" && request.method !== "HEAD")
         return send(response, 405, { error: "Method not allowed" });
-      return serveFile(response, root, url.pathname);
+      return serveFile(response, root, url);
     } catch (error) {
       // Details go to the log (App Service log stream), not to the browser.
       console.error(error);

@@ -153,6 +153,7 @@ export interface Scan {
 export interface OverrideRequest {
   identity: string;
   action: "confirm" | "correct" | "reject" | "add" | "exclude" | "include";
+  scanId?: string;
   key?: string;
   reason: string;
   finding?: Finding;
