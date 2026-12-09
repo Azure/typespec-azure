@@ -687,4 +687,222 @@ op createWidget(): {
     strictEqual(method.kind, "lro");
     strictEqual(method.lroMetadata.operationId, undefined);
   });
+
+  it("exposes ResponseHeader links as SdkServiceResponseHeader with wire names", async () => {
+    const { program } = await Tester.compile(`
+model PollingStatus {
+  @lroStatus status: LroStatus;
+}
+@route("/widgets/operations/{operationId}")
+@get op getStatus(@lroOperationId @path operationId: string): PollingStatus;
+@pollingOperation(getStatus)
+@route("/widgets")
+@post
+op createWidget(): {
+  @statusCode _: 202;
+  @pollingLocation
+  @header("Operation-Location")
+  operationLocation: ResourceLocation<PollingStatus>;
+};
+`);
+    const context = await createSdkContextForTester(program);
+    const method = context.sdkPackage.clients[0].methods.find((x) => x.name === "createWidget");
+    ok(method);
+    strictEqual(method.kind, "lro");
+    strictEqual(method.lroMetadata.operationId?.[0].kind, "path");
+    if (method.lroMetadata.operationId?.[0].kind === "path") {
+      strictEqual(method.lroMetadata.operationId[0].source.location, "ResponseHeader");
+      if (method.lroMetadata.operationId[0].source.location === "ResponseHeader") {
+        strictEqual(method.lroMetadata.operationId[0].source.property.kind, "responseheader");
+        strictEqual(
+          method.lroMetadata.operationId[0].source.property.serializedName,
+          "Operation-Location",
+        );
+      }
+    }
+  });
+
+  it("populates JSON serializationOptions for protocol-only polling models when convenience methods are disabled", async () => {
+    const { program } = await Tester.compile(`
+model ProtocolStatus {
+  @lroOperationId
+  @encodedName("application/json", "job_id")
+  operationId: string;
+  @lroStatusMetadata
+  @encodedName("application/json", "progress_pct")
+  progress?: int32;
+  status: LroStatus;
+}
+
+@route("/jobs/status")
+@get
+op getJobStatus(): ProtocolStatus;
+
+@route("/jobs")
+@pollingOperation(getJobStatus)
+op startJob(): {
+  @statusCode _: 202;
+  @pollingLocation
+  @encodedName("application/json", "status_url")
+  statusUrl: ResourceLocation<ProtocolStatus>;
+};
+`);
+    const context = await createSdkContextForTester(program, {
+      emitterName: "@azure-tools/typespec-csharp",
+      "generate-convenience-methods": false,
+    });
+    const method = context.sdkPackage.clients[0].methods.find((x) => x.name === "startJob");
+    ok(method);
+    strictEqual(method.kind, "lro");
+    strictEqual(method.lroMetadata.operationId?.[0].kind, "property");
+    if (method.lroMetadata.operationId?.[0].kind === "property") {
+      strictEqual(
+        method.lroMetadata.operationId[0].property.serializationOptions.json?.name,
+        "job_id",
+      );
+    }
+    strictEqual(
+      method.lroMetadata.statusMetadata?.[0].property.serializationOptions.json?.name,
+      "progress_pct",
+    );
+    strictEqual(method.lroMetadata.statusMonitorStep?.kind, "nextOperationReference");
+    if (method.lroMetadata.statusMonitorStep?.kind === "nextOperationReference") {
+      const link = method.lroMetadata.statusMonitorStep.target.link;
+      strictEqual(link?.location, "ResponseBody");
+      if (link?.location === "ResponseBody") {
+        strictEqual(link.property.serializationOptions.json?.name, "status_url");
+      }
+    }
+  });
+
+  it("keeps per-operation apiVersions isolated when response header properties are shared across operations", async () => {
+    const { program } = await AzureCoreTester.compile(`
+@versioned(Versions)
+@service
+namespace VersionedService;
+enum Versions { v1: "v1", v2: "v2" }
+@lroStatus
+union LroStatus {
+  @lroSucceeded succeeded: "succeeded",
+  @lroFailed failed: "failed",
+  @lroCanceled canceled: "canceled",
+}
+model FinalResult {
+  id: string;
+}
+model PollingStatus {
+  @lroStatus status: LroStatus;
+}
+model SharedPollingResponse {
+  @statusCode _: 202;
+  @pollingLocation
+  @header("Operation-Location")
+  operationLocation: ResourceLocation<PollingStatus>;
+  @finalLocation
+  @header("Location")
+  location: ResourceLocation<FinalResult>;
+}
+@route("/jobs/{id}")
+@get
+op getStatus(@lroOperationId @path id: string): PollingStatus;
+
+@added(Versions.v1)
+@removed(Versions.v2)
+@route("/jobs-v1")
+@pollingOperation(getStatus)
+op startV1(): SharedPollingResponse;
+
+@added(Versions.v2)
+@route("/jobs-v2")
+@pollingOperation(getStatus)
+op startV2(): SharedPollingResponse;
+`);
+    const context = await createSdkContextForTester(program, { "api-version": "all" });
+    const opV1 = context.sdkPackage.clients[0].methods.find((x) => x.name === "startV1");
+    const opV2 = context.sdkPackage.clients[0].methods.find((x) => x.name === "startV2");
+    ok(opV1?.kind === "lro" && opV2?.kind === "lro");
+    strictEqual(opV1.operation.responses[0].headers[0].apiVersions[0], "v1");
+    strictEqual(opV1.operation.responses[0].headers[0].apiVersions.length, 1);
+    strictEqual(opV2.operation.responses[0].headers[0].apiVersions[0], "v2");
+    strictEqual(opV2.operation.responses[0].headers[0].apiVersions.length, 1);
+    strictEqual(opV2.lroMetadata.operationId?.[0].kind, "path");
+    if (opV2.lroMetadata.operationId?.[0].kind === "path") {
+      strictEqual(opV2.lroMetadata.operationId[0].source.location, "ResponseHeader");
+      if (opV2.lroMetadata.operationId[0].source.location === "ResponseHeader") {
+        strictEqual(
+          opV2.lroMetadata.operationId[0].source.property.serializedName,
+          "Operation-Location",
+        );
+        strictEqual(opV2.lroMetadata.operationId[0].source.property.apiVersions[0], "v2");
+      }
+    }
+    strictEqual(opV1.lroMetadata.finalStep?.kind, "finalOperationLink");
+    if (
+      opV1.lroMetadata.finalStep?.kind === "finalOperationLink" &&
+      opV1.lroMetadata.finalStep.target.location === "ResponseHeader"
+    ) {
+      strictEqual(opV1.lroMetadata.finalStep.target.property.serializedName, "Location");
+      strictEqual(opV1.lroMetadata.finalStep.target.property.apiVersions.length, 1);
+      strictEqual(opV1.lroMetadata.finalStep.target.property.apiVersions[0], "v1");
+    }
+    strictEqual(opV2.lroMetadata.finalStep?.kind, "finalOperationLink");
+    if (
+      opV2.lroMetadata.finalStep?.kind === "finalOperationLink" &&
+      opV2.lroMetadata.finalStep.target.location === "ResponseHeader"
+    ) {
+      strictEqual(opV2.lroMetadata.finalStep.target.property.serializedName, "Location");
+      strictEqual(opV2.lroMetadata.finalStep.target.property.apiVersions.length, 1);
+      strictEqual(opV2.lroMetadata.finalStep.target.property.apiVersions[0], "v2");
+    }
+  });
+
+  it("attributes finalStep ResponseHeader links to the polling operation when declared there", async () => {
+    const { program } = await AzureCoreTester.compile(`
+@versioned(Versions)
+@service
+namespace VersionedService;
+enum Versions { v1: "v1", v2: "v2" }
+@lroStatus
+union LroStatus {
+  @lroSucceeded succeeded: "succeeded",
+  @lroFailed failed: "failed",
+  @lroCanceled canceled: "canceled",
+}
+model FinalResult {
+  id: string;
+}
+model PollingStatus {
+  @lroStatus status: LroStatus;
+  @finalLocation
+  @header("Location")
+  location?: ResourceLocation<FinalResult>;
+}
+@added(Versions.v2)
+@route("/jobs/{id}")
+@get
+op getStatus(@lroOperationId @path id: string): PollingStatus;
+
+@added(Versions.v2)
+@route("/jobs")
+@pollingOperation(getStatus)
+op start(): {
+  @statusCode _: 202;
+  @pollingLocation
+  @header("Operation-Location")
+  operationLocation: ResourceLocation<PollingStatus>;
+};
+`);
+    const context = await createSdkContextForTester(program, { "api-version": "all" });
+    const start = context.sdkPackage.clients[0].methods.find((x) => x.name === "start");
+    ok(start?.kind === "lro");
+    strictEqual(start.lroMetadata.finalStep?.kind, "finalOperationLink");
+    if (start.lroMetadata.finalStep?.kind === "finalOperationLink") {
+      strictEqual(start.lroMetadata.finalStep.target.location, "ResponseHeader");
+      if (start.lroMetadata.finalStep.target.location === "ResponseHeader") {
+        strictEqual(start.lroMetadata.finalStep.target.property.serializedName, "Location");
+        strictEqual(start.lroMetadata.finalStep.target.property.apiVersions.length, 1);
+        strictEqual(start.lroMetadata.finalStep.target.property.apiVersions[0], "v2");
+      }
+    }
+  });
 });
