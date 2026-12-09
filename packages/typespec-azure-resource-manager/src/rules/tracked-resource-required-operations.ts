@@ -1,5 +1,6 @@
 import { getAllProperties } from "@azure-tools/typespec-azure-core";
 import { createRule, fileRef, paramMessage, type Model } from "@typespec/compiler";
+import type { ArmResourceOperation } from "../operations.js";
 import { resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";
 
@@ -20,6 +21,18 @@ export const trackedResourceRequiredOperationsRule = createRule({
         const program = context.program;
         const provider = resolveArmResources(program);
         const resources = provider.resources ?? [];
+        const verbsByPath = new Map<string, Set<string>>();
+
+        for (const resource of resources) {
+          for (const operations of Object.values(resource.operations.lifecycle)) {
+            collectOperations(operations ?? []);
+          }
+          // Legacy @put/@patch operations authored with @action are resolved under actions.
+          collectOperations(resource.operations.actions);
+        }
+        // Unassociated interface PUT/PATCH operations are exposed as provider operations.
+        collectOperations(provider.providerOperations ?? []);
+
         const reportedMissingPut = new Set<Model>();
         const reportedMissingPatch = new Set<Model>();
 
@@ -29,10 +42,10 @@ export const trackedResourceRequiredOperationsRule = createRule({
             continue;
           }
 
-          const hasPut = (resource.operations.lifecycle.createOrUpdate ?? []).some(
-            (operation) => operation.httpOperation.verb.toLowerCase() === "put",
-          );
-          if (!hasPut && !reportedMissingPut.has(model)) {
+          const path = normalizePath(resource.resourceInstancePath);
+          const verbs = verbsByPath.get(path);
+
+          if (!verbs?.has("put") && !reportedMissingPut.has(model)) {
             reportedMissingPut.add(model);
             context.reportDiagnostic({
               target: model,
@@ -41,12 +54,9 @@ export const trackedResourceRequiredOperationsRule = createRule({
             });
           }
 
-          const hasPatch = (resource.operations.lifecycle.update ?? []).some(
-            (operation) => operation.httpOperation.verb.toLowerCase() === "patch",
-          );
           if (
-            !hasPatch &&
-            !isPrivateEndpointProxyPath(resource.resourceInstancePath) &&
+            !verbs?.has("patch") &&
+            !isPrivateEndpointProxyPath(path) &&
             !reportedMissingPatch.has(model)
           ) {
             reportedMissingPatch.add(model);
@@ -55,6 +65,20 @@ export const trackedResourceRequiredOperationsRule = createRule({
               messageId: "missingPatch",
               format: { name: model.name },
             });
+          }
+        }
+
+        function collectOperations(operations: readonly ArmResourceOperation[]) {
+          for (const { path, httpOperation } of operations) {
+            const verb = httpOperation.verb.toLowerCase();
+            if (verb !== "put" && verb !== "patch") continue;
+            const normalizedPath = normalizePath(path);
+            let verbs = verbsByPath.get(normalizedPath);
+            if (verbs === undefined) {
+              verbs = new Set<string>();
+              verbsByPath.set(normalizedPath, verbs);
+            }
+            verbs.add(verb);
           }
         }
       },
@@ -68,4 +92,8 @@ function hasLocationProperty(model: Model): boolean {
 
 function isPrivateEndpointProxyPath(path: string): boolean {
   return path.toLowerCase().includes("privateendpointconnectionproxies");
+}
+
+function normalizePath(path: string): string {
+  return path.replace(/\{[^{}]+\}/g, "{}").toLowerCase();
 }

@@ -148,4 +148,36 @@ describe("tracked-resource-required-operations", () => {
       )
       .toBeValid();
   });
+
+  it("recognizes manually routed PATCH operations on the resource instance path", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace @service namespace Microsoft.Foo {
+          model Widget is TrackedResource<{}> {
+            ...ResourceNameParameter<Widget>;
+          }
+
+          @armResourceOperations
+          interface Widgets {
+            get is ArmResourceRead<Widget>;
+            create is ArmResourceCreateOrReplaceSync<Widget>;
+          }
+
+          interface WidgetOperationGroup {
+            @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Foo/widgets/{widgetName}")
+            @patch
+            updateWidget(
+              ...ApiVersionParameter,
+              ...SubscriptionIdParameter,
+              ...ResourceGroupParameter,
+              @path widgetName: string,
+              @bodyRoot body: {},
+            ): ArmResponse<Widget>;
+          }
+        }
+        `,
+      )
+      .toBeValid();
+  });
 });
