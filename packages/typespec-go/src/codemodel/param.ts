@@ -20,10 +20,10 @@ export type HeaderParameter =
   HeaderCollectionParameter | HeaderMapParameter | HeaderScalarParameter;
 
 /** the union of all path parameter types */
-export type PathParameter = PathCollectionParameter | PathScalarParameter;
+export type PathParameter = PathCollectionParameter | PathMapParameter | PathScalarParameter;
 
 /** the union of all query parameter types */
-export type QueryParameter = QueryCollectionParameter | QueryScalarParameter;
+export type QueryParameter = QueryCollectionParameter | QueryMapParameter | QueryScalarParameter;
 
 /** defines the possible method parameter types */
 export type MethodParameter =
@@ -57,8 +57,8 @@ export type BodyParameterContentTypeKind = type.Literal<type.String> | Parameter
 
 /** represents parameters that have a default value on the client side */
 export interface ClientSideDefault {
-  /** the literal used for the client-side default value */
-  defaultValue: type.Literal;
+  /** the literal or runtime-computed value used for the client-side default value */
+  defaultValue: type.Literal | RuntimeValue;
 }
 
 /** indicates how a collection is formatted on the wire */
@@ -159,8 +159,10 @@ export interface MultipartFormBodyParameter extends HttpParameterBase {
  * literal - there is no formal parameter, the value is emitted directly in the code (e.g. the Accept header parameter)
  * flag - the value is a literal and emitted in the code, but sent IFF the flag param is not nil (i.e. an optional LiteralValue)
  * ClientSideDefault - the parameter has an emitted default value that's sent if one isn't specified (implies optional)
+ * RuntimeValue - there is no formal parameter, the value is computed by the generated code at runtime
  */
-export type ParameterStyle = "required" | "optional" | "literal" | "flag" | ClientSideDefault;
+export type ParameterStyle =
+  "required" | "optional" | "literal" | "flag" | ClientSideDefault | RuntimeValue;
 
 /** indicates where the value of a parameter originates */
 export type ParameterLocation = "client" | "method";
@@ -202,6 +204,34 @@ export interface PartialBodyParameter extends HttpParameterBase {
   format: "JSON" | "XML";
 }
 
+/** indicates how a collection is styled on the wire */
+// https://spec.openapis.org/oas/v3.1.0#style-examples
+// https://swagger.io/docs/specification/v3_0/serialization/
+export type PathParameterStyle =
+  /** Simple replacement of "{placeholder}" to "value" */
+  // For scalar values, it works the same regardless of 'explode'.
+  // For arrays, "{placeholder}" becomes "v,a,l,u,e,s", regardless of 'explode'.
+  // For hashmaps, it is "k1,v1,k2,v2" when 'explode' is false, "k1=v1,k2=v2" when true.
+  | "simple"
+
+  /** Expansion of value into path components via '/': "{placeholder}" becomes "/value" */
+  // For scalar values, it works the same regardless of 'explode'.
+  // For arrays, "{placeholder}" becomes "/v,a,l,u,e,s" when 'explode' is false, "/v/a/l/u/e/s" when true.
+  // For hashmaps, it is "/k1,v1,k2,v2" when 'explode' is false, "/k1=v1/k2=v2" when true.
+  | "path"
+
+  /** Expansion of value into a label via '.': "{placeholder}" becomes ".value" */
+  // For scalar values, it works the same regardless of 'explode'.
+  // For arrays, "{placeholder}" becomes ".v,a,l,u,e,s" when 'explode' is false, ".v.a.l.u.e.s" when true.
+  // For hashmaps, it is ".k1,v1,k2,v2" when 'explode' is false, ".k1=v1.k2=v2" when true.
+  | "label"
+
+  /** Semicolon separated, 'name=value' form: "{placeholder}" becomes ";param=value" */
+  // For scalar values, it works the same regardless of 'explode'.
+  // For arrays, "{placeholder}" becomes ";param=v,a,l,u,e,s" when 'explode' is false, ";param=v;param=a;param=l;param=u;param=e;param=s" when true.
+  // For hashmaps, it is ";param=k1,v1,k2,v2" when 'explode' is false, ";k1=v1;k2=v2" when true.
+  | "matrix";
+
 /** a collection of values that go in the HTTP path */
 export interface PathCollectionParameter extends HttpParameterBase {
   kind: "pathCollectionParam";
@@ -215,8 +245,31 @@ export interface PathCollectionParameter extends HttpParameterBase {
   /** indicates if the values must be URL encoded */
   isEncoded: boolean;
 
-  /** the format of the collection */
-  collectionFormat: CollectionFormat;
+  /** indicates if the parameter should be passed with "explode" styling */
+  explode: boolean;
+
+  /** the style of the parameter */
+  pathStyle: PathParameterStyle;
+}
+
+/** a collection of values that go in the HTTP path */
+export interface PathMapParameter extends HttpParameterBase {
+  kind: "pathMapParam";
+
+  /** the segment name to be replaced with the values */
+  pathSegment: string;
+
+  /** the type of the parameter */
+  type: type.Map;
+
+  /** indicates if the values must be URL encoded */
+  isEncoded: boolean;
+
+  /** indicates if the parameter should be passed with "explode" styling */
+  explode: boolean;
+
+  /** the style of the parameter */
+  pathStyle: PathParameterStyle;
 }
 
 /** a value that goes in the HTTP path */
@@ -243,6 +296,9 @@ export interface PathScalarParameter extends HttpParameterBase {
    * the default value is false.
    */
   omitEmptyStringCheck: boolean;
+
+  /** the style of the parameter */
+  pathStyle: PathParameterStyle;
 }
 
 /** defines the possible types for a PathScalarParameter */
@@ -264,9 +320,21 @@ export interface ParameterRef {
   name: string;
 }
 
+/** URI-template expansion shared by the fields of a query object */
+export interface QueryExpansion {
+  /** the query key used for non-exploded expansion */
+  queryParameter: string;
+
+  /** whether fields expand into discrete query parameters */
+  explode: boolean;
+}
+
 /** a collection of values that go in the HTTP query string */
 export interface QueryCollectionParameter extends HttpParameterBase {
   kind: "queryCollectionParam";
+
+  /** the enclosing query-object expansion, when applicable */
+  queryExpansion?: QueryExpansion;
 
   /** the query string's key name */
   queryParameter: string;
@@ -281,9 +349,32 @@ export interface QueryCollectionParameter extends HttpParameterBase {
   collectionFormat: ExtendedCollectionFormat;
 }
 
+/** a collection of values that go in the HTTP query string */
+export interface QueryMapParameter extends HttpParameterBase {
+  kind: "queryMapParam";
+
+  /** the enclosing query-object expansion, when applicable */
+  queryExpansion?: QueryExpansion;
+
+  /** the query string's key name */
+  queryParameter: string;
+
+  /** the type of the parameter */
+  type: type.Map;
+
+  /** indicates if the values must be URL encoded */
+  isEncoded: boolean;
+
+  /** indicates if the parameter should be passed with "explode" styling */
+  explode: boolean;
+}
+
 /** a scalar value that goes in the HTTP query string */
 export interface QueryScalarParameter extends HttpParameterBase {
   kind: "queryScalarParam";
+
+  /** the enclosing query-object expansion, when applicable */
+  queryExpansion?: QueryExpansion;
 
   /** the query string's key name */
   queryParameter: string;
@@ -315,6 +406,21 @@ export type QueryScalarParameterWireType = type.EncodedBytes | QueryScalarParame
 /** the synthesized resume token parameter for LROs */
 export interface ResumeTokenParameter extends HttpParameterBase {
   kind: "resumeTokenParam";
+}
+
+/** the kinds of values computed by the generated code at runtime */
+export type RuntimeValueKind =
+  /** the current time. the parameter's type must be a Time */
+  | "now"
+  /** a new UUID. the parameter's type must be a String */
+  | "uuid";
+
+/** a value computed by the generated code at runtime */
+export interface RuntimeValue {
+  kind: "runtimeValue";
+
+  /** the kind of value to compute */
+  value: RuntimeValueKind;
 }
 
 /** the synthesized resumption option for SSE streams */
@@ -384,46 +490,20 @@ export function isHeaderScalarType(
 
 /** narrows param to a PathParameter within the conditional block */
 export function isPathParameter(param: MethodParameter): param is PathParameter {
-  return param.kind === "pathCollectionParam" || param.kind === "pathScalarParam";
-}
-
-/** narrows type to a PathScalarParameterWireType within the conditional block */
-export function isPathScalarParameterType(
-  type: type.WireType,
-): type is PathScalarParameterWireType {
-  switch (type.kind) {
-    case "constant":
-    case "encodedBytes":
-    case "literal":
-    case "scalar":
-    case "string":
-    case "time":
-      return true;
-    default:
-      return false;
-  }
+  return (
+    param.kind === "pathCollectionParam" ||
+    param.kind === "pathMapParam" ||
+    param.kind === "pathScalarParam"
+  );
 }
 
 /** narrows param to a QueryParameter within the conditional block */
 export function isQueryParameter(param: MethodParameter): param is QueryParameter {
-  return param.kind === "queryCollectionParam" || param.kind === "queryScalarParam";
-}
-
-/** narrows type to a QueryScalarParameterWireType within the conditional block */
-export function isQueryScalarParameterType(
-  type: type.WireType,
-): type is QueryScalarParameterWireType {
-  switch (type.kind) {
-    case "constant":
-    case "encodedBytes":
-    case "literal":
-    case "scalar":
-    case "string":
-    case "time":
-      return true;
-    default:
-      return false;
-  }
+  return (
+    param.kind === "queryCollectionParam" ||
+    param.kind === "queryMapParam" ||
+    param.kind === "queryScalarParam"
+  );
 }
 
 /** returns true if the param is required */
@@ -452,7 +532,13 @@ export function isLiteralParameter(paramStyle: ParameterStyle): boolean {
   if (isClientSideDefault(paramStyle)) {
     return false;
   }
-  return paramStyle === "literal";
+  // like literals, runtime values have no formal parameter
+  return paramStyle === "literal" || isRuntimeValue(paramStyle);
+}
+
+/** narrows style to a RuntimeValue within the conditional block */
+export function isRuntimeValue(style: ParameterStyle): style is RuntimeValue {
+  return (<RuntimeValue>style).kind === "runtimeValue";
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -509,8 +595,15 @@ export class BodyParameter extends HttpParameterBase implements BodyParameter {
 }
 
 export class ClientSideDefault implements ClientSideDefault {
-  constructor(defaultValue: type.Literal) {
+  constructor(defaultValue: type.Literal | RuntimeValue) {
     this.defaultValue = defaultValue;
+  }
+}
+
+export class RuntimeValue implements RuntimeValue {
+  constructor(value: RuntimeValueKind) {
+    this.kind = "runtimeValue";
+    this.value = value;
   }
 }
 
@@ -646,15 +739,37 @@ export class PathCollectionParameter extends HttpParameterBase implements PathCo
     pathSegment: string,
     isEncoded: boolean,
     type: type.Slice,
-    collectionFormat: CollectionFormat,
+    explode: boolean,
     style: ParameterStyle,
     location: ParameterLocation,
+    pathStyle: PathParameterStyle,
   ) {
     super(name, type, style, location);
     this.kind = "pathCollectionParam";
     this.pathSegment = pathSegment;
     this.isEncoded = isEncoded;
-    this.collectionFormat = collectionFormat;
+    this.explode = explode;
+    this.pathStyle = pathStyle;
+  }
+}
+
+export class PathMapParameter extends HttpParameterBase implements PathMapParameter {
+  constructor(
+    name: string,
+    pathSegment: string,
+    isEncoded: boolean,
+    type: type.Map,
+    style: ParameterStyle,
+    location: ParameterLocation,
+    pathStyle: PathParameterStyle,
+    explode = false,
+  ) {
+    super(name, type, style, location);
+    this.kind = "pathMapParam";
+    this.pathSegment = pathSegment;
+    this.isEncoded = isEncoded;
+    this.pathStyle = pathStyle;
+    this.explode = explode;
   }
 }
 
@@ -666,6 +781,7 @@ export class PathScalarParameter extends HttpParameterBase implements PathScalar
     type: PathScalarParameterType,
     style: ParameterStyle,
     location: ParameterLocation,
+    pathStyle: PathParameterStyle,
   ) {
     super(name, type, style, location);
     this.kind = "pathScalarParam";
@@ -673,6 +789,7 @@ export class PathScalarParameter extends HttpParameterBase implements PathScalar
     this.isEncoded = isEncoded;
     this.isApiVersion = false;
     this.omitEmptyStringCheck = false;
+    this.pathStyle = pathStyle;
   }
 }
 
@@ -694,6 +811,24 @@ export class QueryCollectionParameter
     this.queryParameter = queryParam;
     this.isEncoded = isEncoded;
     this.collectionFormat = collectionFormat;
+  }
+}
+
+export class QueryMapParameter extends HttpParameterBase implements QueryMapParameter {
+  constructor(
+    name: string,
+    queryParam: string,
+    isEncoded: boolean,
+    type: type.Map,
+    explode: boolean,
+    style: ParameterStyle,
+    location: ParameterLocation,
+  ) {
+    super(name, type, style, location);
+    this.kind = "queryMapParam";
+    this.queryParameter = queryParam;
+    this.isEncoded = isEncoded;
+    this.explode = explode;
   }
 }
 

@@ -324,28 +324,20 @@ Do the following to publish a new release:
 3. Make sure your working copy is clean and you are up-to-date and core submodules are both up to date with `upstream/main`.
    1. Can [trigger](https://github.com/Azure/typespec-azure/network/updates/18647270/jobs) dependabot via `Insights > Dependency graph > Dependabot`.
 
-4. Generate release notes for TypeSpec once the full list of changes are in.
-   1. In your fork of the core (typespec) repo, run `pnpm exec chronus ai-release-notes --policy typespec-stable --policy typespec-preview > out.md`.
-   2. Create a new entry in `./core/website/src/content/docs/docs/release-notes` for this release and paste the contents of `out.md` into the new file. Reorganize the file to have the following sections in order: _Breaking Changes_, _Deprecations_, _Features_, and _Bug Fixes_. Skip the section if there are no entries in it. Also add a blurb above these sections for any especially notable updates.
-      Example PR: https://github.com/microsoft/typespec/pull/4102
-
-5. Generate release notes for TypeSpec Azure once the full list of changes are in.
-   1. In your fork of the typespec-azure repo, run `pnpm exec chronus changelog --policy typespec-azure > out.md`.
-   2. Create a new entry in `./website/src/content/docs/docs/release-notes` for this release and paste the contents of `out.md` into the new file. Reorganize the file to have the following sections in order: _Breaking Changes_, _Deprecations_, _Features_, and _Bug Fixes_. Skip the section if there are no entries in it. Also add a blurb above these sections for any especially notable updates.
-      Example PR: https://github.com/Azure/typespec-azure/pull/1306
-   3. Merge the TypeSpec and TypeSpec Azure release notes PRs. This is not a blocker for the following steps and can be done at any point after they are opened.
-
-6. Run `pnpm prepare-publish` in TypeSpec-Azure repo to stage the publishing changes.
+4. Once the full list of changes is in, run `pnpm prepare-publish --aiReleaseNotes` in the TypeSpec-Azure repo.
+   - Before consuming changesets, this runs `chronus ai-release-notes --tool copilot` for TypeSpec core and `chronus changelog --policy typespec-azure` for TypeSpec Azure, writing the notes into each publish branch.
+   - The GitHub Copilot CLI must be installed and authenticated.
+   - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
    - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos.
    - If it works you'll get a message like this: `Success! Push publish/kvd01q9v branches and send PRs.`
 
    - Double-check that updated version numbers are correct. Running the tool multiple times will increment the version number multiple times as well.
 
-7. Push and merge TypeSpec (core) PR.
+5. Push and merge TypeSpec (core) PR.
 
-8. Update core submodule to use `main` in TypeSpec-Azure `publish/` branch and push/merge PR.
+6. Update core submodule to use `main` in TypeSpec-Azure `publish/` branch and push/merge PR.
 
-9. Make sure release pipeline completed and packages are on NPM.
+7. Make sure release pipeline completed and packages are on NPM.
    - [Core Publish Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3226)
    - [TypeSpec Azure Publish Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=1793)
 
@@ -521,12 +513,13 @@ Process labels
 
 Misc labels
 
-| Name                | Color   | Description                                                      |
-| ------------------- | ------- | ---------------------------------------------------------------- |
-| `good first issue`  | #7057ff | Good for newcomers                                               |
-| `int:azure-specs`   | #0e8a16 | Run integration tests against azure-rest-api-specs               |
-| `agentic-workflows` | #000000 | Issues/PR created by github agentic workflows                    |
-| `auto-merge`        | #0e8a16 | Automatically merge the pull request after all requirements pass |
+| Name                 | Color   | Description                                                      |
+| -------------------- | ------- | ---------------------------------------------------------------- |
+| `good first issue`   | #7057ff | Good for newcomers                                               |
+| `int:azure-specs`    | #0e8a16 | Run integration tests against azure-rest-api-specs               |
+| `agentic-workflows`  | #000000 | Issues/PR created by github agentic workflows                    |
+| `auto-merge`         | #0e8a16 | Automatically merge the pull request after all requirements pass |
+| `lintdiff-migration` | #1d76db | Issues for Swagger lintdiff to TypeSpec lint rule migration      |
 
 #### external
 

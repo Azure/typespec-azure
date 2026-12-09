@@ -48,6 +48,44 @@ export interface Module extends PackageBase {
    * e.g. github.com/contoso/module
    */
   identity: string;
+
+  /** the module's cloud configuration (cloud_config.go). absent when not required */
+  cloudConfig?: CloudConfig;
+}
+
+/** the module-wide azcore cloud configuration shared by all clients in the module */
+export interface CloudConfig {
+  /** the cloud.ServiceName value used to key the module's service configurations */
+  serviceName: string;
+
+  /** the service configurations to register, at most one per target cloud. never empty */
+  configurations: Array<ServiceConfiguration>;
+}
+
+/** well-known azcore cloud configuration identifiers */
+export type WellKnownCloudName = "AzureChina" | "AzureGovernment" | "AzurePublic";
+
+/** target cloud configuration in zz_cloud_config.go */
+export type ServiceConfigurationTarget =
+  | { kind: "wellKnown"; cloudName: WellKnownCloudName }
+  | { kind: "custom"; exportedVarName: string };
+
+/**
+ * a cloud.ServiceConfiguration registered in zz_cloud_config.go.
+ * instances are owned by the module's CloudConfig and shared by all clients that use them.
+ */
+export interface ServiceConfiguration {
+  /** authored configuration name (e.g. "public", "government") */
+  name: string;
+
+  /** target cloud configuration in zz_cloud_config.go */
+  target: ServiceConfigurationTarget;
+
+  /** OAuth2 resource/audience prefix (without scope suffix such as "/.default") */
+  audience: string;
+
+  /** cloud-bound endpoint URL or host template when the endpoint is provided by the cloud configuration */
+  endpoint?: string;
 }
 
 /** represents a Go package */
@@ -150,6 +188,27 @@ export class ContainingModule implements ContainingModule {
   constructor(identity: string) {
     this.kind = "containingModule";
     this.identity = identity;
+  }
+}
+
+export class CloudConfig implements CloudConfig {
+  constructor(serviceName: string, configurations: Array<ServiceConfiguration>) {
+    this.serviceName = serviceName;
+    this.configurations = configurations;
+  }
+}
+
+export class ServiceConfiguration implements ServiceConfiguration {
+  constructor(
+    name: string,
+    target: ServiceConfigurationTarget,
+    audience: string,
+    endpoint?: string,
+  ) {
+    this.name = name;
+    this.target = target;
+    this.audience = audience;
+    this.endpoint = endpoint;
   }
 }
 

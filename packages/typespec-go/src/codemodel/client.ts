@@ -51,8 +51,49 @@ export interface Client {
   parent?: Client;
 }
 
-/** contains client endpoint configuration */
+/** binds a cloud endpoint template parameter to a placeholder in a specific service configuration */
+export interface CloudEndpointParameterBinding {
+  /** the merged URI parameter on the constructor or client options */
+  parameter: param.URIParameter;
+
+  /** the placeholder segment name in this configuration's endpoint URL (without braces) */
+  uriPathSegment: string;
+
+  /** the placeholder's style when this configuration is selected */
+  style: "required" | "optional" | param.ClientSideDefault;
+}
+
+/** the template placeholder bindings a cloud-resolved endpoint uses for a specific service configuration */
+export interface CloudEndpointBindings {
+  /** the module-level service configuration these bindings apply to */
+  configuration: module.ServiceConfiguration;
+
+  /** the placeholder bindings in configuration.endpoint. empty when the endpoint has no placeholders */
+  parameters: Array<CloudEndpointParameterBinding>;
+}
+
+/** a client endpoint that's resolved from the service configuration in options.Cloud */
+export interface CloudEndpoint {
+  kind: "cloudEndpoint";
+
+  /** the client struct field parameter that stores the resolved service endpoint */
+  parameter: param.URIParameter;
+
+  /** ephemeral URI template parameters substituted into c.Endpoint during construction */
+  parameters: Array<param.URIParameter>;
+
+  /**
+   * the placeholder bindings for each service configuration that can supply the endpoint.
+   * present only when the placeholders or their styles differ across configurations.
+   * when absent, parameters are substituted as-is regardless of the selected configuration.
+   */
+  bindings?: Array<CloudEndpointBindings>;
+}
+
+/** a client endpoint that's provided by the caller */
 export interface ClientEndpoint {
+  kind: "clientEndpoint";
+
   /** the parameter that contains the service endpoint */
   parameter: param.URIParameter;
 
@@ -74,7 +115,14 @@ export interface Constructable {
   constructors: Array<Constructor>;
 
   /** the client endpoint configuration */
-  endpoint?: ClientEndpoint;
+  endpoint?: ClientEndpoint | CloudEndpoint;
+
+  /**
+   * indicates that the clients manage setting the API version, effectively disabling
+   * the azcore API version policy. this is the case when the API version is in the path
+   * or the API versions within the client hierarchy span multiple locations.
+   */
+  clientManagedAPIVersion: boolean;
 }
 
 /** the possible types used for the client options type */
@@ -327,6 +375,8 @@ interface LROMethodBase extends HttpMethodBase {
   finalStateVia?: FinalStateVia;
 
   operationLocationResultPath?: string;
+
+  finalResponseResultPath: string[];
 }
 
 interface HttpMethodBase extends method.Method<Client, result.ResponseEnvelope> {
@@ -415,7 +465,21 @@ export class Client implements Client {
 
 export class ClientEndpoint implements ClientEndpoint {
   constructor(parameter: param.URIParameter) {
+    this.kind = "clientEndpoint";
     this.parameter = parameter;
+  }
+}
+
+export class CloudEndpoint implements CloudEndpoint {
+  constructor(
+    parameter: param.URIParameter,
+    parameters: Array<param.URIParameter>,
+    bindings?: Array<CloudEndpointBindings>,
+  ) {
+    this.kind = "cloudEndpoint";
+    this.parameter = parameter;
+    this.parameters = parameters;
+    this.bindings = bindings;
   }
 }
 
@@ -432,6 +496,7 @@ export class Constructable implements Constructable {
     this.kind = "constructable";
     this.options = options;
     this.constructors = new Array<Constructor>();
+    this.clientManagedAPIVersion = false;
   }
 }
 
@@ -475,6 +540,7 @@ export class LROMethod extends HttpMethodBase implements LROMethod {
   ) {
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroMethod";
+    this.finalResponseResultPath = [];
   }
 }
 
@@ -490,6 +556,7 @@ export class LROPageableMethod extends HttpMethodBase implements LROPageableMeth
     super(name, client, httpPath, httpMethod, statusCodes, naming);
     this.kind = "lroPageableMethod";
     this.nextLinkVerb = "get";
+    this.finalResponseResultPath = [];
   }
 }
 
