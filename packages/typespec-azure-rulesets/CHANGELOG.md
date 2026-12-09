@@ -1,5 +1,24 @@
 # Changelog - @azure-tools/typespec-azure-rulesets
 
+## 0.75.0
+
+### Features
+
+- [#5423](https://github.com/Azure/typespec-azure/pull/5423) Extend `arm-resource-operation-response` to require PUT request bodies to match their associated resource and both 200 and 201 response bodies to use standard ARM resource models or custom resources declared with `CustomAzureResource<true>`. This covers the authoring guidance of `PutRequestResponseSchemeArm`, `PutGetPatchResponseSchema`, and `XmsResourceInPutResponse`.
+
+  Check resource operation contracts at each resolved scope, including resource models reused at multiple scopes.
+- [#6124](https://github.com/Azure/typespec-azure/pull/6124) Add the `csharp-use-bool-prefix` linter rule for C# boolean property and parameter names, using a maintained list of supported predicate prefixes.
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Enable `@azure-tools/typespec-client-generator-core/use-valid-client-lro-result` in the `client-sdk` ruleset.
+- [#6164](https://github.com/Azure/typespec-azure/pull/6164) Add the `resource-envelope-schema` rule for ARM resource identity properties and tags.
+- [#6038](https://github.com/Azure/typespec-azure/pull/6038) Define `@azure-tools/typespec-azure-resource-manager/missing-error-response` as disabled in the resource-manager preset.
+- [#5997](https://github.com/Azure/typespec-azure/pull/5997) Enable `@azure-tools/typespec-client-generator-core/unsupported-scope` in the `client-sdk` ruleset.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Add the opt-in `use-standard-resource-path` ARM rule for resource path shape, tracked-resource scope, and provider namespace validation.
+
+### Bug Fixes
+
+- [#6044](https://github.com/Azure/typespec-azure/pull/6044) Merge `list-operation-missing-pageable` into `list-response-envelope`, checking collection paging metadata and response envelopes together. Replace configurations and suppressions for the retired rule ID with `list-response-envelope`; the combined rule remains disabled in the resource-manager preset.
+
+
 ## 0.74.0
 
 ### Features

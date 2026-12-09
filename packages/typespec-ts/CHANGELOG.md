@@ -1,5 +1,13 @@
 # Change Log - @azure-tools/typespec-ts
 
+## 0.58.2
+
+### Bug Fixes
+
+- [#5831](https://github.com/Azure/typespec-azure/pull/5831) Add decimal input and conditional request header guidance to generated JSDoc, and document modular client and poller APIs.
+- [#6220](https://github.com/Azure/typespec-azure/pull/6220) Generated TypeScript SDK tests now import their recorder helper correctly. Both generated recorder helpers ignore `api-version` when matching playback requests.
+
+
 ## 0.58.1
 
 ### Bug Fixes
