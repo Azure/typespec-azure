@@ -7,7 +7,7 @@ import {
 } from "@typespec/compiler";
 import { getRenamedFrom } from "@typespec/versioning";
 import { hasExactNameMarker } from "../functions.js";
-import { normalizeScope, parseScopes } from "../internal-utils.js";
+import { normalizeScope } from "../internal-utils.js";
 
 function isClientNameDecorator(decorator: DecoratorApplication): boolean {
   const definition = decorator.definition;
@@ -58,32 +58,15 @@ export const noUnnecessaryClientNameRule = createRule({
           return;
         }
 
-        const broaderRenames = applications
-          .filter((app) => app.value !== property.name)
-          .map((app) => {
-            if (!app.scope) {
-              return { negations: [] as string[], isBroader: true };
-            }
-            const [negations = []] = parseScopes(app.scope);
-            return { negations, isBroader: negations.length > 0 };
-          })
-          .filter((entry) => entry.isBroader);
+        const hasOtherRename = applications.some((app) => app.value !== property.name);
 
         for (const app of applications) {
           if (hasExactNameMarker(app.value) || app.value !== property.name) {
             continue;
           }
-          // Keep language-scoped overrides that restore the original name over an unscoped or negated rename.
-          if (app.scope && broaderRenames.length > 0) {
-            const [appNegations = [], appPositives = []] = parseScopes(app.scope);
-            if (
-              appNegations.length === 0 &&
-              appPositives.some((lang) =>
-                broaderRenames.some((rename) => !rename.negations.includes(lang)),
-              )
-            ) {
-              continue;
-            }
+          // Conservatively keep language-scoped overrides when the property also has another rename.
+          if (app.scope && hasOtherRename) {
+            continue;
           }
 
           const targetNode = app.decorator.node;

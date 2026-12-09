@@ -180,8 +180,16 @@ describe("allows valid @clientName and ignores non-property targets", () => {
 
           @clientName("widgetKind", "!java")
           kind: string;
+
+          @clientName("widgetTag")
+          tag: string;
+
+          @clientName("widgetCode", "python, csharp")
+          code: string;
         }
         @@clientName(Widget.kind, "kind", "python");
+        @@clientName(Widget.tag, "tag", "!java");
+        @@clientName(Widget.code, "code", "python");
       `,
       )
       .toBeValid();
