@@ -11,6 +11,7 @@ import {
   type Interface,
   isKey,
   isSealed,
+  isTemplateDeclaration,
   isTemplateDeclarationOrInstance,
   isTemplateInstance,
   type Model,
@@ -47,6 +48,7 @@ import type {
   BuiltInResourceGroupResourceDecorator,
   BuiltInSubscriptionResourceDecorator,
 } from "../generated-defs/Azure.ResourceManager.Extension.Private.js";
+import type { NonStandardResourceOptions } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import type {
   ArmBodyRootDecorator,
   ArmRenameListByOperationDecorator,
@@ -200,6 +202,70 @@ const $genericResourceInternal: GenericResourceInternalDecorator = (
 
   setArmResource(program, target, armResourceDetails);
 };
+
+/**
+ * Registers a model with a non-standard shape as an Azure Resource Manager resource
+ * without changing its properties or the visibility of its `name` property.
+ */
+export function registerNonStandardResource(
+  context: DecoratorContext,
+  target: Model,
+  options?: NonStandardResourceOptions,
+): void {
+  const { program } = context;
+  if (isTemplateDeclaration(target)) return;
+  if (options?.isAzureResource) {
+    program.stateMap(ArmStateKeys.azureResourceBase).set(target, true);
+  }
+
+  const namespaceName = target.namespace ? getTypeName(target.namespace) : undefined;
+  if (
+    namespaceName === undefined ||
+    namespaceName === "Azure.ResourceManager" ||
+    namespaceName === "Azure.ResourceManager.Legacy" ||
+    namespaceName === "Azure.ResourceManager.CommonTypes" ||
+    namespaceName?.startsWith("Azure.ResourceManager.BaseTypes")
+  ) {
+    return;
+  }
+
+  if (!target.namespace || target.namespace.name === "") {
+    reportDiagnostic(program, {
+      code: "decorator-in-namespace",
+      format: { decoratorName: "nonStandardResource" },
+      target,
+    });
+    return;
+  }
+
+  const armProviderNamespace = getArmProviderNamespace(program, target);
+  const armLibraryNamespace = isArmLibraryNamespace(program, target.namespace);
+  if (!armProviderNamespace && !armLibraryNamespace) {
+    reportDiagnostic(program, { code: "arm-resource-missing-arm-namespace", target });
+    return;
+  }
+
+  if (getArmResource(program, target)) return;
+
+  const nameProperty = target.properties.get("name");
+  const keyName = nameProperty ? getKeyName(program, nameProperty) : undefined;
+  const collectionName = nameProperty ? getSegment(program, nameProperty) : undefined;
+  const armResourceDetails: ArmResourceDetails = {
+    name: target.name,
+    kind: getArmResourceKind(target) ?? "Generic",
+    typespecType: target,
+    collectionName,
+    keyName,
+    armProviderNamespace: armProviderNamespace ?? "",
+    operations: {
+      lifecycle: {},
+      lists: {},
+      actions: {},
+    },
+  };
+
+  setArmResource(program, target, armResourceDetails);
+}
 
 export function isGenericResource(program: Program, target: Model): boolean {
   if (getGenericResourceInternal(program, target)) return true;

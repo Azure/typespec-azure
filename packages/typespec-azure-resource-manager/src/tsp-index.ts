@@ -31,6 +31,7 @@ import {
   $features,
   $identifiers,
   $locationResource,
+  $nonStandardResource,
   $resourceBaseType,
   $resourceGroupResource,
   $singleton,
@@ -76,6 +77,7 @@ export const $decorators = {
   } satisfies AzureResourceManagerBaseTypesDecorators,
   "Azure.ResourceManager.Legacy": {
     customAzureResource: $customAzureResource,
+    nonStandardResource: $nonStandardResource,
     externalTypeRef: $externalTypeRef,
     armOperationRoute: $armOperationRoute,
     armExternalType: $armExternalType,

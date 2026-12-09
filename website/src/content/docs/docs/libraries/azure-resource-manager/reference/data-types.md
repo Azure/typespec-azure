@@ -4734,6 +4734,113 @@ model Foo is TrackedResource<FooProperties> {
 | --------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | identity? | [`ManagedServiceIdentityV4`](./data-types.md#Azure.ResourceManager.Legacy.ManagedServiceIdentityV4) | The managed service identities assigned to this resource. |
 
+### `NonStandardExtensionResource` {#Azure.ResourceManager.Legacy.NonStandardExtensionResource}
+
+Registers a model with a non-standard shape that extends `Foundations.ExtensionResource` as an Azure Resource Manager resource.
+Use this template with 'is' in the resource provider namespace, keeping the existing model body.
+This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardExtensionResource<IsAzureResource>
+```
+
+#### Template Parameters
+
+| Name            | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+
+#### Properties
+
+None
+
+### `NonStandardProxyResource` {#Azure.ResourceManager.Legacy.NonStandardProxyResource}
+
+Registers a model with a non-standard shape that extends `Foundations.ProxyResource` as an Azure Resource Manager resource.
+Use this template with 'is' in the resource provider namespace, keeping the existing model body.
+This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardProxyResource<IsAzureResource>
+```
+
+#### Template Parameters
+
+| Name            | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+
+#### Properties
+
+None
+
+### `NonStandardResource` {#Azure.ResourceManager.Legacy.NonStandardResource}
+
+Registers a model with a non-standard shape as an Azure Resource Manager resource.
+Use this template with 'is' in the resource provider namespace, keeping the existing model body.
+This template adds no properties, and should only be used to describe existing stable APIs.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardResource<IsAzureResource>
+```
+
+#### Template Parameters
+
+| Name            | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+
+#### Examples
+
+```typespec
+model Widget is Azure.ResourceManager.Legacy.NonStandardResource<true> {
+  @key("widgetName")
+  @segment("widgets")
+  @path
+  name: string;
+
+  properties?: WidgetProperties;
+}
+```
+
+#### Properties
+
+None
+
+### `NonStandardResourceOptions` {#Azure.ResourceManager.Legacy.NonStandardResourceOptions}
+
+Options for customizing the behavior of a non-standard resource
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardResourceOptions
+```
+
+#### Properties
+
+| Name             | Type      | Description                                                                         |
+| ---------------- | --------- | ----------------------------------------------------------------------------------- |
+| isAzureResource? | `boolean` | Should the resource be marked with `x-ms-azure-resource` in OpenAPI. Default false. |
+
+### `NonStandardTrackedResource` {#Azure.ResourceManager.Legacy.NonStandardTrackedResource}
+
+Registers a model with a non-standard shape that extends `Foundations.TrackedResource` as an Azure Resource Manager resource.
+Use this template with 'is' in the resource provider namespace, keeping the existing model body.
+This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardTrackedResource<IsAzureResource>
+```
+
+#### Template Parameters
+
+| Name            | Description                                                                                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+
+#### Properties
+
+None
+
 ### `PolymorphicResourceKindProperty` {#Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty}
 
 Model representing the `kind` envelope property only for use with a polymorphic resource..

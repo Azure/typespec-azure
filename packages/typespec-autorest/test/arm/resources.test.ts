@@ -504,6 +504,45 @@ it("does not emit x-ms-azure-resource for resource with @customAzureResource", a
   expect(openApi.definitions?.Widget["x-ms-azure-resource"]).toBeUndefined();
 });
 
+describe("non-standard resources", () => {
+  const widget = `
+    @key("widgetName") @segment("widgets") @path
+    name: string;
+    color?: string;
+  `;
+  const unregistered = {
+    type: "object",
+    properties: { name: { type: "string" }, color: { type: "string" } },
+    required: ["name"],
+  };
+
+  it.each([
+    ["@Azure.ResourceManager.Legacy.nonStandardResource model Widget {", undefined],
+    [
+      "@Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true }) model Widget {",
+      true,
+    ],
+    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource {", undefined],
+    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource<true> {", true],
+  ])("leaves the schema unchanged except x-ms-azure-resource: %s", async (decl, azureResource) => {
+    const openApi = await compileOpenAPI(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      /** Widget resource */
+      ${decl} ${widget} }
+    `,
+      { preset: "azure" },
+    );
+    expect(openApi.definitions?.Widget).toEqual({
+      ...unregistered,
+      description: "Widget resource",
+      ...(azureResource ? { "x-ms-azure-resource": true } : {}),
+    });
+  });
+});
+
 it("excludes properties marked @invisible from the resource payload", async () => {
   const openApi = await compileOpenAPI(
     `
