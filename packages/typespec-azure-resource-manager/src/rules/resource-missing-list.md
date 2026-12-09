@@ -1,18 +1,16 @@
-ARM resources must provide a GET list operation at their containing scope. A child resource's list belongs to the child and must be under its immediate parent. Extension resources must provide a list at each scope where they are defined. These requirements also apply to singleton resources.
+ARM resources must provide a GET list operation at their containing scope. A child resource must have a list operation under its immediate parent, and an extension resource must have a list operation at each scope where it is defined. These requirements also apply to singleton resources.
 
-An additional subscription-wide list is not required for a resource-group resource.
-
-The check uses resource and operation declarations and does not evaluate individual API versions. A matching list counts for a shared resource at the same path; each distinct collection path needs its own list.
-
-The check requires an identifiable instance read or create operation and collection path. Resources described only by list or update operations, or by a generic `/{resourceId}` path, cannot be checked.
+An additional subscription-wide list operation is not required for a resource-group resource.
 
 ## Impact
 
 - **Area:** API
 
-Without a list operation, clients cannot discover the resources available at the containing scope or under a parent.
+Without a list operation at the containing or parent scope, clients cannot discover existing resources.
 
-The examples below use these resource models:
+## ❌ Incorrect
+
+In this example, `Widget` has a list operation, but its child resource `Part` does not have a list operation under `Widget`:
 
 ```typespec
 model WidgetProperties {
@@ -31,13 +29,7 @@ model PartProperties {
 model Part is ProxyResource<PartProperties> {
   ...ResourceNameParameter<Part>;
 }
-```
 
-## ❌ Incorrect
-
-The parent has a list, but the child does not have a list under its parent:
-
-```typespec
 @armResourceOperations
 interface Widgets {
   get is ArmResourceRead<Widget>;
@@ -52,7 +44,7 @@ interface Parts {
 
 ## ✅ Correct
 
-Add a parent-scoped list for the child:
+Add a parent-scoped list operation for `Part` using `ArmResourceListByParent`:
 
 ```typespec
 @armResourceOperations
@@ -70,7 +62,7 @@ interface Parts {
 
 ## Suppression
 
-Add the required list operation rather than suppressing this warning. Suppression is appropriate only for a documented exception approved by an ARM reviewer.
+Add the required list operation rather than suppressing this warning. Suppress this rule only for a documented exception approved by an ARM reviewer by placing `#suppress "@azure-tools/typespec-azure-resource-manager/resource-missing-list" "<justification>"` on the line above the resource model.
 
 ## LintDiff Equivalent
 
