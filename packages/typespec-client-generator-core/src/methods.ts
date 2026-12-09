@@ -58,6 +58,7 @@ import {
   type SdkPropertyMap,
   type SdkServiceMethod,
   type SdkServiceOperation,
+  type SdkServiceResponseHeader,
   type SdkSseMetadata,
   type SdkStreamMetadata,
   type SdkTerminationStatus,
@@ -73,7 +74,6 @@ import {
   getClientDoc,
   getCorrespondingClientParam,
   getHashForType,
-  getHttpOperationResponseHeaders,
   getTcgcLroMetadata,
   getTypeDecorators,
   isNeverOrVoidType,
@@ -379,10 +379,12 @@ function getSdkLroServiceMethod<TServiceOperation extends SdkServiceOperation>(
   client: SdkClientType<TServiceOperation>,
 ): [SdkLroServiceMethod<TServiceOperation>, readonly Diagnostic[]] {
   const diagnostics = createDiagnosticCollector();
-  const metadata = diagnostics.pipe(getServiceMethodLroMetadata(context, operation, client))!;
   const baseServiceMethod = diagnostics.pipe(
     getSdkBasicServiceMethod<TServiceOperation>(context, operation, client),
   );
+  const metadata = diagnostics.pipe(
+    getServiceMethodLroMetadata(context, operation, client, baseServiceMethod.operation),
+  )!;
 
   baseServiceMethod.response.type = metadata.finalResponse?.result;
   baseServiceMethod.response.resultSegments = metadata.finalResponse?.resultSegments;
@@ -407,6 +409,7 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
   context: TCGCContext,
   operation: Operation,
   client: SdkClientType<TServiceOperation>,
+  serviceOperation: TServiceOperation,
 ): [SdkLroServiceMetadata | undefined, readonly Diagnostic[]] {
   const diagnostics = createDiagnosticCollector();
   // TCGC selects the client result; Core remains responsible for protocol steps.
@@ -414,9 +417,6 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
   if (rawMetadata === undefined) {
     return diagnostics.wrap(undefined);
   }
-
-  // Populate operation apiVersions before creating ResponseHeader links that inherit them.
-  getAvailableApiVersions(context, operation, getActualClientType(client.__raw));
 
   const finalResponse = getFinalResponse();
   const statusMetadata = context.__lroStatusMetadataCache.get(operation)?.properties;
@@ -485,37 +485,17 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
     step: FinalOperationStep | undefined,
   ): SdkLroServiceFinalStep | undefined {
     if (!step) return undefined;
-    const monitorOperation =
-      rawMetadata?.statusMonitorStep?.kind === "nextOperationReference"
-        ? rawMetadata.statusMonitorStep.target.operation
-        : rawMetadata?.statusMonitorStep?.operation;
-    const link =
-      step.kind === "finalOperationLink"
-        ? step.target
-        : step.kind === "finalOperationReference"
-          ? step.target.link
-          : undefined;
-    // Match getLroProtocolMetadata: final links on the initial operation take precedence over the status monitor.
-    const stepOperation =
-      link?.location === "ResponseHeader" &&
-      getHttpOperationWithCache(context, operation).responses.some((response) =>
-        response.responses.some((inner) =>
-          getHttpOperationResponseHeaders(inner).includes(link.property),
-        ),
-      )
-        ? operation
-        : (monitorOperation ?? operation);
     switch (step.kind) {
       case "finalOperationLink": {
         return {
           kind: "finalOperationLink",
-          target: getSdkOperationLink(context, step.target, stepOperation),
+          target: getSdkOperationLink(context, step.target),
         };
       }
       case "finalOperationReference": {
         return {
           kind: "finalOperationReference",
-          target: getSdkOperationReference(context, step.target, client, stepOperation),
+          target: getSdkOperationReference(context, step.target, client),
         };
       }
       case "pollingSuccessProperty": {
@@ -553,7 +533,7 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
         responseModel: diagnostics.pipe(
           getSdkModelWithDiagnostics(context, statusMonitorStep.responseModel),
         ),
-        target: getSdkOperationLink(context, statusMonitorStep.target, operation),
+        target: getSdkOperationLink(context, statusMonitorStep.target),
         ...(statusMonitorStep.operation
           ? {
               operation: ignoreDiagnostics(
@@ -568,23 +548,43 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
       responseModel: diagnostics.pipe(
         getSdkModelWithDiagnostics(context, statusMonitorStep.responseModel),
       ),
-      target: getSdkOperationReference(context, statusMonitorStep.target, client, operation),
+      target: getSdkOperationReference(context, statusMonitorStep.target, client),
     };
   }
 
-  function getSdkOperationLink(
-    context: TCGCContext,
-    link: OperationLink,
-    linkOperation: Operation,
-  ): SdkOperationLink {
+  function findResponseHeader(
+    op: SdkServiceOperation | undefined,
+    property: ModelProperty,
+  ): SdkServiceResponseHeader | undefined {
+    if (op?.kind !== "http") return undefined;
+    for (const response of op.responses) {
+      const header = response.headers.find((h) => h.__raw === property);
+      if (header) return header;
+    }
+    return undefined;
+  }
+
+  function getMonitorOperation(): SdkServiceOperation | undefined {
+    const rawMonitorOp =
+      rawMetadata?.statusMonitorStep?.kind === "nextOperationReference"
+        ? rawMetadata.statusMonitorStep.target.operation
+        : rawMetadata?.statusMonitorStep?.operation;
+    return rawMonitorOp
+      ? ignoreDiagnostics(getSdkBasicServiceMethod(context, rawMonitorOp, client)).operation
+      : undefined;
+  }
+
+  function getSdkOperationLink(context: TCGCContext, link: OperationLink): SdkOperationLink {
     switch (link.location) {
       case "ResponseHeader":
         return {
           kind: "link",
           location: link.location,
-          property: diagnostics.pipe(
-            createSdkServiceResponseHeader(context, link.property, linkOperation),
-          ),
+          // Initial operation headers take precedence over the status monitor when both are inspected.
+          property:
+            findResponseHeader(serviceOperation, link.property) ??
+            findResponseHeader(getMonitorOperation(), link.property) ??
+            diagnostics.pipe(createSdkServiceResponseHeader(context, link.property, operation)),
         };
       case "ResponseBody": {
         const property = diagnostics.pipe(getSdkModelPropertyType(context, link.property));
@@ -608,7 +608,6 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
     context: TCGCContext,
     reference: OperationReference,
     client: SdkClientType<TServiceOperation>,
-    linkOperation: Operation,
   ): SdkOperationReference {
     const parameters: Map<string, SdkPropertyMap> = new Map();
     for (const [key, p] of reference.parameters?.entries() ?? []) {
@@ -625,9 +624,7 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
         .operation,
       parameterMap: reference.parameterMap,
       parameters,
-      link: reference.link
-        ? getSdkOperationLink(context, reference.link, linkOperation)
-        : undefined,
+      link: reference.link ? getSdkOperationLink(context, reference.link) : undefined,
     };
   }
 
