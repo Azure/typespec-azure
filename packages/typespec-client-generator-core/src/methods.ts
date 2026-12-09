@@ -58,7 +58,6 @@ import {
   type SdkPropertyMap,
   type SdkServiceMethod,
   type SdkServiceOperation,
-  type SdkServiceResponseHeader,
   type SdkSseMetadata,
   type SdkStreamMetadata,
   type SdkTerminationStatus,
@@ -382,9 +381,7 @@ function getSdkLroServiceMethod<TServiceOperation extends SdkServiceOperation>(
   const baseServiceMethod = diagnostics.pipe(
     getSdkBasicServiceMethod<TServiceOperation>(context, operation, client),
   );
-  const metadata = diagnostics.pipe(
-    getServiceMethodLroMetadata(context, operation, client, baseServiceMethod.operation),
-  )!;
+  const metadata = diagnostics.pipe(getServiceMethodLroMetadata(context, operation, client))!;
 
   baseServiceMethod.response.type = metadata.finalResponse?.result;
   baseServiceMethod.response.resultSegments = metadata.finalResponse?.resultSegments;
@@ -409,7 +406,6 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
   context: TCGCContext,
   operation: Operation,
   client: SdkClientType<TServiceOperation>,
-  serviceOperation: TServiceOperation,
 ): [SdkLroServiceMetadata | undefined, readonly Diagnostic[]] {
   const diagnostics = createDiagnosticCollector();
   // TCGC selects the client result; Core remains responsible for protocol steps.
@@ -552,38 +548,14 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
     };
   }
 
-  function findResponseHeader(
-    op: SdkServiceOperation | undefined,
-    property: ModelProperty,
-  ): SdkServiceResponseHeader | undefined {
-    if (op?.kind !== "http") return undefined;
-    for (const response of op.responses) {
-      const header = response.headers.find((h) => h.__raw === property);
-      if (header) return header;
-    }
-    return undefined;
-  }
-
-  function getMonitorOperation(): SdkServiceOperation | undefined {
-    const rawMonitorOp =
-      rawMetadata?.statusMonitorStep?.kind === "nextOperationReference"
-        ? rawMetadata.statusMonitorStep.target.operation
-        : rawMetadata?.statusMonitorStep?.operation;
-    return rawMonitorOp
-      ? ignoreDiagnostics(getSdkBasicServiceMethod(context, rawMonitorOp, client)).operation
-      : undefined;
-  }
-
   function getSdkOperationLink(context: TCGCContext, link: OperationLink): SdkOperationLink {
     switch (link.location) {
       case "ResponseHeader":
         return {
           kind: "link",
           location: link.location,
-          // Initial operation headers take precedence over the status monitor when both are inspected.
           property:
-            findResponseHeader(serviceOperation, link.property) ??
-            findResponseHeader(getMonitorOperation(), link.property) ??
+            context.__responseHeaderCache.get(link.property) ??
             diagnostics.pipe(createSdkServiceResponseHeader(context, link.property, operation)),
         };
       case "ResponseBody": {
