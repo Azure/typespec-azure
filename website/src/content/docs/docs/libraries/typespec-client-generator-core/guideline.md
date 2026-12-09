@@ -105,6 +105,8 @@ Most TCGC types share the following common properties:
 - **`deprecation`**: Indicates whether the type is deprecated and provides the deprecation message.
 - **`clientDefaultValue`**: The type's default value if provided. Set via the `@clientDefaultValue` decorator or auto-set for endpoint and API version parameters. For an API-version parameter, an effective `@Azure.Core.Legacy.overrideApiVersion` value takes precedence over the selected service version. TCGC resolves the override from the operation's declaration scope, including its source-operation chain, rather than from a client to which `@clientLocation` moved the operation. The override changes the parameter default only; it does not change the client's `apiVersions` metadata.
 
+To consume the shared `@dynamicModel` decorator, opt in through `CreateSdkContextOptions.additionalDecorators`, matching `Azure.ClientGenerator.Core.@dynamicModel`. TCGC preserves scoped metadata on the decorated SDK model or namespace; it does not copy namespace annotations to individual models or alter their property shapes. Emitters own the interpretation. The decorator requires an explicit positive `csharp` scope and is distinct from the legacy C# decorator.
+
 ### Package
 
 [`SdkPackage`](../reference/js-api/interfaces/sdkpackage/) represents a client package, containing all clients, operations, and types.
@@ -168,6 +170,12 @@ The initialization parameter can be either [`SdkEndpointParameter`](../reference
 **SdkCredentialParameter** is a parameter for how to authorize the client. `SdkCredentialParameter.type` contains the details of the authorizations. It can be an [`SdkCredentialType`](../reference/js-api/interfaces/sdkcredentialtype/) type or union of `SdkCredentialType` types if there are multiple ways to authorize the client. `SdkCredentialType.scheme` is the scheme of the authorization method. Currently, TCGC only supports [`HttpAuth`](https://typespec.io/docs/libraries/http/reference/js-api/type-aliases/httpauth/).
 
 **SdkMethodParameter** is a normal client-level parameter that can be used in some of the methods belonging to the client. For type details, refer to the next section.
+
+#### Paired service configurations
+
+`SdkClientInitializationType.serviceConfigurations` optionally exposes the deployment catalog declared with Azure.Core's `@azureServiceConfigurations`. `defaultConfiguration` names the default entry (`public`), and `configurations` contains `SdkServiceConfiguration` entries with a `name`, an `SdkEndpointType` in `endpoint`, the configuration's `Authentication` in `authentication`, and an optional projected `SdkCredentialParameter` in `credential`. Endpoint template parameters preserve their types and defaults; authentication preserves each configuration's OR-of-AND scheme requirements and OAuth URLs and scopes.
+
+Choose the endpoint and authentication from the same entry rather than inferring a pairing from matching OAuth scopes. This catalog is separate from, and does not change, `clientInitialization.parameters` or client-level `authentication`, which retain the first service's combined HTTP metadata. Child clients use their own first service, and merged clients do not compare other services' settings or fall back to a later service's catalog. The property is absent when that service has no catalog. Serialized `tcgc-output.yaml` omits authentication compiler `model` references, including inside configurations. Language emitters must implement configuration selection; the metadata alone does not add a constructor option. See [Endpoint and OAuth Configurations](../../howtos/Generate%20client%20libraries/14authentication.mdx) for authoring and runtime boundaries.
 
 ### Method
 
@@ -243,6 +251,7 @@ For types in TypeSpec, TCGC provides several client types to represent them in a
 **Union Types:**
 
 - [`SdkUnionType`](../reference/js-api/interfaces/sdkuniontype/) represents a TCGC union type. It is typically converted from a TypeSpec [`Union`](https://typespec.io/docs/language-basics/unions/) type.
+- `SdkUnionType.variants` maps original TypeSpec variant keys to SDK types in declaration order. Named keys are unchanged strings, not client-cased names; unnamed or default alternatives have symbol keys. Synthesized alternatives also receive unique symbol keys. `variantTypes` contains the same values in the same order, but only the map preserves distinct tags that refer to the same SDK type. Explicit `null` alternatives are represented by an `SdkNullableType` wrapper rather than map entries. Exported `tcgc-output.yaml` preserves symbol-keyed alternatives; emitters should not assume every variant has a string name.
 - When a TypeSpec union declares an `extends` constraint, `SdkUnionType.baseType` preserves that explicit constraint. TCGC does not infer `baseType` merely because all variants share a common ancestor. Usage, access, and serialization information propagate from the union to its explicit base type, including through nullable wrappers and other union constraints. This propagation does not include unrelated discriminated subtypes of a base model.
 
 #### Inline-discriminated union conversion
@@ -297,6 +306,14 @@ Do not combine `@discriminated` unions with `@discriminator` on their variant mo
 ### Example types
 
 Example types help model the examples that TypeSpec authors define to help users understand how to use the API. TCGC currently only supports examples based on HTTP payload, so the examples are available in `SdkHttpOperation.examples`.
+
+#### Loading YAML and legacy JSON examples
+
+When `examples-dir` is unset, TCGC discovers unified YAML examples in `examples.yaml` and the immediate `examples/*.yaml` or `examples/*.yml` files. For multi-service packages, discovery uses each service's simple-name directory under the project root. Resolution uses that service's selected API version and complete declared version order, choosing applicable lineage entries and omitting future examples. Setting `examples-dir` explicitly disables YAML discovery and retains legacy JSON loading. Without unified files, each service independently falls back to legacy JSON examples; YAML and JSON are not merged for the same service. See [Author API examples in YAML](https://azure.github.io/typespec-azure/docs/howtos/examples/) for the file format and placement rules.
+
+YAML examples go through the same typed-value pipeline as JSON examples. Operation matching uses the language-independent `autorest` scope, honors operation IDs, and follows source operations after client customization. `SdkHttpOperationExample.name` and `doc` use the resolved title, made unique within the operation. `filePath` is relative to the project root and appends `#id` for a YAML entry with an explicit ID; there is no separate SDK `id` property. `rawExample` is the materialized legacy-shaped HTTP example, not the original YAML document. The actual API-version wire parameter name is used when populating request parameters. Invalid or unreadable YAML reports `example-loading` diagnostics instead of silently falling back to JSON.
+
+#### Typed example values
 
 [`SdkHttpOperationExample`](../reference/js-api/interfaces/sdkhttpoperationexample/) represents an example. [`SdkHttpParameterExampleValue`](../reference/js-api/interfaces/sdkhttpparameterexamplevalue/), [`SdkHttpResponseExampleValue`](../reference/js-api/interfaces/sdkhttpresponseexamplevalue/), and [`SdkHttpResponseHeaderExampleValue`](../reference/js-api/interfaces/sdkhttpresponseheaderexamplevalue/) represent HTTP parameter, response body, and response header examples. Each type contains the example value and its corresponding definition type.
 
@@ -359,7 +376,7 @@ Parameters used in client (either API version parameter or client parameter defi
 The method's return type is determined by the underlying operation's normal responses:
 
 - If `@responseAsBool` is on the method, then the response is a `boolean` (never optional). In this case, the underlying HTTP response objects have `type: undefined` — the boolean return type is a client-side concept handled at the method response level, not at the HTTP response level.
-- If `@override` uses `replaceResponseWithVoid` or `replaceResponseWithBytes`, the method response is respectively empty or `bytes`, while the underlying HTTP responses and exceptions keep their original wire types and metadata. Either replacement disables pageable-method classification and reports `override-response-replacement`. For any other override operation, TCGC ignores its declared return type, preserves the response calculated from the original operation, and does not perform response compatibility validation.
+- If `@override` uses `replaceResponseWithVoid` or `replaceResponseWithBytes`, the method response is respectively empty or raw `bytes` with `encode: "bytes"`, while the underlying HTTP responses and exceptions keep their original wire types and metadata, including any base64 encoding on a JSON bytes response. Either replacement disables pageable-method classification and reports `override-response-replacement`. For any other override operation, TCGC ignores its declared return type, preserves the response calculated from the original operation, and does not perform response compatibility validation.
 - If the responses contain multiple return types, the return type is a union of all the types.
 - If the responses contain empty return type, the return type is wrapped with a nullable type.
 
@@ -479,6 +496,8 @@ TCGC uses several ways to find an HTTP operation's parameter's corresponding met
 - Check if all properties of the parameter can be mapped to a method parameter or a nested model property of a method parameter (spread).
 
 Body parameters include a `serializationOptions` property that indicates how to serialize the body. TCGC automatically populates this from the operation's content types — for example, if the content type is `application/json`, the `json` option is set with the serialized name of the body parameter. This provides a consistent way for emitters to determine the serialization format, regardless of whether the body type is a model or a basic type.
+
+Types used by query, path, header, or cookie parameters also retain explicitly declared serialization metadata, including `@encodedName` on enum members and inherited model properties. This does not imply JSON or XML body usage: TCGC does not synthesize default serialization names or set the corresponding usage flags just because a type is used as a non-body parameter. When mapping model example values without a JSON serialization name, TCGC falls back to the original TypeSpec property name, then the SDK property name.
 
 ### HTTP Operation Response Calculation
 
