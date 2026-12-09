@@ -110,7 +110,7 @@ describe("tracked-resource-required-operations", () => {
       });
   });
 
-  it("checks required operations for each API version", async () => {
+  it("accepts declared operations even when they were added in a later API version", async () => {
     await tester
       .expect(
         `
@@ -133,16 +133,7 @@ describe("tracked-resource-required-operations", () => {
         }
         `,
       )
-      .toEmitDiagnostics([
-        {
-          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
-          message: "Tracked resource 'Widget' must have a PUT operation for 2024-01-01.",
-        },
-        {
-          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
-          message: "Tracked resource 'Widget' must have a PATCH operation for 2024-01-01.",
-        },
-      ]);
+      .toBeValid();
   });
 
   it("does not require PATCH for private endpoint connection proxies", async () => {

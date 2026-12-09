@@ -1,4 +1,4 @@
-ARM resource models with a `location` property must support create-or-replace with PUT and partial updates with PATCH in every API version. This matches Swagger's tracked-resource selection, which is based on the `location` property. PATCH is not required for private endpoint connection proxy item paths. The PATCH request body is validated separately by `arm-resource-patch`.
+ARM resource models with a `location` property must declare create-or-replace with PUT and partial updates with PATCH. The rule checks the TypeSpec declarations, not operation availability in individual API versions. This matches Swagger's tracked-resource selection, which is based on the `location` property. PATCH is not required for private endpoint connection proxy item paths. The PATCH request body is validated separately by `arm-resource-patch`.
 
 ## Impact
 
