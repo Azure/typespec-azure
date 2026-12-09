@@ -1,7 +1,5 @@
 ARM resources must provide a GET list operation at their containing scope. A child resource must have a list operation under its immediate parent, and an extension resource must have a list operation at each scope where it is defined. These requirements also apply to singleton resources.
 
-An additional subscription-wide list operation is not required for a resource-group resource.
-
 ## Impact
 
 - **Area:** API
