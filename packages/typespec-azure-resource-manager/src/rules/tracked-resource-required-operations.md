@@ -4,35 +4,64 @@ Tracked ARM resources must define both create-or-replace (PUT) and partial updat
 
 - **Area:** API
 
-Without these operations, clients cannot create or update the tracked resource.
+Without create-or-replace (PUT) and partial update (PATCH) operations, clients cannot provision or update the tracked resource using standard ARM lifecycle patterns.
 
 ## ❌ Incorrect
 
-This tracked resource has PUT but no PATCH operation:
+Adapted from the [Tracked Resource sample](https://azure.github.io/typespec-azure/docs/samples/resource-manager/resource-types/tracked/), assuming an `Employee` tracked resource model with `EmployeeProperties`.
 
-```typespec
+Missing a PATCH operation:
+
+```tsp
 @armResourceOperations
-interface Widgets {
-  create is ArmResourceCreateOrReplaceSync<Widget>;
+interface Employees {
+  get is ArmResourceRead<Employee>;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;
+}
+```
+
+Missing a PUT operation:
+
+```tsp
+@armResourceOperations
+interface Employees {
+  get is ArmResourceRead<Employee>;
+  update is ArmCustomPatchSync<
+    Employee,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Employee, EmployeeProperties>
+  >;
 }
 ```
 
 ## ✅ Correct
 
-Provide both lifecycle operations:
+Define both PUT and PATCH lifecycle operations for the tracked resource:
 
-```typespec
+```tsp
 @armResourceOperations
-interface Widgets {
-  create is ArmResourceCreateOrReplaceSync<Widget>;
-  update is ArmResourcePatchSync<Widget, WidgetProperties>;
+interface Employees {
+  get is ArmResourceRead<Employee>;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;
+  update is ArmCustomPatchSync<
+    Employee,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Employee, EmployeeProperties>
+  >;
 }
 ```
 
+These examples assume the standard ARM namespace and `model Employee is TrackedResource<EmployeeProperties> { ...ResourceNameParameter<Employee>; }` from the [Tracked Resource sample](https://azure.github.io/typespec-azure/docs/samples/resource-manager/resource-types/tracked/).
+
 ## Suppression
 
-Prefer adding the missing operation. Suppress this rule only for an intentional exception approved by an ARM reviewer.
+Prefer adding the missing operation. Suppress this rule on the resource model only for an intentional exception approved by an ARM reviewer:
+
+```tsp
+#suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Approved by ARM reviewer for legacy compatibility."
+model Employee is TrackedResource<EmployeeProperties> {
+  ...ResourceNameParameter<Employee>;
+}
+```
 
 ## LintDiff Equivalent
 
-This rule covers the PUT and PATCH requirements from [TrackedResourcesMustHavePut](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resources-must-have-put.md) and [TrackedResourcePatchOperation](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-patch-operation.md).
+This rule covers [TrackedResourcesMustHavePut](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resources-must-have-put.md) and [TrackedResourcePatchOperation](https://github.com/Azure/azure-openapi-validator/blob/main/docs/tracked-resource-patch-operation.md).
