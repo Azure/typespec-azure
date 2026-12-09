@@ -412,15 +412,7 @@ function safeHref(raw: string): string {
   const parsed = new URL(raw);
   if (parsed.protocol !== "https:" || parsed.hostname !== "github.com")
     throw new Error("Unsupported link target");
-  const path = parsed.pathname
-    .split("/")
-    .map((segment) => encodeURIComponent(decodeURIComponent(segment)))
-    .join("/");
-  const query = parsed.searchParams.toString();
-  const hash = parsed.hash
-    ? `#${encodeURIComponent(decodeURIComponent(parsed.hash.slice(1)))}`
-    : "";
-  return `https://github.com${path}${query ? `?${query}` : ""}${hash}`;
+  return parsed.href;
 }
 function externalLink(url: string, label: string) {
   const link = el("a", "", label);

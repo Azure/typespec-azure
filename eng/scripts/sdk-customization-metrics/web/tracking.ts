@@ -33,14 +33,16 @@ export function parseIssueUrl(value: string): IssueRef | null {
       value.trim(),
     );
   if (!match) return null;
-  const repo = `${match[1]}/${match[2]}`;
+  const owner = match[1].replace(/[^A-Za-z0-9-]/g, "");
+  const name = match[2].replace(/[^A-Za-z0-9._-]/g, "");
+  const repo = `${owner}/${name}`;
   const kind = match[3] === "pull" ? "pull" : "issue";
   const number = Number(match[4]);
   return {
     repo,
     number,
     kind,
-    url: `https://github.com/${repo}/${kind === "pull" ? "pull" : "issues"}/${number}`,
+    url: `https://github.com/${owner}/${name}/${kind === "pull" ? "pull" : "issues"}/${number}`,
   };
 }
 
