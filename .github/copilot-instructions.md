@@ -37,7 +37,7 @@ This repo pins its development tools with [mise](https://mise.jdx.dev) via `mise
 ## Describing changes
 
 - Repo use `@chronus/chronus` for changelogs
-- Use `pnpm change add` to add a change description for the touched packages
+- Use `pnpm run change add` to add a change description for the touched packages
 - Types of changes are described in `.chronus/config.yaml`
 - In change descriptions, wrap every code identifier in backticks: decorators (`@clientName`), functions (`getLroMetadata`), types and models (`SdkModelType`), properties, diagnostic codes, emitter options and package names. Keep the description to a few sentences about the user-visible change, not the implementation steps.
 

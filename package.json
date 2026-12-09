@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.10.0",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "run-all": "cross-env PNPM_CONFIG_VERIFY_DEPS_BEFORE_RUN=false turbo --filter=!@typespec/monorepo",
     "run-azure-only": "turbo --filter=!{./core/**}",

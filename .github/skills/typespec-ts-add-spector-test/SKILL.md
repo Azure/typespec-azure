@@ -226,7 +226,7 @@ pnpm lint
 If the changes will be submitted in a pull request, add a Chronus change description for `@azure-tools/typespec-ts`:
 
 ```bash
-pnpm change add
+pnpm run change add
 ```
 
 Use the `internal` change kind for test-only Spector coverage unless the changes have a user-facing impact requiring another kind. Do not add a change description when no implementation pull request will be created.

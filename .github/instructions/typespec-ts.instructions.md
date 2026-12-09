@@ -6,7 +6,7 @@ applyTo: "packages/typespec-ts/**/*"
 
 These notes supplement the repo-level `.github/copilot-instructions.md` with details
 specific to the `packages/typespec-ts` emitter. Standard repo conventions still apply
-(pnpm, `pnpm build`, `pnpm change add` for changelogs).
+(pnpm, `pnpm build`, `pnpm run change add` for changelogs).
 
 ## Scope: Azure-only
 
