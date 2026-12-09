@@ -8,6 +8,7 @@ import { CodegenError } from "../core/errors.js";
 import * as helpers from "../core/helpers.js";
 import { ImportManager } from "../core/imports.js";
 import { getPathExpansionStyle } from "../core/path-expansion.js";
+import type { Scope } from "../core/scope.js";
 import type { RequiredHelpers } from "./internal.js";
 
 /** Emits a typed parser shared by URI-template arrays, maps, and object members. */
@@ -100,8 +101,11 @@ export function parseURITemplateParameter(
   imports: ImportManager,
   indent: helpers.Indentation,
   requiredHelpers: RequiredHelpers,
+  scope: Scope,
+  err: () => string,
 ): string {
-  const fail = "if err != nil { return nil, err }\n";
+  // the error is declared on first use so it's evaluated lazily
+  const fail = () => `if ${err()} != nil { return nil, ${err()} }\n`;
   const parseFail = "if parseErr != nil { return nil, parseErr }\n";
   let text = "";
   if (param.kind === "pathScalarParam") {
@@ -133,8 +137,8 @@ export function parseURITemplateParameter(
   } else if (param.kind === "pathCollectionParam" || param.kind === "pathMapParam") {
     requiredHelpers.splitURIPath = true;
     const { prefix, separator } = getPathExpansionStyle(param);
-    const values = `${result}Values`;
-    text += `${values}, err := splitURIPath(${raw}, ${JSON.stringify(prefix)}, ${JSON.stringify(separator)})\n${fail}`;
+    const values = scope.declare(`${result}Values`);
+    text += `${values}, ${err()} := splitURIPath(${raw}, ${JSON.stringify(prefix)}, ${JSON.stringify(separator)})\n${fail()}`;
     const parser = valueParser(param.type.itemType, pkg, imports);
     let parse: string;
     if (param.kind === "pathMapParam") {
@@ -144,14 +148,14 @@ export function parseURITemplateParameter(
       requiredHelpers.parseURIArray = true;
       parse = `parseURIArray(${values}, ${param.isEncoded}, ${parser})`;
     }
-    text += `${result}, err := ${parse}\n${fail}`;
+    text += `${result}, ${err()} := ${parse}\n${fail()}`;
   } else if (param.kind === "queryMapParam") {
     const parser = valueParser(param.type.itemType, pkg, imports);
     if (!param.explode) {
       requiredHelpers.parseURIQueryMap = true;
       const parse = `parseURIQueryMap(${raw}, ${parser})`;
       if (go.isRequiredParameter(param.style)) {
-        text += `${result}, err := ${parse}\n${fail}`;
+        text += `${result}, ${err()} := ${parse}\n${fail()}`;
       } else {
         text += `var ${result} ${go.getTypeDeclaration(param.type, pkg)}\n`;
         text += `if ${querySource}.Has(${JSON.stringify(param.queryParameter)}) {\n`;
@@ -202,7 +206,7 @@ export function parseURITemplateParameter(
       parse = `(${valueParser(go.unwrapPtr(param.type), pkg, imports)})(${raw})`;
     }
     if (go.isRequiredParameter(param.style)) {
-      text += `${result}, err := ${parse}\n${fail}`;
+      text += `${result}, ${err()} := ${parse}\n${fail()}`;
     } else {
       text += `var ${result} ${go.getTypeDeclaration(param.type, pkg)}\n`;
       text += `if ${querySource}.Has(${JSON.stringify(param.queryParameter)}) {\n`;
