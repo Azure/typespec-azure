@@ -320,27 +320,33 @@ Do the following to publish a new release:
    is complete.
 
 2. Make sure the core submodule is up to date and `typespec-next` validations are passing.
-
-3. Make sure your working copy is clean and you are up-to-date and core submodules are both up to date with `upstream/main`.
    1. Can [trigger](https://github.com/Azure/typespec-azure/network/updates/18647270/jobs) dependabot via `Insights > Dependency graph > Dependabot`.
 
-4. Once the full list of changes is in, run `pnpm prepare-publish --aiReleaseNotes` in the TypeSpec-Azure repo.
-   - Before consuming changesets, this runs `chronus ai-release-notes --tool copilot` for TypeSpec core and `chronus changelog --policy typespec-azure` for TypeSpec Azure, writing the notes into each publish branch.
-   - The GitHub Copilot CLI must be installed and authenticated.
-   - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
-   - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos.
-   - If it works you'll get a message like this: `Success! Push publish/kvd01q9v branches and send PRs.`
-   - Progress headings identify each phase, and command output is labeled with its repository. Success is reported only after builds, sample regeneration, and commits finish.
+3. Run the **Prepare release** workflow in [microsoft/typespec](https://github.com/microsoft/typespec/actions/workflows/prepare-release.yml) from `main`.
+   - This generates the Copilot release notes (optional via the `ai-release-notes` input), consumes changesets, updates playground and template versions, and pushes a `publish/<id>` branch.
+   - Open the publish PR from the compare link in the workflow job summary, review and edit the release notes and version bumps, and merge it.
 
-   - Double-check that updated version numbers are correct. Running the tool multiple times will increment the version number multiple times as well.
+4. Once the `microsoft/typespec` publish PR has merged to `main`, run the **Prepare release** workflow in [Azure/typespec-azure](https://github.com/Azure/typespec-azure/actions/workflows/prepare-release.yml) from `main`.
+   - This updates the `core` submodule to `microsoft/typespec` `main`, generates the TypeSpec Azure changelog release notes (optional via the `release-notes` input), consumes changesets, updates playground versions, rebuilds and regenerates samples, and pushes a `publish/<id>` branch.
+   - Open the publish PR from the compare link in the workflow job summary, review and edit the release notes and version bumps, and merge it.
 
-5. Push and merge TypeSpec (core) PR.
-
-6. Update core submodule to use `main` in TypeSpec-Azure `publish/` branch and push/merge PR.
-
-7. Make sure release pipeline completed and packages are on NPM.
+5. Make sure release pipeline completed and packages are on NPM.
    - [Core Publish Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=3226)
    - [TypeSpec Azure Publish Pipeline](https://dev.azure.com/azure-sdk/internal/_build?definitionId=1793)
+
+#### Local fallback
+
+If you need to prepare the release locally instead of using the GitHub Actions workflows:
+
+- Make sure your working copy is clean and both this repo and the `core` submodule are up to date with `upstream/main`.
+- To prepare both repos together, run `pnpm prepare-publish --aiReleaseNotes` in the TypeSpec-Azure repo:
+  - Before consuming changesets, this runs `chronus ai-release-notes --tool copilot` for TypeSpec core and `chronus changelog --policy typespec-azure` for TypeSpec Azure, writing the notes into each publish branch.
+  - The GitHub Copilot CLI must be installed and authenticated.
+  - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
+  - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos and reports `Success! Push publish/kvd01q9v branches and send PRs.` once builds, sample regeneration, and commits finish.
+  - Double-check that updated version numbers are correct. Running the tool multiple times will increment the version number multiple times as well.
+  - Push and merge the TypeSpec (core) PR first, then update the `core` submodule to `main` in the TypeSpec-Azure `publish/` branch and push/merge that PR.
+- To prepare only `typespec-azure` locally after the core PR has merged, run `pnpm prepare-publish --azureOnly --releaseNotes`.
 
 ### Followups
 

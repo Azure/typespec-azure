@@ -1,0 +1,71 @@
+name: Prepare release
+
+# Prepares the TypeSpec Azure release on a `publish/*` branch after the TypeSpec core publish PR
+# has merged to `microsoft/typespec` `main`. Creating pull requests from workflows is disabled, so
+# the job summary links to the compare page to open the PR manually.
+on:
+  workflow_dispatch:
+    inputs:
+      release-notes:
+        description: Generate the TypeSpec Azure release notes
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency: ${{ github.workflow }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      TYPESPEC_VS_CI_BUILD: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Chronus uses the git history to find the PR of each change.
+          submodules: recursive
+
+      - uses: ./.github/actions/setup
+
+      - uses: ./.github/actions/setup-java
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build internal build utils
+        run: pnpm --filter "@typespec/internal-build-utils..." build
+
+      - name: Install playwright browsers
+        run: pnpm exec playwright install
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Prepare release
+        id: prepare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node eng/scripts/prepare-publish.ts --azureOnly ${{ inputs.release-notes && '--releaseNotes' || '' }}
+
+      - name: Push branch and write summary
+        env:
+          BRANCH: ${{ steps.prepare.outputs.branch }}
+        run: |
+          git push origin "$BRANCH"
+          {
+            echo "### Release branch ready"
+            echo ""
+            echo "[Open the publish PR](https://github.com/${GITHUB_REPOSITORY}/compare/main...${BRANCH}?expand=1)"
+          } >> "$GITHUB_STEP_SUMMARY"

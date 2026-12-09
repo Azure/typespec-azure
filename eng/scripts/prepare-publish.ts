@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "fs";
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import pc from "picocolors";
 import { parseArgs } from "util";
@@ -16,12 +16,17 @@ const args = parseArgs({
     noCommit: { type: "boolean" },
     onlyBumpVersions: { type: "boolean" }, // Only bump version, skip any extra steps like updating the docs and regenerating samples
     aiReleaseNotes: { type: "boolean" }, // Generate core AI notes and the Azure changelog before consuming changesets
+    releaseNotes: { type: "boolean" }, // Generate the TypeSpec Azure changelog release notes before consuming changesets
+    azureOnly: { type: "boolean" }, // Prepare only typespec-azure using the latest microsoft/typespec main commit
     skipUpToDateCheck: { type: "boolean" }, // Skip the pre-publish state check (clean repo, changelogs present)
   },
   args: process.argv.slice(2),
 });
 
+const azureOnly = Boolean(args.values.azureOnly);
 const shouldCommit = !args.values.noCommit;
+const shouldGenerateCoreNotes = !azureOnly && Boolean(args.values.aiReleaseNotes);
+const shouldGenerateAzureNotes = Boolean(args.values.releaseNotes || args.values.aiReleaseNotes);
 const branch = `publish/${Date.now().toString(36)}`;
 
 if (!shouldCommit) {
@@ -33,43 +38,65 @@ if (shouldCommit && !args.values.skipUpToDateCheck) {
 }
 
 if (shouldCommit) {
-  logStep(`Creating ${branch} in both repositories`);
-  await runInRepo("typespec", "git", ["checkout", "-b", branch]);
-  await runInRepo("typespec-azure", "git", ["checkout", "-b", branch]);
+  if (azureOnly) {
+    logStep(`Creating ${branch} branch`);
+    await runInRepo("typespec-azure", "git", ["checkout", "-b", branch]);
+  } else {
+    logStep(`Creating ${branch} in both repositories`);
+    await runInRepo("typespec", "git", ["checkout", "-b", branch]);
+    await runInRepo("typespec-azure", "git", ["checkout", "-b", branch]);
+  }
 }
 
 logStep("Updating TypeSpec core submodule");
 await runInRepo("typespec", "git", ["fetch", "https://github.com/microsoft/typespec", "main"]);
 if (shouldCommit) {
-  await runInRepo("typespec", "git", ["merge", "--ff-only", "FETCH_HEAD"]);
+  if (azureOnly) {
+    await runInRepo("typespec", "git", ["checkout", "--detach", "FETCH_HEAD"]);
+    await runInRepo("typespec-azure", "git", ["add", "core"]);
+    if (await hasStagedChanges("typespec-azure")) {
+      await runInRepo("typespec-azure", "git", ["commit", "-m", "Update core submodule"]);
+    } else {
+      console.log("Core submodule is already up to date.");
+    }
+  } else {
+    await runInRepo("typespec", "git", ["merge", "--ff-only", "FETCH_HEAD"]);
+  }
 } else {
   console.log(
     "Skipping core merge (--noCommit); preparing the currently checked-out core revision.",
   );
 }
 
-if (args.values.aiReleaseNotes) {
-  await generateReleaseNotes();
+if (shouldGenerateCoreNotes || shouldGenerateAzureNotes) {
+  await generateReleaseNotes({
+    core: shouldGenerateCoreNotes,
+    azure: shouldGenerateAzureNotes,
+  });
 }
 
-logStep("Preparing TypeSpec core versions");
-await runInRepo("typespec", "pnpm", ["change", "version", "--exclude", "standalone"]);
-if (!args.values.onlyBumpVersions) {
-  await runInRepo("typespec", "pnpm", ["update-playground-versions"]);
-}
-await runInRepo("typespec", "pnpm", ["install"], { retries: 3 });
-
-if (await checkForChangedFiles(coreRepoRoot, undefined, { silent: true })) {
-  if (shouldCommit) {
-    await runInRepo("typespec", "git", ["add", "-A"]);
-    await runInRepo("typespec", "git", ["commit", "-m", "Prepare typespec publish"]);
+if (!azureOnly) {
+  logStep("Preparing TypeSpec core versions");
+  await runInRepo("typespec", "pnpm", ["change", "version", "--exclude", "standalone"]);
+  if (!args.values.onlyBumpVersions) {
+    await runInRepo("typespec", "pnpm", ["update-playground-versions"]);
   }
-} else {
-  console.log("No changes to TypeSpec core.");
-}
+  await runInRepo("typespec", "pnpm", ["install", "--no-frozen-lockfile"], { retries: 3 });
 
-if (shouldCommit && (await checkForChangedFiles(repoRoot, undefined, { silent: true }))) {
-  await runInRepo("typespec-azure", "git", ["commit", "-a", "-m", "Update core submodule"]);
+  if (shouldCommit) {
+    if (!(await commitAllChanges("typespec", "Prepare typespec publish"))) {
+      console.log("No changes to TypeSpec core.");
+    }
+  } else if (!(await checkForChangedFiles(coreRepoRoot, undefined, { silent: true }))) {
+    console.log("No changes to TypeSpec core.");
+  }
+
+  if (shouldCommit) {
+    await runInRepo("typespec-azure", "git", ["add", "core"]);
+    if (await hasStagedChanges("typespec-azure")) {
+      await runInRepo("typespec-azure", "git", ["commit", "-m", "Update core submodule"]);
+    }
+  }
 }
 
 logStep("Preparing TypeSpec Azure versions and cross-submodule dependencies");
@@ -77,84 +104,113 @@ await runInRepo("typespec-azure", "pnpm", ["change", "version"]);
 if (!args.values.onlyBumpVersions) {
   await runInRepo("typespec-azure", "pnpm", ["update-playground-versions"]);
 }
-if (await checkForChangedFiles(repoRoot, undefined, { silent: true })) {
-  if (shouldCommit) {
-    await runInRepo("typespec-azure", "git", ["add", "-A"]);
-    await runInRepo("typespec-azure", "git", ["commit", "-m", "Prepare typespec-azure publish"]);
+if (shouldCommit) {
+  if (!(await commitAllChanges("typespec-azure", "Prepare typespec-azure publish"))) {
+    console.log("No changes to TypeSpec Azure.");
   }
-} else {
+} else if (!(await checkForChangedFiles(repoRoot, undefined, { silent: true }))) {
   console.log("No changes to TypeSpec Azure.");
 }
 
 await rebuildAndRegenSamplesToBumpTemplateVersions();
 
+if (shouldCommit && process.env.GITHUB_OUTPUT) {
+  appendFileSync(process.env.GITHUB_OUTPUT, `branch=${branch}\n`);
+}
+
 console.log();
 if (shouldCommit) {
-  logSuccess(`Success! Push ${branch} branches and send PRs.`);
+  logSuccess(
+    azureOnly
+      ? `Success! Push ${branch} branch and send a PR.`
+      : `Success! Push ${branch} branches and send PRs.`,
+  );
 } else {
   logSuccess("Success! Release preparation finished. Changes are uncommitted (--noCommit).");
 }
 
-async function generateReleaseNotes() {
+async function generateReleaseNotes({ core, azure }: { core: boolean; azure: boolean }) {
   logStep("Generating release notes before consuming changesets");
-  const coreContext = await getReleaseNotesContext("typespec", ["--package", "@typespec/compiler"]);
-  const coreSlug = `typespec-${coreContext.version.replaceAll(".", "-")}`;
-  const coreOutputPath = resolve(
-    coreRepoRoot,
-    `website/src/content/docs/release-notes/${coreSlug}.mdx`,
-  );
-  const azureContext = await getReleaseNotesContext("typespec-azure", [
-    "--policy",
-    "typespec-azure",
-  ]);
-  const azureOutputPath = resolve(
-    repoRoot,
-    `website/src/content/docs/docs/release-notes/release-${azureContext.releaseDate}.mdx`,
-  );
-  for (const outputPath of [coreOutputPath, azureOutputPath]) {
-    if (existsSync(outputPath)) {
+  const coreTarget = core
+    ? await (async () => {
+        const context = await getReleaseNotesContext("typespec", [
+          "--package",
+          "@typespec/compiler",
+        ]);
+        const slug = `typespec-${context.version.replaceAll(".", "-")}`;
+        const outputPath = resolve(
+          coreRepoRoot,
+          `website/src/content/docs/release-notes/${slug}.mdx`,
+        );
+        return { context, slug, outputPath };
+      })()
+    : undefined;
+  const azureTarget = azure
+    ? await (async () => {
+        const context = await getReleaseNotesContext("typespec-azure", [
+          "--policy",
+          "typespec-azure",
+        ]);
+        const outputPath = resolve(
+          repoRoot,
+          `website/src/content/docs/docs/release-notes/release-${context.releaseDate}.mdx`,
+        );
+        return { context, outputPath };
+      })()
+    : undefined;
+
+  for (const outputPath of [coreTarget?.outputPath, azureTarget?.outputPath]) {
+    if (outputPath && existsSync(outputPath)) {
       throw new Error(`Release notes already exist at ${outputPath}; refusing to overwrite them.`);
     }
   }
 
-  logStep("Generating TypeSpec core release notes with Copilot");
-  await runInRepo("typespec", "pnpm", [
-    "exec",
-    "chronus",
-    "ai-release-notes",
-    "--tool",
-    "copilot",
-    "--policy",
-    "typespec-stable",
-    "--policy",
-    "typespec-preview",
-    "--output",
-    coreOutputPath,
-  ]);
-  const coreNotes = readFileSync(coreOutputPath, "utf-8");
-  if (!coreNotes.trim()) {
-    throw new Error("Chronus generated empty TypeSpec release notes.");
+  if (coreTarget) {
+    logStep("Generating TypeSpec core release notes with Copilot");
+    await runInRepo("typespec", "pnpm", [
+      "exec",
+      "chronus",
+      "ai-release-notes",
+      "--tool",
+      "copilot",
+      "--policy",
+      "typespec-stable",
+      "--policy",
+      "typespec-preview",
+      "--output",
+      coreTarget.outputPath,
+    ]);
+    const coreNotes = readFileSync(coreTarget.outputPath, "utf-8");
+    if (!coreNotes.trim()) {
+      throw new Error("Chronus generated empty TypeSpec release notes.");
+    }
+    writeFileSync(
+      coreTarget.outputPath,
+      `---\nslug: release-notes/${coreTarget.slug}\ntitle: "${coreTarget.context.version}"\nreleaseDate: ${coreTarget.context.releaseDate}\nversion: "${coreTarget.context.version}"\n---\n\n${coreNotes}`,
+    );
+    logSuccess(`TypeSpec core release notes written to ${coreTarget.outputPath}`);
   }
-  writeFileSync(
-    coreOutputPath,
-    `---\nslug: release-notes/${coreSlug}\ntitle: "${coreContext.version}"\nreleaseDate: ${coreContext.releaseDate}\nversion: "${coreContext.version}"\n---\n\n${coreNotes}`,
-  );
-  logSuccess(`TypeSpec core release notes written to ${coreOutputPath}`);
 
-  logStep("Generating the TypeSpec Azure changelog with Chronus");
-  const { stdout: azureNotes } = await runInRepo(
-    "typespec-azure",
-    "pnpm",
-    ["exec", "chronus", "changelog", "--policy", "typespec-azure"],
-    { stdio: ["ignore", "pipe", "inherit"] },
-  );
-  if (!azureNotes.trim()) {
-    throw new Error("Chronus generated an empty TypeSpec Azure changelog.");
+  if (azureTarget) {
+    logStep("Generating the TypeSpec Azure changelog with Chronus");
+    const { stdout: azureNotes } = await runInRepo(
+      "typespec-azure",
+      "pnpm",
+      ["exec", "chronus", "changelog", "--policy", "typespec-azure"],
+      { stdio: ["ignore", "pipe", "inherit"] },
+    );
+    if (!azureNotes.trim()) {
+      throw new Error("Chronus generated an empty TypeSpec Azure changelog.");
+    }
+    writeFileSync(
+      azureTarget.outputPath,
+      `---\ntitle: "${azureTarget.context.version}"\n---\n\n${azureNotes}`,
+      {
+        flag: "wx",
+      },
+    );
+    logSuccess(`TypeSpec Azure release notes written to ${azureTarget.outputPath}`);
   }
-  writeFileSync(azureOutputPath, `---\ntitle: "${azureContext.version}"\n---\n\n${azureNotes}`, {
-    flag: "wx",
-  });
-  logSuccess(`TypeSpec Azure release notes written to ${azureOutputPath}`);
 }
 
 async function checkPrePublishState() {
@@ -165,7 +221,9 @@ async function checkPrePublishState() {
   }
 
   try {
-    await runInRepo("typespec", "pnpm", ["change", "status"]);
+    if (!azureOnly) {
+      await runInRepo("typespec", "pnpm", ["change", "status"]);
+    }
     await runInRepo("typespec-azure", "pnpm", ["change", "status"]);
   } catch (e) {
     if (e instanceof CommandFailedError) {
@@ -175,7 +233,27 @@ async function checkPrePublishState() {
     throw e;
   }
 
-  logSuccess("Repositories are clean and changeset checks passed");
+  logSuccess(
+    azureOnly
+      ? "Repository is clean and changeset check passed"
+      : "Repositories are clean and changeset checks passed",
+  );
+}
+
+async function hasStagedChanges(repo: Repository) {
+  const result = await runInRepo(repo, "git", ["diff", "--cached", "--quiet"], {
+    throwOnNonZeroExit: false,
+  });
+  return result.exitCode !== 0;
+}
+
+async function commitAllChanges(repo: Repository, message: string) {
+  await runInRepo(repo, "git", ["add", "-A"]);
+  if (await hasStagedChanges(repo)) {
+    await runInRepo(repo, "git", ["commit", "-m", message]);
+    return true;
+  }
+  return false;
 }
 
 async function getReleaseNotesContext(repo: Repository, scope: string[]) {
@@ -229,7 +307,7 @@ async function runInRepo(
 
 async function rebuildAndRegenSamplesToBumpTemplateVersions() {
   logStep("Installing TypeSpec Azure dependencies and building without the website");
-  await runInRepo("typespec-azure", "pnpm", ["install"], { retries: 3 });
+  await runInRepo("typespec-azure", "pnpm", ["install", "--no-frozen-lockfile"], { retries: 3 });
   await runInRepo("typespec-azure", "pnpm", ["build"], {
     env: { ...process.env, TYPESPEC_SKIP_WEBSITE_BUILD: "true" },
   });
@@ -241,21 +319,19 @@ async function rebuildAndRegenSamplesToBumpTemplateVersions() {
     console.log("Skipping playground updates and sample regeneration (--onlyBumpVersions).");
   }
 
-  if (shouldCommit && (await checkForChangedFiles(coreRepoRoot, undefined, { silent: true }))) {
-    await runInRepo("typespec", "git", ["add", "-A"]);
-    await runInRepo("typespec", "git", [
-      "commit",
-      "-m",
-      "Rebuild and regen samples to bump template versions",
-    ]);
+  if (await checkForChangedFiles(coreRepoRoot, undefined, { silent: true })) {
+    if (azureOnly) {
+      console.warn(
+        pc.yellow(
+          "Warning: TypeSpec core submodule has uncommitted changes after rebuild; skipping core commit (--azureOnly).",
+        ),
+      );
+    } else if (shouldCommit) {
+      await commitAllChanges("typespec", "Rebuild and regen samples to bump template versions");
+    }
   }
-  if (shouldCommit && (await checkForChangedFiles(repoRoot, undefined, { silent: true }))) {
-    await runInRepo("typespec-azure", "git", ["add", "-A"]);
-    await runInRepo("typespec-azure", "git", [
-      "commit",
-      "-m",
-      "Rebuild and regen samples to bump template versions",
-    ]);
+  if (shouldCommit) {
+    await commitAllChanges("typespec-azure", "Rebuild and regen samples to bump template versions");
   }
 }
 
