@@ -372,49 +372,6 @@ function extractSingleDefaultAudience(authentication: Authentication): {
   return audience ? { hasOAuth2: true, audience } : { hasOAuth2: true };
 }
 
-export function getEligibleServiceAudienceEntries(catalog: AzureServiceConfigurations): Array<{
-  configuration: AzureServiceConfigurations["configurations"][number];
-  audience: string;
-}> {
-  const entries: Array<{
-    configuration: AzureServiceConfigurations["configurations"][number];
-    audience: string;
-  }> = [];
-  for (const configuration of catalog.configurations) {
-    const extracted = extractSingleDefaultAudience(configuration.authentication);
-    if (!extracted.hasOAuth2) continue;
-    if (!extracted.audience) {
-      return [];
-    }
-    entries.push({ configuration, audience: extracted.audience });
-  }
-  return entries;
-}
-
-export function resolveServiceAudienceMemberName(
-  configurationName: string,
-  memberOverrides?: Record<string, string>,
-): {
-  name: string;
-  isExactName: boolean;
-  hasMemberOverride: boolean;
-} {
-  const defaultMemberName =
-    WELL_KNOWN_AUDIENCE_MEMBER_NAMES.get(configurationName) ?? configurationName;
-  const rawMemberOverride =
-    memberOverrides && Object.hasOwn(memberOverrides, configurationName)
-      ? memberOverrides[configurationName]
-      : undefined;
-  const normalizedMember =
-    rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
-  const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
-  return {
-    name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
-    isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
-    hasMemberOverride,
-  };
-}
-
 function getServiceAudienceEnum(
   context: TCGCContext,
   service: Namespace,
@@ -423,7 +380,20 @@ function getServiceAudienceEnum(
   if (context.__serviceAudienceEnumCache.has(service)) {
     return context.__serviceAudienceEnumCache.get(service);
   }
-  const entries = getEligibleServiceAudienceEntries(catalog);
+
+  const entries: Array<{
+    configuration: AzureServiceConfigurations["configurations"][number];
+    audience: string;
+  }> = [];
+  for (const configuration of catalog.configurations) {
+    const extracted = extractSingleDefaultAudience(configuration.authentication);
+    if (!extracted.hasOAuth2) continue;
+    if (!extracted.audience) {
+      context.__serviceAudienceEnumCache.set(service, undefined);
+      return undefined;
+    }
+    entries.push({ configuration, audience: extracted.audience });
+  }
   if (entries.length === 0) {
     context.__serviceAudienceEnumCache.set(service, undefined);
     return undefined;
@@ -431,42 +401,17 @@ function getServiceAudienceEnum(
 
   const stringType = getTypeSpecBuiltInType(context, "string");
   const audienceOptions = getClientServiceAudienceOptions(context, service);
-  const rawDefaultTypeName = createGeneratedName(context, service, "Audience");
-  const serviceCrossLanguageId = getCrossLanguageDefinitionId(context, service);
-  const takenNames = new Set<string>(context.__generatedNames.values());
-  const takenIds = new Set<string>();
-  for (const sdkType of context.__referencedTypeCache.values()) {
-    takenNames.add(sdkType.name);
-    takenIds.add(sdkType.crossLanguageDefinitionId);
-  }
-  for (const existingAudience of context.__serviceAudienceEnumCache.values()) {
-    if (existingAudience) {
-      takenNames.add(existingAudience.name);
-      takenIds.add(existingAudience.crossLanguageDefinitionId);
-    }
-  }
-  let crossLanguageName = rawDefaultTypeName;
-  let idCount = 1;
-  while (takenIds.has(`${serviceCrossLanguageId}.${crossLanguageName}`)) {
-    crossLanguageName = `${rawDefaultTypeName}${idCount++}`;
-  }
-  const enumCrossLanguageId = `${serviceCrossLanguageId}.${crossLanguageName}`;
-
-  let defaultTypeName = rawDefaultTypeName;
-  let nameCount = 1;
-  while (takenNames.has(defaultTypeName)) {
-    defaultTypeName = `${rawDefaultTypeName}${nameCount++}`;
-  }
-  const normalizedOverrideName =
+  const defaultTypeName = createGeneratedName(context, service, "Audience");
+  const enumCrossLanguageId = `${getCrossLanguageDefinitionId(context, service)}.${defaultTypeName}`;
+  const normalizedName =
     audienceOptions?.name !== undefined ? normalizeExactName(audienceOptions.name) : undefined;
-  const hasNameOverride =
-    normalizedOverrideName !== undefined && normalizedOverrideName.name.trim() !== "";
+  const hasNameOverride = normalizedName !== undefined && normalizedName.name.trim() !== "";
 
   const audienceEnum: SdkEnumType = {
     kind: "enum",
-    name: hasNameOverride ? normalizedOverrideName.name : defaultTypeName,
+    name: hasNameOverride ? normalizedName.name : defaultTypeName,
     isGeneratedName: !hasNameOverride,
-    isExactName: hasNameOverride ? normalizedOverrideName.isExactName : false,
+    isExactName: hasNameOverride ? normalizedName.isExactName : false,
     namespace: getClientNamespace(context, service),
     valueType: stringType,
     values: [],
@@ -481,14 +426,19 @@ function getServiceAudienceEnum(
   };
 
   for (const { configuration, audience } of entries) {
-    const { name, isExactName } = resolveServiceAudienceMemberName(
-      configuration.name,
-      audienceOptions?.members,
-    );
+    const defaultMemberName =
+      WELL_KNOWN_AUDIENCE_MEMBER_NAMES.get(configuration.name) ?? configuration.name;
+    const rawMemberOverride =
+      audienceOptions?.members && Object.hasOwn(audienceOptions.members, configuration.name)
+        ? audienceOptions.members[configuration.name]
+        : undefined;
+    const normalizedMember =
+      rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
+    const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
     const enumValue: SdkEnumValueType = {
       kind: "enumvalue",
-      name,
-      isExactName,
+      name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
+      isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
       value: audience,
       valueType: stringType,
       enumType: audienceEnum,

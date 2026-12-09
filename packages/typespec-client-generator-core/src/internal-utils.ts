@@ -1447,22 +1447,16 @@ export function getActualClientType(client: SdkClient): Namespace | Interface {
   return client.services[0];
 }
 
-export function getServiceAzureConfigurations(
-  program: Program,
-  service: Namespace,
-): AzureServiceConfigurations | undefined {
-  const catalog = getAzureServiceConfigurations(program, service);
-  // Do not inherit a catalog whose server is not declared on this service.
-  return getServers(program, service)?.[0] === catalog?.configurations[0].server
-    ? catalog
-    : undefined;
-}
-
 export function getClientServiceConfigurations(
   context: TCGCContext,
   client: SdkClient,
 ): AzureServiceConfigurations | undefined {
-  return getServiceAzureConfigurations(context.program, client.services[0]);
+  const service = client.services[0];
+  const catalog = getAzureServiceConfigurations(context.program, service);
+  // Do not inherit a catalog whose server is not declared on this service.
+  return getServers(context.program, service)?.[0] === catalog?.configurations[0].server
+    ? catalog
+    : undefined;
 }
 
 export function isTypeNeedsHandling(context: TCGCContext, type: Type): boolean {

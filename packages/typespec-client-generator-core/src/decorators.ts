@@ -145,13 +145,8 @@ export function getLroOperationIdDecorator(
   return getScopedDecoratorData(context, lroOperationIdKey, target);
 }
 
-interface StoredClientServiceAudienceMembers {
-  members: Record<string, string>;
-  target: DiagnosticTarget;
-}
-
 const clientServiceAudienceNameKey = createStateSymbol("clientServiceAudienceName");
-export const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
+const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
 
 export const $clientServiceAudience: ClientServiceAudienceDecorator = (
   context: DecoratorContext,
@@ -175,10 +170,7 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
       $clientServiceAudience,
       clientServiceAudienceMembersKey,
       target,
-      {
-        members: options.members,
-        target: context.decoratorTarget,
-      } satisfies StoredClientServiceAudienceMembers,
+      options.members,
       scope,
     );
   }
@@ -187,21 +179,17 @@ export const $clientServiceAudience: ClientServiceAudienceDecorator = (
 export function getClientServiceAudienceOptions(
   context: TCGCContext,
   target: Namespace,
-  scope?: string | typeof AllScopes,
 ): ClientServiceAudienceOptions | undefined {
   const name: string | undefined = getScopedDecoratorData(
     context,
     clientServiceAudienceNameKey,
     target,
-    scope,
   );
-  const storedMembers: StoredClientServiceAudienceMembers | undefined = getScopedDecoratorData(
+  const members: Record<string, string> | undefined = getScopedDecoratorData(
     context,
     clientServiceAudienceMembersKey,
     target,
-    scope,
   );
-  const members = storedMembers?.members;
   if (name === undefined && members === undefined) {
     return undefined;
   }
@@ -209,20 +197,6 @@ export function getClientServiceAudienceOptions(
     ...(name !== undefined && { name }),
     ...(members !== undefined && { members }),
   };
-}
-
-export function getClientServiceAudienceMembersTarget(
-  context: TCGCContext,
-  target: Namespace,
-  scope?: string | typeof AllScopes,
-): DiagnosticTarget | undefined {
-  const storedMembers: StoredClientServiceAudienceMembers | undefined = getScopedDecoratorData(
-    context,
-    clientServiceAudienceMembersKey,
-    target,
-    scope,
-  );
-  return storedMembers?.target;
 }
 
 /**
