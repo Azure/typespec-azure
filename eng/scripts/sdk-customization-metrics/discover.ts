@@ -42,6 +42,68 @@ export interface Repository {
   read(shas: string[]): Promise<Map<string, string>>;
 }
 
+const GIT_ENV = { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1" };
+
+export async function runGit(
+  directory: string,
+  args: string[],
+  { input, encoding = "utf8" }: GitOptions = {},
+): Promise<any> {
+  const options: any = { cwd: directory, encoding, maxBuffer: 1 << 30, env: GIT_ENV };
+  if (input === undefined) return (await run("git", args, options)).stdout;
+  return new Promise<any>((resolve, reject) => {
+    const child = execFile("git", args, options, (error, stdout) =>
+      error ? reject(error) : resolve(stdout),
+    );
+    child.stdin?.end(input);
+  });
+}
+
+// Fetches missing blobs in chunks and reads them with `git cat-file --batch`.
+export async function readGitBlobs(
+  directory: string,
+  shas: string[],
+  { strict = true }: { strict?: boolean } = {},
+): Promise<Map<string, string>> {
+  const unique = [...new Set(shas)];
+  const texts = new Map<string, string>();
+  if (!unique.length) return texts;
+  for (let index = 0; index < unique.length; index += 500) {
+    const chunk = unique.slice(index, index + 500);
+    const fetch = runGit(directory, [
+      "-c",
+      "fetch.negotiationAlgorithm=noop",
+      "fetch",
+      "--quiet",
+      "--no-tags",
+      "--no-write-fetch-head",
+      "--filter=blob:none",
+      "origin",
+      ...chunk,
+    ]);
+    await (strict ? fetch : fetch.catch(() => {}));
+  }
+  const output: Buffer = await runGit(directory, ["cat-file", "--batch"], {
+    input: `${unique.join("\n")}\n`,
+    encoding: "buffer",
+  });
+  let offset = 0;
+  while (offset < output.length) {
+    const end = output.indexOf(10, offset);
+    if (end < 0) break;
+    const [sha, type, size] = output.subarray(offset, end).toString().split(" ");
+    if (type !== "blob") {
+      if (strict) throw new Error(`Missing blob ${sha}`);
+      offset = end + 1;
+      continue;
+    }
+    const start = end + 1;
+    texts.set(sha, output.subarray(start, start + Number(size)).toString("utf8"));
+    offset = start + Number(size) + 1;
+  }
+  return texts;
+}
+
 export class GitRepository {
   repo: string;
   directory: string;
@@ -57,23 +119,9 @@ export class GitRepository {
     this.directory = directory;
     this.remote = remote;
   }
-  async git(args: string[], { input, encoding = "utf8" }: GitOptions = {}): Promise<any> {
-    // Output is a string or a Buffer depending on `encoding`, so callers narrow it.
-    const options: any = {
-      cwd: this.directory,
-      encoding,
-      maxBuffer: 1 << 30,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1" },
-    };
-    if (input === undefined) return (await run("git", args, options)).stdout;
-    return new Promise<any>((resolve, reject) => {
-      const child = execFile("git", args, options, (error, stdout) =>
-        error ? reject(error) : resolve(stdout),
-      );
-      child.stdin?.end(input);
-    });
+  git(args: string[], options: GitOptions = {}): Promise<any> {
+    return runGit(this.directory, args, options);
   }
-  // Returns the commit at the tip of the default branch, fetching only commit and tree objects.
   async sync(): Promise<string> {
     if (!existsSync(join(this.directory, ".git"))) {
       await mkdir(dirname(this.directory), { recursive: true });
@@ -89,14 +137,13 @@ export class GitRepository {
           this.remote,
           this.directory,
         ],
-        { env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_LFS_SKIP_SMUDGE: "1" } },
+        { env: GIT_ENV },
       );
       return (await this.git(["rev-parse", "HEAD"])).trim();
     }
     await this.git(["fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", "HEAD"]);
     return (await this.git(["rev-parse", "FETCH_HEAD"])).trim();
   }
-  // Every blob and tree under a path at a commit: [{ type, sha, path }].
   async entries(commit: string, prefix: string): Promise<TreeEntry[]> {
     const output = await this.git(["ls-tree", "-r", "-t", "--full-tree", commit, "--", prefix]);
     return output
@@ -108,7 +155,6 @@ export class GitRepository {
         return { mode, type, sha, path };
       });
   }
-  // Tree hash of a folder at a commit, or "" if it does not exist.
   async treeSha(commit: string, path: string): Promise<string> {
     try {
       return (await this.git(["rev-parse", "--verify", "--quiet", `${commit}:${path}`])).trim();
@@ -116,8 +162,6 @@ export class GitRepository {
       return "";
     }
   }
-  // Fetches commits (trees only) by hash; returns those now available. Commits that are not
-  // on the remote (force-pushed or from forks) are skipped.
   async fetchCommits(shas: string[]): Promise<Set<string>> {
     const fetch = (commits: string[]) =>
       this.git([
@@ -153,46 +197,11 @@ export class GitRepository {
         available.add(sha);
     return available;
   }
-  // Blob hash of a file at a commit, or "" if it does not exist.
-  async blobSha(commit: string, path: string): Promise<string> {
+  blobSha(commit: string, path: string): Promise<string> {
     return this.treeSha(commit, path);
   }
-  // Text of the given blobs, fetched in one round trip when missing locally.
-  async read(shas: string[]): Promise<Map<string, string>> {
-    const unique = [...new Set(shas)];
-    const texts = new Map<string, string>();
-    if (!unique.length) return texts;
-    for (let index = 0; index < unique.length; index += 500) {
-      await this.git([
-        "-c",
-        "fetch.negotiationAlgorithm=noop",
-        "fetch",
-        "--quiet",
-        "--no-tags",
-        "--no-write-fetch-head",
-        "--filter=blob:none",
-        "origin",
-        ...unique.slice(index, index + 500),
-      ]);
-    }
-    const output = await this.git(["cat-file", "--batch"], {
-      input: `${unique.join("\n")}\n`,
-      encoding: "buffer",
-    });
-    let offset = 0;
-    while (offset < output.length) {
-      const end = output.indexOf(10, offset);
-      const [sha, type, size] = output.subarray(offset, end).toString().split(" ") as [
-        string,
-        string,
-        string,
-      ];
-      if (type !== "blob") throw new Error(`Missing blob ${sha}`);
-      const start = end + 1;
-      texts.set(sha, output.subarray(start, start + Number(size)).toString("utf8"));
-      offset = start + Number(size) + 1;
-    }
-    return texts;
+  read(shas: string[]): Promise<Map<string, string>> {
+    return readGitBlobs(this.directory, shas, { strict: true });
   }
 }
 

@@ -265,7 +265,11 @@ function openIssueDialog(draft: IssueDraft) {
     className: "button-link",
   });
   const refresh = () => {
-    open.href = newIssueUrl({ repo: repo.value, title: title.value, body: body.value, marker });
+    const selectedRepo =
+      draft.repos.find((item) => item.repo === repo.value)?.repo ?? draft.defaultRepo;
+    open.href = safeHref(
+      newIssueUrl({ repo: selectedRepo, title: title.value, body: body.value, marker }),
+    );
   };
   for (const input of [repo, title, body]) input.addEventListener("input", refresh);
   refresh();
@@ -403,9 +407,16 @@ export function fileUrl(repo: string, commit: string, path: string, tree = false
   }
   return `https://github.com/${repo}/${tree ? "tree" : "blob"}/${commit}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
+function safeHref(raw: string): string {
+  if (raw === "#") return "#";
+  const parsed = new URL(raw);
+  if (parsed.protocol !== "https:" || parsed.hostname !== "github.com")
+    throw new Error("Unsupported link target");
+  return `https://github.com${parsed.pathname}${parsed.search}${parsed.hash}`;
+}
 function externalLink(url: string, label: string) {
-  const link = element("a", label);
-  link.href = url;
+  const link = el("a", "", label);
+  link.href = safeHref(url);
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.setAttribute("aria-label", `${label} (opens in a new tab)`);
@@ -761,27 +772,28 @@ function renderHealth(entries: Parameters<typeof healthSummary>[0]) {
   const languages = [...new Set(entries.map((item) => item.language))].sort();
   byId("health-rows").replaceChildren(
     ...languages.map((language) => {
-      const summary = healthSummary(entries.filter((item) => item.language === language));
-      const judged = entries
-        .filter((item) => item.language === language)
-        .every((item) => scanJudged(item));
-      const tr = element("tr");
-      tr.append(
-        element("td", languageLabel(language)),
-        element("td", number.format(summary.libraries), "num"),
-        element("td", number.format(summary.regenerations), "num"),
-        element("td", summary.leadDays === null ? "—" : summary.leadDays.toFixed(1), "num"),
+      const langEntries = entries.filter((item) => item.language === language);
+      const summary = healthSummary(langEntries);
+      const judged = langEntries.every((item) => scanJudged(item));
+      const share = judged && summary.codeShare !== null ? summary.codeShare * 100 : null;
+      return el(
+        "tr",
+        "",
+        el("td", "", languageLabel(language)),
+        el("td", "num", number.format(summary.libraries)),
+        el("td", "num", number.format(summary.regenerations)),
+        el("td", "num", summary.leadDays === null ? "—" : summary.leadDays.toFixed(1)),
         cellWithMeter(
           judged ? pct(summary.handwrittenInCommit, summary.judgedRegenerations) : "Not judged",
           judged ? summary.handwrittenInCommit : 0,
           judged ? summary.judgedRegenerations : 0,
         ),
-        element(
+        el(
           "td",
+          "num",
           judged && summary.churnPerKloc !== null
             ? number.format(Math.round(summary.churnPerKloc))
             : "—",
-          "num",
         ),
         cellWithMeter(
           judged
@@ -791,12 +803,11 @@ function renderHealth(entries: Parameters<typeof healthSummary>[0]) {
           judged ? summary.bugFixes : 0,
         ),
         cellWithMeter(
-          judged && summary.codeShare !== null ? percent(summary.codeShare * 100, 100) : "—",
-          judged && summary.codeShare !== null ? summary.codeShare * 100 : 0,
-          judged && summary.codeShare !== null ? 100 : 0,
+          share !== null ? percent(share, 100) : "—",
+          share ?? 0,
+          share !== null ? 100 : 0,
         ),
       );
-      return tr;
     }),
   );
 }
@@ -996,53 +1007,50 @@ export function renderTrendChart(
 }
 
 function kpi(label: string, value: string, note: string, variant = "", figure?: Node | null) {
-  const card = element("article", undefined, `kpi metric-card ${variant}`.trim());
-  card.append(
-    element("span", label, "metric-label"),
-    element("strong", value, `metric-value${value.length > 9 ? " metric-value-text" : ""}`),
+  return el(
+    "article",
+    `kpi metric-card ${variant}`.trim(),
+    el("span", "metric-label", label),
+    el("strong", `metric-value${value.length > 9 ? " metric-value-text" : ""}`, value),
+    figure,
+    el("span", "metric-note", note),
   );
-  if (figure) card.append(figure);
-  card.append(element("span", note, "metric-note"));
-  return card;
 }
 
-// One whole split into parts, as a thin segmented bar with a legend of names (the card's text
-// carries the figures). Each segment's tooltip gives its count and share.
 type Part = { label: string; value: number; tone: "custom" | "generated" | "neutral" | "faint" };
 function splitBar(parts: Part[]): HTMLElement | null {
   const shown = parts.filter((part) => part.value > 0);
   const total = shown.reduce((sum, part) => sum + part.value, 0);
   if (!total || shown.length < 2) return null;
-  const figure = element("div", undefined, "split");
-  const bar = element("div", undefined, "split-bar");
-  const summary = shown
-    .map((part) => `${part.label}: ${number.format(part.value)} (${percent(part.value, total)})`)
-    .join("; ");
+  const bar = el("div", "split-bar");
   bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", summary);
-  const legend = element("div", undefined, "split-legend");
-  for (const part of shown) {
-    const segment = element("span", undefined, `split-part tone-${part.tone}`);
-    segment.style.flexGrow = String(part.value);
-    segment.title = `${part.label}: ${number.format(part.value)} (${percent(part.value, total)})`;
-    bar.append(segment);
-    const key = element("span", undefined, "split-key");
-    key.append(element("span", undefined, `split-swatch tone-${part.tone}`), part.label);
-    legend.append(key);
-  }
+  bar.setAttribute(
+    "aria-label",
+    shown
+      .map((p) => `${p.label}: ${number.format(p.value)} (${percent(p.value, total)})`)
+      .join("; "),
+  );
+  const legend = el("div", "split-legend");
   legend.setAttribute("aria-hidden", "true");
-  figure.append(bar, legend);
-  return figure;
+  for (const part of shown) {
+    const seg = el("span", `split-part tone-${part.tone}`);
+    seg.style.flexGrow = String(part.value);
+    seg.title = `${part.label}: ${number.format(part.value)} (${percent(part.value, total)})`;
+    bar.append(seg);
+    legend.append(
+      el("span", "split-key", el("span", `split-swatch tone-${part.tone}`), part.label),
+    );
+  }
+  return el("div", "split", bar, legend);
 }
 
-// A single ratio against its whole: a filled track.
 function meter(part: number, whole: number, label: string, tone: Part["tone"] = "custom") {
   if (!whole) return null;
-  const track = element("div", undefined, `meter tone-${tone}`);
-  const fill = element("span", undefined, "meter-fill");
+  const fill = el("span", "meter-fill");
   fill.style.width = `${Math.min(100, (part / whole) * 100)}%`;
-  track.append(fill);
-  track.title = `${label}: ${percent(part, whole)}`;
+  const track = Object.assign(el("div", `meter tone-${tone}`, fill), {
+    title: `${label}: ${percent(part, whole)}`,
+  });
   track.setAttribute("role", "img");
   track.setAttribute("aria-label", `${label}: ${percent(part, whole)}`);
   return track;
@@ -1057,22 +1065,20 @@ function renderCodeLink(item: CandidateLink, inspect: (id: string) => void, sele
     `Preview code ${item.package}: ${item.path}`,
   );
   button.setAttribute("aria-pressed", String(Boolean(selected)));
-  return element(
+  return el(
     "li",
-    undefined,
     `code-link-row${selected ? " selected" : ""}`,
-    element(
+    el(
       "div",
-      undefined,
       "code-file",
       externalLink(
         `${fileUrl(item.repo, item.commit, item.path)}#L${item.startLine}-L${item.endLine}`,
         parts.at(-1)!,
       ),
-      element(
+      el(
         "span",
-        `${parts.slice(-4, -1).join("/")} · lines ${item.startLine}–${item.endLine}`,
         "code-path",
+        `${parts.slice(-4, -1).join("/")} · lines ${item.startLine}–${item.endLine}`,
       ),
     ),
     button,
@@ -1080,9 +1086,8 @@ function renderCodeLink(item: CandidateLink, inspect: (id: string) => void, sele
 }
 
 const chips = (categories: string[], onPick: (category: string) => void) =>
-  element(
+  el(
     "span",
-    undefined,
     "chip-list",
     ...categories.map((category) =>
       btn(

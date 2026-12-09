@@ -20,6 +20,7 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { readGitBlobs, runGit } from "./discover.ts";
 import { javaHandwrittenMembers } from "./navigation.ts";
 import { eligible, javaMemberRange } from "./source.ts";
 import type { LibraryHealth, QualityStore, Regeneration, Target } from "./web/types.ts";
@@ -275,20 +276,6 @@ export async function computeHealth(
 
 // ---- git plumbing (history clones) ----
 
-async function git(directory: string, args: string[], input?: string): Promise<string> {
-  if (input === undefined) {
-    const { stdout } = await run("git", args, { cwd: directory, maxBuffer: 1 << 30 });
-    return stdout;
-  }
-  return new Promise((resolve, reject) => {
-    const child = execFile("git", args, { cwd: directory, maxBuffer: 1 << 30 }, (error, stdout) =>
-      error ? reject(error) : resolve(stdout),
-    );
-    child.stdin?.end(input);
-  });
-}
-
-// One-year (or `since`) blob-less history clone of a repository, created or refreshed.
 export async function syncHistory(directory: string, repo: string, since: string) {
   const exists = await readFile(join(directory, ".git", "HEAD"), "utf8").then(
     () => true,
@@ -306,7 +293,7 @@ export async function syncHistory(directory: string, repo: string, since: string
       directory,
     ]);
   else
-    await git(directory, [
+    await runGit(directory, [
       "fetch",
       "--quiet",
       "--filter=blob:none",
@@ -314,7 +301,7 @@ export async function syncHistory(directory: string, repo: string, since: string
       "origin",
       "HEAD",
     ]);
-  return (await git(directory, ["rev-parse", exists ? "FETCH_HEAD" : "HEAD"])).trim();
+  return (await runGit(directory, ["rev-parse", exists ? "FETCH_HEAD" : "HEAD"])).trim();
 }
 
 export async function historyCommits(
@@ -326,9 +313,9 @@ export async function historyCommits(
   const shallow = new Set(
     (await readFile(join(directory, ".git", "shallow"), "utf8").catch(() => "")).split("\n"),
   );
-  const out: Commit[] = [];
+  const merged = new Map<string, Commit>();
   for (let index = 0; index < roots.length; index += 200) {
-    const text = await git(directory, [
+    const text: string = await runGit(directory, [
       "log",
       "--first-parent",
       "--no-renames",
@@ -340,72 +327,32 @@ export async function historyCommits(
       "--",
       ...roots.slice(index, index + 200),
     ]);
-    for (const commit of parseLog(text)) if (!shallow.has(commit.sha)) out.push(commit);
-  }
-  // A commit can appear in several root batches; merge their files.
-  const merged = new Map<string, Commit>();
-  for (const commit of out) {
-    const seen = merged.get(commit.sha);
-    if (seen) seen.files.push(...commit.files);
-    else merged.set(commit.sha, commit);
+    for (const commit of parseLog(text)) {
+      if (shallow.has(commit.sha)) continue;
+      const seen = merged.get(commit.sha);
+      if (seen) seen.files.push(...commit.files);
+      else merged.set(commit.sha, commit);
+    }
   }
   return [...merged.values()];
 }
 
-export async function readHistoryBlobs(directory: string, shas: string[]) {
-  const texts = new Map<string, string>();
-  const unique = [...new Set(shas)];
-  for (let index = 0; index < unique.length; index += 500) {
-    const chunk = unique.slice(index, index + 500);
-    await git(directory, [
-      "-c",
-      "fetch.negotiationAlgorithm=noop",
-      "fetch",
-      "--quiet",
-      "--no-tags",
-      "--no-write-fetch-head",
-      "--filter=blob:none",
-      "origin",
-      ...chunk,
-    ]).catch(() => {});
-    // Byte offsets: read the batch output as a Buffer.
-    const buffer = await new Promise<Buffer>((resolve, reject) => {
-      const child = execFile(
-        "git",
-        ["cat-file", "--batch"],
-        { cwd: directory, maxBuffer: 1 << 30, encoding: "buffer" },
-        (error, stdout) => (error ? reject(error) : resolve(stdout)),
-      );
-      child.stdin?.end(`${chunk.join("\n")}\n`);
-    });
-    let offset = 0;
-    while (offset < buffer.length) {
-      const end = buffer.indexOf(10, offset);
-      if (end < 0) break;
-      const [sha, type, size] = buffer.subarray(offset, end).toString().split(" ");
-      if (type !== "blob") {
-        offset = end + 1;
-        continue;
-      }
-      const start = end + 1;
-      texts.set(sha, buffer.subarray(start, start + Number(size)).toString("utf8"));
-      offset = start + Number(size) + 1;
-    }
-  }
-  return texts;
-}
+export const readHistoryBlobs = (directory: string, shas: string[]) =>
+  readGitBlobs(directory, shas, { strict: false });
 
-// Commit dates for spec commits, fetching ones not yet in the specs clone.
 export async function specCommitDates(directory: string, shas: string[]) {
   const dates = new Map<string, string>();
   const missing: string[] = [];
-  for (const sha of shas) {
-    const date = await git(directory, ["show", "-s", "--format=%cI", sha]).catch(() => "");
-    if (date.trim()) dates.set(sha, date.trim());
-    else missing.push(sha);
-  }
+  const readDate = async (sha: string) => {
+    const date = (
+      await runGit(directory, ["show", "-s", "--format=%cI", sha]).catch(() => "")
+    ).trim();
+    if (date) dates.set(sha, date);
+    return Boolean(date);
+  };
+  for (const sha of shas) if (!(await readDate(sha))) missing.push(sha);
   for (let index = 0; index < missing.length; index += 100)
-    await git(directory, [
+    await runGit(directory, [
       "-c",
       "fetch.negotiationAlgorithm=noop",
       "fetch",
@@ -418,10 +365,7 @@ export async function specCommitDates(directory: string, shas: string[]) {
       "origin",
       ...missing.slice(index, index + 100),
     ]).catch(() => {});
-  for (const sha of missing) {
-    const date = await git(directory, ["show", "-s", "--format=%cI", sha]).catch(() => "");
-    if (date.trim()) dates.set(sha, date.trim());
-  }
+  for (const sha of missing) await readDate(sha);
   return dates;
 }
 

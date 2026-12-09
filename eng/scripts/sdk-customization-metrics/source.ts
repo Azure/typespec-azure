@@ -299,6 +299,18 @@ export function reviewEvidence(
     evidence.push(item as Evidence);
     used += Buffer.byteLength(lineText);
   };
+  const addRanges = (path: string, text: string, ranges: [number, number][]) => {
+    const merged: [number, number][] = [];
+    for (const [start, end] of [...ranges].sort((a, b) => a[0] - b[0])) {
+      const last = merged.at(-1);
+      if (last && start <= last[1] + 1) last[1] = Math.max(last[1], end);
+      else merged.push([start, end]);
+    }
+    for (const [start, end] of merged) {
+      if (used >= budget) break;
+      add(path, text, start, end, true);
+    }
+  };
   for (const link of ordered) {
     const text = texts.get(link.path);
     if (typeof text !== "string" || !text.trim()) continue;
@@ -306,41 +318,26 @@ export function reviewEvidence(
       scan.coverage.skipped.push({ path: link.path, reason: "Review budget; not sent for review" });
       continue;
     }
-    // Generated files removed from src/ have no handwritten text to show.
     if (link.provenance === JS_REMOVED) continue;
-    // Edits to a generated file: only the changed lines, with a little context.
     if (link.provenance.startsWith(JS_EDITED) && baselines?.has(link.path)) {
       const { added, removedAt } = jsChangedLines(text, baselines.get(link.path)!);
       const total = sourceLineCount(text);
-      const ranges: [number, number][] = [];
-      for (const line of [...new Set([...added, ...removedAt])].sort((a, b) => a - b)) {
-        const start = Math.max(1, line - 3);
-        const end = Math.min(total, line + 3);
-        const last = ranges.at(-1);
-        if (last && start <= last[1] + 1) last[1] = Math.max(last[1], end);
-        else ranges.push([start, end]);
-      }
-      for (const [start, end] of ranges) {
-        if (used >= budget) break;
-        add(link.path, text, start, end, true);
-      }
+      addRanges(
+        link.path,
+        text,
+        [...new Set([...added, ...removedAt])].map((line) => [
+          Math.max(1, line - 3),
+          Math.min(total, line + 3),
+        ]),
+      );
       continue;
     }
     if (link.provenance.startsWith("Java members without @Generated")) {
-      const ranges = javaHandwrittenMembers(text)
-        .map((member) => javaMemberRange(text, member.line))
-        .sort((a, b) => a[0] - b[0]);
-      // Merge overlapping or adjacent member ranges.
-      const merged: [number, number][] = [];
-      for (const range of ranges) {
-        const last = merged.at(-1);
-        if (last && range[0] <= last[1] + 1) last[1] = Math.max(last[1], range[1]);
-        else merged.push([range[0], range[1]]);
-      }
-      for (const [start, end] of merged) {
-        if (used >= budget) break;
-        add(link.path, text, start, end, true);
-      }
+      addRanges(
+        link.path,
+        text,
+        javaHandwrittenMembers(text).map((member) => javaMemberRange(text, member.line)),
+      );
       continue;
     }
     if (Buffer.byteLength(text) <= maxChunk) {
