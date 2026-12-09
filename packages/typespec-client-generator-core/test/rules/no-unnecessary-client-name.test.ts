@@ -1,7 +1,7 @@
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
 import { noUnnecessaryClientNameRule } from "../../src/rules/no-unnecessary-client-name.js";
-import { SimpleTester } from "../tester.js";
+import { ArmTester, SimpleTester } from "../tester.js";
 
 let tester: LinterRuleTester;
 
@@ -186,10 +186,50 @@ describe("allows valid @clientName and ignores non-property targets", () => {
 
           @clientName("widgetCode", "python, csharp")
           code: string;
+
+          @clientName("title")
+          @clientName("widgetTitle", "!java")
+          title: string;
         }
         @@clientName(Widget.kind, "kind", "python");
         @@clientName(Widget.tag, "tag", "!java");
         @@clientName(Widget.code, "code", "python");
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("does not falsely report @clientName copied from a differently named sourceProperty", async () => {
+    const armTester = createLinterRuleTester(
+      await ArmTester.createInstance(),
+      noUnnecessaryClientNameRule,
+      "@azure-tools/typespec-client-generator-core",
+    );
+    await armTester
+      .expect(
+        `
+        @armProviderNamespace
+        @service
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Contoso.Updates;
+
+        model UpdateRun is TrackedResource<UpdateRunProperties> {
+          @key("updateRunName")
+          @segment("updateRuns")
+          @path
+          name: string;
+        }
+
+        model UpdateRunProperties {
+          provisioningState?: ResourceProvisioningState;
+        }
+
+        @@clientName(UpdateRun.name, "updateRunName", "csharp");
+
+        @armResourceOperations
+        interface UpdateRuns {
+          get is ArmResourceRead<UpdateRun>;
+        }
       `,
       )
       .toBeValid();

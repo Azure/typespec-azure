@@ -2,12 +2,14 @@ import {
   createRule,
   fileRef,
   getNamespaceFullName,
+  ignoreDiagnostics,
   paramMessage,
   type DecoratorApplication,
 } from "@typespec/compiler";
+import { SyntaxKind } from "@typespec/compiler/ast";
 import { getRenamedFrom } from "@typespec/versioning";
 import { hasExactNameMarker } from "../functions.js";
-import { normalizeScope } from "../internal-utils.js";
+import { normalizeScope, parseScopes } from "../internal-utils.js";
 
 function isClientNameDecorator(decorator: DecoratorApplication): boolean {
   const definition = decorator.definition;
@@ -59,17 +61,43 @@ export const noUnnecessaryClientNameRule = createRule({
         }
 
         const hasOtherRename = applications.some((app) => app.value !== property.name);
+        const hasOtherBroaderRename = applications.some((app) => {
+          if (app.value === property.name) {
+            return false;
+          }
+          if (!app.scope) {
+            return true;
+          }
+          const [negations = []] = parseScopes(app.scope);
+          return negations.length > 0;
+        });
 
         for (const app of applications) {
           if (hasExactNameMarker(app.value) || app.value !== property.name) {
             continue;
           }
-          // Conservatively keep language-scoped overrides when the property also has another rename.
-          if (app.scope && hasOtherRename) {
+          // Skip decorators copied from a differently named property (e.g. ARM @key path
+          // parameters) so they are checked only against their original property name.
+          const targetNode = app.decorator.node;
+          if (targetNode?.kind === SyntaxKind.AugmentDecoratorStatement) {
+            const resolved = ignoreDiagnostics(
+              (context.program.checker as any).resolveTypeReference(targetNode.targetType),
+            ) as { kind?: string; name?: string } | undefined;
+            if (resolved?.kind === "ModelProperty" && resolved.name !== property.name) {
+              continue;
+            }
+          } else if (
+            targetNode?.kind === SyntaxKind.DecoratorExpression &&
+            targetNode.parent?.kind === SyntaxKind.ModelProperty &&
+            targetNode.parent.id.sv !== property.name
+          ) {
+            continue;
+          }
+          // Conservatively keep overrides that may restore the original name over another rename.
+          if (app.scope ? hasOtherRename : hasOtherBroaderRename) {
             continue;
           }
 
-          const targetNode = app.decorator.node;
           if (targetNode) {
             if (reportedNodes.has(targetNode)) {
               continue;
