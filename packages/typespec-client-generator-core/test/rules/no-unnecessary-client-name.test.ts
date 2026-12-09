@@ -165,7 +165,7 @@ describe("allows valid @clientName and ignores non-property targets", () => {
       .toBeValid();
   });
 
-  it("allows scoped @clientName restoring the original name over an unscoped rename", async () => {
+  it("allows scoped @clientName restoring the original name over an unscoped or negated rename", async () => {
     await tester
       .expect(
         `
@@ -177,6 +177,33 @@ describe("allows valid @clientName and ignores non-property targets", () => {
           @clientName("sku", "python")
           @clientName("widgetSku")
           sku: string;
+
+          @clientName("widgetKind", "!java")
+          kind: string;
+        }
+        @@clientName(Widget.kind, "kind", "python");
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("allows @clientName on properties renamed across API versions", async () => {
+    await tester
+      .expect(
+        `
+        @versioned(Versions)
+        @service
+        namespace TestService {
+          enum Versions {
+            v1,
+            v2,
+          }
+
+          model Widget {
+            @renamedFrom(Versions.v2, "oldName")
+            @clientName("name")
+            name: string;
+          }
         }
       `,
       )
