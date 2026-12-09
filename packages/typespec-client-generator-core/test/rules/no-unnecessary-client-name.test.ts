@@ -258,6 +258,21 @@ describe("allows valid @clientName and ignores non-property targets", () => {
       .toBeValid();
   });
 
+  it("retains shared @clientName when needed on a cloned derived property", async () => {
+    await tester
+      .expect(
+        `
+        model Base {
+          @clientName("value", "python")
+          value: string;
+        }
+        model Derived is Base;
+        @@clientName(Derived.value, "derivedValue");
+      `,
+      )
+      .toBeValid();
+  });
+
   it("ignores non-property targets such as models, operations, interfaces, enums, and unions", async () => {
     await tester
       .expect(

@@ -30,7 +30,9 @@ export const noUnnecessaryClientNameRule = createRule({
     default: paramMessage`The '@clientName("${"name"}")' decorator is unnecessary because it matches the existing name '${"name"}'.`,
   },
   create(context) {
-    const reportedNodes = new Set<NonNullable<DecoratorApplication["node"]>>();
+    type DecoratorNode = NonNullable<DecoratorApplication["node"]>;
+    const necessaryNodes = new Set<DecoratorNode>();
+    const candidateDiagnostics = new Map<DecoratorNode, string>();
 
     return {
       modelProperty(property) {
@@ -57,6 +59,11 @@ export const noUnnecessaryClientNameRule = createRule({
 
         // Conservatively retain overrides on properties renamed across API versions.
         if (getRenamedFrom(context.program, property)?.some((r) => r.oldName !== property.name)) {
+          for (const app of applications) {
+            if (app.decorator.node) {
+              necessaryNodes.add(app.decorator.node);
+            }
+          }
           return;
         }
 
@@ -73,17 +80,21 @@ export const noUnnecessaryClientNameRule = createRule({
         });
 
         for (const app of applications) {
+          const targetNode = app.decorator.node;
           if (hasExactNameMarker(app.value) || app.value !== property.name) {
+            if (targetNode) {
+              necessaryNodes.add(targetNode);
+            }
             continue;
           }
           // Skip decorators copied from a differently named property (e.g. ARM @key path
           // parameters) so they are checked only against their original property name.
-          const targetNode = app.decorator.node;
           if (targetNode?.kind === SyntaxKind.AugmentDecoratorStatement) {
             const resolved = ignoreDiagnostics(
               (context.program.checker as any).resolveTypeReference(targetNode.targetType),
             ) as { kind?: string; name?: string } | undefined;
             if (resolved?.kind === "ModelProperty" && resolved.name !== property.name) {
+              necessaryNodes.add(targetNode);
               continue;
             }
           } else if (
@@ -91,24 +102,37 @@ export const noUnnecessaryClientNameRule = createRule({
             targetNode.parent?.kind === SyntaxKind.ModelProperty &&
             targetNode.parent.id.sv !== property.name
           ) {
+            necessaryNodes.add(targetNode);
             continue;
           }
           // Conservatively keep overrides that may restore the original name over another rename.
           if (app.scope ? hasOtherRename : hasOtherBroaderRename) {
+            if (targetNode) {
+              necessaryNodes.add(targetNode);
+            }
             continue;
           }
 
           if (targetNode) {
-            if (reportedNodes.has(targetNode)) {
-              continue;
+            if (!candidateDiagnostics.has(targetNode)) {
+              candidateDiagnostics.set(targetNode, app.value);
             }
-            reportedNodes.add(targetNode);
+          } else {
+            context.reportDiagnostic({
+              target: property,
+              format: { name: app.value },
+            });
           }
-
-          context.reportDiagnostic({
-            target: targetNode ?? property,
-            format: { name: app.value },
-          });
+        }
+      },
+      exit() {
+        for (const [node, name] of candidateDiagnostics) {
+          if (!necessaryNodes.has(node)) {
+            context.reportDiagnostic({
+              target: node,
+              format: { name },
+            });
+          }
         }
       },
     };
