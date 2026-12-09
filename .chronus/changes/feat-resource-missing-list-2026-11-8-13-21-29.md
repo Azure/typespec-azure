@@ -5,4 +5,4 @@ packages:
   - "@azure-tools/typespec-azure-rulesets"
 ---
 
-Add opt-in validation for declared ARM resource list operations. The `resource-missing-list` rule checks each service and resource scope without evaluating individual API versions.
+Add opt-in validation for declared ARM resource list operations. The `resource-missing-list` rule checks each resource's required collection paths without evaluating individual API versions.

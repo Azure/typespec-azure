@@ -23,11 +23,11 @@ const service = `
   /*widget*/model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
 `;
 
-function missing(name: string, path: string, serviceName?: string) {
+function missing(name: string, path: string) {
   return {
     code,
     severity: "warning" as const,
-    message: `Resource '${name}' must have a LIST operation at '${path}'${serviceName ? ` in service '${serviceName}'` : ""}.`,
+    message: `Resource '${name}' must have a LIST operation at '${path}'.`,
   };
 }
 
@@ -475,16 +475,15 @@ describe("resource-missing-list", () => {
       ]);
   });
 
-  it("does not use a versioned service's list for an unversioned service", async () => {
+  it("accepts one list for a resource identity shared by two services", async () => {
     await tester
       .expect(
         `
         @armLibraryNamespace namespace Shared {
           model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
         }
-        @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared) @versioned(Versions)
+        @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared)
         namespace First {
-          enum Versions { v1: "2024-01-01" }
           @armResourceOperations interface Widgets {
             get is ArmResourceRead<Shared.Widget>;
             list is ArmResourceListByParent<Shared.Widget>;
@@ -498,35 +497,26 @@ describe("resource-missing-list", () => {
         }
       `,
       )
-      .toEmitDiagnostics(missing("Widget", groupPath, "Second"));
+      .toBeValid();
   });
 
-  it("accepts a declared list marked removed only in the service that declares it", async () => {
+  it("accepts a declared list marked removed", async () => {
     await tester
       .expect(
         `
-        @armLibraryNamespace namespace Shared {
+        @armProviderNamespace @versioned(Versions)
+        namespace Microsoft.Foo {
+          enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
           model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
-        }
-        @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared) @versioned(Versions)
-        namespace First {
-          enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
           @armResourceOperations interface Widgets {
-            get is ArmResourceRead<Shared.Widget>;
+            get is ArmResourceRead<Widget>;
             @removed(Versions.v2)
-            list is ArmResourceListByParent<Shared.Widget>;
-          }
-        }
-        @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared) @versioned(Versions)
-        namespace Second {
-          enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-          @armResourceOperations interface Widgets {
-            get is ArmResourceRead<Shared.Widget>;
+            list is ArmResourceListByParent<Widget>;
           }
         }
       `,
       )
-      .toEmitDiagnostics(missing("Widget", groupPath, "Second"));
+      .toBeValid();
   });
 
   it("does not guess a collection for a generic resource-id path", async () => {

@@ -972,8 +972,7 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
 }
 
 function isTypeDeclaredInNamespace(type: Model | Operation, namespace: Namespace): boolean {
-  let current =
-    type.kind === "Operation" ? (type.interface?.namespace ?? type.namespace) : type.namespace;
+  let current = type.namespace;
   while (current !== undefined) {
     if (current === namespace) return true;
     current = current.namespace;
@@ -1723,29 +1722,21 @@ function addUniqueOperation(operation: ArmResourceOperation, operations: ArmReso
   }
 }
 
-/**
- * Resolves a model's resource operations, optionally limiting them to a service namespace.
- */
 export function resolveArmResourceOperations(
   program: Program,
   resourceType: Model,
-  namespace?: Namespace,
 ): ResolvedResourceOperations[] {
-  return resolveResourceOperationsWithLists(program, resourceType, namespace).resources;
+  return resolveResourceOperationsWithLists(program, resourceType).resources;
 }
 
 function resolveResourceOperationsWithLists(
   program: Program,
   resourceType: Model,
-  namespace?: Namespace,
 ): { resources: ResolvedResourceOperations[]; unmatchedLists: ArmResourceOperation[] } {
   const resolvedOperations: Set<ResolvedResourceOperations> = new Set<ResolvedResourceOperations>();
   const unmatchedLists: ArmResourceOperation[] = [];
   const isTracked = getArmResource(program, resourceType)?.kind === "Tracked";
   const candidates = [...getArmResourceOperationList(program, resourceType)]
-    .filter(
-      ({ operation }) => namespace === undefined || isTypeDeclaredInNamespace(operation, namespace),
-    )
     .map((operation) => resolveArmResourceOperationCandidate(program, resourceType, operation))
     .filter((operation) => operation !== undefined);
 
