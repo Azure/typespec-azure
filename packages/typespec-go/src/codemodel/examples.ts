@@ -58,6 +58,12 @@ export interface MethodExample {
   optionalParamsGroup: Array<ParameterExample<param.MethodParameter>>;
 
   responseEnvelope?: ResponseEnvelopeExample;
+
+  /**
+   * when set, the example couldn't be generated and this contains the reason.
+   * a comment is emitted in place of the example.
+   */
+  omittedReason?: string;
 }
 
 export interface NullExample {

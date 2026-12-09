@@ -5,7 +5,6 @@
 
 /* eslint-disable @typescript-eslint/no-unsafe-declaration-merging -- codemodel intentionally merges interface and class declarations of the same name to define its public API shape. */
 
-import * as path from "path";
 import { Client, ClientOptions } from "./client.js";
 import { type PackageContent, type PackageType, getPackageName } from "./module.js";
 import { ParameterGroup } from "./param.js";
@@ -32,6 +31,7 @@ export type WireType =
   | ConstantValue
   | EncodedBytes
   | ETag
+  | ExternalType
   | Interface
   | Literal
   | Map
@@ -45,6 +45,7 @@ export type WireType =
   | Scalar
   | Slice
   | SliceArray
+  | SSEReader
   | String
   | Time
   | UnionStruct;
@@ -135,6 +136,11 @@ export interface ETag extends QualifiedType {
   kind: "etag";
 }
 
+/** an externally defined type */
+export interface ExternalType extends QualifiedType {
+  kind: "externalType";
+}
+
 /** a Go interface type used for discriminated types */
 export interface Interface {
   kind: "interface";
@@ -154,8 +160,8 @@ export interface Interface {
   /** does this polymorphic type have a parent (e.g. SalmonClassification has parent FishClassification) */
   parent?: Interface;
 
-  /**  this is the "root" type in the list of polymorphic types (e.g. Fish for FishClassification) */
-  rootType: PolymorphicModel;
+  /** the base model, if this interface represents a model hierarchy rather than a union */
+  rootType?: PolymorphicModel;
 
   /** the package to which this type belongs */
   pkg: PackageContent;
@@ -189,8 +195,7 @@ export interface Map<T extends MapValueType = MapValueType> {
 
   /**
    * the type of values in the map.
-   * note that the type is always pointer-to-type
-   * unless the type is implicitly nil-able.
+   * model/body maps normally use pointers; parameter maps can use values.
    */
   itemType: T;
 }
@@ -199,6 +204,7 @@ export interface Map<T extends MapValueType = MapValueType> {
 export type MapValueType =
   | Any
   | EncodedBytes
+  | Exclude<PtrType, ETag | Literal | MultipartContent>
   | Interface
   | Map
   | Ptr<Exclude<PtrType, ETag | Literal>>
@@ -285,6 +291,7 @@ export interface PolymorphicModel extends ModelBase {
 export type PtrType =
   | Constant
   | ETag
+  | ExternalType
   | Literal
   | Model
   | MultipartContent
@@ -360,6 +367,7 @@ export type SliceElementType =
   | Any
   | Constant
   | EncodedBytes
+  | ExternalType
   | Interface
   | Literal<Constant | Scalar | String>
   | Map
@@ -396,6 +404,39 @@ export type SliceArrayElementType = SliceArrayElementWireType | Ptr<SliceArrayEl
 
 /** the set of slice array wire types */
 export type SliceArrayElementWireType = Constant | String;
+
+/** describes the server-sent event (SSE) modeled by a union variant */
+export interface SseEvent {
+  /**
+   * the value of the SSE event field used to identify this event.
+   * undefined for unnamed variants which are message events.
+   */
+  name?: string;
+
+  /** indicates that receiving this event terminates the stream */
+  terminal: boolean;
+
+  /** the format of the event's data field */
+  format: SseEventFormat;
+
+  /**
+   * set when the variant type is an event envelope. the data field contains only
+   * the event payload which is deserialized into this field of the envelope.
+   * when unset, the data field contains the complete variant type.
+   */
+  envelopeField?: ModelField;
+}
+
+/** the set of formats for an SSE event's data field */
+export type SseEventFormat = "JSON" | "Text";
+
+/** the streaming.SSEReader type in azcore */
+export interface SSEReader extends QualifiedType {
+  kind: "sseReader";
+
+  /** the union of possible events */
+  eventType: UnionStruct;
+}
 
 /** a Go string */
 export interface String {
@@ -450,6 +491,9 @@ export interface TokenCredential extends QualifiedType {
 export interface UnionField extends StructField {
   /** the variant's underlying type */
   type: UnionVariantType;
+
+  /** contains SSE specific info for this variant */
+  sse?: SseEvent;
 }
 
 /** a Go struct modeling a non-discriminated union where exactly one field is set */
@@ -458,6 +502,18 @@ export interface UnionStruct extends StructBase {
 
   /** the variant fields of the union. exactly one is populated at runtime */
   fields: Array<UnionField>;
+
+  /** usage flags for this type */
+  usage: UnionStructFlags;
+}
+
+/** bit flags indicating how a union type is used */
+export enum UnionStructFlags {
+  /** used as a sum type */
+  SumType = 1,
+
+  /** used in SSE */
+  SseType = 2,
 }
 
 /**
@@ -593,13 +649,48 @@ export function getTypeDeclaration(
       return "time.Time";
     case "armClientOptions":
     case "etag":
+    case "externalType":
     case "multipartContent":
     case "readCloser":
     case "readSeekCloser":
     case "tokenCredential":
-      // strip module to just the leaf package as required
-      return `${byRef}${path.basename(type.module)}.${type.name}`;
+      return `${byRef}${getQualifiedTypeDecl(type)}`;
+    case "sseReader":
+      return `*${getQualifiedTypeDecl(type)}[${getTypeDeclaration(type.eventType, scope)}]`;
   }
+}
+
+/**
+ * returns the package name used to qualify a type from another package.
+ * the leaf of an import path isn't always a valid package name
+ * (e.g. github.com/paulmach/go.geojson), so such packages are
+ * imported with this name as an alias when the two differ.
+ *
+ * @param qualifiedType the type from another package
+ * @returns the package name for the type
+ */
+export function getQualifiedTypePackageName(qualifiedType: QualifiedType): string {
+  const segments = qualifiedType.importPath.split("/");
+  let leaf = segments.pop()!;
+  if (/^v\d+$/.test(leaf) && segments.length > 0) {
+    // skip the major version suffix
+    leaf = segments.pop()!;
+  }
+  return leaf
+    .replace(/^go[.-]/, "")
+    .replace(/[.-]go$/, "")
+    .replace(/\W/g, "")
+    .toLowerCase();
+}
+
+/**
+ * returns a type name qualified by the name of its package
+ *
+ * @param qualifiedType the type to render
+ * @returns the package-qualified type declaration
+ */
+function getQualifiedTypeDecl(qualifiedType: QualifiedType): string {
+  return `${getQualifiedTypePackageName(qualifiedType)}.${qualifiedType.name}`;
 }
 
 /**
@@ -751,19 +842,19 @@ export class StructField implements StructField {
   }
 }
 
-/** used when building types that come from an external package */
+/** used when building types that come from another package */
 export interface QualifiedType {
   /** the type name minus any package qualifier (e.g. URL) */
   name: string;
 
-  /** the full name of the module to import (e.g. "net/url") */
-  module: string;
+  /** the import path of the package that contains the type (e.g. "net/url") */
+  importPath: string;
 }
 
 export class QualifiedType implements QualifiedType {
-  constructor(name: string, module: string) {
+  constructor(name: string, importPath: string) {
     this.name = name;
-    this.module = module;
+    this.importPath = importPath;
   }
 }
 
@@ -880,10 +971,16 @@ export class ETag extends QualifiedType implements ETag {
   }
 }
 
+export class ExternalType extends QualifiedType implements ExternalType {
+  constructor(name: string, importPath: string) {
+    super(name, importPath);
+    this.kind = "externalType";
+  }
+}
+
 export class Interface implements Interface {
-  // WireTypes and rootType are required. however, we have a chicken-and-egg
-  // problem as creating a PolymorphicType requires the necessary InterfaceType.
-  // so these fields MUST be populated after creating the InterfaceType.
+  // Creating a PolymorphicModel requires its Interface, so possibleTypes and
+  // the optional rootType are populated after creating the Interface.
   constructor(pkg: PackageContent, name: string, discriminatorField: string) {
     this.kind = "interface";
     this.name = name;
@@ -1024,6 +1121,21 @@ export class SliceArray implements SliceArray {
   }
 }
 
+export class SseEvent implements SseEvent {
+  constructor(format: SseEventFormat, terminal: boolean) {
+    this.format = format;
+    this.terminal = terminal;
+  }
+}
+
+export class SSEReader extends QualifiedType implements SSEReader {
+  constructor(eventType: UnionStruct) {
+    super("SSEReader", "github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
+    this.kind = "sseReader";
+    this.eventType = eventType;
+  }
+}
+
 export class String implements String {
   constructor() {
     this.kind = "string";
@@ -1044,9 +1156,10 @@ export class UnionField extends StructField implements UnionField {
 }
 
 export class UnionStruct extends StructBase implements UnionStruct {
-  constructor(pkg: PackageContent, name: string) {
+  constructor(pkg: PackageContent, name: string, usage: UnionStructFlags) {
     super(pkg, name);
     this.kind = "unionStruct";
+    this.usage = usage;
     this.fields = new Array<UnionField>();
   }
 }

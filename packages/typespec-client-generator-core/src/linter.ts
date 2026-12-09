@@ -1,28 +1,41 @@
 import { defineLinter } from "@typespec/compiler";
 import { csharpModelSuffixRule } from "./rules/csharp-model-suffix.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";
+import { csharpUseBoolPrefixRule } from "./rules/csharp-use-bool-prefix.js";
 import { csharpUseStandardAcronymsRule } from "./rules/csharp-use-standard-acronyms.js";
 import { getOperationNameRule } from "./rules/get-operation-name.rule.js";
+import { noGetLroRule } from "./rules/no-get-lro.js";
+import { noOperationGroupNameConflictRule } from "./rules/no-operation-group-name-conflict.rule.js";
+import { noRepeatedClientNameRule } from "./rules/no-repeated-client-name.js";
 import { propertyNameConflictRule } from "./rules/property-name-conflict.rule.js";
 import { requireClientSuffixRule } from "./rules/require-client-suffix.rule.js";
-import { useCreateForPutRule } from "./rules/use-create-for-put.js";
+import { unsupportedScopeRule } from "./rules/unsupported-scope.js";
+import { useCorrectVerbRule } from "./rules/use-correct-verb.js";
 import { useUnionHierarchyRule } from "./rules/use-union-hierarchy.js";
+import { useValidClientLroResultRule } from "./rules/use-valid-client-lro-result.js";
 
 const rules = [
-  useCreateForPutRule,
+  useCorrectVerbRule,
   requireClientSuffixRule,
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
   csharpModelSuffixRule,
   csharpUseStandardAcronymsRule,
   getOperationNameRule,
+  noOperationGroupNameConflictRule,
   useUnionHierarchyRule,
+  useValidClientLroResultRule,
+  noRepeatedClientNameRule,
+  csharpUseBoolPrefixRule,
+  noGetLroRule,
+  unsupportedScopeRule,
 ];
 
 const csharpRules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
   csharpModelSuffixRule,
+  csharpUseBoolPrefixRule,
   csharpUseStandardAcronymsRule,
 ];
 

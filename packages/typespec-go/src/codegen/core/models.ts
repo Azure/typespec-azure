@@ -7,6 +7,7 @@ import * as go from "../../codemodel/index.js";
 import * as naming from "../../naming/index.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
+import { Scope } from "./scope.js";
 
 export interface ModelsSerDe {
   models: string;
@@ -401,7 +402,10 @@ function generateModelDefs(
         }
         descriptionMods.push("CONSTANT");
       }
-      if ((fieldType.kind === "literal" || go.isSlice(fieldType, "literal")) && model.usage !== go.UsageFlags.Output) {
+      if (
+        (fieldType.kind === "literal" || go.isSlice(fieldType, "literal")) &&
+        model.usage !== go.UsageFlags.Output
+      ) {
         // add a comment with the const value for const properties that are sent over the wire
         if (field.docs.description) {
           field.docs.description += "\n";
@@ -553,7 +557,9 @@ function fieldNeedsXMLNestedModelMarshalling(
   field: go.ModelField,
 ): field is go.ModelField & { type: go.Model | go.Ptr<go.Model> } {
   const fieldType = go.unwrapPtr(field.type);
-  return fieldType.kind === "model" && !!fieldType.xmlName && field.serializedName !== fieldType.xmlName;
+  return (
+    fieldType.kind === "model" && !!fieldType.xmlName && field.serializedName !== fieldType.xmlName
+  );
 }
 
 // generates discriminator marker method
@@ -562,6 +568,15 @@ function generateDiscriminatorMarkerMethod(
   modelDef: ModelDef,
   indent: helpers.Indentation,
 ) {
+  if (!type.rootType) {
+    const interfaceMethod = `is${type.name}`;
+    modelDef.Methods.push({
+      name: interfaceMethod,
+      desc: "",
+      text: `func (*${modelDef.Model.name}) ${interfaceMethod}() {}\n\n`,
+    });
+    return;
+  }
   const typeName = type.rootType.name;
   const receiver = modelDef.receiverName();
   const interfaceMethod = `Get${typeName}`;
@@ -588,8 +603,12 @@ function generateDiscriminatorMarkerMethod(
 
 function generateToMultipartForm(modelDef: ModelDef, indent: helpers.Indentation) {
   const receiver = modelDef.receiverName();
+  const scope = Scope.forFunction(modelDef.Model.pkg, [receiver]);
+  const objectMap = scope.declare("objectMap");
+  // each err is scoped to its if statement
+  const err = scope.child().declare("err");
   let method = `func (${receiver} ${modelDef.Model.name}) toMultipartFormData() (map[string]any, error) {\n`;
-  method += `${indent.get()}objectMap := make(map[string]any)\n`;
+  method += `${indent.get()}${objectMap} := make(map[string]any)\n`;
   for (const field of modelDef.Model.fields) {
     const star = helpers.deref(field.type);
     if (field.type.kind === "ptr") {
@@ -598,18 +617,18 @@ function generateToMultipartForm(modelDef: ModelDef, indent: helpers.Indentation
     }
     const fieldType = helpers.recursiveUnwrapMapSlice(field.type);
     if (fieldType.kind === "model" && !fieldType.annotations.multipartFormData) {
-      method += `${indent.get()}if err := populateMultipartJSON(objectMap, "${field.serializedName}", ${star}${receiver}.${field.name}); err != nil {\n`;
-      method += `${indent.push().get()}return nil, err\n`;
+      method += `${indent.get()}if ${err} := populateMultipartJSON(${objectMap}, "${field.serializedName}", ${star}${receiver}.${field.name}); ${err} != nil {\n`;
+      method += `${indent.push().get()}return nil, ${err}\n`;
       method += `${indent.pop().get()}}\n`;
     } else {
-      method += `${indent.get()}objectMap["${field.serializedName}"] = ${star}${receiver}.${field.name}\n`;
+      method += `${indent.get()}${objectMap}["${field.serializedName}"] = ${star}${receiver}.${field.name}\n`;
     }
     if (field.type.kind === "ptr") {
       indent.pop();
       method += `${indent.get()}}\n`;
     }
   }
-  method += `${indent.get()}return objectMap, nil\n}\n\n`;
+  method += `${indent.get()}return ${objectMap}, nil\n}\n\n`;
   modelDef.SerDe.methods.push({
     name: "toMultipartFormData",
     desc: `toMultipartFormData converts ${modelDef.Model.name} to multipart/form data.`,
@@ -638,10 +657,12 @@ function generateJSONMarshaller(
   imports.add("encoding/json");
   const typeName = modelDef.Model.name;
   const receiver = modelDef.receiverName();
+  const scope = Scope.forFunction(modelDef.Model.pkg, [receiver]);
+  const objectMap = scope.declare("objectMap");
   let marshaller = `func (${receiver} ${typeName}) MarshalJSON() ([]byte, error) {\n`;
-  marshaller += `${indent.get()}objectMap := make(map[string]any)\n`;
-  marshaller += generateJSONMarshallerBody(modelDef, receiver, imports, indent);
-  marshaller += `${indent.get()}return json.Marshal(objectMap)\n`;
+  marshaller += `${indent.get()}${objectMap} := make(map[string]any)\n`;
+  marshaller += generateJSONMarshallerBody(modelDef, receiver, objectMap, scope, imports, indent);
+  marshaller += `${indent.get()}return json.Marshal(${objectMap})\n`;
   marshaller += "}\n\n";
   modelDef.SerDe.methods.push({
     name: "MarshalJSON",
@@ -655,6 +676,8 @@ function generateJSONMarshaller(
  *
  * @param modelDef the type being encoded
  * @param receiver the name of the receiver in the MarshalJSON method
+ * @param objectMap the name of the map that holds the encoded fields
+ * @param scope the scope of the MarshalJSON method
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
  * @returns the text for encoding the target type
@@ -662,6 +685,8 @@ function generateJSONMarshaller(
 function generateJSONMarshallerBody(
   modelDef: ModelDef,
   receiver: string,
+  objectMap: string,
+  scope: Scope,
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
@@ -678,52 +703,60 @@ function generateJSONMarshallerBody(
     const deref = helpers.deref(field.type);
     if (field.annotations.isDiscriminator) {
       if (field.defaultValue) {
-        marshaller += `${indent.get()}objectMap["${field.serializedName}"] = ${helpers.formatLiteralValue(field.defaultValue, true)}\n`;
+        marshaller += `${indent.get()}${objectMap}["${field.serializedName}"] = ${helpers.formatLiteralValue(field.defaultValue, true)}\n`;
       } else {
         // if there's no discriminator value (e.g. Fish in test server), use the field's value.
         // this will enable support for custom types that aren't (yet) described in the swagger.
-        marshaller += `${indent.get()}objectMap["${field.serializedName}"] = ${receiver}.${field.name}\n`;
+        marshaller += `${indent.get()}${objectMap}["${field.serializedName}"] = ${receiver}.${field.name}\n`;
       }
     } else if (fieldType.kind === "encodedBytes") {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      marshaller += `${indent.get()}populateByteArray(objectMap, "${field.serializedName}", ${receiver}.${field.name}, func() any {\n`;
+      marshaller += `${indent.get()}populateByteArray(${objectMap}, "${field.serializedName}", ${receiver}.${field.name}, func() any {\n`;
       marshaller += `${indent.push().get()}return runtime.EncodeByteArray(${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format)\n`;
       marshaller += `${indent.pop().get()}})\n`;
       modelDef.SerDe.needsJSONPopulateByteArray = true;
     } else if (go.isSlice(fieldType, "encodedBytes")) {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      marshaller += `${indent.get()}populateByteArray(objectMap, "${field.serializedName}", ${receiver}.${field.name}, func() any {\n`;
-      marshaller += `${indent.push().get()}encodedValue := make([]string, len(${receiver}.${field.name}))\n`;
-      marshaller += `${indent.get()}for i := 0; i < len(${receiver}.${field.name}); i++ {\n`;
-      marshaller += `${indent.push().get()}encodedValue[i] = runtime.EncodeByteArray(${receiver}.${field.name}[i], runtime.Base64${fieldType.itemType.encoding}Format)\n`;
+      const closure = scope.child();
+      const encodedValue = closure.declare("encodedValue");
+      const i = closure.child().declare("i");
+      marshaller += `${indent.get()}populateByteArray(${objectMap}, "${field.serializedName}", ${receiver}.${field.name}, func() any {\n`;
+      marshaller += `${indent.push().get()}${encodedValue} := make([]string, len(${receiver}.${field.name}))\n`;
+      marshaller += `${indent.get()}for ${i} := 0; ${i} < len(${receiver}.${field.name}); ${i}++ {\n`;
+      marshaller += `${indent.push().get()}${encodedValue}[${i}] = runtime.EncodeByteArray(${receiver}.${field.name}[${i}], runtime.Base64${fieldType.itemType.encoding}Format)\n`;
       marshaller += `${indent.pop().get()}}\n`;
-      marshaller += `${indent.get()}return encodedValue\n`;
+      marshaller += `${indent.get()}return ${encodedValue}\n`;
       marshaller += `${indent.pop().get()}})\n`;
       modelDef.SerDe.needsJSONPopulateByteArray = true;
     } else if (go.isSlice(fieldType, "time")) {
       const source = `${receiver}.${field.name}`;
       const elementType = go.unwrapPtr(fieldType.itemType);
       const elementPtr = helpers.deref(fieldType.itemType);
+      // aux is declared at method level so each time slice field needs its own
+      const aux = scope.declare("aux");
+      const loop = scope.child();
+      const i = loop.declare("i");
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-      marshaller += `${indent.get()}aux := make([]${elementPtr}datetime.${elementType.format}, len(${source}), len(${source}))\n`;
-      marshaller += `${indent.get()}for i := 0; i < len(${source}); i++ {\n`;
+      marshaller += `${indent.get()}${aux} := make([]${elementPtr}datetime.${elementType.format}, len(${source}), len(${source}))\n`;
+      marshaller += `${indent.get()}for ${i} := 0; ${i} < len(${source}); ${i}++ {\n`;
       if (elementType.utc && elementPtr === "*") {
+        const utcTime = loop.child().declare("utcTime");
         // pointer elements must be nil-checked before normalizing to UTC
-        marshaller += `${indent.push().get()}if ${source}[i] != nil {\n`;
-        marshaller += `${indent.push().get()}utcTime := ${source}[i].UTC()\n`;
-        marshaller += `${indent.get()}aux[i] = (*datetime.${elementType.format})(&utcTime)\n`;
+        marshaller += `${indent.push().get()}if ${source}[${i}] != nil {\n`;
+        marshaller += `${indent.push().get()}${utcTime} := ${source}[${i}].UTC()\n`;
+        marshaller += `${indent.get()}${aux}[${i}] = (*datetime.${elementType.format})(&${utcTime})\n`;
         marshaller += `${indent.pop().get()}}\n`;
         indent.pop();
       } else {
         const utcCall = elementType.utc ? ".UTC()" : "";
-        marshaller += `${indent.push().get()}aux[i] = (${elementPtr}datetime.${elementType.format})(${source}[i]${utcCall})\n`;
+        marshaller += `${indent.push().get()}${aux}[${i}] = (${elementPtr}datetime.${elementType.format})(${source}[${i}]${utcCall})\n`;
         indent.pop();
       }
       marshaller += `${indent.get()}}\n`;
-      marshaller += `${indent.get()}populate(objectMap, "${field.serializedName}", aux)\n`;
+      marshaller += `${indent.get()}populate(${objectMap}, "${field.serializedName}", ${aux})\n`;
       modelDef.SerDe.needsJSONPopulate = true;
     } else if (fieldType.kind === "literal" || go.isSlice(fieldType, "literal")) {
-      const setter = `objectMap["${field.serializedName}"] = ${formatLiteralValue(fieldType, modelDef.Model.pkg, true)}`;
+      const setter = `${objectMap}["${field.serializedName}"] = ${formatLiteralValue(fieldType, modelDef.Model.pkg, true)}`;
       if (!field.annotations.required) {
         marshaller += `${indent.get()}if ${receiver}.${field.name} != nil {\n`;
         marshaller += `${indent.push().get()}${setter}\n`;
@@ -732,7 +765,7 @@ function generateJSONMarshallerBody(
         marshaller += `${indent.get()}${setter}\n`;
       }
     } else if (fieldType.kind === "rawJSON") {
-      marshaller += `${indent.get()}populate(objectMap, "${field.serializedName}", json.RawMessage(${receiver}.${field.name}))\n`;
+      marshaller += `${indent.get()}populate(${objectMap}, "${field.serializedName}", json.RawMessage(${receiver}.${field.name}))\n`;
       modelDef.SerDe.needsJSONPopulate = true;
     } else {
       if (field.defaultValue) {
@@ -756,7 +789,7 @@ function generateJSONMarshallerBody(
         fieldType.encodeAsString
       ) {
         imports.add("strconv");
-        marshaller += `${indent.get()}populateAsString(objectMap, "${field.serializedName}", ${receiver}.${field.name}, func() string {\n`;
+        marshaller += `${indent.get()}populateAsString(${objectMap}, "${field.serializedName}", ${receiver}.${field.name}, func() string {\n`;
         const isSigned = fieldType.type.startsWith("int");
         let fieldExpr = `${deref}${receiver}.${field.name}`;
         if (
@@ -770,7 +803,7 @@ function generateJSONMarshallerBody(
         modelDef.SerDe.needsJSONPopulateAsString = true;
       } else if (go.isScalar(fieldType, "bool") && fieldType.encodeAsString) {
         imports.add("strconv");
-        marshaller += `${indent.get()}populateAsString(objectMap, "${field.serializedName}", ${receiver}.${field.name}, func() string {\n`;
+        marshaller += `${indent.get()}populateAsString(${objectMap}, "${field.serializedName}", ${receiver}.${field.name}, func() string {\n`;
         marshaller += `${indent.push().get()}return strconv.FormatBool(${deref}${receiver}.${field.name})\n`;
         marshaller += `${indent.pop().get()}})\n`;
         modelDef.SerDe.needsJSONPopulateAsString = true;
@@ -794,28 +827,42 @@ function generateJSONMarshallerBody(
           populate = "populate";
           modelDef.SerDe.needsJSONPopulate = true;
         }
-        marshaller += `${indent.get()}${populate}(objectMap, "${field.serializedName}", ${receiver}.${field.name}${populateArgs})\n`;
+        marshaller += `${indent.get()}${populate}(${objectMap}, "${field.serializedName}", ${receiver}.${field.name}${populateArgs})\n`;
       }
     }
   }
   if (addlProps) {
+    const loop = scope.child();
+    const key = loop.declare("key");
+    const val = loop.declare("val");
     marshaller += `${indent.get()}if ${receiver}.AdditionalProperties != nil {\n`;
-    marshaller += `${indent.push().get()}for key, val := range ${receiver}.AdditionalProperties {\n`;
+    marshaller += `${indent.push().get()}for ${key}, ${val} := range ${receiver}.AdditionalProperties {\n`;
+    const discriminatorCheck = modelDef.Model.fields
+      .filter((field) => field.annotations.isDiscriminator)
+      .map((field) => `${key} == "${field.serializedName}"`)
+      .join(" || ");
+    if (discriminatorCheck) {
+      marshaller += `${indent.push().get()}if ${discriminatorCheck} {\n`;
+      marshaller += `${indent.push().get()}continue\n`;
+      marshaller += `${indent.pop().get()}}\n`;
+      indent.pop();
+    }
     if (go.isPtr(addlProps.itemType, "time") && addlProps.itemType.ptrType.utc) {
       // normalize utc datetimes before casting the (pointer) map value
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-      marshaller += `${indent.push().get()}if val != nil {\n`;
-      marshaller += `${indent.push().get()}utcTime := val.UTC()\n`;
-      marshaller += `${indent.get()}objectMap[key] = (*datetime.${addlProps.itemType.ptrType.format})(&utcTime)\n`;
+      const utcTime = loop.child().declare("utcTime");
+      marshaller += `${indent.push().get()}if ${val} != nil {\n`;
+      marshaller += `${indent.push().get()}${utcTime} := ${val}.UTC()\n`;
+      marshaller += `${indent.get()}${objectMap}[${key}] = (*datetime.${addlProps.itemType.ptrType.format})(&${utcTime})\n`;
       marshaller += `${indent.pop().get()}} else {\n`;
-      marshaller += `${indent.push().get()}objectMap[key] = nil\n`;
+      marshaller += `${indent.push().get()}${objectMap}[${key}] = nil\n`;
       marshaller += `${indent.pop().get()}}\n`;
     } else {
-      let assignment = "val";
+      let assignment = val;
       if (go.isPtr(addlProps.itemType, "time")) {
-        assignment = `(*${addlProps.itemType.ptrType.format})(val)`;
+        assignment = `(*${addlProps.itemType.ptrType.format})(${val})`;
       }
-      marshaller += `${indent.push().get()}objectMap[key] = ${assignment}\n`;
+      marshaller += `${indent.push().get()}${objectMap}[${key}] = ${assignment}\n`;
     }
     marshaller += `${indent.pop().get()}}\n`;
     marshaller += `${indent.pop().get()}}\n`;
@@ -847,12 +894,23 @@ function generateJSONUnmarshaller(
   imports.add("fmt");
   const typeName = modelDef.Model.name;
   const receiver = modelDef.receiverName();
+  const scope = Scope.forFunction(modelDef.Model.pkg, [receiver, "data"]);
+  const rawMsg = scope.declare("rawMsg");
+  const err = scope.child().declare("err");
   let unmarshaller = `func (${receiver} *${typeName}) UnmarshalJSON(data []byte) error {\n`;
-  unmarshaller += `${indent.get()}var rawMsg map[string]json.RawMessage\n`;
-  unmarshaller += `${indent.get()}if err := json.Unmarshal(data, &rawMsg); err != nil {\n`;
-  unmarshaller += `${indent.push().get()}return fmt.Errorf("unmarshalling type %T: %s", ${receiver}, err.Error())\n`;
+  unmarshaller += `${indent.get()}var ${rawMsg} map[string]json.RawMessage\n`;
+  unmarshaller += `${indent.get()}if ${err} := json.Unmarshal(data, &${rawMsg}); ${err} != nil {\n`;
+  unmarshaller += `${indent.push().get()}return fmt.Errorf("unmarshalling type %T: %s", ${receiver}, ${err}.Error())\n`;
   unmarshaller += `${indent.pop().get()}}\n`;
-  unmarshaller += generateJSONUnmarshallerBody(modelDef, receiver, options, imports, indent);
+  unmarshaller += generateJSONUnmarshallerBody(
+    modelDef,
+    receiver,
+    rawMsg,
+    scope,
+    options,
+    imports,
+    indent,
+  );
   unmarshaller += "}\n\n";
   modelDef.SerDe.methods.push({
     name: "UnmarshalJSON",
@@ -866,6 +924,8 @@ function generateJSONUnmarshaller(
  *
  * @param modelDef the type being decoded
  * @param receiver the receiver for the UnmarshalJSON method
+ * @param rawMsg the name of the map that holds the raw fields
+ * @param scope the scope of the UnmarshalJSON method
  * @param options the Go emitter options
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
@@ -874,10 +934,18 @@ function generateJSONUnmarshaller(
 function generateJSONUnmarshallerBody(
   modelDef: ModelDef,
   receiver: string,
+  rawMsg: string,
+  scope: Scope,
   options: go.Options,
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
+  // key and val are declared by the for statement and err by its body.
+  // they're allocated together as they don't overlap.
+  const loop = scope.child();
+  const key = loop.declare("key");
+  const val = loop.declare("val");
+  const err = loop.declare("err");
   // we almost always need to have an error check when unmarshaling the values.
   // however, fields that are raw JSON don't require any unmarshaling. so, if all
   // of the fields in a type are raw JSON, then the error check isn't necessary
@@ -890,19 +958,25 @@ function generateJSONUnmarshallerBody(
     const ref = addlProps.itemType.kind === "ptr" ? "&" : "";
     addlPropsText += `${indent.push().get()}${receiver}.AdditionalProperties = ${go.getTypeDeclaration(addlProps, modelDef.Model.pkg)}{}\n`;
     addlPropsText += `${indent.pop().get()}}\n`;
-    addlPropsText += `${indent.get()}if val != nil {\n`;
+    addlPropsText += `${indent.get()}if ${val} != nil {\n`;
+    // declared within the if statement in the default case
+    const aux = loop.child().child().declare("aux");
     let auxType = go.getTypeDeclaration(go.unwrapPtr(addlProps.itemType), modelDef.Model.pkg);
-    let assignment = `${ref}aux`;
+    let assignment = `${ref}${aux}`;
     if (go.isPtr(addlProps.itemType, "time")) {
       imports.add("time");
       auxType = addlProps.itemType.ptrType.format;
       assignment = `(*time.Time)(${assignment})`;
     }
-    addlPropsText += `${indent.push().get()}var aux ${auxType}\n`;
-    addlPropsText += `${indent.get()}err = json.Unmarshal(val, &aux)\n`;
-    addlPropsText += `${indent.get()}${receiver}.AdditionalProperties[key] = ${assignment}\n`;
+    addlPropsText += `${indent.push().get()}var ${aux} ${auxType}\n`;
+    if (helpers.recursiveUnwrapMapSlice(addlProps.itemType).kind === "interface") {
+      addlPropsText += `${indent.get()}${aux}, ${err} = ${helpers.getDiscriminatorUnmarshallerName(addlProps.itemType)}(${val})\n`;
+    } else {
+      addlPropsText += `${indent.get()}${err} = json.Unmarshal(${val}, &${aux})\n`;
+    }
+    addlPropsText += `${indent.get()}${receiver}.AdditionalProperties[${key}] = ${assignment}\n`;
     addlPropsText += `${indent.pop().get()}}\n`;
-    addlPropsText += `${indent.get()}delete(rawMsg, key)\n`;
+    addlPropsText += `${indent.get()}delete(${rawMsg}, ${key})\n`;
     needsErrCheck = true;
     return addlPropsText;
   };
@@ -911,7 +985,7 @@ function generateJSONUnmarshallerBody(
     // indent is at level 2 (for loop body) when called
     let unmarshalBody = "";
     let addlProps: go.Map | undefined;
-    unmarshalBody += `${indent.get()}switch key {\n`;
+    unmarshalBody += `${indent.get()}switch ${key} {\n`;
     for (const field of modelDef.Model.fields) {
       if (go.isAdditionalProperties(field)) {
         addlProps = field.type;
@@ -921,15 +995,16 @@ function generateJSONUnmarshallerBody(
       const fieldType = go.unwrapPtr(field.type);
       unmarshalBody += `${indent.get()}case "${field.serializedName}":\n`;
       indent.push(); // case body level
-      if (hasDiscriminatorInterface(fieldType)) {
-        unmarshalBody += generateDiscriminatorUnmarshaller(modelDef.Model, field, receiver, indent);
+      const caseScope = loop.child();
+      if (helpers.recursiveUnwrapMapSlice(fieldType).kind === "interface") {
+        unmarshalBody += `${indent.get()}${receiver}.${field.name}, ${err} = ${helpers.getDiscriminatorUnmarshallerName(fieldType)}(${val})\n`;
         needsErrCheck = true;
       } else if (fieldType.kind === "sliceArray") {
-        unmarshalBody += `${indent.get()}err = unpopulateStringArray(val, "${field.name}", &${receiver}.${field.name}, "${getSliceArrayDelimiter(fieldType.delimiter)}")\n`;
+        unmarshalBody += `${indent.get()}${err} = unpopulateStringArray(${val}, "${field.name}", &${receiver}.${field.name}, "${getSliceArrayDelimiter(fieldType.delimiter)}")\n`;
         modelDef.SerDe.needsJSONUnpopulateStringArray = true;
         needsErrCheck = true;
       } else if (fieldType.kind === "time") {
-        unmarshalBody += `${indent.get()}err = unpopulateTime[datetime.${fieldType.format}](val, "${field.name}", &${receiver}.${field.name})\n`;
+        unmarshalBody += `${indent.get()}${err} = unpopulateTime[datetime.${fieldType.format}](${val}, "${field.name}", &${receiver}.${field.name})\n`;
         modelDef.SerDe.needsJSONUnpopulateTime = true;
         needsErrCheck = true;
       } else if (go.isSlice(fieldType, "time")) {
@@ -937,48 +1012,56 @@ function generateJSONUnmarshallerBody(
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
         const elementType = go.unwrapPtr(fieldType.itemType);
         const elementPtr = helpers.deref(fieldType.itemType);
-        unmarshalBody += `${indent.get()}var aux []${elementPtr}datetime.${elementType.format}\n`;
-        unmarshalBody += `${indent.get()}err = unpopulate(val, "${field.name}", &aux)\n`;
-        unmarshalBody += `${indent.get()}for _, au := range aux {\n`;
-        unmarshalBody += `${indent.push().get()}${receiver}.${field.name} = append(${receiver}.${field.name}, (${elementPtr}time.Time)(au))\n`;
+        const aux = caseScope.declare("aux");
+        const au = caseScope.child().declare("au");
+        unmarshalBody += `${indent.get()}var ${aux} []${elementPtr}datetime.${elementType.format}\n`;
+        unmarshalBody += `${indent.get()}${err} = unpopulate(${val}, "${field.name}", &${aux})\n`;
+        unmarshalBody += `${indent.get()}for _, ${au} := range ${aux} {\n`;
+        unmarshalBody += `${indent.push().get()}${receiver}.${field.name} = append(${receiver}.${field.name}, (${elementPtr}time.Time)(${au}))\n`;
         unmarshalBody += `${indent.pop().get()}}\n`;
         modelDef.SerDe.needsJSONUnpopulate = true;
         needsErrCheck = true;
       } else if (fieldType.kind === "encodedBytes") {
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-        unmarshalBody += `${indent.get()}if val != nil && string(val) != "null" {\n`;
-        unmarshalBody += `${indent.push().get()}err = runtime.DecodeByteArray(string(val), &${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format)\n`;
+        unmarshalBody += `${indent.get()}if ${val} != nil && string(${val}) != "null" {\n`;
+        unmarshalBody += `${indent.push().get()}${err} = runtime.DecodeByteArray(string(${val}), &${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format)\n`;
         unmarshalBody += `${indent.pop().get()}}\n`;
         needsErrCheck = true;
       } else if (go.isSlice(fieldType, "encodedBytes")) {
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-        unmarshalBody += `${indent.get()}var encodedValue []string\n`;
-        unmarshalBody += `${indent.get()}err = unpopulate(val, "${field.name}", &encodedValue)\n`;
-        unmarshalBody += `${indent.get()}if err == nil && len(encodedValue) > 0 {\n`;
+        const encodedValue = caseScope.declare("encodedValue");
+        const i = caseScope.child().child().declare("i");
+        unmarshalBody += `${indent.get()}var ${encodedValue} []string\n`;
+        unmarshalBody += `${indent.get()}${err} = unpopulate(${val}, "${field.name}", &${encodedValue})\n`;
+        unmarshalBody += `${indent.get()}if ${err} == nil && len(${encodedValue}) > 0 {\n`;
         indent.push();
-        unmarshalBody += `${indent.get()}${receiver}.${field.name} = make([][]byte, len(encodedValue))\n`;
-        unmarshalBody += `${indent.get()}for i := 0; i < len(encodedValue) && err == nil; i++ {\n`;
-        unmarshalBody += `${indent.push().get()}err = runtime.DecodeByteArray(encodedValue[i], &${receiver}.${field.name}[i], runtime.Base64${fieldType.itemType.encoding}Format)\n`;
+        unmarshalBody += `${indent.get()}${receiver}.${field.name} = make([][]byte, len(${encodedValue}))\n`;
+        unmarshalBody += `${indent.get()}for ${i} := 0; ${i} < len(${encodedValue}) && ${err} == nil; ${i}++ {\n`;
+        unmarshalBody += `${indent.push().get()}${err} = runtime.DecodeByteArray(${encodedValue}[${i}], &${receiver}.${field.name}[${i}], runtime.Base64${fieldType.itemType.encoding}Format)\n`;
         unmarshalBody += `${indent.pop().get()}}\n`;
         indent.pop();
         unmarshalBody += `${indent.get()}}\n`;
         modelDef.SerDe.needsJSONUnpopulate = true;
         needsErrCheck = true;
       } else if (fieldType.kind === "rawJSON") {
-        unmarshalBody += `${indent.get()}if string(val) != "null" {\n`;
-        unmarshalBody += `${indent.push().get()}${receiver}.${field.name} = val\n`;
+        unmarshalBody += `${indent.get()}if string(${val}) != "null" {\n`;
+        unmarshalBody += `${indent.push().get()}${receiver}.${field.name} = ${val}\n`;
         unmarshalBody += `${indent.pop().get()}}\n`;
       } else if (go.isScalar(fieldType, "bool") && fieldType.encodeAsString) {
         imports.add("strconv");
         imports.add("strings");
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
-        unmarshalBody += `${indent.get()}err = unpopulateFromString(val, "${field.name}", func(encodedValue string) error {\n`;
-        unmarshalBody += `${indent.push().get()}v, parseErr := strconv.ParseBool(strings.ToLower(encodedValue))\n`;
+        const closure = caseScope.child();
+        const encodedValue = closure.declare("encodedValue");
+        const v = closure.declare("v");
+        const parseErr = closure.declare("parseErr");
+        unmarshalBody += `${indent.get()}${err} = unpopulateFromString(${val}, "${field.name}", func(${encodedValue} string) error {\n`;
+        unmarshalBody += `${indent.push().get()}${v}, ${parseErr} := strconv.ParseBool(strings.ToLower(${encodedValue}))\n`;
         unmarshalBody += `${indent.get()}${helpers.buildIfBlock(indent, {
-          condition: "parseErr == nil",
-          body: (indent) => `${indent.get()}${receiver}.${field.name} = to.Ptr(v)\n`,
+          condition: `${parseErr} == nil`,
+          body: (indent) => `${indent.get()}${receiver}.${field.name} = to.Ptr(${v})\n`,
         })}\n`;
-        unmarshalBody += `${indent.get()}return parseErr\n`;
+        unmarshalBody += `${indent.get()}return ${parseErr}\n`;
         unmarshalBody += `${indent.pop().get()}})\n`;
         modelDef.SerDe.needsJSONUnpopulateFromString = true;
         needsErrCheck = true;
@@ -999,12 +1082,16 @@ function generateJSONUnmarshallerBody(
         const scalarType = fieldType.type;
         imports.add("strconv");
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
-        unmarshalBody += `${indent.get()}err = unpopulateFromString(val, "${field.name}", func(encodedValue string) error {\n`;
-        unmarshalBody += `${indent.push().get()}v, parseErr := strconv.${fieldType.type.startsWith("int") ? "ParseInt" : "ParseUint"}(encodedValue, 10, 0)\n`;
+        const closure = caseScope.child();
+        const encodedValue = closure.declare("encodedValue");
+        const v = closure.declare("v");
+        const parseErr = closure.declare("parseErr");
+        unmarshalBody += `${indent.get()}${err} = unpopulateFromString(${val}, "${field.name}", func(${encodedValue} string) error {\n`;
+        unmarshalBody += `${indent.push().get()}${v}, ${parseErr} := strconv.${fieldType.type.startsWith("int") ? "ParseInt" : "ParseUint"}(${encodedValue}, 10, 0)\n`;
         unmarshalBody += `${indent.get()}${helpers.buildIfBlock(indent, {
-          condition: "parseErr == nil",
+          condition: `${parseErr} == nil`,
           body: (indent) => {
-            let fieldExpr = "v";
+            let fieldExpr = v;
             if (
               (scalarType.startsWith("uint") && scalarType !== "uint64") ||
               (scalarType.startsWith("int") && scalarType !== "int64")
@@ -1014,15 +1101,15 @@ function generateJSONUnmarshallerBody(
             return `${indent.get()}${receiver}.${field.name} = to.Ptr(${fieldExpr})\n`;
           },
         })}\n`;
-        unmarshalBody += `${indent.get()}return parseErr\n`;
+        unmarshalBody += `${indent.get()}return ${parseErr}\n`;
         unmarshalBody += `${indent.pop().get()}})\n`;
         modelDef.SerDe.needsJSONUnpopulateFromString = true;
         needsErrCheck = true;
       } else {
-        const unpopulateField = `err = unpopulate(val, "${field.name}", &${receiver}.${field.name})\n`;
+        const unpopulateField = `${err} = unpopulate(${val}, "${field.name}", &${receiver}.${field.name})\n`;
         if (fieldType.kind === "string" && field.annotations.unmarshalEmptyStringAsNil) {
           unmarshalBody += `${indent.get()}${helpers.buildIfBlock(indent, {
-            condition: `string(val) != \`""\``,
+            condition: `string(${val}) != \`""\``,
             body: (indent) => `${indent.get()}${unpopulateField}`,
           })}\n`;
         } else {
@@ -1031,7 +1118,7 @@ function generateJSONUnmarshallerBody(
         modelDef.SerDe.needsJSONUnpopulate = true;
         needsErrCheck = true;
       }
-      unmarshalBody += `${indent.get()}delete(rawMsg, key)\n`;
+      unmarshalBody += `${indent.get()}delete(${rawMsg}, ${key})\n`;
       indent.pop(); // back to switch level
     }
     if (addlProps) {
@@ -1041,7 +1128,7 @@ function generateJSONUnmarshallerBody(
       indent.pop();
     } else if (options["disallow-unknown-fields"]) {
       unmarshalBody += `${indent.get()}default:\n`;
-      unmarshalBody += `${indent.push().get()}err = fmt.Errorf("unmarshalling type %T, unknown field %q", ${receiver}, key)\n`;
+      unmarshalBody += `${indent.push().get()}${err} = fmt.Errorf("unmarshalling type %T, unknown field %q", ${receiver}, ${key})\n`;
       indent.pop();
       needsErrCheck = true;
     }
@@ -1049,19 +1136,19 @@ function generateJSONUnmarshallerBody(
     return unmarshalBody;
   };
 
-  let unmarshalBody = `${indent.get()}for key, val := range rawMsg {\n`;
+  let unmarshalBody = `${indent.get()}for ${key}, ${val} := range ${rawMsg} {\n`;
   indent.push(); // level 2 (for loop body)
 
   // emitSwitchCase sets needsErrCheck so we must call it first
   const switchCaseBody = emitSwitchCase();
 
   if (needsErrCheck) {
-    unmarshalBody += `${indent.get()}var err error\n`;
+    unmarshalBody += `${indent.get()}var ${err} error\n`;
   }
   unmarshalBody += switchCaseBody;
   if (needsErrCheck) {
-    unmarshalBody += `${indent.get()}if err != nil {\n`;
-    unmarshalBody += `${indent.push().get()}return fmt.Errorf("unmarshalling type %T: %s", ${receiver}, err.Error())\n`;
+    unmarshalBody += `${indent.get()}if ${err} != nil {\n`;
+    unmarshalBody += `${indent.push().get()}return fmt.Errorf("unmarshalling type %T: %s", ${receiver}, ${err}.Error())\n`;
     unmarshalBody += `${indent.pop().get()}}\n`;
   }
   indent.pop(); // level 1
@@ -1089,192 +1176,32 @@ function getSliceArrayDelimiter(delimiter: go.SliceArrayDelimiter): string {
   }
 }
 
-// returns true if item has a discriminator interface.
-// recursively called for arrays and dictionaries.
-function hasDiscriminatorInterface(item: go.WireType): boolean {
-  switch (item.kind) {
-    case "interface":
-      return true;
-    case "map":
-    case "slice":
-      return hasDiscriminatorInterface(item.itemType);
-    default:
-      return false;
-  }
-}
-
-// returns the text for unmarshalling a discriminated type
-function generateDiscriminatorUnmarshaller(
-  modelType: go.Model | go.PolymorphicModel,
-  field: go.ModelField,
-  receiver: string,
-  indent: helpers.Indentation,
-): string {
-  const propertyName = field.name;
-
-  // these are the simple, non-nested cases (e.g. InterfaceType, []InterfaceType, map[string]InterfaceType)
-  if (field.type.kind === "interface") {
-    return `${indent.get()}${receiver}.${propertyName}, err = unmarshal${field.type.name}(val)\n`;
-  } else if (go.isSlice(field.type, "interface")) {
-    return `${indent.get()}${receiver}.${propertyName}, err = unmarshal${field.type.itemType.name}Array(val)\n`;
-  } else if (go.isMap(field.type, "interface")) {
-    return `${indent.get()}${receiver}.${propertyName}, err = unmarshal${field.type.itemType.name}Map(val)\n`;
-  }
-
-  // nested case (e.g. [][]InterfaceType, map[string]map[string]InterfaceType etc)
-  // first, unmarshal the raw data
-  const rawTargetVar = `${field.serializedName}Raw`;
-  let text = `${indent.get()}var ${rawTargetVar} ${recursiveGetDiscriminatorTypeName(modelType, field.type, true)}\n`;
-  text += `${indent.get()}if err = json.Unmarshal(val, &${rawTargetVar}); err != nil {\n`;
-  text += `${indent.push().get()}return err\n`;
-  text += `${indent.pop().get()}}\n`;
-
-  // create a local instantiation of the final type
-  const finalTargetVar = field.serializedName;
-  let finalTargetCtor = recursiveGetDiscriminatorTypeName(modelType, field.type, false);
-  if (field.type.kind === "slice") {
-    finalTargetCtor = `make(${finalTargetCtor}, len(${rawTargetVar}))`;
-  } else {
-    // must be a dictionary
-    finalTargetCtor = `${finalTargetCtor}{}`;
-  }
-  text += `${indent.get()}${finalTargetVar} := ${finalTargetCtor}\n`;
-
-  // now populate the final type
-  text += recursivePopulateDiscriminator(
-    modelType,
-    field.type,
-    receiver,
-    rawTargetVar,
-    finalTargetVar,
-    indent,
-    1,
-  );
-
-  // finally, assign the final target to the property
-  text += `${indent.get()}${receiver}.${propertyName} = ${finalTargetVar}\n`;
-  return text;
-}
-
-// constructs the type name for a nested discriminated type
-// raw e.g. map[string]json.RawMessage, []json.RawMessage etc
-// !raw e.g. map[string]map[string]InterfaceType, [][]InterfaceType etc
-function recursiveGetDiscriminatorTypeName(
-  modelType: go.Model | go.PolymorphicModel,
-  item: go.WireType,
-  raw: boolean,
-): string {
-  // when raw is true, stop recursing at the level before the leaf schema
-  if (item.kind === "slice") {
-    if (!raw || item.itemType.kind !== "interface") {
-      return `[]${recursiveGetDiscriminatorTypeName(modelType, item.itemType, raw)}`;
-    }
-  } else if (item.kind === "map") {
-    if (!raw || item.itemType.kind !== "interface") {
-      return `map[string]${recursiveGetDiscriminatorTypeName(modelType, item.itemType, raw)}`;
-    }
-  }
-  if (raw) {
-    return "json.RawMessage";
-  }
-  return go.getTypeDeclaration(item, modelType.pkg);
+/** the names declared by a custom XML marshaller/unmarshaller for its alias type */
+interface XMLAliasNames {
+  /** the scope of the method */
+  scope: Scope;
+  /** the alias type for the model */
+  alias: string;
+  /** the local that wraps the receiver in the alias type */
+  aux: string;
 }
 
 /**
- * recursively constructs the text to populate a nested discriminator
+ * creates the scope for a custom XML marshaller/unmarshaller and declares its alias names.
  *
- * @param modelType the type that contains item
- * @param item the type for which to create the population
- * @param receiver the name of the receiver for the method to contain the expression
- * @param rawSrc contains the raw unmarshaled JSON source
- * @param dest the variable that will contain the result of the expression
- * @param indent the current indentation helper (level increases with each recursive call)
- * @param nesting the current level of nesting (increments with each recursive call)
- * @returns the text populating the discriminator
+ * @param modelDef the type for which to implement the method
+ * @param receiver the receiver of the method
+ * @param params the parameter names of the method
+ * @returns the scope and alias names for the method
  */
-function recursivePopulateDiscriminator(
-  modelType: go.Model | go.PolymorphicModel,
-  item: go.WireType,
+function newXMLAliasNames(
+  modelDef: ModelDef,
   receiver: string,
-  rawSrc: string,
-  dest: string,
-  indent: helpers.Indentation,
-  nesting: number,
-): string {
-  let text = "";
-  let interfaceName = "";
-  let targetType = "";
-
-  if (item.kind === "slice") {
-    if (item.itemType.kind !== "interface") {
-      if (nesting > 1) {
-        // at nestling level 1, the destination var was already created in generateDiscriminatorUnmarshaller()
-        text += `${indent.get()}${dest} = make(${recursiveGetDiscriminatorTypeName(modelType, item, false)}, len(${rawSrc}))\n`;
-      }
-
-      text += `${indent.get()}for i${nesting} := range ${rawSrc} {\n`;
-      rawSrc = `${rawSrc}[i${nesting}]`; // source becomes each element in the source slice
-      dest = `${dest}[i${nesting}]`; // update destination to each element in the destination slice
-      indent.push();
-      text += recursivePopulateDiscriminator(
-        modelType,
-        item.itemType,
-        receiver,
-        rawSrc,
-        dest,
-        indent,
-        nesting + 1,
-      );
-      indent.pop();
-      text += `${indent.get()}}\n`;
-      return text;
-    }
-
-    // we're at leaf node - 1, so get the interface from the element's type
-    interfaceName = go.getTypeDeclaration(item.itemType, modelType.pkg);
-    targetType = "Array";
-  } else if (item.kind === "map") {
-    if (item.itemType.kind !== "interface") {
-      if (nesting > 1) {
-        // at nestling level 1, the destination var was already created in generateDiscriminatorUnmarshaller()
-        text += `${indent.get()}${dest} = ${recursiveGetDiscriminatorTypeName(modelType, item, false)}{}\n`;
-      }
-
-      text += `${indent.get()}for k${nesting}, v${nesting} := range ${rawSrc} {\n`;
-      rawSrc = `v${nesting}`; // source becomes the current value in the source map
-      dest = `${dest}[k${nesting}]`; // update destination to the destination map's value for the current key
-      indent.push();
-      text += recursivePopulateDiscriminator(
-        modelType,
-        item.itemType,
-        receiver,
-        rawSrc,
-        dest,
-        indent,
-        nesting + 1,
-      );
-      indent.pop();
-      text += `${indent.get()}}\n`;
-      return text;
-    }
-
-    // we're at leaf node - 1, so get the interface from the element's type
-    interfaceName = go.getTypeDeclaration(item.itemType, modelType.pkg);
-    targetType = "Map";
-  }
-
-  text += `${indent.get()}${dest}, err = unmarshal${interfaceName}${targetType}(${rawSrc})\n`;
-  text += `${indent.get()}if err != nil {\n`;
-  text += `${indent.push().get()}return fmt.Errorf("unmarshalling type %T: %s", ${receiver}, err.Error())\n`;
-  text += `${indent.pop().get()}}\n`;
-
-  return text;
-}
-
-/** returns the alias type name to use when aliasing a model type */
-function getXMLNestedModelAliasTypeName(type: go.Model | go.Ptr<go.Model>): string {
-  const fieldType = go.unwrapPtr(type);
-  return naming.uncapitalize(fieldType.name);
+  params: Array<string>,
+): XMLAliasNames {
+  // the locals also yield to the imported packages
+  const scope = Scope.forFunction(modelDef.Model.pkg, [receiver, ...params, "time", "xml"]);
+  return { scope, alias: scope.declare("alias"), aux: scope.declare("aux") };
 }
 
 /**
@@ -1291,44 +1218,51 @@ function generateXMLMarshaller(
 ): void {
   // only needed for types with time.Time, maps, or where the XML name doesn't match the type name
   const receiver = modelDef.receiverName();
+  const names = newXMLAliasNames(modelDef, receiver, ["enc", "start"]);
   const desc = `MarshalXML implements the xml.Marshaller interface for type ${modelDef.Model.name}.`;
   let text = `func (${receiver} ${modelDef.Model.name}) MarshalXML(enc *xml.Encoder, start xml.StartElement) error {\n`;
   if (modelDef.Model.xmlName) {
-    text += `${indent.get()}start.Name.Local = "${modelDef.Model.xmlName}"\n`;
+    text += `${indent.get()}start.Name.Local = ${helpers.formatGoStringLiteral(modelDef.Model.xmlName)}\n`;
   }
   // declare the type aliases for custom marshalling first
-  // as the containing type's alias type depends on them
+  // as the containing type's alias type depends on them.
+  // fields of the same model type share its alias.
   for (const field of modelDef.Model.fields) {
     if (fieldNeedsXMLNestedModelMarshalling(field)) {
       const fieldType = go.unwrapPtr(field.type);
-      text += `${indent.get()}type ${getXMLNestedModelAliasTypeName(field.type)} ${fieldType.name}\n`;
+      if (!names.scope.lookup(fieldType)) {
+        const nestedAlias = names.scope.declareFor(fieldType, naming.uncapitalize(fieldType.name));
+        text += `${indent.get()}type ${nestedAlias} ${fieldType.name}\n`;
+      }
     }
   }
-  text += generateAliasType(modelDef.Model, receiver, true, imports, indent);
+  text += generateAliasType(modelDef.Model, receiver, names, true, imports, indent);
   for (const field of modelDef.Model.fields) {
     const fieldType = go.unwrapPtr(field.type);
     if (fieldType.kind === "slice") {
       text += `${indent.get()}if ${receiver}.${field.name} != nil {\n`;
-      text += `${indent.push().get()}aux.${field.name} = &${receiver}.${field.name}\n`;
+      text += `${indent.push().get()}${names.aux}.${field.name} = &${receiver}.${field.name}\n`;
       text += `${indent.pop().get()}}\n`;
     } else if (go.isAdditionalProperties(field) || fieldType.kind === "map") {
-      text += `${indent.get()}aux.${field.name} = (additionalProperties)(${receiver}.${field.name})\n`;
+      text += `${indent.get()}${names.aux}.${field.name} = (additionalProperties)(${receiver}.${field.name})\n`;
     } else if (fieldType.kind === "encodedBytes") {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
+      const encoded = names.scope.child().declare(`encoded${field.name}`);
       text += `${indent.get()}if ${receiver}.${field.name} != nil {\n`;
       indent.push();
-      text += `${indent.get()}encoded${field.name} := runtime.EncodeByteArray(${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format)\n`;
-      text += `${indent.get()}aux.${field.name} = &encoded${field.name}\n`;
+      text += `${indent.get()}${encoded} := runtime.EncodeByteArray(${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format)\n`;
+      text += `${indent.get()}${names.aux}.${field.name} = &${encoded}\n`;
       indent.pop();
       text += `${indent.get()}}\n`;
     } else if (fieldNeedsXMLNestedModelMarshalling(field)) {
       text += `${indent.get()}${helpers.buildIfBlock(indent, {
         condition: `${receiver}.${field.name} != nil`,
-        body: (indent) => `${indent.get()}aux.${field.name} = (*${getXMLNestedModelAliasTypeName(field.type)})(${receiver}.${field.name})\n`,
+        body: (indent) =>
+          `${indent.get()}${names.aux}.${field.name} = (*${names.scope.lookup(fieldType)})(${receiver}.${field.name})\n`,
       })}\n`;
     }
   }
-  text += `${indent.get()}return enc.EncodeElement(aux, start)\n`;
+  text += `${indent.get()}return enc.EncodeElement(${names.aux}, start)\n`;
   text += "}\n\n";
   modelDef.SerDe.methods.push({ name: "MarshalXML", desc: desc, text: text });
 }
@@ -1347,26 +1281,30 @@ function generateXMLUnmarshaller(
 ): void {
   // non-polymorphic case, must be something with time.Time
   const receiver = modelDef.receiverName();
+  const names = newXMLAliasNames(modelDef, receiver, ["dec", "start"]);
   const desc = `UnmarshalXML implements the xml.Unmarshaller interface for type ${modelDef.Model.name}.`;
   let text = `func (${receiver} *${modelDef.Model.name}) UnmarshalXML(dec *xml.Decoder, start xml.StartElement) error {\n`;
-  text += generateAliasType(modelDef.Model, receiver, false, imports, indent);
-  text += `${indent.get()}if err := dec.DecodeElement(aux, &start); err != nil {\n`;
-  text += `${indent.push().get()}return err\n`;
+  text += generateAliasType(modelDef.Model, receiver, names, false, imports, indent);
+  // each err is scoped to its if statement
+  const err = names.scope.child().declare("err");
+  text += `${indent.get()}if ${err} := dec.DecodeElement(${names.aux}, &start); ${err} != nil {\n`;
+  text += `${indent.push().get()}return ${err}\n`;
   text += `${indent.pop().get()}}\n`;
   for (const field of modelDef.Model.fields) {
     const fieldType = go.unwrapPtr(field.type);
     if (fieldType.kind === "time") {
-      text += `${indent.get()}if aux.${field.name} != nil && !(*time.Time)(aux.${field.name}).IsZero() {\n`;
-      text += `${indent.push().get()}${receiver}.${field.name} = (*time.Time)(aux.${field.name})\n`;
+      text += `${indent.get()}if ${names.aux}.${field.name} != nil && !(*time.Time)(${names.aux}.${field.name}).IsZero() {\n`;
+      text += `${indent.push().get()}${receiver}.${field.name} = (*time.Time)(${names.aux}.${field.name})\n`;
       text += `${indent.pop().get()}}\n`;
     } else if (go.isAdditionalProperties(field) || fieldType.kind === "map") {
-      text += `${indent.get()}${receiver}.${field.name} = (map[string]*string)(aux.${field.name})\n`;
+      text += `${indent.get()}${receiver}.${field.name} = (map[string]*string)(${names.aux}.${field.name})\n`;
     } else if (fieldType.kind === "encodedBytes") {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      text += `${indent.get()}if aux.${field.name} != nil {\n`;
+      const blockErr = names.scope.child().child().declare("err");
+      text += `${indent.get()}if ${names.aux}.${field.name} != nil {\n`;
       indent.push();
-      text += `${indent.get()}if err := runtime.DecodeByteArray(*aux.${field.name}, &${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format); err != nil {\n`;
-      text += `${indent.push().get()}return err\n`;
+      text += `${indent.get()}if ${blockErr} := runtime.DecodeByteArray(*${names.aux}.${field.name}, &${receiver}.${field.name}, runtime.Base64${fieldType.encoding}Format); ${blockErr} != nil {\n`;
+      text += `${indent.push().get()}return ${blockErr}\n`;
       text += `${indent.pop().get()}}\n`;
       indent.pop();
       text += `${indent.get()}}\n`;
@@ -1382,41 +1320,44 @@ function generateXMLUnmarshaller(
  *
  * @param modelType the type for which to create the alias
  * @param receiver the name of the receiver for the type's serde method
+ * @param names the alias names declared by the serde method
  * @param forMarshal when true, indicates type is to be used in a marshaller (else an unmarshaller)
  * @returns the text for an initialized type alias
  */
 function generateAliasType(
   modelType: go.Model | go.PolymorphicModel,
   receiver: string,
+  names: XMLAliasNames,
   forMarshal: boolean,
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
-  let text = `${indent.get()}type alias ${modelType.name}\n`;
-  text += `${indent.get()}aux := &struct {\n`;
-  text += `${indent.push().get()}*alias\n`;
+  let text = `${indent.get()}type ${names.alias} ${modelType.name}\n`;
+  text += `${indent.get()}${names.aux} := &struct {\n`;
+  text += `${indent.push().get()}*${names.alias}\n`;
   for (const field of modelType.fields) {
     const fieldType = go.unwrapPtr(field.type);
     const sn = getXMLSerialization(field, modelType.pkg);
     if (fieldType.kind === "time") {
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-      text += `${indent.get()}${field.name} *datetime.${fieldType.format} \`xml:"${sn}"\`\n`;
+      text += `${indent.get()}${field.name} *datetime.${fieldType.format} ${helpers.formatXMLStructTag(sn)}\n`;
     } else if (go.isAdditionalProperties(field) || fieldType.kind === "map") {
-      text += `${indent.get()}${field.name} additionalProperties \`xml:"${sn}"\`\n`;
+      text += `${indent.get()}${field.name} additionalProperties ${helpers.formatXMLStructTag(sn)}\n`;
     } else if (fieldType.kind === "slice") {
-      text += `${indent.get()}${field.name} *${go.getTypeDeclaration(fieldType, modelType.pkg)} \`xml:"${sn}"\`\n`;
+      text += `${indent.get()}${field.name} *${go.getTypeDeclaration(fieldType, modelType.pkg)} ${helpers.formatXMLStructTag(sn)}\n`;
     } else if (fieldType.kind === "encodedBytes") {
-      text += `${indent.get()}${field.name} *string \`xml:"${sn}"\`\n`;
-    } else if (fieldNeedsXMLNestedModelMarshalling(field)) {
-      text += `${indent.get()}${field.name} *${getXMLNestedModelAliasTypeName(field.type)} \`xml:"${field.serializedName}"\`\n`;
+      text += `${indent.get()}${field.name} *string ${helpers.formatXMLStructTag(sn)}\n`;
+    } else if (forMarshal && fieldNeedsXMLNestedModelMarshalling(field)) {
+      // only the marshaller declares the nested alias. the unmarshaller decodes
+      // nested models through the embedded alias directly into the receiver.
+      text += `${indent.get()}${field.name} *${names.scope.lookup(fieldType)} ${helpers.formatXMLStructTag(field.serializedName)}\n`;
     }
-  }
-  text += `${indent.pop().get()}}{\n`;
+  }  text += `${indent.pop().get()}}{\n`;
   let rec = receiver;
   if (forMarshal) {
     rec = "&" + rec;
   }
-  text += `${indent.push().get()}alias: (*alias)(${rec}),\n`;
+  text += `${indent.push().get()}${names.alias}: (*${names.alias})(${rec}),\n`;
   if (forMarshal) {
     // emit code to initialize time fields
     for (const field of modelType.fields) {
@@ -1533,7 +1474,7 @@ class ModelDef {
       let tag = "";
       // only emit tags for XML; JSON uses custom marshallers/unmarshallers
       if (this.Format === "XML" && !go.isAdditionalProperties(field)) {
-        tag = ` \`xml:"${serialization}"\``;
+        tag = ` ${helpers.formatXMLStructTag(serialization)}`;
       }
       text += `${indent.get()}${field.name} ${typeName}${tag}\n`;
       first = false;
@@ -1592,7 +1533,9 @@ function getXMLSerialization(field: go.ModelField, pkg: go.PackageContent): stri
     if (field.xmlKind !== "unwrappedList") {
       // start with the serialized name of the element, preferring xml name if available
       const unwrappedPtrType = go.unwrapPtr(field.type.itemType);
-      const inner = field.type.xmlName ? field.type.xmlName : go.hasXMLName(unwrappedPtrType) ?? go.getTypeDeclaration(unwrappedPtrType, pkg);
+      const inner = field.type.xmlName
+        ? field.type.xmlName
+        : (go.hasXMLName(unwrappedPtrType) ?? go.getTypeDeclaration(unwrappedPtrType, pkg));
       serialization += `>${inner}`;
     }
   }
@@ -1600,7 +1543,11 @@ function getXMLSerialization(field: go.ModelField, pkg: go.PackageContent): stri
 }
 
 /** expanded version of helpers.formatLiteralValue than handles slices */
-function formatLiteralValue(type: go.Literal | go.Slice<go.Literal<go.Constant | go.Scalar | go.String>>, pkg: go.PackageContent, withCast: boolean): string {
+function formatLiteralValue(
+  type: go.Literal | go.Slice<go.Literal<go.Constant | go.Scalar | go.String>>,
+  pkg: go.PackageContent,
+  withCast: boolean,
+): string {
   switch (type.kind) {
     case "literal":
       return helpers.formatLiteralValue(type, withCast);

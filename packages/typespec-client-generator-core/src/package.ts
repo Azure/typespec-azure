@@ -1,9 +1,17 @@
 import {
+  getArmProviderNamespace,
+  isArmProviderNamespace,
+  resolveArmResources,
+} from "@azure-tools/typespec-azure-resource-manager";
+import {
   createDiagnosticCollector,
-  type Diagnostic,
   getNamespaceFullName,
   ignoreDiagnostics,
+  listServices,
+  type Diagnostic,
 } from "@typespec/compiler";
+import { unsafe_Realm } from "@typespec/compiler/experimental";
+import { getAllVersions } from "@typespec/versioning";
 
 import { prepareClientAndOperationCache } from "./cache.js";
 import { createSdkClientType } from "./clients.js";
@@ -15,6 +23,7 @@ import type {
   SdkNamespace,
   SdkNullableType,
   SdkPackage,
+  SdkResourceProviderMetadata,
   SdkServiceOperation,
   SdkType,
   SdkUnionType,
@@ -52,6 +61,8 @@ export async function createSdkPackage<TServiceOperation extends SdkServiceOpera
     }
   }
 
+  const resourceProviders = resolveResourceProvidersMetadata(context, apiVersionsMap);
+
   const sdkPackage: SdkPackage<TServiceOperation> = {
     clients: listClients(context).map((c) => diagnostics.pipe(createSdkClientType(context, c))),
     models: allReferencedTypes.filter((x): x is SdkModelType => x.kind === "model"),
@@ -72,6 +83,7 @@ export async function createSdkPackage<TServiceOperation extends SdkServiceOpera
             ? [...versions.values()][0].at(-1)
             : undefined,
       apiVersions: apiVersionsMap,
+      ...(resourceProviders ? { resourceProviders } : {}),
     },
   };
   organizeNamespaces(context, sdkPackage);
@@ -80,6 +92,89 @@ export async function createSdkPackage<TServiceOperation extends SdkServiceOpera
   sdkPackage.crossLanguageVersion = await computeCrossLanguageVersion(context);
 
   return diagnostics.wrap(sdkPackage);
+}
+
+function resolveResourceProvidersMetadata(
+  context: TCGCContext,
+  apiVersionsMap: Map<string, string>,
+): SdkResourceProviderMetadata[] | undefined {
+  if (!context.arm) {
+    return undefined;
+  }
+
+  // resolveArmResources requires unmutated service namespaces and their original Version objects.
+  const originalServices = new Map(
+    listServices(context.program)
+      .filter((s) => !unsafe_Realm.realmForType.has(s.type))
+      .map((s) => [getNamespaceFullName(s.type), s.type]),
+  );
+
+  const providers: SdkResourceProviderMetadata[] = [];
+  for (const serviceNs of context.getPackageVersions().keys()) {
+    const fullName = getNamespaceFullName(serviceNs);
+    const originalNs = originalServices.get(fullName);
+    if (!originalNs || !isArmProviderNamespace(context.program, originalNs)) {
+      continue;
+    }
+
+    const providerNamespace = getArmProviderNamespace(context.program, originalNs);
+    if (!providerNamespace) {
+      continue;
+    }
+
+    const apiVersion = apiVersionsMap.get(fullName);
+    const exactVersion =
+      apiVersion && apiVersion !== "all"
+        ? getAllVersions(context.program, originalNs)?.find((v) => v.value === apiVersion)
+        : undefined;
+    const resolved = exactVersion
+      ? resolveArmResources(context.program, {
+          serviceVersions: [{ namespace: originalNs, version: exactVersion }],
+        })
+      : resolveArmResources(context.program);
+
+    // Keep only resources owned by this provider (excludes external parents of extension resources).
+    const resourceTypes = [
+      ...new Set(
+        (resolved.resources ?? [])
+          .filter(
+            (r) => r.resourceType.provider === providerNamespace && r.resourceType.types.length > 0,
+          )
+          .map((r) => r.resourceType.types.join("/")),
+      ),
+    ].sort();
+
+    // Merge resource types when multiple services share the same provider namespace and API version.
+    const existing = providers.find(
+      (p) => p.providerNamespace === providerNamespace && p.apiVersion === apiVersion,
+    );
+    if (existing) {
+      existing.resourceTypes = [...new Set([...existing.resourceTypes, ...resourceTypes])].sort();
+    } else {
+      providers.push({
+        providerNamespace,
+        ...(apiVersion !== undefined ? { apiVersion } : {}),
+        resourceTypes,
+      });
+    }
+  }
+
+  // Sort deterministically by providerNamespace, then apiVersion (ordinal order).
+  return providers.length > 0
+    ? providers.sort(
+        (a, b) =>
+          (a.providerNamespace < b.providerNamespace
+            ? -1
+            : a.providerNamespace > b.providerNamespace
+              ? 1
+              : 0) ||
+          ((a.apiVersion ?? "") < (b.apiVersion ?? "")
+            ? -1
+            : (a.apiVersion ?? "") > (b.apiVersion ?? "")
+              ? 1
+              : 0),
+      )
+    : undefined;
 }
 
 function organizeNamespaces<TServiceOperation extends SdkServiceOperation>(

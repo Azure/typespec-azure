@@ -23,6 +23,8 @@ ignorePaths:
   - .vscode/**
   - .editorconfig
   - .github/CODEOWNERS
+  - .github/agents/agentic-workflows.md
+  - .github/skills/agentic-workflows/**
   - "*.lock.yml"
   # temp ignore typespec-ts while repo move is inflight
   - packages/typespec-ts/**
@@ -48,6 +50,7 @@ enableFiletypes:
   - tsp
   - typespec
 words:
+  - aeiou
   - allof
   - apim
   - apos
@@ -58,9 +61,11 @@ words:
   - byos
   - chartjs
   - clsx
+  - commitish
   - contosobenchmark
   - contosowidgetmanager
   - Chenjie
+  - Dmaven
   - DMSS
   - Donezo
   - dynatrace
@@ -68,6 +73,8 @@ words:
   - fhir
   - foos
   - français
+  - GOCACHE
+  - GOMODCACHE
   - healthdataaiservices
   - horiz
   - Howtos
@@ -120,7 +127,9 @@ words:
   - stac
   - strconv
   - stretchr
+  - subscriptionid
   - tcgc
+  - teavm
   - tsmv
   - userrp
   - vnet
@@ -149,6 +158,7 @@ words:
   - unmarshallers
   - unmarshalling
   - unmarshals
+  - unmutated
   - unpopulate
   - ervices
   - lient

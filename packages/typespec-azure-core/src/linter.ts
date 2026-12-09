@@ -6,6 +6,7 @@ import { casingRule } from "./rules/casing-style.js";
 import { compositionOverInheritanceRule } from "./rules/composition-over-inheritance.js";
 import { friendlyNameRule } from "./rules/friendly-name.js";
 import { knownEncodingRule } from "./rules/known-encoding.js";
+import { listOperationMissing200ResponseRule } from "./rules/list-operation-missing-200-response.js";
 import { longRunningOperationsRequirePollingOperation } from "./rules/lro-polling-operation.js";
 import { noBooleanRule } from "./rules/no-boolean.js";
 import { noCaseMismatchRule } from "./rules/no-case-mismatch.js";
@@ -16,6 +17,7 @@ import { noExplicitRoutesResourceOps } from "./rules/no-explicit-routes-resource
 import { noGenericNumericRule } from "./rules/no-generic-numeric.js";
 import { noHeaderExplodeRule } from "./rules/no-header-explode.js";
 import { noLegacyUsage } from "./rules/no-legacy-usage.js";
+import { noLocalizedDocLinksRule } from "./rules/no-localized-doc-links.js";
 import { noMultipleDiscriminatorRule } from "./rules/no-multiple-discriminator.js";
 import { noNullableRule } from "./rules/no-nullable.js";
 import { noOffsetDateTimeRule } from "./rules/no-offsetdatetime.js";
@@ -24,6 +26,7 @@ import { noOpenAPIRule } from "./rules/no-openapi.js";
 import { noPrivateUsage } from "./rules/no-private-usage.js";
 import { noQueryExplodeRule } from "./rules/no-query-explode.js";
 import { noRedundantSummaryRule } from "./rules/no-redundant-summary.js";
+import { noRequestBodyRule } from "./rules/no-request-body.js";
 import { noResponseBodyRule } from "./rules/no-response-body.js";
 import { noRouteParameterNameMismatchRule } from "./rules/no-route-parameter-name-mismatch.js";
 import { noRpcPathParamsRule } from "./rules/no-rpc-path-params.js";
@@ -41,6 +44,7 @@ import { requireVersionedRule } from "./rules/require-versioned.js";
 import { responseSchemaMultiStatusCodeRule } from "./rules/response-schema-multi-status-code.js";
 import { rpcOperationRequestBodyRule } from "./rules/rpc-operation-request-body.js";
 import { spreadDiscriminatedModelRule } from "./rules/spread-discriminated-model.js";
+import { useKnownEnumDefaultRule } from "./rules/use-known-enum-default.js";
 import { useStandardNames } from "./rules/use-standard-names.js";
 import { useStandardOperations } from "./rules/use-standard-operations.js";
 
@@ -51,6 +55,7 @@ const rules = [
   byosRule,
   casingRule,
   compositionOverInheritanceRule,
+  useKnownEnumDefaultRule,
   noBooleanRule,
   knownEncodingRule,
   longRunningOperationsRequirePollingOperation,
@@ -68,7 +73,9 @@ const rules = [
   noOpenAPIRule,
   noUnnamedTypesRule,
   noHeaderExplodeRule,
+  noLocalizedDocLinksRule,
   noRedundantSummaryRule,
+  noRequestBodyRule,
   preventFormatRule,
   noMultipleDiscriminatorRule,
   preventRestLibraryInterfaces,
@@ -89,6 +96,7 @@ const rules = [
   noQueryExplodeRule,
   noRouteParameterNameMismatchRule,
   noOpenapiClientExtensionsRule,
+  listOperationMissing200ResponseRule,
 ];
 
 export const $linter = defineLinter({

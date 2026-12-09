@@ -16,7 +16,8 @@ export type Result =
   | HeadAsBooleanResult
   | ModelResult
   | MonomorphicResult
-  | PolymorphicResult;
+  | PolymorphicResult
+  | SseResult;
 
 /** for endpoints that return a different schema based on the HTTP status code */
 export interface AnyResult {
@@ -162,8 +163,19 @@ export interface MonomorphicResult {
 export type MonomorphicResultType =
   Exclude<MonomorphicResultWireType, MonomorphicResultPtrType> | type.Ptr<MonomorphicResultPtrType>;
 
-/** the set of monomorphic result types wrapped in a Ptr */
-export type MonomorphicResultPtrType = type.Constant | type.Scalar | type.String | type.Time;
+/**
+ * the set of monomorphic result types wrapped in a Ptr.
+ * models are only monomorphic results when the response body is optional (e.g. a 200 with a model or a 204).
+ * external types are always monomorphic results
+ */
+export type MonomorphicResultPtrType =
+  | type.Constant
+  | type.ExternalType
+  | type.Model
+  | type.PolymorphicModel
+  | type.Scalar
+  | type.String
+  | type.Time;
 
 /** the set of monomorphic result wire types */
 export type MonomorphicResultWireType =
@@ -215,6 +227,20 @@ export interface ResponseEnvelope {
   method: client.MethodType;
 }
 
+/** used for methods that return server-side events */
+export interface SseResult {
+  kind: "sseResult";
+
+  /** the name of the field within the response envelope */
+  fieldName: string;
+
+  /** the result field type */
+  type: type.SSEReader;
+
+  /** any docs for the result */
+  docs: type.Docs;
+}
+
 /** indicates the wire format for response bodies */
 export type ResultFormat = "JSON" | "XML" | "Text";
 
@@ -226,6 +252,7 @@ export function isMonomorphicResultType(
     case "any":
     case "constant":
     case "encodedBytes":
+    case "externalType":
     case "map":
     case "rawJSON":
     case "scalar":
@@ -325,5 +352,14 @@ export class ResponseEnvelope implements ResponseEnvelope {
     this.headers = new Array<HeaderScalarResponse | HeaderMapResponse>();
     this.method = forMethod;
     this.name = name;
+  }
+}
+
+export class SseResult implements SseResult {
+  constructor(fieldName: string, type: type.SSEReader) {
+    this.kind = "sseResult";
+    this.fieldName = fieldName;
+    this.type = type;
+    this.docs = {};
   }
 }

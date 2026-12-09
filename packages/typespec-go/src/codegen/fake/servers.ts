@@ -8,7 +8,11 @@ import * as naming from "../../naming/naming.js";
 import { CodegenError } from "../core/errors.js";
 import * as helpers from "../core/helpers.js";
 import { ImportManager } from "../core/imports.js";
+import { getPathExpansionStyle } from "../core/path-expansion.js";
+import { isRawQueryExpansion } from "../core/query-expansion.js";
+import { Scope } from "../core/scope.js";
 import { generateServerInternal, RequiredHelpers } from "./internal.js";
+import { parseURITemplateParameter, valueParser } from "./uri-template.js";
 
 // contains the generated content for all servers and the required helpers
 export class ServerContent {
@@ -33,7 +37,90 @@ export class OperationGroupContent {
 }
 
 // used to track the helpers we need to emit. they're all false by default.
-const requiredHelpers = new RequiredHelpers();
+let requiredHelpers = new RequiredHelpers();
+
+/** package-level declarations in the fake package that dispatch methods can reference */
+const fakePackageNames = [
+  "result",
+  "nonRetriableError",
+  "tracker",
+  "getHeaderValue",
+  "getOptional",
+  "initServer",
+  "newTracker",
+  "parseOptional",
+  "parseRawURIQuery",
+  "parseURIArray",
+  "parseURIMap",
+  "parseURIQueryArray",
+  "parseURIQueryMap",
+  "parseURIQueryObject",
+  "parseWithCast",
+  "readRequestBody",
+  "splitHelper",
+  "splitURIPath",
+  "splitURIQuery",
+];
+
+/** the locals shared by the code emitted within a fake dispatch method */
+interface DispatchVars {
+  /** the scope of the block containing the request parsing code */
+  scope: Scope;
+  /** returns the error local, declaring it in scope on first use */
+  err: () => string;
+  /** the compiled path regex */
+  regex: string;
+  /** the path regex's matches */
+  matches: string;
+  /** the request's query values */
+  qp: string;
+  /** the unmarshalled request body */
+  body: string;
+  /** the responder returned by the fake */
+  respr: string;
+  /** the error responder returned by the fake */
+  errRespr: string;
+}
+
+/**
+ * creates the scope for a fake dispatch method's body
+ *
+ * @param pkg the fake package
+ * @param receiverName the dispatch method's receiver
+ * @returns the scope for the method's body
+ */
+function getDispatchScope(pkg: go.FakePackage, receiverName: string): Scope {
+  return Scope.forFunction(pkg.parent, [
+    receiverName,
+    "req",
+    go.getPackageName(pkg.parent),
+    ...fakePackageNames,
+    // the SSE encoders are declared in the fake package
+    ...pkg.parent.unions
+      .filter((goUnion) => goUnion.usage & go.UnionStructFlags.SseType)
+      .map((goUnion) => go.getSseEncoderName(goUnion)),
+  ]);
+}
+
+/**
+ * creates the dispatch vars for request parsing code emitted into scope
+ *
+ * @param scope the scope of the block containing the request parsing code
+ * @returns the dispatch vars
+ */
+function newDispatchVars(scope: Scope): DispatchVars {
+  let err: string | undefined;
+  return {
+    scope,
+    err: () => (err ??= scope.declare("err")),
+    regex: "regex",
+    matches: "matches",
+    qp: "qp",
+    body: "body",
+    respr: "respr",
+    errRespr: "errRespr",
+  };
+}
 
 export function getServerName(client: go.Client): string {
   // for the fake server, we use the suffix Server instead of Client
@@ -48,6 +135,7 @@ export function getServerName(client: go.Client): string {
  * @returns the contents to generate or an empty object
  */
 export function generateServers(pkg: go.FakePackage, target: go.CodeModelType): ServerContent {
+  requiredHelpers = new RequiredHelpers();
   const operations = new Array<OperationGroupContent>();
   for (const client of pkg.parent.clients) {
     if (client.clientAccessors.length === 0 && helpers.clientHasNoExportedMethods(client)) {
@@ -81,7 +169,10 @@ export function generateServers(pkg: go.FakePackage, target: go.CodeModelType): 
     // we might remove some clients from the list
     const finalSubClients = new Array<go.Client>();
     for (const clientAccessor of client.clientAccessors) {
-      if (helpers.clientHasNoExportedMethods(clientAccessor.returns)) {
+      if (
+        clientAccessor.returns.clientAccessors.length === 0 &&
+        helpers.clientHasNoExportedMethods(clientAccessor.returns)
+      ) {
         // client has no exported methods, skip it
         continue;
       }
@@ -97,6 +188,10 @@ export function generateServers(pkg: go.FakePackage, target: go.CodeModelType): 
         continue;
       }
 
+      // the named results yield to the method's params
+      const apiParams = getAPIParametersSig(pkg, method, imports);
+      const resultScope = Scope.forFunction(pkg.parent, apiParams.names);
+      const resp = resultScope.declare("resp");
       let serverResponse: string;
 
       switch (method.kind) {
@@ -106,14 +201,19 @@ export function generateServers(pkg: go.FakePackage, target: go.CodeModelType): 
           if (method.kind === "lroPageableMethod") {
             respType = `azfake.PagerResponder[${respType}]`;
           }
-          serverResponse = `resp azfake.PollerResponder[${respType}], errResp azfake.ErrorResponder`;
+          serverResponse = `${resp} azfake.PollerResponder[${respType}], ${resultScope.declare("errResp")} azfake.ErrorResponder`;
           break;
         case "method":
-          serverResponse = `resp azfake.Responder[${go.getTypeDeclaration(method.returns, pkg)}], errResp azfake.ErrorResponder`;
+          serverResponse = `${resp} azfake.Responder[${go.getTypeDeclaration(method.returns, pkg)}], ${resultScope.declare("errResp")} azfake.ErrorResponder`;
           break;
         case "pageableMethod":
-          serverResponse = `resp azfake.PagerResponder[${go.getTypeDeclaration(method.returns, pkg)}]`;
+          serverResponse = `${resp} azfake.PagerResponder[${go.getTypeDeclaration(method.returns, pkg)}]`;
           break;
+        case "sseMethod":
+          if (!method.returns.result || method.returns.result.kind !== "sseResult") {
+            throw new Error("todo");
+          }
+          serverResponse = `${resp} azfake.SSEResponder[${go.getTypeDeclaration(method.returns.result.type.eventType, pkg)}], ${resultScope.declare("errResp")} azfake.ErrorResponder`;
       }
 
       const operationName = method.name;
@@ -141,7 +241,7 @@ export function generateServers(pkg: go.FakePackage, target: go.CodeModelType): 
         }
         content += `${indent.get()}// HTTP status codes to indicate success: ${successCodes.join(", ")}\n`;
       }
-      content += `${indent.get()}${operationName} func(${getAPIParametersSig(pkg, method, imports)}) (${serverResponse})\n\n`;
+      content += `${indent.get()}${operationName} func(${apiParams.sig}) (${serverResponse})\n\n`;
       finalMethods.push(method);
       switch (method.kind) {
         case "lroMethod":
@@ -287,7 +387,7 @@ function generateServerTransportDo(
   content += `${indent.get()}rawMethod := req.Context().Value(runtime.CtxAPINameKey{})\n`;
   content += `${indent.get()}method, ok := rawMethod.(string)\n`;
   content += `${indent.get()}if !ok {\n`;
-  content += `${indent.push().get()}return nil, nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}\n`;
+  content += `${indent.push().get()}return nil, &nonRetriableError{errors.New("unable to dispatch request, missing value for CtxAPINameKey")}\n`;
   content += `${indent.pop().get()}}\n\n`;
 
   if (finalSubClients.length > 0 && finalMethods.length > 0) {
@@ -323,7 +423,10 @@ function generateServerTransportClientDispatch(
     const visited = new Set<go.Client>();
     const queue = new Array<go.Client>();
     for (const clientAccessor of client.clientAccessors) {
-      if (helpers.clientHasNoExportedMethods(clientAccessor.returns)) {
+      if (
+        clientAccessor.returns.clientAccessors.length === 0 &&
+        helpers.clientHasNoExportedMethods(clientAccessor.returns)
+      ) {
         continue;
       }
       if (!visited.has(clientAccessor.returns)) {
@@ -335,7 +438,10 @@ function generateServerTransportClientDispatch(
     while (queue.length > 0) {
       const current = queue.shift()!;
       for (const clientAccessor of current.clientAccessors) {
-        if (helpers.clientHasNoExportedMethods(clientAccessor.returns)) {
+        if (
+          clientAccessor.returns.clientAccessors.length === 0 &&
+          helpers.clientHasNoExportedMethods(clientAccessor.returns)
+        ) {
           continue;
         }
         if (!visited.has(clientAccessor.returns)) {
@@ -446,7 +552,6 @@ function generateServerTransportMethods(
   imports.addForPkg(pkg.parent);
   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/fake", "azfake");
   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/fake/server");
-  imports.add("slices");
 
   const receiverName = serverTransport[0].toLowerCase();
 
@@ -456,54 +561,61 @@ function generateServerTransportMethods(
     content += `${indent.get()}if ${receiverName}.srv.${method.name} == nil {\n`;
     content += `${indent.push().get()}return nil, &nonRetriableError{errors.New("fake for method ${method.name} not implemented")}\n`;
     content += `${indent.pop().get()}}\n`;
+    const scope = getDispatchScope(pkg, receiverName);
 
     switch (method.kind) {
       case "lroMethod":
       case "lroPageableMethod":
         // must check LRO before pager as you can have paged LROs
-        content += dispatchForLROBody(pkg, receiverName, method, imports, indent);
+        content += dispatchForLROBody(pkg, receiverName, method, imports, indent, scope);
         break;
       case "method": {
-        content += dispatchForOperationBody(pkg, receiverName, method, imports, indent);
-        content += `${indent.get()}respContent := server.GetResponseContent(respr)\n`;
+        imports.add("slices");
+        const vars = newDispatchVars(scope);
+        content += dispatchForOperationBody(pkg, receiverName, method, imports, indent, vars);
+        const respr = vars.respr;
+        const respContent = scope.declare("respContent");
+        const resp = scope.declare("resp");
+        const err = vars.err();
+        content += `${indent.get()}${respContent} := server.GetResponseContent(${respr})\n`;
         const formattedStatusCodes = helpers.formatStatusCodes(method.httpStatusCodes);
-        content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, respContent.HTTPStatus) {\n`;
-        content += `${indent.push().get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", respContent.HTTPStatus)}\n`;
+        content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, ${respContent}.HTTPStatus) {\n`;
+        content += `${indent.push().get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", ${respContent}.HTTPStatus)}\n`;
         content += `${indent.pop().get()}}\n`;
         if (!method.returns.result || method.returns.result.kind === "headAsBooleanResult") {
-          content += `${indent.get()}resp, err := server.NewResponse(respContent, req, nil)\n`;
+          content += `${indent.get()}${resp}, ${err} := server.NewResponse(${respContent}, req, nil)\n`;
         } else if (method.returns.result.kind === "anyResult") {
-          content += `${indent.get()}resp, err := server.MarshalResponseAs${method.returns.result.format}(respContent, server.GetResponse(respr).${getResultFieldName(method.returns.result)}, req)\n`;
+          content += `${indent.get()}${resp}, ${err} := server.MarshalResponseAs${method.returns.result.format}(${respContent}, server.GetResponse(${respr}).${getResultFieldName(method.returns.result)}, req)\n`;
         } else if (method.returns.result.kind === "binaryResult") {
-          content += `${indent.get()}resp, err := server.NewResponse(respContent, req, &server.ResponseOptions{\n`;
+          content += `${indent.get()}${resp}, ${err} := server.NewResponse(${respContent}, req, &server.ResponseOptions{\n`;
           indent.push();
-          content += `${indent.get()}Body: server.GetResponse(respr).${getResultFieldName(method.returns.result)},\n`;
+          content += `${indent.get()}Body: server.GetResponse(${respr}).${getResultFieldName(method.returns.result)},\n`;
           content += `${indent.get()}ContentType: req.Header.Get("Content-Type"),\n`;
           content += `${indent.pop().get()}})\n`;
         } else if (method.returns.result.kind === "monomorphicResult") {
           if (method.returns.result.type.kind === "encodedBytes") {
             const encoding = method.returns.result.type.encoding;
-            content += `${indent.get()}resp, err := server.MarshalResponseAsByteArray(respContent, server.GetResponse(respr).${getResultFieldName(method.returns.result)}, runtime.Base64${encoding}Format, req)\n`;
+            content += `${indent.get()}${resp}, ${err} := server.MarshalResponseAsByteArray(${respContent}, server.GetResponse(${respr}).${getResultFieldName(method.returns.result)}, runtime.Base64${encoding}Format, req)\n`;
           } else if (method.returns.result.type.kind === "rawJSON") {
             imports.add("bytes");
             imports.add("io");
-            content += `${indent.get()}resp, err := server.NewResponse(respContent, req, &server.ResponseOptions{\n`;
+            content += `${indent.get()}${resp}, ${err} := server.NewResponse(${respContent}, req, &server.ResponseOptions{\n`;
             indent.push();
-            content += `${indent.get()}Body: io.NopCloser(bytes.NewReader(server.GetResponse(respr).RawJSON)),\n`;
+            content += `${indent.get()}Body: io.NopCloser(bytes.NewReader(server.GetResponse(${respr}).RawJSON)),\n`;
             content += `${indent.get()}ContentType: "application/json",\n`;
             content += `${indent.pop().get()}})\n`;
           } else if (method.returns.result.format === "Text") {
             let contentToMarshal: string;
             const respField = getResultFieldName(method.returns.result);
-            const getResponseField = `server.GetResponse(respr).${respField}`;
+            const getResponseField = `server.GetResponse(${respr}).${respField}`;
             if (go.isPtr(method.returns.result.type, "scalar", "string")) {
               switch (method.returns.result.type.ptrType.kind) {
                 case "scalar": {
                   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
                   // create a local var that will hold the string-formatted scalar
-                  contentToMarshal = `formatted${respField}`;
+                  contentToMarshal = scope.declare(`formatted${respField}`);
                   content += `${indent.get()}var ${contentToMarshal} *string\n`;
-                  const localVar = naming.uncapitalize(respField);
+                  const localVar = scope.child().declare(naming.uncapitalize(respField));
                   // we want the wrapped type so formatValue will deref it
                   const monomorphicType = method.returns.result.type;
                   // if value := server.GetResponse(respr).Value; value != nil {...format as string...}
@@ -524,7 +636,7 @@ function generateServerTransportMethods(
                 `unsupported text return kind ${method.returns.result.type.kind} for method ${method.receiver.type.name}.${method.name}`,
               );
             }
-            content += `${indent.get()}resp, err := server.MarshalResponseAsText(respContent, ${contentToMarshal}, req)\n`;
+            content += `${indent.get()}${resp}, ${err} := server.MarshalResponseAsText(${respContent}, ${contentToMarshal}, req)\n`;
           } else {
             let respField = `.${getResultFieldName(method.returns.result)}`;
             if (
@@ -533,46 +645,53 @@ function generateServerTransportMethods(
             ) {
               respField = "";
             }
-            let responseField = `server.GetResponse(respr)${respField}`;
+            let responseField = `server.GetResponse(${respr})${respField}`;
             if (go.isPtr(method.returns.result.type, "time")) {
               imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
               responseField = `(*datetime.${method.returns.result.type.ptrType.format})(${responseField})`;
             }
-            content += `${indent.get()}resp, err := server.MarshalResponseAs${method.returns.result.format}(respContent, ${responseField}, req)\n`;
+            content += `${indent.get()}${resp}, ${err} := server.MarshalResponseAs${method.returns.result.format}(${respContent}, ${responseField}, req)\n`;
           }
         } else if (
           method.returns.result.kind === "modelResult" ||
           method.returns.result.kind === "polymorphicResult"
         ) {
           const respField = `.${getResultFieldName(method.returns.result)}`;
-          const responseField = `server.GetResponse(respr)${respField}`;
-          content += `${indent.get()}resp, err := server.MarshalResponseAs${method.returns.result.format}(respContent, ${responseField}, req)\n`;
+          const responseField = `server.GetResponse(${respr})${respField}`;
+          content += `${indent.get()}${resp}, ${err} := server.MarshalResponseAs${method.returns.result.format}(${respContent}, ${responseField}, req)\n`;
         }
 
-        content += `${indent.get()}if err != nil {\n`;
-        content += `${indent.push().get()}return nil, err\n`;
+        content += `${indent.get()}if ${err} != nil {\n`;
+        content += `${indent.push().get()}return nil, ${err}\n`;
         content += `${indent.pop().get()}}\n`;
 
         // propagate any header response values into the *http.Response
         for (const header of method.returns.headers) {
           if (header.kind === "headerMapResponse") {
-            content += `${indent.get()}for k, v := range server.GetResponse(respr).${header.fieldName} {\n`;
-            content += `${indent.push().get()}if v != nil {\n`;
-            content += `${indent.push().get()}resp.Header.Set("${header.headerName}"+k, *v)\n`;
+            const loopScope = scope.child();
+            const k = loopScope.declare("k");
+            const v = loopScope.declare("v");
+            content += `${indent.get()}for ${k}, ${v} := range server.GetResponse(${respr}).${header.fieldName} {\n`;
+            content += `${indent.push().get()}if ${v} != nil {\n`;
+            content += `${indent.push().get()}${resp}.Header.Set("${header.headerName}"+${k}, *${v})\n`;
             content += `${indent.pop().get()}}\n`;
             content += `${indent.pop().get()}}\n`;
           } else {
-            content += `${indent.get()}if val := server.GetResponse(respr).${header.fieldName}; val != nil {\n`;
-            content += `${indent.push().get()}resp.Header.Set("${helpers.canonicalizeHeaderName(header.headerName)}", ${helpers.formatValue("val", header.type, imports)})\n`;
+            const val = scope.child().declare("val");
+            content += `${indent.get()}if ${val} := server.GetResponse(${respr}).${header.fieldName}; ${val} != nil {\n`;
+            content += `${indent.push().get()}${resp}.Header.Set("${helpers.canonicalizeHeaderName(header.headerName)}", ${helpers.formatValue(val, header.type, imports)})\n`;
             content += `${indent.pop().get()}}\n`;
           }
         }
 
-        content += `${indent.get()}return resp, nil\n`;
+        content += `${indent.get()}return ${resp}, nil\n`;
         break;
       }
       case "pageableMethod":
-        content += dispatchForPagerBody(pkg, receiverName, method, imports, indent);
+        content += dispatchForPagerBody(pkg, receiverName, method, imports, indent, scope);
+        break;
+      case "sseMethod":
+        content += dispatchForSseBody(pkg, receiverName, method, imports, indent, scope);
         break;
       default:
         method satisfies never;
@@ -592,6 +711,7 @@ function generateServerTransportMethods(
  * @param method the method for which to emit dispatching logic
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals for the block containing the dispatching logic
  * @returns the text for dispatching logic
  */
 function dispatchForOperationBody(
@@ -600,7 +720,9 @@ function dispatchForOperationBody(
   method: go.MethodType,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: DispatchVars,
 ): string {
+  const scope = vars.scope;
   const methodParamGroups = helpers.getMethodParamGroups(method);
   const numPathParams = methodParamGroups.pathParams.filter(
     (each: go.PathParameter) =>
@@ -609,12 +731,15 @@ function dispatchForOperationBody(
   let content = "";
   if (numPathParams > 0) {
     imports.add("regexp");
-    content += `${indent.get()}const regexStr = \`${createPathParamsRegex(method, methodParamGroups.pathParams)}\`\n`;
-    content += `${indent.get()}regex := regexp.MustCompile(regexStr)\n`;
-    content += `${indent.get()}matches := regex.FindStringSubmatch(req.URL.EscapedPath())\n`;
+    const regexStr = scope.declare("regexStr");
+    vars.regex = scope.declare("regex");
+    vars.matches = scope.declare("matches");
+    content += `${indent.get()}const ${regexStr} = \`${createPathParamsRegex(method, methodParamGroups.pathParams)}\`\n`;
+    content += `${indent.get()}${vars.regex} := regexp.MustCompile(${regexStr})\n`;
+    content += `${indent.get()}${vars.matches} := ${vars.regex}.FindStringSubmatch(req.URL.EscapedPath())\n`;
     // the total number of matches is the number of capture groups
     // plus the full match. so we add + 1 to include the full match.
-    content += `${indent.get()}if len(matches) < ${numPathParams + 1} {\n`;
+    content += `${indent.get()}if len(${vars.matches}) < ${numPathParams + 1} {\n`;
     content += `${indent.push().get()}return nil, fmt.Errorf("failed to parse path %s", req.URL.Path)\n${indent.pop().get()}}\n`;
   }
 
@@ -623,10 +748,14 @@ function dispatchForOperationBody(
   );
   if (
     allQueryParams.find(
-      (each: go.QueryParameter) => each.location === "method" && !go.isLiteralParameter(each.style),
+      (each: go.QueryParameter) =>
+        each.location === "method" &&
+        !go.isLiteralParameter(each.style) &&
+        !isRawQueryExpansion(each),
     )
   ) {
-    content += `${indent.get()}qp := req.URL.Query()\n`;
+    vars.qp = scope.declare("qp");
+    content += `${indent.get()}${vars.qp} := req.URL.Query()\n`;
   }
 
   // note that these are mutually exclusive
@@ -641,33 +770,44 @@ function dispatchForOperationBody(
       case "XML":
         if (bodyParam && !go.isLiteralParameter(bodyParam.style)) {
           imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/fake", "azfake");
-          switch (bodyParam.type.kind) {
-            case "encodedBytes":
-              content += `${indent.get()}body, err := server.UnmarshalRequestAsByteArray(req, runtime.Base64${bodyParam.type.encoding}Format)\n`;
-              content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-              break;
-            case "interface":
-              requiredHelpers.readRequestBody = true;
-              content += `${indent.get()}raw, err := readRequestBody(req)\n`;
-              content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-              content += `${indent.get()}body, err := unmarshal${bodyParam.type.name}(raw)\n`;
-              content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-              break;
-            case "rawJSON":
-              imports.add("io");
-              content += `${indent.get()}body, err := io.ReadAll(req.Body)\n`;
-              content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-              content += `${indent.get()}req.Body.Close()\n`;
-              break;
-            default: {
-              const bodyParamType = go.unwrapPtr(bodyParam.type);
-              let bodyTypeName = go.getTypeDeclaration(bodyParamType, pkg);
-              if (bodyParamType.kind === "time") {
-                imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-                bodyTypeName = `datetime.${bodyParamType.format}`;
+          const errCheck = () =>
+            `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
+          if (
+            bodyParam.type.kind === "interface" ||
+            (bodyParam.bodyFormat === "JSON" &&
+              helpers.recursiveUnwrapMapSlice(bodyParam.type).kind === "interface")
+          ) {
+            requiredHelpers.readRequestBody = true;
+            const raw = scope.declare("raw");
+            content += `${indent.get()}${raw}, ${vars.err()} := readRequestBody(req)\n`;
+            content += errCheck();
+            vars.body = scope.declare("body");
+            content += `${indent.get()}${vars.body}, ${vars.err()} := ${helpers.getDiscriminatorUnmarshallerName(bodyParam.type)}(${raw})\n`;
+            content += errCheck();
+          } else {
+            vars.body = scope.declare("body");
+            switch (bodyParam.type.kind) {
+              case "encodedBytes":
+                content += `${indent.get()}${vars.body}, ${vars.err()} := server.UnmarshalRequestAsByteArray(req, runtime.Base64${bodyParam.type.encoding}Format)\n`;
+                content += errCheck();
+                break;
+              case "rawJSON":
+                imports.add("io");
+                content += `${indent.get()}${vars.body}, ${vars.err()} := io.ReadAll(req.Body)\n`;
+                content += errCheck();
+                content += `${indent.get()}req.Body.Close()\n`;
+                break;
+              default: {
+                const bodyParamType = go.unwrapPtr(bodyParam.type);
+                imports.addForType(bodyParamType);
+                let bodyTypeName = go.getTypeDeclaration(bodyParamType, pkg);
+                if (bodyParamType.kind === "time") {
+                  imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
+                  bodyTypeName = `datetime.${bodyParamType.format}`;
+                }
+                content += `${indent.get()}${vars.body}, ${vars.err()} := server.UnmarshalRequestAs${bodyParam.bodyFormat}[${bodyTypeName}](req)\n`;
+                content += errCheck();
               }
-              content += `${indent.get()}body, err := server.UnmarshalRequestAs${bodyParam.bodyFormat}[${bodyTypeName}](req)\n`;
-              content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
             }
           }
         }
@@ -675,7 +815,7 @@ function dispatchForOperationBody(
       case "Text":
         if (bodyParam && !go.isLiteralParameter(bodyParam.style)) {
           imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/fake", "azfake");
-          content += emitTextBodyUnmarshal(pkg, bodyParam, imports, indent);
+          content += emitTextBodyUnmarshal(pkg, bodyParam, imports, indent, vars);
         }
         break;
     }
@@ -684,49 +824,62 @@ function dispatchForOperationBody(
     imports.add("io");
     imports.add("mime");
     imports.add("mime/multipart");
-    content += `${indent.get()}_, params, err := mime.ParseMediaType(req.Header.Get("Content-Type"))\n`;
-    content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-    content += `${indent.get()}reader := multipart.NewReader(req.Body, params["boundary"])\n`;
+    const params = scope.declare("params");
+    const reader = scope.declare("reader");
+    content += `${indent.get()}_, ${params}, ${vars.err()} := mime.ParseMediaType(req.Header.Get("Content-Type"))\n`;
+    content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
+    content += `${indent.get()}${reader} := multipart.NewReader(req.Body, ${params}["boundary"])\n`;
     for (const param of multipartBodyParams) {
-      content += `${indent.get()}var ${param.name} ${go.getTypeDeclaration(param.type, pkg)}\n`;
+      content += `${indent.get()}var ${scope.declareFor(param, param.name)} ${go.getTypeDeclaration(param.type, pkg)}\n`;
     }
 
+    // the loop's locals yield to the part locals declared above
+    const loopScope = scope.child();
+    const part = loopScope.declare("part");
+    const partContent = loopScope.declare("content");
+    const fn = loopScope.declare("fn");
+    const err = vars.err();
     content += `${indent.get()}for {\n`;
     indent.push();
-    content += `${indent.get()}var part *multipart.Part\n`;
-    content += `${indent.get()}part, err = reader.NextPart()\n`;
-    content += `${indent.get()}if errors.Is(err, io.EOF) {\n${indent.push().get()}break\n`;
-    content += `${indent.pop().get()}} else if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
-    content += `${indent.get()}var content []byte\n`;
-    content += `${indent.get()}switch fn := part.FormName(); fn {\n`;
+    content += `${indent.get()}var ${part} *multipart.Part\n`;
+    content += `${indent.get()}${part}, ${err} = ${reader}.NextPart()\n`;
+    content += `${indent.get()}if errors.Is(${err}, io.EOF) {\n${indent.push().get()}break\n`;
+    content += `${indent.pop().get()}} else if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
+    content += `${indent.get()}var ${partContent} []byte\n`;
+    content += `${indent.get()}switch ${fn} := ${part}.FormName(); ${fn} {\n`;
 
     // specify boolTarget if parsing bools happens in place.
     // i.e. the result from the parsing doesn't require further conversion (e.g. casting)
-    // otherwise the parsed value is in a local var named parsed.
-    const parsePrimitiveType = function (typeName: go.ScalarType, boolTarget?: string): string {
-      let parseErr = "parseErr";
-      const parseResults = `parsed, ${parseErr}`;
+    // otherwise the parsed value is in the returned local.
+    const parsePrimitiveType = function (
+      caseScope: Scope,
+      typeName: go.ScalarType,
+      boolTarget?: string,
+    ): { text: string; parsed: string } {
+      const parsed = caseScope.declare("parsed");
+      let parseErr = caseScope.declare("parseErr");
+      const parseResults = `${parsed}, ${parseErr}`;
       let parsingCode: string;
       imports.add("strconv");
       switch (typeName) {
         case "bool":
           if (boolTarget) {
             // we reuse the err var declared earlier when calling reader.NextPart()
-            parsingCode = `${indent.get()}${boolTarget}, err = strconv.ParseBool(string(content))\n`;
-            parseErr = "err";
+            parsingCode = `${indent.get()}${boolTarget}, ${err} = strconv.ParseBool(string(${partContent}))\n`;
+            parseErr = err;
           } else {
-            parsingCode = `${indent.get()}${parseResults} := strconv.ParseBool(string(content))\n`;
+            parsingCode = `${indent.get()}${parseResults} := strconv.ParseBool(string(${partContent}))\n`;
           }
           break;
         case "float32":
         case "float64":
-          parsingCode = `${indent.get()}${parseResults} := strconv.ParseFloat(string(content), ${helpers.getBitSizeForNumber(typeName)})\n`;
+          parsingCode = `${indent.get()}${parseResults} := strconv.ParseFloat(string(${partContent}), ${helpers.getBitSizeForNumber(typeName)})\n`;
           break;
         case "int8":
         case "int16":
         case "int32":
         case "int64":
-          parsingCode = `${indent.get()}${parseResults} := strconv.ParseInt(string(content), 10, ${helpers.getBitSizeForNumber(typeName)})\n`;
+          parsingCode = `${indent.get()}${parseResults} := strconv.ParseInt(string(${partContent}), 10, ${helpers.getBitSizeForNumber(typeName)})\n`;
           break;
         default:
           throw new CodegenError(
@@ -735,7 +888,7 @@ function dispatchForOperationBody(
           );
       }
       parsingCode += `${indent.get()}if ${parseErr} != nil {\n${indent.push().get()}return nil, ${parseErr}\n${indent.pop().get()}}\n`;
-      return parsingCode;
+      return { text: parsingCode, parsed };
     };
 
     const isModelType = function (type: go.WireType): type is go.Model | go.PolymorphicModel {
@@ -748,18 +901,20 @@ function dispatchForOperationBody(
       type: go.WireType,
       destIsByValue: boolean,
     ): string {
-      let caseContent = `${indent.get()}case "${caseValue}":\n`;
+      // each case clause is its own block
+      const caseScope = loopScope.child();
+      let caseContent = `${indent.get()}case ${helpers.formatGoStringLiteral(caseValue)}:\n`;
       indent.push();
-      caseContent += `${indent.get()}content, err = io.ReadAll(part)\n`;
-      caseContent += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+      caseContent += `${indent.get()}${partContent}, ${err} = io.ReadAll(${part})\n`;
+      caseContent += `${indent.get()}if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
       let assignedValue: string | undefined;
       if (isModelType(helpers.recursiveUnwrapMapSlice(type))) {
         imports.add("encoding/json");
-        caseContent += `${indent.get()}if err = json.Unmarshal(content, &${paramVar}); err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+        caseContent += `${indent.get()}if ${err} = json.Unmarshal(${partContent}, &${paramVar}); ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
       } else if (type.kind === "readSeekCloser") {
         imports.add("bytes");
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-        assignedValue = "streaming.NopCloser(bytes.NewReader(content))";
+        assignedValue = `streaming.NopCloser(bytes.NewReader(${partContent}))`;
       } else if (type.kind === "constant") {
         let from: string;
         switch (type.type) {
@@ -767,12 +922,14 @@ function dispatchForOperationBody(
           case "float32":
           case "float64":
           case "int32":
-          case "int64":
-            caseContent += parsePrimitiveType(type.type);
-            from = "parsed";
+          case "int64": {
+            const parsed = parsePrimitiveType(caseScope, type.type);
+            caseContent += parsed.text;
+            from = parsed.parsed;
             break;
+          }
           case "string":
-            from = "content";
+            from = partContent;
             break;
         }
         assignedValue = `${go.getTypeDeclaration(type, pkg)}(${from})`;
@@ -781,17 +938,19 @@ function dispatchForOperationBody(
           case "bool":
             imports.add("strconv");
             // ParseBool happens in place, so no need to set assignedValue
-            caseContent += parsePrimitiveType(type.type, paramVar);
+            caseContent += parsePrimitiveType(caseScope, type.type, paramVar).text;
             break;
           case "float32":
           case "float64":
           case "int8":
           case "int16":
           case "int32":
-          case "int64":
-            caseContent += parsePrimitiveType(type.type);
-            assignedValue = `${type.type}(parsed)`;
+          case "int64": {
+            const parsed = parsePrimitiveType(caseScope, type.type);
+            caseContent += parsed.text;
+            assignedValue = `${type.type}(${parsed.parsed})`;
             break;
+          }
           default:
             throw new CodegenError(
               "InternalError",
@@ -799,13 +958,13 @@ function dispatchForOperationBody(
             );
         }
       } else if (type.kind === "string") {
-        assignedValue = "string(content)";
+        assignedValue = `string(${partContent})`;
       } else if (helpers.recursiveUnwrapMapSlice(type).kind === "multipartContent") {
         imports.add("bytes");
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-        const bodyContent = "streaming.NopCloser(bytes.NewReader(content))";
-        const contentType = 'part.Header.Get("Content-Type")';
-        const filename = "part.FileName()";
+        const bodyContent = `streaming.NopCloser(bytes.NewReader(${partContent}))`;
+        const contentType = `${part}.Header.Get("Content-Type")`;
+        const filename = `${part}.FileName()`;
         if (type.kind === "slice") {
           caseContent += `${indent.get()}${paramVar} = append(${paramVar}, streaming.MultipartContent{\n`;
           indent.push();
@@ -822,7 +981,7 @@ function dispatchForOperationBody(
         if (type.itemType.kind === "readSeekCloser") {
           imports.add("bytes");
           imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-          assignedValue = `append(${paramVar}, streaming.NopCloser(bytes.NewReader(content)))`;
+          assignedValue = `append(${paramVar}, streaming.NopCloser(bytes.NewReader(${partContent})))`;
         } else {
           throw new CodegenError(
             "InternalError",
@@ -831,8 +990,8 @@ function dispatchForOperationBody(
         }
       } else if (type.kind === "encodedBytes") {
         imports.add("encoding/base64");
-        caseContent += `${indent.get()}${paramVar}, err = base64.${type.encoding}Encoding.DecodeString(string(content))\n`;
-        caseContent += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+        caseContent += `${indent.get()}${paramVar}, ${err} = base64.${type.encoding}Encoding.DecodeString(string(${partContent}))\n`;
+        caseContent += `${indent.get()}if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
       } else {
         throw new CodegenError("InternalError", `unhandled multipart parameter kind ${type.kind}`);
       }
@@ -850,11 +1009,12 @@ function dispatchForOperationBody(
     };
 
     for (const param of multipartBodyParams) {
+      const paramVar = scope.lookup(param)!;
       if (isModelType(param.type)) {
         for (const field of param.type.fields) {
           content += emitCase(
             field.serializedName,
-            `${param.name}.${field.name}`,
+            `${paramVar}.${field.name}`,
             go.unwrapPtr(field.type),
             field.type.kind !== "ptr",
           );
@@ -864,8 +1024,8 @@ function dispatchForOperationBody(
         // as the pointer type, so dispatch on the unwrapped type and let
         // emitCase wrap the value in to.Ptr when the destination is by-ref.
         content += emitCase(
-          param.name,
-          param.name,
+          param.partName,
+          paramVar,
           go.unwrapPtr(param.type),
           !go.isPtr(param.type),
         );
@@ -873,25 +1033,27 @@ function dispatchForOperationBody(
     }
 
     content += `${indent.get()}default:\n`;
-    content += `${indent.push().get()}return nil, fmt.Errorf("unexpected part %s", fn)\n`;
+    content += `${indent.push().get()}return nil, fmt.Errorf("unexpected part %s", ${fn})\n`;
     content += `${indent.pop().get()}}\n`; // end switch
     content += `${indent.pop().get()}}\n`; // end for
   } else if (formBodyParams.length > 0) {
     for (const param of formBodyParams) {
-      content += `${indent.get()}var ${param.name} ${go.getTypeDeclaration(param.type, pkg)}\n`;
+      content += `${indent.get()}var ${scope.declareFor(param, param.name)} ${go.getTypeDeclaration(param.type, pkg)}\n`;
     }
-    content += `${indent.get()}if err := req.ParseForm(); err != nil {\n${indent.push().get()}return nil, &nonRetriableError{fmt.Errorf("failed parsing form data: %v", err)}\n${indent.pop().get()}}\n`;
-    content += `${indent.get()}for key := range req.Form {\n`;
-    content += `${indent.push().get()}switch key {\n`;
+    const parseErr = scope.child().declare("err");
+    content += `${indent.get()}if ${parseErr} := req.ParseForm(); ${parseErr} != nil {\n${indent.push().get()}return nil, &nonRetriableError{fmt.Errorf("failed parsing form data: %v", ${parseErr})}\n${indent.pop().get()}}\n`;
+    const key = scope.child().declare("key");
+    content += `${indent.get()}for ${key} := range req.Form {\n`;
+    content += `${indent.push().get()}switch ${key} {\n`;
     for (const param of formBodyParams) {
       content += `${indent.get()}case "${param.formDataName}":\n`;
       let assignedValue: string;
       switch (param.type.kind) {
         case "constant":
-          assignedValue = `${go.getTypeDeclaration(param.type, pkg)}(req.FormValue(key))`;
+          assignedValue = `${go.getTypeDeclaration(param.type, pkg)}(req.FormValue(${key}))`;
           break;
         case "string":
-          assignedValue = "req.FormValue(key)";
+          assignedValue = `req.FormValue(${key})`;
           break;
         default:
           throw new CodegenError(
@@ -899,42 +1061,49 @@ function dispatchForOperationBody(
             `unhandled form parameter kind ${param.type.kind}`,
           );
       }
-      content += `${indent.push().get()}${param.name} = ${assignedValue}\n`;
+      content += `${indent.push().get()}${scope.lookup(param)} = ${assignedValue}\n`;
       indent.pop();
     }
     content += `${indent.pop().get()}}\n`; // end switch
     content += `${indent.get()}}\n`; // end for
   } else if (partialBodyParams.length > 0) {
     // construct the partial body params type and unmarshal it
-    content += `${indent.get()}type partialBodyParams struct {\n`;
+    const partialBodyType = scope.declare("partialBodyParams");
+    content += `${indent.get()}type ${partialBodyType} struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
+      imports.addForType(partialBodyParam.type);
       content += `${indent.get()}${naming.capitalize(partialBodyParam.name)} ${go.getTypeDeclaration(partialBodyParam.type, pkg)} \`json:"${partialBodyParam.serializedName}"\`\n`;
     }
     content += `${indent.pop().get()}}\n`;
-    content += `${indent.get()}body, err := server.UnmarshalRequestAs${partialBodyParams[0].format}[partialBodyParams](req)\n`;
-    content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+    vars.body = scope.declare("body");
+    content += `${indent.get()}${vars.body}, ${vars.err()} := server.UnmarshalRequestAs${partialBodyParams[0].format}[${partialBodyType}](req)\n`;
+    content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
   }
 
-  const result = parseHeaderPathQueryParams(pkg, method, imports, indent);
+  const result = parseHeaderPathQueryParams(pkg, method, imports, indent, vars);
   content += result.content;
 
   // translate each partial body param to its field within the unmarshalled body
   for (const partialBodyParam of partialBodyParams) {
     result.params.set(
-      partialBodyParam.name,
-      `${helpers.deref(partialBodyParam.type)}body.${naming.capitalize(partialBodyParam.name)}`,
+      partialBodyParam,
+      `${helpers.deref(partialBodyParam.type)}${vars.body}.${naming.capitalize(partialBodyParam.name)}`,
     );
   }
 
-  const apiCall = `:= ${receiverName}.srv.${method.name}(${populateApiParams(pkg, method, result.params, imports)})`;
+  const apiCall = `:= ${receiverName}.srv.${method.name}(${populateApiParams(pkg, method, result.params, imports, vars)})`;
   if (method.kind === "pageableMethod") {
-    content += `resp ${apiCall}\n`;
+    vars.respr = scope.declare("resp");
+    content += `${vars.respr} ${apiCall}\n`;
     return content;
   }
-  content += `${indent.get()}respr, errRespr ${apiCall}\n`;
-  content += `${indent.get()}if respErr := server.GetError(errRespr, req); respErr != nil {\n`;
-  content += `${indent.push().get()}return nil, respErr\n${indent.pop().get()}}\n`;
+  vars.respr = scope.declare("respr");
+  vars.errRespr = scope.declare("errRespr");
+  const respErr = scope.child().declare("respErr");
+  content += `${indent.get()}${vars.respr}, ${vars.errRespr} ${apiCall}\n`;
+  content += `${indent.get()}if ${respErr} := server.GetError(${vars.errRespr}, req); ${respErr} != nil {\n`;
+  content += `${indent.push().get()}return nil, ${respErr}\n${indent.pop().get()}}\n`;
   return content;
 }
 
@@ -943,6 +1112,7 @@ function emitTextBodyUnmarshal(
   bodyParam: go.BodyParameter,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: DispatchVars,
 ): string {
   const bodyParamType = go.unwrapPtr(bodyParam.type);
 
@@ -952,57 +1122,78 @@ function emitTextBodyUnmarshal(
   const typeName = go.getTypeDeclaration(bodyParamType, pkg);
   const optional = !go.isRequiredParameter(bodyParam.style);
 
+  const body = (vars.body = vars.scope.declare("body"));
+  // when optional, the parsing happens within an if block
+  const parseScope = optional ? vars.scope.child() : vars.scope;
+  const bodyRaw = parseScope.declare("bodyRaw");
+  const err = optional ? parseScope.declare("err") : vars.err();
   let content = "";
   if (optional) {
     imports.addForType(bodyParam.type);
-    content += `${indent.get()}var body ${typeName}\n`;
+    content += `${indent.get()}var ${body} ${typeName}\n`;
     content += `${indent.get()}if req.Body != nil {\n`;
     indent.push();
   }
 
-  content += `${indent.get()}bodyRaw, err := server.UnmarshalRequestAsText(req)\n`;
-  content += `${indent.get()}${helpers.buildErrCheck(indent, "err", "nil")}\n`;
+  content += `${indent.get()}${bodyRaw}, ${err} := server.UnmarshalRequestAsText(req)\n`;
+  content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
 
   const assignOrDecl = optional ? "=" : ":=";
 
   switch (bodyParamType.kind) {
     case "string":
-      content += `${indent.get()}body ${assignOrDecl} bodyRaw\n`;
+      content += `${indent.get()}${body} ${assignOrDecl} ${bodyRaw}\n`;
       break;
     case "constant":
       imports.addForType(bodyParam.type);
       if (bodyParamType.type === "string") {
-        content += `${indent.get()}body ${assignOrDecl} ${typeName}(bodyRaw)\n`;
+        content += `${indent.get()}${body} ${assignOrDecl} ${typeName}(${bodyRaw})\n`;
       } else {
+        const bodyParsed = parseScope.declare("bodyParsed");
         content += helpers.emitScalarParsing(
           bodyParamType,
-          "bodyRaw",
-          "bodyParsed",
+          bodyRaw,
+          bodyParsed,
+          parseScope.reuse(err),
           imports,
           indent,
+          parseScope,
         );
-        content += `${indent.get()}${helpers.buildErrCheck(indent, "err", "nil")}\n`;
-        content += `${indent.get()}body ${assignOrDecl} ${typeName}(bodyParsed)\n`;
+        content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
+        content += `${indent.get()}${body} ${assignOrDecl} ${typeName}(${bodyParsed})\n`;
       }
       break;
-    case "scalar":
+    case "scalar": {
+      const bodyParsed = optional ? parseScope.declare("bodyParsed") : body;
       content += helpers.emitScalarParsing(
         bodyParamType,
-        "bodyRaw",
-        optional ? "bodyParsed" : "body",
+        bodyRaw,
+        bodyParsed,
+        parseScope.reuse(err),
+        imports,
+        indent,
+        parseScope,
+      );
+      content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
+      if (optional) {
+        content += `${indent.get()}${body} = ${bodyParsed}\n`;
+      }
+      break;
+    }
+    case "time": {
+      const bodyParsed = parseScope.declare("bodyParsed");
+      content += helpers.emitTimeParsing(
+        bodyRaw,
+        bodyParamType,
+        bodyParsed,
+        parseScope.reuse(err),
         imports,
         indent,
       );
-      content += `${indent.get()}${helpers.buildErrCheck(indent, "err", "nil")}\n`;
-      if (optional) {
-        content += `${indent.get()}body = bodyParsed\n`;
-      }
+      content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
+      content += `${indent.get()}${body} ${assignOrDecl} ${bodyParsed}\n`;
       break;
-    case "time":
-      content += helpers.emitTimeParsing("bodyRaw", bodyParamType, "bodyParsed", imports, indent);
-      content += `${indent.get()}${helpers.buildErrCheck(indent, "err", "nil")}\n`;
-      content += `${indent.get()}body ${assignOrDecl} bodyParsed\n`;
-      break;
+    }
     default:
       throw new CodegenError("InternalError", `unhandled text body type ${bodyParam.type.kind}`);
   }
@@ -1040,6 +1231,7 @@ function getMethodStatusCodes(method: go.MethodType): Array<number> {
  * @param method the LRO method for which to emit the dispatch logic
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param scope the scope of the dispatch method's body
  * @returns the text for the LRO dispatch logic
  */
 function dispatchForLROBody(
@@ -1048,33 +1240,39 @@ function dispatchForLROBody(
   method: go.LROMethod | go.LROPageableMethod,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
-  const localVarName = naming.uncapitalize(method.name);
+  const localVarName = scope.declare(naming.uncapitalize(method.name));
   const operationStateMachine = `${receiverName}.${naming.uncapitalize(method.name)}`;
   let content = `${indent.get()}${localVarName} := ${operationStateMachine}.get(req)\n`;
   content += `${indent.get()}if ${localVarName} == nil {\n`;
-  content += dispatchForOperationBody(pkg, receiverName, method, imports, indent);
+  // the request parsing code is within the if block
+  const vars = newDispatchVars(scope.child());
+  content += dispatchForOperationBody(pkg, receiverName, method, imports, indent, vars);
   indent.push();
-  content += `${indent.get()}${localVarName} = &respr\n`;
+  content += `${indent.get()}${localVarName} = &${vars.respr}\n`;
   content += `${indent.get()}${operationStateMachine}.add(req, ${localVarName})\n`;
   content += `${indent.pop().get()}}\n\n`;
 
-  content += `${indent.get()}resp, err := server.PollerResponderNext(${localVarName}, req)\n`;
-  content += `${indent.get()}if err != nil {\n`;
-  content += `${indent.push().get()}return nil, err\n`;
+  const resp = scope.declare("resp");
+  const err = scope.declare("err");
+  content += `${indent.get()}${resp}, ${err} := server.PollerResponderNext(${localVarName}, req)\n`;
+  content += `${indent.get()}if ${err} != nil {\n`;
+  content += `${indent.push().get()}return nil, ${err}\n`;
   content += `${indent.pop().get()}}\n\n`;
 
+  imports.add("slices");
   const formattedStatusCodes = helpers.formatStatusCodes(getMethodStatusCodes(method));
-  content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, resp.StatusCode) {\n`;
+  content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, ${resp}.StatusCode) {\n`;
   indent.push();
   content += `${indent.get()}${operationStateMachine}.remove(req)\n`;
-  content += `${indent.get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", resp.StatusCode)}\n`;
+  content += `${indent.get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", ${resp}.StatusCode)}\n`;
   content += `${indent.pop().get()}}\n`;
 
   content += `${indent.get()}if !server.PollerResponderMore(${localVarName}) {\n`;
   content += `${indent.push().get()}${operationStateMachine}.remove(req)\n`;
   content += `${indent.pop().get()}}\n\n`;
-  content += `${indent.get()}return resp, nil\n`;
+  content += `${indent.get()}return ${resp}, nil\n`;
   return content;
 }
 
@@ -1086,6 +1284,7 @@ function dispatchForLROBody(
  * @param method the pageable method for which to emit the dispatch logic
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param scope the scope of the dispatch method's body
  * @returns the text for the pageable dispatch logic
  */
 function dispatchForPagerBody(
@@ -1094,39 +1293,99 @@ function dispatchForPagerBody(
   method: go.PageableMethod,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
-  const localVarName = naming.uncapitalize(method.name);
+  const localVarName = scope.declare(naming.uncapitalize(method.name));
   const operationStateMachine = `${receiverName}.${naming.uncapitalize(method.name)}`;
   let content = `${indent.get()}${localVarName} := ${operationStateMachine}.get(req)\n`;
   content += `${indent.get()}if ${localVarName} == nil {\n`;
-  content += dispatchForOperationBody(pkg, receiverName, method, imports, indent);
+  // the request parsing code is within the if block
+  const vars = newDispatchVars(scope.child());
+  content += dispatchForOperationBody(pkg, receiverName, method, imports, indent, vars);
   indent.push();
-  content += `${indent.get()}${localVarName} = &resp\n`;
+  content += `${indent.get()}${localVarName} = &${vars.respr}\n`;
   content += `${indent.get()}${operationStateMachine}.add(req, ${localVarName})\n`;
   if (method.strategy?.kind === "nextLink") {
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
-    content += `${indent.get()}server.PagerResponderInjectNextLinks(${localVarName}, req, func(page *${go.getTypeDeclaration(method.returns, pkg)}, createLink func() string) {\n`;
-    content += `${indent.push().get()}page.${helpers.buildNextLinkPath(method.strategy)} = to.Ptr(createLink())\n`;
+    // the callback only references its own params
+    const callbackScope = vars.scope.child();
+    const page = callbackScope.declare("page");
+    const createLink = callbackScope.declare("createLink");
+    content += `${indent.get()}server.PagerResponderInjectNextLinks(${localVarName}, req, func(${page} *${go.getTypeDeclaration(method.returns, pkg)}, ${createLink} func() string) {\n`;
+    content += `${indent.push().get()}${page}.${helpers.buildNextLinkPath(method.strategy)} = to.Ptr(${createLink}())\n`;
     content += `${indent.pop().get()}})\n`;
   }
   indent.pop();
   content += `${indent.get()}}\n`; // end if
-  content += `${indent.get()}resp, err := server.PagerResponderNext(${localVarName}, req)\n`;
-  content += `${indent.get()}if err != nil {\n`;
-  content += `${indent.push().get()}return nil, err\n`;
+  const resp = scope.declare("resp");
+  const err = scope.declare("err");
+  content += `${indent.get()}${resp}, ${err} := server.PagerResponderNext(${localVarName}, req)\n`;
+  content += `${indent.get()}if ${err} != nil {\n`;
+  content += `${indent.push().get()}return nil, ${err}\n`;
   content += `${indent.pop().get()}}\n`;
 
+  imports.add("slices");
   const formattedStatusCodes = helpers.formatStatusCodes(method.httpStatusCodes);
-  content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, resp.StatusCode) {\n`;
+  content += `${indent.get()}if !slices.Contains([]int{${formattedStatusCodes}}, ${resp}.StatusCode) {\n`;
   indent.push();
   content += `${indent.get()}${operationStateMachine}.remove(req)\n`;
-  content += `${indent.get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", resp.StatusCode)}\n`;
+  content += `${indent.get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", ${resp}.StatusCode)}\n`;
   content += `${indent.pop().get()}}\n`;
 
   content += `${indent.get()}if !server.PagerResponderMore(${localVarName}) {\n`;
   content += `${indent.push().get()}${operationStateMachine}.remove(req)\n`;
   content += `${indent.pop().get()}}\n`;
-  content += `${indent.get()}return resp, nil\n`;
+  content += `${indent.get()}return ${resp}, nil\n`;
+  return content;
+}
+
+/**
+ * generates the dispatching logic that serializes an SSE responder as an event stream
+ *
+ * @param pkg contains the package contents
+ * @param receiverName the name of the receiver for the dispatch method
+ * @param method the SSE method for which to emit the dispatch logic
+ * @param imports the import manager currently in scope
+ * @param indent the indentation helper currently in scope
+ * @param scope the scope of the dispatch method's body
+ * @returns the text for the SSE dispatch logic
+ */
+function dispatchForSseBody(
+  pkg: go.FakePackage,
+  receiverName: string,
+  method: go.SseMethod,
+  imports: ImportManager,
+  indent: helpers.Indentation,
+  scope: Scope,
+): string {
+  const vars = newDispatchVars(scope);
+  let content = dispatchForOperationBody(pkg, receiverName, method, imports, indent, vars);
+  if (!method.returns.result || method.returns.result.kind !== "sseResult") {
+    throw new Error("missing result");
+  }
+
+  // when the method has a request body, dispatchForOperationBody
+  // already declared body for it so we use a distinct name
+  const paramGroups = helpers.getMethodParamGroups(method);
+  const hasRequestBody =
+    paramGroups.bodyParam !== undefined ||
+    paramGroups.formBodyParams.length > 0 ||
+    paramGroups.multipartBodyParams.length > 0 ||
+    paramGroups.partialBodyParams.length > 0;
+  const bodyVar = hasRequestBody
+    ? scope.declare("streamBody")
+    : scope.declare("body", "streamBody");
+  const resp = scope.declare("resp");
+  const err = vars.err();
+
+  content += `${indent.get()}${bodyVar}, ${err} := server.MarshalSSEResponder(&${vars.respr}, ${go.getSseEncoderName(method.returns.result.type.eventType)})\n`;
+  content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
+  content += `${indent.get()}${resp}, ${err} := server.NewResponse(server.ResponseContent{HTTPStatus: ${helpers.formatStatusCode(method.httpStatusCodes[0])}}, req, &server.ResponseOptions{\n`;
+  content += `${indent.push().get()}Body: ${bodyVar},\n`;
+  content += `${indent.get()}ContentType: "text/event-stream",\n`;
+  content += `${indent.pop().get()}})\n`;
+  content += `${indent.get()}${helpers.buildErrCheck(indent, err, "nil")}\n`;
+  content += `${indent.get()}return ${resp}, nil\n`;
   return content;
 }
 
@@ -1139,7 +1398,7 @@ function createPathParamsRegex(method: go.MethodType, pathParams: Array<go.PathP
   // "/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}"
   // each path param will replaced with a regex capture.
   // note that some path params are optional.
-  let urlPath = method.httpPath;
+  let urlPath = method.httpPath.split("?")[0];
   // escape any characters in the path that could be interpreted as regex tokens
   // per RFC3986, these are the pchars that also double as regex tokens
   // . $ * + ()
@@ -1153,14 +1412,27 @@ function createPathParamsRegex(method: go.MethodType, pathParams: Array<go.PathP
     // inserted unescaped and can span multiple path segments, so their
     // captures must also admit '/'.
     // NOTE: Use "$$" because "$&" and "$'" are special replacement patterns.
-    const pathDelimiter = param.isEncoded ? "" : "/";
+    const pathDelimiter = !param.isEncoded || param.pathStyle === "path" ? "/" : "";
     let replaceWith = `(?P<${sanitizeRegexpCaptureGroupName(param.pathSegment)}>[a-zA-Z0-9._~%!$$&'()*+,;=:@${pathDelimiter}-]+)`;
+    if (param.pathStyle === "path") {
+      replaceWith = `(?P<${sanitizeRegexpCaptureGroupName(param.pathSegment)}>/${param.isEncoded && (param.kind === "pathScalarParam" || !param.explode) ? "[^/]*" : ".*?"})`;
+    } else if (param.pathStyle !== "simple") {
+      const { prefix } = getPathExpansionStyle(param);
+      const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const suffix = `[a-zA-Z0-9._~%!$$&'()*+,;=:@${pathDelimiter}-]*`;
+      let expansion = escapedPrefix + suffix;
+      if (param.pathStyle === "matrix" && prefix !== ";") {
+        const entry = `${escapedPrefix}(?:=${suffix.replace(";", "")})?`;
+        expansion = param.kind === "pathCollectionParam" && param.explode ? `(?:${entry})+` : entry;
+      }
+      replaceWith = `(?P<${sanitizeRegexpCaptureGroupName(param.pathSegment)}>${expansion})`;
+    }
     if (param.style === "optional" || param.style === "flag") {
       replaceWith += "?";
     }
     urlPath = urlPath.replace(toReplace, replaceWith);
   }
-  return urlPath;
+  return urlPath + (pathParams.some((param) => param.pathStyle === "path") ? "$" : "");
 }
 
 interface parseResult {
@@ -1169,7 +1441,7 @@ interface parseResult {
 
   // maps a param name to the var containing the "final" value.
   // only params that required parsing/casting will have an entry.
-  params: Map<string, string>;
+  params: Map<go.MethodParameter, string>;
 }
 
 /**
@@ -1179,6 +1451,7 @@ interface parseResult {
  * @param method the method for which to emit parameter parsing logic
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals for the block containing the parsing code
  * @returns the parsing code and the params that contain the parsed values
  */
 function parseHeaderPathQueryParams(
@@ -1186,13 +1459,26 @@ function parseHeaderPathQueryParams(
   method: go.MethodType,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: DispatchVars,
 ): parseResult {
   let content = "";
-  const paramValues = new Map<string, string>();
+  const scope = vars.scope;
+  const paramValues = new Map<go.MethodParameter, string>();
+
+  // the param group locals are passed to the fake so they take priority over the other locals
+  for (const param of method.parameters) {
+    if (param.group && !scope.lookup(param.group)) {
+      scope.declareFor(param.group, naming.uncapitalize(param.group.name));
+    }
+  }
+
+  const allocateLocalName = function (candidate: string): string {
+    return scope.declare(candidate);
+  };
 
   const createLocalVariableName = function (param: go.MethodParameter, suffix: string): string {
-    const paramName = `${naming.uncapitalize(param.name)}${suffix}`;
-    paramValues.set(param.name, paramName);
+    const paramName = allocateLocalName(`${naming.uncapitalize(param.name)}${suffix}`);
+    paramValues.set(param, paramName);
     return paramName;
   };
 
@@ -1217,6 +1503,43 @@ function parseHeaderPathQueryParams(
   // track the param groups that need to be instantiated/populated.
   // we track the params separately as it might be a subset of ParameterGroup.params
   const paramGroups = new Map<go.ParameterGroup, Array<go.MethodParameter>>();
+  const queryExpansions = new Map<go.QueryExpansion, string>();
+  const rawQuery = method.parameters.some(
+    (param) =>
+      param.location === "method" &&
+      !go.isLiteralParameter(param.style) &&
+      go.isQueryParameter(param) &&
+      isRawQueryExpansion(param),
+  );
+  const rawQueryVariable = rawQuery ? allocateLocalName("rawQP") : "";
+  if (rawQuery) {
+    requiredHelpers.parseRawURIQuery = true;
+    content += `${indent.get()}${rawQueryVariable}, ${vars.err()} := parseRawURIQuery(req.URL.RawQuery)\n`;
+    content += `${indent.get()}if ${vars.err()} != nil { return nil, ${vars.err()} }\n`;
+  }
+  for (const param of method.parameters) {
+    if (
+      go.isQueryParameter(param) &&
+      param.location === "method" &&
+      !go.isLiteralParameter(param.style) &&
+      param.queryExpansion &&
+      !param.queryExpansion.explode &&
+      !queryExpansions.has(param.queryExpansion)
+    ) {
+      requiredHelpers.parseURIQueryObject = true;
+      const name = allocateLocalName(`queryExpansion${queryExpansions.size}`);
+      queryExpansions.set(param.queryExpansion, name);
+      const keys = method.parameters
+        .filter(
+          (member) => go.isQueryParameter(member) && member.queryExpansion === param.queryExpansion,
+        )
+        .map((member) =>
+          go.isQueryParameter(member) ? JSON.stringify(member.queryParameter) : "",
+        );
+      content += `${indent.get()}${name}, ${vars.err()} := parseURIQueryObject(${rawQueryVariable}.Get(${JSON.stringify(param.queryExpansion.queryParameter)}), []string{${keys.join(", ")}})\n`;
+      content += `${indent.get()}if ${vars.err()} != nil { return nil, ${vars.err()} }\n`;
+    }
+  }
 
   for (const param of consolidateHostParams(method.parameters)) {
     if (param.location === "client" || go.isLiteralParameter(param.style)) {
@@ -1254,7 +1577,52 @@ function parseHeaderPathQueryParams(
     // since path/query params need to be unescaped, the value
     // of paramValue will be updated with the var name that
     // contains the unescaped value.
-    let paramValue = getRawParamValue(param);
+    let paramValue = getRawParamValue(param, vars);
+    let querySource = vars.qp;
+    if (go.isQueryParameter(param) && isRawQueryExpansion(param)) {
+      querySource = rawQueryVariable;
+      paramValue = `${rawQueryVariable}.Get(${JSON.stringify(param.queryParameter)})`;
+    }
+    if (go.isQueryParameter(param) && param.queryExpansion && !param.queryExpansion.explode) {
+      const source = queryExpansions.get(param.queryExpansion);
+      if (!source) {
+        throw new CodegenError("InternalError", "missing URI query-object expansion");
+      }
+      querySource = source;
+      paramValue = `${querySource}.Get(${JSON.stringify(param.queryParameter)})`;
+    }
+    if (
+      param.kind === "pathCollectionParam" ||
+      param.kind === "pathMapParam" ||
+      (param.kind === "pathScalarParam" &&
+        (param.pathStyle === "matrix" ||
+          (param.pathStyle !== "simple" && param.style === "optional"))) ||
+      param.kind === "queryMapParam" ||
+      (param.kind === "queryCollectionParam" &&
+        (param.collectionFormat === "csv" ||
+          (param.collectionFormat === "multi" && param.type.itemType.kind !== "string"))) ||
+      (go.isQueryParameter(param) && param.queryExpansion)
+    ) {
+      content += parseURITemplateParameter(
+        param,
+        paramValue,
+        createLocalVariableName(param, "Param"),
+        querySource,
+        method,
+        pkg,
+        imports,
+        indent,
+        requiredHelpers,
+        scope,
+        vars.err,
+      );
+      continue;
+    }
+
+    if (param.kind === "sseLastEventIDParam") {
+      paramValues.set(param, paramValue);
+      continue;
+    }
 
     // optional params are pointer-wrapped; dispatch on the unwrapped type.
     const paramType = go.unwrapPtr(param.type);
@@ -1263,6 +1631,11 @@ function parseHeaderPathQueryParams(
     // non-encoded path params are already in their final form (the client
     // skips url.PathEscape for them), so they're passed through verbatim.
     if (go.isPathParameter(param)) {
+      const { prefix } = getPathExpansionStyle(param);
+      if (prefix) {
+        imports.add("strings");
+        paramValue = `strings.TrimPrefix(${paramValue}, ${JSON.stringify(prefix)})`;
+      }
       let paramVar = createLocalVariableName(param, "Unescaped");
       if (go.isRequiredParameter(param.style) && go.isConstant(param.type, "string")) {
         // for string-based enums, we perform the conversion as part of unescaping
@@ -1270,11 +1643,11 @@ function parseHeaderPathQueryParams(
         if (param.isEncoded) {
           imports.add("net/url");
           requiredHelpers.parseWithCast = true;
-          content += `${indent.get()}${paramVar}, err := parseWithCast(${paramValue}, func (v string) (${go.getTypeDeclaration(param.type, pkg)}, error) {\n`;
+          content += `${indent.get()}${paramVar}, ${vars.err()} := parseWithCast(${paramValue}, func (v string) (${go.getTypeDeclaration(param.type, pkg)}, error) {\n`;
           content += `${indent.push().get()}p, unescapeErr := url.PathUnescape(v)\n`;
           content += `${indent.get()}if unescapeErr != nil {\n${indent.push().get()}return "", unescapeErr\n${indent.pop().get()}}\n`;
           content += `${indent.get()}return ${go.getTypeDeclaration(param.type, pkg)}(p), nil\n${indent.pop().get()}})\n`;
-          content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+          content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
         } else {
           content += `${indent.get()}${paramVar} := ${go.getTypeDeclaration(param.type, pkg)}(${paramValue})\n`;
         }
@@ -1291,8 +1664,8 @@ function parseHeaderPathQueryParams(
         }
         if (param.isEncoded) {
           imports.add("net/url");
-          content += `${indent.get()}${paramVar}, err := url.PathUnescape(${paramValue})\n`;
-          content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+          content += `${indent.get()}${paramVar}, ${vars.err()} := url.PathUnescape(${paramValue})\n`;
+          content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
           paramValue = paramVar;
         } else if (isStringParam) {
           content += `${indent.get()}${paramVar} := ${paramValue}\n`;
@@ -1304,11 +1677,7 @@ function parseHeaderPathQueryParams(
     }
 
     // parse params as required
-    if (
-      param.kind === "headerCollectionParam" ||
-      param.kind === "pathCollectionParam" ||
-      param.kind === "queryCollectionParam"
-    ) {
+    if (param.kind === "headerCollectionParam" || param.kind === "queryCollectionParam") {
       const elementType = go.unwrapPtr(param.type.itemType);
       // any element type other than string will require some form of conversion/parsing
       if (elementType.kind !== "string") {
@@ -1364,7 +1733,7 @@ function parseHeaderPathQueryParams(
         } else if (elementFormat === "Std" || elementFormat === "URL") {
           imports.add("encoding/base64");
           fromVar = `parsed${naming.capitalize(elementFormat)}`;
-          content += `${indent.get()}${fromVar}, parseErr := base64.${elementFormat}Encoding.DecodeString(${paramValue}[i])\n`;
+          content += `${indent.get()}${fromVar}, parseErr := base64.${helpers.formatBytesEncoding(elementFormat)}Encoding.DecodeString(${paramValue}[i])\n`;
           content += `${indent.get()}if parseErr != nil {\n${indent.push().get()}return nil, parseErr\n${indent.pop().get()}}\n`;
         } else if (
           elementFormat === "RFC1123" ||
@@ -1407,12 +1776,12 @@ function parseHeaderPathQueryParams(
         requiredHelpers.parseOptional = true;
         from = `parseOptional(${paramValue}, strconv.ParseBool)`;
       }
-      content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${from}\n`;
-      content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+      content += `${indent.get()}${createLocalVariableName(param, "Param")}, ${vars.err()} := ${from}\n`;
+      content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
     } else if (paramType.kind === "encodedBytes") {
       imports.add("encoding/base64");
-      content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := base64.${paramType.encoding}Encoding.DecodeString(${paramValue})\n`;
-      content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+      content += `${indent.get()}${createLocalVariableName(param, "Param")}, ${vars.err()} := base64.${helpers.formatBytesEncoding(paramType.encoding)}Encoding.DecodeString(${paramValue})\n`;
+      content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
     } else if (paramType.kind === "time") {
       const formatMap: Record<string, string> = {
         PlainDate: helpers.plainDateFormat,
@@ -1429,8 +1798,8 @@ function parseHeaderPathQueryParams(
           requiredHelpers.parseOptional = true;
           from = `parseOptional(${paramValue}, func(v string) (time.Time, error) { return time.Parse(${format}, v) })`;
         }
-        content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${from}\n`;
-        content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+        content += `${indent.get()}${createLocalVariableName(param, "Param")}, ${vars.err()} := ${from}\n`;
+        content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
       } else {
         imports.add("strconv");
         let parser: string;
@@ -1441,39 +1810,38 @@ function parseHeaderPathQueryParams(
           requiredHelpers.parseWithCast = true;
           parser = "parseWithCast";
         }
-        content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${parser}(${paramValue}, func (v string) (time.Time, error) {\n`;
+        content += `${indent.get()}${createLocalVariableName(param, "Param")}, ${vars.err()} := ${parser}(${paramValue}, func (v string) (time.Time, error) {\n`;
         content += `${indent.push().get()}p, parseErr := strconv.ParseInt(v, 10, 64)\n`;
         content += `${indent.get()}if parseErr != nil {\n${indent.push().get()}return time.Time{}, parseErr\n${indent.pop().get()}}\n`;
         // Unix times are absolute epoch seconds; no .UTC() needed (time.Unix's Local zone is irrelevant).
         content += `${indent.get()}return time.Unix(p, 0), nil\n${indent.pop().get()}})\n`;
-        content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+        content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
       }
-    } else if (go.isScalar(paramType, "float32", "float64", "int32", "int64")) {
-      let parser: string;
-      if (!go.isRequiredParameter(param.style)) {
+    } else if (
+      go.isScalar(
+        paramType,
+        "float32",
+        "float64",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+        "byte",
+        "rune",
+      ) ||
+      (paramType.kind === "constant" && paramType.type !== "string")
+    ) {
+      const parse = valueParser(paramType, pkg, imports);
+      const optional = !go.isRequiredParameter(param.style);
+      if (optional) {
         requiredHelpers.parseOptional = true;
-        parser = "parseOptional";
-      } else {
-        requiredHelpers.parseWithCast = true;
-        parser = "parseWithCast";
       }
-      if (
-        paramType.type === "float32" ||
-        paramType.type === "int32" ||
-        !go.isRequiredParameter(param.style)
-      ) {
-        content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${parser}(${paramValue}, func(v string) (${paramType.type}, error) {\n`;
-        content += `${indent.push().get()}p, parseErr := ${emitNumericConversion("v", paramType.type)}\n`;
-        content += `${indent.get()}if parseErr != nil {\n${indent.push().get()}return 0, parseErr\n${indent.pop().get()}}\n`;
-        let result = "p";
-        if (paramType.type === "float32" || paramType.type === "int32") {
-          result = `${paramType.type}(${result})`;
-        }
-        content += `${indent.get()}return ${result}, nil\n${indent.pop().get()}})\n`;
-      } else {
-        content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${emitNumericConversion(paramValue, paramType.type)}\n`;
-      }
-      content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
+      content += `${indent.get()}${createLocalVariableName(param, "Param")}, ${vars.err()} := ${optional ? `parseOptional(${paramValue}, ${parse})` : `(${parse})(${paramValue})`}\n`;
+      content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
     } else if (param.kind === "headerMapParam") {
       imports.add("strings");
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
@@ -1486,32 +1854,6 @@ function parseHeaderPathQueryParams(
       content += `${indent.push().get()}if ${localVar} == nil {\n${indent.push().get()}${localVar} = map[string]*string{}\n${indent.pop().get()}}\n`;
       content += `${indent.get()}${localVar}[hh[len("${headerPrefix}"):]] = to.Ptr(getHeaderValue(req.Header, hh))\n`;
       content += `${indent.pop().get()}}\n${indent.pop().get()}}\n`;
-    } else if (go.isConstant(paramType, "bool", "float32", "float64", "int32", "int64")) {
-      let parseHelper: string;
-      if (!go.isRequiredParameter(param.style)) {
-        requiredHelpers.parseOptional = true;
-        parseHelper = "parseOptional";
-      } else {
-        requiredHelpers.parseWithCast = true;
-        parseHelper = "parseWithCast";
-      }
-      let parse: string;
-      let zeroValue: string;
-      if (paramType.type === "bool") {
-        imports.add("strconv");
-        parse = "strconv.ParseBool(v)";
-        zeroValue = "false";
-      } else {
-        // emitNumericConversion adds the necessary import of strconv
-        parse = emitNumericConversion("v", paramType.type);
-        zeroValue = "0";
-      }
-      const toConstType = go.getTypeDeclaration(paramType, pkg);
-      content += `${indent.get()}${createLocalVariableName(param, "Param")}, err := ${parseHelper}(${paramValue}, func(v string) (${toConstType}, error) {\n`;
-      content += `${indent.push().get()}p, parseErr := ${parse}\n`;
-      content += `${indent.get()}if parseErr != nil {\n${indent.push().get()}return ${zeroValue}, parseErr\n${indent.pop().get()}}\n`;
-      content += `${indent.get()}return ${toConstType}(p), nil\n${indent.pop().get()}})\n`;
-      content += `${indent.get()}if err != nil {\n${indent.push().get()}return nil, err\n${indent.pop().get()}}\n`;
     } else if (!go.isRequiredParameter(param.style)) {
       // we check this last as it's a superset of the previous conditions
       requiredHelpers.getOptional = true;
@@ -1526,25 +1868,33 @@ function parseHeaderPathQueryParams(
   // create the param groups and populate their values
   for (const paramGroup of paramGroups.keys()) {
     if (paramGroup.required) {
-      content += `${indent.get()}${naming.uncapitalize(paramGroup.name)} := ${go.getTypeDeclaration(paramGroup, pkg)}{\n`;
+      content += `${indent.get()}${scope.lookup(paramGroup)} := ${go.getTypeDeclaration(paramGroup, pkg)}{\n`;
       const params = paramGroups.get(paramGroup);
       if (params) {
         indent.push();
         for (const param of params) {
-          content += `${indent.get()}${naming.capitalize(param.name)}: ${getFinalParamValue(pkg, param, paramValues)},\n`;
+          content += `${indent.get()}${naming.capitalize(param.name)}: ${getFinalParamValue(pkg, param, paramValues, vars)},\n`;
         }
         indent.pop();
       }
       content += `${indent.get()}}\n`;
     } else {
-      content += `${indent.get()}var ${naming.uncapitalize(paramGroup.name)} ${go.getTypeDeclaration(paramGroup, pkg)}\n`;
+      content += `${indent.get()}var ${scope.lookup(paramGroup)} ${go.getTypeDeclaration(paramGroup, pkg)}\n`;
       const params = paramGroups.get(paramGroup);
       const paramNilCheck = new Array<string>();
       if (params) {
         for (const param of params) {
           // check array before body in case the body is just an array
           if (param.type.kind === "slice") {
-            paramNilCheck.push(`len(${getFinalParamValue(pkg, param, paramValues)}) > 0`);
+            paramNilCheck.push(
+              go.isQueryParameter(param) &&
+                (param.queryExpansion ||
+                  (param.kind === "queryCollectionParam" && param.collectionFormat === "csv"))
+                ? `${getFinalParamValue(pkg, param, paramValues, vars)} != nil`
+                : `len(${getFinalParamValue(pkg, param, paramValues, vars)}) > 0`,
+            );
+          } else if (param.kind === "sseLastEventIDParam") {
+            paramNilCheck.push(`${getFinalParamValue(pkg, param, paramValues, vars)} != ""`);
           } else if (param.kind === "bodyParam") {
             if (param.bodyFormat === "binary") {
               imports.add("io");
@@ -1553,18 +1903,18 @@ function parseHeaderPathQueryParams(
               paramNilCheck.push("req.Body != nil");
             } else {
               imports.add("reflect");
-              paramNilCheck.push("!reflect.ValueOf(body).IsZero()");
+              paramNilCheck.push(`!reflect.ValueOf(${vars.body}).IsZero()`);
             }
           } else if (go.isFormBodyParameter(param) || param.kind === "multipartFormBodyParam") {
             imports.add("reflect");
-            paramNilCheck.push(`!reflect.ValueOf(${param.name}).IsZero()`);
+            paramNilCheck.push(`!reflect.ValueOf(${scope.lookup(param)}).IsZero()`);
           } else {
-            paramNilCheck.push(`${getFinalParamValue(pkg, param, paramValues)} != nil`);
+            paramNilCheck.push(`${getFinalParamValue(pkg, param, paramValues, vars)} != nil`);
           }
         }
       }
       content += `${indent.get()}if ${paramNilCheck.join(" || ")} {\n`;
-      content += `${indent.push().get()}${naming.uncapitalize(paramGroup.name)} = ${go.getTypeDeclaration(paramGroup, pkg, true)}{\n`;
+      content += `${indent.push().get()}${scope.lookup(paramGroup)} = ${go.getTypeDeclaration(paramGroup, pkg, true)}{\n`;
       if (params) {
         indent.push();
         for (const param of params) {
@@ -1578,7 +1928,7 @@ function parseHeaderPathQueryParams(
           ) {
             byRef = "";
           }
-          content += `${indent.get()}${naming.capitalize(param.name)}: ${byRef}${getFinalParamValue(pkg, param, paramValues)},\n`;
+          content += `${indent.get()}${naming.capitalize(param.name)}: ${byRef}${getFinalParamValue(pkg, param, paramValues, vars)},\n`;
         }
         indent.pop();
       }
@@ -1598,15 +1948,17 @@ function parseHeaderPathQueryParams(
  *
  * @param pkg contains the package contents
  * @param method the method to be called with the parsed parameters
- * @param paramValues maps a parameter name to the value to be passed to the fake
+ * @param paramValues maps a parameter to the value to be passed to the fake
  * @param imports the import manager currently in scope
+ * @param vars the locals for the block containing the call to the fake
  * @returns the text for the parameters to be passed to the fake
  */
 function populateApiParams(
   pkg: go.FakePackage,
   method: go.MethodType,
-  paramValues: Map<string, string>,
+  paramValues: Map<go.MethodParameter, string>,
   imports: ImportManager,
+  vars: DispatchVars,
 ): string {
   // FooOperation(req.Context(), matches[regex.SubexpIndex("resourceGroupName")], qp.Get("api-version"), nil)
   // this assumes that our caller has created matches and qp as required
@@ -1627,18 +1979,17 @@ function populateApiParams(
           (each: go.MethodParameter) => each.kind !== "resumeTokenParam",
         ).length;
         if (countParams === 0) {
-          // if the options param is empty or only contains the resume token param just pass nil
+          // if the options param only contains client-side options just pass nil
           params.push("nil");
           continue;
         }
       }
-      // by convention, for param groups, the param parsing code
-      // creates a local var with the name of the param
-      params.push(naming.uncapitalize(param.name));
+      // the param parsing code creates a local var for each param group
+      params.push(vars.scope.lookup(param)!);
       continue;
     }
     imports.addForType(param.type);
-    params.push(getFinalParamValue(pkg, param, paramValues));
+    params.push(getFinalParamValue(pkg, param, paramValues, vars));
   }
 
   return params.join(", ");
@@ -1646,21 +1997,20 @@ function populateApiParams(
 
 // getRawParamValue returns the "raw" value for the specified parameter.
 // depending on the type, the value might require parsing before it can be passed to the fake.
-function getRawParamValue(param: go.MethodParameter): string {
+function getRawParamValue(param: go.MethodParameter, vars: DispatchVars): string {
   switch (param.kind) {
     case "bodyParam":
       if (param.bodyFormat === "binary") {
         return "req.Body.(io.ReadSeekCloser)";
       }
-      // JSON/XML/text bodies have been deserialized into a local named body
-      return "body";
+      // JSON/XML/text bodies have been deserialized into a local
+      return vars.body;
     case "formBodyCollectionParam":
     case "formBodyScalarParam":
     case "multipartFormBodyParam":
     case "partialBodyParam":
-      // multipart form data values have been read and assigned
-      // to local params with the same name.
-      return param.name;
+      // multipart form data values have been read and assigned to locals
+      return vars.scope.lookup(param) ?? param.name;
     case "headerCollectionParam":
     case "headerScalarParam":
       // use req
@@ -1669,20 +2019,24 @@ function getRawParamValue(param: go.MethodParameter): string {
     case "headerMapParam":
       return "req.Header";
     case "pathCollectionParam":
+    case "pathMapParam":
     case "pathScalarParam":
       // path params are in the matches slice
-      return `matches[regex.SubexpIndex("${sanitizeRegexpCaptureGroupName(param.pathSegment)}")]`;
+      return `${vars.matches}[${vars.regex}.SubexpIndex("${sanitizeRegexpCaptureGroupName(param.pathSegment)}")]`;
     case "queryCollectionParam":
+    case "queryMapParam":
     case "queryScalarParam":
       // use qp
       if (param.kind === "queryCollectionParam" && param.collectionFormat === "multi") {
-        return `qp["${param.queryParameter}"]`;
+        return `${vars.qp}["${param.queryParameter}"]`;
       }
-      return `qp.Get("${param.queryParameter}")`;
+      return `${vars.qp}.Get("${param.queryParameter}")`;
     case "uriParam":
       return "req.URL.Host";
+    case "sseLastEventIDParam":
+      return 'req.Header.Get("Last-Event-ID")';
     default:
-      throw new CodegenError("InternalError", `unhandled parameter ${param.name}`);
+      throw new CodegenError("InternalError", `unhandled parameter kind ${param.kind}`);
   }
 }
 
@@ -1693,18 +2047,19 @@ function getRawParamValue(param: go.MethodParameter): string {
  *
  * @param pkg the contents of the package
  * @param param the parameter being evaluated
- * @param paramValues maps a parameter name to the value to be passed to the fake
+ * @param paramValues maps a parameter to the value to be passed to the fake
  * @returns the value to pass for the provided parameter
  */
 function getFinalParamValue(
   pkg: go.FakePackage,
   param: go.MethodParameter,
-  paramValues: Map<string, string>,
+  paramValues: Map<go.MethodParameter, string>,
+  vars: DispatchVars,
 ): string {
-  let paramValue = paramValues.get(param.name);
+  let paramValue = paramValues.get(param);
   if (!paramValue) {
     // the param didn't require parsing so the "raw" value can be used
-    paramValue = getRawParamValue(param);
+    paramValue = getRawParamValue(param, vars);
   }
 
   // there are a few corner-cases that require some fix-ups
@@ -1722,8 +2077,9 @@ function getFinalParamValue(
     // optional params are always in their "final" form
     if (
       param.kind === "headerCollectionParam" ||
-      param.kind === "pathCollectionParam" ||
-      param.kind === "queryCollectionParam"
+      (param.kind === "queryCollectionParam" &&
+        !param.queryExpansion &&
+        param.collectionFormat !== "csv")
     ) {
       // for required params that are collections of strings, we split them inline.
       // not necessary for optional params as they're already in slice format.
@@ -1740,7 +2096,7 @@ function getFinalParamValue(
     }
   } else if (param.kind === "partialBodyParam") {
     // use the value from the unmarshaled, intermediate struct type
-    return `body.${naming.capitalize(param.name)}`;
+    return `${vars.body}.${naming.capitalize(param.name)}`;
   }
 
   return paramValue;
@@ -1784,12 +2140,14 @@ function getAPIParametersSig(
   pkg: go.FakePackage,
   method: go.MethodType,
   imports: ImportManager,
-): string {
+): { sig: string; names: Array<string> } {
   const methodParams = helpers.getMethodParameters(method, consolidateHostParams);
   const params = new Array<string>();
+  const names = new Array<string>();
   if (method.kind !== "pageableMethod") {
     imports.add("context");
     params.push("ctx context.Context");
+    names.push("ctx");
   }
   for (const methodParam of methodParams) {
     let paramName = naming.uncapitalize(methodParam.name);
@@ -1797,8 +2155,9 @@ function getAPIParametersSig(
       paramName = "host";
     }
     params.push(`${paramName} ${helpers.formatParameterTypeName(pkg, methodParam)}`);
+    names.push(paramName);
   }
-  return params.join(", ");
+  return { sig: params.join(", "), names };
 }
 
 // copied from generator/helpers.ts but without the XML-specific stuff

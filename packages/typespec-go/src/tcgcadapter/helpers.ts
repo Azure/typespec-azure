@@ -65,6 +65,7 @@ export function isPtrType<T extends Exclude<go.WireType, go.Ptr>>(
   switch (type.kind) {
     case "constant":
     case "etag":
+    case "externalType":
     case "literal":
     case "model":
     case "multipartContent":
@@ -205,7 +206,17 @@ export function hasDecorator(
  * @param literal the literal for which to create the doc comment
  * @returns the doc comment
  */
-export function getClientDefaultValueDoc(literal: go.Literal): string {
+export function getClientDefaultValueDoc(defaultValue: go.Literal | go.RuntimeValue): string {
+  if (defaultValue.kind === "runtimeValue") {
+    switch (defaultValue.value) {
+      case "now":
+        return "If not specified, the current time is used.";
+      case "uuid":
+        return "If not specified, a new UUID is generated.";
+    }
+  }
+
+  const literal = defaultValue;
   let value = <string>literal.literal;
   switch (literal.type.kind) {
     case "constant":
@@ -277,4 +288,42 @@ export function isHttpFileType(model: tcgc.SdkModelType): boolean {
   return (
     model.namespace.toLowerCase() === "typespec.http" && model.name.toLowerCase().startsWith("file")
   );
+}
+
+// aggregate the properties from the provided type and its parent types.
+// this includes any inherited additional properties.
+export function aggregateProperties(
+  sdkContext: tcgc.SdkContext,
+  model: tcgc.SdkModelType,
+): { props: Array<tcgc.SdkModelPropertyType>; addlProps?: tcgc.SdkType } {
+  const allProps = new Array<tcgc.SdkModelPropertyType>();
+  for (const prop of model.properties) {
+    if (tcgc.isHttpMetadata(sdkContext, prop)) {
+      continue;
+    }
+    allProps.push(prop);
+  }
+
+  let addlProps = model.additionalProperties;
+  let parent = model.baseModel;
+  while (parent) {
+    for (const parentProp of parent.properties) {
+      if (tcgc.isHttpMetadata(sdkContext, parentProp)) {
+        continue;
+      }
+      const exists = allProps.find((p) => p.name === parentProp.name);
+      if (exists) {
+        // don't add the duplicate. the TS compiler has better enforcement than OpenAPI
+        // to ensure that duplicate fields with different types aren't added.
+        continue;
+      }
+      allProps.push(parentProp);
+    }
+    // if we haven't found additional properties yet and the parent has it, use it
+    if (!addlProps && parent.additionalProperties) {
+      addlProps = parent.additionalProperties;
+    }
+    parent = parent.baseModel;
+  }
+  return { props: allProps, addlProps: addlProps };
 }

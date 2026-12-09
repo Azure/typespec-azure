@@ -57,20 +57,104 @@ describe("expect all rules to be defined", () => {
     ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-url-suffix"]);
     ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-model-suffix"]);
     strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-use-bool-prefix"],
+      false,
+    );
+    strictEqual(
       ruleset.enable?.["@azure-tools/typespec-client-generator-core/get-operation-name"],
       false,
+    );
+    strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/use-correct-verb"],
+      false,
+    );
+    strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/use-valid-client-lro-result"],
+      true,
     );
     ok(
       ruleset.disable?.["@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms"],
     );
   });
 
-  it("keeps PUT SDK naming guidance opt-in", () => {
-    const ruleName = "@azure-tools/typespec-client-generator-core/use-create-for-put";
-    ok($linter.ruleSets?.["client-sdk"].disable?.[ruleName]);
-    for (const rulesetName of ["data-plane", "resource-manager", "client-sdk"]) {
-      ok(!$linter.ruleSets?.[rulesetName].enable?.[ruleName]);
+  it("enables TCGC scope validation only in the client-sdk ruleset", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/unsupported-scope";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], true);
+    for (const name of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[name].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[name].disable?.[ruleName], undefined);
     }
+  });
+
+  it("keeps ARM resource metadata name conflict detection opt-in in the central ruleset", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+  });
+
+  it("keeps standard resource path validation opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps combined SDK naming guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/use-correct-verb";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[rulesetName].disable?.[ruleName], undefined);
+    }
+    for (const oldName of ["use-create-for-put", "use-update-for-patch", "use-delete-for-delete"]) {
+      for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+        strictEqual(
+          ruleset.enable?.[`@azure-tools/typespec-client-generator-core/${oldName}`],
+          undefined,
+        );
+        strictEqual(
+          ruleset.disable?.[`@azure-tools/typespec-client-generator-core/${oldName}`],
+          undefined,
+        );
+      }
+    }
+  });
+
+  it("enables the strengthened documentation-required rule without a separate quality rule", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/documentation-required";
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], true);
+      strictEqual(
+        $linter.ruleSets?.[rulesetName].enable?.[
+          "@azure-tools/typespec-azure-core/no-uninformative-doc"
+        ],
+        undefined,
+      );
+    }
+    ok(!AzureCoreLinter.rules.some((rule) => rule.name === "no-uninformative-doc"));
+  });
+
+  it("keeps repeated client-name guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/no-repeated-client-name";
+    for (const rulesetName of ["client-sdk", "data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+    }
+  });
+
+  it("enables consolidated ARM common-types version guidance", () => {
+    const ruleset = $linter.ruleSets?.["resource-manager"];
+    ok(ruleset);
+    ok(ruleset.enable?.["@azure-tools/typespec-azure-resource-manager/arm-common-types-version"]);
+    const removedRule =
+      "@azure-tools/typespec-azure-resource-manager/use-latest-version-of-common-types";
+    strictEqual(ruleset.enable?.[removedRule], undefined);
+    strictEqual(ruleset.disable?.[removedRule], undefined);
+    ok(
+      !ResourceManagerLinter.rules.some(
+        (rule) => rule.name === "use-latest-version-of-common-types",
+      ),
+    );
   });
 
   it("keeps RPaaS extension-routing guidance opt-in in the general Azure rulesets", () => {
@@ -101,10 +185,149 @@ describe("expect all rules to be defined", () => {
     );
   });
 
+  it("keeps shared ARM standard-error response guidance opt-in", () => {
+    const name = "missing-error-response";
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(
+      $linter.ruleSets?.["resource-manager"].enable?.[
+        `@azure-tools/typespec-azure-resource-manager/${name}`
+      ],
+      false,
+    );
+  });
+
+  it.each(["no-query-in-post", "use-model-request-body"])(
+    "enables rolled-out ARM rule %s by default",
+    (name) => {
+      const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+      strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], true);
+      strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+    },
+  );
+
   it("keeps redundant summary guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-core/no-redundant-summary";
     for (const rulesetName of ["data-plane", "resource-manager"]) {
       strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
     }
+  });
+
+  it("keeps localized documentation link guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/no-localized-doc-links";
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+    }
+  });
+
+  it.each(["data-plane", "resource-manager"])(
+    "uses the existing unnamed-types rule for %s response bodies",
+    (rulesetName) => {
+      const ruleset = $linter.ruleSets?.[rulesetName];
+      strictEqual(ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-types"], true);
+      strictEqual(
+        ruleset?.enable?.["@azure-tools/typespec-azure-core/no-unnamed-response-bodies"],
+        undefined,
+      );
+      ok(!AzureCoreLinter.rules.some((rule) => rule.name === "no-unnamed-response-bodies"));
+    },
+  );
+
+  it("keeps Legacy GET LRO guidance opt-in in client-sdk", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/no-get-lro";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
+    for (const rulesetName of ["resource-manager", "data-plane"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[rulesetName].disable?.[ruleName], undefined);
+    }
+    for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+      strictEqual(
+        ruleset.enable?.["@azure-tools/typespec-azure-resource-manager/no-get-lro"],
+        undefined,
+      );
+    }
+  });
+
+  it("keeps extensible enum default guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/use-known-enum-default";
+    for (const rulesetName of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+    }
+  });
+
+  it("keeps GET and DELETE request body guidance opt-in in both presets", () => {
+    const ruleName = "@azure-tools/typespec-azure-core/no-request-body";
+    ok(AzureCoreLinter.rules.some((rule) => rule.name === "no-request-body"));
+    for (const rulesetName of ["resource-manager", "data-plane"]) {
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+      strictEqual(
+        $linter.ruleSets?.[rulesetName].enable?.[
+          "@azure-tools/typespec-azure-core/rpc-operation-request-body"
+        ],
+        true,
+      );
+    }
+  });
+
+  it("keeps private endpoint API completeness guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/private-endpoint-apis-missing";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    const rule = ResourceManagerLinter.rules.find(
+      (candidate) => candidate.name === "private-endpoint-apis-missing",
+    );
+    ok(rule);
+  });
+
+  it("keeps private link schema guidance opt-in", () => {
+    const name = "private-link-resource-schema";
+    const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+  });
+
+  it("keeps missing error decorators in ARM all but out of the recommended preset", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/require-error-decorator";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps the combined ARM polling metadata rule disabled in the central ruleset", () => {
+    const name = "lro-missing-polling-metadata";
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(
+      $linter.ruleSets?.["resource-manager"].enable?.[
+        `@azure-tools/typespec-azure-resource-manager/${name}`
+      ],
+      false,
+    );
+  });
+
+  it("keeps combined ARM collection guidance opt-in and retires the old rule", () => {
+    const name = "list-response-envelope";
+    const fullName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    const retired = "@azure-tools/typespec-azure-resource-manager/list-operation-missing-pageable";
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[fullName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[fullName], false);
+    ok(
+      !ResourceManagerLinter.rules.some((rule) => rule.name === "list-operation-missing-pageable"),
+    );
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[retired], undefined);
+  });
+
+  it("keeps ARM resource-group path guidance opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps ARM PATCH body safety guidance opt-in in the resource-manager preset", () => {
+    const name = "no-unsafe-patch-body-properties";
+    const ruleName = `@azure-tools/typespec-azure-resource-manager/${name}` as const;
+    strictEqual(ResourceManagerLinter.rules.filter((rule) => rule.name === name).length, 1);
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], true);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });
 });
