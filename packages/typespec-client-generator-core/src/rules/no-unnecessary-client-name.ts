@@ -30,11 +30,17 @@ export const noUnnecessaryClientNameRule = createRule({
     default: paramMessage`The '@clientName("${"name"}")' decorator is unnecessary because it matches the existing name '${"name"}'.`,
   },
   create(context) {
+    // A single @clientName AST node can be shared across cloned or spread properties
+    // (e.g. `model Base { @clientName("value", "python") value: string }` + `model Derived is Base`
+    // with `@@clientName(Derived.value, "derivedValue")`). Collect candidates during traversal and
+    // report in `exit()` only if no copy needs the decorator.
     type DecoratorNode = NonNullable<DecoratorApplication["node"]>;
     const necessaryNodes = new Set<DecoratorNode>();
     const candidateDiagnostics = new Map<DecoratorNode, string>();
 
     return {
+      // Scoped to ModelProperty (model properties and operation parameters) to match the original
+      // XmsClientName Swagger validator without expanding to models, operations, enums, or unions.
       modelProperty(property) {
         const applications = property.decorators
           .filter(isClientNameDecorator)
@@ -57,7 +63,9 @@ export const noUnnecessaryClientNameRule = createRule({
           return;
         }
 
-        // Conservatively retain overrides on properties renamed across API versions.
+        // Conservatively retain overrides on @renamedFrom properties: e.g.
+        // `@renamedFrom(Versions.v2, "oldName") @clientName("name") name: string` keeps the v1
+        // SDK name as `name` instead of falling back to `oldName`.
         if (getRenamedFrom(context.program, property)?.some((r) => r.oldName !== property.name)) {
           for (const app of applications) {
             if (app.decorator.node) {
@@ -67,6 +75,12 @@ export const noUnnecessaryClientNameRule = createRule({
           return;
         }
 
+        // Track competing renames on the same property so restoring overrides are not flagged:
+        // - `hasOtherRename`: any other rename (e.g. `@clientName("widgetName")` or
+        //   `@clientName("widgetName", "!java")`) that a scoped `@clientName("name", "python")`
+        //   may be overriding back to the original name.
+        // - `hasOtherBroaderRename`: an unscoped or negated rename that an unscoped
+        //   `@clientName("name")` may be overriding back to the original name.
         const hasOtherRename = applications.some((app) => app.value !== property.name);
         const hasOtherBroaderRename = applications.some((app) => {
           if (app.value === property.name) {
@@ -81,14 +95,16 @@ export const noUnnecessaryClientNameRule = createRule({
 
         for (const app of applications) {
           const targetNode = app.decorator.node;
+          // Preserve real renames, case-only renames (e.g. "Foo" on `foo`), and `exact("foo")`.
           if (hasExactNameMarker(app.value) || app.value !== property.name) {
             if (targetNode) {
               necessaryNodes.add(targetNode);
             }
             continue;
           }
-          // Skip decorators copied from a differently named property (e.g. ARM @key path
-          // parameters) so they are checked only against their original property name.
+          // Skip decorators copied onto a differently named synthesized property, such as ARM
+          // `@key("updateRunName") name: string` with `@@clientName(UpdateRun.name, "updateRunName")`,
+          // where the generated `updateRunName` path parameter inherits `UpdateRun.name`'s decorator.
           if (targetNode?.kind === SyntaxKind.AugmentDecoratorStatement) {
             const resolved = ignoreDiagnostics(
               (context.program.checker as any).resolveTypeReference(targetNode.targetType),
@@ -105,7 +121,7 @@ export const noUnnecessaryClientNameRule = createRule({
             necessaryNodes.add(targetNode);
             continue;
           }
-          // Conservatively keep overrides that may restore the original name over another rename.
+          // Conservatively keep overrides that may restore the original name over a competing rename.
           if (app.scope ? hasOtherRename : hasOtherBroaderRename) {
             if (targetNode) {
               necessaryNodes.add(targetNode);
