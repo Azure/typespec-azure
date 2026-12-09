@@ -1334,13 +1334,21 @@ export interface SdkLroServicePollingStep {
   responseBody?: SdkModelType;
 }
 
-export interface SdkOperationLink {
-  kind: "link";
-  /** Indicates whether the link is in the response header or response body */
-  location: "ResponseHeader" | "ResponseBody" | "Self";
-  /** The property that contains the link */
-  property: SdkModelPropertyType;
-}
+export type SdkOperationLink =
+  | {
+      kind: "link";
+      /** Indicates that the link is in a response header. */
+      location: "ResponseHeader";
+      /** The response header that contains the link. */
+      property: SdkServiceResponseHeader;
+    }
+  | {
+      kind: "link";
+      /** Indicates that the link is in the response body or is the response body itself. */
+      location: "ResponseBody" | "Self";
+      /** The property that contains the link. */
+      property: SdkModelPropertyType;
+    };
 
 interface SdkLogicalOperationStep {
   /** The TypeSpec type that is returned by following a link or calling a lined operation */

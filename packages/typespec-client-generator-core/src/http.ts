@@ -677,6 +677,23 @@ export function getSdkHttpParameter(
   });
 }
 
+/** @internal */
+export function createSdkServiceResponseHeader(
+  context: TCGCContext,
+  header: ModelProperty,
+  operation?: Operation,
+  isContentType = false,
+): [SdkServiceResponseHeader, readonly Diagnostic[]] {
+  const diagnostics = createDiagnosticCollector();
+  return diagnostics.wrap({
+    ...diagnostics.pipe(getSdkModelPropertyTypeBase(context, header, operation)),
+    __raw: header,
+    kind: "responseheader",
+    serializedName:
+      getHeaderFieldName(context.program, header) ?? (isContentType ? "Content-Type" : header.name),
+  });
+}
+
 function getSdkHttpResponseAndExceptions(
   context: TCGCContext,
   httpOperation: HttpOperation,
@@ -708,17 +725,16 @@ function getSdkHttpResponseAndExceptions(
         : innerResponse.body?.contentTypes[0];
       for (const header of getHttpOperationResponseHeaders(innerResponse)) {
         if (isNeverOrVoidType(header.type)) continue;
-        headers.push({
-          ...diagnostics.pipe(
-            getSdkModelPropertyTypeBase(context, header, httpOperation.operation),
+        const responseHeader = diagnostics.pipe(
+          createSdkServiceResponseHeader(
+            context,
+            header,
+            httpOperation.operation,
+            header === innerResponse.body?.contentTypeProperty,
           ),
-          __raw: header,
-          kind: "responseheader",
-          serializedName:
-            getHeaderFieldName(context.program, header) ??
-            (header === innerResponse.body?.contentTypeProperty ? "Content-Type" : header.name),
-        });
-        context.__responseHeaderCache.set(header, headers[headers.length - 1]);
+        );
+        headers.push(responseHeader);
+        context.__responseHeaderCache.set(header, responseHeader);
       }
       if (innerResponse.body && !isNeverOrVoidType(innerResponse.body.type)) {
         if (bodyTypes.length > 0 && !bodyTypes.includes(innerResponse.body.type)) {
