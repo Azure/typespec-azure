@@ -15,7 +15,6 @@ import { isEvents } from "@typespec/events";
 import { unsafe_getEventDefinitions as getEventDefinitions } from "@typespec/events/experimental";
 import {
   type HttpOperation,
-  type HttpOperationHeaderParameter,
   type HttpOperationParameter,
   type HttpOperationPathParameter,
   type HttpOperationQueryParameter,
@@ -614,7 +613,7 @@ export function getSdkHttpParameter(
       allowReserved:
         (httpParam as HttpOperationPathParameter)?.allowReserved ??
         $(program).type.isAssignableTo(param.type, $(program).builtin.url, param.type),
-      serializedName: getPathParamName(program, param) ?? param.name,
+      serializedName: getPathParamName(program, param) ?? httpParam?.name ?? param.name,
       correspondingMethodParams: [],
       methodParameterSegments: [],
       optional: param.optional,
@@ -624,7 +623,7 @@ export function getSdkHttpParameter(
     return diagnostics.wrap({
       ...base,
       kind: "cookie",
-      serializedName: getCookieParamOptions(program, param)?.name ?? base.name,
+      serializedName: getCookieParamOptions(program, param)?.name ?? httpParam?.name ?? param.name,
       correspondingMethodParams: [],
       methodParameterSegments: [],
       optional: param.optional,
@@ -658,7 +657,7 @@ export function getSdkHttpParameter(
     return diagnostics.wrap({
       ...headerQueryBase,
       kind: "query",
-      serializedName: getQueryParamName(program, param) ?? base.name,
+      serializedName: getQueryParamName(program, param) ?? httpParam?.name ?? param.name,
       explode: (httpParam as HttpOperationQueryParameter)?.explode,
     });
   }
@@ -670,10 +669,7 @@ export function getSdkHttpParameter(
   return diagnostics.wrap({
     ...headerQueryBase,
     kind: "header",
-    serializedName:
-      getHeaderFieldName(program, param) ??
-      (httpParam as HttpOperationHeaderParameter)?.name ??
-      base.name,
+    serializedName: getHeaderFieldName(program, param) ?? httpParam?.name ?? param.name,
   });
 }
 
@@ -1022,7 +1018,7 @@ function filterOutUselessPathParameters(
       httpOperation.parameters.parameters.filter(
         (p) =>
           p.type === "path" &&
-          p.name === (getPathParamName(context.program, param.__raw!) ?? param.name),
+          p.name === (getPathParamName(context.program, param.__raw!) ?? param.__raw!.name),
       ).length === 0
     ) {
       methodParameters.splice(i, 1);
