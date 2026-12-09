@@ -2,6 +2,8 @@ ARM resources must provide a GET list operation at their containing scope. A chi
 
 An additional subscription-wide list is not required for a resource-group resource.
 
+The check uses resource and operation declarations and does not evaluate individual API versions.
+
 The check requires an identifiable instance read or create operation and collection path. Resources described only by list or update operations, or by a generic `/{resourceId}` path, cannot be checked.
 
 ## Impact

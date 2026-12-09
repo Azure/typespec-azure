@@ -916,12 +916,14 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
   const resources: StructuralResolvedResource[] = [];
   const unmatchedLists = new Map<Operation, ArmResourceOperation>();
   for (const resource of listArmResources(program, realm)) {
+    if (
+      realm !== undefined &&
+      !isTypeDeclaredInNamespace(resource.typespecType, providerNamespace)
+    ) {
+      continue;
+    }
     const { resources: operations, unmatchedLists: resourceLists } =
-      resolveResourceOperationsWithLists(
-        program,
-        resource.typespecType,
-        realm === undefined ? undefined : providerNamespace,
-      );
+      resolveResourceOperationsWithLists(program, resource.typespecType);
     for (const list of resourceLists) {
       unmatchedLists.set(list.operation, list);
     }

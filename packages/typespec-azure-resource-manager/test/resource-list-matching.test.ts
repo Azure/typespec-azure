@@ -1,5 +1,4 @@
 import { unsafe_Realm } from "@typespec/compiler/experimental";
-import { getAllVersions } from "@typespec/versioning";
 import { ok } from "node:assert";
 import { describe, expect, it } from "vitest";
 import { resolveArmResources } from "../src/resource.js";
@@ -401,64 +400,5 @@ describe("resource list matching", () => {
       resolveArmResources(program, { version: "2025-01-01" }).providerOperations?.[0].name,
     ).toBe("list");
     expect(v2.resources?.[0].operations.lists).toEqual([]);
-  });
-
-  it("resolves shared library resources using only the selected service's operations", async () => {
-    const { program } = await Tester.compile(`
-      @armLibraryNamespace namespace Shared {
-        model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
-      }
-
-      @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared) @versioned(Versions)
-      namespace First {
-        enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-        @armResourceOperations interface Widgets {
-          getFirst is ArmResourceRead<Shared.Widget>;
-          @added(Versions.v2) listFirst is ArmResourceListByParent<Shared.Widget>;
-        }
-      }
-
-      @armProviderNamespace("Microsoft.Foo") @useLibraryNamespace(Shared) @versioned(Versions)
-      namespace Second {
-        enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
-        @armResourceOperations interface Widgets {
-          getSecond is ArmResourceRead<Shared.Widget>;
-          @removed(Versions.v2) listSecond is ArmResourceListByParent<Shared.Widget>;
-        }
-      }
-    `);
-    const first = program.getGlobalNamespaceType().namespaces.get("First");
-    const second = program.getGlobalNamespaceType().namespaces.get("Second");
-    ok(first);
-    ok(second);
-    const firstVersions = getAllVersions(program, first);
-    const secondVersions = getAllVersions(program, second);
-    ok(firstVersions);
-    ok(secondVersions);
-
-    const firstV1 = resolveArmResources(program, {
-      serviceVersions: [{ namespace: first, version: firstVersions[0] }],
-    });
-    const firstV2 = resolveArmResources(program, {
-      serviceVersions: [{ namespace: first, version: firstVersions[1] }],
-    });
-    const secondV1 = resolveArmResources(program, {
-      serviceVersions: [{ namespace: second, version: secondVersions[0] }],
-    });
-    const secondV2 = resolveArmResources(program, {
-      serviceVersions: [{ namespace: second, version: secondVersions[1] }],
-    });
-
-    expect(firstV1.resources).toHaveLength(1);
-    expect(firstV1.resources?.[0].operations.lifecycle.read?.map((op) => op.name)).toEqual([
-      "getFirst",
-    ]);
-    expect(firstV1.resources?.[0].operations.lists).toEqual([]);
-    expect(firstV2.resources?.[0].operations.lists.map((op) => op.name)).toEqual(["listFirst"]);
-    expect(secondV1.resources?.[0].operations.lifecycle.read?.map((op) => op.name)).toEqual([
-      "getSecond",
-    ]);
-    expect(secondV1.resources?.[0].operations.lists.map((op) => op.name)).toEqual(["listSecond"]);
-    expect(secondV2.resources?.[0].operations.lists).toEqual([]);
   });
 });
