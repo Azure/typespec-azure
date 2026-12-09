@@ -1,0 +1,103 @@
+---
+title: "0.75.0"
+---
+
+# 0.75.0
+
+## Breaking Changes
+
+### @azure-tools/typespec-azure-core
+
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Correct `getLroMetadata` for resource create-or-replace LROs with a polling success property: `finalEnvelopeResult` now matches the complete resource selected by `finalResult`, and `logicalPath` and `finalResultPath` are cleared. Consumers relying on the previous polling envelope or extraction path must update their result handling; generated SDK return types may change. Use TCGC's scoped `@clientLroResult` to preserve an established payload-returning SDK contract.
+
+### @azure-tools/typespec-client-generator-core
+
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Return the resource or completion response body by default for resource lifecycle LROs, add scoped `@clientLroResult` selections for status-monitor and final response models or direct status-monitor properties, and warn on resource-operation compatibility overrides with `use-valid-client-lro-result`.
+- [#6069](https://github.com/Azure/typespec-azure/pull/6069) Honor scoped `@clientName` overrides on source types when resolving `@friendlyName` templates by default. This can rename generated SDK models, including ARM list-result and PATCH request models, and is a breaking naming change.
+
+  To preserve previous names for individual services, set `use-client-name-for-friendly-name-source` to `false` under the SDK emitter's options in the service's `tspconfig.yaml`. Emitters can expose this shared emitter option in their schema, and `createSdkContext` respects it when building the SDK package. The option defaults to `true` and does not affect explicit `@clientName` overrides on the target type.
+
+- [#6260](https://github.com/Azure/typespec-azure/pull/6260) Use `SdkServiceResponseHeader` for `ResponseHeader` `SdkOperationLink.property` values to expose HTTP header wire names, and populate `serializationOptions.json` for `ResponseBody` links and `@lroOperationId` properties even when polling models are not otherwise emitted.
+
+## Features
+
+### @azure-tools/typespec-breaking-change
+
+- [#5450](https://github.com/Azure/typespec-azure/pull/5450) Add the `@azure-tools/typespec-breaking-change` package, a tool for detecting breaking changes in Azure TypeSpec HTTP APIs. It compares API versions within a project and between base and head revisions, honors `@breakingChangeJustification` from Azure.Core, traces findings back to their TypeSpec source, and reports results through the `typespec-breaking-change` CLI in console, JSON, Markdown, and GitHub formats.
+
+### @azure-tools/typespec-azure-core
+
+- [#6093](https://github.com/Azure/typespec-azure/pull/6093) Add the opt-in `no-localized-doc-links` rule to identify locale-specific Microsoft documentation links.
+- [#6224](https://github.com/Azure/typespec-azure/pull/6224) Add the Azure.Core `@breakingChangeJustification` decorator to record in-code justifications for
+  approved breaking changes. The decorator warns when its `kind` option is not a supported breaking
+  change kind. Also add the metadata and diagnostics used by breaking-change analysis.
+- [#5663](https://github.com/Azure/typespec-azure/pull/5663) Strengthen `documentation-required` to reject explicitly empty or whitespace-only documentation and descriptions that repeat a declaration's name or the placeholder `description`.
+
+### @azure-tools/typespec-azure-resource-manager
+
+- [#6038](https://github.com/Azure/typespec-azure/pull/6038) Add `missing-error-response` to require a generic `@error` response for otherwise undeclared failure status codes across HTTP methods.
+- [#6092](https://github.com/Azure/typespec-azure/pull/6092) Extend `use-standard-response-codes` to validate ARM PATCH response codes and require an empty `202` body for long-running PATCH operations. The rule remains disabled in the resource-manager ruleset.
+- [#5423](https://github.com/Azure/typespec-azure/pull/5423) Extend `arm-resource-operation-response` to require PUT request bodies to match their associated resource and both 200 and 201 response bodies to use standard ARM resource models or custom resources declared with `CustomAzureResource<true>`. This covers the authoring guidance of `PutRequestResponseSchemeArm`, `PutGetPatchResponseSchema`, and `XmsResourceInPutResponse`.
+
+  Check resource operation contracts at each resolved scope, including resource models reused at multiple scopes.
+
+- [#5735](https://github.com/Azure/typespec-azure/pull/5735) Expose ARM resource metadata, parent relationships, and associated operations through the compiler type-info provider for IDE hovers and programmatic inspection.
+- [#6165](https://github.com/Azure/typespec-azure/pull/6165) Add `private-link-resource-schema` to validate the expected properties in private endpoint connection and private link resource responses.
+- [#5294](https://github.com/Azure/typespec-azure/pull/5294) Add the `no-unsafe-patch-body-properties` ARM linter rule to check ARM PATCH body presence and shape, PATCH resource-property layout and type compatibility, immutable ARM fields, lifecycle-defined update restrictions, optionality, defaults, and update visibility. Required fields in replacement array elements are allowed, and top-level `identity` is exempt from optionality, default, and resource/input visibility checks.
+
+  Migrates checks from `ConsistentPatchProperties`, `UnSupportedPatchProperties`, `PatchBodyParametersSchema`, and `PatchPropertiesCorrespondToPutProperties`.
+
+- [#6028](https://github.com/Azure/typespec-azure/pull/6028) Add `require-error-decorator` to require `@error` on 4xx and 5xx response models, except HEAD 404 responses.
+- [#6164](https://github.com/Azure/typespec-azure/pull/6164) Add the `resource-envelope-schema` rule for ARM resource identity properties and tags.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Add the opt-in `use-standard-resource-path` ARM rule for resource path shape, tracked-resource scope, and provider namespace validation.
+
+### @azure-tools/typespec-client-generator-core
+
+- [#6124](https://github.com/Azure/typespec-azure/pull/6124) Add the `csharp-use-bool-prefix` linter rule for C# boolean property and parameter names, using a maintained list of supported predicate prefixes.
+- [#5889](https://github.com/Azure/typespec-azure/pull/5889) Add `no-get-lro` to warn when a GET operation is marked as long-running with `Legacy.markAsLro` in any language scope. Remove an erroneous marker or suppress the rule for an approved existing API compatibility exception.
+
+  This covers accepted Legacy-marker cases of the Swagger linter `GetOperationMustNotBeLongRunning`. Native LRO metadata without an accepted Legacy marker is outside this rule.
+
+- [#6257](https://github.com/Azure/typespec-azure/pull/6257) Expose ARM resource provider and resource type metadata on `SdkPackage.metadata.resourceProviders` (`SdkResourceProviderMetadata[]`) for management-plane packages so SDK emitters can write consistent provider namespace and resource type metadata without relying on generated Swagger files. Non-ARM packages omit `resourceProviders`.
+
+### @azure-tools/typespec-azure-rulesets
+
+- [#5423](https://github.com/Azure/typespec-azure/pull/5423) Extend `arm-resource-operation-response` to require PUT request bodies to match their associated resource and both 200 and 201 response bodies to use standard ARM resource models or custom resources declared with `CustomAzureResource<true>`. This covers the authoring guidance of `PutRequestResponseSchemeArm`, `PutGetPatchResponseSchema`, and `XmsResourceInPutResponse`.
+
+  Check resource operation contracts at each resolved scope, including resource models reused at multiple scopes.
+
+- [#6124](https://github.com/Azure/typespec-azure/pull/6124) Add the `csharp-use-bool-prefix` linter rule for C# boolean property and parameter names, using a maintained list of supported predicate prefixes.
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Enable `@azure-tools/typespec-client-generator-core/use-valid-client-lro-result` in the `client-sdk` ruleset.
+- [#6164](https://github.com/Azure/typespec-azure/pull/6164) Add the `resource-envelope-schema` rule for ARM resource identity properties and tags.
+- [#6038](https://github.com/Azure/typespec-azure/pull/6038) Define `@azure-tools/typespec-azure-resource-manager/missing-error-response` as disabled in the resource-manager preset.
+- [#5997](https://github.com/Azure/typespec-azure/pull/5997) Enable `@azure-tools/typespec-client-generator-core/unsupported-scope` in the `client-sdk` ruleset.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Add the opt-in `use-standard-resource-path` ARM rule for resource path shape, tracked-resource scope, and provider namespace validation.
+
+### @azure-tools/azure-http-specs
+
+- [#6213](https://github.com/Azure/typespec-azure/pull/6213) Add a Go-scoped `@@alternateType` for `Feature` in the `azure/client-generator-core/alternate-type` spec.
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Add resource PUT Spector scenarios for the default LRO result and a result selected with `@clientLroResult`.
+
+## Bug Fixes
+
+### @azure-tools/typespec-azure-core
+
+- [#5790](https://github.com/Azure/typespec-azure/pull/5790) Avoid duplicate `bad-record-type` warnings on properties that reference a named record model.
+- [#5551](https://github.com/Azure/typespec-azure/pull/5551) Extend `no-unnamed-types` to check operation responses.
+
+### @azure-tools/typespec-azure-resource-manager
+
+- [#6044](https://github.com/Azure/typespec-azure/pull/6044) Merge `list-operation-missing-pageable` into `list-response-envelope`, checking collection paging metadata and response envelopes together. Replace configurations and suppressions for the retired rule ID with `list-response-envelope`; the combined rule remains disabled in the resource-manager preset.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Fix `resolveArmResources` to match nested resources with parents at the same scope and path.
+- [#6056](https://github.com/Azure/typespec-azure/pull/6056) Check query parameters on list operations regardless of their route or HTTP method.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Validate resolved ARM resource lifecycle and list paths by segment count and the final resource type or type/name pair.
+
+### @azure-tools/typespec-client-generator-core
+
+- [#6145](https://github.com/Azure/typespec-azure/pull/6145) Preserve `isExactName` on `SdkUnionType` and `SdkNullableType` when union client names use `exact()` with `@clientName`.
+- [#6294](https://github.com/Azure/typespec-azure/pull/6294) Fix `serializedName` fallback for `path`, `cookie`, `query`, `header`, and server template parameters renamed with `@clientName` to preserve the wire parameter name instead of the client-facing name.
+- [#5997](https://github.com/Azure/typespec-azure/pull/5997) Add `unsupported-scope` linter rule to catch unsupported scopes on TCGC decorators, with correction hints for `js` or `typescript` instead of `javascript` and `dotnet` instead of `csharp`.
+
+### @azure-tools/typespec-azure-rulesets
+
+- [#6044](https://github.com/Azure/typespec-azure/pull/6044) Merge `list-operation-missing-pageable` into `list-response-envelope`, checking collection paging metadata and response envelopes together. Replace configurations and suppressions for the retired rule ID with `list-response-envelope`; the combined rule remains disabled in the resource-manager preset.

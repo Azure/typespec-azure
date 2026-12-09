@@ -1,5 +1,9 @@
 # Change Log - @azure-tools/typespec-java
 
+## 0.49.4
+
+No changes, version bump only.
+
 ## 0.49.3
 
 ### Bug Fixes
