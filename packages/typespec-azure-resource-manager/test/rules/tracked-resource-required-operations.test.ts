@@ -180,4 +180,30 @@ describe("tracked-resource-required-operations", () => {
       )
       .toBeValid();
   });
+
+  it("ignores synthetic ancestor entries for child resources with an operationless parent", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace @service namespace Microsoft.Foo {
+          model Registry is TrackedResource<{}> {
+            ...ResourceNameParameter<Registry>;
+          }
+
+          @parentResource(Registry)
+          model AgentPool is TrackedResource<{}> {
+            ...ResourceNameParameter<AgentPool>;
+          }
+
+          @armResourceOperations
+          interface AgentPools {
+            get is ArmResourceRead<AgentPool>;
+            create is ArmResourceCreateOrReplaceSync<AgentPool>;
+            update is ArmResourcePatchSync<AgentPool, {}>;
+          }
+        }
+        `,
+      )
+      .toBeValid();
+  });
 });

@@ -41,6 +41,13 @@ export const trackedResourceRequiredOperationsRule = createRule({
           if (isInternalTypeSpec(program, model) || !hasLocationProperty(model)) {
             continue;
           }
+          // Synthetic ancestors have no identity operation of their own.
+          const hasIdentityOperation =
+            (resource.operations.lifecycle.read?.length ?? 0) > 0 ||
+            (resource.operations.lifecycle.createOrUpdate?.length ?? 0) > 0;
+          if (!hasIdentityOperation) {
+            continue;
+          }
 
           const path = normalizePath(resource.resourceInstancePath);
           const verbs = verbsByPath.get(path);
