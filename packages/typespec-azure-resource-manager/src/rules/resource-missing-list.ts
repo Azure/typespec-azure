@@ -38,6 +38,8 @@ export const resourceMissingListRule = createRule({
             continue;
           }
 
+          // Match the LIST to the resolved instance route. Checking whether that route
+          // matches the resource's declared scope belongs in a separate rule.
           const path = resource.resourceInstancePath.slice(
             0,
             resource.resourceInstancePath.lastIndexOf("/"),
