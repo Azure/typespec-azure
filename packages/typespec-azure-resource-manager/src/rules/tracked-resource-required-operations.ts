@@ -30,8 +30,6 @@ export const trackedResourceRequiredOperationsRule = createRule({
           // Legacy @put/@patch operations authored with @action are resolved under actions.
           collectOperations(resource.operations.actions);
         }
-        // Unassociated interface PUT/PATCH operations are exposed as provider operations.
-        collectOperations(provider.providerOperations ?? []);
 
         const reportedMissingPut = new Set<Model>();
         const reportedMissingPatch = new Set<Model>();
