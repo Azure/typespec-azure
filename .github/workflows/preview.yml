@@ -35,10 +35,10 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm run --filter "internal-build-utils" --filter "[origin/main]..." --filter='!@typespec/website' --filter='!@azure-tools/typespec-azure-website' build
+        run: pnpm run --filter "internal-build-utils" --filter "[origin/main]..." --filter='!@typespec/website' --filter='!@azure-tools/typespec-azure-website' --filter='!@azure-tools/typespec-azure-monorepo' build
 
       - name: Bump version to prerelease targets
-        run: pnpm change version --prerelease "{nextVersion}-pr.${{ github.event.pull_request.number }}.${{ github.run_number }}"
+        run: pnpm run change version --prerelease "{nextVersion}-pr.${{ github.event.pull_request.number }}.${{ github.run_number }}"
 
       # `chronus version --prerelease` rewrites package.json specifiers (e.g. workspace:^ ->
       # a concrete prerelease range) without updating the lockfile. pnpm 11's verifyDepsBeforeRun

@@ -325,7 +325,7 @@ function main() {
       "  check  - Verify catalog & overrides sync with core, catalog: usage, and CI tool versions against mise.toml",
     );
     console.error(
-      "  fix    - Sync catalog & overrides from core, align packageManager and CI tool versions, and remove unused entries",
+      "  fix    - Sync catalog & overrides from core, align CI tool versions, and remove unused entries",
     );
     process.exit(1);
   }
@@ -394,29 +394,10 @@ function main() {
 
   const overridesOutOfSync = overrideMismatches.length > 0 || overrideMissing.length > 0;
 
-  // Check packageManager field
-  const repoPackageJson = resolve(repoRoot, "package.json");
-  const corePackageJson = resolve(coreRepoRoot, "package.json");
-  const repoManifest = JSON.parse(readFileSync(repoPackageJson, "utf8"));
-  const coreManifest = JSON.parse(readFileSync(corePackageJson, "utf8"));
-  const repoPM = repoManifest.packageManager;
-  const corePM = coreManifest.packageManager;
-  const packageManagerMismatch = repoPM && corePM && repoPM !== corePM;
-
-  if (
-    mismatches.length === 0 &&
-    missing.length === 0 &&
-    !overridesOutOfSync &&
-    !packageManagerMismatch
-  ) {
+  if (mismatches.length === 0 && missing.length === 0 && !overridesOutOfSync) {
     console.log(pc.green("✓") + " Catalog and overrides are in sync with core.");
     checkAndReportCatalogUsage(mode, coreCatalog);
     process.exit(0);
-  }
-
-  if (packageManagerMismatch) {
-    console.log(`packageManager mismatch:`);
-    console.log(`  ${pc.red(repoPM)} → ${pc.green(corePM)}`);
   }
 
   if (mismatches.length > 0) {
@@ -482,12 +463,6 @@ function main() {
   }
 
   writeFileSync(repoWorkspaceYaml, content);
-
-  if (packageManagerMismatch) {
-    repoManifest.packageManager = corePM;
-    writeFileSync(repoPackageJson, JSON.stringify(repoManifest, null, 2) + "\n");
-    console.log(`\n${pc.green("✓")} Updated packageManager to ${corePM}`);
-  }
 
   console.log(`\n${pc.green("✓")} Updated ${repoWorkspaceYaml}`);
 

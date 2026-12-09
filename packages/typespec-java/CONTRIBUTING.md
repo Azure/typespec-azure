@@ -143,7 +143,7 @@ Pulls the fix in from core; **no version bump**. Example:
    and plugins with that commit (`-WhatIf` previews changes). This leaves Azure-specific tooling
    and generated sample POMs unchanged. Test the script offline with
    `pwsh -File eng/versioning/Sync-Versions.Tests.ps1`.
-3. **Add a `fix` changelog entry** for the fix (`pnpm change add`).
+3. **Add a `fix` changelog entry** for the fix (`pnpm run change add`).
 
 Open the PR against `release/<sprint>` (not `main`) and merge it. _(Optional)_ Before merging,
 validate SDK regeneration from the PR's emitter with the
