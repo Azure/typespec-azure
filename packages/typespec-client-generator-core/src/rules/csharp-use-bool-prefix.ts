@@ -11,7 +11,7 @@ import { split } from "change-case";
 import { createTCGCContext } from "../context.js";
 import { getLibraryName } from "../public-utils.js";
 import { createClientTspAugmentDecoratorCodeFix } from "./codefix-helpers.js";
-import { booleanNameVerbs } from "./verbs.js";
+import { booleanNameAuxiliaries, booleanNameVerbs } from "./verbs.js";
 
 export const csharpUseBoolPrefixRule = createRule({
   name: "csharp-use-bool-prefix",
@@ -51,30 +51,7 @@ export const csharpUseBoolPrefixRule = createRule({
         const pascalName = propertyName.charAt(0).toUpperCase() + propertyName.slice(1);
         const words = split(propertyName);
         const firstWord = words[0]?.toLowerCase();
-        const leadingAuxiliary = [
-          "is",
-          "are",
-          "was",
-          "were",
-          "be",
-          "been",
-          "being",
-          "has",
-          "have",
-          "had",
-          "can",
-          "could",
-          "should",
-          "will",
-          "would",
-          "shall",
-          "must",
-          "may",
-          "might",
-          "do",
-          "does",
-          "did",
-        ].includes(firstWord);
+        const leadingAuxiliary = booleanNameAuxiliaries.has(firstWord);
         // Qualifier and object negation does not negate the predicate itself.
         const hasNegation =
           ["not", "no", "never"].includes(firstWord) ||

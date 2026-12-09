@@ -2,6 +2,8 @@ This rule checks effective C# names against the Azure SDK for .NET boolean namin
 
 Choose a meaningful predicate name, such as `IsEnabled`, `HasChildren`, `CanDelete`, or `ShouldRetry`. The rule checks the effective C# name, including `@clientName` overrides.
 
+Supported prefixes include auxiliaries such as `Was`, `Are`, `Will`, and `Does`, as well as both the base and third-person singular forms of the supported verbs, such as `Enable`/`Enables`, `Include`/`Includes`, `Use`/`Uses`, `Exclude`/`Excludes`, `Support`/`Supports`, and `Contain`/`Contains`. Prefixes are compared case-insensitively and must be followed by another word.
+
 #### ❌ Incorrect
 
 ```tsp
