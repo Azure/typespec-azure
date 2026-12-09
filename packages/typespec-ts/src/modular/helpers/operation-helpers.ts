@@ -1805,9 +1805,6 @@ export function getLroOperationMetadataDeclarations(
       isExported: true,
       name: `${prefix}${normalizeName(name, NameType.Interface)}OperationState`,
       extends: [`${resolveReference(AzurePollingDependencies.OperationState)}<${resultType}>`],
-      docs: [
-        "Metadata values are live, non-enumerable getters omitted by object spread, JSON serialization, and continuation tokens.",
-      ],
       properties: members.map((member) => ({
         name: JSON.stringify(member.name),
         type: member.type,

@@ -62,7 +62,6 @@ import {
 } from "@azure-rest/core-client";
 import { PollerLike, OperationState } from "@azure/core-lro";
 
-/** Metadata values are live, non-enumerable getters omitted by object spread, JSON serialization, and continuation tokens. */
 export interface DeserializeJobOperationState extends OperationState<Result> {
   /** The service-issued identifier of the long-running operation. */
   readonly operationId?: string;
@@ -208,14 +207,6 @@ export function restorePoller<
     },
   ) as PollerLike<TState, TResult>;
 }
-
-const deserializeMap: Record<string, DeserializationHelper> = {
-  "POST /jobs": {
-    deserializer: _deserializeJobDeserialize,
-    expectedStatuses: ["202", "200", "201"],
-    getOperationMetadata: _deserializeJobGetOperationMetadata,
-  },
-};
 ```
 
 ## Classical client
@@ -376,17 +367,159 @@ withRawContent: true
 hierarchy-client: true
 ```
 
+```ts restorePoller deserializeMap
+const deserializeMap: Record<string, DeserializationHelper> = {
+  "POST /second": {
+    deserializer: _deserializeJobDeserialize,
+    expectedStatuses: ["202", "200", "201"],
+    getOperationMetadata: _deserializeJobGetOperationMetadata,
+  },
+  "POST /first": {
+    deserializer: _deserializeJobDeserializeFirst,
+    expectedStatuses: ["202", "200", "201"],
+    getOperationMetadata: _deserializeJobGetOperationMetadataFirst,
+  },
+};
+```
+
+# LRO without status metadata or operation ID
+
+```tsp
+import "@typespec/http";
+import "@azure-tools/typespec-azure-core";
+using TypeSpec.Http;
+using Azure.Core;
+
+@service
+namespace PlainLroService;
+
+model Result {
+  value: string;
+}
+
+model Monitor {
+  status: Azure.Core.Foundations.OperationState;
+  id: string;
+  progress: int32;
+  result?: Result;
+}
+
+@route("/jobs/{id}")
+@get
+op getStatus(@path id: string): Monitor;
+
+@route("/jobs")
+@post
+@pollingOperation(getStatus)
+op startJob(): Azure.Core.Foundations.AcceptedResponse &
+  Azure.Core.Foundations.LongRunningStatusLocation<Monitor>;
+```
+
+```yaml
+withRawContent: true
+```
+
+## Operations
+
+```ts operations
+import { PlainLroServiceContext as Client } from "./index.js";
+import { Monitor, monitorDeserializer, Result, resultDeserializer } from "../models/models.js";
+import { getLongRunningPoller } from "../static-helpers/pollingHelpers.js";
+import { expandUrlTemplate } from "../static-helpers/urlTemplate.js";
+import { StartJobOptionalParams, GetStatusOptionalParams } from "./options.js";
+import {
+  StreamableMethod,
+  PathUncheckedResponse,
+  createRestError,
+  operationOptionsToRequestParameters,
+} from "@azure-rest/core-client";
+import { PollerLike, OperationState } from "@azure/core-lro";
+
+export function _startJobSend(
+  context: Client,
+  options: StartJobOptionalParams = { requestOptions: {} },
+): StreamableMethod {
+  return context.path("/jobs").post({ ...operationOptionsToRequestParameters(options) });
+}
+
+export async function _startJobDeserialize(result: PathUncheckedResponse): Promise<Result> {
+  const expectedStatuses = ["202", "200", "201"];
+  if (!expectedStatuses.includes(result.status)) {
+    throw createRestError(result);
+  }
+
+  if (result?.body?.result === undefined) {
+    throw createRestError(
+      `Expected a result in the response at position "result.body.result"`,
+      result,
+    );
+  }
+
+  return resultDeserializer(result.body.result);
+}
+
+/** Performs the startJob operation. */
+export function startJob(
+  context: Client,
+  options: StartJobOptionalParams = { requestOptions: {} },
+): PollerLike<OperationState<Result>, Result> {
+  return getLongRunningPoller(context, _startJobDeserialize, ["202", "200", "201"], {
+    updateIntervalInMs: options?.updateIntervalInMs,
+    abortSignal: options?.abortSignal,
+    getInitialResponse: () => _startJobSend(context, options),
+    resourceLocationConfig: "operation-location",
+  }) as PollerLike<OperationState<Result>, Result>;
+}
+
+export function _getStatusSend(
+  context: Client,
+  id: string,
+  options: GetStatusOptionalParams = { requestOptions: {} },
+): StreamableMethod {
+  const path = expandUrlTemplate(
+    "/jobs/{id}",
+    {
+      id: id,
+    },
+    {
+      allowReserved: options?.requestOptions?.skipUrlEncoding,
+    },
+  );
+  return context.path(path).get({
+    ...operationOptionsToRequestParameters(options),
+    headers: { accept: "application/json", ...options.requestOptions?.headers },
+  });
+}
+
+export async function _getStatusDeserialize(result: PathUncheckedResponse): Promise<Monitor> {
+  const expectedStatuses = ["200"];
+  if (!expectedStatuses.includes(result.status)) {
+    throw createRestError(result);
+  }
+
+  return monitorDeserializer(result.body);
+}
+
+/** Performs the getStatus operation. */
+export async function getStatus(
+  context: Client,
+  id: string,
+  options: GetStatusOptionalParams = { requestOptions: {} },
+): Promise<Monitor> {
+  const result = await _getStatusSend(context, id, options);
+  return _getStatusDeserialize(result);
+}
+```
+
+## Restore poller
+
 ```ts restorePoller
-export function restorePoller<
-  TResponse extends PathUncheckedResponse,
-  TResult,
-  TState extends OperationState<TResult> = OperationState<TResult>,
->(
-  client: DuplicateMetadataClient,
+export function restorePoller<TResponse extends PathUncheckedResponse, TResult>(
+  client: PlainLroServiceClient,
   serializedState: string,
-  sourceOperation: (...args: any[]) => PollerLike<TState, TResult>,
+  sourceOperation: (...args: any[]) => PollerLike<OperationState<TResult>, TResult>,
   options?: RestorePollerOptions<TResult>,
-): PollerLike<TState, TResult> {
+): PollerLike<OperationState<TResult>, TResult> {
   const pollerConfig = deserializeState(serializedState).config;
   const { initialRequestUrl, requestMethod, metadata } = pollerConfig;
   if (!initialRequestUrl || !requestMethod) {
@@ -396,11 +529,8 @@ export function restorePoller<
   }
   const resourceLocationConfig = metadata?.["resourceLocationConfig"] as
     ResourceLocationConfig | undefined;
-  const {
-    deserializer,
-    expectedStatuses = [],
-    getOperationMetadata,
-  } = getDeserializationHelper(initialRequestUrl, requestMethod) ?? {};
+  const { deserializer, expectedStatuses = [] } =
+    getDeserializationHelper(initialRequestUrl, requestMethod) ?? {};
   const deserializeHelper = options?.processResponseBody ?? deserializer;
   if (!deserializeHelper) {
     throw new Error(
@@ -419,21 +549,47 @@ export function restorePoller<
       restoreFrom: serializedState,
       initialRequestUrl,
       apiVersion,
-      getOperationMetadata,
     },
-  ) as PollerLike<TState, TResult>;
+  );
 }
+```
 
-const deserializeMap: Record<string, DeserializationHelper> = {
-  "POST /second": {
-    deserializer: _deserializeJobDeserialize,
-    expectedStatuses: ["202", "200", "201"],
-    getOperationMetadata: _deserializeJobGetOperationMetadata,
-  },
-  "POST /first": {
-    deserializer: _deserializeJobDeserializeFirst,
-    expectedStatuses: ["202", "200", "201"],
-    getOperationMetadata: _deserializeJobGetOperationMetadataFirst,
-  },
-};
+## Classical client
+
+```ts classicClient
+import { startJob, getStatus } from "./api/operations.js";
+import { StartJobOptionalParams, GetStatusOptionalParams } from "./api/options.js";
+import { Monitor, Result } from "./models/models.js";
+import { PollerLike, OperationState } from "@azure/core-lro";
+import { Pipeline } from "@azure/core-rest-pipeline";
+
+export type { PlainLroServiceClientOptionalParams } from "./api/plainLroServiceContext.js";
+
+/** Client for PlainLroService. */
+export class PlainLroServiceClient {
+  private _client: PlainLroServiceContext;
+  /** The pipeline used by this client to make requests */
+  public readonly pipeline: Pipeline;
+
+  /** Creates an instance of PlainLroServiceClient. */
+  constructor(endpointParam: string, options: PlainLroServiceClientOptionalParams = {}) {
+    this._client = createPlainLroService(endpointParam, options);
+    this.pipeline = this._client.pipeline;
+  }
+
+  /** Performs the startJob operation. */
+  startJob(
+    options: StartJobOptionalParams = { requestOptions: {} },
+  ): PollerLike<OperationState<Result>, Result> {
+    return startJob(this._client, options);
+  }
+
+  /** Performs the getStatus operation. */
+  getStatus(
+    id: string,
+    options: GetStatusOptionalParams = { requestOptions: {} },
+  ): Promise<Monitor> {
+    return getStatus(this._client, id, options);
+  }
+}
 ```

@@ -1,10 +1,12 @@
 import { getClient } from "@azure-rest/core-client";
+import { OperationState, PollerLike } from "@azure/core-lro";
 import { createHttpHeaders } from "@azure/core-rest-pipeline";
 import { describe, expect, it, vi } from "vitest";
 import {
   getLongRunningPoller,
   getPathParameterFromUrl,
 } from "../../../static/static-helpers/pollingHelpers.js";
+import { getSimplePoller } from "../../../static/static-helpers/simplePollerHelpers.js";
 
 describe("LRO operation metadata", () => {
   it("refreshes missing values and retains metadata after cancellation", async () => {
@@ -168,5 +170,46 @@ describe("LRO operation metadata", () => {
     });
     expect(await poller.pollUntilDone()).toEqual({ progress: 999 });
     expect(Reflect.get(poller.operationState!, "progress")).toBe(42);
+  });
+
+  it("exposes live metadata through getSimplePoller for compatibility-lro", async () => {
+    interface CustomOperationState extends OperationState<{ done: boolean }> {
+      readonly progress?: number;
+    }
+    const client = getClient("https://example.test", {
+      httpClient: {
+        async sendRequest(request) {
+          const initial = request.method === "POST";
+          return {
+            request,
+            status: initial ? 202 : 200,
+            headers: createHttpHeaders({
+              "content-type": "application/json",
+              ...(initial ? { "operation-location": "https://example.test/operations/123" } : {}),
+            }),
+            bodyAsText: JSON.stringify(
+              initial ? { progress: 1 } : { status: "Succeeded", progress: 100, done: true },
+            ),
+          };
+        },
+      },
+    });
+    const poller = getLongRunningPoller(
+      client,
+      async (response) => ({ done: Boolean(response.body?.done) }),
+      ["200", "202"],
+      {
+        getInitialResponse: () => client.path("/start").post(),
+        initialResponseStatusMonitorStatuses: ["202"],
+        updateIntervalInMs: 0,
+        getOperationMetadata: (response) => ({ progress: response?.body?.progress }),
+      },
+    ) as PollerLike<CustomOperationState, { done: boolean }>;
+    await poller.submitted();
+
+    const simplePoller = getSimplePoller(poller);
+    expect(simplePoller.getOperationState().progress).toBe(1);
+    expect(await simplePoller.pollUntilDone()).toEqual({ done: true });
+    expect(simplePoller.getOperationState().progress).toBe(100);
   });
 });

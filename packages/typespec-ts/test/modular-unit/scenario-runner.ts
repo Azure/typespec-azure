@@ -168,13 +168,20 @@ const OUTPUT_CODE_BLOCK_TYPES: Record<string, EmitterFunction> = {
       withRestorePoller: true,
     });
     const restorePoller = result?.[0]?.getProject().getSourceFileOrThrow("restorePollerHelpers.ts");
-    return [
-      restorePoller!.getFunctionOrThrow("restorePoller").getText(),
-      restorePoller!
-        .getVariableDeclarationOrThrow("deserializeMap")
-        .getVariableStatementOrThrow()
-        .getText(),
-    ].join("\n\n");
+    return restorePoller!.getFunctionOrThrow("restorePoller").getText();
+  },
+
+  "(ts|typescript) restorePoller deserializeMap": async (tsp, _, namedUnknownArgs) => {
+    const configs = namedUnknownArgs ? (namedUnknownArgs["configs"] as Record<string, string>) : {};
+    const result = await emitModularOperationsFromTypeSpec(tsp, {
+      ...configs,
+      withRestorePoller: true,
+    });
+    const restorePoller = result?.[0]?.getProject().getSourceFileOrThrow("restorePollerHelpers.ts");
+    return restorePoller!
+      .getVariableDeclarationOrThrow("deserializeMap")
+      .getVariableStatementOrThrow()
+      .getText();
   },
 
   "(ts|typescript) samples": async (tsp, _, namedUnknownArgs) => {
