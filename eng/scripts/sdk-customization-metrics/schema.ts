@@ -1,5 +1,5 @@
-import type { Target } from "./web/types.ts";
 import { LANGUAGES } from "./web/languages.ts";
+import type { Target } from "./web/types.ts";
 import { CATEGORIES, LEGACY_CATEGORIES } from "./web/vocabulary.ts";
 
 // JSON-schema nodes are dynamic by design (closed vocabulary, validated at runtime).

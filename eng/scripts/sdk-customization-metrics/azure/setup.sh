@@ -70,7 +70,7 @@ else
 fi
 SUBJECT="repo:$REPO:environment:sdk-metrics-azure"
 if ! az identity federated-credential show -g "$RG" --identity-name "$IDENTITY" \
-  --name github-sdk-metrics-azure >/dev/null 2>&1; then
+  --name github-sdk-metrics-azure > /dev/null 2>&1; then
   az identity federated-credential create -g "$RG" --identity-name "$IDENTITY" \
     --name github-sdk-metrics-azure --issuer https://token.actions.githubusercontent.com \
     --subject "$SUBJECT" --audiences api://AzureADTokenExchange --query subject -o tsv
@@ -113,7 +113,7 @@ echo "Follow it with: gh run watch --repo $REPO \$(gh run list --repo $REPO --wo
 step "Done"
 echo "Site: $SITE_URL/sdk-customization-metrics/"
 if [ -z "$AUTH_CLIENT_ID" ]; then
-  cat <<EOF
+  cat << EOF
 
 Sign-in is not set up yet, so the site is read-only. Next:
   1. Create an app registration in the tenant your reviewers sign in with:

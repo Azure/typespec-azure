@@ -88,7 +88,6 @@ export function recase(name: string, casing: Map<string, string>): string {
     }),
   ].join(".");
 }
-export const fromJavaNamespace = recase;
 
 const isNamespace = (name: string | undefined): name is string =>
   Boolean(name && /^Azure(\.[A-Z][\w]*)+$/.test(name));

@@ -28,7 +28,7 @@ still excluded) by that layout:
      (`**/static-helpers/**`, `**/restorePollerHelpers.ts`). This happens when `generated/` and
      `src/` were produced by different emitter versions.
 2. **Wrapper** (a `src/**/generated/` folder): everything under it is generated, and every other
-   `src/` file is handwritten. This matches today's behaviour.
+   `src/` file is handwritten. This matches today's behavior.
 3. **Direct** (no `generated/` folder anywhere): a file is generated only if it fits the emitter's
    file layout. Everything else is handwritten.
    - **Modular**, applied at each client root (`src/`, or `src/<sub>/` when that folder has its own
@@ -231,7 +231,7 @@ RLC customizations are extra files next to the emitter output, often named `*Cus
 
 - `ai-translation-text-rest/src/authenticationCustomized.ts`, `src/customClient.ts`
 - `confidential-ledger-rest/src/confidentialLedgerCustomized.ts`
-- `communication-job-router-rest/src/azureCommunicationRoutingServiceCustmizedClient.ts` (sic)
+- `communication-job-router-rest/src/azureCommunicationRoutingServiceCustmizedClient.ts` (sic) <!-- cspell:disable-line -->
 
 The rule needs no name heuristic for these, because "not in the layout" or "no `generated/`
 counterpart" already catches them.

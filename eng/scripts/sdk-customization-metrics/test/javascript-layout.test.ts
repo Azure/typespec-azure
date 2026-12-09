@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { countLibraryLines } from "../lines.ts";
 import {
   codeNavigation,
   entryPoint,
@@ -14,7 +15,6 @@ import {
   jsSkippedFiles,
   navigationContext,
 } from "../navigation.ts";
-import { countLibraryLines } from "../lines.ts";
 import { newScan, scanFiles } from "../source.ts";
 import type { Target } from "../web/types.ts";
 

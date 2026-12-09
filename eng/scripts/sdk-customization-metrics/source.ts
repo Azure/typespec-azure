@@ -2,17 +2,19 @@ import { createHash, randomUUID } from "node:crypto";
 import {
   codeNavigation,
   entryPoint,
+  GENERATED_HEADER,
   javaHandwrittenMembers,
   JS_EDITED,
   JS_REMOVED,
   jsChangedLines,
   jsRemovedFiles,
   jsSkippedFiles,
+  leadingHeader,
   navigationContext,
 } from "./navigation.ts";
 import { identity, scanSchema, validate } from "./schema.ts";
-import type { Analysis, Evidence, Scan, ScanLimits, SourceFile, Target } from "./web/types.ts";
 import { LANGUAGES } from "./web/languages.ts";
+import type { Analysis, Evidence, Scan, ScanLimits, SourceFile, Target } from "./web/types.ts";
 
 // Reads a file's text; supplied by each reader (GitHub API or git clone).
 export type BlobReader = (file: SourceFile) => Promise<string>;
@@ -112,9 +114,7 @@ export function classify(
   const headerApplies = !(dotnetFolder || jsLayout) || /(?:^|\/)generated(?:\/|$)/i.test(path);
   if (
     headerApplies &&
-    /auto[- ]generated|automatically generated|code generated|@Generated\b/i.test(
-      text.slice(0, 6000),
-    )
+    (GENERATED_HEADER.test(leadingHeader(text)) || /^\s*@Generated\b/m.test(text.slice(0, 6000)))
   ) {
     return "generated";
   }
@@ -247,7 +247,7 @@ export function javaMemberRange(text: string, declarationLine: number): [number,
 // Review evidence: the library's handwritten code, most telling first, within a byte budget.
 // Excerpts (Java members, the head of an oversized file) keep their real line numbers.
 const REVIEW_PRIORITY = [
-  /^(?:Python patch|Java customization script|Go custom source)$/,
+  /^(?:Python patch|Java customization script)$/,
   /^Java members without @Generated|\/custom/i,
 ];
 // `baselines`: for JavaScript merge-flow files, the generated/ copy (by src path), so only the

@@ -21,6 +21,7 @@ const LANGUAGES: Record<string, string> = {
 const REPOSITORY =
   /^https:\/\/github\.com\/(Azure\/azure-sdk-for-(?:python|net|js|java|go))\/tree\/[^/]+\/(sdk\/[^?#]+?)\/?$/;
 
+// cspell:ignore paginat serializ bsas
 // Canonical customization categories; an item may match more than one.
 export const TRACKER_CATEGORIES: [string, RegExp][] = [
   ["LRO / polling", /\blro\b|polling|poller/],

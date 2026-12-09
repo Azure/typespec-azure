@@ -331,9 +331,9 @@
           "note": "Models are interfaces built as object literals and variants are expressed by the union type, so there is no constructor to write."
         },
         "go": {
-          "support": "emitter-gap",
-          "confidence": "low",
-          "note": "Models are struct literals; NewX helpers per variant are possible but uncommon."
+          "support": "not-applicable",
+          "confidence": "high",
+          "note": "Not applicable for Go; models are constructed as struct literals."
         }
       }
     },
@@ -686,9 +686,9 @@
           "note": "Models are plain object interfaces with no toString or equality members."
         },
         "go": {
-          "support": "emitter-gap",
-          "confidence": "low",
-          "note": "A String() method is expressible but not generated; no instances observed."
+          "support": "not-applicable",
+          "confidence": "high",
+          "note": "Not applicable for Go."
         }
       }
     },
@@ -1260,9 +1260,9 @@
           "note": "No validation option; JS guidelines discourage validating service parameters client-side."
         },
         "go": {
-          "support": "emitter-gap",
-          "confidence": "low",
-          "note": "No validation option; no instances observed."
+          "support": "not-applicable",
+          "confidence": "high",
+          "note": "By design for Go; discuss with real cases if needed."
         }
       }
     },
@@ -1596,7 +1596,7 @@
         "go": {
           "support": "emitter-gap",
           "confidence": "low",
-          "note": "Go generics are expressible but uncommon in models; no instances observed."
+          "note": "Go generics differ from other languages; discuss with real cases. Needs Go design sign-off."
         }
       }
     },

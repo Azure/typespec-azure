@@ -1,11 +1,22 @@
-import { lineKey, readLineCounts } from "./lines.ts";
-import { stripTypeScriptTypes } from "node:module";
-import { exportGuidelines } from "./guidelines.ts";
 import { randomUUID } from "node:crypto";
 import { link, mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
+import { stripTypeScriptTypes } from "node:module";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
+import { checkAnalysis, checkFinding, findingKey } from "./analysis.ts";
+import { exportGuidelines } from "./guidelines.ts";
+import { lineKey, readLineCounts } from "./lines.ts";
+import { identity, overrideRequestSchema, overrideSchema, scanSchema, validate } from "./schema.ts";
+import {
+  classify,
+  digest,
+  evidenceId,
+  evidenceLines,
+  lines,
+  sourceLineCount,
+  sourceUrl,
+} from "./source.ts";
 import type {
   Dataset,
   Evidence,
@@ -19,17 +30,6 @@ import type {
   Scan,
   Snippet,
 } from "./web/types.ts";
-import { checkAnalysis, checkFinding, findingKey } from "./analysis.ts";
-import { identity, overrideRequestSchema, overrideSchema, scanSchema, validate } from "./schema.ts";
-import {
-  classify,
-  digest,
-  evidenceId,
-  evidenceLines,
-  lines,
-  sourceLineCount,
-  sourceUrl,
-} from "./source.ts";
 
 // TypeScript to browser JavaScript: strip types (no type-only runtime constructs are used)
 // and point relative imports at the emitted .js files.

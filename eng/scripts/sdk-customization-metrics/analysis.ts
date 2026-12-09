@@ -8,8 +8,8 @@ import {
   reviewerSchema,
   validate,
 } from "./schema.ts";
-import type { Analysis, Finding, Scan } from "./web/types.ts";
 import { digest, emptyAnalysis, evidenceLines } from "./source.ts";
+import type { Analysis, Finding, Scan } from "./web/types.ts";
 
 // Model endpoint and budget settings (validated against aiConfigSchema).
 export interface AiConfig {

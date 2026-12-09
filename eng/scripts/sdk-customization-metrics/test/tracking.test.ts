@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import type { FeatureMap, TrackedItem } from "../web/types.ts";
+import { fileURLToPath } from "node:url";
+import { offlineTracking, readLinks, refreshTracking } from "../tracking.ts";
 import {
   MAX_ISSUE_URL,
   markerLine,
@@ -11,7 +12,7 @@ import {
   trackingStatus,
   validateLinks,
 } from "../web/tracking.ts";
-import { offlineTracking, readLinks, refreshTracking } from "../tracking.ts";
+import type { FeatureMap, TrackedItem } from "../web/types.ts";
 
 const item = (overrides: Partial<TrackedItem>): TrackedItem => ({
   url: "https://github.com/Azure/typespec-azure/issues/1",
@@ -223,7 +224,9 @@ test("the committed tracking files are valid", async () => {
     await readFile(new URL("../guidelines/patterns.json", import.meta.url), "utf8"),
   ) as { patterns: { id: string; aliases?: string[] }[] };
   const known = new Set(catalog.patterns.flatMap((item) => [item.id, ...(item.aliases ?? [])]));
-  for (const link of await readLinks(new URL("../tracking/links.json", import.meta.url).pathname))
+  for (const link of await readLinks(
+    fileURLToPath(new URL("../tracking/links.json", import.meta.url)),
+  ))
     if (link.pattern)
       assert.ok(known.has(link.pattern), `${link.url}: unknown pattern ${link.pattern}`);
   const map: FeatureMap = JSON.parse(

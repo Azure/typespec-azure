@@ -1,11 +1,10 @@
 // Publishes the customization guidelines (guidelines/*.md) as a page on the dashboard site,
 // plus the raw Markdown so people and AI tools can fetch them. The renderer supports the
 // subset the guidelines use: headings, paragraphs, lists, tables, code, links, bold.
-import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { PatternCatalog } from "./web/types.ts";
 import { LANGUAGES } from "./web/languages.ts";
+import type { PatternCatalog } from "./web/types.ts";
 
 const GUIDELINES = new URL("./guidelines/", import.meta.url);
 
@@ -130,21 +129,6 @@ export function renderMarkdown(
   return html.join("\n");
 }
 
-// Version of each language's guidelines; reviews made under other versions are re-done.
-export async function guidelineVersions() {
-  const versions: Record<string, string> = {};
-  const general = await readFile(new URL("SKILL.md", GUIDELINES), "utf8");
-  for (const language of LANGUAGES) {
-    const text = await readFile(new URL(`${language.id}.md`, GUIDELINES), "utf8").catch(() => "");
-    versions[language.id] = createHash("sha256")
-      .update(general)
-      .update(text)
-      .digest("hex")
-      .slice(0, 16);
-  }
-  return versions;
-}
-
 export async function readGuidelines(languageId: string) {
   const general = await readFile(new URL("SKILL.md", GUIDELINES), "utf8");
   const specific = await readFile(new URL(`${languageId}.md`, GUIDELINES), "utf8").catch(() => "");
@@ -159,8 +143,8 @@ export async function exportGuidelines(
   outputDirectory: string,
   { repository, branch }: { repository?: string; branch?: string } = {},
 ) {
-  const repo = repository ?? process.env.GITHUB_REPOSITORY ?? "iscai-msft/typespec-azure";
-  const ref = branch ?? process.env.GITHUB_REF_NAME ?? "sdk-customization-metrics";
+  const repo = repository ?? process.env.GITHUB_REPOSITORY ?? "Azure/typespec-azure";
+  const ref = branch ?? process.env.GITHUB_REF_NAME ?? "main";
   const folder = "eng/scripts/sdk-customization-metrics/guidelines";
   await mkdir(join(outputDirectory, "guidelines"), { recursive: true });
   const files = [{ id: "overview", file: "SKILL.md", label: "All languages" }].concat(

@@ -4,8 +4,8 @@
 // client-sent X-MS-CLIENT-PRINCIPAL-* headers and sets them for signed-in users; only then are
 // those headers trusted. Locally, `cli.ts serve --dev-user NAME` signs everyone in as NAME and
 // emulates the /.auth endpoints the page uses.
-import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { canReview, handleReviews, type Principal, type ReviewStore } from "./reviews.ts";
 
@@ -116,9 +116,8 @@ export function createReviewServer(options: ServerOptions): Server {
           reviewer: canReview(principal, options.reviewers),
         });
       if (options.devUser && url.pathname.startsWith("/.auth/")) {
-        // App Service handles these in Azure; locally, signing in and out just returns.
-        const next = url.searchParams.get("post_login_redirect_uri") ?? "/";
-        response.writeHead(302, { location: next.startsWith("/") ? next : "/" });
+        // App Service handles these in Azure; locally, signing in and out returns to the root.
+        response.writeHead(302, { location: "/" });
         return response.end();
       }
       if (request.method !== "GET" && request.method !== "HEAD")

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { LineCount, NavigationLink, Target } from "../web/types.ts";
 import {
+  backfillLineCounts,
   codeLines,
   countLibraryLines,
-  backfillLineCounts,
   lineKey,
   LINES_METHOD,
 } from "../lines.ts";
 import { lineShare } from "../web/data.ts";
+import type { LineCount, NavigationLink, Target } from "../web/types.ts";
 
 test("code lines skip blanks and comments", () => {
   assert.equal(
@@ -137,7 +137,7 @@ test("backfill counts each scan's commit once and only what is missing", async (
     commit,
     observedAt,
     target,
-    navigation: [link("sdk/y/custom.go", "Go custom source")],
+    navigation: [link("sdk/y/custom.go", "Go handwritten source")],
     coverage: { status: "partial" },
   });
   const reads: string[][] = [];

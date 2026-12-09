@@ -12,13 +12,14 @@
 // Then npm: JavaScript packages whose latest release is marked deprecated on the registry
 // (read-only). NuGet and Maven are not read, so a .NET or Java library deprecated only there
 // is not detected; PyPI's "Inactive" classifier comes from setup.py, already checked.
-import { readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import type { Deprecation, DeprecationStore, Inventory } from "./web/types.ts";
 
 export type { Deprecation, DeprecationStore };
 
 export const DEPRECATION_METHOD = "repo-files-v1";
 
+// cspell:ignore deprecat
 const README =
   /(this (package|library|sdk|module) (has been|is now|is|was) (deprecated|retired))|(this (package|library|sdk|module) will no longer be maintained)|(\*\*\s*deprecat(ed|ion (notice|message))\s*\*\*)|(^\s*>?\s*\**deprecated\**\s*:)/im;
 
@@ -111,7 +112,7 @@ export async function findDeprecations(
     const key = `${library.repo}:${library.root}`;
     if (library.language !== "javascript" || libraries[key]) continue;
     const response = await get(
-      `https://registry.npmjs.org/${library.package.replace("/", "%2f")}`,
+      `https://registry.npmjs.org/${library.package.replaceAll("/", "%2f")}`,
     ).catch(() => null);
     if (!response?.ok) continue;
     const document = (await response.json()) as {
@@ -123,15 +124,6 @@ export async function findDeprecations(
     if (message) libraries[key] = { file: `npm (${latest})`, evidence: message.slice(0, 240) };
   }
   return { version: 1, method: DEPRECATION_METHOD, checkedAt: now.toISOString(), libraries };
-}
-
-export async function readDeprecations(path: string): Promise<DeprecationStore | null> {
-  try {
-    return JSON.parse(await readFile(path, "utf8"));
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-    throw error;
-  }
 }
 
 export async function writeDeprecations(path: string, store: DeprecationStore) {

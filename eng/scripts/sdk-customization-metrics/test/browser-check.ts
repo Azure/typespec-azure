@@ -4,8 +4,8 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { chromium } from "playwright";
 import type { Browser } from "playwright";
+import { chromium } from "playwright";
 import { findingKey } from "../analysis.ts";
 import { capture, newScan } from "../source.ts";
 import { append, exportData } from "../store.ts";
@@ -190,7 +190,7 @@ try {
   await page.locator("#status").selectOption("AI-reviewed");
   assert.equal(await page.locator("#findings article").count(), 1);
   await page.locator("#findings article details").first().locator("summary").click();
-  assert.match(await page.locator("#findings article pre").innerText(), /<script>/);
+  assert.ok((await page.locator("#findings article pre").innerText()).includes("<script>"));
   assert.equal(await page.locator("article script").count(), 0);
   assert.equal(
     await page.evaluate(() => (window as unknown as { injected?: unknown }).injected),

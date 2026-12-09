@@ -7,6 +7,8 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
+import { applyNamespaces, resolveNamespaces, type SpecRepository } from "./namespaces.ts";
+import { LANGUAGES, isSkippedRoot, planeOf } from "./web/languages.ts";
 import type {
   Inventory,
   InventoryLibrary,
@@ -14,8 +16,6 @@ import type {
   ReleaseInfo,
   Target,
 } from "./web/types.ts";
-import { LANGUAGES, isSkippedRoot, planeOf } from "./web/languages.ts";
-import { applyNamespaces, resolveNamespaces, type SpecRepository } from "./namespaces.ts";
 
 const run = promisify(execFile);
 export const INVENTORY_VERSION = 1;

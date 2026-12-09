@@ -6,6 +6,7 @@
 // only need a read token (the workflow token); without one the 60-requests-an-hour anonymous
 // limit applies. Nothing is written to GitHub.
 import { readFile } from "node:fs/promises";
+import { MARKER, parseIssueUrl, parseMarkers, sameTarget, validateLinks } from "./web/tracking.ts";
 import type {
   TrackedItem,
   TrackedPullRequest,
@@ -13,7 +14,6 @@ import type {
   TrackingLink,
   TrackingTarget,
 } from "./web/types.ts";
-import { MARKER, parseIssueUrl, parseMarkers, sameTarget, validateLinks } from "./web/tracking.ts";
 
 // Where marker search looks: the orgs that own the SDK, emitter and spec repositories, and the
 // dashboard's own fork.

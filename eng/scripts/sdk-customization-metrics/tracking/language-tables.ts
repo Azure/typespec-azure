@@ -4,8 +4,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LANGUAGES } from "../web/languages.ts";
 import { patternLabel } from "../web/data.ts";
+import { LANGUAGES } from "../web/languages.ts";
 import { COVERAGE_LABELS, SUPPORT_LABELS } from "../web/tracking.ts";
 import type { FeatureMap, LanguageCapability, LanguageId, PatternCatalog } from "../web/types.ts";
 

@@ -4,26 +4,22 @@ import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promis
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { test } from "node:test";
 import type { TestContext } from "node:test";
-import type {
-  Dataset,
-  Decision,
-  Filters,
-  Finding,
-  FindingRecord,
-  Inventory,
-  InventoryLibrary,
-  LanguageConfig,
-  LibraryRow,
-  Observation,
-  Override,
-  PackageRecord,
-  Scan,
-  Target,
-} from "../web/types.ts";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import type { AiConfig } from "../analysis.ts";
 import { analyze, checkAnalysis, findingKey, ModelClient } from "../analysis.ts";
+import { applyReviews } from "../apply-reviews.ts";
+import type { Repository } from "../discover.ts";
+import {
+  discoverAll,
+  discoverLanguage,
+  inventoryChanges,
+  inventoryTargets,
+  releaseInfo,
+} from "../discover.ts";
 import { importLegacy, parseTsv } from "../legacy.ts";
+import { recase, resolveNamespaces, tspconfigNamespaces } from "../namespaces.ts";
 import {
   codeNavigation,
   entryPoint,
@@ -31,7 +27,16 @@ import {
   navigationContext,
 } from "../navigation.ts";
 import { publishSite } from "../publish.ts";
+import { ExchangeClient, reviewScans } from "../review.ts";
+import {
+  canReview,
+  FileReviewStore,
+  handleReviews,
+  parseReview,
+  parseReviewers,
+} from "../reviews.ts";
 import { analystSchema, identity, reviewerSchema, scanSchema, validate } from "../schema.ts";
+import { createReviewServer } from "../server.ts";
 import {
   capture,
   classify,
@@ -44,55 +49,50 @@ import {
 } from "../source.ts";
 import {
   append,
-  poolDataset,
   createOverride,
   effectiveDataset,
   effectiveObservations,
   exportData,
+  poolDataset,
   readState,
   validateScan,
 } from "../store.ts";
-import type { Repository } from "../discover.ts";
-import { applyReviews } from "../apply-reviews.ts";
-import { recase, resolveNamespaces, tspconfigNamespaces } from "../namespaces.ts";
-import {
-  canReview,
-  FileReviewStore,
-  handleReviews,
-  parseReview,
-  parseReviewers,
-} from "../reviews.ts";
-import { createReviewServer } from "../server.ts";
-import type { AiConfig } from "../analysis.ts";
-import type { SelectedView } from "../web/data.ts";
+import { categorize, normalizeTracker, parseCsv } from "../tracker.ts";
 import { coverageGroups, fileUrl, filterCodeLinks, filterFindings } from "../web/app.ts";
+import type { SelectedView } from "../web/data.ts";
 import {
   breakdown,
   canonicalCategory,
   filterLibraries,
   findingCategory,
   historyRows,
-  mergeLibraries,
   isDormant,
+  mergeLibraries,
+  patternLabel,
   reduciblePatterns,
   selectView,
-  serviceOf,
-  patternLabel,
-  unpoolDataset,
   serviceName,
+  serviceOf,
   specService,
   trackerBreakdown,
+  unpoolDataset,
 } from "../web/data.ts";
-import { categorize, normalizeTracker, parseCsv } from "../tracker.ts";
-import { ExchangeClient, reviewScans } from "../review.ts";
-import {
-  discoverAll,
-  discoverLanguage,
-  inventoryChanges,
-  inventoryTargets,
-  releaseInfo,
-} from "../discover.ts";
 import { languageById, planeOf } from "../web/languages.ts";
+import type {
+  Dataset,
+  Decision,
+  Filters,
+  Finding,
+  FindingRecord,
+  Inventory,
+  InventoryLibrary,
+  LibraryRow,
+  Observation,
+  Override,
+  PackageRecord,
+  Scan,
+  Target,
+} from "../web/types.ts";
 
 test("customization navigation rejects boilerplate, generated code and formatting-only overlays", () => {
   const python = "sdk/lib/_patch.py";
@@ -1365,7 +1365,7 @@ test("history leaves entry points unmeasured for scans that predate discovery", 
 });
 
 test("the checked-in tracker validates and publishes only when passed explicitly", async (t) => {
-  const csv = new URL("../tracker/dataplane-tracker.csv", import.meta.url).pathname;
+  const csv = fileURLToPath(new URL("../tracker/dataplane-tracker.csv", import.meta.url));
   const tracker = normalizeTracker(await readFile(csv, "utf8"));
   assert.ok(tracker.libraries.length > 0);
   for (const library of tracker.libraries) {
@@ -1885,17 +1885,47 @@ test("entry points follow the language guidelines", () => {
     codeNavigation("java", model, java.replace("    @Override\n", "    @Generated\n")),
     null,
   );
-  // Go: any handwritten file, even inside internal/generated; generated headers excluded.
+  // Java customization scripts: generated header text inside string literals is not a file
+  // header, and customizeAst/addImport/removeFile/replaceFile count as substantive edits.
+  const javaCustomization =
+    "sdk/monitor/azure-monitor-ingestion/customization/src/main/java/MonitorIngestionCustomizations.java";
+  const javaReplaceFile = [
+    "// Copyright (c) Microsoft Corporation.",
+    "public class MonitorIngestionCustomizations extends Customization {",
+    "  public void customize(LibraryCustomization c, Logger l) {",
+    '    c.getRawEditor().replaceFile("src/main/java/module-info.java",',
+    '      "// Code generated by Microsoft (R) AutoRest Code Generator.\\n");',
+    "  }",
+    "}",
+  ].join("\n");
+  assert.ok(codeNavigation("java", javaCustomization, javaReplaceFile));
+  assert.equal(classify(javaCustomization, javaReplaceFile), "handwritten-marker");
+  for (const call of ["customizeAst", "addImport", "removeFile", "replaceFile"]) {
+    assert.ok(
+      codeNavigation("java", javaCustomization, `class C { void f() { editor.${call}("x"); } }\n`),
+      `expected ${call} to count as Java customization`,
+    );
+  }
+  // Go: rely on the generated header comment, not zz_/custom_ filenames.
   const go = "sdk/data/azappconfig/internal/generated/custom_client.go";
-  assert.equal(entryPoint("go", go), "Go custom source");
+  assert.equal(entryPoint("go", go), "Go handwritten source");
   assert.equal(entryPoint("go", "sdk/storage/azblob/blockblob/client.go"), "Go handwritten source");
-  assert.equal(entryPoint("go", "sdk/x/zz_models.go"), "");
+  assert.equal(entryPoint("go", "sdk/x/zz_models.go"), "Go handwritten source");
   assert.ok(codeNavigation("go", go, "package generated\n\nfunc (c *Client) Next() {}\n"));
+  assert.ok(codeNavigation("go", "sdk/x/zz_custom.go", "package x\n\nfunc Custom() {}\n"));
   assert.equal(
     codeNavigation(
       "go",
-      "sdk/x/client.go",
-      "// Code generated by Microsoft (R) AutoRest. DO NOT EDIT.\nfunc A() {}\n",
+      "sdk/x/zz_client.go",
+      "// Code generated by Microsoft (R) Go Code Generator. DO NOT EDIT.\npackage x\nfunc A() {}\n",
+    ),
+    null,
+  );
+  assert.equal(
+    codeNavigation(
+      "go",
+      "sdk/x/version.go",
+      '// Code generated by Microsoft (R) Go Code Generator.\npackage x\nconst moduleVersion = "v1.0.0"\nfunc V() {}\n',
     ),
     null,
   );

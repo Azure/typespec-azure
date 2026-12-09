@@ -120,10 +120,6 @@ export function closedAt(items: TrackedItem[]): string | null {
   return dates.length ? dates.sort().at(-1)! : null;
 }
 
-export function itemsFor(items: TrackedItem[], match: (target: TrackingTarget) => boolean) {
-  return items.filter((item) => item.targets.some(match));
-}
-
 export const COVERAGE_LABELS: Record<FeatureCoverage, string> = {
   gap: "Needs a new feature",
   partial: "Partly supported",

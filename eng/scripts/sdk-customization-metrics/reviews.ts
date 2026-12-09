@@ -7,8 +7,8 @@
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { OverrideRequest } from "./web/types.ts";
 import { overrideRequestSchema, validate } from "./schema.ts";
+import type { OverrideRequest } from "./web/types.ts";
 
 export interface ReviewSubmission {
   id: string;

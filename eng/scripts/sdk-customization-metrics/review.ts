@@ -10,8 +10,8 @@ import { analyze } from "./analysis.ts";
 import { readGuidelines } from "./guidelines.ts";
 import { validate } from "./schema.ts";
 import { digest } from "./source.ts";
-import type { Analysis, InventoryLibrary, Scan } from "./web/types.ts";
 import { specService } from "./web/data.ts";
+import type { InventoryLibrary, Scan } from "./web/types.ts";
 
 export class PendingResponse extends Error {}
 

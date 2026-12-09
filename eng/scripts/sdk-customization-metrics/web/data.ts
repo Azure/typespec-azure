@@ -1,6 +1,5 @@
+import { languageById, planeOf } from "./languages.ts";
 import type {
-  LibraryHealth,
-  PooledDataset,
   CandidateLink,
   Dataset,
   DeprecationStore,
@@ -8,14 +7,14 @@ import type {
   FindingRecord,
   GeneratorAddressable,
   Inventory,
-  InventoryLibrary,
+  LibraryHealth,
   LibraryRow,
   Observation,
   PackageRecord,
   PatternCatalog,
+  PooledDataset,
   Tracker,
 } from "./types.ts";
-import { languageById, planeOf } from "./languages.ts";
 
 // Anything with a package name and/or repository root can be assigned a service.
 export type ServiceSource = { package?: string; root?: string; language?: string };
@@ -168,40 +167,6 @@ export function breakdown(
 }
 export function languageLabel(language: string): string {
   return languageById.get(language)?.label ?? language;
-}
-export function groupKey(
-  group: BreakdownGroup,
-  item: FindingRecord | CandidateLink,
-  packages: Map<string, PackageRecord>,
-): string {
-  if (group === "service") return serviceOf(packages.get(item.identity) ?? item);
-  if (group === "category")
-    return ("category" in item ? item.category : undefined) ?? "Unclassified candidate";
-  if (group === "library") return item.identity;
-  return item.language;
-}
-// One row per group with both measures, so the chart and its table never disagree.
-export function breakdownTable(view: SelectedView, group: BreakdownGroup = "language") {
-  const packages = new Map(view.scope.map((item) => [item.identity, item]));
-  const rows = new Map<
-    string,
-    { key: string; accepted: number; candidates: number; libraries: Set<string> }
-  >();
-  const row = (key: string) => {
-    if (!rows.has(key)) rows.set(key, { key, accepted: 0, candidates: 0, libraries: new Set() });
-    return rows.get(key)!;
-  };
-  for (const item of view.accepted) {
-    const entry = row(groupKey(group, item, packages));
-    entry.accepted += 1;
-    entry.libraries.add(item.identity);
-  }
-  for (const item of view.candidates) {
-    const entry = row(groupKey(group, item, packages));
-    entry.candidates += 1;
-    entry.libraries.add(item.identity);
-  }
-  return [...rows.values()].map((item) => ({ ...item, libraries: item.libraries.size }));
 }
 // Handwritten share of code lines over packages with line counts. Languages whose detection is
 // a heuristic (JavaScript) are left out, as in the customized-library numbers.
@@ -422,10 +387,8 @@ function matchNamespaceByPackage(rows: LibraryRow[]): LibraryRow[] {
     if (row.spec?.namespace || isNamespace(row.service)) continue;
     const management = row.plane === "management";
     // Management packages: azure-mgmt-x, azure-resourcemanager-x, @azure/arm-x, armx.
-    const core = packageCore(row.package).replace(
-      management ? /^(?:mgmt|resourcemanager|arm)/ : /^$/,
-      "",
-    );
+    const rawCore = packageCore(row.package);
+    const core = management ? rawCore.replace(/^(?:mgmt|resourcemanager|arm)/, "") : rawCore;
     if (core.length < 4) continue;
     const namespaces = byPlane.get(row.plane) ?? [];
     const target = management ? `resourcemanager${core}` : core;

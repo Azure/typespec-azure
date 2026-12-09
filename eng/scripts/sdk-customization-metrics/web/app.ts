@@ -5,27 +5,28 @@ import {
   filterCodeLinks,
   filterFindings,
   filterLibraries,
+  healthSummary,
   historyRows,
   languageLabel,
-  scanJudged,
-  healthSummary,
   libraryVariant,
   lineShare,
   mergeLibraries,
   patternLabel,
   patternResolver,
   reduciblePatterns,
+  scanJudged,
   selectView,
   serviceName,
   trackerBreakdown,
   unpoolDataset,
 } from "./data.ts";
-import { LANGUAGES, PLANES, languageById } from "./languages.ts";
 import { HISTORY_EVENTS, type HistoryEvent } from "./history-events.ts";
+import { findingReview, libraryReview, loadReviewState, type ReviewState } from "./human-review.ts";
+import { LANGUAGES, PLANES, languageById } from "./languages.ts";
 import {
   COVERAGE_LABELS,
-  TRACKING_LABELS,
   SUPPORT_LABELS,
+  TRACKING_LABELS,
   closedAt,
   languageCapability,
   markerLine,
@@ -34,20 +35,19 @@ import {
   trackingStatus,
   type TrackingStatus,
 } from "./tracking.ts";
-import { findingReview, libraryReview, loadReviewState, type ReviewState } from "./human-review.ts";
 import type {
   CandidateLink,
   Dataset,
   DeprecationStore,
   FeatureCoverage,
   FeatureMap,
-  QualityStore,
   Filters,
   FindingRecord,
   Inventory,
   LibraryRow,
   PackageRecord,
   PatternCatalog,
+  QualityStore,
   Snippet,
   TrackedItem,
   Tracker,
@@ -57,15 +57,65 @@ import type {
 } from "./types.ts";
 export { filterCodeLinks, filterFindings } from "./data.ts";
 
+type Child = Node | string | false | null | undefined;
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className: string | false | null | undefined,
+  ...children: Child[]
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  for (const child of children)
+    if (child !== false && child !== null && child !== undefined) node.append(child);
+  return node;
+}
+
 function element<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   text?: string,
   className?: string,
+  ...children: Child[]
 ): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
+  return el(tag, className, text, ...children);
+}
+
+function btn(
+  label: string,
+  className: string,
+  onClick: (event: MouseEvent) => void,
+  ariaLabel?: string,
+): HTMLButtonElement {
+  const node = element("button", label, className);
+  node.type = "button";
+  if (ariaLabel) node.setAttribute("aria-label", ariaLabel);
+  node.addEventListener("click", onClick);
   return node;
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => (n === 1 ? one : many);
+const pushMap = <K, V>(map: Map<K, V[]>, key: K, value: V) => {
+  const list = map.get(key);
+  if (list) list.push(value);
+  else map.set(key, [value]);
+};
+const incMap = <K>(map: Map<K, number>, key: K, delta = 1) =>
+  map.set(key, (map.get(key) ?? 0) + delta);
+
+async function fetchJson<T>(url: string, valid?: (value: any) => boolean): Promise<T | null> {
+  const res = await fetch(url, { cache: "no-store" }).catch(() => null);
+  if (!res?.ok) return null;
+  const parsed = await res.json();
+  if (valid && !valid(parsed)) return null;
+  return parsed as T;
+}
+
+function fillSelect(id: string, items: [string, string][], keepCurrent = false) {
+  const select = byId<HTMLSelectElement>(id);
+  const current = select.value;
+  if (keepCurrent) select.replaceChildren(select.options[0]);
+  for (const [value, label] of items)
+    select.append(Object.assign(element("option", label), { value }));
+  if (keepCurrent) select.value = items.some(([value]) => value === current) ? current : "";
 }
 
 function byId<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -73,7 +123,6 @@ function byId<T extends HTMLElement = HTMLElement>(id: string): T {
   if (!node) throw new Error(`Missing #${id}`);
   return node as T;
 }
-// Form controls whose id is only known at runtime (filters, presets).
 
 // JavaScript package layouts (guidelines/javascript.md).
 const JS_LAYOUT_TEXT = {
@@ -91,17 +140,10 @@ const mergeGapText = (gaps: string[]) =>
 
 const control = (id: string) => byId<HTMLInputElement | HTMLSelectElement>(id);
 
-// A pattern's display name (catalog name, or the id in words); set once the catalog loads.
 let patternName = (id: string) => patternLabel(id);
-
-// Human review: loaded once at start; rerender redraws the page after a review is submitted.
 let reviewState: ReviewState | null = null;
 let rerender = () => {};
-
-// Issue tracking (tracking.json) and the feature each pattern needs (tracking-features.json),
-// both optional; loaded once at start.
 let tracking: TrackingData | null = null;
-// Code health from SDK repository history (quality.json), optional.
 let quality: QualityStore | null = null;
 let features: FeatureMap | null = null;
 let resolvePatternId = (id: string) => id;
@@ -110,47 +152,45 @@ const linkedItems = (match: (target: TrackingTarget) => boolean): TrackedItem[] 
   (tracking?.items ?? []).filter((item) => item.targets.some(match));
 const patternItems = (id: string) =>
   linkedItems((target) => Boolean(target.pattern) && resolvePatternId(target.pattern!) === id);
-
-// Instances in a language that cannot express their pattern are not counted as reducible.
 const languageLimited = (finding: FindingRecord, patternId: string) =>
   languageCapability(features, patternId, finding.language)?.support === "language-limitation";
 
 function featureFor(patternId: string) {
   const entry = features?.patterns[patternId];
-  if (!entry) return null;
-  return { ...entry, feature: features!.features[entry.feature] ?? null };
+  return entry ? { ...entry, feature: features!.features[entry.feature] ?? null } : null;
 }
 
-function trackingPill(status: TrackingStatus | "untracked") {
-  return element("span", TRACKING_LABELS[status], `pill tracking-${status}`);
-}
+const trackingPill = (status: TrackingStatus | "untracked") =>
+  element("span", TRACKING_LABELS[status], `pill tracking-${status}`);
+const coveragePill = (coverage: FeatureCoverage) =>
+  element("span", COVERAGE_LABELS[coverage], `pill coverage-${coverage}`);
 
-function coveragePill(coverage: FeatureCoverage) {
-  return element("span", COVERAGE_LABELS[coverage], `pill coverage-${coverage}`);
-}
-
-// "typespec#123" links with the item's state, plus pull requests on linked issues.
 function issueList(items: TrackedItem[]) {
   const list = element("span", undefined, "issue-list");
   for (const item of items) {
     const state =
       item.state === "unknown" ? "" : item.kind === "pull" ? `PR ${item.state}` : item.state;
-    const link = externalLink(item.url, `${item.repo.split("/")[1]}#${item.number}`);
-    link.className = `issue-link issue-${item.state}`;
-    link.title = [
-      item.title,
-      state,
-      item.assignees.length ? `assigned to ${item.assignees.join(", ")}` : "",
-    ]
-      .filter(Boolean)
-      .join(" · ");
+    const link = Object.assign(
+      externalLink(item.url, `${item.repo.split("/")[1]}#${item.number}`),
+      {
+        className: `issue-link issue-${item.state}`,
+        title: [
+          item.title,
+          state,
+          item.assignees.length ? `assigned to ${item.assignees.join(", ")}` : "",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      },
+    );
     list.append(link);
-    for (const pull of item.pullRequests.filter((entry) => entry.state !== "closed")) {
-      const pr = externalLink(pull.url, `PR ${pull.repo.split("/")[1]}#${pull.number}`);
-      pr.className = `issue-link issue-${pull.state}`;
-      pr.title = `${pull.title} · ${pull.draft ? "draft" : pull.state}`;
-      list.append(pr);
-    }
+    for (const pull of item.pullRequests.filter((entry) => entry.state !== "closed"))
+      list.append(
+        Object.assign(externalLink(pull.url, `PR ${pull.repo.split("/")[1]}#${pull.number}`), {
+          className: `issue-link issue-${pull.state}`,
+          title: `${pull.title} · ${pull.draft ? "draft" : pull.state}`,
+        }),
+      );
   }
   return list;
 }
@@ -164,10 +204,8 @@ interface IssueDraft {
   defaultRepo: string;
 }
 
-// Repositories offered for an issue: TypeSpec/TCGC, the languages' emitters, the spec repo
-// and the languages' SDK repos. The default follows what the feature map says is missing.
 function issueRepos(languages: string[], coverage: FeatureCoverage | null) {
-  const repos: { repo: string; label: string }[] = [
+  const repos = [
     { repo: "Azure/typespec-azure", label: "TCGC and Azure libraries (Azure/typespec-azure)" },
     { repo: "microsoft/typespec", label: "TypeSpec core and emitters (microsoft/typespec)" },
   ];
@@ -187,7 +225,6 @@ function issueRepos(languages: string[], coverage: FeatureCoverage | null) {
     const language = languageById.get(id as never);
     if (!language) continue;
     const existing = repos.find((item) => item.repo === language.repo);
-    // .NET: the emitter and the SDK share Azure/azure-sdk-for-net.
     if (existing) existing.label = `${language.label} emitter and SDK (${language.repo})`;
     else repos.push({ repo: language.repo, label: `${language.label} SDK (${language.repo})` });
   }
@@ -204,57 +241,40 @@ function issueRepos(languages: string[], coverage: FeatureCoverage | null) {
 const dashboardLink = (params: Record<string, string>) =>
   `${location.origin}${location.pathname}?${new URLSearchParams(params)}`;
 
-// "File an issue" opens GitHub's own new-issue page, prefilled; the person files it under their
-// account. "Already tracked" gives the marker line to comment on an existing issue instead.
 function openIssueDialog(draft: IssueDraft) {
   let dialog = document.getElementById("issue-dialog") as HTMLDialogElement | null;
   if (!dialog) {
-    dialog = element("dialog", undefined, "issue-dialog") as HTMLDialogElement;
-    dialog.id = "issue-dialog";
+    dialog = Object.assign(element("dialog", undefined, "issue-dialog"), {
+      id: "issue-dialog",
+    }) as HTMLDialogElement;
     document.body.append(dialog);
   }
   const marker = markerLine(draft.target);
-  const form = element("form", undefined, "issue-form");
-  form.method = "dialog";
-  const heading = element("h2", draft.heading);
-  const repoLabel = element("label", "Repository");
-  const repo = element("select");
-  for (const item of draft.repos) {
-    const option = element("option", item.label);
-    option.value = item.repo;
-    repo.append(option);
-  }
+  const repo = element(
+    "select",
+    undefined,
+    undefined,
+    ...draft.repos.map((item) =>
+      Object.assign(element("option", item.label), { value: item.repo }),
+    ),
+  );
   repo.value = draft.defaultRepo;
-  repoLabel.append(repo);
-  const titleLabel = element("label", "Title");
-  const title = element("input");
-  title.value = draft.title;
-  titleLabel.append(title);
-  const bodyLabel = element("label", "Description");
-  const body = element("textarea");
-  body.rows = 12;
-  body.value = draft.body;
-  bodyLabel.append(body);
-  const open = externalLink("#", "Open prefilled issue on GitHub");
-  open.className = "button-link";
+  const title = Object.assign(element("input"), { value: draft.title });
+  const body = Object.assign(element("textarea"), { rows: 12, value: draft.body });
+  const open = Object.assign(externalLink("#", "Open prefilled issue on GitHub"), {
+    className: "button-link",
+  });
   const refresh = () => {
     open.href = newIssueUrl({ repo: repo.value, title: title.value, body: body.value, marker });
   };
   for (const input of [repo, title, body]) input.addEventListener("input", refresh);
   refresh();
-  const note = element(
-    "p",
-    "GitHub opens with this text filled in; you review and submit it under your own account. The last line links the issue back here; keep it.",
-    "muted",
-  );
-  const existing = element("details", undefined, "definition");
-  existing.append(element("summary", "Already tracked in another issue or PR?"));
-  const urlLabel = element("label", "Issue or pull request URL");
-  const url = element("input");
-  url.placeholder = "https://github.com/owner/repo/issues/123";
-  urlLabel.append(url);
+
+  const url = Object.assign(element("input"), {
+    placeholder: "https://github.com/owner/repo/issues/123",
+  });
   const steps = element("div", undefined, "muted");
-  const showSteps = () => {
+  url.addEventListener("input", () => {
     const ref = parseIssueUrl(url.value);
     steps.replaceChildren();
     if (!url.value.trim()) return;
@@ -262,53 +282,67 @@ function openIssueDialog(draft: IssueDraft) {
       steps.append(element("p", "Paste a github.com issue or pull request link.", "warning"));
       return;
     }
-    const code = element("code", marker, "marker-line");
-    const copy = element("button", "Copy", "secondary small");
-    copy.type = "button";
-    copy.addEventListener("click", () => {
+    const copy = btn("Copy", "secondary small", () => {
       void navigator.clipboard?.writeText(marker).then(() => (copy.textContent = "Copied"));
     });
+    const targetJson = Object.entries(draft.target)
+      .map(([k, v]) => `"${k}": "${v}"`)
+      .join(", ");
     steps.append(
       element("p", "Add this line in a comment (or the description) of that issue:"),
-      code,
+      element("code", marker, "marker-line"),
       " ",
       copy,
       " ",
       externalLink(ref.url, `Open ${ref.repo.split("/")[1]}#${ref.number}`),
       element(
         "p",
-        `The dashboard finds it on its next publish. Without access to comment there, add {"url": "${ref.url}", ${Object.entries(
-          draft.target,
-        )
-          .map(([key, value]) => `"${key}": "${value}"`)
-          .join(", ")}} to tracking/links.json by pull request.`,
+        `The dashboard finds it on its next publish. Without access to comment there, add {"url": "${ref.url}", ${targetJson}} to tracking/links.json by pull request.`,
       ),
     );
-  };
-  url.addEventListener("input", showSteps);
-  existing.append(
+  });
+  const form = Object.assign(
     element(
-      "p",
-      "Link it instead of filing a duplicate. Comments count, so this works on issues you did not write.",
+      "form",
+      undefined,
+      "issue-form",
+      element("h2", draft.heading),
+      element("label", "Repository", undefined, repo),
+      element("label", "Title", undefined, title),
+      element("label", "Description", undefined, body),
+      element(
+        "p",
+        "GitHub opens with this text filled in; you review and submit it under your own account. The last line links the issue back here; keep it.",
+        "muted",
+      ),
+      element(
+        "div",
+        undefined,
+        "dialog-actions",
+        open,
+        Object.assign(element("button", "Close", "secondary"), { value: "close" }),
+      ),
+      element(
+        "details",
+        undefined,
+        "definition",
+        element("summary", "Already tracked in another issue or PR?"),
+        element(
+          "p",
+          "Link it instead of filing a duplicate. Comments count, so this works on issues you did not write.",
+        ),
+        element("label", "Issue or pull request URL", undefined, url),
+        steps,
+      ),
     ),
-    urlLabel,
-    steps,
+    { method: "dialog" },
   );
-  const close = element("button", "Close", "secondary");
-  close.value = "close";
-  const actions = element("div", undefined, "dialog-actions");
-  actions.append(open, close);
-  form.append(heading, repoLabel, titleLabel, bodyLabel, note, actions, existing);
   dialog.replaceChildren(form);
   dialog.showModal();
 }
 
-function trackButtons(draft: () => IssueDraft) {
-  const button = element("button", "File or link issue", "secondary small");
-  button.type = "button";
-  button.addEventListener("click", () => openIssueDialog(draft()));
-  return button;
-}
+const trackButtons = (draft: () => IssueDraft) =>
+  btn("File or link issue", "secondary small", () => openIssueDialog(draft()));
 
 // The filter form: one string per control, plus the "accepted" checkbox.
 type FormFilters = Required<
@@ -398,194 +432,126 @@ function sourceLink(snippet: Snippet) {
   return externalLink(url.href, `${snippet.path}:${snippet.startLine}-${snippet.endLine}`);
 }
 
+const BUDGET_TITLES: Record<string, string> = {
+  "File-count limit": "Outside the file-count budget",
+  "File-size limit": "Above the per-file size budget",
+  "Total-byte limit": "Outside the total-byte budget",
+};
+
 function renderPackage(item: PackageRecord) {
-  const details = element("details", undefined, "package-card");
-  const summary = element("summary");
-  summary.append(
-    element("span", item.language, "language-tag"),
-    element("strong", item.package),
-    element(
-      "span",
-      item.coverage.status === "failed" ? "Collection failed" : "Partial inventory",
-      item.coverage.status === "failed" ? "badge warning" : "badge",
-    ),
-  );
-  details.append(summary);
-  const body = element("div", undefined, "package-body");
-  body.append(
-    element(
-      "p",
-      `${item.coverage.capturedFiles} of ${item.coverage.eligibleFiles} eligible source files captured · ${item.coverage.discoveredFiles} files discovered · Module v${item.moduleMajor}`,
-      "package-stats",
-    ),
-    element(
-      "p",
-      `Analysis: ${item.analysisStatus === "missing" ? "Not run" : item.analysisStatus}${item.excluded ? " · Excluded by human" : ""}`,
-    ),
-  );
-  if (item.commit)
-    body.append(
-      externalLink(
-        fileUrl(item.repo, item.commit, item.root, true),
-        `Browse package at ${item.commit.slice(0, 7)}`,
+  const inventory = (title: string, files: { path: string; kind?: string }[], captured: boolean) =>
+    el(
+      "details",
+      "file-group",
+      el("summary", "", `${title} (${files.length})`),
+      el(
+        "div",
+        "table-scroll",
+        el(
+          "table",
+          "",
+          el(
+            "thead",
+            "",
+            el(
+              "tr",
+              "",
+              el("th", "", "Source file"),
+              el("th", "", captured ? "Provenance" : "Coverage"),
+            ),
+          ),
+          el(
+            "tbody",
+            "",
+            ...files.map((file) => {
+              const label = file.path.startsWith(`${item.root}/`)
+                ? file.path.slice(item.root.length + 1)
+                : file.path;
+              return el(
+                "tr",
+                "",
+                el(
+                  "td",
+                  "",
+                  item.commit
+                    ? externalLink(fileUrl(item.repo, item.commit, file.path), label)
+                    : label,
+                ),
+                el("td", "", captured ? file.kind : "Not captured"),
+              );
+            }),
+          ),
+        ),
       ),
     );
-  body.append(
-    element("p", `Scanned ${new Date(item.observedAt).toLocaleString()}`, "muted"),
-    element("p", item.coverage.note, "muted"),
-  );
-  if (item.packageOverride)
-    body.append(
-      element(
+  return el(
+    "details",
+    "package-card",
+    el(
+      "summary",
+      "",
+      el("span", "language-tag", item.language),
+      el("strong", "", item.package),
+      el(
+        "span",
+        item.coverage.status === "failed" ? "badge warning" : "badge",
+        item.coverage.status === "failed" ? "Collection failed" : "Partial inventory",
+      ),
+    ),
+    el(
+      "div",
+      "package-body",
+      el(
         "p",
-        `Human override (${item.overrideStatus}): ${item.packageOverride.reason}`,
-        "override",
+        "package-stats",
+        `${item.coverage.capturedFiles} of ${item.coverage.eligibleFiles} eligible source files captured · ${item.coverage.discoveredFiles} files discovered · Module v${item.moduleMajor}`,
       ),
-    );
-  for (const message of [...item.coverage.errors, ...item.analysisErrors]) {
-    body.append(element("p", `Error: ${message}`, "warning"));
-  }
-  for (const message of item.limitations) body.append(element("p", message, "muted"));
-  const inventory = (
-    title: string,
-    files: { path: string; kind?: string }[],
-    captured: boolean,
-  ) => {
-    const group = element("details", undefined, "file-group");
-    group.append(element("summary", `${title} (${files.length})`));
-    const table = element("table");
-    const head = element("thead");
-    const headings = element("tr");
-    for (const text of ["Source file", captured ? "Provenance" : "Coverage"])
-      headings.append(element("th", text));
-    head.append(headings);
-    table.append(head);
-    const rows = element("tbody");
-    for (const file of files) {
-      const row = element("tr");
-      const cell = element("td");
-      const label = file.path.startsWith(`${item.root}/`)
-        ? file.path.slice(item.root.length + 1)
-        : file.path;
-      if (item.commit) cell.append(externalLink(fileUrl(item.repo, item.commit, file.path), label));
-      else cell.textContent = label;
-      row.append(cell, element("td", captured ? file.kind : "Not captured"));
-      rows.append(row);
-    }
-    table.append(rows);
-    const scroll = element("div", undefined, "table-scroll");
-    scroll.append(table);
-    group.append(scroll);
-    return group;
-  };
-  if (item.sourceFiles?.length)
-    body.append(inventory("Captured source files", item.sourceFiles, true));
-  if (item.coverage.skippedCount && !item.coverage.skipped.length)
-    body.append(
-      element(
+      el(
         "p",
-        `${item.coverage.skippedCount} files outside the scan budgets. The file list is kept for the latest scan only.`,
-        "muted",
+        "",
+        `Analysis: ${item.analysisStatus === "missing" ? "Not run" : item.analysisStatus}${item.excluded ? " · Excluded by human" : ""}`,
       ),
-    );
-  for (const [reason, files] of coverageGroups(item.coverage.skipped)) {
-    const title =
-      reason === "File-count limit"
-        ? "Outside the file-count budget"
-        : reason === "File-size limit"
-          ? "Above the per-file size budget"
-          : reason === "Total-byte limit"
-            ? "Outside the total-byte budget"
-            : reason;
-    body.append(inventory(title, files, false));
-  }
-  details.append(body);
-  return details;
+      item.commit &&
+        externalLink(
+          fileUrl(item.repo, item.commit, item.root, true),
+          `Browse package at ${item.commit.slice(0, 7)}`,
+        ),
+      el("p", "muted", `Scanned ${new Date(item.observedAt).toLocaleString()}`),
+      el("p", "muted", item.coverage.note),
+      item.packageOverride &&
+        el(
+          "p",
+          "override",
+          `Human override (${item.overrideStatus}): ${item.packageOverride.reason}`,
+        ),
+      ...[...item.coverage.errors, ...item.analysisErrors].map((m) =>
+        el("p", "warning", `Error: ${m}`),
+      ),
+      ...item.limitations.map((m) => el("p", "muted", m)),
+      Boolean(item.sourceFiles?.length) &&
+        inventory("Captured source files", item.sourceFiles!, true),
+      Boolean(item.coverage.skippedCount && !item.coverage.skipped.length) &&
+        el(
+          "p",
+          "muted",
+          `${item.coverage.skippedCount} files outside the scan budgets. The file list is kept for the latest scan only.`,
+        ),
+      ...coverageGroups(item.coverage.skipped).map(([reason, files]) =>
+        inventory(BUDGET_TITLES[reason] ?? reason, files, false),
+      ),
+    ),
+  );
 }
 
 function renderFinding(item: FindingRecord, inspect?: (id: string) => void) {
-  const article = element("article");
-  article.append(
-    element(
-      "h3",
-      `${item.package} (module v${item.moduleMajor}) - ${item.category}: ${item.subtype}`,
-    ),
-    element(
-      "p",
-      `${item.status} | ${item.counted ? "Included in headline metrics" : "Not counted"}`,
-      "badge",
-    ),
-    element("p", item.explanation),
-    element("p", `Affected symbols: ${item.symbols.join(", ")}`),
-    ...(item.pattern
-      ? [
-          element(
-            "p",
-            `Pattern: ${patternName(item.pattern)} · generator-addressable: ${item.generatorAddressable ?? "unclear"}`,
-            "muted",
-          ),
-          ...(item.reclassified
-            ? [
-                element(
-                  "p",
-                  `Reclassified from "${patternName(item.reclassified.from)}": ${item.reclassified.note}`,
-                  "muted",
-                ),
-              ]
-            : []),
-        ]
-      : []),
-    element("p", `Handwritten evidence rationale: ${item.handwrittenRationale}`),
-    element("p", `AI assessment: ${item.aiStatus}. ${item.reviewReason}`),
-  );
-  if (inspect) {
-    const button = element("button", "Inspect instance", "secondary");
-    button.type = "button";
-    button.setAttribute(
-      "aria-label",
-      `Inspect instance ${item.package}: ${item.category} / ${item.subtype}`,
-    );
-    button.addEventListener("click", () => inspect(item.id));
-    article.append(button);
-  }
-  if (item.overrideId) {
-    article.append(
-      element(
-        "p",
-        `Human override ${item.overrideId}: ${item.overrideStatus}. ${item.overrideReason}`,
-        "override",
-      ),
-    );
-    if (item.aiAssessment?.finding) {
-      const assessment = item.aiAssessment.finding;
-      article.append(
-        element(
-          "p",
-          `Current AI interpretation (before override): ${assessment.category} / ${assessment.subtype}. ${assessment.explanation}. Review: ${item.aiAssessment.reason}`,
-        ),
-      );
-    }
-  }
-  if (item.rootCauseHypothesis) {
-    article.append(
-      element("p", `Root-cause hypothesis (not a measured fact): ${item.rootCauseHypothesis}`),
-    );
-  }
-  for (const snippet of item.snippets) {
-    const details = element("details");
-    const summary = element(
-      "summary",
-      `Measured source evidence (${snippet.kind}, SHA-256 ${snippet.contentHash.slice(0, 12)})`,
-    );
-    const pre = element("pre");
-    pre.append(element("code", snippet.text));
-    details.append(summary, sourceLink(snippet), pre);
-    article.append(details);
-  }
   const items = linkedItems((target) => target.finding === item.id);
-  const track = element("p", undefined, "tracking-line");
-  if (items.length) track.append(trackingPill(trackingStatus(items)), " ", issueList(items), " ");
-  track.append(
+  const track = el(
+    "p",
+    "tracking-line",
+    items.length > 0 && trackingPill(trackingStatus(items)),
+    items.length > 0 && " ",
+    items.length > 0 && issueList(items),
+    items.length > 0 && " ",
     trackButtons(() => {
       const pattern = item.pattern ? patternName(item.pattern) : "";
       const feature = item.pattern ? featureFor(resolvePatternId(item.pattern)) : null;
@@ -625,9 +591,74 @@ function renderFinding(item: FindingRecord, inspect?: (id: string) => void) {
       };
     }),
   );
-  article.append(track);
-  if (reviewState) article.append(findingReview(item, reviewState, rerender));
-  return article;
+  return el(
+    "article",
+    "",
+    el(
+      "h3",
+      "",
+      `${item.package} (module v${item.moduleMajor}) - ${item.category}: ${item.subtype}`,
+    ),
+    el(
+      "p",
+      "badge",
+      `${item.status} | ${item.counted ? "Included in headline metrics" : "Not counted"}`,
+    ),
+    el("p", "", item.explanation),
+    el("p", "", `Affected symbols: ${item.symbols.join(", ")}`),
+    item.pattern &&
+      el(
+        "p",
+        "muted",
+        `Pattern: ${patternName(item.pattern)} · generator-addressable: ${item.generatorAddressable ?? "unclear"}`,
+      ),
+    item.pattern &&
+      item.reclassified &&
+      el(
+        "p",
+        "muted",
+        `Reclassified from "${patternName(item.reclassified.from)}": ${item.reclassified.note}`,
+      ),
+    el("p", "", `Handwritten evidence rationale: ${item.handwrittenRationale}`),
+    el("p", "", `AI assessment: ${item.aiStatus}. ${item.reviewReason}`),
+    inspect &&
+      btn(
+        "Inspect instance",
+        "secondary",
+        () => inspect(item.id),
+        `Inspect instance ${item.package}: ${item.category} / ${item.subtype}`,
+      ),
+    item.overrideId &&
+      el(
+        "p",
+        "override",
+        `Human override ${item.overrideId}: ${item.overrideStatus}. ${item.overrideReason}`,
+      ),
+    item.overrideId &&
+      item.aiAssessment?.finding &&
+      el(
+        "p",
+        "",
+        `Current AI interpretation (before override): ${item.aiAssessment.finding.category} / ${item.aiAssessment.finding.subtype}. ${item.aiAssessment.finding.explanation}. Review: ${item.aiAssessment.reason}`,
+      ),
+    item.rootCauseHypothesis &&
+      el("p", "", `Root-cause hypothesis (not a measured fact): ${item.rootCauseHypothesis}`),
+    ...item.snippets.map((snippet) =>
+      el(
+        "details",
+        "",
+        el(
+          "summary",
+          "",
+          `Measured source evidence (${snippet.kind}, SHA-256 ${snippet.contentHash.slice(0, 12)})`,
+        ),
+        sourceLink(snippet),
+        el("pre", "", el("code", "", snippet.text)),
+      ),
+    ),
+    track,
+    reviewState && findingReview(item, reviewState, rerender),
+  );
 }
 
 // Code health section: figures, monthly churn, and a per-language table.
@@ -1018,48 +1049,57 @@ function meter(part: number, whole: number, label: string, tone: Part["tone"] = 
 }
 
 function renderCodeLink(item: CandidateLink, inspect: (id: string) => void, selected: boolean) {
-  const row = element("li", undefined, `code-link-row${selected ? " selected" : ""}`);
-  const file = element("div", undefined, "code-file");
   const parts = item.path.split("/");
-  file.append(
-    externalLink(
-      `${fileUrl(item.repo, item.commit, item.path)}#L${item.startLine}-L${item.endLine}`,
-      parts.at(-1)!,
-    ),
-    element(
-      "span",
-      `${parts.slice(-4, -1).join("/")} · lines ${item.startLine}–${item.endLine}`,
-      "code-path",
-    ),
+  const button = btn(
+    selected ? "Showing" : "Preview code",
+    "secondary small",
+    () => inspect(`candidate:${item.identity}:${item.path}`),
+    `Preview code ${item.package}: ${item.path}`,
   );
-  const button = element("button", selected ? "Showing" : "Preview code", "secondary small");
-  button.type = "button";
-  button.setAttribute("aria-label", `Preview code ${item.package}: ${item.path}`);
   button.setAttribute("aria-pressed", String(Boolean(selected)));
-  button.addEventListener("click", () => inspect(`candidate:${item.identity}:${item.path}`));
-  row.append(file, button);
-  return row;
+  return element(
+    "li",
+    undefined,
+    `code-link-row${selected ? " selected" : ""}`,
+    element(
+      "div",
+      undefined,
+      "code-file",
+      externalLink(
+        `${fileUrl(item.repo, item.commit, item.path)}#L${item.startLine}-L${item.endLine}`,
+        parts.at(-1)!,
+      ),
+      element(
+        "span",
+        `${parts.slice(-4, -1).join("/")} · lines ${item.startLine}–${item.endLine}`,
+        "code-path",
+      ),
+    ),
+    button,
+  );
 }
 
-function chips(categories: string[], onPick: (category: string) => void) {
-  const list = element("span", undefined, "chip-list");
-  for (const category of categories) {
-    const chip = element("button", category, "tag");
-    chip.type = "button";
-    chip.setAttribute("aria-label", `Filter by ${category}`);
-    chip.addEventListener("click", (event: MouseEvent) => {
-      event.stopPropagation();
-      onPick(category);
-    });
-    list.append(chip);
-  }
-  return list;
-}
+const chips = (categories: string[], onPick: (category: string) => void) =>
+  element(
+    "span",
+    undefined,
+    "chip-list",
+    ...categories.map((category) =>
+      btn(
+        category,
+        "tag",
+        (event) => {
+          event.stopPropagation();
+          onPick(category);
+        },
+        `Filter by ${category}`,
+      ),
+    ),
+  );
 
 export async function start() {
   const loadStatus = byId("load-status");
   try {
-    // dashboard.json is the page's lighter copy of metrics.json (no per-file inventories).
     let response: Response | null = await fetch("./dashboard.json", { cache: "no-store" }).catch(
       () => null,
     );
@@ -1071,113 +1111,91 @@ export async function start() {
       (data.historyVersion !== undefined && data.historyVersion !== 1) ||
       !Array.isArray(data.packages) ||
       !Array.isArray(data.findings)
-    ) {
+    )
       throw new Error("Unsupported metrics data schema");
-    }
-    // Findings use the dashboard's category names (canonicalCategory) from here on.
     for (const set of [data, ...(data.observations ?? [])])
       for (const item of set.findings ?? []) item.category = canonicalCategory(item.category);
-    // The manual tracker is optional; without it the dashboard shows scanned libraries only.
+
+    const [
+      trackerRaw,
+      inventoryRaw,
+      catalogRaw,
+      trackingRaw,
+      deprecations,
+      qualityRaw,
+      featuresRaw,
+    ] = await Promise.all([
+      fetchJson<Tracker>("./tracker.json"),
+      fetchJson<Inventory>("./inventory.json"),
+      fetchJson<PatternCatalog>("./guidelines/patterns.json"),
+      fetchJson<TrackingData>(
+        "./tracking.json",
+        (c) => c.trackingVersion === 1 && Array.isArray(c.items),
+      ),
+      fetchJson<DeprecationStore>(
+        "./deprecated.json",
+        (c) => c.version === 1 && Boolean(c.libraries),
+      ),
+      fetchJson<QualityStore>("./quality.json", (c) => c.version === 1 && Boolean(c.libraries)),
+      fetchJson<FeatureMap>(
+        "./tracking-features.json",
+        (c) => c.version === 1 && Boolean(c.patterns),
+      ),
+    ]);
     let tracker: Tracker | null = null;
-    const trackerResponse = await fetch("./tracker.json", { cache: "no-store" }).catch(() => null);
-    if (trackerResponse?.ok) {
-      const candidate = await trackerResponse.json();
-      if (candidate.trackerVersion !== 1 || !Array.isArray(candidate.libraries))
+    if (trackerRaw) {
+      if (trackerRaw.trackerVersion !== 1 || !Array.isArray(trackerRaw.libraries))
         throw new Error("Unsupported tracker data schema");
-      tracker = candidate;
-      // The tracker's categories in the dashboard's names, merged where they are grouped.
-      for (const library of tracker!.libraries)
+      tracker = trackerRaw;
+      for (const library of tracker.libraries)
         library.categories = [...new Set(library.categories.map(canonicalCategory))];
-      tracker!.categories = DISPLAY_CATEGORIES;
+      tracker.categories = DISPLAY_CATEGORIES;
     }
-    // The library inventory (every tsp-location.yaml) is optional too.
     let inventory: Inventory | null = null;
-    const inventoryResponse = await fetch("./inventory.json", { cache: "no-store" }).catch(
-      () => null,
-    );
-    if (inventoryResponse?.ok) {
-      const candidate = await inventoryResponse.json();
-      if (candidate.inventoryVersion !== 1 || !Array.isArray(candidate.libraries))
+    if (inventoryRaw) {
+      if (inventoryRaw.inventoryVersion !== 1 || !Array.isArray(inventoryRaw.libraries))
         throw new Error("Unsupported inventory data schema");
-      inventory = candidate;
+      inventory = inventoryRaw;
     }
-    // Pattern catalog (synonyms -> canonical pattern), published with the guidelines.
-    let catalog: PatternCatalog = { patterns: [] };
-    const catalogResponse = await fetch("./guidelines/patterns.json", { cache: "no-store" }).catch(
-      () => null,
-    );
-    if (catalogResponse?.ok) catalog = await catalogResponse.json();
+    const catalog: PatternCatalog = catalogRaw ?? { patterns: [] };
     const resolvePattern = patternResolver(catalog);
     patternName = (id) => resolvePattern(id).name;
     resolvePatternId = (id) => resolvePattern(id).id;
-    // Issue tracking and the feature map are optional; the page works without them.
-    const trackingResponse = await fetch("./tracking.json", { cache: "no-store" }).catch(
-      () => null,
-    );
-    if (trackingResponse?.ok) {
-      const candidate = await trackingResponse.json();
-      if (candidate.trackingVersion === 1 && Array.isArray(candidate.items)) tracking = candidate;
-    }
-    // Libraries whose own files say they are deprecated (cli.ts deprecations), optional.
-    let deprecations: DeprecationStore | null = null;
-    const deprecatedResponse = await fetch("./deprecated.json", { cache: "no-store" }).catch(
-      () => null,
-    );
-    if (deprecatedResponse?.ok) {
-      const candidate = await deprecatedResponse.json();
-      if (candidate.version === 1 && candidate.libraries) deprecations = candidate;
-    }
-    const qualityResponse = await fetch("./quality.json", { cache: "no-store" }).catch(() => null);
-    if (qualityResponse?.ok) {
-      const candidate = await qualityResponse.json();
-      if (candidate.version === 1 && candidate.libraries) quality = candidate;
-    }
-    const featuresResponse = await fetch("./tracking-features.json", { cache: "no-store" }).catch(
-      () => null,
-    );
-    if (featuresResponse?.ok) {
-      const candidate = await featuresResponse.json();
-      if (candidate.version === 1 && candidate.patterns) features = candidate;
-    }
+    tracking = trackingRaw;
+    quality = qualityRaw;
+    features = featuresRaw;
     reviewState = await loadReviewState(catalog.patterns.map((item) => item.id));
+
     const allLibraries = mergeLibraries(tracker, data.packages, inventory, deprecations);
-    const languages = LANGUAGES.map((language) => language.id);
-    for (const plane of PLANES) {
-      const option = element("option", plane.label);
-      option.value = plane.id;
-      byId("plane").append(option);
-    }
+    fillSelect(
+      "plane",
+      PLANES.map((plane) => [plane.id, plane.label]),
+    );
     const defaultPlane = inventory ? "data" : "";
     if (!inventory) byId("plane").closest("label")!.hidden = true;
-    const categories = DISPLAY_CATEGORIES;
-    const services = [...new Set(allLibraries.map((item) => item.service))].sort((a, b) =>
-      a.localeCompare(b, undefined, { sensitivity: "base" }),
+    const languageItems = LANGUAGES.map((l): [string, string] => [l.id, languageLabel(l.id)]);
+    const categoryItems = DISPLAY_CATEGORIES.map((v): [string, string] => [v, v]);
+    const serviceItems = [...new Set(allLibraries.map((item) => item.service))]
+      .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+      .map((v): [string, string] => [v, v]);
+    for (const id of ["language", "q-language"]) fillSelect(id, languageItems);
+    for (const id of ["category", "q-category"]) fillSelect(id, categoryItems);
+    for (const id of ["service", "q-service"]) fillSelect(id, serviceItems);
+    fillSelect(
+      "library",
+      [...allLibraries]
+        .sort((a, b) => a.language.localeCompare(b.language) || a.package.localeCompare(b.package))
+        .map((item) => [item.id, `${languageLabel(item.language)} · ${item.package}`]),
     );
-    for (const id of ["language", "q-language"])
-      for (const value of languages) {
-        const option = element("option", languageLabel(value));
-        option.value = value;
-        byId(id).append(option);
-      }
-    for (const id of ["category", "q-category"])
-      for (const value of categories) byId(id).append(element("option", value));
-    for (const id of ["service", "q-service"])
-      for (const value of services) byId(id).append(element("option", value));
-    for (const item of [...allLibraries].sort(
-      (a, b) => a.language.localeCompare(b.language) || a.package.localeCompare(b.package),
-    )) {
-      const option = element("option", `${languageLabel(item.language)} · ${item.package}`);
-      option.value = item.id;
-      byId("library").append(option);
-    }
-    for (const observation of [...(data.observations ?? [])].reverse()) {
-      const option = element(
-        "option",
-        `${formatDate(observation.observedAt)} UTC · ${observation.id.slice(0, 7)}`,
-      );
-      option.value = observation.observedAt;
-      byId("observation").append(option);
-    }
+    fillSelect(
+      "observation",
+      [...(data.observations ?? [])]
+        .reverse()
+        .map((obs) => [
+          obs.observedAt,
+          `${formatDate(obs.observedAt)} UTC · ${obs.id.slice(0, 7)}`,
+        ]),
+    );
     if (!tracker) {
       byId("customized").closest("label")!.hidden = true;
       byId<HTMLSelectElement>("measure").value = "candidates";
@@ -1201,40 +1219,33 @@ export async function start() {
     for (const id of ["from", "group", "measure"])
       if (params.has(id)) control(id).value = params.get(id)!;
     for (const id of fields) control(id).value = params.get(id) ?? "";
-    // Older links named services as group/project ("ai/DocumentIntelligence").
     if (params.get("service")?.includes("/"))
       control("service").value = serviceName(params.get("service"));
     control("plane").value = params.has("plane") ? params.get("plane")! : defaultPlane;
-    // Older links used short finding categories (?category=LRO).
     if (params.get("category") && !control("category").value)
       control("category").value = canonicalCategory(params.get("category")!);
     byId<HTMLInputElement>("accepted").checked = params.get("accepted") === "true";
     byId<HTMLInputElement>("fixed").checked = params.get("fixed") !== "false";
     byId<HTMLInputElement>("deprecated").checked = params.get("deprecated") === "true";
     let instance = params.get("instance") ?? "";
-    // Statuses from earlier definitions, so older links keep working.
-    const legacyStatus = new Map([
-      ["one-off", "service-specific"],
-      ["spec-candidate", "reducible"],
-    ]);
+    const legacyStatus: Record<string, string> = {
+      "one-off": "service-specific",
+      "spec-candidate": "reducible",
+    };
     const requestedStatus = params.get("patterns") ?? "reducible";
-    let patternStatus = legacyStatus.get(requestedStatus) ?? requestedStatus;
-    // Tracking filter on the Reducible table: "", "untracked", or a tracking status.
+    let patternStatus = legacyStatus[requestedStatus] ?? requestedStatus;
     let trackingFilter = params.get("tracking") ?? "";
     let sort = params.get("sort") ?? (tracker ? "customized" : "package");
     let descending = params.has("descending")
       ? params.get("descending") === "true"
       : sort === "customized";
-
     let codeScope = "";
     let codeLimit = 10;
-    // Reviewed findings page too: 20 at a time (hundreds once every library is reviewed).
     let findingScope = "";
     let findingLimit = 20;
-    const expandedLibraries = new Set();
+    const expandedLibraries = new Set<string>();
     rerender = () => update();
-    // Service and library choices follow the plane and language, so a data-plane view does not
-    // offer management services (which would match nothing).
+
     let choicesFor = "";
     const fillChoices = () => {
       const plane = control("plane").value;
@@ -1242,35 +1253,22 @@ export async function start() {
       const key = `${plane}|${language}`;
       if (key === choicesFor) return;
       choicesFor = key;
-      const inScope = allLibraries.filter(
+      const scoped = allLibraries.filter(
         (item) => (!plane || item.plane === plane) && (!language || item.language === language),
       );
-      const refill = (id: string, options: [string, string][]) => {
-        const select = byId<HTMLSelectElement>(id);
-        const current = select.value;
-        select.replaceChildren(select.options[0]);
-        for (const [value, label] of options) {
-          const option = element("option", label);
-          option.value = value;
-          select.append(option);
-        }
-        select.value = options.some(([value]) => value === current) ? current : "";
-      };
-      const scopedServices = [...new Set(inScope.map((item) => item.service))]
+      const scopedServices = [...new Set(scoped.map((item) => item.service))]
         .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
         .map((value): [string, string] => [value, value]);
-      refill("service", scopedServices);
-      refill("q-service", scopedServices);
-      refill(
+      fillSelect("service", scopedServices, true);
+      fillSelect("q-service", scopedServices, true);
+      fillSelect(
         "library",
-        [...inScope]
+        [...scoped]
           .sort(
             (a, b) => a.language.localeCompare(b.language) || a.package.localeCompare(b.package),
           )
-          .map((item): [string, string] => [
-            item.id,
-            `${languageLabel(item.language)} · ${item.package}`,
-          ]),
+          .map((item) => [item.id, `${languageLabel(item.language)} · ${item.package}`]),
+        true,
       );
     };
     const update = () => {
@@ -1663,23 +1661,36 @@ export async function start() {
         ["language-limitation", "Language limitation"],
         ["all", "All patterns"],
       ];
-      byId("reducible-filters").replaceChildren(
-        ...statuses.map(([id, label]) => {
-          const count =
-            id === "all"
-              ? scopedPatterns.length
-              : scopedPatterns.filter((pattern) => pattern.status === id).length;
-          // Language limitation is rare by definition; show it only when something has it.
-          if (id === "language-limitation" && !count && patternStatus !== id) return "";
-          const chip = element("button", `${label} (${count})`, "chip");
-          chip.type = "button";
-          chip.setAttribute("aria-pressed", String(patternStatus === id));
-          chip.addEventListener("click", () => {
-            patternStatus = id;
-            update();
-          });
-          return chip;
-        }),
+      const chipGroup = (
+        hostId: string,
+        choices: [string, string, number, boolean][],
+        active: string,
+        onPick: (id: string) => void,
+      ) =>
+        byId(hostId).replaceChildren(
+          ...choices
+            .filter(([id, , count, hideEmpty]) => !hideEmpty || count > 0 || active === id)
+            .map(([id, label, count]) => {
+              const chip = btn(`${label} (${count})`, "chip", () => {
+                onPick(id);
+                update();
+              });
+              chip.setAttribute("aria-pressed", String(active === id));
+              return chip;
+            }),
+        );
+      chipGroup(
+        "reducible-filters",
+        statuses.map(([id, label]) => [
+          id,
+          label,
+          id === "all"
+            ? scopedPatterns.length
+            : scopedPatterns.filter((pattern) => pattern.status === id).length,
+          id === "language-limitation",
+        ]),
+        patternStatus,
+        (id) => (patternStatus = id),
       );
       const statusListed = scopedPatterns.filter(
         (pattern) => patternStatus === "all" || pattern.status === patternStatus,
@@ -1693,25 +1704,18 @@ export async function start() {
         ["not-planned", TRACKING_LABELS["not-planned"]],
         ["unknown", TRACKING_LABELS.unknown],
       ];
-      byId("reducible-tracking").replaceChildren(
-        ...trackingChoices
-          .map(([id, label]) => {
-            const count = id
-              ? statusListed.filter((pattern) => patternTracking.get(pattern.id) === id).length
-              : statusListed.length;
-            // Rare statuses appear only when something has them.
-            if (["not-planned", "unknown"].includes(id) && !count && trackingFilter !== id)
-              return null;
-            const chip = element("button", `${label} (${count})`, "chip");
-            chip.type = "button";
-            chip.setAttribute("aria-pressed", String(trackingFilter === id));
-            chip.addEventListener("click", () => {
-              trackingFilter = id;
-              update();
-            });
-            return chip;
-          })
-          .filter((chip) => chip !== null),
+      chipGroup(
+        "reducible-tracking",
+        trackingChoices.map(([id, label]) => [
+          id,
+          label,
+          id
+            ? statusListed.filter((pattern) => patternTracking.get(pattern.id) === id).length
+            : statusListed.length,
+          ["not-planned", "unknown"].includes(id),
+        ]),
+        trackingFilter,
+        (id) => (trackingFilter = id),
       );
       const listed = statusListed.filter(
         (pattern) => !trackingFilter || patternTracking.get(pattern.id) === trackingFilter,
@@ -1734,18 +1738,18 @@ export async function start() {
         ),
       );
       if (filters.pattern) {
-        const clear = element(
-          "button",
-          `Pattern: ${resolvePattern(filters.pattern).name} ✕`,
-          "chip",
+        byId("reducible-status").append(
+          " ",
+          btn(
+            `Pattern: ${resolvePattern(filters.pattern).name} ✕`,
+            "chip",
+            () => {
+              control("pattern").value = "";
+              update();
+            },
+            "Clear pattern filter",
+          ),
         );
-        clear.type = "button";
-        clear.setAttribute("aria-label", "Clear pattern filter");
-        clear.addEventListener("click", () => {
-          control("pattern").value = "";
-          update();
-        });
-        byId("reducible-status").append(" ", clear);
       }
       const identityRows = new Map(
         planeRows.filter((row) => row.scan).map((row) => [row.scan!.identity, row]),
@@ -1755,25 +1759,37 @@ export async function start() {
           (item) =>
             item.counted && planeIds.has(item.identity) && resolvePattern(item.pattern).id === id,
         );
+      const selectPattern = (id: string) => {
+        control("pattern").value = id;
+        control("library").value = "";
+        instance = "";
+        update();
+        byId("explorer-title").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
       // Generator support, linked issues, and an action to file or link one.
       const patternTrackingCell = (pattern: (typeof scopedPatterns)[number]) => {
         const cell = element("td", undefined, "tracking-cell");
         const feature = featureFor(pattern.id);
         if (feature) {
           cell.append(coveragePill(feature.coverage));
-          if (feature.feature && feature.coverage !== "not-generator") {
-            const name = element("div", feature.feature.name, "muted pattern-description");
-            name.title = [feature.feature.whyShort, feature.note].filter(Boolean).join(" ");
-            cell.append(name);
-          }
+          if (feature.feature && feature.coverage !== "not-generator")
+            cell.append(
+              Object.assign(element("div", feature.feature.name, "muted pattern-description"), {
+                title: [feature.feature.whyShort, feature.note].filter(Boolean).join(" "),
+              }),
+            );
         }
         const items = patternItems(pattern.id);
         const state = patternTracking.get(pattern.id) ?? "untracked";
-        const line = element("div", undefined, "tracking-line");
-        line.append(trackingPill(state));
-        if (items.length) line.append(" ", issueList(items));
-        cell.append(line);
-        // A closed issue whose pattern still shows up in libraries scanned since it closed.
+        cell.append(
+          element(
+            "div",
+            undefined,
+            "tracking-line",
+            trackingPill(state),
+            ...(items.length ? [" ", issueList(items)] : []),
+          ),
+        );
         const closed = state === "done" ? closedAt(items) : null;
         if (closed) {
           const since = new Set(
@@ -1785,17 +1801,15 @@ export async function start() {
             cell.append(
               element(
                 "div",
-                `Still in ${since} ${since === 1 ? "library" : "libraries"} scanned after it closed`,
+                `Still in ${since} ${plural(since, "library", "libraries")} scanned after it closed`,
                 "pill pill-pending",
               ),
             );
         }
         cell.append(
           trackButtons(() => {
-            const found = patternFindings(pattern.id);
             const perLibrary = new Map<string, number>();
-            for (const item of found)
-              perLibrary.set(item.identity, (perLibrary.get(item.identity) ?? 0) + 1);
+            for (const item of patternFindings(pattern.id)) incMap(perLibrary, item.identity);
             const libraryLines = [...perLibrary]
               .sort((a, b) => b[1] - a[1])
               .map(([identity, count]) => {
@@ -1808,7 +1822,7 @@ export async function start() {
                   library: row?.id ?? "",
                   pattern: pattern.id,
                 });
-                return `- [${label}](${link}): ${count} ${count === 1 ? "instance" : "instances"}`;
+                return `- [${label}](${link}): ${count} ${plural(count, "instance")}`;
               });
             const shown = libraryLines.slice(0, 15);
             if (libraryLines.length > shown.length)
@@ -1818,16 +1832,17 @@ export async function start() {
               ? `**Generator support:** ${COVERAGE_LABELS[feature.coverage]}${info && feature.coverage !== "not-generator" ? `: ${info.name}` : ""}.${info?.whyShort ? ` ${info.whyShort.replace(/([^.])$/, "$1.")}` : ""}${feature.note ? `\n\n${feature.note}` : ""}`
               : "";
             const { repos, defaultRepo } = issueRepos(pattern.languages, feature?.coverage ?? null);
+            const planeStat = planeStatus.get(pattern.id) ?? pattern;
             return {
               heading: `Track “${pattern.name}”`,
               title:
                 feature?.coverage === "gap" && info
                   ? `[Feature] ${info.name}: removes handwritten “${pattern.name}” code`
-                  : `Handwritten “${pattern.name}” customizations in ${perLibrary.size} ${perLibrary.size === 1 ? "library" : "libraries"}`,
+                  : `Handwritten “${pattern.name}” customizations in ${perLibrary.size} ${plural(perLibrary.size, "library", "libraries")}`,
               body: [
                 `**Customization pattern:** ${pattern.name} (\`${pattern.id}\`)`,
                 pattern.description,
-                `**Where it shows up:** ${(planeStatus.get(pattern.id) ?? pattern).instances} reviewed instances in ${(planeStatus.get(pattern.id) ?? pattern).activeLibraries} active libraries across ${(planeStatus.get(pattern.id) ?? pattern).services} ${(planeStatus.get(pattern.id) ?? pattern).services === 1 ? "service" : "services"} (${(planeStatus.get(pattern.id) ?? pattern).languages.map(languageLabel).join(", ")}). Dashboard status: ${statusLabel[pattern.status] ?? pattern.status}${pattern.status === "reducible" ? (pattern.recurring ? ", recurring" : ", one service so far") : ""}.`,
+                `**Where it shows up:** ${planeStat.instances} reviewed instances in ${planeStat.activeLibraries} active libraries across ${planeStat.services} ${plural(planeStat.services, "service")} (${planeStat.languages.map(languageLabel).join(", ")}). Dashboard status: ${statusLabel[pattern.status] ?? pattern.status}${pattern.status === "reducible" ? (pattern.recurring ? ", recurring" : ", one service so far") : ""}.`,
                 support,
                 pattern.languages
                   .concat(pattern.limitedLanguages ?? [])
@@ -1855,109 +1870,92 @@ export async function start() {
       };
       byId("reducible-rows").replaceChildren(
         ...listed.map((pattern) => {
-          const tr = element("tr");
-          if (pattern.id === filters.pattern) tr.className = "selected";
-          const name = element("td");
-          const button = element("button", pattern.name, "library-link library-select");
-          button.type = "button";
-          button.setAttribute("aria-label", `Show libraries with pattern ${pattern.name}`);
-          button.addEventListener("click", () => {
-            control("pattern").value = pattern.id;
-            control("library").value = "";
-            instance = "";
-            update();
-            byId("explorer-title").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-          name.append(button);
-          if (pattern.description)
-            name.append(element("div", pattern.description, "muted pattern-description"));
-          const langs = element("td");
-          // Each language's capability for this pattern (guidelines/capabilities.md) as a hint;
-          // languages that cannot express it are shown struck through and are not counted.
+          const shownLimited = pattern.status === "language-limitation";
           const languageTag = (language: string, limitedHere: boolean) => {
             const capability = languageCapability(features, pattern.id, language);
-            const tag = element(
+            const tag = el(
               "span",
-              languageLabel(language),
               `language-tag lang-${language}${limitedHere ? " lang-limited" : ""}${capability ? ` support-${capability.support}` : ""}`,
+              languageLabel(language),
             );
             if (capability)
               tag.title = `${languageLabel(language)}: ${SUPPORT_LABELS[capability.support]} (${capability.confidence} confidence)${capability.note ? `. ${capability.note}` : ""}`;
             return tag;
           };
-          const shownLimited = pattern.status === "language-limitation";
-          langs.append(
-            ...pattern.languages.map((language) => languageTag(language, shownLimited)),
-            ...(shownLimited
-              ? []
-              : pattern.limitedLanguages.map((language) => languageTag(language, true))),
-          );
-          const status = element("td");
-          status.append(
-            element(
-              "span",
-              statusLabel[pattern.status] ?? pattern.status,
-              `pill status-${pattern.status}`,
-            ),
-          );
-          // How strong the case is: seen across services, or one service so far.
-          if (pattern.status === "reducible")
-            status.append(
-              " ",
-              element(
-                "span",
-                pattern.recurring ? "Recurring" : "One service so far",
-                pattern.recurring ? "pill pill-ok" : "pill pill-muted",
+          return el(
+            "tr",
+            pattern.id === filters.pattern && "selected",
+            el(
+              "td",
+              "",
+              btn(
+                pattern.name,
+                "library-link library-select",
+                () => selectPattern(pattern.id),
+                `Show libraries with pattern ${pattern.name}`,
               ),
-            );
-          if (pattern.status === "reducible" && pattern.specFix)
-            status.append(" ", element("span", "Spec fix", "pill status-spec-candidate"));
-          status.append(element("div", pattern.reason, "muted pattern-description"));
-          tr.append(
-            name,
-            element("td", pattern.category),
-            element("td", String(pattern.services), "num"),
-            langs,
-            element("td", String(pattern.activeLibraries), "num"),
-            element("td", String(pattern.instances), "num"),
-            status,
+              pattern.description && el("div", "muted pattern-description", pattern.description),
+            ),
+            el("td", "", pattern.category),
+            el("td", "num", String(pattern.services)),
+            el(
+              "td",
+              "",
+              ...pattern.languages.map((l) => languageTag(l, shownLimited)),
+              ...(shownLimited ? [] : pattern.limitedLanguages.map((l) => languageTag(l, true))),
+            ),
+            el("td", "num", String(pattern.activeLibraries)),
+            el("td", "num", String(pattern.instances)),
+            el(
+              "td",
+              "",
+              el(
+                "span",
+                `pill status-${pattern.status}`,
+                statusLabel[pattern.status] ?? pattern.status,
+              ),
+              pattern.status === "reducible" && " ",
+              pattern.status === "reducible" &&
+                el(
+                  "span",
+                  pattern.recurring ? "pill pill-ok" : "pill pill-muted",
+                  pattern.recurring ? "Recurring" : "One service so far",
+                ),
+              pattern.status === "reducible" && pattern.specFix && " ",
+              pattern.status === "reducible" &&
+                pattern.specFix &&
+                el("span", "pill status-spec-candidate", "Spec fix"),
+              el("div", "muted pattern-description", pattern.reason),
+            ),
             patternTrackingCell(pattern),
           );
-          return tr;
         }),
       );
-      if (!listed.length)
-        byId("reducible-rows").append(
-          (() => {
-            const tr = element("tr");
-            const td = element(
-              "td",
-              reviewedLibraries
-                ? `No ${statusLabel[patternStatus]?.toLowerCase() ?? ""} patterns${filters.category ? ` in “${filters.category}”` : ""} in the current filters. `
-                : "Patterns appear once libraries are AI-reviewed.",
-              "muted",
-            );
-            // A category with patterns in other statuses: offer them rather than an empty table.
-            if (reviewedLibraries && patternStatus !== "all" && scopedPatterns.length) {
-              const all = element(
-                "button",
-                `Show all ${scopedPatterns.length} ${scopedPatterns.length === 1 ? "pattern" : "patterns"}`,
+      if (!listed.length) {
+        const td = Object.assign(
+          el(
+            "td",
+            "muted",
+            reviewedLibraries
+              ? `No ${statusLabel[patternStatus]?.toLowerCase() ?? ""} patterns${filters.category ? ` in “${filters.category}”` : ""} in the current filters. `
+              : "Patterns appear once libraries are AI-reviewed.",
+            reviewedLibraries > 0 &&
+              patternStatus !== "all" &&
+              scopedPatterns.length > 0 &&
+              btn(
+                `Show all ${scopedPatterns.length} ${plural(scopedPatterns.length, "pattern")}`,
                 "secondary small",
-              );
-              all.type = "button";
-              all.addEventListener("click", () => {
-                patternStatus = "all";
-                update();
-              });
-              td.append(all);
-            }
-            td.colSpan = 8;
-            tr.append(td);
-            return tr;
-          })(),
+                () => {
+                  patternStatus = "all";
+                  update();
+                },
+              ),
+          ),
+          { colSpan: 8 },
         );
+        byId("reducible-rows").append(el("tr", "", td));
+      }
 
-      // Pattern names not in the shared catalog yet: a triage list for catalog owners.
       const catalogIds = new Set(catalog.patterns.map((item) => item.id));
       const uncatalogued = scopedPatterns
         .filter((pattern) => pattern.id !== "unpatterned" && !catalogIds.has(pattern.id))
@@ -1966,27 +1964,18 @@ export async function start() {
       byId("uncatalogued-title").textContent =
         `Patterns not in the catalog (${number.format(uncatalogued.length)})`;
       byId("uncatalogued-list").replaceChildren(
-        ...uncatalogued.map((pattern) => {
-          const item = element("li");
-          const button = element("button", pattern.name, "library-link library-select");
-          button.type = "button";
-          button.addEventListener("click", () => {
-            control("pattern").value = pattern.id;
-            control("library").value = "";
-            instance = "";
-            update();
-            byId("explorer-title").scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-          item.append(
-            button,
-            element(
+        ...uncatalogued.map((pattern) =>
+          el(
+            "li",
+            "",
+            btn(pattern.name, "library-link library-select", () => selectPattern(pattern.id)),
+            el(
               "span",
-              ` ${pattern.id} · ${pattern.instances} ${pattern.instances === 1 ? "finding" : "findings"} in ${pattern.libraries} ${pattern.libraries === 1 ? "library" : "libraries"} · ${statusLabel[pattern.status] ?? pattern.status}`,
               "muted",
+              ` ${pattern.id} · ${pattern.instances} ${plural(pattern.instances, "finding")} in ${pattern.libraries} ${plural(pattern.libraries, "library", "libraries")} · ${statusLabel[pattern.status] ?? pattern.status}`,
             ),
-          );
-          return item;
-        }),
+          ),
+        ),
       );
 
       // Breakdown
@@ -2154,25 +2143,25 @@ export async function start() {
       byId("breakdown-group-heading").textContent =
         group === "category" ? "Category" : group === "service" ? "Service" : "Language";
       byId("breakdown-rows").replaceChildren(
-        ...table.map((row) => {
-          const tr = element("tr");
-          tr.append(
-            element("td", label(row.key)),
-            element("td", number.format(row.libraries), "num"),
-            element("td", group === "category" ? "—" : number.format(row.customized), "num"),
-            element(
+        ...table.map((row) =>
+          el(
+            "tr",
+            "",
+            el("td", "", label(row.key)),
+            el("td", "num", number.format(row.libraries)),
+            el("td", "num", group === "category" ? "—" : number.format(row.customized)),
+            el(
               "td",
+              "num",
               group === "category"
                 ? percent(row.libraries, totalTracked)
                 : row.tracked
                   ? percent(row.customized, row.tracked)
                   : "N/A",
-              "num",
             ),
-            element("td", row.candidates ? number.format(row.candidates) : "—", "num"),
-          );
-          return tr;
-        }),
+            el("td", "num", row.candidates ? number.format(row.candidates) : "—"),
+          ),
+        ),
       );
 
       // Library explorer
@@ -2216,22 +2205,32 @@ export async function start() {
         control(id).value = "";
         update();
       };
-      if (filters.plane)
-        active.push([
+      for (const [label, value, clear] of [
+        [
           "Plane",
-          PLANES.find((item) => item.id === filters.plane)?.label ?? filters.plane,
+          filters.plane
+            ? (PLANES.find((item) => item.id === filters.plane)?.label ?? filters.plane)
+            : "",
           clearControl("plane"),
-        ]);
-      if (filters.language)
-        active.push(["Language", languageLabel(filters.language), clearControl("language")]);
-      if (filters.service) active.push(["Service", filters.service, clearControl("service")]);
-      if (filters.category) active.push(["Category", filters.category, clearControl("category")]);
-      if (filters.customized)
-        active.push(["Customized", filters.customized, clearControl("customized")]);
-      if (filters.pattern)
-        active.push(["Pattern", resolvePattern(filters.pattern).name, clearControl("pattern")]);
-      if (filters.status) active.push(["Review status", filters.status, clearControl("status")]);
-      if (filters.search) active.push(["Search", filters.search, clearControl("search")]);
+        ],
+        [
+          "Language",
+          filters.language ? languageLabel(filters.language) : "",
+          clearControl("language"),
+        ],
+        ["Service", filters.service, clearControl("service")],
+        ["Category", filters.category, clearControl("category")],
+        ["Customized", filters.customized, clearControl("customized")],
+        [
+          "Pattern",
+          filters.pattern ? resolvePattern(filters.pattern).name : "",
+          clearControl("pattern"),
+        ],
+        ["Review status", filters.status, clearControl("status")],
+        ["Search", filters.search, clearControl("search")],
+      ] as [string, string, () => void][]) {
+        if (value) active.push([label, value, clear]);
+      }
       if (filters.accepted)
         active.push([
           "Only counted customizations",
@@ -2242,15 +2241,17 @@ export async function start() {
           },
         ]);
       if (active.length) {
-        const line = element("span", " Filtered by: ", "muted");
-        libraryCount.append(line);
-        for (const [label, value, clear] of active) {
-          const chip = element("button", `${label}${value ? `: ${value}` : ""} ✕`, "chip");
-          chip.type = "button";
-          chip.setAttribute("aria-label", `Clear ${label.toLowerCase()} filter`);
-          chip.addEventListener("click", clear);
-          libraryCount.append(chip, " ");
-        }
+        libraryCount.append(element("span", " Filtered by: ", "muted"));
+        for (const [label, value, clear] of active)
+          libraryCount.append(
+            btn(
+              `${label}${value ? `: ${value}` : ""} ✕`,
+              "chip",
+              clear,
+              `Clear ${label.toLowerCase()} filter`,
+            ),
+            " ",
+          );
       }
       // The pattern table's status and issue chips choose patterns, not libraries.
       if (patternStatus !== "reducible" || trackingFilter)
@@ -2271,7 +2272,6 @@ export async function start() {
       emptyNote.replaceChildren();
       emptyNote.hidden = libraryRows.length > 0;
       if (!libraryRows.length) {
-        // Reviewed findings are still sparse; offer the tracker answer instead of a blank table.
         const relaxed = filters.accepted
           ? filterLibraries(libraries, snapshot.findings, { ...filters, accepted: false })
           : [];
@@ -2284,107 +2284,92 @@ export async function start() {
           ),
         );
         if (relaxed.length) {
-          const show = element(
-            "button",
-            `Show the ${relaxed.length} tracked ${relaxed.length === 1 ? "library" : "libraries"} instead`,
-          );
-          show.type = "button";
-          show.addEventListener("click", () => {
-            byId<HTMLInputElement>("accepted").checked = false;
-            update();
-          });
           emptyNote.append(
             element(
               "p",
-              `The manual tracker lists ${relaxed.length} matching ${relaxed.length === 1 ? "library" : "libraries"}${filters.category ? ` tagged “${filters.category}”` : ""}.`,
+              `The manual tracker lists ${relaxed.length} matching ${plural(relaxed.length, "library", "libraries")}${filters.category ? ` tagged “${filters.category}”` : ""}.`,
               "muted",
             ),
-            show,
+            btn(
+              `Show the ${relaxed.length} tracked ${plural(relaxed.length, "library", "libraries")} instead`,
+              "",
+              () => {
+                byId<HTMLInputElement>("accepted").checked = false;
+                update();
+              },
+            ),
           );
         }
       }
       const packageCounts = new Map<string, number>();
-      for (const row of libraries) {
-        const key = `${row.language}:${row.package}`;
-        packageCounts.set(key, (packageCounts.get(key) ?? 0) + 1);
-      }
+      for (const row of libraries) incMap(packageCounts, `${row.language}:${row.package}`);
       const sharedPackages = new Set(
         [...packageCounts].filter(([, count]) => count > 1).map(([key]) => key),
       );
       byId("library-rows").replaceChildren(
         ...libraryRows.map((item) => {
-          const row = element("tr");
-          if (item.id === filters.library) row.className = "selected";
-          const name = element("td");
-          const button = element("button", item.package, "library-link library-select");
-          button.type = "button";
-          button.addEventListener("click", () => chooseLibrary(item.id));
-          name.append(button);
-          // Show the folder only when another library in view has the same package name.
           const variant = sharedPackages.has(`${item.language}:${item.package}`)
             ? libraryVariant(item)
             : null;
-          if (variant) name.append(element("span", ` sdk/${variant}`, "muted variant"));
-          if (item.deprecated) {
-            const tag = element("span", "Deprecated", "pill pill-muted deprecated-tag");
-            tag.title = item.deprecated.evidence;
-            name.append(" ", tag);
-          }
-          if (item.scan?.jsLayout === "wrapper") {
-            const tag = element("span", "Full wrapper", "pill pill-muted");
-            tag.title = JS_LAYOUT_TEXT.wrapper;
-            name.append(" ", tag);
-          }
-          if (item.scan?.jsMergeGaps?.length) {
-            const tag = element("span", "Merge not run", "pill pill-pending");
-            tag.title = mergeGapText(item.scan.jsMergeGaps);
-            name.append(" ", tag);
-          }
-          const status = element("td");
-          status.append(
-            item.tracker
-              ? element(
+          const pill = (text: string, cls: string, title: string) =>
+            Object.assign(el("span", cls, text), { title });
+          const answer = customizedAnswer(item);
+          const statusPill = item.tracker
+            ? el(
+                "span",
+                `pill ${item.tracker.customized ? "pill-custom" : "pill-generated"}`,
+                item.tracker.customized ? "Yes" : "No",
+              )
+            : answer !== null
+              ? el(
                   "span",
-                  item.tracker.customized ? "Yes" : "No",
-                  `pill ${item.tracker.customized ? "pill-custom" : "pill-generated"}`,
+                  `pill ${answer ? "pill-custom" : "pill-generated"}`,
+                  answer ? "Yes · scan" : "No · scan",
                 )
-              : customizedAnswer(item) !== null
-                ? element(
-                    "span",
-                    customizedAnswer(item) ? "Yes · scan" : "No · scan",
-                    `pill ${customizedAnswer(item) ? "pill-custom" : "pill-generated"}`,
-                  )
-                : element("span", item.scan ? "Not judged" : "Not scanned", "pill pill-muted"),
-          );
-          const what = element("td", undefined, "what-cell");
-          if (item.tracker?.categories.length)
-            what.append(chips(item.tracker.categories, pickCategory));
-          else if (item.tracker) what.append(element("span", item.tracker.details || "—", "muted"));
-          else what.append(element("span", "—", "muted"));
-          const code = element("td", undefined, "num");
-          if (item.scan) {
-            const link = element(
-              "button",
-              `${item.candidates} ${item.candidates === 1 ? "file" : "files"}`,
-              "library-link",
-            );
-            link.type = "button";
-            link.setAttribute(
-              "aria-label",
-              `${item.package}: ${item.candidates} customization files`,
-            );
-            link.addEventListener("click", () => chooseLibrary(item.id));
-            code.append(link);
-          } else code.append(element("span", "Not scanned", "muted"));
-          row.append(
-            name,
-            element("td", languageLabel(item.language)),
-            element("td", item.service),
-            status,
-            what,
-            code,
-            element(
+              : el("span", "pill pill-muted", item.scan ? "Not judged" : "Not scanned");
+          return el(
+            "tr",
+            item.id === filters.library && "selected",
+            el(
               "td",
+              "",
+              btn(item.package, "library-link library-select", () => chooseLibrary(item.id)),
+              variant && el("span", "muted variant", ` sdk/${variant}`),
+              item.deprecated && " ",
+              item.deprecated &&
+                pill("Deprecated", "pill pill-muted deprecated-tag", item.deprecated.evidence),
+              item.scan?.jsLayout === "wrapper" && " ",
+              item.scan?.jsLayout === "wrapper" &&
+                pill("Full wrapper", "pill pill-muted", JS_LAYOUT_TEXT.wrapper),
+              Boolean(item.scan?.jsMergeGaps?.length) && " ",
+              Boolean(item.scan?.jsMergeGaps?.length) &&
+                pill("Merge not run", "pill pill-pending", mergeGapText(item.scan!.jsMergeGaps!)),
+            ),
+            el("td", "", languageLabel(item.language)),
+            el("td", "", item.service),
+            el("td", "", statusPill),
+            el(
+              "td",
+              "what-cell",
+              item.tracker?.categories.length
+                ? chips(item.tracker.categories, pickCategory)
+                : el("span", "muted", item.tracker?.details || "—"),
+            ),
+            el(
+              "td",
+              "num",
+              item.scan
+                ? btn(
+                    `${item.candidates} ${plural(item.candidates, "file")}`,
+                    "library-link",
+                    () => chooseLibrary(item.id),
+                    `${item.package}: ${item.candidates} customization files`,
+                  )
+                : el("span", "muted", "Not scanned"),
+            ),
+            el(
+              "td",
+              "num",
               !item.scan
                 ? "—"
                 : item.reviewed
@@ -2392,10 +2377,8 @@ export async function start() {
                   : item.accepted > 0
                     ? `${item.accepted} (partial)`
                     : "N/A",
-              "num",
             ),
           );
-          return row;
         }),
       );
 
@@ -2406,46 +2389,9 @@ export async function start() {
       const detailHost = byId("library-detail");
       detailHost.replaceChildren();
       if (selectedLibrary) {
-        const card = element("article", undefined, "library-card");
-        const head = element("div", undefined, "code-card-head");
-        head.append(
-          element(
-            "span",
-            languageLabel(selectedLibrary.language),
-            `language-tag lang-${selectedLibrary.language}`,
-          ),
-          element(
-            "h3",
-            libraryVariant(selectedLibrary) &&
-              libraries.filter(
-                (row) =>
-                  row.language === selectedLibrary.language &&
-                  row.package === selectedLibrary.package,
-              ).length > 1
-              ? `${selectedLibrary.package} (sdk/${libraryVariant(selectedLibrary)})`
-              : selectedLibrary.package,
-          ),
-          element("span", selectedLibrary.service, "muted"),
-        );
-        const close = element("button", "Show all libraries", "secondary small");
-        close.type = "button";
-        close.addEventListener("click", () => {
-          control("library").value = "";
-          instance = "";
-          update();
-        });
-        head.append(close);
-        card.append(head);
-        const facts = element("dl", undefined, "facts");
-        const fact = (term: string, value: string | Node) => {
-          const wrap = element("div");
-          wrap.append(element("dt", term));
-          const dd = element("dd");
-          if (typeof value === "string") dd.textContent = value;
-          else dd.append(value);
-          wrap.append(dd);
-          facts.append(wrap);
-        };
+        const facts = el("dl", "facts");
+        const fact = (term: string, value: string | Node) =>
+          facts.append(el("div", "", el("dt", "", term), el("dd", "", value)));
         fact(
           "Source",
           externalLink(
@@ -2456,8 +2402,10 @@ export async function start() {
             `${selectedLibrary.repo}/${selectedLibrary.root}`,
           ),
         );
-        const plane = PLANES.find((item) => item.id === selectedLibrary.plane);
-        fact("Plane", plane?.label ?? selectedLibrary.plane);
+        fact(
+          "Plane",
+          PLANES.find((item) => item.id === selectedLibrary.plane)?.label ?? selectedLibrary.plane,
+        );
         if (selectedLibrary.scan?.jsLayout)
           fact("JavaScript layout", JS_LAYOUT_TEXT[selectedLibrary.scan.jsLayout]);
         if (selectedLibrary.scan?.jsMergeGaps?.length)
@@ -2502,7 +2450,6 @@ export async function start() {
             ? `${selectedLibrary.scan.customizationLinks?.length ?? 0} entry points at ${selectedLibrary.scan.commit.slice(0, 7)} · ${formatDate(selectedLibrary.scan.observedAt)} UTC`
             : "Not scanned yet — add it to targets.json to get pinned code links",
         );
-        // Issues for this library or its findings, and issues for the patterns it uses.
         const identity = selectedLibrary.id;
         const libraryFindings = snapshot.findings.filter(
           (item) => item.identity === identity && item.counted,
@@ -2523,61 +2470,85 @@ export async function start() {
             !target.finding &&
             libraryPatterns.has(resolvePatternId(target.pattern!)),
         ).filter((item) => !direct.includes(item));
-        const trackingNode = element("div", undefined, "tracking-line");
-        if (direct.length)
-          trackingNode.append(trackingPill(trackingStatus(direct)), " ", issueList(direct));
-        if (viaPatterns.length)
-          trackingNode.append(
-            element("span", direct.length ? " · Its patterns: " : "Its patterns: ", "muted"),
-            issueList(viaPatterns),
-          );
-        if (!direct.length && !viaPatterns.length)
-          trackingNode.append(element("span", "No linked issues ", "muted"));
-        trackingNode.append(
-          " ",
-          trackButtons(() => {
-            const language = languageById.get(selectedLibrary.language);
-            const lines = libraryFindings.slice(0, 25).map((item) => {
-              const pattern = resolvePattern(item.pattern);
-              const feature = featureFor(pattern.id);
-              const source = item.snippets[0];
-              return `- **${item.category}: ${item.subtype}** (pattern “${pattern.name}”${feature ? `, ${COVERAGE_LABELS[feature.coverage].toLowerCase()}` : ""})${source ? ` [source](${source.sourceUrl})` : ""}`;
-            });
-            if (libraryFindings.length > lines.length)
-              lines.push(
-                `- …and ${libraryFindings.length - lines.length} more (see the dashboard)`,
-              );
-            const { repos } = issueRepos([selectedLibrary.language], null);
-            return {
-              heading: `Track ${selectedLibrary.package}`,
-              title: `[${selectedLibrary.package}] Handwritten customizations to remove`,
-              body: [
-                `**Library:** ${languageLabel(selectedLibrary.language)} \`${selectedLibrary.package}\` (${selectedLibrary.service})`,
-                libraryFindings.length
-                  ? `**Reviewed customizations (${libraryFindings.length})**\n${lines.join("\n")}`
-                  : "No reviewed customizations yet.",
-                `Dashboard: ${dashboardLink({ plane: selectedLibrary.plane, library: identity })}`,
-              ].join("\n\n"),
-              target: { library: identity },
-              repos,
-              defaultRepo: language?.repo ?? repos[0].repo,
-            };
-          }),
+        fact(
+          "Tracking",
+          el(
+            "div",
+            "tracking-line",
+            direct.length > 0 && trackingPill(trackingStatus(direct)),
+            direct.length > 0 && " ",
+            direct.length > 0 && issueList(direct),
+            viaPatterns.length > 0 &&
+              el("span", "muted", direct.length ? " · Its patterns: " : "Its patterns: "),
+            viaPatterns.length > 0 && issueList(viaPatterns),
+            !direct.length && !viaPatterns.length && el("span", "muted", "No linked issues "),
+            " ",
+            trackButtons(() => {
+              const language = languageById.get(selectedLibrary.language);
+              const lines = libraryFindings.slice(0, 25).map((item) => {
+                const pattern = resolvePattern(item.pattern);
+                const feature = featureFor(pattern.id);
+                const source = item.snippets[0];
+                return `- **${item.category}: ${item.subtype}** (pattern “${pattern.name}”${feature ? `, ${COVERAGE_LABELS[feature.coverage].toLowerCase()}` : ""})${source ? ` [source](${source.sourceUrl})` : ""}`;
+              });
+              if (libraryFindings.length > lines.length)
+                lines.push(
+                  `- …and ${libraryFindings.length - lines.length} more (see the dashboard)`,
+                );
+              const { repos } = issueRepos([selectedLibrary.language], null);
+              return {
+                heading: `Track ${selectedLibrary.package}`,
+                title: `[${selectedLibrary.package}] Handwritten customizations to remove`,
+                body: [
+                  `**Library:** ${languageLabel(selectedLibrary.language)} \`${selectedLibrary.package}\` (${selectedLibrary.service})`,
+                  libraryFindings.length
+                    ? `**Reviewed customizations (${libraryFindings.length})**\n${lines.join("\n")}`
+                    : "No reviewed customizations yet.",
+                  `Dashboard: ${dashboardLink({ plane: selectedLibrary.plane, library: identity })}`,
+                ].join("\n\n"),
+                target: { library: identity },
+                repos,
+                defaultRepo: language?.repo ?? repos[0].repo,
+              };
+            }),
+          ),
         );
-        fact("Tracking", trackingNode);
-        card.append(facts);
-        if (selectedLibrary.scan && reviewState)
-          card.append(libraryReview(selectedLibrary.scan, reviewState, rerender));
-        detailHost.append(card);
+        const variant = libraryVariant(selectedLibrary);
+        const titleText =
+          variant && sharedPackages.has(`${selectedLibrary.language}:${selectedLibrary.package}`)
+            ? `${selectedLibrary.package} (sdk/${variant})`
+            : selectedLibrary.package;
+        detailHost.append(
+          el(
+            "article",
+            "library-card",
+            el(
+              "div",
+              "code-card-head",
+              el(
+                "span",
+                `language-tag lang-${selectedLibrary.language}`,
+                languageLabel(selectedLibrary.language),
+              ),
+              el("h3", "", titleText),
+              el("span", "muted", selectedLibrary.service),
+              btn("Show all libraries", "secondary small", () => {
+                control("library").value = "";
+                instance = "";
+                update();
+              }),
+            ),
+            facts,
+            selectedLibrary.scan &&
+              reviewState &&
+              libraryReview(selectedLibrary.scan, reviewState, rerender),
+          ),
+        );
       }
 
       // Customization code
       const byLibrary = new Map<string, CandidateLink[]>();
-      for (const item of codeLinks) {
-        if (!byLibrary.has(item.identity)) byLibrary.set(item.identity, []);
-        byLibrary.get(item.identity)!.push(item);
-      }
-      // Long lists page: 10 libraries at a time, 8 files per library until expanded.
+      for (const item of codeLinks) pushMap(byLibrary, item.identity, item);
       const scopeKey = JSON.stringify(filters);
       if (scopeKey !== codeScope) {
         codeScope = scopeKey;
@@ -2591,87 +2562,74 @@ export async function start() {
         ...groups.slice(0, filters.library ? groups.length : codeLimit).map((items) => {
           const item = items[0];
           const pkg = snapshot.packages.find((entry) => entry.identity === item.identity);
-          const card = element("article", undefined, "code-link-card");
-          const head = element("div", undefined, "code-card-head");
-          head.append(
-            element("span", languageLabel(item.language), `language-tag lang-${item.language}`),
-            element("h3", item.package),
-            element(
-              "span",
-              `${items.length} ${items.length === 1 ? "entry point" : "entry points"}`,
-              "muted",
-            ),
-          );
-          card.append(head);
-          const meta = element(
-            "p",
-            `${item.provenance} · Candidate; AI review pending · `,
-            "muted card-meta",
-          );
-          if (pkg?.commit)
-            meta.append(
-              externalLink(
-                fileUrl(pkg.repo, pkg.commit, pkg.root, true),
-                `browse at ${pkg.commit.slice(0, 7)}`,
-              ),
-            );
-          card.append(meta);
-          const list = element("ul", undefined, "code-link-list");
           const showAll =
             filters.library ||
             expandedLibraries.has(item.identity) ||
             items.findIndex((link) => instance === `candidate:${link.identity}:${link.path}`) >= 8;
-          list.append(
-            ...items
-              .slice(0, showAll ? items.length : 8)
-              .map((link) =>
-                renderCodeLink(
-                  link,
-                  inspect,
-                  instance === `candidate:${link.identity}:${link.path}`,
+          return el(
+            "article",
+            "code-link-card",
+            el(
+              "div",
+              "code-card-head",
+              el("span", `language-tag lang-${item.language}`, languageLabel(item.language)),
+              el("h3", "", item.package),
+              el("span", "muted", `${items.length} ${plural(items.length, "entry point")}`),
+            ),
+            el(
+              "p",
+              "muted card-meta",
+              `${item.provenance} · Candidate; AI review pending · `,
+              pkg?.commit &&
+                externalLink(
+                  fileUrl(pkg.repo, pkg.commit, pkg.root, true),
+                  `browse at ${pkg.commit.slice(0, 7)}`,
                 ),
-              ),
+            ),
+            el(
+              "ul",
+              "code-link-list",
+              ...items
+                .slice(0, showAll ? items.length : 8)
+                .map((link) =>
+                  renderCodeLink(
+                    link,
+                    inspect,
+                    instance === `candidate:${link.identity}:${link.path}`,
+                  ),
+                ),
+            ),
+            !showAll &&
+              items.length > 8 &&
+              btn(`Show all ${items.length} files`, "secondary small", () => {
+                expandedLibraries.add(item.identity);
+                update();
+              }),
           );
-          card.append(list);
-          if (!showAll && items.length > 8) {
-            const more = element("button", `Show all ${items.length} files`, "secondary small");
-            more.type = "button";
-            more.addEventListener("click", () => {
-              expandedLibraries.add(item.identity);
-              update();
-            });
-            card.append(more);
-          }
-          return card;
         }),
       );
-      if (!filters.library && groups.length > codeLimit) {
-        const more = element(
-          "button",
-          `Show more libraries (${groups.length - codeLimit} remaining)`,
-          "secondary",
+      if (!filters.library && groups.length > codeLimit)
+        byId("code-links").append(
+          btn(
+            `Show more libraries (${groups.length - codeLimit} remaining)`,
+            "secondary show-more",
+            () => {
+              codeLimit += 10;
+              update();
+            },
+          ),
         );
-        more.type = "button";
-        more.className = "secondary show-more";
-        more.addEventListener("click", () => {
-          codeLimit += 10;
-          update();
-        });
-        byId("code-links").append(more);
-      }
       const unscanned = rows.filter((row) => !row.scan).length;
       byId("code-link-status").textContent = codeLinks.length
-        ? `${codeLinks.length} handwritten customization files in ${byLibrary.size} scanned ${byLibrary.size === 1 ? "library" : "libraries"}, pinned to the scanned commit.${libraryLevel ? ` They belong to libraries tagged “${filters.category}”; individual files are not classified yet.` : ""}${unscanned ? ` ${number.format(unscanned)} matching libraries are not scanned yet.` : ""}`
+        ? `${codeLinks.length} handwritten customization files in ${byLibrary.size} scanned ${plural(byLibrary.size, "library", "libraries")}, pinned to the scanned commit.${libraryLevel ? ` They belong to libraries tagged “${filters.category}”; individual files are not classified yet.` : ""}${unscanned ? ` ${number.format(unscanned)} matching libraries are not scanned yet.` : ""}`
         : selectedLibrary && !selectedLibrary.scan
           ? "This library has not been scanned yet, so there are no pinned code links. Use the source link above."
           : `No scanned customization files match.${unscanned ? ` ${number.format(unscanned)} matching libraries are not scanned yet.` : ""} Discovery is incomplete; this is not proof of absence.`;
 
-      const findingKey = JSON.stringify(filters);
-      if (findingKey !== findingScope) {
-        findingScope = findingKey;
+      if (scopeKey !== findingScope) {
+        findingScope = scopeKey;
         findingLimit = 20;
       }
-      // Keep the inspected finding on the page even when it is further down the list.
       const shownFindings = Math.max(
         findingLimit,
         findings.findIndex((item) => item.id === instance) + 1,
@@ -2679,19 +2637,17 @@ export async function start() {
       byId("findings").replaceChildren(
         ...findings.slice(0, shownFindings).map((item) => renderFinding(item, inspect)),
       );
-      if (findings.length > shownFindings) {
-        const more = element(
-          "button",
-          `Show more customizations (${findings.length - shownFindings} remaining)`,
-          "secondary show-more",
+      if (findings.length > shownFindings)
+        byId("findings").append(
+          btn(
+            `Show more customizations (${findings.length - shownFindings} remaining)`,
+            "secondary show-more",
+            () => {
+              findingLimit = shownFindings + 20;
+              update();
+            },
+          ),
         );
-        more.type = "button";
-        more.addEventListener("click", () => {
-          findingLimit = shownFindings + 20;
-          update();
-        });
-        byId("findings").append(more);
-      }
       document.querySelector<HTMLDetailsElement>(".reviewed-results")!.open =
         findings.length > 0 ||
         Boolean(filters.status || filters.accepted) ||
@@ -2699,26 +2655,24 @@ export async function start() {
       byId("result-count").textContent = filters.pattern
         ? `(${findings.length} of ${beforePattern.length})`
         : `(${findings.length})`;
-      // Say when the list is narrowed to one pattern, with a way back to everything.
       const filterNote = byId("findings-filter");
       filterNote.replaceChildren();
       filterNote.hidden = !filters.pattern;
       if (filters.pattern) {
-        const where = filters.library ? " in this library" : "";
-        const text = element("span");
-        text.append(
-          `Showing ${findings.length} of ${beforePattern.length} customizations${where}: filtered to pattern `,
-          element("strong", resolvePattern(filters.pattern).name),
-          ".",
+        filterNote.append(
+          element(
+            "span",
+            undefined,
+            undefined,
+            `Showing ${findings.length} of ${beforePattern.length} customizations${filters.library ? " in this library" : ""}: filtered to pattern `,
+            element("strong", resolvePattern(filters.pattern).name),
+            ".",
+          ),
+          btn(`Show all ${beforePattern.length}`, "secondary small", () => {
+            control("pattern").value = "";
+            update();
+          }),
         );
-        filterNote.append(text);
-        const all = element("button", `Show all ${beforePattern.length}`, "secondary small");
-        all.type = "button";
-        all.addEventListener("click", () => {
-          control("pattern").value = "";
-          update();
-        });
-        filterNote.append(all);
       }
       byId("findings").classList.toggle("empty-state", findings.length === 0);
       if (!findings.length)
@@ -2848,46 +2802,41 @@ export async function start() {
         .filter(Boolean)
         .join(" ");
       byId("history-rows").replaceChildren(
-        ...[...observationRows].reverse().map((row) => {
-          const tr = element("tr");
-          const date = element("td");
-          const button = element(
-            "button",
-            formatDate(row.observedAt),
-            "library-link library-select",
-          );
-          button.type = "button";
-          button.setAttribute("aria-label", `Show observation ${row.observedAt}`);
-          button.addEventListener("click", () => {
-            control("observation").value = row.observedAt;
-            instance = "";
-            update();
-          });
-          date.append(button);
-          tr.append(
-            date,
-            element("td", String(row.libraries), "num"),
-            element(
+        ...[...observationRows].reverse().map((row) =>
+          el(
+            "tr",
+            "",
+            el(
               "td",
+              "",
+              btn(
+                formatDate(row.observedAt),
+                "library-link library-select",
+                () => {
+                  control("observation").value = row.observedAt;
+                  instance = "";
+                  update();
+                },
+                `Show observation ${row.observedAt}`,
+              ),
+            ),
+            el("td", "num", String(row.libraries)),
+            el(
+              "td",
+              "num",
               !showCandidates || row.candidates === null ? "N/A" : String(row.candidates),
-              "num",
             ),
-            element(
+            el("td", "num", row.accepted === null ? "N/A — not assessed" : String(row.accepted)),
+            el(
               "td",
-              row.accepted === null ? "N/A — not assessed" : String(row.accepted),
               "num",
-            ),
-            element(
-              "td",
               row.totalLines
                 ? `${percent(row.handwrittenLines!, row.totalLines)} (${compact.format(row.handwrittenLines!)})`
                 : "N/A",
-              "num",
             ),
-            element("td", `+${row.added} / −${row.removed}`, "num"),
-          );
-          return tr;
-        }),
+            el("td", "num", `+${row.added} / −${row.removed}`),
+          ),
+        ),
       );
       // With two or more languages in view, one line per language (reviewed customizations,
       // and the handwritten share below), each in its language's color.
@@ -3016,10 +2965,8 @@ export async function start() {
 
     let diagnostics: Diagnostics | null = null;
     byId("diagnostics").addEventListener("toggle", async () => {
-      if (byId<HTMLDetailsElement>("diagnostics").open && !diagnostics) {
-        const loaded = await fetch("./diagnostics.json", { cache: "no-store" }).catch(() => null);
-        diagnostics = loaded?.ok ? await loaded.json() : { packages: {} };
-      }
+      if (byId<HTMLDetailsElement>("diagnostics").open && !diagnostics)
+        diagnostics = (await fetchJson<Diagnostics>("./diagnostics.json")) ?? { packages: {} };
       update();
     });
     const controls = [...fields, "accepted", "deprecated", "from", "fixed", "group", "measure"];

@@ -91,11 +91,10 @@ packages/typespec-java/test/
 # (Microsoft.Contoso); keep them byte-for-byte as shipped, not reformatted.
 packages/typespec-azure-examples/test/roundtrip/fixtures/**
 
-# Preserve collected evidence/history byte-for-byte and keep private imports local.
+# Preserve collected evidence/history, generated inventory, and lockfiles byte-for-byte.
 eng/scripts/sdk-customization-metrics/.local/
-eng/scripts/sdk-customization-metrics/state/records/
-eng/scripts/sdk-customization-metrics/state/overrides/
-eng/scripts/sdk-customization-metrics/state/cache/
-eng/scripts/sdk-customization-metrics/state/private/
+eng/scripts/sdk-customization-metrics/state/
+eng/scripts/sdk-customization-metrics/inventory/
+eng/scripts/sdk-customization-metrics/azure/package-lock.json
 # Generated from tracking/features.json by cli.ts language-tables.
 eng/scripts/sdk-customization-metrics/tracking/languages/

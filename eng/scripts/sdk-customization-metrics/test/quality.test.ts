@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { Target } from "../web/types.ts";
 import {
   computeHealth,
   isBugFix,
@@ -11,6 +10,7 @@ import {
   type QualityLibrary,
 } from "../quality.ts";
 import { healthSummary } from "../web/data.ts";
+import type { Target } from "../web/types.ts";
 
 const ZERO = "0".repeat(40);
 const sha = (n: number) => String(n).padStart(40, "a");
