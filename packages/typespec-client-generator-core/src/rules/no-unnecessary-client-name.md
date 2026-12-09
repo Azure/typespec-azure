@@ -1,6 +1,6 @@
-Do not use `@clientName` when its value matches the existing name and removing it would not change the generated SDK name.
+Do not use `@clientName` on a model property or operation parameter when its value matches the existing TypeSpec name.
 
-Redundant `@clientName` decorators add noise without changing the generated client surface. The comparison is case-sensitive, so real renames and case-only renames (such as `@clientName("Foo")` on `foo`) are still allowed. Language-scoped `@clientName` decorators that restore the original name over an unscoped `@clientName` override, as well as `@clientName(exact(...))` decorators that suppress emitter casing transforms, are also allowed because removing them would change the generated SDK name.
+Redundant `@clientName` decorators add noise without changing the generated client surface. The comparison is case-sensitive, so real renames and case-only renames (such as `@clientName("Foo")` on `foo`) are still allowed. Language-scoped `@clientName` decorators that restore the original name over an unscoped rename, as well as `@clientName(exact(...))` decorators that suppress emitter casing transforms, are also allowed.
 
 ## ❌ Incorrect
 
@@ -50,4 +50,4 @@ model Widget {
 
 ## LintDiff Equivalent
 
-This rule addresses the intent of [`XmsClientName`](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/spectral/functions/Extensions/xms-client-name.ts) natively for TypeSpec `@clientName` decorators. While `XmsClientName` validates raw `x-ms-client-name` extensions in OpenAPI v2 specifications, this rule validates `@clientName` directly in TypeSpec across models, properties, parameters, operations, enums, unions, and language-scoped overrides.
+This rule addresses the intent of [`XmsClientName`](https://github.com/Azure/azure-openapi-validator/blob/main/packages/rulesets/src/spectral/functions/Extensions/xms-client-name.ts) natively for TypeSpec `@clientName` decorators on model properties and operation parameters.
