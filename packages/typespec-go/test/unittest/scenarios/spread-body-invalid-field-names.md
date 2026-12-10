@@ -1,8 +1,10 @@
-# Spread body params with wire names that aren't Go identifiers use valid struct field names
+# Spread body params use their Go parameter names for the anonymous body struct fields
 
 Regression test: the anonymous struct used to marshal spread body params named its fields after
-the capitalized wire name, so a wire name such as `filter-lang` produced an invalid field name.
-Such fields now use the Go parameter name while the struct tag keeps the wire name.
+the capitalized wire name, so a wire name such as `lang-code` produced an invalid field name, and
+a wire name matching another property's Go name (e.g. `langCode`) could produce duplicate fields.
+The fields are now named after the Go parameters, which are unique, valid identifiers, while the
+struct tags keep the wire names.
 
 ## TypeSpec
 
@@ -14,8 +16,11 @@ model SearchParams {
   @encodedName("application/json", "max-items")
   maxItems: int32;
 
-  @encodedName("application/json", "filter-lang")
-  filterLanguage?: string;
+  @encodedName("application/json", "langCode")
+  filter?: string;
+
+  @encodedName("application/json", "lang-code")
+  lang_code?: string;
 
   collections?: string[];
 }
@@ -99,14 +104,18 @@ func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxIte
 		return nil, err
 	}
 	body := struct {
-		MaxItems       int32    `json:"max-items"`
-		FilterLanguage *string  `json:"filter-lang"`
-		Collections    []string `json:"collections"`
+		MaxItems    int32    `json:"max-items"`
+		Filter      *string  `json:"langCode"`
+		LangCode    *string  `json:"lang-code"`
+		Collections []string `json:"collections"`
 	}{
 		MaxItems: maxItems,
 	}
-	if options != nil && options.FilterLanguage != nil {
-		body.FilterLanguage = options.FilterLanguage
+	if options != nil && options.Filter != nil {
+		body.Filter = options.Filter
+	}
+	if options != nil && options.LangCode != nil {
+		body.LangCode = options.LangCode
 	}
 	if options != nil && options.Collections != nil {
 		body.Collections = options.Collections
