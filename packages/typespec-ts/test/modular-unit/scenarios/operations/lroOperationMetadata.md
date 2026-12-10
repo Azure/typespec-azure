@@ -97,10 +97,9 @@ export function _deserializeJobGetOperationMetadata(
   operationLocation: string | undefined,
 ): { operationId?: string; configMetadata?: number } {
   const body = statusMonitorResponse?.body;
-  const status = body == null ? undefined : monitorDeserializer(body);
   return {
-    operationId: status?.id ?? getPathParameterFromUrl(operationLocation, "/jobs/{id}", "id"),
-    configMetadata: status?.config,
+    operationId: body?.["id"] ?? getPathParameterFromUrl(operationLocation, "/jobs/{id}", "id"),
+    configMetadata: body?.["progress"],
   };
 }
 
@@ -592,5 +591,75 @@ export class PlainLroServiceClient {
   ): Promise<Monitor> {
     return getStatus(this._client, id, options);
   }
+}
+```
+
+# LRO metadata extracts flattened and required fields safely
+
+```tsp
+import "@typespec/http";
+import "@azure-tools/typespec-azure-core";
+import "@azure-tools/typespec-client-generator-core";
+using TypeSpec.Http;
+using Azure.Core;
+using Azure.ClientGenerator.Core;
+
+@service
+namespace FlattenedMetadataService;
+
+model Result {
+  value: string;
+}
+
+model Item {
+  name: string;
+}
+
+model Details {
+  stage: string;
+}
+
+model Monitor {
+  status: Azure.Core.Foundations.OperationState;
+
+  @Azure.ClientGenerator.Core.Legacy.flattenProperty
+  @lroStatusMetadata
+  details: Details;
+
+  @lroStatusMetadata
+  createdAt: utcDateTime;
+
+  @lroStatusMetadata
+  items: Item[];
+
+  result?: Result;
+}
+
+@route("/jobs/status")
+@get
+op getStatus(): Monitor;
+
+@route("/jobs")
+@post
+@pollingOperation(getStatus)
+op startJob(): Azure.Core.Foundations.AcceptedResponse &
+  Azure.Core.Foundations.LongRunningStatusLocation<Monitor>;
+```
+
+```yaml
+withRawContent: true
+```
+
+```ts operations function _startJobGetOperationMetadata
+export function _startJobGetOperationMetadata(
+  statusMonitorResponse: PathUncheckedResponse | undefined,
+  operationLocation: string | undefined,
+): { details?: Details; createdAt?: Date; items?: Item[] } {
+  const body = statusMonitorResponse?.body;
+  return {
+    details: !body?.["details"] ? body?.["details"] : detailsDeserializer(body?.["details"]),
+    createdAt: !body?.["createdAt"] ? body?.["createdAt"] : new Date(body?.["createdAt"]),
+    items: !body?.["items"] ? body?.["items"] : itemArrayDeserializer(body?.["items"]),
+  };
 }
 ```

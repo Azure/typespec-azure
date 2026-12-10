@@ -1652,7 +1652,6 @@ export function hasLroOperationMetadata(operation: ServiceOperation): boolean {
 function getLroOperationMetadataMembers(
   context: SdkContext,
   operation: SdkLroServiceMethod<SdkHttpOperation>,
-  useMonitorDeserializer: boolean,
 ): LroOperationMetadataMember[] {
   const { statusMetadata = [], operationId = [] } = operation.lroMetadata;
   const members: LroOperationMetadataMember[] = [];
@@ -1664,11 +1663,7 @@ function getLroOperationMetadataMembers(
     ];
     const values = orderedSelections.map((selection) => {
       if (selection.kind === "property") {
-        return getLroStatusMonitorValue(
-          context,
-          selection.propertySegments,
-          useMonitorDeserializer,
-        );
+        return getLroStatusMonitorValue(context, selection.propertySegments);
       }
       const statusMonitorStep = operation.lroMetadata.statusMonitorStep;
       const statusMonitorOperation =
@@ -1708,7 +1703,7 @@ function getLroOperationMetadataMembers(
       name,
       type: getTypeExpression(context, property.type),
       doc: property.doc ?? property.summary,
-      value: getLroStatusMonitorValue(context, propertySegments, useMonitorDeserializer),
+      value: getLroStatusMonitorValue(context, propertySegments),
     });
   }
   return members;
@@ -1717,15 +1712,7 @@ function getLroOperationMetadataMembers(
 function getLroStatusMonitorValue(
   context: SdkContext,
   propertySegments: SdkModelPropertyType[],
-  useMonitorDeserializer: boolean,
 ): string {
-  if (useMonitorDeserializer) {
-    return propertySegments.reduce(
-      (value, property) =>
-        formatOptionalPropertyAccess(value, getModelPropertyName(context, property)),
-      "status",
-    );
-  }
   const property = propertySegments[propertySegments.length - 1]!;
   const restValue = `body?.${propertySegments
     .map((p) => `[${JSON.stringify(getPropertySerializedName(p))}]`)
@@ -1763,15 +1750,7 @@ export function getLroOperationMetadataDeclarations(
   if (!isLroOnlyOperation(operation) || !hasLroOperationMetadata(operation)) {
     return undefined;
   }
-  const monitorDeserializer = buildModelDeserializer(
-    context,
-    operation.lroMetadata.pollingInfo.responseModel,
-    {
-      nameOnly: true,
-      skipDiscriminatedUnionSuffix: false,
-    },
-  );
-  const members = getLroOperationMetadataMembers(context, operation, !!monitorDeserializer);
+  const members = getLroOperationMetadataMembers(context, operation);
   const { name } = getOperationName(operation, context, method[0]);
   const prefix = !operation.name.includes("_")
     ? getClassicalLayerPrefix(method[0], NameType.Interface)
@@ -1782,7 +1761,6 @@ export function getLroOperationMetadataDeclarations(
     ? resolveReference(refkey(operation, "response"))
     : buildLroReturnType(context, operation).type;
   const bodyUsed = members.some((member) => member.value.includes("body?.["));
-  const statusUsed = members.some((member) => member.value.includes("status?."));
   return {
     extractor: {
       isExported: true,
@@ -1793,10 +1771,7 @@ export function getLroOperationMetadataDeclarations(
       ],
       returnType: `{ ${members.map((m) => `${JSON.stringify(m.name)}?: ${m.type}`).join("; ")} }`,
       statements: [
-        ...(bodyUsed || statusUsed ? [`const body = statusMonitorResponse?.body;`] : []),
-        ...(statusUsed
-          ? [`const status = body == null ? undefined : ${monitorDeserializer}(body);`]
-          : []),
+        ...(bodyUsed ? [`const body = statusMonitorResponse?.body;`] : []),
         `return { ${members.map((m) => `${JSON.stringify(m.name)}: ${m.value}`).join(",\n")} };`,
       ],
     },
