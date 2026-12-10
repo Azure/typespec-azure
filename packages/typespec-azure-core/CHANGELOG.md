@@ -1,5 +1,25 @@
 # Change Log - @azure-tools/typespec-azure-core
 
+## 0.75.0
+
+### Breaking Changes
+
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Correct `getLroMetadata` for resource create-or-replace LROs with a polling success property: `finalEnvelopeResult` now matches the complete resource selected by `finalResult`, and `logicalPath` and `finalResultPath` are cleared. Consumers relying on the previous polling envelope or extraction path must update their result handling; generated SDK return types may change. Use TCGC's scoped `@clientLroResult` to preserve an established payload-returning SDK contract.
+
+### Features
+
+- [#6093](https://github.com/Azure/typespec-azure/pull/6093) Add the opt-in `no-localized-doc-links` rule to identify locale-specific Microsoft documentation links.
+- [#6224](https://github.com/Azure/typespec-azure/pull/6224) Add the Azure.Core `@breakingChangeJustification` decorator to record in-code justifications for
+  approved breaking changes. The decorator warns when its `kind` option is not a supported breaking
+  change kind. Also add the metadata and diagnostics used by breaking-change analysis.
+- [#5663](https://github.com/Azure/typespec-azure/pull/5663) Strengthen `documentation-required` to reject explicitly empty or whitespace-only documentation and descriptions that repeat a declaration's name or the placeholder `description`.
+
+### Bug Fixes
+
+- [#5790](https://github.com/Azure/typespec-azure/pull/5790) Avoid duplicate `bad-record-type` warnings on properties that reference a named record model.
+- [#5551](https://github.com/Azure/typespec-azure/pull/5551) Extend `no-unnamed-types` to check operation responses.
+
+
 ## 0.74.0
 
 ### Features
