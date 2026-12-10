@@ -643,6 +643,16 @@ export class ClientAdapter {
       }
     }
 
+    const audienceByConfigName = new Map<string, tcgc.SdkEnumValueType>();
+    if (catalog.audience) {
+      const idPrefix = `${catalog.audience.crossLanguageDefinitionId}.`;
+      for (const member of catalog.audience.values) {
+        if (member.crossLanguageDefinitionId.startsWith(idPrefix)) {
+          audienceByConfigName.set(member.crossLanguageDefinitionId.slice(idPrefix.length), member);
+        }
+      }
+    }
+
     const dedupedConfigs = new Array<{
       config: tcgc.SdkServiceConfiguration;
       entry: go.ServiceConfiguration;
@@ -654,80 +664,33 @@ export class ClientAdapter {
     let sharedScopeSuffix: string | undefined;
 
     for (const config of catalog.configurations) {
-      const oauth2Schemes = new Array<http.Oauth2Auth<http.OAuth2Flow[]>>();
-      for (const option of config.authentication.options) {
-        for (const scheme of option.schemes) {
-          if (scheme.type === "oauth2") {
-            oauth2Schemes.push(scheme);
-          }
+      const audienceMember = audienceByConfigName.get(config.name);
+      let configAudience: string;
+      if (audienceMember) {
+        configAudience = String(audienceMember.value);
+        if (!configAudience || /^[a-z][a-z0-9+.-]*:\/$/i.test(configAudience)) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            `OAuth2 scope "${configAudience}/.default" must have the form "<audience>/<scope>"`,
+            sdkClient.__raw.type,
+          );
         }
-      }
-      if (oauth2Schemes.length === 0) {
-        throw new AdapterError(
-          "UnsupportedTsp",
-          `service configuration "${config.name}" must define an OAuth2 authentication scheme`,
-          sdkClient.__raw.type,
+      } else {
+        const extracted = this.extractServiceConfigurationAudience(
+          config,
+          sdkClient,
+          sharedScopeSuffix,
         );
+        configAudience = extracted.audience;
+        sharedScopeSuffix = extracted.scopeSuffix;
       }
 
-      let configAudience: string | undefined;
-      for (const scheme of oauth2Schemes) {
-        if (scheme.flows.length === 0) {
-          throw new AdapterError(
-            "InternalError",
-            `no flows defined for credential type ${scheme.type}`,
-            scheme.model,
-          );
-        } else if (scheme.flows[0].scopes.length === 0) {
-          throw new AdapterError(
-            "InternalError",
-            `no scopes defined for credential type ${scheme.type}`,
-            scheme.model,
-          );
-        } else if (scheme.flows[0].scopes.length > 1) {
-          throw new AdapterError(
-            "InternalError",
-            `too many scopes defined for credential type ${scheme.type}`,
-            scheme.model,
-          );
-        }
-        const rawScope = scheme.flows[0].scopes[0].value;
-        const lastSlash = rawScope.lastIndexOf("/");
-        const audience = lastSlash > 0 ? rawScope.substring(0, lastSlash) : "";
-        const scopeSuffix = lastSlash > 0 ? rawScope.substring(lastSlash) : "";
-        if (!audience || /^[a-z][a-z0-9+.-]*:\/$/i.test(audience) || scopeSuffix.length <= 1) {
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `OAuth2 scope "${rawScope}" must have the form "<audience>/<scope>"`,
-            scheme.model,
-          );
-        }
-        if (sharedScopeSuffix === undefined) {
-          sharedScopeSuffix = scopeSuffix;
-        } else if (sharedScopeSuffix !== scopeSuffix) {
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `service configurations must share a uniform OAuth2 scope suffix, got "${sharedScopeSuffix}" and "${scopeSuffix}"`,
-            scheme.model,
-          );
-        }
-        if (configAudience === undefined) {
-          configAudience = audience;
-        } else if (configAudience !== audience) {
-          throw new AdapterError(
-            "UnsupportedTsp",
-            `service configuration "${config.name}" defines multiple conflicting OAuth2 audiences`,
-            scheme.model,
-          );
-        }
-      }
-
-      const target = this.resolveServiceConfigurationTarget(config.name);
+      const target = this.resolveServiceConfigurationTarget(config.name, audienceMember);
       const targetKey = getServiceConfigurationTargetKey(target);
       const entry = new go.ServiceConfiguration(
         config.name,
         target,
-        configAudience!,
+        configAudience,
         usesCloudEndpoint ? config.endpoint.serverUrl : undefined,
       );
       const existing = seenTargets.get(targetKey);
@@ -1127,7 +1090,7 @@ export class ClientAdapter {
     }
 
     // custom cloud variables share the package namespace with all other generated declarations
-    const packageSymbols = go.getPackageSymbols(root);
+    const packageSymbols = new Set([...go.getPackageSymbols(root), ...GeneratedHelperNames]);
     for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
       if (
         configuration.target.kind === "custom" &&
@@ -1149,18 +1112,107 @@ export class ClientAdapter {
     root.cloudConfig = new go.CloudConfig(serviceName, configurations);
   }
 
-  private resolveServiceConfigurationTarget(name: string): go.ServiceConfigurationTarget {
-    switch (name.toLowerCase()) {
+  /**
+   * fallback OAuth2 audience extraction when TCGC does not synthesize serviceConfigurations.audience
+   * (e.g., non-"/.default" scope suffixes or invalid/mismatched scopes).
+   */
+  private extractServiceConfigurationAudience(
+    config: tcgc.SdkServiceConfiguration,
+    sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    sharedScopeSuffix?: string,
+  ): { audience: string; scopeSuffix: string } {
+    const oauth2Schemes = new Array<http.Oauth2Auth<http.OAuth2Flow[]>>();
+    for (const option of config.authentication.options) {
+      for (const scheme of option.schemes) {
+        if (scheme.type === "oauth2") {
+          oauth2Schemes.push(scheme);
+        }
+      }
+    }
+    if (oauth2Schemes.length === 0) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `service configuration "${config.name}" must define an OAuth2 authentication scheme`,
+        sdkClient.__raw.type,
+      );
+    }
+
+    let configAudience: string | undefined;
+    let resolvedSuffix = sharedScopeSuffix;
+    for (const scheme of oauth2Schemes) {
+      if (scheme.flows.length === 0) {
+        throw new AdapterError(
+          "InternalError",
+          `no flows defined for credential type ${scheme.type}`,
+          scheme.model,
+        );
+      } else if (scheme.flows[0].scopes.length === 0) {
+        throw new AdapterError(
+          "InternalError",
+          `no scopes defined for credential type ${scheme.type}`,
+          scheme.model,
+        );
+      } else if (scheme.flows[0].scopes.length > 1) {
+        throw new AdapterError(
+          "InternalError",
+          `too many scopes defined for credential type ${scheme.type}`,
+          scheme.model,
+        );
+      }
+      const rawScope = scheme.flows[0].scopes[0].value;
+      const lastSlash = rawScope.lastIndexOf("/");
+      const audience = lastSlash > 0 ? rawScope.substring(0, lastSlash) : "";
+      const scopeSuffix = lastSlash > 0 ? rawScope.substring(lastSlash) : "";
+      if (!audience || /^[a-z][a-z0-9+.-]*:\/$/i.test(audience) || scopeSuffix.length <= 1) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `OAuth2 scope "${rawScope}" must have the form "<audience>/<scope>"`,
+          scheme.model,
+        );
+      }
+      if (resolvedSuffix === undefined) {
+        resolvedSuffix = scopeSuffix;
+      } else if (resolvedSuffix !== scopeSuffix) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `service configurations must share a uniform OAuth2 scope suffix, got "${resolvedSuffix}" and "${scopeSuffix}"`,
+          scheme.model,
+        );
+      }
+      if (configAudience === undefined) {
+        configAudience = audience;
+      } else if (configAudience !== audience) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `service configuration "${config.name}" defines multiple conflicting OAuth2 audiences`,
+          scheme.model,
+        );
+      }
+    }
+
+    return { audience: configAudience!, scopeSuffix: resolvedSuffix! };
+  }
+
+  private resolveServiceConfigurationTarget(
+    name: string,
+    audienceMember?: tcgc.SdkEnumValueType,
+  ): go.ServiceConfigurationTarget {
+    switch (name) {
       case "public":
         return { kind: "wellKnown", cloudName: "AzurePublic" };
-      // cspell:ignore usgovernment
       case "government":
-      case "usgovernment":
         return { kind: "wellKnown", cloudName: "AzureGovernment" };
       case "china":
         return { kind: "wellKnown", cloudName: "AzureChina" };
-      default:
-        return { kind: "custom", exportedVarName: `Cloud${ensureNameCase(name)}` };
+      default: {
+        const customName = audienceMember
+          ? helpers.getEffectiveName(audienceMember)
+          : ensureNameCase(name);
+        return {
+          kind: "custom",
+          exportedVarName: audienceMember?.isExactName ? customName : `Cloud${customName}`,
+        };
+      }
     }
   }
 
