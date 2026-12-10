@@ -125,7 +125,7 @@ export function getClientParametersDeclaration(
     initializer: "{}",
   };
 
-  const serviceConfigs = getClientServiceConfigurations(client);
+  const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
   const mergedTemplateTypes =
     serviceConfigs?.endpointMode === "templated"
       ? new Map(

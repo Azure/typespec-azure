@@ -75,7 +75,7 @@ function buildRootIndexImpl(
     return; // Skip exporting this client but continue with others
   }
 
-  exportClassicalClient(client, rootIndexFile, subfolder ?? "", false, emitterOptions);
+  exportClassicalClient(context, client, rootIndexFile, subfolder ?? "", false, emitterOptions);
   exportSimplePollerLike(context, clientMap, rootIndexFile, project, srcPath, subfolder);
   exportRestoreHelpers(rootIndexFile, project, srcPath, clientName, subfolder, true);
   exportModels(emitterOptions, rootIndexFile, clientName);
@@ -278,6 +278,7 @@ function exportRestoreHelpers(
 }
 
 function exportClassicalClient(
+  context: SdkContext,
   client: SdkClientType<SdkServiceOperation>,
   indexFile: SourceFile,
   subfolder: string,
@@ -289,7 +290,7 @@ function exportClassicalClient(
     subfolder && subfolder !== "" && !isSubClient ? subfolder + "/" : ""
   }${normalizeName(clientName, NameType.File)}.js`;
   const existingExports = getExistingExports(indexFile);
-  const serviceConfigs = getClientServiceConfigurations(client);
+  const serviceConfigs = getClientServiceConfigurations(client, context);
   const valueExports = [clientName];
   if (
     serviceConfigs?.knownAudienceEnumName &&
@@ -451,7 +452,7 @@ function buildSubClientIndexFileImpl(
     return; // Skip exporting this client but continue with others
   }
 
-  exportClassicalClient(client, subClientIndexFile, subfolder ?? "", true, emitterOptions);
+  exportClassicalClient(context, client, subClientIndexFile, subfolder ?? "", true, emitterOptions);
   exportSimplePollerLike(context, clientMap, subClientIndexFile, project, srcPath, subfolder);
   exportRestoreHelpers(subClientIndexFile, project, srcPath, clientName, subfolder);
   exportModules(subClientIndexFile, project, srcPath, clientName, "api", {

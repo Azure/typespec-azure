@@ -29,8 +29,8 @@ export declare interface GovernmentConfigurationOptionalParams extends Operation
 export { isRestError }
 
 export declare enum KnownConfigurationsAudience {
-    Public = "https://api.loganalytics.io",
-    Government = "https://api.loganalytics.us"
+    AzurePublicCloud = "https://api.loganalytics.io",
+    AzureGovernment = "https://api.loganalytics.us"
 }
 
 export { RestError }

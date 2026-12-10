@@ -1,17 +1,25 @@
 import type {
   SdkClientType,
+  SdkEnumType,
   SdkPathParameter,
   SdkServiceOperation,
 } from "@azure-tools/typespec-client-generator-core";
+import { NoTarget } from "@typespec/compiler";
+import type { Project, SourceFile } from "ts-morph";
 import {
   isSupportedKeyCredential,
   isSupportedTokenCredential,
 } from "../../utils/credential-utils.js";
 import type { SdkContext } from "../../utils/interfaces.js";
-import { NameType, normalizeName, pascalCase } from "../../utils/name-utils.js";
-import { getClassicalClientName, getClientName } from "./naming-helpers.js";
-
-const DEFAULT_SCOPE_SUFFIX = "/.default";
+import {
+  formatPropertyName,
+  NameType,
+  normalizeName,
+  normalizeSdkName,
+  pascalCase,
+  reportInvalidExactName,
+} from "../../utils/name-utils.js";
+import { getClassicalClientName } from "./naming-helpers.js";
 
 export interface ResolvedServiceConfigurationEntry {
   name: string;
@@ -19,7 +27,6 @@ export interface ResolvedServiceConfigurationEntry {
   templateArguments: SdkPathParameter[];
   hasOAuth2: boolean;
   oauth2Scopes: string[];
-  audience?: string;
   apiKeyHeaderName?: string;
   customHttpAuthHeaderName?: string;
   customHttpAuthSharedKeyPrefix?: string;
@@ -28,7 +35,7 @@ export interface ResolvedServiceConfigurationEntry {
 export interface ResolvedAudienceMember {
   memberName: string;
   value: string;
-  configurationName: string;
+  doc?: string;
 }
 
 export type ServiceConfigurationEndpointMode = "caller-supplied" | "fixed" | "templated";
@@ -38,6 +45,7 @@ export interface ResolvedServiceConfigurations {
   configurations: ResolvedServiceConfigurationEntry[];
   endpointMode: ServiceConfigurationEndpointMode;
   serviceConfigTypeName: string;
+  audienceEnum?: SdkEnumType;
   knownAudienceEnumName?: string;
   audienceMembers: ResolvedAudienceMember[];
   hasCredentials: boolean;
@@ -47,8 +55,16 @@ export interface ResolvedServiceConfigurations {
   hasCustomHttpAuth: boolean;
 }
 
+interface EmittedAudienceEnumRecord {
+  name: string;
+  sourceFile: SourceFile;
+}
+
+const emittedAudienceEnums = new WeakMap<Project, Map<SdkEnumType, EmittedAudienceEnumRecord>>();
+
 export function getClientServiceConfigurations(
   client: SdkClientType<SdkServiceOperation>,
+  dpgContext?: SdkContext,
 ): ResolvedServiceConfigurations | undefined {
   const catalog = client.clientInitialization.serviceConfigurations;
   if (!catalog || catalog.configurations.length < 2) {
@@ -56,12 +72,9 @@ export function getClientServiceConfigurations(
   }
 
   const classicalClientName = getClassicalClientName(client);
-  const modularClientName = getClientName(client);
   const serviceConfigTypeName = `${classicalClientName}ServiceConfiguration`;
 
   const configurations: ResolvedServiceConfigurationEntry[] = [];
-  const audienceMembers: ResolvedAudienceMember[] = [];
-  const usedMemberNames = new Set<string>();
 
   for (const cfg of catalog.configurations) {
     let hasOAuth2 = false;
@@ -104,39 +117,28 @@ export function getClientServiceConfigurations(
     }
 
     const oauth2Scopes = [...scopeSet];
-    const audience = extractDefaultScopeAudience(oauth2Scopes);
-    if (audience) {
-      const baseMemberName = normalizeName(cfg.name, NameType.EnumMemberName, true);
-      let memberName = baseMemberName;
-      let suffix = 2;
-      while (usedMemberNames.has(memberName)) {
-        memberName = `${baseMemberName}${suffix}`;
-        suffix++;
-      }
-      usedMemberNames.add(memberName);
-      audienceMembers.push({
-        memberName,
-        value: audience,
-        configurationName: cfg.name,
-      });
-    }
-
     configurations.push({
       name: cfg.name,
       serverUrl: cfg.endpoint.serverUrl,
       templateArguments: cfg.endpoint.templateArguments,
       hasOAuth2,
       oauth2Scopes,
-      audience,
       apiKeyHeaderName,
       customHttpAuthHeaderName,
       customHttpAuthSharedKeyPrefix,
     });
   }
 
+  const audienceEnum =
+    catalog.audience && catalog.audience.values.length > 0 ? catalog.audience : undefined;
+  const knownAudienceEnumName = audienceEnum
+    ? resolveAudienceEnumName(audienceEnum, dpgContext)
+    : undefined;
+  const audienceMembers = audienceEnum ? resolveAudienceMembers(audienceEnum) : [];
+
   const endpointMode = resolveEndpointMode(configurations);
   const hasOAuth2 = configurations.some((c) => c.hasOAuth2);
-  const hasAudienceSupport = audienceMembers.length > 0;
+  const hasAudienceSupport = Boolean(audienceEnum);
   const hasApiKeyAuth = configurations.some((c) => Boolean(c.apiKeyHeaderName));
   const hasCustomHttpAuth = configurations.some((c) =>
     Boolean(c.customHttpAuthHeaderName && c.customHttpAuthSharedKeyPrefix),
@@ -148,7 +150,8 @@ export function getClientServiceConfigurations(
     configurations,
     endpointMode,
     serviceConfigTypeName,
-    knownAudienceEnumName: hasAudienceSupport ? `Known${modularClientName}Audience` : undefined,
+    audienceEnum,
+    knownAudienceEnumName,
     audienceMembers,
     hasCredentials,
     hasOAuth2,
@@ -158,16 +161,88 @@ export function getClientServiceConfigurations(
   };
 }
 
-function extractDefaultScopeAudience(scopes: string[]): string | undefined {
-  if (scopes.length !== 1) {
-    return undefined;
+function resolveAudienceEnumName(audienceEnum: SdkEnumType, dpgContext?: SdkContext): string {
+  if (dpgContext) {
+    reportInvalidExactName(
+      dpgContext.program,
+      audienceEnum,
+      NameType.Interface,
+      audienceEnum.kind,
+      audienceEnum.__raw ?? NoTarget,
+    );
   }
-  const scope = scopes[0]!;
-  if (!scope.endsWith(DEFAULT_SCOPE_SUFFIX)) {
-    return undefined;
+  if (audienceEnum.isExactName) {
+    return audienceEnum.name;
   }
-  const prefix = scope.slice(0, -DEFAULT_SCOPE_SUFFIX.length);
-  return prefix.length > 0 ? prefix : undefined;
+  const normalized = normalizeName(audienceEnum.name, NameType.Interface, true);
+  return normalized.startsWith("Known") ? normalized : `Known${normalized}`;
+}
+
+function resolveAudienceMembers(audienceEnum: SdkEnumType): ResolvedAudienceMember[] {
+  const usedMemberNames = new Set<string>();
+  return audienceEnum.values.map((member) => {
+    const baseMemberName = member.isExactName
+      ? formatPropertyName(member.name)
+      : normalizeSdkName(member, NameType.EnumMemberName, { shouldGuard: true });
+    let memberName = baseMemberName;
+    if (!member.isExactName) {
+      let suffix = 2;
+      while (usedMemberNames.has(memberName)) {
+        memberName = `${baseMemberName}${suffix}`;
+        suffix++;
+      }
+    }
+    usedMemberNames.add(memberName);
+    return {
+      memberName,
+      value: String(member.value),
+      ...(member.doc ? { doc: member.doc } : {}),
+    };
+  });
+}
+
+export function emitOrReuseServiceAudienceEnum(
+  project: Project,
+  clientContextFile: SourceFile,
+  serviceConfigs: ResolvedServiceConfigurations,
+  classicalClientName: string,
+): void {
+  if (!serviceConfigs.audienceEnum || !serviceConfigs.knownAudienceEnumName) {
+    return;
+  }
+  let projectMap = emittedAudienceEnums.get(project);
+  if (!projectMap) {
+    projectMap = new Map();
+    emittedAudienceEnums.set(project, projectMap);
+  }
+  const existing = projectMap.get(serviceConfigs.audienceEnum);
+  if (existing) {
+    if (existing.sourceFile !== clientContextFile) {
+      const relativeSpecifier = `${clientContextFile.getRelativePathAsModuleSpecifierTo(existing.sourceFile)}.js`;
+      clientContextFile.addExportDeclaration({
+        namedExports: [existing.name],
+        moduleSpecifier: relativeSpecifier,
+      });
+    }
+    return;
+  }
+  clientContextFile.addEnum({
+    isExported: true,
+    name: serviceConfigs.knownAudienceEnumName,
+    docs: [
+      serviceConfigs.audienceEnum.doc?.trim() ||
+        `Known Microsoft Entra audiences for {@link ${classicalClientName}}.`,
+    ],
+    members: serviceConfigs.audienceMembers.map((member) => ({
+      name: member.memberName,
+      value: member.value,
+      ...(member.doc ? { docs: [member.doc] } : {}),
+    })),
+  });
+  projectMap.set(serviceConfigs.audienceEnum, {
+    name: serviceConfigs.knownAudienceEnumName,
+    sourceFile: clientContextFile,
+  });
 }
 
 function resolveEndpointMode(

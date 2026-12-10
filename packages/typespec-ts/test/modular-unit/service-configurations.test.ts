@@ -10,7 +10,7 @@ import { prettierTypeScriptOptions } from "../../src/lib.js";
 import { buildClassicalClient } from "../../src/modular/build-classical-client.js";
 import { buildClientContext } from "../../src/modular/build-client-context.js";
 import { transformModularEmitterOptions } from "../../src/modular/build-modular-options.js";
-import { buildRootIndex } from "../../src/modular/build-root-index.js";
+import { buildRootIndex, buildSubClientIndexFile } from "../../src/modular/build-root-index.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
 import {
   buildConfigurationEndpointExpression,
@@ -141,8 +141,8 @@ describe("serviceConfigurations modular generation", () => {
       'export type ConfigurationsClientServiceConfiguration = "public" | "government";',
     );
     assert.include(contextText, "export enum KnownConfigurationsAudience");
-    assert.include(contextText, 'Government = "https://api.loganalytics.us"');
-    assert.include(contextText, 'Public = "https://api.loganalytics.io"');
+    assert.include(contextText, 'AzureGovernment = "https://api.loganalytics.us"');
+    assert.include(contextText, 'AzurePublicCloud = "https://api.loganalytics.io"');
     assert.include(contextText, "serviceConfiguration?: ConfigurationsClientServiceConfiguration;");
     assert.include(contextText, "audience?: string;");
     assert.include(
@@ -222,8 +222,8 @@ describe("serviceConfigurations modular generation", () => {
     `);
 
     assert.include(contextText, "export enum KnownSearchAudience");
-    assert.include(contextText, 'Public = "https://search.azure.com"');
-    assert.include(contextText, 'Government = "https://search.azure.us"');
+    assert.include(contextText, 'AzurePublicCloud = "https://search.azure.com"');
+    assert.include(contextText, 'AzureGovernment = "https://search.azure.us"');
     assert.include(
       contextText,
       "export function createSearch(\n  endpointParam: string,\n  credential: KeyCredential | TokenCredential,\n  options: SearchClientOptionalParams = {},\n): SearchContext",
@@ -713,5 +713,220 @@ describe("serviceConfigurations modular generation", () => {
     expect(expr).toBe(
       "({ account }) => `https://${account}.example.com/\\\\raw/\\`tick\\`/\\${notExpr}`",
     );
+  });
+
+  it("consumes @clientServiceAudience overrides and honors isExactName for enum and member names", async () => {
+    const { contextText, classicalText, rootIndexText } = await emitClientSurface(`
+      import "@typespec/http";
+      import "@azure-tools/typespec-azure-core";
+      import "@azure-tools/typespec-client-generator-core";
+      using TypeSpec.Http;
+      using Azure.Core;
+      using Azure.ClientGenerator.Core;
+
+      @service(#{ title: "Logs" })
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://api.loganalytics.io/v1",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://api.loganalytics.io/.default"];
+              }
+            ]>
+          ),
+        },
+        government: #{
+          endpoint: "https://api.loganalytics.us/v1",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
+                scopes: ["https://api.loganalytics.us/.default"];
+              }
+            ]>
+          ),
+        },
+      })
+      @clientServiceAudience(#{
+        name: exact("LogsServiceAudience"),
+        members: #{
+          public: exact("AZURE_PUBLIC"),
+          government: "AzureUsGovernment",
+        },
+      })
+      namespace Logs;
+
+      @route("/query")
+      @get
+      op query(): void;
+    `);
+
+    assert.include(contextText, "export enum LogsServiceAudience");
+    assert.notInclude(contextText, "KnownLogsServiceAudience");
+    assert.include(contextText, 'AZURE_PUBLIC = "https://api.loganalytics.io"');
+    assert.include(contextText, 'AzureUsGovernment = "https://api.loganalytics.us"');
+    assert.include(contextText, "{@link LogsServiceAudience}");
+    assert.include(classicalText, 'export { LogsServiceAudience } from "./api/logsContext.js";');
+    assert.include(
+      rootIndexText,
+      'export { LogsClient, LogsServiceAudience } from "./logsClient.js";',
+    );
+  });
+
+  it("deduplicates shared serviceConfigurations.audience enum across multiple clients of the same service", async () => {
+    const { program } = await compileTypeSpecFor(`
+      import "@typespec/http";
+      import "@azure-tools/typespec-azure-core";
+      import "@azure-tools/typespec-client-generator-core";
+      using TypeSpec.Http;
+      using Azure.Core;
+      using Azure.ClientGenerator.Core;
+
+      @service(#{ title: "Search" })
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://search.azure.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://search.azure.com/.default"];
+              }
+            ]>
+          ),
+        },
+        government: #{
+          endpoint: "https://search.azure.us",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
+                scopes: ["https://search.azure.us/.default"];
+              }
+            ]>
+          ),
+        },
+      })
+      namespace Search {
+        @client({ name: "SearchClient", service: Search })
+        interface Docs {
+          @route("/docs")
+          @get
+          listDocs(): void;
+        }
+
+        @client({ name: "SearchIndexClient", service: Search })
+        interface Indexes {
+          @route("/indexes")
+          @get
+          listIndexes(): void;
+        }
+      }
+    `);
+    expect(program.diagnostics.filter((d) => d.severity === "error")).toEqual([]);
+    const context = await createDpgContextTestHelper(program);
+    expect(context.diagnostics.filter((d) => d.severity === "error")).toEqual([]);
+    context.generationPathDetail = {
+      rootDir: "/package",
+      metadataDir: "/package",
+      sourcesDir: "/package/src",
+    };
+    context.emitterOptions = transformClientOptions({}, context);
+    const modularOptions = transformModularEmitterOptions(context, "/package/src", {
+      casing: "camel",
+    });
+    const binder = useBinder();
+    const project = useContext("outputProject");
+    const rootIndexFile = project.createSourceFile("/package/src/index.ts", "", {
+      overwrite: true,
+    });
+    const clientMaps = Array.from(getClientHierarchyMap(context));
+    expect(clientMaps).toHaveLength(2);
+    expect(clientMaps[0]![1].clientInitialization.serviceConfigurations?.audience).toBe(
+      clientMaps[1]![1].clientInitialization.serviceConfigurations?.audience,
+    );
+
+    const contextFiles = [];
+    for (const clientMap of clientMaps) {
+      contextFiles.push(buildClientContext(context, clientMap, modularOptions));
+      buildClassicalClient(context, clientMap, modularOptions);
+      buildSubpathIndexFile(modularOptions, "api", clientMap, { recursive: true });
+      buildSubClientIndexFile(context, clientMap, modularOptions);
+      buildRootIndex(context, modularOptions, rootIndexFile, clientMap);
+    }
+    binder.resolveAllReferences("/package/src");
+
+    const firstContextText = await format(
+      contextFiles[0]!.getFullText(),
+      prettierTypeScriptOptions,
+    );
+    const secondContextText = await format(
+      contextFiles[1]!.getFullText(),
+      prettierTypeScriptOptions,
+    );
+    const rootIndexText = await format(rootIndexFile.getFullText(), prettierTypeScriptOptions);
+
+    // Only the first client context declares the enum; the second re-exports it.
+    assert.include(firstContextText, "export enum KnownSearchAudience");
+    assert.notInclude(secondContextText, "export enum KnownSearchAudience");
+    assert.include(secondContextText, "export { KnownSearchAudience } from");
+    // Root index exports KnownSearchAudience only once.
+    expect(rootIndexText.match(/\bKnownSearchAudience\b/g)).toHaveLength(1);
+  });
+
+  it("omits audience enum and option when TCGC omits serviceConfigurations.audience for multi-scope OAuth2", async () => {
+    const { contextText, rootIndexText } = await emitClientSurface(`
+      import "@typespec/http";
+      import "@azure-tools/typespec-azure-core";
+      using TypeSpec.Http;
+      using Azure.Core;
+
+      @service(#{ title: "MultiScope" })
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://api.example.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.com/read", "https://api.example.com/write"];
+              }
+            ]>
+          ),
+        },
+        government: #{
+          endpoint: "https://api.example.us",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.us/read", "https://api.example.us/write"];
+              }
+            ]>
+          ),
+        },
+      })
+      namespace MultiScope;
+
+      @route("/items")
+      @get
+      op listItems(): void;
+    `);
+
+    assert.include(
+      contextText,
+      'export type MultiScopeClientServiceConfiguration = "public" | "government";',
+    );
+    assert.notInclude(contextText, "KnownMultiScopeAudience");
+    assert.notInclude(contextText, "audience?: string;");
+    assert.notInclude(rootIndexText, "KnownMultiScopeAudience");
   });
 });

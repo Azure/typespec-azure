@@ -6,7 +6,6 @@ import {
   createDefaultHttpClient,
   createHttpHeaders,
   createPipelineRequest,
-  HttpClient,
   PipelinePolicy,
 } from "@azure/core-rest-pipeline";
 import {
@@ -65,22 +64,17 @@ function createOAuth2ExchangeTestHarness(options?: ConfigurationsClientOptionalP
     },
   };
 
-  const httpClient: HttpClient = {
-    async sendRequest(request) {
-      request.url = request.url.replace("https://localhost:3002", SPECTOR_BASE_URL);
-      return defaultHttpClient.sendRequest(request);
-    },
-  };
-
   const client = new ConfigurationsClient(credential, {
     ...options,
     allowInsecureConnection: true,
     retryOptions: { maxRetries: 0 },
-    httpClient,
   });
 
-  // Record the unmodified URL resolved by ConfigurationsClient before upgrading
-  // to https:// for @azure/core-rest-pipeline's bearerTokenAuthenticationPolicy TLS check.
+  // The Spector spec hardcodes plain-HTTP endpoints on port 3000 while the Azure Spector
+  // mock server listens on plain-HTTP port 3002. Keep the real bearerTokenAuthenticationPolicy
+  // (instead of replacing it with a test policy) so we test the generated client's OAuth2 scope
+  // wiring; temporarily upgrade to https:// around that policy because it rejects http:// URLs
+  // even when allowInsecureConnection is true, then restore http://localhost:3002 after it runs.
   const inspectAndUpgradeUrlPolicy: PipelinePolicy = {
     name: "inspectAndUpgradeUrlPolicy",
     async sendRequest(request, next) {
@@ -89,8 +83,18 @@ function createOAuth2ExchangeTestHarness(options?: ConfigurationsClientOptionalP
       return next(request);
     },
   };
+  const restoreSpectorHttpUrlPolicy: PipelinePolicy = {
+    name: "restoreSpectorHttpUrlPolicy",
+    async sendRequest(request, next) {
+      request.url = request.url.replace("https://localhost:3002", SPECTOR_BASE_URL);
+      return next(request);
+    },
+  };
   client.pipeline.addPolicy(inspectAndUpgradeUrlPolicy, {
     beforePolicies: [bearerTokenAuthenticationPolicyName],
+  });
+  client.pipeline.addPolicy(restoreSpectorHttpUrlPolicy, {
+    afterPolicies: [bearerTokenAuthenticationPolicyName],
   });
 
   return { client, observedClientUrls, observedScopes };
@@ -124,12 +128,12 @@ describe("Azure Core Authentication Configurations Client", () => {
   });
 
   it("exports KnownConfigurationsAudience constants and supports audience override", async () => {
-    assert.strictEqual(KnownConfigurationsAudience.Public, "https://api.loganalytics.io");
-    assert.strictEqual(KnownConfigurationsAudience.Government, "https://api.loganalytics.us");
+    assert.strictEqual(KnownConfigurationsAudience.AzurePublicCloud, "https://api.loganalytics.io");
+    assert.strictEqual(KnownConfigurationsAudience.AzureGovernment, "https://api.loganalytics.us");
 
     const { client, observedScopes } = createOAuth2ExchangeTestHarness({
       endpoint: "http://localhost:3000/government",
-      audience: KnownConfigurationsAudience.Government,
+      audience: KnownConfigurationsAudience.AzureGovernment,
     });
 
     const result = await client.governmentConfiguration();

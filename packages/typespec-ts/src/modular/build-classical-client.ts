@@ -58,7 +58,7 @@ export function buildClassicalClient(
   );
 
   const contextModuleSpecifier = `./api/${normalizeName(modularClientName, NameType.File)}Context.js`;
-  const serviceConfigs = getClientServiceConfigurations(client);
+  const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
   const typeExports = [`${classicalClientName}OptionalParams`];
   if (serviceConfigs) {
     typeExports.push(serviceConfigs.serviceConfigTypeName);

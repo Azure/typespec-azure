@@ -33,6 +33,7 @@ import { getClassicalClientName, getClientName } from "./helpers/naming-helpers.
 import {
   buildConfigurationEndpointExpression,
   collectServiceConfigurationTemplateParams,
+  emitOrReuseServiceAudienceEnum,
   getClientServiceConfigurations,
   type ResolvedServiceConfigurations,
 } from "./helpers/service-configuration-helpers.js";
@@ -79,7 +80,7 @@ export function buildClientContext(
   );
 
   const classicalClientName = getClassicalClientName(client);
-  const serviceConfigs = getClientServiceConfigurations(client);
+  const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
   const mergedTemplateTypes =
     serviceConfigs?.endpointMode === "templated"
       ? new Map(
@@ -154,18 +155,12 @@ export function buildClientContext(
       docs: [`Supported service configuration names for {@link ${classicalClientName}}.`],
     });
     if (serviceConfigs.knownAudienceEnumName && credentialsEnabled) {
-      clientContextFile.addEnum({
-        isExported: true,
-        name: serviceConfigs.knownAudienceEnumName,
-        docs: [`Known Microsoft Entra audiences for {@link ${classicalClientName}}.`],
-        members: serviceConfigs.audienceMembers.map((member) => ({
-          name: member.memberName,
-          value: member.value,
-          docs: [
-            `Audience for the ${JSON.stringify(member.configurationName)} service configuration.`,
-          ],
-        })),
-      });
+      emitOrReuseServiceAudienceEnum(
+        project,
+        clientContextFile,
+        serviceConfigs,
+        classicalClientName,
+      );
     }
     emitServiceConfigurationsLookup(
       clientContextFile,
