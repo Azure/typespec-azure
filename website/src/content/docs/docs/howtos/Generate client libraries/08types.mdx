@@ -679,6 +679,12 @@ model Config {
 
 ## Models
 
+### C# dynamic-model metadata
+
+Use [`@dynamicModel("csharp")`](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.dynamicModel) on a model or namespace to provide dynamic-model metadata to an opted-in C# emitter. The shared `Azure.ClientGenerator.Core` decorator requires an explicit positive `csharp` scope; omitting it or specifying only another language reports `decorator-requires-scope`. The options form `@dynamicModel(#{ scope: "csharp" })` is also supported.
+
+This decorator records metadata rather than changing the shared type graph's property shape. A namespace annotation remains namespace metadata; TCGC does not copy it onto every contained model. The consuming emitter determines its effect. This is separate from the legacy C#-specific decorator and is not a general-purpose dynamic-model feature for other languages.
+
 ### Models with additional properties of any type
 
 #### Additional properties of any type
@@ -1775,6 +1781,10 @@ type Dog struct {
 The `@azure-tools/typespec-client-generator-core/use-union-hierarchy` linter rule requires every named, non-string union to declare an `extends` constraint.
 
 For a model constraint, each model variant must be the base model or inherit from it directly or transitively. Use `model extends` rather than structural compatibility, model spread, or `model is`, because those constructs do not create the nominal inheritance relationship that generated SDKs need. Each model can belong to only one union with a model constraint; separate unions can share a base only when they contain different model variants.
+
+Array constraints such as `union PetArrays extends Pet[]` are also supported. Their array alternatives are checked by the compiler's ordinary element-type assignability rules, not the linter's nominal model-inheritance or single-union ownership checks. An array alternative can therefore be reused in multiple array-constrained unions.
+
+For inline-discriminated unions using `@discriminated(#{ envelope: "none" })`, TCGC normally represents an eligible model-constrained union as its base model and polymorphic subtypes. Use named variants whose models inherit from that base, and do not also apply `@discriminator` to those models or their ancestors. An emitter can opt out of this conversion when it supports native unions; see [Inline-discriminated union conversion](../../libraries/typespec-client-generator-core/guideline.md#inline-discriminated-union-conversion) for the eligibility and conflict rules.
 
 The rule does not require `extends` for named unions whose variants are all assignable to `string`, or for anonymous union expressions such as `Cat | null`. Numeric and other non-string named unions still require a constraint, for example `union Priority extends int32`.
 

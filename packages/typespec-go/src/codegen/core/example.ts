@@ -8,6 +8,7 @@ import * as naming from "../../naming/naming.js";
 import { CodegenError } from "./errors.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
+import { Scope } from "./scope.js";
 
 // represents the generated content for an example
 export class ExampleContent {
@@ -65,7 +66,7 @@ export function generateExamples(
     }
     const clientFactoryParamsMap = new Map<string, go.ClientParameter>();
     for (const param of clientFactoryParams) {
-      clientFactoryParamsMap.set(param.name, param);
+      clientFactoryParamsMap.set(helpers.getClientParameterKey(param), param);
     }
 
     let exampleText = "";
@@ -82,15 +83,25 @@ export function generateExamples(
           continue;
         }
         exampleText += `func ${exampleFuncName}() {\n`;
+        // the locals yield to the imported packages, notably the generated package
+        const scope = Scope.forFunction(pkg.src, [
+          go.getPackageName(pkg.src),
+          "azidentity",
+          "context",
+          "log",
+        ]);
+        const cred = scope.declare("cred");
+        const err = scope.declare("err");
+        const ctx = scope.declare("ctx");
 
         // create credential
-        exampleText += `${indent.get()}cred, err := azidentity.NewDefaultAzureCredential(nil)\n`;
-        exampleText += `${indent.get()}if err != nil {\n`;
-        exampleText += `${indent.push().get()}log.Fatalf("failed to obtain a credential: %v", err)\n`;
+        exampleText += `${indent.get()}${cred}, ${err} := azidentity.NewDefaultAzureCredential(nil)\n`;
+        exampleText += `${indent.get()}if ${err} != nil {\n`;
+        exampleText += `${indent.push().get()}log.Fatalf("failed to obtain a credential: %v", ${err})\n`;
         exampleText += `${indent.pop().get()}}\n`;
 
         // create context
-        exampleText += `${indent.get()}ctx := context.Background()\n`;
+        exampleText += `${indent.get()}${ctx} := context.Background()\n`;
 
         // create client
         const clientParameters: go.ParameterExample[] = [];
@@ -112,6 +123,14 @@ export function generateExamples(
           // since not all operation has all the client factory required parameters, we need to fake for the missing ones
           const clientFactoryParamsExample: go.ParameterExample[] = [];
           for (const clientParam of clientFactoryParams) {
+            // the credential isn't modeled so it must not match a modeled param of the same name
+            if (clientParam.kind === "credentialParam") {
+              clientFactoryParamsExample.push({
+                parameter: clientParam,
+                value: new go.TokenCredentialExample(cred),
+              });
+              continue;
+            }
             const clientFactoryParam = clientParameters.find(
               (p) => p.parameter.name === clientParam.name,
             );
@@ -124,15 +143,19 @@ export function generateExamples(
               });
             }
           }
-          exampleText += `${indent.get()}clientFactory, err := ${go.getPackageName(pkg.src)}.NewClientFactory(${clientFactoryParamsExample.map((p) => getExampleValue(pkg, p.value, "\t", imports, p.parameter.type.kind !== "ptr")).join(", ")}, nil)\n`;
-          exampleText += `${indent.get()}if err != nil {\n`;
-          exampleText += `${indent.push().get()}log.Fatalf("failed to create client: %v", err)\n`;
+          const clientFactory = scope.declare("clientFactory");
+          exampleText += `${indent.get()}${clientFactory}, ${err} := ${go.getPackageName(pkg.src)}.NewClientFactory(${clientFactoryParamsExample.map((p) => getExampleValue(pkg, p.value, "\t", imports, p.parameter.type.kind !== "ptr")).join(", ")}, nil)\n`;
+          exampleText += `${indent.get()}if ${err} != nil {\n`;
+          exampleText += `${indent.push().get()}log.Fatalf("failed to create client: %v", ${err})\n`;
           exampleText += `${indent.pop().get()}}\n`;
-          clientRef = `clientFactory.${client.instance.constructors[0].name}(`;
+          clientRef = `${clientFactory}.${client.instance.constructors[0].name}(`;
           // since not all operations have all the client constructor required parameters, we need to generate fake values for the missing ones
           const clientPrivateParameters: go.ParameterExample[] = [];
           for (const ctorParam of client.instance.constructors[0].parameters) {
-            if (clientFactoryParamsMap.has(ctorParam.name) || go.isAPIVersionParameter(ctorParam)) {
+            if (
+              clientFactoryParamsMap.has(helpers.getClientParameterKey(ctorParam)) ||
+              go.isAPIVersionParameter(ctorParam)
+            ) {
               continue;
             }
             const existingParam = clientParameters.find((p) => p.parameter.name === ctorParam.name);
@@ -162,7 +185,7 @@ export function generateExamples(
               continue;
             }
             if (ctorParam.kind === "credentialParam") {
-              renderedCtorArgs.push("cred");
+              renderedCtorArgs.push(cred);
               continue;
             }
             const existingParam =
@@ -175,11 +198,11 @@ export function generateExamples(
             );
           }
           renderedCtorArgs.push(getCtorOptionsExample(pkg, client.instance, imports));
-          exampleText += `${indent.get()}client, err := ${go.getPackageName(ctor.pkg)}.${ctor.name}(${renderedCtorArgs.join(", ").split("\n").join("\n" + indent.get())})\n`;
-          exampleText += `${indent.get()}if err != nil {\n`;
-          exampleText += `${indent.push().get()}log.Fatalf("failed to create client: %v", err)\n`;
+          clientRef = scope.declare("client");
+          exampleText += `${indent.get()}${clientRef}, ${err} := ${go.getPackageName(ctor.pkg)}.${ctor.name}(${renderedCtorArgs.join(", ").split("\n").join("\n" + indent.get())})\n`;
+          exampleText += `${indent.get()}if ${err} != nil {\n`;
+          exampleText += `${indent.push().get()}log.Fatalf("failed to create client: %v", ${err})\n`;
           exampleText += `${indent.pop().get()}}\n`;
-          clientRef = "client";
         }
 
         // call method, using getMethodParameters for correct ordering (including required param groups)
@@ -190,9 +213,9 @@ export function generateExamples(
             imports.addForPkg(methodParam.pkg);
             const fieldTexts: string[] = [];
             for (const groupParam of methodParam.params) {
-              if (!shouldRenderParam(groupParam, example)) continue;
+              if (!shouldRenderParam(groupParam, example, methodParam)) continue;
               fieldTexts.push(
-                `${naming.capitalize(groupParam.name)}: ${getParamExampleValue(pkg, groupParam, example, imports)}`,
+                `${naming.capitalize(groupParam.name)}: ${getParamExampleValue(pkg, groupParam, example, imports, methodParam)}`,
               );
             }
             renderedParams.push(
@@ -221,33 +244,39 @@ export function generateExamples(
           methodOptionalParametersText += `}`;
         }
 
+        // only declared when the response is checked
+        const res = checkResponse ? scope.declare("res") : "_";
+        let pager = "";
         switch (method.kind) {
           case "lroMethod":
-          case "lroPageableMethod":
-            exampleText += `${indent.get()}poller, err := ${clientRef}.${method.name}(ctx, ${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
-            exampleText += `${indent.get()}if err != nil {\n`;
-            exampleText += `${indent.push().get()}log.Fatalf("failed to finish the request: %v", err)\n`;
+          case "lroPageableMethod": {
+            const poller = scope.declare("poller");
+            exampleText += `${indent.get()}${poller}, ${err} := ${clientRef}.${method.name}(${ctx}, ${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
+            exampleText += `${indent.get()}if ${err} != nil {\n`;
+            exampleText += `${indent.push().get()}log.Fatalf("failed to finish the request: %v", ${err})\n`;
             exampleText += `${indent.pop().get()}}\n`;
 
-            exampleText += `${indent.get()}${checkResponse ? "res" : "_"}, err ${checkResponse ? ":=" : "="} poller.PollUntilDone(ctx, nil)\n`;
-            exampleText += `${indent.get()}if err != nil {\n`;
-            exampleText += `${indent.push().get()}log.Fatalf("failed to poll the result: %v", err)\n`;
+            exampleText += `${indent.get()}${res}, ${err} ${checkResponse ? ":=" : "="} ${poller}.PollUntilDone(${ctx}, nil)\n`;
+            exampleText += `${indent.get()}if ${err} != nil {\n`;
+            exampleText += `${indent.push().get()}log.Fatalf("failed to poll the result: %v", ${err})\n`;
             exampleText += `${indent.pop().get()}}\n`;
             break;
+          }
           case "method":
           case "sseMethod":
-            exampleText += `${indent.get()}${checkResponse ? "res" : "_"}, err ${checkResponse ? ":=" : "="} ${clientRef}.${method.name}(ctx, ${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
-            exampleText += `${indent.get()}if err != nil {\n`;
-            exampleText += `${indent.push().get()}log.Fatalf("failed to finish the request: %v", err)\n`;
+            exampleText += `${indent.get()}${res}, ${err} ${checkResponse ? ":=" : "="} ${clientRef}.${method.name}(${ctx}, ${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
+            exampleText += `${indent.get()}if ${err} != nil {\n`;
+            exampleText += `${indent.push().get()}log.Fatalf("failed to finish the request: %v", ${err})\n`;
             exampleText += `${indent.pop().get()}}\n`;
             if (method.kind === "sseMethod") {
               exampleText += `${indent.get()}defer func() {\n`;
-              exampleText += `${indent.push().get()}_ = res.Stream.Close()\n`;
+              exampleText += `${indent.push().get()}_ = ${res}.Stream.Close()\n`;
               exampleText += `${indent.pop().get()}}()\n`;
             }
             break;
           case "pageableMethod":
-            exampleText += `${indent.get()}pager := ${clientRef}.${method.name}(${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
+            pager = scope.declare("pager");
+            exampleText += `${indent.get()}${pager} := ${clientRef}.${method.name}(${renderedParams.join(", ")}${renderedParams.length > 0 ? ", " : ""}${methodOptionalParametersText.split("\n").join("\n" + indent.get())})\n`;
             break;
           default:
             method satisfies never;
@@ -258,24 +287,25 @@ export function generateExamples(
           (method.kind === "lroPageableMethod" || method.kind === "pageableMethod") &&
           example.responseEnvelope
         ) {
-          let resultName = "pager";
-          if (method.kind === "lroPageableMethod") {
-            resultName = "res";
-          }
+          const resultName = method.kind === "lroPageableMethod" ? res : pager;
           const itemType = (
             (method as go.PageableMethod).returns.result as go.ModelResult
           ).type.fields.find((f) => f.type.kind === "slice")!;
+          const loopScope = scope.child();
+          const page = loopScope.declare("page");
+          const v = loopScope.child().declare("v");
           exampleText += `${indent.get()}for ${resultName}.More() {\n`;
-          exampleText += `${indent.push().get()}page, err := ${resultName}.NextPage(ctx)\n`;
-          exampleText += `${indent.get()}if err != nil {\n`;
-          exampleText += `${indent.push().get()}log.Fatalf("failed to advance page: %v", err)\n`;
+          // the error is the same logical value so it deliberately reuses the outer name
+          exampleText += `${indent.push().get()}${page}, ${err} := ${resultName}.NextPage(${ctx})\n`;
+          exampleText += `${indent.get()}if ${err} != nil {\n`;
+          exampleText += `${indent.push().get()}log.Fatalf("failed to advance page: %v", ${err})\n`;
           exampleText += `${indent.pop().get()}}\n`;
-          exampleText += `${indent.get()}for _, v := range page.${itemType.name} {\n`;
+          exampleText += `${indent.get()}for _, ${v} := range ${page}.${itemType.name} {\n`;
           exampleText += `${indent.push().get()}// You could use page here. We use blank identifier for just demo purposes.\n`;
-          exampleText += `${indent.get()}_ = v\n`;
+          exampleText += `${indent.get()}_ = ${v}\n`;
           exampleText += `${indent.pop().get()}}\n`;
           exampleText += `${indent.get()}// If the HTTP response code is 200 as defined in example definition, your page structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.\n`;
-          exampleText += `${indent.get()}// page = ${go.getPackageName(example.responseEnvelope.response.method.receiver.type.pkg)}.${example.responseEnvelope.response.name}{\n`;
+          exampleText += `${indent.get()}// ${page} = ${go.getPackageName(example.responseEnvelope.response.method.receiver.type.pkg)}.${example.responseEnvelope.response.name}{\n`;
           for (const header of example.responseEnvelope.headers ?? []) {
             exampleText += `${indent.get()}// \t${header.header.fieldName}: ${getExampleValue(
               pkg,
@@ -294,10 +324,10 @@ export function generateExamples(
           // if has fieldName, then the result is not a model type
           const fieldName = (method.returns.result as any)?.fieldName;
           exampleText += `${indent.get()}// You could use response here. We use blank identifier for just demo purposes.\n`;
-          exampleText += `${indent.get()}_ = res\n`;
+          exampleText += `${indent.get()}_ = ${res}\n`;
 
           exampleText += `${indent.get()}// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.\n`;
-          exampleText += `${indent.get()}// res = ${go.getPackageName(example.responseEnvelope.response.method.receiver.type.pkg)}.${example.responseEnvelope.response.name}{\n`;
+          exampleText += `${indent.get()}// ${res} = ${go.getPackageName(example.responseEnvelope.response.method.receiver.type.pkg)}.${example.responseEnvelope.response.name}{\n`;
           for (const header of example.responseEnvelope?.headers ?? []) {
             exampleText += `${indent.get()}// \t${header.header.fieldName}: ${getExampleValue(
               pkg,
@@ -877,26 +907,31 @@ function isParamByValue(p: go.ParameterExample): boolean {
  * Returns true if the parameter should be rendered in the example output.
  * Skips literal parameters and optional parameters without an example value.
  */
-function shouldRenderParam(param: go.MethodParameter, example: go.MethodExample): boolean {
+function shouldRenderParam(
+  param: go.MethodParameter,
+  example: go.MethodExample,
+  group?: go.ParameterGroup,
+): boolean {
   if (go.isLiteralParameter(param.style)) return false;
-  if (findParamExample(param, example)) return true;
+  if (findParamExample(param, example, group)) return true;
   return go.isRequiredParameter(param.style);
 }
 
 /**
- * Finds a parameter's example by identity, or by group identity and field name for required groups.
- * Shared groups retain the first operation's field objects, so later operations need the fallback.
+ * Finds a parameter's example by identity, or by the method's group and field name for required groups.
+ * Shared group types retain the first operation's field objects, so later operations need the fallback.
+ *
+ * @param group the method's group being rendered when param is one of its fields
  */
 function findParamExample(
   param: go.MethodParameter,
   example: go.MethodExample,
+  group?: go.ParameterGroup,
 ): go.ParameterExample | undefined {
   return example.parameters.find(
     (p) =>
       p.parameter === param ||
-      (param.group?.required &&
-        p.parameter.group === param.group &&
-        p.parameter.name === param.name),
+      (group?.required && p.parameter.group === group && p.parameter.name === param.name),
   );
 }
 
@@ -952,8 +987,9 @@ function getParamExampleValue(
   param: go.MethodParameter,
   example: go.MethodExample,
   imports: ImportManager,
+  group?: go.ParameterGroup,
 ): string {
-  const paramExample = findParamExample(param, example);
+  const paramExample = findParamExample(param, example, group);
   if (paramExample) {
     return getExampleValue(
       pkg,

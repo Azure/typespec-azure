@@ -1,5 +1,32 @@
 # Release History
 
+## 0.20.0
+
+### Breaking Changes
+
+- [#6197](https://github.com/Azure/typespec-azure/pull/6197) Operations whose success responses include both a model body and no body (e.g. a `200` with a model or a `204`) now return the model as a named pointer field (e.g. `BlobLayout *BlobLayout`) in the response envelope instead of anonymously embedding it. The field is `nil` when the response has no body.
+
+### Features
+
+- [#6213](https://github.com/Azure/typespec-azure/pull/6213) Add support for `@alternateType` with external types. Types with an external alternate type are referenced from their Go module instead of being generated. The `identity` must be in the format `<import path>.<type name>` (e.g. `github.com/paulmach/go.geojson.Feature`); `minVersion` is ignored as `go mod tidy` adds the latest version of the module. External types aren't supported in header, path, or query parameters or as union variants, and examples containing external types are omitted with a warning.
+- [#6244](https://github.com/Azure/typespec-azure/pull/6244) The OASIS repeatable requests headers `Repeatability-Request-ID` and `Repeatability-First-Sent` are no longer exposed as method options. The generated code now sets them to a new UUID and the current time respectively.
+- [#6297](https://github.com/Azure/typespec-azure/pull/6297) Export ARM `resourceProviders` metadata from TCGC (`SdkPackage.metadata.resourceProviders`) into `testdata/_metadata.json` for management-plane packages while preserving existing fields and data-plane behavior.
+- [#6098](https://github.com/Azure/typespec-azure/pull/6098) Support paired cloud endpoints and OAuth2 audiences from TCGC `serviceConfigurations` in generated Go cloud configuration and client constructors. Clients in the same module must now agree on the OAuth2 audience registered for each cloud; previously, conflicting `@useAuth` audiences silently used the first client's audience.
+- [#6050](https://github.com/Azure/typespec-azure/pull/6050) Add support for `@discriminated` unions with inline or object-envelope serialization and custom property names, including collection responses and generated samples. Unions without a base model generate variant interfaces that return an unmarshalling error for unknown or missing discriminator values instead of falling back to a base model.
+
+### Bug Fixes
+
+- [#6094](https://github.com/Azure/typespec-azure/pull/6094) Preserve explicit JSON nulls in request model fields in generated Go examples using `azcore.NullValue`, while retaining `nil` in response examples and collection entries.
+- [#6117](https://github.com/Azure/typespec-azure/pull/6117) Preserve acronym casing in generated example function names, including `DocumentDB`, `CosmosDB`, `PremiumSSDv2`, `PremiumSSD`, `DataAPI`, and `EntraID`.
+- [#6144](https://github.com/Azure/typespec-azure/pull/6144) Escape XML element and struct tag names in generated Go XML models, marshallers, request wrappers, and response envelopes.
+- [#6214](https://github.com/Azure/typespec-azure/pull/6214) Fix clients whose API version location is heterogeneous across the client hierarchy (e.g. a mix of path/query/header params). In this case, the API version is stored on each client.
+- [#6244](https://github.com/Azure/typespec-azure/pull/6244) Set the `x-ms-client-request-id` request header with its canonical name so it's visible to `http.Header.Get`, preventing duplicate headers when azcore's request ID policy is in the pipeline.
+- [#6223](https://github.com/Azure/typespec-azure/pull/6223) Report a `NameCollision` diagnostic when types from different namespaces (or of different kinds) map to the same Go type name, instead of silently merging them and emitting duplicate symbols. Use `@clientName` to rename the colliding types.
+- [#6291](https://github.com/Azure/typespec-azure/pull/6291) Ensure local variable names don't collide with parameter names.
+- [#6105](https://github.com/Azure/typespec-azure/pull/6105) Extract the selected `@clientLroResult` payload from a required final LRO response.
+- [#6072](https://github.com/Azure/typespec-azure/pull/6072) Fix duplicate client constructors when multiple OAuth2 authentication schemes use `azcore.TokenCredential`.
+
+
 ## 0.19.0
 
 ### Features

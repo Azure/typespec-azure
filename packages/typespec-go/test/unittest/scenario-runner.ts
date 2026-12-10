@@ -208,6 +208,7 @@ export async function emitGoFor(
   if (codeModel.options["generate-samples"]) {
     await emitter.emitExamples();
   }
+  await emitter.emitMetadataFile();
 
   return files;
 }

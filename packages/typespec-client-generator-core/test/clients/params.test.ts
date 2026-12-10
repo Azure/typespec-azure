@@ -392,6 +392,29 @@ it("initialization one server parameter with apikey auth", async () => {
   strictEqual(scheme.name, "x-ms-api-key");
 });
 
+it("preserves the server URL placeholder when its parameter is renamed", async () => {
+  const { program } = await SimpleTester.compile(`
+    @server("{service_url}", "Service endpoint", {
+      @clientName("endpoint")
+      service_url: url,
+    })
+    @service
+    namespace My.Service;
+    op myOp(): void;
+  `);
+  const context = await createSdkContextForTester(program);
+  const client = context.sdkPackage.clients[0];
+  const endpointParam = client.clientInitialization.parameters[0];
+
+  strictEqual(endpointParam.kind, "endpoint");
+  strictEqual(endpointParam.type.kind, "endpoint");
+  strictEqual(endpointParam.type.serverUrl, "{service_url}");
+  strictEqual(endpointParam.type.templateArguments.length, 1);
+  const templateArg = endpointParam.type.templateArguments[0];
+  strictEqual(templateArg.name, "endpoint");
+  strictEqual(templateArg.serializedName, "service_url");
+});
+
 it("initialization multiple server parameters with apikey auth", async () => {
   const { program } = await SimpleTester.compile(`
         @versioned(Versions)
