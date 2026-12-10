@@ -1,5 +1,30 @@
 # Change Log - @azure-tools/typespec-client-generator-core
 
+## 0.75.0
+
+### Breaking Changes
+
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Return the resource or completion response body by default for resource lifecycle LROs, add scoped `@clientLroResult` selections for status-monitor and final response models or direct status-monitor properties, and warn on resource-operation compatibility overrides with `use-valid-client-lro-result`.
+- [#6069](https://github.com/Azure/typespec-azure/pull/6069) Honor scoped `@clientName` overrides on source types when resolving `@friendlyName` templates by default. This can rename generated SDK models, including ARM list-result and PATCH request models, and is a breaking naming change.
+
+  To preserve previous names for individual services, set `use-client-name-for-friendly-name-source` to `false` under the SDK emitter's options in the service's `tspconfig.yaml`. Emitters can expose this shared emitter option in their schema, and `createSdkContext` respects it when building the SDK package. The option defaults to `true` and does not affect explicit `@clientName` overrides on the target type.
+- [#6260](https://github.com/Azure/typespec-azure/pull/6260) Use `SdkServiceResponseHeader` for `ResponseHeader` `SdkOperationLink.property` values to expose HTTP header wire names, and populate `serializationOptions.json` for `ResponseBody` links and `@lroOperationId` properties even when polling models are not otherwise emitted.
+
+### Features
+
+- [#6124](https://github.com/Azure/typespec-azure/pull/6124) Add the `csharp-use-bool-prefix` linter rule for C# boolean property and parameter names, using a maintained list of supported predicate prefixes.
+- [#5889](https://github.com/Azure/typespec-azure/pull/5889) Add `no-get-lro` to warn when a GET operation is marked as long-running with `Legacy.markAsLro` in any language scope. Remove an erroneous marker or suppress the rule for an approved existing API compatibility exception.
+
+  This covers accepted Legacy-marker cases of the Swagger linter `GetOperationMustNotBeLongRunning`. Native LRO metadata without an accepted Legacy marker is outside this rule.
+- [#6257](https://github.com/Azure/typespec-azure/pull/6257) Expose ARM resource provider and resource type metadata on `SdkPackage.metadata.resourceProviders` (`SdkResourceProviderMetadata[]`) for management-plane packages so SDK emitters can write consistent provider namespace and resource type metadata without relying on generated Swagger files. Non-ARM packages omit `resourceProviders`.
+
+### Bug Fixes
+
+- [#6145](https://github.com/Azure/typespec-azure/pull/6145) Preserve `isExactName` on `SdkUnionType` and `SdkNullableType` when union client names use `exact()` with `@clientName`.
+- [#6294](https://github.com/Azure/typespec-azure/pull/6294) Fix `serializedName` fallback for `path`, `cookie`, `query`, `header`, and server template parameters renamed with `@clientName` to preserve the wire parameter name instead of the client-facing name.
+- [#5997](https://github.com/Azure/typespec-azure/pull/5997) Add `unsupported-scope` linter rule to catch unsupported scopes on TCGC decorators, with correction hints for `js` or `typescript` instead of `javascript` and `dotnet` instead of `csharp`.
+
+
 ## 0.74.0
 
 ### Features
