@@ -30,23 +30,23 @@ The package is tested through vitest projects (see `vitest.config.ts`):
 - `unit-modular` — `test/modular-unit/**` (Modular unit tests; Azure).
 - `integration-azure-modular` — `test/azure-modular-integration/**` (Modular spector e2e).
 
-Run them with `pnpm test-next`, `pnpm unit-test` (runs the modular unit project), and `pnpm integration-test-ci`. There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within the `azure-*` folders. Prefer testing legacy or compatibility emitter flags in `test-next` or `unit-modular` tests rather than adding duplicate Spector e2e fixtures.
+Run them with `pnpm test-next`, `pnpm unit-test` (runs the modular unit project), and `pnpm integration-test-ci`. There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within `test/azure-modular-integration`. Prefer testing legacy or compatibility emitter flags in `test-next` or `unit-modular` tests rather than adding duplicate Spector e2e fixtures.
 
 ### Modular unit test compilation
 
 `unit-modular` tests don't compile TypeSpec directly — they go through the helpers in `test/util/test-util.ts` (`rlcEmitterFor`, `compileTypeSpecFor`, wrapped by `emit-util.ts`'s `emitModular*FromTypeSpec`). Keep using these helpers; a few conventions keep the suite fast without lowering coverage:
 
-- **One shared `createTester`, not `createTestHost`.** A single module-level `createTester` loads the ~9 libraries once and clones an in-memory filesystem per compile, instead of re-reading every library from disk on each compile. Don't reintroduce `createTestHost` / the `*TestLibrary` objects for new tests — compile through the helpers (or `compileTypeSpecFor` for raw inline content, which is what `diagnostics.test.ts` uses).
+- **One shared `createTester`, not `createTestHost`.** A single module-level `createTester` loads the TypeSpec libraries once and clones an in-memory filesystem per compile, instead of re-reading every library from disk on each compile. Don't reintroduce `createTestHost` / the `*TestLibrary` objects for new tests — compile through the helpers (or `compileTypeSpecFor` for raw inline content, which is what `diagnostics.test.ts` uses).
 - **Import/`using` prefix is trimmed per scenario.** The helpers only inject the libraries a scenario actually references (regex usage detectors near the top of `test-util.ts`). Detection is deliberately over-inclusive — a false positive just keeps an unused import, while the exact-snapshot assertions catch any false negative as a loud compile failure. Keep the detectors broad if you touch them.
 - **Per-scenario `compileCache`.** Identical repeat compilations within a scenario are memoized and the cache is cleared by the scenario runner's `afterAll` (`clearCompileCache`) to bound retained programs. New scenario suites should run through the scenario runner so this stays wired up.
-- **Focused scenario directives.** Keep `scenario-runner.ts` code-block directives narrowly scoped to the specific declaration or artifact under test instead of bundling unrelated generated helpers into the same block, which keeps snapshots readable and avoids unnecessary churn across scenarios.
+- **Focused scenario directives.** Keep `test/modular-unit/scenario-runner.ts` code-block directives narrowly scoped to the specific declaration or artifact under test instead of bundling unrelated generated helpers into the same block, which keeps snapshots readable and avoids unnecessary churn across scenarios.
 
 ## Spector e2e generation pipeline
 
 Integration (spector) tests generate real clients from specs, then assert on the output:
 
 1. `pnpm copy:typespec` assembles `./temp/specs` from `@typespec/http-specs`, `@azure-tools/azure-http-specs`, and the shared custom specs in `test/integration/typespec/` (this `typespec/` dir is shared infra — keep it even though the rest of `test/integration/` is gone). It also copies assets to `./temp/assets`. It is a cross-platform Node script (`test/commands/copy-typespec.ts`) and runs the same on Windows, macOS, and Linux.
-2. `test/commands/gen-spector.js` picks the `azureModularTsps` list from `test/commands/spector-list.js` (the only spec set) and runs `test/commands/run.ts` for each entry, emitting into `test/azure-modular-integration/generated/<outputPath>`. Generation is split into two phases via `--phase` (default `all` runs both):
+2. `test/commands/gen-spector.js` resolves the enabled specs from `spector.config.yaml` (via `@azure-tools/spector-runner`) and runs `test/commands/run.ts` for each entry, emitting into `test/azure-modular-integration/generated/<outputPath>`. Generation is split into two phases via `--phase` (default `all` runs both):
    - `--phase=client` emits the `src/*.ts` sources the tests import. It runs the TypeSpec CLI in a separate Node process, passing `--config` only if the generated fixture has a `tspconfig.yaml`. Otherwise, it lets TypeSpec discover the source scenario's config and passes the emitter, fixture output path, and optional `packageName` from `spector.config.yaml` as CLI flags.
    - `--phase=declarations` emits the tracked `src/index.d.ts` baseline (tsc `.d.ts` + api-extractor rollup). Only `check:tree` consumes these, so the e2e script `generate-and-run` runs the vitest suite in parallel with the declaration regen, keeping the (slow) api-extractor work off the test critical path.
 3. The vitest `integration-azure-modular` project then runs the `*.test.ts` assertions.
