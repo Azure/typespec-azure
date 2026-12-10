@@ -1,6 +1,7 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+import { getSdkHttpParameter } from "../../src/http.js";
 import type {
   SdkHeaderParameter,
   SdkHttpOperation,
@@ -1404,4 +1405,47 @@ it("readonly parameters should be filtered from method parameters", async () => 
   strictEqual(method.parameters.length, 2);
   strictEqual(method.parameters[0].name, "prop");
   strictEqual(method.parameters[1].name, "contentType");
+});
+
+it("preserves wire serializedName for implicit URI template path and query parameters renamed with @clientName", async () => {
+  const { program } = await SimpleTesterWithService.compile(`
+    @route("/items/{item_id}{?filter_by}")
+    op myOp(
+      @clientName("itemId") item_id: string,
+      @clientName("filterBy") filter_by?: string,
+    ): void;
+  `);
+  const context = await createSdkContextForTester(program);
+  const method = getServiceMethodOfClient(context.sdkPackage);
+  const pathParam = method.operation.parameters.find((p) => p.kind === "path");
+  const queryParam = method.operation.parameters.find((p) => p.kind === "query");
+
+  ok(pathParam);
+  strictEqual(pathParam.name, "itemId");
+  strictEqual(pathParam.serializedName, "item_id");
+
+  ok(queryParam);
+  strictEqual(queryParam.name, "filterBy");
+  strictEqual(queryParam.serializedName, "filter_by");
+});
+
+it("preserves wire serializedName fallback for cookie and header parameters renamed with @clientName", async () => {
+  const { program, cookieProp, headerProp } = await SimpleTesterWithService.compile(t.code`
+    model Params {
+      @clientName("sessionId")
+      ${t.modelProperty("cookieProp")}: string;
+      @clientName("requestId")
+      ${t.modelProperty("headerProp")}: string;
+    }
+  `);
+  const context = await createSdkContextForTester(program);
+  const [cookieParam] = getSdkHttpParameter(context, cookieProp, undefined, undefined, "cookie");
+  strictEqual(cookieParam.kind, "cookie");
+  strictEqual(cookieParam.name, "sessionId");
+  strictEqual(cookieParam.serializedName, "cookieProp");
+
+  const [headerParam] = getSdkHttpParameter(context, headerProp, undefined, undefined, "header");
+  strictEqual(headerParam.kind, "header");
+  strictEqual(headerParam.name, "requestId");
+  strictEqual(headerParam.serializedName, "headerProp");
 });

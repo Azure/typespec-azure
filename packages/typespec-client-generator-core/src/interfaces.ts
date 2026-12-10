@@ -1334,13 +1334,21 @@ export interface SdkLroServicePollingStep {
   responseBody?: SdkModelType;
 }
 
-export interface SdkOperationLink {
-  kind: "link";
-  /** Indicates whether the link is in the response header or response body */
-  location: "ResponseHeader" | "ResponseBody" | "Self";
-  /** The property that contains the link */
-  property: SdkModelPropertyType;
-}
+export type SdkOperationLink =
+  | {
+      kind: "link";
+      /** Indicates that the link is in a response header. */
+      location: "ResponseHeader";
+      /** The response header that contains the link. */
+      property: SdkServiceResponseHeader;
+    }
+  | {
+      kind: "link";
+      /** Indicates that the link is in the response body or is the response body itself. */
+      location: "ResponseBody" | "Self";
+      /** The property that contains the link. */
+      property: SdkModelPropertyType;
+    };
 
 interface SdkLogicalOperationStep {
   /** The TypeSpec type that is returned by following a link or calling a lined operation */
@@ -1479,7 +1487,24 @@ export interface SdkPackage<TServiceOperation extends SdkServiceOperation> {
      * If value is a string, the service is versioned with the specified version.
      */
     apiVersions?: Map<string, string>;
+    /**
+     * ARM resource providers and resource types for management-plane packages.
+     * Omitted for non-ARM packages.
+     */
+    resourceProviders?: SdkResourceProviderMetadata[];
   };
+}
+
+/**
+ * ARM resource provider metadata for management-plane packages.
+ */
+export interface SdkResourceProviderMetadata {
+  /** ARM provider namespace, for example `"Microsoft.Storage"`. */
+  providerNamespace: string;
+  /** Resolved API version for these resource types, for example `"2024-01-01"` or `"all"`. Omitted when unversioned. */
+  apiVersion?: string;
+  /** Sorted, deduplicated resource types relative to the provider, for example `["storageAccounts", "storageAccounts/blobServices"]`. */
+  resourceTypes: string[];
 }
 
 /**
