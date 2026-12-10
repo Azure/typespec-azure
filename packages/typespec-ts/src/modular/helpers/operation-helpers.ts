@@ -1805,6 +1805,7 @@ export function getLroOperationMetadataDeclarations(
       isExported: true,
       name: `${prefix}${normalizeName(name, NameType.Interface)}OperationState`,
       extends: [`${resolveReference(AzurePollingDependencies.OperationState)}<${resultType}>`],
+      docs: [`The operation state for the ${name} operation.`],
       properties: members.map((member) => ({
         name: JSON.stringify(member.name),
         type: member.type,

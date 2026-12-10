@@ -62,6 +62,7 @@ import {
 } from "@azure-rest/core-client";
 import { PollerLike, OperationState } from "@azure/core-lro";
 
+/** The operation state for the deserializeJob operation. */
 export interface DeserializeJobOperationState extends OperationState<Result> {
   /** The service-issued identifier of the long-running operation. */
   readonly operationId?: string;
