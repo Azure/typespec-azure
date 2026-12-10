@@ -26,6 +26,12 @@ reintroduce these options or the branches they gated:
 - `source-from` — input is always **TypeSpec**. The `sourceFrom`/`specSource` plumbing
   and all `"Swagger"` source branches were removed.
 
+## Generated JSDoc
+
+- Keep JSDoc on emitter-synthesized declarations concise and user-facing, matching the
+  existing single-sentence style in `src/modular/` (describing what the type or member
+  represents rather than adding ad-hoc prose about internal runtime mechanics).
+
 ## Test layout
 
 The package is tested through vitest projects (see `vitest.config.ts`):
@@ -38,6 +44,8 @@ Run them with `pnpm test-next`, `pnpm unit-test` (runs the modular unit project)
 and `pnpm integration-test-ci`.
 There is intentionally no non-Azure integration project — coverage for those scenarios
 is a superset within the `azure-*` folders.
+Prefer testing legacy or compatibility emitter flags in `test-next` or `unit-modular`
+tests rather than adding duplicate Spector e2e fixtures.
 
 ### Modular unit test compilation
 
@@ -60,6 +68,10 @@ keep the suite fast without lowering coverage:
   the cache is cleared by the scenario runner's `afterAll` (`clearCompileCache`) to bound
   retained programs. New scenario suites should run through the scenario runner so this
   stays wired up.
+- **Focused scenario directives.** Keep `scenario-runner.ts` code-block directives narrowly
+  scoped to the specific declaration or artifact under test instead of bundling unrelated
+  generated helpers into the same block, which keeps snapshots readable and avoids
+  unnecessary churn across scenarios.
 
 ## Spector e2e generation pipeline
 
@@ -86,6 +98,14 @@ Integration (spector) tests generate real clients from specs, then assert on the
 
 `pnpm regen-test-baselines` (alias of `generate-tsp-only`, which runs both phases)
 regenerates all Azure baselines.
+
+### Keep fixture `tspconfig.yaml` files minimal
+
+Only add a `tspconfig.yaml` under a generated Spector fixture when the scenario requires
+non-default emitter options that cannot be inferred from `spector.config.yaml`. Omit
+options that match defaults or have been removed, and keep fixture configs non-project so
+the compiler still inherits project-level features from the source scenario's entrypoint
+config.
 
 ### Only `src/index.d.ts` is tracked per generated package
 
