@@ -370,6 +370,86 @@ describe("Azure service configurations", () => {
     },
   );
 
+  it("accepts typed AzureServiceConfigurations catalogs with standard cloud keys", async () => {
+    const { program, Service } = await Tester.compile(t.code`
+      ${authentication}
+      model ChinaAuth is AadOauth2Auth<["https://api.loganalytics.azure.cn/.default"]>;
+      const Configurations: AzureServiceConfigurations = #{
+        china: #{
+          endpoint: "https://api.loganalytics.azure.cn",
+          authentication: typeref(ChinaAuth),
+        },
+        government: #{
+          endpoint: "https://api.loganalytics.us",
+          authentication: typeref(GovernmentAuth),
+        },
+        public: #{
+          endpoint: "https://api.loganalytics.io",
+          authentication: typeref(PublicAuth),
+        },
+      };
+      @azureServiceConfigurations(Configurations)
+      namespace ${t.namespace("Service")} {}
+    `);
+    const configurations = getAzureServiceConfigurations(program, Service)?.configurations;
+    expect(configurations?.map((configuration) => configuration.name)).toEqual([
+      "public",
+      "china",
+      "government",
+    ]);
+  });
+
+  it("enforces standard keys on AzureServiceConfigurations while Record still allows custom clouds", async () => {
+    const missingPublicDiagnostics = await Tester.diagnose(`
+      ${authentication}
+      const Configurations: AzureServiceConfigurations = #{
+        government: #{
+          endpoint: "https://api.loganalytics.us",
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+      @azureServiceConfigurations(Configurations)
+      namespace Service {}
+    `);
+    expectDiagnostics(missingPublicDiagnostics, { code: "missing-property" });
+
+    const typoDiagnostics = await Tester.diagnose(`
+      ${authentication}
+      const Configurations: AzureServiceConfigurations = #{
+        public: #{
+          endpoint: "https://api.loganalytics.io",
+          authentication: typeref(PublicAuth),
+        },
+        gov: #{
+          endpoint: "https://api.loganalytics.us",
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+      @azureServiceConfigurations(Configurations)
+      namespace Service {}
+    `);
+    expectDiagnostics(typoDiagnostics, { code: "unexpected-property" });
+
+    const { program, Service } = await Tester.compile(t.code`
+      ${authentication}
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "https://api.loganalytics.io",
+          authentication: typeref(PublicAuth),
+        },
+        sovereign: #{
+          endpoint: "https://api.loganalytics.example",
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+      @azureServiceConfigurations(Configurations)
+      namespace ${t.namespace("Service")} {}
+    `);
+    expect(
+      getAzureServiceConfigurations(program, Service)?.configurations.map((c) => c.name),
+    ).toEqual(["public", "sovereign"]);
+  });
+
   it("uses the HTTP diagnostic without publishing a catalog for undeclared server parameters", async () => {
     const [{ program, Service }, diagnostics] = await Tester.compileAndDiagnose(t.code`
       ${authentication}

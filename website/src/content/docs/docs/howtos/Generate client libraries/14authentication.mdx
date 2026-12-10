@@ -11,7 +11,7 @@ This feature provides shared metadata in Azure Core and TCGC. Language emitters 
 
 ## Declare the service configurations
 
-Declare the catalog as a value record, using `typeref(...)` to reference ordinary HTTP authentication types. Every catalog must declare a configuration named exactly `public`; it is always the default. This Logs-style example declares `government` first to show that declaration order does not select the default. No additional audience annotation is needed.
+Declare the catalog as an `AzureServiceConfigurations` value for standard Azure clouds (`public`, `government`, and `china`), or as `Record<AzureServiceConfiguration>` when declaring additional custom or sovereign clouds, using `typeref(...)` to reference ordinary HTTP authentication types. Every catalog must declare a configuration named exactly `public`; it is always the default. This Logs-style example declares `government` first to show that declaration order does not select the default. No additional audience annotation is needed.
 
 Enable the experimental `typeref` compiler feature in your project's configuration:
 
@@ -40,7 +40,7 @@ model GovernmentAuth is AadOauth2Auth<
   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
 >;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   government: #{ endpoint: "https://api.loganalytics.us", authentication: typeref(GovernmentAuth) },
   public: #{ endpoint: "https://api.loganalytics.io", authentication: typeref(PublicAuth) },
 };
@@ -64,13 +64,31 @@ Compile `main.tsp` using your language emitter as described in [Setup](./01setup
 
 TCGC keeps the existing HTTP-based client initialization unchanged: the endpoint parameter includes all servers from the client's first service, and the credential and authentication fields include that service's combined authentication alternatives. Azure Core places the `public` server first, matching the catalog's default. The complete paired catalog is available separately on `client.clientInitialization.serviceConfigurations`:
 
-| Field                             | Meaning                                                |
-| --------------------------------- | ------------------------------------------------------ |
-| `defaultConfiguration`            | `"public"`.                                            |
-| `configurations[].name`           | `"public"` or `"government"`.                          |
-| `configurations[].endpoint`       | That configuration's endpoint and template parameters. |
-| `configurations[].authentication` | Its OAuth URLs, scopes, and OR-of-AND requirements.    |
-| `configurations[].credential`     | Its projected credential parameter.                    |
+| Field                             | Meaning                                                                                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `defaultConfiguration`            | `"public"`.                                                                                                                                     |
+| `configurations[].name`           | `"public"` or `"government"`.                                                                                                                   |
+| `configurations[].endpoint`       | That configuration's endpoint and template parameters.                                                                                          |
+| `configurations[].authentication` | Its OAuth URLs, scopes, and OR-of-AND requirements.                                                                                             |
+| `configurations[].credential`     | Its projected credential parameter.                                                                                                             |
+| `audience`                        | Optional shared extensible `SdkEnumType` synthesized when every configuration uses a single `/.default` OAuth2 scope (values omit `/.default`). |
+
+When `audience` is synthesized, TCGC names the enum `<ServiceName>Audience` and maps canonical cloud keys to standard member names (`public` -> `AzurePublicCloud`, `government` -> `AzureGovernment`, `china` -> `AzureChina`; custom keys keep their key name). The same `SdkEnumType` instance is shared across all clients and sub-clients of that `@service` and is not added to `sdkPackage.enums`.
+
+Use `@clientServiceAudience` in `client.tsp` to override the generated audience enum name or member names without duplicating URLs. Both global and language-scoped overrides are supported:
+
+```typespec title=client.tsp
+import "@azure-tools/typespec-client-generator-core";
+import "./main.tsp";
+
+using Azure.ClientGenerator.Core;
+
+@@clientServiceAudience(
+  Logs,
+  #{ name: "LogsAudience", members: #{ government: "AzureUsGovernment" } },
+  "java"
+);
+```
 
 An adopting emitter must select the endpoint and authentication from the same entry. For Government, that means `https://api.loganalytics.us`, the `login.microsoftonline.us` OAuth URLs, and `https://api.loganalytics.us/.default`; it must not combine the Government endpoint with Public scopes.
 

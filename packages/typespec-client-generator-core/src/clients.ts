@@ -1,4 +1,11 @@
-import { createDiagnosticCollector, type Diagnostic, getDoc, getSummary } from "@typespec/compiler";
+import type { AzureServiceConfigurations } from "@azure-tools/typespec-azure-core";
+import {
+  createDiagnosticCollector,
+  type Diagnostic,
+  getDoc,
+  getSummary,
+  type Namespace,
+} from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
 import {
   type Authentication,
@@ -10,7 +17,9 @@ import {
   getClientInitializationOptions,
   getClientNameOverride,
   getClientNamespace,
+  getClientServiceAudienceOptions,
 } from "./decorators.js";
+import { normalizeExactName } from "./functions.js";
 import { getSdkHttpParameter } from "./http.js";
 import {
   type ClientInitializationOptions,
@@ -21,6 +30,7 @@ import {
   type SdkEndpointParameter,
   type SdkEndpointType,
   type SdkEnumType,
+  type SdkEnumValueType,
   type SdkHttpOperation,
   type SdkPathParameter,
   type SdkServiceConfiguration,
@@ -330,6 +340,119 @@ function addDefaultClientParameters<
   ];
 }
 
+const DEFAULT_SCOPE_SUFFIX = "/.default";
+const WELL_KNOWN_AUDIENCE_MEMBER_NAMES = new Map<string, string>([
+  ["public", "AzurePublicCloud"],
+  ["government", "AzureGovernment"],
+  ["china", "AzureChina"],
+]);
+
+function extractSingleDefaultAudience(authentication: Authentication): {
+  hasOAuth2: boolean;
+  audience?: string;
+} {
+  let hasOAuth2 = false;
+  const scopes = new Set<string>();
+  for (const option of authentication.options) {
+    for (const scheme of option.schemes) {
+      if (scheme.type !== "oauth2") continue;
+      hasOAuth2 = true;
+      for (const flow of scheme.flows) {
+        for (const scope of flow.scopes) {
+          scopes.add(scope.value);
+        }
+      }
+    }
+  }
+  if (!hasOAuth2) return { hasOAuth2: false };
+  if (scopes.size !== 1) return { hasOAuth2: true };
+  const [scope] = scopes;
+  if (!scope.endsWith(DEFAULT_SCOPE_SUFFIX)) return { hasOAuth2: true };
+  const audience = scope.slice(0, -DEFAULT_SCOPE_SUFFIX.length);
+  return audience ? { hasOAuth2: true, audience } : { hasOAuth2: true };
+}
+
+function getServiceAudienceEnum(
+  context: TCGCContext,
+  service: Namespace,
+  catalog: AzureServiceConfigurations,
+): SdkEnumType | undefined {
+  if (context.__serviceAudienceEnumCache.has(service)) {
+    return context.__serviceAudienceEnumCache.get(service);
+  }
+
+  const entries: Array<{
+    configuration: AzureServiceConfigurations["configurations"][number];
+    audience: string;
+  }> = [];
+  for (const configuration of catalog.configurations) {
+    const extracted = extractSingleDefaultAudience(configuration.authentication);
+    if (!extracted.hasOAuth2) continue;
+    if (!extracted.audience) {
+      context.__serviceAudienceEnumCache.set(service, undefined);
+      return undefined;
+    }
+    entries.push({ configuration, audience: extracted.audience });
+  }
+  if (entries.length === 0) {
+    context.__serviceAudienceEnumCache.set(service, undefined);
+    return undefined;
+  }
+
+  const stringType = getTypeSpecBuiltInType(context, "string");
+  const audienceOptions = getClientServiceAudienceOptions(context, service);
+  const defaultTypeName = createGeneratedName(context, service, "Audience");
+  const enumCrossLanguageId = `${getCrossLanguageDefinitionId(context, service)}.${defaultTypeName}`;
+  const normalizedName =
+    audienceOptions?.name !== undefined ? normalizeExactName(audienceOptions.name) : undefined;
+  const hasNameOverride = normalizedName !== undefined && normalizedName.name.trim() !== "";
+
+  const audienceEnum: SdkEnumType = {
+    kind: "enum",
+    name: hasNameOverride ? normalizedName.name : defaultTypeName,
+    isGeneratedName: !hasNameOverride,
+    isExactName: hasNameOverride ? normalizedName.isExactName : false,
+    namespace: getClientNamespace(context, service),
+    valueType: stringType,
+    values: [],
+    isFixed: false,
+    isFlags: false,
+    usage: UsageFlags.Input,
+    access: "public",
+    crossLanguageDefinitionId: enumCrossLanguageId,
+    apiVersions: context.getPackageVersions().get(service) ?? [],
+    isUnionAsEnum: false,
+    decorators: [],
+  };
+
+  for (const { configuration, audience } of entries) {
+    const defaultMemberName =
+      WELL_KNOWN_AUDIENCE_MEMBER_NAMES.get(configuration.name) ?? configuration.name;
+    const rawMemberOverride =
+      audienceOptions?.members && Object.hasOwn(audienceOptions.members, configuration.name)
+        ? audienceOptions.members[configuration.name]
+        : undefined;
+    const normalizedMember =
+      rawMemberOverride !== undefined ? normalizeExactName(rawMemberOverride) : undefined;
+    const hasMemberOverride = normalizedMember !== undefined && normalizedMember.name.trim() !== "";
+    const enumValue: SdkEnumValueType = {
+      kind: "enumvalue",
+      name: hasMemberOverride ? normalizedMember.name : defaultMemberName,
+      isExactName: hasMemberOverride ? normalizedMember.isExactName : false,
+      value: audience,
+      valueType: stringType,
+      enumType: audienceEnum,
+      crossLanguageDefinitionId: `${enumCrossLanguageId}.${configuration.name}`,
+      decorators: [],
+      ...(configuration.server.description ? { doc: configuration.server.description } : {}),
+    };
+    audienceEnum.values.push(enumValue);
+  }
+
+  context.__serviceAudienceEnumCache.set(service, audienceEnum);
+  return audienceEnum;
+}
+
 function getSdkServiceConfigurations<TServiceOperation extends SdkServiceOperation>(
   context: TCGCContext,
   client: SdkClientType<TServiceOperation>,
@@ -354,9 +477,11 @@ function getSdkServiceConfigurations<TServiceOperation extends SdkServiceOperati
       credential: getSdkCredentialParameter(context, client, configuration.authentication),
     });
   }
+  const audience = getServiceAudienceEnum(context, client.__raw.services[0], catalog);
   return diagnostics.wrap({
     defaultConfiguration: catalog.defaultConfiguration,
     configurations,
+    ...(audience && { audience }),
   });
 }
 

@@ -37,6 +37,22 @@ export interface DecoratorOptions {
 }
 
 /**
+ * Options for customizing the service-level extensible audience enum generated from
+ * `@azureServiceConfigurations`.
+ */
+export interface ClientServiceAudienceOptions {
+  /**
+   * Override the generated audience enum name for this service (for example `"SearchAudience"`).
+   */
+  readonly name?: string;
+  /**
+   * Override generated audience enum member names, keyed by the `@azureServiceConfigurations`
+   * configuration key (for example `#{ government: "AzureUsGovernment" }`).
+   */
+  readonly members?: Record<string, string>;
+}
+
+/**
  * Marks a status-monitor model property as transient polling data that the SDK should expose to
  * callers while the long-running operation is in progress, for scenarios like reporting progress,
  * usage, or job statistics. Emitters whose operations return only the final result, such as Python
@@ -1258,6 +1274,35 @@ export type ClientLroResultDecorator = (
   scope?: DecoratorOptions | string,
 ) => DecoratorValidatorCallbacks | void;
 
+/**
+ * Customizes the name and member names of the service-level extensible audience enum synthesized
+ * from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
+ *
+ * @param target The `@service` namespace decorated with `@azureServiceConfigurations`.
+ * @param options Naming overrides for the audience enum and its members.
+ * @param scope Specifies the target language emitters that the decorator applies to. If omitted,
+ * the overrides apply to all language emitters by default.
+ * @example Override the audience enum name across all languages
+ * ```typespec
+ * @@clientServiceAudience(Azure.Search.Documents, #{
+ *   name: "SearchAudience",
+ * });
+ * ```
+ * @example Override the type name and a member name for a specific language
+ * ```typespec
+ * @@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+ *   name: "MetricsAudience",
+ *   members: #{ government: "AzureUsGovernment" },
+ * }, "java");
+ * ```
+ */
+export type ClientServiceAudienceDecorator = (
+  context: DecoratorContext,
+  target: Namespace,
+  options: ClientServiceAudienceOptions,
+  scope?: DecoratorOptions | string,
+) => DecoratorValidatorCallbacks | void;
+
 export type AzureClientGeneratorCoreDecorators = {
   lroStatusMetadata: LroStatusMetadataDecorator;
   lroOperationId: LroOperationIdDecorator;
@@ -1284,6 +1329,7 @@ export type AzureClientGeneratorCoreDecorators = {
   clientDoc: ClientDocDecorator;
   clientOption: ClientOptionDecorator;
   clientLroResult: ClientLroResultDecorator;
+  clientServiceAudience: ClientServiceAudienceDecorator;
 };
 
 /**

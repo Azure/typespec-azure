@@ -163,6 +163,8 @@ When `exportTCGCoutput` generates `tcgc-output.yaml`, the serialized authenticat
 - `Parent` (2): The client is created through a parent client's accessor method.
 - `CustomizeCode` (4): Initialization is omitted from generated code and handled manually in custom code (cannot be combined with other flags).
 
+When a service declares `@azureServiceConfigurations`, `SdkClientInitializationType.serviceConfigurations` exposes the paired endpoint and authentication catalog. If every configuration uses a single `/.default` OAuth2 scope, `serviceConfigurations.audience` also exposes a shared service-level extensible `SdkEnumType` (not added to `SdkPackage.enums`) whose type and member names can be customized per language via `@clientServiceAudience`.
+
 The initialization parameter can be either [`SdkEndpointParameter`](../reference/js-api/interfaces/sdkendpointparameter/), [`SdkCredentialParameter`](../reference/js-api/interfaces/sdkcredentialparameter/) or [`SdkMethodParameter`](../reference/js-api/interfaces/sdkmethodparameter/).
 
 **SdkEndpointParameter** is a parameter for the client API endpoint. `SdkEndpointParameter.type` tells how to compose the endpoint. It can be an [`SdkEndpointType`](../reference/js-api/interfaces/sdkendpointtype/) type or union of `SdkEndpointType` types if there are multiple ways to compose the endpoint. `SdkEndpointType.serverUrl` is the base string of the endpoint while `SdkEndpointType.templateArguments` contains the template arguments used in the `SdkEndpointType.serverUrl` if they exist.

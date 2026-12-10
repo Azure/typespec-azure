@@ -26,6 +26,18 @@ model AzureServiceConfiguration {
   description?: string;
 }
 
+/** Named Azure service deployment configurations for standard Azure clouds. */
+model AzureServiceConfigurations {
+  /** Azure Public Cloud configuration. */
+  public: AzureServiceConfiguration;
+
+  /** Azure Government cloud configuration. */
+  government?: AzureServiceConfiguration;
+
+  /** Azure China cloud configuration. */
+  china?: AzureServiceConfiguration;
+}
+
 /**
  * Azure Active Directory (AAD) Token Authentication Flow
  * @template AuthUrl The authorization URL.
