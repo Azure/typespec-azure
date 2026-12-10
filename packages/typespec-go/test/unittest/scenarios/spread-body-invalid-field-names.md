@@ -3,8 +3,9 @@
 Regression test: the anonymous struct used to marshal spread body params named its fields after
 the capitalized wire name, so a wire name such as `lang-code` produced an invalid field name, and
 a wire name matching another property's Go name (e.g. `langCode`) could produce duplicate fields.
-The fields are now named after the Go parameters, which are unique, valid identifiers, while the
-struct tags keep the wire names.
+The fields are now named after the Go parameters while the struct tags keep the wire names. A
+required param and an options field can share a Go name (the reserved `type` param is escaped to
+`typeParam`, which matches the optional `typeParam` field), so such names get a numeric suffix.
 
 ## TypeSpec
 
@@ -23,6 +24,8 @@ model SearchParams {
   lang_code?: string;
 
   collections?: string[];
+  type: string;
+  typeParam?: string;
 }
 
 @route("/search")
@@ -80,9 +83,9 @@ func NewRegressionsClientWithNoCredential(endpoint string, options *RegressionsC
 // Search -
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - RegressionsClientSearchOptions contains the optional parameters for the RegressionsClient.Search method.
-func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, options *RegressionsClientSearchOptions) (RegressionsClientSearchResponse, error) {
+func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, typeParam string, options *RegressionsClientSearchOptions) (RegressionsClientSearchResponse, error) {
 	var err error
-	req, err := client.searchCreateRequest(ctx, maxItems, options)
+	req, err := client.searchCreateRequest(ctx, maxItems, typeParam, options)
 	if err != nil {
 		return RegressionsClientSearchResponse{}, err
 	}
@@ -97,7 +100,7 @@ func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, opt
 }
 
 // searchCreateRequest creates the Search request.
-func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxItems int32, options *RegressionsClientSearchOptions) (*policy.Request, error) {
+func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxItems int32, typeParam string, options *RegressionsClientSearchOptions) (*policy.Request, error) {
 	urlPath := "/search"
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {
@@ -108,8 +111,11 @@ func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxIte
 		Filter      *string  `json:"langCode"`
 		LangCode    *string  `json:"lang-code"`
 		Collections []string `json:"collections"`
+		TypeParam   string   `json:"type"`
+		TypeParam1  *string  `json:"typeParam"`
 	}{
-		MaxItems: maxItems,
+		MaxItems:  maxItems,
+		TypeParam: typeParam,
 	}
 	if options != nil && options.Filter != nil {
 		body.Filter = options.Filter
@@ -119,6 +125,9 @@ func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxIte
 	}
 	if options != nil && options.Collections != nil {
 		body.Collections = options.Collections
+	}
+	if options != nil && options.TypeParam != nil {
+		body.TypeParam1 = options.TypeParam
 	}
 	req.Raw().Header["Content-Type"] = []string{"application/json"}
 	if err := runtime.MarshalAsJSON(req, body); err != nil {
