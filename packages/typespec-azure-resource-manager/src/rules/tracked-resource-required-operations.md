@@ -1,10 +1,10 @@
-Tracked ARM resources must define both create-or-replace (PUT) and partial update (PATCH) operations. Private endpoint connection proxy resources do not require a PATCH operation.
+Tracked ARM resources must define both create-or-replace (PUT) and partial update (PATCH) operations.
 
 ## Impact
 
 - **Area:** API
 
-Without create-or-replace (PUT) and partial update (PATCH) operations, clients cannot provision or update the tracked resource using standard ARM lifecycle patterns.
+Without create-or-replace (PUT) and partial update (PATCH) operations, clients cannot provision or update the tracked resource using the standard ARM lifecycle patterns.
 
 ## ❌ Incorrect
 
