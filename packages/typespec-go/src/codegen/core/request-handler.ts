@@ -811,12 +811,13 @@ function emitBody(
   } else if (partialBodyParams.length > 0) {
     // partial body params are discrete params that are all fields within an internal struct.
     // define and instantiate an instance of the wire type, using the values from each param.
+    const fieldNames = getPartialBodyFieldNames(partialBodyParams);
     const body = scope.declare("body");
     text += `${indent.get()}${body} := struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
       imports.addForType(partialBodyParam.type);
-      text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
+      text += `${indent.get()}${fieldNames.get(partialBodyParam)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
     }
     indent.pop();
     text += `${indent.get()}}{\n`;
@@ -824,7 +825,7 @@ function emitBody(
     // required params are emitted as initializers in the struct literal
     for (const partialBodyParam of partialBodyParams) {
       if (go.isRequiredParameter(partialBodyParam.style)) {
-        text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)}: ${naming.uncapitalize(partialBodyParam.name)},\n`;
+        text += `${indent.get()}${fieldNames.get(partialBodyParam)}: ${naming.uncapitalize(partialBodyParam.name)},\n`;
       }
     }
     indent.pop();
@@ -833,7 +834,7 @@ function emitBody(
     for (const partialBodyParam of partialBodyParams) {
       if (!go.isRequiredParameter(partialBodyParam.style)) {
         text += emitParamGroupCheck(partialBodyParam, indent);
-        text += `${indent.push().get()}${body}.${naming.capitalize(partialBodyParam.serializedName)} = ${getGroupedParamField(partialBodyParam)}\n`;
+        text += `${indent.push().get()}${body}.${fieldNames.get(partialBodyParam)} = ${getGroupedParamField(partialBodyParam)}\n`;
         text += `${indent.pop().get()}}\n`;
       }
     }
@@ -1301,6 +1302,30 @@ function getGroupedParamField(param: go.MethodParameter): string {
     throw new CodegenError("InternalError", `parameter ${param.name} isn't grouped`);
   }
   return `${naming.uncapitalize(param.group.name)}.${naming.capitalize(param.name)}`;
+}
+
+/**
+ * returns the field names for the anonymous struct used to marshal partial body params.
+ * the wire name is in the struct tag, so the field name only needs to be a unique, exported
+ * Go identifier. the capitalized wire name is preferred, falling back to the param name.
+ *
+ * @param params the partial body params
+ * @returns the struct field name for each param
+ */
+function getPartialBodyFieldNames(
+  params: Array<go.PartialBodyParameter>,
+): Map<go.PartialBodyParameter, string> {
+  const fieldNames = new Map<go.PartialBodyParameter, string>();
+  const used = new Set<string>();
+  for (const param of params) {
+    let fieldName = naming.capitalize(param.serializedName);
+    if (!/^[A-Z]\w*$/.test(fieldName) || used.has(fieldName)) {
+      fieldName = naming.capitalize(param.name);
+    }
+    fieldNames.set(param, fieldName);
+    used.add(fieldName);
+  }
+  return fieldNames;
 }
 
 /**
