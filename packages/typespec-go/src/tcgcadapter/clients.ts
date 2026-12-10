@@ -2974,6 +2974,16 @@ export class ClientAdapter {
       }
       respEnv.result.docs.summary = sdkResponseType.summary;
       respEnv.result.docs.description = sdkResponseType.doc;
+      if (isOptionalBody && respEnv.result.kind === "monomorphicResult") {
+        const nilDoc = `${respEnv.result.fieldName} is nil when the service returns a successful response without a body.`;
+        if (!respEnv.result.docs.summary && !respEnv.result.docs.description) {
+          respEnv.result.docs.summary = nilDoc;
+        } else {
+          respEnv.result.docs.description = respEnv.result.docs.description
+            ? `${respEnv.result.docs.description}\n${nilDoc}`
+            : nilDoc;
+        }
+      }
     } else if (sdkResponseType.kind === "union" && sdkResponseType.discriminatedOptions) {
       const type = this.ta.getWireType(sdkResponseType, false, true);
       if (type.kind !== "interface") {
