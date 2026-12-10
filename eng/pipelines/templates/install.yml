@@ -18,8 +18,8 @@ steps:
     retryCountOnTaskFailure: 3
 
   # typespec-java is in the pnpm workspace, so the repo-wide `pnpm build` builds
-  # its emitter.jar and TeaVM browser target via Maven. TeaVM requires JDK 17;
-  # the native emitter.jar still targets Java 11. Maven is preinstalled on the image.
+  # its emitter.jar and TeaVM browser target via Maven. Both require JDK 17.
+  # Maven is preinstalled on the image.
   - task: JavaToolInstaller@0
     displayName: "Use Java 17"
     inputs:
