@@ -26,6 +26,7 @@ describe("tracked-resource-required-operations", () => {
 
           @armResourceOperations
           interface Widgets {
+            get is ArmResourceRead<Widget>;
             create is ArmResourceCreateOrReplaceSync<Widget>;
           }
         }
@@ -76,7 +77,9 @@ describe("tracked-resource-required-operations", () => {
 
           @armResourceOperations
           interface Widgets {
+            getWithLocation is ArmResourceRead<WidgetWithLocation>;
             createWithLocation is ArmResourceCreateOrReplaceSync<WidgetWithLocation>;
+            getWithoutLocation is ArmResourceRead<WidgetWithoutLocation>;
             createWithoutLocation is ArmResourceCreateOrReplaceSync<WidgetWithoutLocation>;
           }
         }
@@ -173,5 +176,47 @@ describe("tracked-resource-required-operations", () => {
         `,
       )
       .toBeValid();
+  });
+
+  it("reports per scope interface when one model is used at multiple scopes", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace @service namespace Microsoft.Foo {
+          model Widget is TrackedResource<{}> {
+            ...ResourceNameParameter<Widget>;
+          }
+
+          @armResourceOperations
+          interface ResourceGroupWidgets {
+            get is ArmResourceRead<Widget>;
+            update is ArmResourcePatchSync<Widget, {}>;
+          }
+
+          @armResourceOperations
+          interface SubscriptionWidgets {
+            get is ArmResourceRead<
+              Widget,
+              BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters
+            >;
+            update is ArmResourcePatchSync<
+              Widget,
+              {},
+              BaseParameters = Azure.ResourceManager.Foundations.SubscriptionBaseParameters
+            >;
+          }
+        }
+        `,
+      )
+      .toEmitDiagnostics([
+        {
+          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
+          message: "Tracked resource 'Widget' must have a PUT operation.",
+        },
+        {
+          code: "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations",
+          message: "Tracked resource 'Widget' must have a PUT operation.",
+        },
+      ]);
   });
 });

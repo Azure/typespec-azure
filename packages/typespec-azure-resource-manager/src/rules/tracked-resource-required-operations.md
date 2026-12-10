@@ -53,12 +53,14 @@ These examples assume the standard ARM namespace and `model Employee is TrackedR
 
 ## Suppression
 
-Prefer adding the missing operation. Suppress this rule on the resource model only for an intentional exception approved by an ARM reviewer:
+Prefer adding the missing operation. Suppress this rule on the resource operations interface only for an intentional exception approved by an ARM reviewer:
 
 ```tsp
 #suppress "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations" "Approved by ARM reviewer for legacy compatibility."
-model Employee is TrackedResource<EmployeeProperties> {
-  ...ResourceNameParameter<Employee>;
+@armResourceOperations
+interface Employees {
+  get is ArmResourceRead<Employee>;
+  createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;
 }
 ```
 

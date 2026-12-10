@@ -1,5 +1,11 @@
 import { getAllProperties } from "@azure-tools/typespec-azure-core";
-import { createRule, fileRef, paramMessage, type Model } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  paramMessage,
+  type DiagnosticTarget,
+  type Model,
+} from "@typespec/compiler";
 import type { ArmResourceOperation } from "../operations.js";
 import { resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";
@@ -31,29 +37,29 @@ export const trackedResourceRequiredOperationsRule = createRule({
           collectOperations(resource.operations.actions);
         }
 
-        const reportedMissingPut = new Set<Model>();
-        const reportedMissingPatch = new Set<Model>();
+        const reportedMissingPut = new Set<string>();
+        const reportedMissingPatch = new Set<string>();
 
         for (const resource of resources) {
           const model = resource.type;
-          if (isInternalTypeSpec(program, model) || !hasLocationProperty(model)) {
-            continue;
-          }
-          // Synthetic ancestors have no identity operation of their own.
-          const hasIdentityOperation =
-            (resource.operations.lifecycle.read?.length ?? 0) > 0 ||
-            (resource.operations.lifecycle.createOrUpdate?.length ?? 0) > 0;
-          if (!hasIdentityOperation) {
+          const readOperations = resource.operations.lifecycle.read;
+          if (
+            isInternalTypeSpec(program, model) ||
+            !hasLocationProperty(model) ||
+            !readOperations?.length
+          ) {
             continue;
           }
 
+          const readOperation = readOperations[0].operation;
+          const target: DiagnosticTarget = readOperation.interface ?? readOperation ?? model;
           const path = normalizePath(resource.resourceInstancePath);
           const verbs = verbsByPath.get(path);
 
-          if (!verbs?.has("put") && !reportedMissingPut.has(model)) {
-            reportedMissingPut.add(model);
+          if (!verbs?.has("put") && !reportedMissingPut.has(path)) {
+            reportedMissingPut.add(path);
             context.reportDiagnostic({
-              target: model,
+              target,
               messageId: "missingPut",
               format: { name: model.name },
             });
@@ -62,11 +68,11 @@ export const trackedResourceRequiredOperationsRule = createRule({
           if (
             !verbs?.has("patch") &&
             !isPrivateEndpointProxyPath(path) &&
-            !reportedMissingPatch.has(model)
+            !reportedMissingPatch.has(path)
           ) {
-            reportedMissingPatch.add(model);
+            reportedMissingPatch.add(path);
             context.reportDiagnostic({
-              target: model,
+              target,
               messageId: "missingPatch",
               format: { name: model.name },
             });
