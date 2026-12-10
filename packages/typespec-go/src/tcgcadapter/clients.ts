@@ -1014,7 +1014,7 @@ export class ClientAdapter {
     }
 
     // custom cloud variables share the package namespace with all other generated declarations
-    const packageSymbols = go.getPackageSymbols(root);
+    const packageSymbols = new Set([...go.getPackageSymbols(root), ...GeneratedHelperNames]);
     for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
       if (
         configuration.target.kind === "custom" &&
