@@ -4741,14 +4741,15 @@ Use this template with 'is' in the resource provider namespace, keeping the exis
 This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
 
 ```typespec
-model Azure.ResourceManager.Legacy.NonStandardExtensionResource<IsAzureResource>
+model Azure.ResourceManager.Legacy.NonStandardExtensionResource<IsAzureResource, IncludeInapplicableMetadataInPayload>
 ```
 
 #### Template Parameters
 
-| Name            | Description                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+| Name                                 | Description                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IsAzureResource                      | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.                                             |
+| IncludeInapplicableMetadataInPayload | A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false. |
 
 #### Properties
 
@@ -4761,14 +4762,15 @@ Use this template with 'is' in the resource provider namespace, keeping the exis
 This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
 
 ```typespec
-model Azure.ResourceManager.Legacy.NonStandardProxyResource<IsAzureResource>
+model Azure.ResourceManager.Legacy.NonStandardProxyResource<IsAzureResource, IncludeInapplicableMetadataInPayload>
 ```
 
 #### Template Parameters
 
-| Name            | Description                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+| Name                                 | Description                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IsAzureResource                      | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.                                             |
+| IncludeInapplicableMetadataInPayload | A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false. |
 
 #### Properties
 
@@ -4781,14 +4783,15 @@ Use this template with 'is' in the resource provider namespace, keeping the exis
 This template adds no properties, and should only be used to describe existing stable APIs.
 
 ```typespec
-model Azure.ResourceManager.Legacy.NonStandardResource<IsAzureResource>
+model Azure.ResourceManager.Legacy.NonStandardResource<IsAzureResource, IncludeInapplicableMetadataInPayload>
 ```
 
 #### Template Parameters
 
-| Name            | Description                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+| Name                                 | Description                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IsAzureResource                      | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.                                             |
+| IncludeInapplicableMetadataInPayload | A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false. |
 
 #### Examples
 
@@ -4828,14 +4831,15 @@ Use this template with 'is' in the resource provider namespace, keeping the exis
 This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
 
 ```typespec
-model Azure.ResourceManager.Legacy.NonStandardTrackedResource<IsAzureResource>
+model Azure.ResourceManager.Legacy.NonStandardTrackedResource<IsAzureResource, IncludeInapplicableMetadataInPayload>
 ```
 
 #### Template Parameters
 
-| Name            | Description                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------- |
-| IsAzureResource | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false. |
+| Name                                 | Description                                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| IsAzureResource                      | A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.                                             |
+| IncludeInapplicableMetadataInPayload | A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false. |
 
 #### Properties
 

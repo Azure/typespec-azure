@@ -516,15 +516,26 @@ describe("non-standard resources", () => {
     required: ["name"],
   };
 
+  const withoutName = {
+    type: "object",
+    properties: { color: { type: "string" } },
+  };
+
   it.each([
-    ["@Azure.ResourceManager.Legacy.nonStandardResource model Widget {", undefined],
+    ["@Azure.ResourceManager.Legacy.nonStandardResource model Widget {", undefined, unregistered],
     [
       "@Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true }) model Widget {",
       true,
+      unregistered,
     ],
-    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource {", undefined],
-    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource<true> {", true],
-  ])("leaves the schema unchanged except x-ms-azure-resource: %s", async (decl, azureResource) => {
+    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource {", undefined, withoutName],
+    ["model Widget is Azure.ResourceManager.Legacy.NonStandardResource<true> {", true, withoutName],
+    [
+      "model Widget is Azure.ResourceManager.Legacy.NonStandardResource<false, true> {",
+      undefined,
+      unregistered,
+    ],
+  ])("emits the expected schema: %s", async (decl, azureResource, expected) => {
     const openApi = await compileOpenAPI(
       `
       @armProviderNamespace
@@ -536,7 +547,7 @@ describe("non-standard resources", () => {
       { preset: "azure" },
     );
     expect(openApi.definitions?.Widget).toEqual({
-      ...unregistered,
+      ...expected,
       description: "Widget resource",
       ...(azureResource ? { "x-ms-azure-resource": true } : {}),
     });

@@ -222,6 +222,7 @@ model CustomAzureProxyResource<isResource extends valueof boolean = false>
  * Use this template with 'is' in the resource provider namespace, keeping the existing model body.
  * This template adds no properties, and should only be used to describe existing stable APIs.
  * @template IsAzureResource A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.
+ * @template IncludeInapplicableMetadataInPayload A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false.
  *
  * @example
  * ```typespec
@@ -235,38 +236,54 @@ model CustomAzureProxyResource<isResource extends valueof boolean = false>
  * }
  * ```
  */
+@Http.Private.includeInapplicableMetadataInPayload(IncludeInapplicableMetadataInPayload)
 @nonStandardResource(#{ isAzureResource: IsAzureResource })
-model NonStandardResource<IsAzureResource extends valueof boolean = false> {}
+model NonStandardResource<
+  IsAzureResource extends valueof boolean = false,
+  IncludeInapplicableMetadataInPayload extends valueof boolean = false
+> {}
 
 /**
  * Registers a model with a non-standard shape that extends `Foundations.ProxyResource` as an Azure Resource Manager resource.
  * Use this template with 'is' in the resource provider namespace, keeping the existing model body.
  * This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
  * @template IsAzureResource A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.
+ * @template IncludeInapplicableMetadataInPayload A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false.
  */
+@Http.Private.includeInapplicableMetadataInPayload(IncludeInapplicableMetadataInPayload)
 @nonStandardResource(#{ isAzureResource: IsAzureResource })
-model NonStandardProxyResource<IsAzureResource extends valueof boolean = false>
-  extends Foundations.ProxyResource {}
+model NonStandardProxyResource<
+  IsAzureResource extends valueof boolean = false,
+  IncludeInapplicableMetadataInPayload extends valueof boolean = false
+> extends Foundations.ProxyResource {}
 
 /**
  * Registers a model with a non-standard shape that extends `Foundations.TrackedResource` as an Azure Resource Manager resource.
  * Use this template with 'is' in the resource provider namespace, keeping the existing model body.
  * This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
  * @template IsAzureResource A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.
+ * @template IncludeInapplicableMetadataInPayload A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false.
  */
+@Http.Private.includeInapplicableMetadataInPayload(IncludeInapplicableMetadataInPayload)
 @nonStandardResource(#{ isAzureResource: IsAzureResource })
-model NonStandardTrackedResource<IsAzureResource extends valueof boolean = false>
-  extends Foundations.TrackedResource {}
+model NonStandardTrackedResource<
+  IsAzureResource extends valueof boolean = false,
+  IncludeInapplicableMetadataInPayload extends valueof boolean = false
+> extends Foundations.TrackedResource {}
 
 /**
  * Registers a model with a non-standard shape that extends `Foundations.ExtensionResource` as an Azure Resource Manager resource.
  * Use this template with 'is' in the resource provider namespace, keeping the existing model body.
  * This template adds no properties beyond the base type, and should only be used to describe existing stable APIs.
  * @template IsAzureResource A boolean flag indicating whether the resource should be marked with `x-ms-azure-resource`. Default false.
+ * @template IncludeInapplicableMetadataInPayload A boolean flag indicating whether inapplicable metadata, such as a `@path` `name` property, should be included in the resource payload. Default false.
  */
+@Http.Private.includeInapplicableMetadataInPayload(IncludeInapplicableMetadataInPayload)
 @nonStandardResource(#{ isAzureResource: IsAzureResource })
-model NonStandardExtensionResource<IsAzureResource extends valueof boolean = false>
-  extends Foundations.ExtensionResource {}
+model NonStandardExtensionResource<
+  IsAzureResource extends valueof boolean = false,
+  IncludeInapplicableMetadataInPayload extends valueof boolean = false
+> extends Foundations.ExtensionResource {}
 
 /**
  * A generic Azure Resource Manager resource type that does not require name, key,
