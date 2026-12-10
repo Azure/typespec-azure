@@ -76,7 +76,9 @@ export const $azureServiceConfigurations: AzureServiceConfigurationsDecorator = 
     return;
   }
   const diagnosticTarget = context.getArgumentTarget(0) ?? target;
-  const entries = Object.entries(configurations);
+  const entries = Object.entries(configurations).filter(
+    (entry): entry is [string, NonNullable<(typeof entry)[1]>] => entry[1] !== undefined,
+  );
   const selected = entries.find(([name]) => name === "public");
   if (!selected) {
     invalid(diagnosticTarget, "Service configurations must declare a 'public' configuration.");
