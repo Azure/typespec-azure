@@ -6,6 +6,8 @@ a wire name matching another property's Go name (e.g. `langCode`) could produce 
 The fields are now named after the Go parameters while the struct tags keep the wire names. A
 required param and an options field can share a Go name (the reserved `type` param is escaped to
 `typeParam`, which matches the optional `typeParam` field), so such names get a numeric suffix.
+Field names are also exported so the JSON marshaler doesn't ignore them (e.g. a param with the
+exact name `_count`).
 
 ## TypeSpec
 
@@ -26,6 +28,9 @@ model SearchParams {
   collections?: string[];
   type: string;
   typeParam?: string;
+
+  @clientName(exact("_count"), "go")
+  count: int32;
 }
 
 @route("/search")
@@ -83,9 +88,9 @@ func NewRegressionsClientWithNoCredential(endpoint string, options *RegressionsC
 // Search -
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - RegressionsClientSearchOptions contains the optional parameters for the RegressionsClient.Search method.
-func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, typeParam string, options *RegressionsClientSearchOptions) (RegressionsClientSearchResponse, error) {
+func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, typeParam string, _count int32, options *RegressionsClientSearchOptions) (RegressionsClientSearchResponse, error) {
 	var err error
-	req, err := client.searchCreateRequest(ctx, maxItems, typeParam, options)
+	req, err := client.searchCreateRequest(ctx, maxItems, typeParam, _count, options)
 	if err != nil {
 		return RegressionsClientSearchResponse{}, err
 	}
@@ -100,7 +105,7 @@ func (client *RegressionsClient) Search(ctx context.Context, maxItems int32, typ
 }
 
 // searchCreateRequest creates the Search request.
-func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxItems int32, typeParam string, options *RegressionsClientSearchOptions) (*policy.Request, error) {
+func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxItems int32, typeParam string, _count int32, options *RegressionsClientSearchOptions) (*policy.Request, error) {
 	urlPath := "/search"
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {
@@ -113,9 +118,11 @@ func (client *RegressionsClient) searchCreateRequest(ctx context.Context, maxIte
 		Collections []string `json:"collections"`
 		TypeParam   string   `json:"type"`
 		TypeParam1  *string  `json:"typeParam"`
+		Count       int32    `json:"count"`
 	}{
 		MaxItems:  maxItems,
 		TypeParam: typeParam,
+		Count:     _count,
 	}
 	if options != nil && options.Filter != nil {
 		body.Filter = options.Filter

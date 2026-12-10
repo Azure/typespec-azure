@@ -1306,9 +1306,11 @@ function getGroupedParamField(param: go.MethodParameter): string {
 
 /**
  * returns the field names for the anonymous struct used to marshal partial body params.
- * the wire name is in the struct tag, so the fields are named after the params. formal params
- * and options fields are named independently (e.g. a required type param escaped to typeParam
- * and an optional typeParam field), so a numeric suffix is added as required to make them unique.
+ * the wire name is in the struct tag, so the fields are named after the params. the names must
+ * be exported or the JSON marshaler ignores the fields (e.g. a param with an exact name of _foo).
+ * formal params and options fields are named independently (e.g. a required type param escaped
+ * to typeParam and an optional typeParam field), so a numeric suffix is added as required to
+ * make them unique.
  *
  * @param params the partial body params
  * @returns the struct field name for each param
@@ -1319,7 +1321,10 @@ function getPartialBodyFieldNames(
   const fieldNames = new Map<go.PartialBodyParameter, string>();
   const used = new Set<string>();
   for (const param of params) {
-    const baseName = naming.capitalize(param.name);
+    let baseName = naming.capitalize(param.name.replace(/^[^\p{L}]+/u, ""));
+    if (!/^\p{Lu}/u.test(baseName)) {
+      baseName = `Field${baseName}`;
+    }
     let fieldName = baseName;
     for (let suffix = 1; used.has(fieldName); ++suffix) {
       fieldName = `${baseName}${suffix}`;
