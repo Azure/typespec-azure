@@ -8,6 +8,7 @@ import * as naming from "../../naming/naming.js";
 import { CodegenError } from "./errors.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
+import { Scope } from "./scope.js";
 
 /**
  * emits the response handler for the specified method.
@@ -25,7 +26,12 @@ export function createResponseHandler(
   let text = `${helpers.comment(name, "// ")} handles the ${go.isLROMethod(method) || go.isPageableMethod(method) ? method.naming.operationMethod : method.name} response.\n`;
   text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${name}(resp *http.Response, successCodes ...int) (${method.returns.name}, error) {\n`;
 
-  const resultVarName = "result";
+  const scope = Scope.forFunction(method.receiver.type.pkg, [
+    method.receiver.name,
+    "resp",
+    "successCodes",
+  ]);
+  const resultVarName = scope.declare("result");
   text += `${indent.get()}${resultVarName} := ${method.returns.name}{}\n`;
   if (method.kind !== "sseMethod") {
     text += `${indent.get()}${helpers.buildIfBlock(indent, {
@@ -42,6 +48,7 @@ export function createResponseHandler(
       `${method.returns.name}{}`,
       imports,
       indent,
+      scope,
     );
   }
 
@@ -59,16 +66,20 @@ export function createResponseHandler(
             continue;
           }
           imports.addForType(resultType);
-          text += `${indent.get()}var val ${go.getTypeDeclaration(resultType, method.receiver.type.pkg)}\n`;
+          // each case clause is its own block
+          const caseScope = scope.child();
+          const val = caseScope.declare("val");
+          text += `${indent.get()}var ${val} ${go.getTypeDeclaration(resultType, method.receiver.type.pkg)}\n`;
           text += generateResponseUnmarshaller(
             method,
             resultType,
             result.format,
-            "val",
+            val,
             imports,
             indent,
+            caseScope,
           );
-          text += `${indent.get()}${resultVarName}.${result.fieldName} = val\n`;
+          text += `${indent.get()}${resultVarName}.${result.fieldName} = ${val}\n`;
         }
         text += `${indent.get()}default:\n`;
         text += `${indent.push().get()}return ${resultVarName}, fmt.Errorf("unhandled HTTP status code %d", resp.StatusCode)\n`;
@@ -88,6 +99,7 @@ export function createResponseHandler(
           `${resultVarName}.${helpers.getResultFieldName(method)}`,
           imports,
           indent,
+          scope,
         );
         break;
       case "monomorphicResult":
@@ -103,6 +115,7 @@ export function createResponseHandler(
           target,
           imports,
           indent,
+          scope,
         );
         break;
       case "polymorphicResult":
@@ -113,6 +126,7 @@ export function createResponseHandler(
           resultVarName,
           imports,
           indent,
+          scope,
         );
         break;
       case "sseResult":
@@ -135,46 +149,71 @@ function generateResponseUnmarshaller(
   unmarshalTarget: string,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
   let unmarshallerText = "";
   const zeroValue = `${method.returns.name}{}`;
+
+  // emits the unmarshal call with its error scoped to the if statement
+  const emitUnmarshalAs = function (unmarshalCall: string): string {
+    const err = scope.child().declare("err");
+    let text = `${indent.get()}if ${err} := ${unmarshalCall}; ${err} != nil {\n`;
+    text += `${indent.push().get()}return ${zeroValue}, ${err}\n`;
+    text += `${indent.pop().get()}}\n`;
+    return text;
+  };
+
+  // emits a read of the response body into the returned local
+  const emitPayload = function (): { text: string; body: string; err: string } {
+    const body = scope.declare("body");
+    const err = scope.declare("err");
+    let text = `${indent.get()}${body}, ${err} := runtime.Payload(resp)\n`;
+    text += `${indent.get()}if ${err} != nil {\n`;
+    text += `${indent.push().get()}return ${zeroValue}, ${err}\n`;
+    text += `${indent.pop().get()}}\n`;
+    return { text, body, err };
+  };
+
   if (type.kind === "time") {
     // use the designated time type for unmarshalling
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-    unmarshallerText += `${indent.get()}var aux *datetime.${type.format}\n`;
-    unmarshallerText += `${indent.get()}if err := runtime.UnmarshalAs${format}(resp, &aux); err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
-    unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}${unmarshalTarget} = (*time.Time)(aux)\n`;
+    const aux = scope.declare("aux");
+    unmarshallerText += `${indent.get()}var ${aux} *datetime.${type.format}\n`;
+    unmarshallerText += emitUnmarshalAs(`runtime.UnmarshalAs${format}(resp, &${aux})`);
+    unmarshallerText += `${indent.get()}${unmarshalTarget} = (*time.Time)(${aux})\n`;
     return unmarshallerText;
   } else if (go.isSlice(type, "time")) {
     // unmarshalling arrays of date/time is a little more involved
     const timeType = go.unwrapPtr(type.itemType);
     const elementPtr = type.itemType.kind === "ptr" ? "*" : "";
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-    unmarshallerText += `${indent.get()}var aux []${elementPtr}datetime.${timeType.format}\n`;
-    unmarshallerText += `${indent.get()}if err := runtime.UnmarshalAs${format}(resp, &aux); err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
+    const aux = scope.declare("aux");
+    const cp = scope.declare("cp");
+    const i = scope.child().declare("i");
+    unmarshallerText += `${indent.get()}var ${aux} []${elementPtr}datetime.${timeType.format}\n`;
+    unmarshallerText += emitUnmarshalAs(`runtime.UnmarshalAs${format}(resp, &${aux})`);
+    unmarshallerText += `${indent.get()}${cp} := make([]${elementPtr}time.Time, len(${aux}))\n`;
+    unmarshallerText += `${indent.get()}for ${i} := 0; ${i} < len(${aux}); ${i}++ {\n`;
+    unmarshallerText += `${indent.push().get()}${cp}[${i}] = (${elementPtr}time.Time)(${aux}[${i}])\n`;
     unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}cp := make([]${elementPtr}time.Time, len(aux))\n`;
-    unmarshallerText += `${indent.get()}for i := 0; i < len(aux); i++ {\n`;
-    unmarshallerText += `${indent.push().get()}cp[i] = (${elementPtr}time.Time)(aux[i])\n`;
-    unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}${unmarshalTarget} = cp\n`;
+    unmarshallerText += `${indent.get()}${unmarshalTarget} = ${cp}\n`;
     return unmarshallerText;
   } else if (go.isMap(type, "time")) {
     const timeType = go.unwrapPtr(type.itemType);
     const elementPtr = type.itemType.kind === "ptr" ? "*" : "";
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-    unmarshallerText += `${indent.get()}aux := map[string]${elementPtr}datetime.${timeType.format}{}\n`;
-    unmarshallerText += `${indent.get()}if err := runtime.UnmarshalAs${format}(resp, &aux); err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
+    const aux = scope.declare("aux");
+    const cp = scope.declare("cp");
+    const loopScope = scope.child();
+    const k = loopScope.declare("k");
+    const v = loopScope.declare("v");
+    unmarshallerText += `${indent.get()}${aux} := map[string]${elementPtr}datetime.${timeType.format}{}\n`;
+    unmarshallerText += emitUnmarshalAs(`runtime.UnmarshalAs${format}(resp, &${aux})`);
+    unmarshallerText += `${indent.get()}${cp} := map[string]${elementPtr}time.Time{}\n`;
+    unmarshallerText += `${indent.get()}for ${k}, ${v} := range ${aux} {\n`;
+    unmarshallerText += `${indent.push().get()}${cp}[${k}] = (${elementPtr}time.Time)(${v})\n`;
     unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}cp := map[string]${elementPtr}time.Time{}\n`;
-    unmarshallerText += `${indent.get()}for k, v := range aux {\n`;
-    unmarshallerText += `${indent.push().get()}cp[k] = (${elementPtr}time.Time)(v)\n`;
-    unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}${unmarshalTarget} = cp\n`;
+    unmarshallerText += `${indent.get()}${unmarshalTarget} = ${cp}\n`;
     return unmarshallerText;
   }
   if (
@@ -182,48 +221,44 @@ function generateResponseUnmarshaller(
     (type.kind === "slice" || type.kind === "map") &&
     helpers.recursiveUnwrapMapSlice(type).kind === "interface"
   ) {
-    unmarshallerText += `${indent.get()}body, err := runtime.Payload(resp)\n`;
-    unmarshallerText += `${indent.get()}if err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
-    unmarshallerText += `${indent.pop().get()}}\n`;
-    unmarshallerText += `${indent.get()}${unmarshalTarget}, err = ${helpers.getDiscriminatorUnmarshallerName(type)}(body)\n`;
-    unmarshallerText += `${indent.get()}if err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
+    const payload = emitPayload();
+    unmarshallerText += payload.text;
+    unmarshallerText += `${indent.get()}${unmarshalTarget}, ${payload.err} = ${helpers.getDiscriminatorUnmarshallerName(type)}(${payload.body})\n`;
+    unmarshallerText += `${indent.get()}if ${payload.err} != nil {\n`;
+    unmarshallerText += `${indent.push().get()}return ${zeroValue}, ${payload.err}\n`;
     unmarshallerText += `${indent.pop().get()}}\n`;
   } else if (format === "JSON" || format === "XML") {
     if (type.kind === "rawJSON") {
-      unmarshallerText += `${indent.get()}body, err := runtime.Payload(resp)\n`;
-      unmarshallerText += `${indent.get()}if err != nil {\n`;
-      unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
-      unmarshallerText += `${indent.pop().get()}}\n`;
-      unmarshallerText += `${indent.get()}${unmarshalTarget} = body\n`;
+      const payload = emitPayload();
+      unmarshallerText += payload.text;
+      unmarshallerText += `${indent.get()}${unmarshalTarget} = ${payload.body}\n`;
     } else {
-      unmarshallerText += `${indent.get()}if err := runtime.UnmarshalAs${helpers.getMediaFormat(type, format, `resp, &${unmarshalTarget}`)}; err != nil {\n`;
-      unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
-      unmarshallerText += `${indent.pop().get()}}\n`;
+      unmarshallerText += emitUnmarshalAs(
+        `runtime.UnmarshalAs${helpers.getMediaFormat(type, format, `resp, &${unmarshalTarget}`)}`,
+      );
     }
   } else if (format === "Text") {
-    unmarshallerText += `${indent.get()}body, err := runtime.Payload(resp)\n`;
-    unmarshallerText += `${indent.get()}if err != nil {\n`;
-    unmarshallerText += `${indent.push().get()}return ${zeroValue}, err\n`;
-    unmarshallerText += `${indent.pop().get()}}\n`;
+    const payload = emitPayload();
+    unmarshallerText += payload.text;
     let resultVar: string;
     type = go.unwrapPtr(type);
     switch (type.kind) {
       case "scalar":
-        resultVar = "parsedBody";
+        resultVar = scope.declare("parsedBody");
         unmarshallerText += helpers.emitScalarParsing(
           type,
-          "string(body)",
+          `string(${payload.body})`,
           resultVar,
+          scope.reuse(payload.err),
           imports,
           indent,
+          scope,
         );
-        unmarshallerText += `${indent.get()}${helpers.buildErrCheck(indent, "err", zeroValue)}\n`;
+        unmarshallerText += `${indent.get()}${helpers.buildErrCheck(indent, payload.err, zeroValue)}\n`;
         break;
       case "string":
-        resultVar = "txt";
-        unmarshallerText += `${indent.get()}${resultVar} := string(body)\n`;
+        resultVar = scope.declare("txt");
+        unmarshallerText += `${indent.get()}${resultVar} := string(${payload.body})\n`;
         break;
       default:
         throw new CodegenError(
@@ -250,67 +285,91 @@ function formatHeaderResponseValue(
   zeroResp: string,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
   // dictionaries are handled slightly different so we do that first
   if (headerResp.kind === "headerMapResponse") {
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
     imports.add("strings");
     const headerPrefix = headerResp.headerName;
-    let text = `${indent.get()}for hh := range resp.Header {\n`;
-    text += `${indent.push().get()}if len(hh) > len("${headerPrefix}") && strings.EqualFold(hh[:len("${headerPrefix}")], "${headerPrefix}") {\n`;
+    const hh = scope.child().declare("hh");
+    let text = `${indent.get()}for ${hh} := range resp.Header {\n`;
+    text += `${indent.push().get()}if len(${hh}) > len("${headerPrefix}") && strings.EqualFold(${hh}[:len("${headerPrefix}")], "${headerPrefix}") {\n`;
     text += `${indent.push().get()}if ${respObj}.${headerResp.fieldName} == nil {\n`;
     text += `${indent.push().get()}${respObj}.${headerResp.fieldName} = map[string]*string{}\n`;
     text += `${indent.pop().get()}}\n`;
-    text += `${indent.get()}${respObj}.${headerResp.fieldName}[hh[len("${headerPrefix}"):]] = to.Ptr(resp.Header.Get(hh))\n`;
+    text += `${indent.get()}${respObj}.${headerResp.fieldName}[${hh}[len("${headerPrefix}"):]] = to.Ptr(resp.Header.Get(${hh}))\n`;
     text += `${indent.pop().get()}}\n`;
     text += `${indent.pop().get()}}\n`;
     return text;
   }
 
-  let text = `${indent.get()}if val := resp.Header.Get("${helpers.canonicalizeHeaderName(headerResp.headerName)}"); val != "" {\n`;
+  // val is scoped to the if statement and the parsed values to its block
+  const ifScope = scope.child();
+  const val = ifScope.declare("val");
+  const blockScope = ifScope.child();
+  let text = `${indent.get()}if ${val} := resp.Header.Get("${helpers.canonicalizeHeaderName(headerResp.headerName)}"); ${val} != "" {\n`;
   indent.push();
-  let name = naming.uncapitalize(headerResp.fieldName);
-  let byRef = "&";
   const headerRespType = go.unwrapPtr(headerResp.type);
   switch (headerRespType.kind) {
     case "constant":
     case "etag":
-      text += `${indent.get()}${respObj}.${headerResp.fieldName} = (${go.getTypeDeclaration(headerResp.type, method.receiver.type.pkg)})(&val)\n`;
+      text += `${indent.get()}${respObj}.${headerResp.fieldName} = (${go.getTypeDeclaration(headerResp.type, method.receiver.type.pkg)})(&${val})\n`;
       indent.pop();
       text += `${indent.get()}}\n`;
       return text;
+    case "literal":
+    case "string":
+      text += `${indent.get()}${respObj}.${headerResp.fieldName} = &${val}\n`;
+      indent.pop();
+      text += `${indent.get()}}\n`;
+      return text;
+  }
+
+  // the remaining cases require parsing
+  const err = blockScope.declare("err");
+  const fieldLocal = (): string => blockScope.declare(naming.uncapitalize(headerResp.fieldName));
+  let name: string;
+  let byRef = "&";
+  switch (headerRespType.kind) {
     case "encodedBytes":
       // a base-64 encoded value in string format
       imports.add("encoding/base64");
-      text += `${indent.get()}${name}, err := base64.${helpers.formatBytesEncoding(headerRespType.encoding)}Encoding.DecodeString(val)\n`;
+      name = fieldLocal();
+      text += `${indent.get()}${name}, ${err} := base64.${helpers.formatBytesEncoding(headerRespType.encoding)}Encoding.DecodeString(${val})\n`;
       byRef = "";
       break;
-    case "literal":
-      text += `${indent.get()}${respObj}.${headerResp.fieldName} = &val\n`;
-      indent.pop();
-      text += `${indent.get()}}\n`;
-      return text;
     case "scalar":
-      text += helpers.emitScalarParsing(headerRespType, "val", name, imports, indent);
+      name = fieldLocal();
+      text += helpers.emitScalarParsing(
+        headerRespType,
+        val,
+        name,
+        err,
+        imports,
+        indent,
+        blockScope,
+      );
       break;
-    case "string":
-      text += `${indent.get()}${respObj}.${headerResp.fieldName} = &val\n`;
-      text += `${indent.pop().get()}}\n`;
-      return text;
     case "time":
       if (headerRespType.format === "Unix") {
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/to");
-        text += helpers.emitTimeParsing("val", headerRespType, "sec", imports, indent);
-        name = "to.Ptr(time.Unix(sec, 0))";
+        const sec = blockScope.declare("sec");
+        text += helpers.emitTimeParsing(val, headerRespType, sec, err, imports, indent);
+        name = `to.Ptr(time.Unix(${sec}, 0))`;
         byRef = "";
       } else {
-        text += helpers.emitTimeParsing("val", headerRespType, name, imports, indent);
+        name = fieldLocal();
+        text += helpers.emitTimeParsing(val, headerRespType, name, err, imports, indent);
       }
+      break;
+    default:
+      headerRespType satisfies never;
+      throw new CodegenError("InternalError", "unhandled header response kind");
   }
 
-  // NOTE: only cases that required parsing will fall through to here
-  text += `${indent.get()}if err != nil {\n`;
-  text += `${indent.push().get()}return ${zeroResp}, err\n`;
+  text += `${indent.get()}if ${err} != nil {\n`;
+  text += `${indent.push().get()}return ${zeroResp}, ${err}\n`;
   text += `${indent.pop().get()}}\n`;
   text += `${indent.get()}${respObj}.${headerResp.fieldName} = ${byRef}${name}\n`;
   text += `${indent.pop().get()}}\n`;

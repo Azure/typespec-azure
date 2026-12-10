@@ -10,6 +10,28 @@ import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
 import { getPathExpansionStyle } from "./path-expansion.js";
 import { isRawQueryExpansion, preservedQueryExpansions } from "./query-expansion.js";
+import { Scope } from "./scope.js";
+
+/** the locals shared by the code emitted within a request handler */
+interface HandlerVars {
+  /** the scope of the Go block currently being emitted */
+  scope: Scope;
+  /** the *policy.Request */
+  req: string;
+  /** the error */
+  err: string;
+  /** the url.Values for encoded query params */
+  reqQP: string;
+  /** the url.Values for query expansions that must not be encoded by reqQP.Encode() */
+  rawQueryValues: string;
+  /** the []string for unencoded query params */
+  unencodedParams: string;
+}
+
+/** returns a copy of vars for emitting a nested Go block */
+function nested(vars: HandlerVars): HandlerVars {
+  return { ...vars, scope: vars.scope.child() };
+}
 
 /**
  * emits the request handler for the specified method.
@@ -38,20 +60,40 @@ export function createRequestHandler(
     imports.addForType(param.type);
   }
 
-  const returns = ["*policy.Request", "error"];
-  let text = `${helpers.comment(name, "// ")} creates the ${method.kind !== "nextPageMethod" && (go.isLROMethod(method) || go.isPageableMethod(method)) ? method.naming.operationMethod : method.name} request.\n`;
-  text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${name}(${helpers.getCreateRequestParametersSig(method)}) (${returns.join(", ")}) {\n`;
-
-  // BEGIN create request
   // pageable methods that use nextLink require special handling (e.g. reinjectable query params)
   const forNextLinkPager =
     (method.kind === "pageableMethod" || method.kind === "lroPageableMethod") &&
     method.strategy?.kind === "nextLink";
+
+  const scope = Scope.forFunction(method.receiver.type.pkg, [
+    method.receiver.name,
+    "ctx",
+    ...helpers.getMethodParameters(method).map((param) => param.name),
+  ]);
+  // the injected nextLink param yields to the method's params
+  const nextLink = forNextLinkPager ? scope.declare("nextLink") : "nextLink";
+
+  const returns = ["*policy.Request", "error"];
+  let text = `${helpers.comment(name, "// ")} creates the ${method.kind !== "nextPageMethod" && (go.isLROMethod(method) || go.isPageableMethod(method)) ? method.naming.operationMethod : method.name} request.\n`;
+  text += `func ${helpers.getClientReceiverDefinition(method.receiver)} ${name}(${helpers.getCreateRequestParametersSig(method, nextLink)}) (${returns.join(", ")}) {\n`;
+
+  // BEGIN create request
+  const firstPage = scope.declare("firstPage");
+  const vars: HandlerVars = {
+    scope,
+    req: scope.declare("req"),
+    err: scope.declare("err"),
+    reqQP: scope.declare("reqQP"),
+    rawQueryValues: scope.declare("rawQueryValues", "uriQueryValues"),
+    unencodedParams: scope.declare("unencodedParams"),
+  };
+  const { req, err } = vars;
+
   if (forNextLinkPager) {
-    text += `${indent.get()}firstPage := nextLink == ""\n`;
-    text += `${indent.get()}var req *policy.Request\n`;
-    text += `${indent.get()}var err error\n`;
-    text += `${indent.get()}if firstPage {\n`;
+    text += `${indent.get()}${firstPage} := ${nextLink} == ""\n`;
+    text += `${indent.get()}var ${req} *policy.Request\n`;
+    text += `${indent.get()}var ${err} error\n`;
+    text += `${indent.get()}if ${firstPage} {\n`;
     indent.push();
   }
 
@@ -68,18 +110,19 @@ export function createRequestHandler(
   } else if (method.receiver.type.instance?.kind === "templatedHost") {
     imports.add("strings");
     // we have a templated host
-    text += `${indent.get()}host := "${method.receiver.type.instance.path}"\n`;
+    const host = scope.declare("host");
+    text += `${indent.get()}${host} := "${method.receiver.type.instance.path}"\n`;
     // get all the host params on the client
     for (const hostParam of hostParams) {
-      text += `${indent.get()}host = strings.ReplaceAll(host, "{${hostParam.uriPathSegment}}", ${helpers.formatValue(`client.${hostParam.name}`, hostParam.type, imports)})\n`;
+      text += `${indent.get()}${host} = strings.ReplaceAll(${host}, "{${hostParam.uriPathSegment}}", ${helpers.formatValue(`client.${hostParam.name}`, hostParam.type, imports)})\n`;
     }
     // check for any method local host params
     for (const param of method.parameters) {
       if (param.location === "method" && param.kind === "uriParam") {
-        text += `${indent.get()}host = strings.ReplaceAll(host, "{${param.uriPathSegment}}", ${helpers.formatValue(helpers.getParamName(param), param.type, imports)})\n`;
+        text += `${indent.get()}${host} = strings.ReplaceAll(${host}, "{${param.uriPathSegment}}", ${helpers.formatValue(helpers.getParamName(param), param.type, imports)})\n`;
       }
     }
-    hostParam = "host";
+    hostParam = host;
   } else if (hostParams.length === 1) {
     // simple parameterized host case
     hostParam = "client." + hostParams[0].name;
@@ -111,13 +154,16 @@ export function createRequestHandler(
       (param) => param.kind === "pathScalarParam" && param.pathStyle === "simple",
     );
   let opEndpoint = hostParam;
+  // only declared when the path is emitted
+  let urlPath = "";
   if (hasPathParams || (!pathContainsParms && pathStr.length > 1)) {
+    urlPath = scope.declare("urlPath");
     // there are path params, or the path doesn't contain tokens and is not "/" so emit it
     text +=
       joinBeforeExpansion && !normalizeScalarsFirst
-        ? `${indent.get()}urlPath := runtime.JoinPaths(${hostParam}, "${method.httpPath}")\n`
-        : `${indent.get()}urlPath := "${method.httpPath}"\n`;
-    opEndpoint = joinBeforeExpansion ? "urlPath" : `runtime.JoinPaths(${hostParam}, urlPath)`;
+        ? `${indent.get()}${urlPath} := runtime.JoinPaths(${hostParam}, "${method.httpPath}")\n`
+        : `${indent.get()}${urlPath} := "${method.httpPath}"\n`;
+    opEndpoint = joinBeforeExpansion ? urlPath : `runtime.JoinPaths(${hostParam}, ${urlPath})`;
   }
 
   if (hasPathParams) {
@@ -136,14 +182,14 @@ export function createRequestHandler(
         !pathJoined &&
         (pp.kind !== "pathScalarParam" || pp.pathStyle !== "simple")
       ) {
-        text += `${indent.get()}urlPath = runtime.JoinPaths(${hostParam}, urlPath)\n`;
+        text += `${indent.get()}${urlPath} = runtime.JoinPaths(${hostParam}, ${urlPath})\n`;
         pathJoined = true;
       }
       let paramValue: string;
       let optionalPathSep = false;
       if (pp.style === "literal") {
         // literals are always scalar types and require no empty checks
-        paramValue = helpers.formatParamValue(pp, imports, indent);
+        paramValue = helpers.formatParamValue(pp, imports, indent, scope);
       } else if (pp.location === "client" && pp.kind === "pathScalarParam" && pp.isApiVersion) {
         // path API version params have already been resolved in the constructor
         // and will never be a factory method param so we can just use the value
@@ -168,14 +214,14 @@ export function createRequestHandler(
           }
         }
 
-        paramValue = formatPathParamValue(pp, method.receiver.type.pkg, imports, indent);
+        paramValue = formatPathParamValue(pp, method.receiver.type.pkg, imports, indent, scope);
 
         // for collection-based path params, we emit the empty check
         // after calling helpers.formatParamValue as that will have the
         // var name that contains the slice.
         if (pp.kind === "pathCollectionParam" || pp.kind === "pathMapParam") {
           const paramName = helpers.getParamName(pp);
-          const joinedParamName = helpers.getUniqueVarName(method.parameters, [`${pp.name}Param`]);
+          const joinedParamName = scope.declare(`${pp.name}Param`);
           text += `${indent.get()}${joinedParamName} := ${paramValue}\n`;
           imports.add("errors");
           text += `${indent.get()}if len(${joinedParamName}) == 0 {\n`;
@@ -184,7 +230,7 @@ export function createRequestHandler(
           paramValue = joinedParamName;
         }
       } else if (go.isClientSideDefault(pp.style)) {
-        const defaultValue = naming.uncapitalize(pp.name) + "Default";
+        const defaultValue = scope.declare(naming.uncapitalize(pp.name) + "Default");
         text += `${indent.get()}${defaultValue} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(pp.style), true)}\n`;
         text += emitParamGroupCheck(pp, indent);
         text += `${indent.push().get()}${defaultValue} = ${helpers.getParamName(pp)}\n`;
@@ -197,10 +243,16 @@ export function createRequestHandler(
         // param isn't required, so emit a local var with
         // the correct default value, then populate it with
         // the optional value when set.
-        paramValue = `optional${naming.capitalize(pp.name)}`;
+        paramValue = scope.declare(`optional${naming.capitalize(pp.name)}`);
         text += `${indent.get()}${paramValue} := ""\n`;
         text += emitParamGroupCheck(pp, indent);
-        let optionalValue = formatPathParamValue(pp, method.receiver.type.pkg, imports, indent);
+        let optionalValue = formatPathParamValue(
+          pp,
+          method.receiver.type.pkg,
+          imports,
+          indent,
+          scope,
+        );
         if (pp.kind === "pathScalarParam" && pp.pathStyle !== "simple") {
           const { prefix } = getPathExpansionStyle(pp);
           const escaped = emitPathEscape(pp, optionalValue, imports);
@@ -246,18 +298,18 @@ export function createRequestHandler(
             : `${JSON.stringify(prefix)} + ${paramValue}`;
       }
 
-      text += `${indent.get()}urlPath = strings.ReplaceAll(urlPath, "{${pp.pathSegment}}", ${paramValue})\n`;
+      text += `${indent.get()}${urlPath} = strings.ReplaceAll(${urlPath}, "{${pp.pathSegment}}", ${paramValue})\n`;
     }
   }
 
-  text += `${indent.get()}req, err ${forNextLinkPager ? "=" : ":="} runtime.NewRequest(ctx, http.Method${naming.capitalize(method.httpMethod)}, ${opEndpoint})\n`;
+  text += `${indent.get()}${req}, ${err} ${forNextLinkPager ? "=" : ":="} runtime.NewRequest(ctx, http.Method${naming.capitalize(method.httpMethod)}, ${opEndpoint})\n`;
   if (forNextLinkPager) {
     text += `${indent.pop().get()}} else {\n`;
-    text += `${indent.push().get()}req, err = runtime.NewRequestForNextLink(ctx, http.Method${naming.capitalize(method.nextLinkVerb)}, ${hostParam}, nextLink)\n`;
+    text += `${indent.push().get()}${req}, ${err} = runtime.NewRequestForNextLink(ctx, http.Method${naming.capitalize(method.nextLinkVerb)}, ${hostParam}, ${nextLink})\n`;
     text += `${indent.pop().get()}}\n`;
   }
-  text += `${indent.get()}if err != nil {\n`;
-  text += `${indent.push().get()}return nil, err\n`;
+  text += `${indent.get()}if ${err} != nil {\n`;
+  text += `${indent.push().get()}return nil, ${err}\n`;
   text += `${indent.pop().get()}}\n`;
   // END create request
 
@@ -266,18 +318,9 @@ export function createRequestHandler(
   const unencodedParams = uniqueQueryExpansions(methodParamGroups.unencodedQueryParams);
   const rawQueryParams = encodedParams.filter(isRawQueryExpansion);
   const preservedParams = preservedQueryExpansions(method, rawQueryParams);
-  const rawQueryValues = helpers.getUniqueVarName(
-    method.parameters.map((param) => ({ name: helpers.getParamName(param).split(".")[0] })),
-    ["rawQueryValues", "uriQueryValues"],
-  );
-  const queryErr = helpers.getUniqueVarName(
-    method.parameters.map((param) => ({ name: helpers.getParamName(param).split(".")[0] })),
-    ["queryErr", "uriQueryErr"],
-  );
-  const queryURL = helpers.getUniqueVarName(
-    method.parameters.map((param) => ({ name: helpers.getParamName(param).split(".")[0] })),
-    ["queryURL", "uriQueryURL"],
-  );
+  const { reqQP, rawQueryValues } = vars;
+  const queryErr = scope.declare("queryErr", "uriQueryErr");
+  const queryURL = scope.declare("queryURL", "uriQueryURL");
 
   // check for any params that require reinjection
   const reinjectedParams = new Array<go.QueryParameter>();
@@ -294,14 +337,14 @@ export function createRequestHandler(
     const keys = rawQueryParams.map((param) =>
       JSON.stringify(param.queryExpansion?.queryParameter ?? param.queryParameter),
     );
-    text += `${indent.get()}if !firstPage {\n`;
-    text += `${indent.push().get()}${queryURL}, ${queryErr} := url.Parse(nextLink)\n`;
+    text += `${indent.get()}if !${firstPage} {\n`;
+    text += `${indent.push().get()}${queryURL}, ${queryErr} := url.Parse(${nextLink})\n`;
     text += `${indent.get()}if ${queryErr} != nil { return nil, ${queryErr} }\n`;
     text += `${indent.get()}if ${queryURL}.RawQuery != "" {\n`;
     text += `${indent.push().get()}var ${rawQueryValues} url.Values\n`;
     text += `${indent.get()}${rawQueryValues}, ${queryErr} = preserveQueryExpansions(${queryURL}.RawQuery, ${keys.join(", ")})\n`;
     text += `${indent.get()}if ${queryErr} != nil { return nil, ${queryErr} }\n`;
-    text += `${indent.get()}req.Raw().URL.RawQuery = encodeQuery(req.Raw().URL.Query(), ${rawQueryValues})\n`;
+    text += `${indent.get()}${req}.Raw().URL.RawQuery = encodeQuery(${req}.Raw().URL.Query(), ${rawQueryValues})\n`;
     text += `${indent.pop().get()}}\n${indent.pop().get()}}\n`;
   }
 
@@ -323,12 +366,12 @@ export function createRequestHandler(
 
     if (forReinjection === "none") {
       // no params to be reinjected, shove everything into "if firstPage {}" block
-      text += `${indent.get()}if firstPage {\n`;
+      text += `${indent.get()}if ${firstPage} {\n`;
       indent.push();
       inIfFirstPage = true;
     }
 
-    text += `${indent.get()}reqQP := req.Raw().URL.Query()\n`;
+    text += `${indent.get()}${reqQP} := ${req}.Raw().URL.Query()\n`;
     if (rawQueryParams.length > 0) {
       imports.add("net/url");
       text += `${indent.get()}${rawQueryValues} := url.Values{}\n`;
@@ -336,12 +379,12 @@ export function createRequestHandler(
         const keys = preservedParams.map((param) =>
           JSON.stringify(param.queryExpansion?.queryParameter ?? param.queryParameter),
         );
-        let source = "req.Raw().URL.RawQuery";
+        let source = `${req}.Raw().URL.RawQuery`;
         if (forNextLinkPager && forReinjection !== "none") {
-          text += `${indent.get()}${queryURL} := req.Raw().URL\n`;
-          text += `${indent.get()}if !firstPage {\n`;
+          text += `${indent.get()}${queryURL} := ${req}.Raw().URL\n`;
+          text += `${indent.get()}if !${firstPage} {\n`;
           text += `${indent.push().get()}var ${queryErr} error\n`;
-          text += `${indent.get()}${queryURL}, ${queryErr} = url.Parse(nextLink)\n`;
+          text += `${indent.get()}${queryURL}, ${queryErr} = url.Parse(${nextLink})\n`;
           text += `${indent.get()}if ${queryErr} != nil { return nil, ${queryErr} }\n`;
           text += `${indent.pop().get()}}\n`;
           source = `${queryURL}.RawQuery`;
@@ -366,43 +409,38 @@ export function createRequestHandler(
           queryExpansionMembers(qp, methodParamGroups.encodedQueryParams),
           imports,
           indent,
+          vars,
           false,
-          rawQueryValues,
         );
       } else if (qp.kind === "queryCollectionParam" && qp.collectionFormat === "csv") {
         const itemType = qp.type.itemType;
         imports.addForType(itemType);
-        setter = `${rawQueryValues}.Set(${JSON.stringify(qp.queryParameter)}, expandQueryArray(${helpers.getParamName(qp)}, func(value ${go.getTypeDeclaration(itemType, method.receiver.type.pkg)}) string {\n`;
-        setter += `${indent.push().get()}return ${helpers.formatValue("value", itemType, imports)}\n`;
+        const value = scope.child().declare("value");
+        setter = `${rawQueryValues}.Set(${JSON.stringify(qp.queryParameter)}, expandQueryArray(${helpers.getParamName(qp)}, func(${value} ${go.getTypeDeclaration(itemType, method.receiver.type.pkg)}) string {\n`;
+        setter += `${indent.push().get()}return ${helpers.formatValue(value, itemType, imports)}\n`;
         setter += `${indent.pop().get()}}))`;
       } else if (qp.kind === "queryCollectionParam" && qp.collectionFormat === "multi") {
-        setter = `for _, qv := range ${helpers.getParamName(qp)} {\n`;
+        const qv = scope.child().declare("qv");
+        setter = `for _, ${qv} := range ${helpers.getParamName(qp)} {\n`;
         indent.push();
         if (qp.type.itemType.kind === "ptr") {
-          setter += `${indent.get()}if qv == nil {\n`;
+          setter += `${indent.get()}if ${qv} == nil {\n`;
           setter += `${indent.push().get()}continue\n`;
           setter += `${indent.pop().get()}}\n`;
         }
-        setter += `${indent.get()}reqQP.Add("${qp.queryParameter}", ${helpers.formatValue("qv", qp.type.itemType, imports)})\n`;
+        setter += `${indent.get()}${reqQP}.Add("${qp.queryParameter}", ${helpers.formatValue(qv, qp.type.itemType, imports)})\n`;
         setter += `${indent.pop().get()}}`;
       } else if (qp.kind === "queryMapParam") {
-        setter = emitQueryObject(
-          method.receiver.type.pkg,
-          qp,
-          imports,
-          indent,
-          false,
-          rawQueryValues,
-        );
+        setter = emitQueryObject(method.receiver.type.pkg, qp, imports, indent, vars, false);
       } else {
         // cannot initialize setter to this value as helpers.formatParamValue() can change imports
-        setter = `reqQP.Set("${qp.queryParameter}", ${helpers.formatParamValue(qp, imports, indent)})`;
+        setter = `${reqQP}.Set("${qp.queryParameter}", ${helpers.formatParamValue(qp, imports, indent, scope)})`;
       }
 
       const qpText =
         qp.queryExpansion && !qp.queryExpansion.explode
           ? setter
-          : emitQueryParam(qp, imports, indent, setter);
+          : emitQueryParam(qp, imports, indent, vars, setter);
 
       // if we're not reinjecting any params, or this param is for reinjection
       // then emit it now, else collect it for the non-reinjected case.
@@ -418,7 +456,7 @@ export function createRequestHandler(
         throw new CodegenError("InternalError", "missing query parameters for reinjection");
       }
       // the indentation for nonReinjectedParamsText won't line up but gofmt fixes it
-      text += `${indent.get()}if firstPage {\n`;
+      text += `${indent.get()}if ${firstPage} {\n`;
       text += nonReinjectedParamsText;
       text += `${indent.get()}}\n`;
     }
@@ -428,10 +466,10 @@ export function createRequestHandler(
     // characters are encoded by reqQP.Encode() as %2B so there's no risk of replacing them.
     // see https://www.rfc-editor.org/rfc/rfc3986 sections 2.1, 2.2, and 3.4
     if (rawQueryParams.length > 0) {
-      text += `${indent.get()}req.Raw().URL.RawQuery = encodeQuery(reqQP, ${rawQueryValues})\n`;
+      text += `${indent.get()}${req}.Raw().URL.RawQuery = encodeQuery(${reqQP}, ${rawQueryValues})\n`;
     } else {
       imports.add("strings");
-      text += `${indent.get()}req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")\n`;
+      text += `${indent.get()}${req}.Raw().URL.RawQuery = strings.ReplaceAll(${reqQP}.Encode(), "+", "%20")\n`;
     }
 
     // don't close it yet if there are header/body params as those don't get reinjected
@@ -454,10 +492,11 @@ export function createRequestHandler(
   // tack on any unencoded params to the end
   // TODO: this was from OpenAPI support as tsp can't describe this at present. remove?
   if (unencodedParams.length > 0) {
+    const unencoded = vars.unencodedParams;
     if (encodedParams.length > 0) {
-      text += `${indent.get()}unencodedParams := []string{req.Raw().URL.RawQuery}\n`;
+      text += `${indent.get()}${unencoded} := []string{${req}.Raw().URL.RawQuery}\n`;
     } else {
-      text += `${indent.get()}unencodedParams := []string{}\n`;
+      text += `${indent.get()}${unencoded} := []string{}\n`;
     }
     for (const qp of unencodedParams.sort(sortQueryParams)) {
       let setter: string;
@@ -467,22 +506,24 @@ export function createRequestHandler(
           queryExpansionMembers(qp, methodParamGroups.unencodedQueryParams),
           imports,
           indent,
+          vars,
           true,
         );
         continue;
       } else if (qp.kind === "queryCollectionParam" && qp.collectionFormat === "multi") {
-        setter = `for _, qv := range ${helpers.getParamName(qp)} {\n`;
-        setter += `${indent.push().get()}unencodedParams = append(unencodedParams, "${qp.queryParameter}="+qv)\n`;
+        const qv = scope.child().declare("qv");
+        setter = `for _, ${qv} := range ${helpers.getParamName(qp)} {\n`;
+        setter += `${indent.push().get()}${unencoded} = append(${unencoded}, "${qp.queryParameter}="+${qv})\n`;
         setter += `${indent.pop().get()}}`;
       } else if (qp.kind === "queryMapParam") {
-        setter = emitQueryObject(method.receiver.type.pkg, qp, imports, indent, true);
+        setter = emitQueryObject(method.receiver.type.pkg, qp, imports, indent, vars, true);
       } else {
-        setter = `unencodedParams = append(unencodedParams, "${qp.queryParameter}="+${helpers.formatParamValue(qp, imports, indent)})`;
+        setter = `${unencoded} = append(${unencoded}, "${qp.queryParameter}="+${helpers.formatParamValue(qp, imports, indent, scope)})`;
       }
-      text += emitQueryParam(qp, imports, indent, setter);
+      text += emitQueryParam(qp, imports, indent, vars, setter);
     }
     imports.add("strings");
-    text += `${indent.get()}req.Raw().URL.RawQuery = strings.Join(unencodedParams, "&")\n`;
+    text += `${indent.get()}${req}.Raw().URL.RawQuery = strings.Join(${unencoded}, "&")\n`;
   }
   // END add query parameters
 
@@ -491,13 +532,13 @@ export function createRequestHandler(
     (method.kind !== "nextPageMethod" && method.returns.result?.kind === "binaryResult")
   ) {
     // skip auto-body downloading for streaming responses
-    text += `${indent.get()}runtime.SkipBodyDownload(req)\n`;
+    text += `${indent.get()}runtime.SkipBodyDownload(${req})\n`;
   }
 
   // BEGIN specific request headers
   if (forNextLinkPager && methodParamGroups.headerParams.length > 0 && !inIfFirstPage) {
     // header params are never reinjected
-    text += `${indent.get()}if firstPage {\n`;
+    text += `${indent.get()}if ${firstPage} {\n`;
     indent.push();
     inIfFirstPage = true;
   }
@@ -525,6 +566,7 @@ export function createRequestHandler(
             param.style,
             imports,
             indent,
+            vars,
             () => "",
           );
           continue;
@@ -539,24 +581,24 @@ export function createRequestHandler(
       // to handle cases where the body param is optional. we don't want to set
       // the content-type if the body is nil.
       // we do it like this as tsp specifies content-type while swagger does not.
-      contentType = helpers.formatParamValue(param, imports, indent);
+      contentType = helpers.formatParamValue(param, imports, indent, scope);
     } else if (
       go.isRequiredParameter(param.style) ||
       go.isLiteralParameter(param.style) ||
       go.isClientSideDefault(param.style)
     ) {
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, imports, indent, vars);
     } else if (param.location === "client" && !param.group) {
       // global optional param
       text += `${indent.get()}if client.${param.name} != nil {\n`;
       indent.push();
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, imports, indent, vars);
       indent.pop();
       text += `${indent.get()}}\n`;
     } else {
       text += emitParamGroupCheck(param, indent);
       indent.push();
-      text += emitHeaderSet(param, imports, indent);
+      text += emitHeaderSet(param, imports, indent, vars);
       indent.pop();
       text += `${indent.get()}}\n`;
     }
@@ -564,11 +606,11 @@ export function createRequestHandler(
   // END specific request headers
 
   // BEGIN set body
-  const body = emitBody(method, methodParamGroups, imports, indent, contentType);
+  const body = emitBody(method, methodParamGroups, imports, indent, vars, contentType);
   if (body) {
     if (forNextLinkPager && !inIfFirstPage) {
       // body params are never reinjected
-      text += `${indent.get()}if firstPage {\n`;
+      text += `${indent.get()}if ${firstPage} {\n`;
       indent.push();
       inIfFirstPage = true;
     }
@@ -580,7 +622,7 @@ export function createRequestHandler(
     text += `${indent.pop().get()}}\n`;
   }
 
-  text += `${indent.get()}return req, nil\n`;
+  text += `${indent.get()}return ${req}, nil\n`;
   text += "}\n\n";
   return text;
 }
@@ -590,6 +632,7 @@ function emitBody(
   methodParamGroups: helpers.MethodParamGroups,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: HandlerVars,
   contentType?: string,
 ): string | undefined {
   // note that these are mutually exclusive
@@ -598,6 +641,7 @@ function emitBody(
   const multipartBodyParams = methodParamGroups.multipartBodyParams;
   const partialBodyParams = methodParamGroups.partialBodyParams;
 
+  const { scope, req } = vars;
   let text = "";
   if (bodyParam) {
     if (bodyParam.bodyFormat === "JSON" || bodyParam.bodyFormat === "XML") {
@@ -609,7 +653,8 @@ function emitBody(
       } else if (bodyParam.bodyFormat === "XML" && bodyParam.type.kind === "slice") {
         // for XML payloads, create a wrapper type if the payload is an array
         imports.add("encoding/xml");
-        text += `${indent.get()}type wrapper struct {\n`;
+        const wrapper = scope.declare("wrapper");
+        text += `${indent.get()}type ${wrapper} struct {\n`;
         indent.push();
         let tagName: string;
         if (bodyParam.xmlWrapper) {
@@ -628,7 +673,7 @@ function emitBody(
         }
         text += `${indent.get()}${fieldName} *${go.getTypeDeclaration(bodyParam.type, method.receiver.type.pkg)} ${helpers.formatXMLStructTag(tag)}\n`;
         text += `${indent.pop().get()}}\n`;
-        body = `wrapper{${fieldName}: &${body}}`;
+        body = `${wrapper}{${fieldName}: &${body}}`;
       } else if (bodyParam.type.kind === "time") {
         // utc datetimes are normalized to UTC before serialization. non-RFC3339
         // formats are wrapped in the internal time type; RFC3339 relies on the
@@ -647,103 +692,117 @@ function emitBody(
         const timeType = go.unwrapPtr(bodyParam.type.itemType);
         const elementPtr = bodyParam.type.itemType.kind === "ptr" ? "*" : "";
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-        text += `${indent.get()}aux := make([]${elementPtr}datetime.${timeType.format}, len(${body}))\n`;
-        text += `${indent.get()}for i := 0; i < len(${body}); i++ {\n`;
+        const aux = scope.declare("aux");
+        const loopScope = scope.child();
+        const i = loopScope.declare("i");
+        text += `${indent.get()}${aux} := make([]${elementPtr}datetime.${timeType.format}, len(${body}))\n`;
+        text += `${indent.get()}for ${i} := 0; ${i} < len(${body}); ${i}++ {\n`;
         if (timeType.utc && elementPtr === "*") {
-          text += `${indent.push().get()}if ${body}[i] != nil {\n`;
-          text += `${indent.push().get()}utcTime := ${body}[i].UTC()\n`;
-          text += `${indent.get()}aux[i] = (*datetime.${timeType.format})(&utcTime)\n`;
+          const utcTime = loopScope.declare("utcTime");
+          text += `${indent.push().get()}if ${body}[${i}] != nil {\n`;
+          text += `${indent.push().get()}${utcTime} := ${body}[${i}].UTC()\n`;
+          text += `${indent.get()}${aux}[${i}] = (*datetime.${timeType.format})(&${utcTime})\n`;
           text += `${indent.pop().get()}}\n`;
           indent.pop();
         } else {
           const utcCall = timeType.utc ? ".UTC()" : "";
-          text += `${indent.push().get()}aux[i] = (${elementPtr}datetime.${timeType.format})(${body}[i]${utcCall})\n`;
+          text += `${indent.push().get()}${aux}[${i}] = (${elementPtr}datetime.${timeType.format})(${body}[${i}]${utcCall})\n`;
           indent.pop();
         }
         text += `${indent.get()}}\n`;
-        body = "aux";
+        body = aux;
       } else if (go.isMap(bodyParam.type, "time")) {
         const timeType = go.unwrapPtr(bodyParam.type.itemType);
         const elementPtr = bodyParam.type.itemType.kind === "ptr" ? "*" : "";
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-        text += `${indent.get()}aux := map[string]${elementPtr}datetime.${timeType.format}{}\n`;
-        text += `${indent.get()}for k, v := range ${body} {\n`;
+        const aux = scope.declare("aux");
+        const loopScope = scope.child();
+        const k = loopScope.declare("k");
+        const v = loopScope.declare("v");
+        text += `${indent.get()}${aux} := map[string]${elementPtr}datetime.${timeType.format}{}\n`;
+        text += `${indent.get()}for ${k}, ${v} := range ${body} {\n`;
         if (timeType.utc && elementPtr === "*") {
-          text += `${indent.push().get()}if v != nil {\n`;
-          text += `${indent.push().get()}utcTime := v.UTC()\n`;
-          text += `${indent.get()}aux[k] = (*datetime.${timeType.format})(&utcTime)\n`;
+          const utcTime = loopScope.declare("utcTime");
+          text += `${indent.push().get()}if ${v} != nil {\n`;
+          text += `${indent.push().get()}${utcTime} := ${v}.UTC()\n`;
+          text += `${indent.get()}${aux}[${k}] = (*datetime.${timeType.format})(&${utcTime})\n`;
           text += `${indent.pop().get()}} else {\n`;
-          text += `${indent.push().get()}aux[k] = nil\n`;
+          text += `${indent.push().get()}${aux}[${k}] = nil\n`;
           text += `${indent.pop().get()}}\n`;
           indent.pop();
         } else {
           const utcCall = timeType.utc ? ".UTC()" : "";
-          text += `${indent.push().get()}aux[k] = (${elementPtr}datetime.${timeType.format})(v${utcCall})\n`;
+          text += `${indent.push().get()}${aux}[${k}] = (${elementPtr}datetime.${timeType.format})(${v}${utcCall})\n`;
           indent.pop();
         }
         text += `${indent.get()}}\n`;
-        body = "aux";
+        body = aux;
       }
 
-      let setBody = `runtime.MarshalAs${helpers.getMediaFormat(bodyParam.type, bodyParam.bodyFormat, `req, ${body}`)}`;
+      let setBody = `runtime.MarshalAs${helpers.getMediaFormat(bodyParam.type, bodyParam.bodyFormat, `${req}, ${body}`)}`;
       if (bodyParam.type.kind === "rawJSON") {
         imports.add("bytes");
         imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-        setBody = `req.SetBody(streaming.NopCloser(bytes.NewReader(${body})), "application/${bodyParam.bodyFormat.toLowerCase()}")`;
+        setBody = `${req}.SetBody(streaming.NopCloser(bytes.NewReader(${body})), "application/${bodyParam.bodyFormat.toLowerCase()}")`;
       } else if (bodyParam.type.kind === "readSeekCloser") {
-        setBody = `req.SetBody(${body}, "application/${bodyParam.bodyFormat.toLowerCase()}")`;
+        setBody = `${req}.SetBody(${body}, "application/${bodyParam.bodyFormat.toLowerCase()}")`;
       }
 
       if (go.isRequiredParameter(bodyParam.style) || go.isLiteralParameter(bodyParam.style)) {
-        text += emitSetBodyWithErrCheck(setBody, indent, contentType);
+        text += emitSetBodyWithErrCheck(setBody, indent, vars, contentType);
       } else {
         text += emitParamGroupCheck(bodyParam, indent);
         indent.push();
-        text += emitSetBodyWithErrCheck(setBody, indent, contentType);
-        text += `${indent.get()}return req, nil\n`;
+        text += emitSetBodyWithErrCheck(setBody, indent, vars, contentType);
+        text += `${indent.get()}return ${req}, nil\n`;
         indent.pop();
         text += `${indent.get()}}\n`;
       }
     } else if (bodyParam.bodyFormat === "binary") {
       if (go.isRequiredParameter(bodyParam.style)) {
         text += emitSetBodyWithErrCheck(
-          `req.SetBody(${bodyParam.name}, ${getContentTypeValue(method, bodyParam.contentType)})`,
+          `${req}.SetBody(${bodyParam.name}, ${getContentTypeValue(method, bodyParam.contentType, scope)})`,
           indent,
+          vars,
           contentType,
         );
       } else {
         text += emitParamGroupCheck(bodyParam, indent);
         indent.push();
         text += emitSetBodyWithErrCheck(
-          `req.SetBody(${helpers.getParamName(bodyParam)}, ${getContentTypeValue(method, bodyParam.contentType)})`,
+          `${req}.SetBody(${helpers.getParamName(bodyParam)}, ${getContentTypeValue(method, bodyParam.contentType, scope)})`,
           indent,
+          vars,
           contentType,
         );
-        text += `${indent.get()}return req, nil\n`;
+        text += `${indent.get()}return ${req}, nil\n`;
         indent.pop();
         text += `${indent.get()}}\n`;
       }
     } else if (bodyParam.bodyFormat === "Text") {
       imports.add("strings");
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-      const body = helpers.formatParamValue(bodyParam, imports, indent);
+      const bodyValue = helpers.formatParamValue(bodyParam, imports, indent, scope);
+      const body = scope.declare("body");
       if (go.isRequiredParameter(bodyParam.style)) {
-        text += `${indent.get()}body := streaming.NopCloser(strings.NewReader(${body}))\n`;
+        text += `${indent.get()}${body} := streaming.NopCloser(strings.NewReader(${bodyValue}))\n`;
         text += emitSetBodyWithErrCheck(
-          `req.SetBody(body, ${getContentTypeValue(method, bodyParam.contentType)})`,
+          `${req}.SetBody(${body}, ${getContentTypeValue(method, bodyParam.contentType, scope)})`,
           indent,
+          vars,
           contentType,
         );
       } else {
         text += emitParamGroupCheck(bodyParam, indent);
         indent.push();
-        text += `${indent.get()}body := streaming.NopCloser(strings.NewReader(${body}))\n`;
+        text += `${indent.get()}${body} := streaming.NopCloser(strings.NewReader(${bodyValue}))\n`;
         text += emitSetBodyWithErrCheck(
-          `req.SetBody(body, ${getContentTypeValue(method, bodyParam.contentType)})`,
+          `${req}.SetBody(${body}, ${getContentTypeValue(method, bodyParam.contentType, scope)})`,
           indent,
+          vars,
           contentType,
         );
-        text += `${indent.get()}return req, nil\n`;
+        text += `${indent.get()}return ${req}, nil\n`;
         indent.pop();
         text += `${indent.get()}}\n`;
       }
@@ -752,7 +811,8 @@ function emitBody(
   } else if (partialBodyParams.length > 0) {
     // partial body params are discrete params that are all fields within an internal struct.
     // define and instantiate an instance of the wire type, using the values from each param.
-    text += `${indent.get()}body := struct {\n`;
+    const body = scope.declare("body");
+    text += `${indent.get()}${body} := struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
       imports.addForType(partialBodyParam.type);
@@ -773,15 +833,17 @@ function emitBody(
     for (const partialBodyParam of partialBodyParams) {
       if (!go.isRequiredParameter(partialBodyParam.style)) {
         text += emitParamGroupCheck(partialBodyParam, indent);
-        text += `${indent.push().get()}body.${naming.capitalize(partialBodyParam.serializedName)} = options.${naming.capitalize(partialBodyParam.name)}\n`;
+        text += `${indent.push().get()}${body}.${naming.capitalize(partialBodyParam.serializedName)} = ${getGroupedParamField(partialBodyParam)}\n`;
         text += `${indent.pop().get()}}\n`;
       }
     }
     // TODO: spread params are JSON only https://github.com/Azure/typespec-azure/issues/4949
-    text += `${indent.get()}req.Raw().Header["Content-Type"] = []string{"application/json"}\n`;
-    text += `${indent.get()}if err := runtime.MarshalAsJSON(req, body); err != nil {\n`;
-    text += `${indent.push().get()}return nil, err\n`;
-    text += `${indent.pop().get()}}\n`;
+    text += emitSetBodyWithErrCheck(
+      `runtime.MarshalAsJSON(${req}, ${body})`,
+      indent,
+      vars,
+      '"application/json"',
+    );
     return text;
   } else if (multipartBodyParams.length > 0) {
     // emit content type setters for direct MultipartContent params with a fixed content type.
@@ -793,7 +855,9 @@ function emitBody(
       multipartBodyParams[0].name,
       multipartBodyParams[0].type,
       indent,
+      scope,
     );
+    const formData = scope.declare("formData");
     if (
       multipartBodyParams.length === 1 &&
       multipartBodyParams[0].type.kind === "model" &&
@@ -807,16 +871,17 @@ function emitBody(
           `${multipartBodyParams[0].name}.${field.name}`,
           field.type,
           indent,
+          scope,
         );
       }
-      text += `${indent.get()}formData, err := ${multipartBodyParams[0].name}.toMultipartFormData()\n`;
-      text += `${indent.get()}if err != nil {\n`;
-      text += `${indent.push().get()}return nil, err\n`;
+      text += `${indent.get()}${formData}, ${vars.err} := ${multipartBodyParams[0].name}.toMultipartFormData()\n`;
+      text += `${indent.get()}if ${vars.err} != nil {\n`;
+      text += `${indent.push().get()}return nil, ${vars.err}\n`;
       text += `${indent.pop().get()}}\n`;
     } else {
-      text += `${indent.get()}formData := map[string]any{}\n`;
+      text += `${indent.get()}${formData} := map[string]any{}\n`;
       for (const param of multipartBodyParams) {
-        const setter = `formData["${param.name}"] = ${helpers.getParamName(param)}`;
+        const setter = `${formData}[${helpers.formatGoStringLiteral(param.partName)}] = ${helpers.getParamName(param)}`;
         if (go.isRequiredParameter(param.style)) {
           text += `${indent.get()}${setter}\n`;
         } else {
@@ -826,18 +891,21 @@ function emitBody(
         }
       }
     }
-    text += `${indent.get()}if err := runtime.SetMultipartFormData(req, formData); err != nil {\n`;
-    text += `${indent.push().get()}return nil, err\n`;
-    text += `${indent.pop().get()}}\n`;
+    text += emitSetBodyWithErrCheck(
+      `runtime.SetMultipartFormData(${req}, ${formData})`,
+      indent,
+      vars,
+    );
     return text;
   } else if (formBodyParams.length > 0) {
     imports.add("net/url");
     imports.add("strings");
     imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
-    text += `${indent.get()}formData := url.Values{}\n`;
+    const formData = scope.declare("formData");
+    text += `${indent.get()}${formData} := url.Values{}\n`;
     // find all the form body params
     for (const param of formBodyParams) {
-      const setter = `formData.Set("${param.formDataName}", ${helpers.formatParamValue(param, imports, indent)})`;
+      const setter = `${formData}.Set("${param.formDataName}", ${helpers.formatParamValue(param, imports, indent, scope)})`;
       if (go.isRequiredParameter(param.style)) {
         text += `${indent.get()}${setter}\n`;
       } else {
@@ -846,10 +914,12 @@ function emitBody(
         text += `${indent.pop().get()}}\n`;
       }
     }
-    text += `${indent.get()}body := streaming.NopCloser(strings.NewReader(formData.Encode()))\n`;
+    const body = scope.declare("body");
+    text += `${indent.get()}${body} := streaming.NopCloser(strings.NewReader(${formData}.Encode()))\n`;
     text += emitSetBodyWithErrCheck(
-      'req.SetBody(body, "application/x-www-form-urlencoded")',
+      `${req}.SetBody(${body}, "application/x-www-form-urlencoded")`,
       indent,
+      vars,
     );
     return text;
   } else {
@@ -865,6 +935,7 @@ function emitBody(
  * @param csd the client-side default value
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals currently in scope
  * @param setterFormat any custom formatting for the value
  * @returns the code for handling the client-side default
  */
@@ -873,12 +944,13 @@ function emitClientSideDefault(
   csd: go.ClientSideDefault,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: HandlerVars,
   setterFormat: (name: string, val: string) => string,
 ): string {
-  const defaultVar = getClientSideDefaultVarName(param);
+  const defaultVar = vars.scope.declareFor(param, `${naming.uncapitalize(param.name)}Default`);
   let text = `${indent.get()}${defaultVar} := ${helpers.formatLiteralValue(helpers.getLiteralDefaultValue(csd), true)}\n`;
-  text += `${indent.get()}if options != nil && options.${naming.capitalize(param.name)} != nil {\n`;
-  text += `${indent.push().get()}${defaultVar} = *options.${naming.capitalize(param.name)}\n`;
+  text += emitParamGroupCheck(param, indent);
+  text += `${indent.push().get()}${defaultVar} = *${getGroupedParamField(param)}\n`;
   text += `${indent.pop().get()}}\n`;
 
   let serializedName: string;
@@ -917,23 +989,29 @@ function emitClientSideDefault(
  * @param headerParam the header param to be set
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals currently in scope
  * @returns the code for setting a header
  */
 function emitHeaderSet(
   headerParam: go.HeaderParameter,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: HandlerVars,
 ): string {
+  const { req } = vars;
   if (headerParam.kind === "headerMapParam") {
-    let headerText = `${indent.get()}for k, v := range ${helpers.getParamName(headerParam)} {\n`;
-    headerText += `${indent.push().get()}if v != nil {\n`;
-    headerText += `${indent.push().get()}req.Raw().Header["${headerParam.headerName}"+k] = []string{*v}\n`;
+    const loopScope = vars.scope.child();
+    const k = loopScope.declare("k");
+    const v = loopScope.declare("v");
+    let headerText = `${indent.get()}for ${k}, ${v} := range ${helpers.getParamName(headerParam)} {\n`;
+    headerText += `${indent.push().get()}if ${v} != nil {\n`;
+    headerText += `${indent.push().get()}${req}.Raw().Header["${headerParam.headerName}"+${k}] = []string{*${v}}\n`;
     headerText += `${indent.pop().get()}}\n`;
     headerText += `${indent.pop().get()}}\n`;
     return headerText;
   } else if (go.isRuntimeValue(headerParam.style)) {
     // there's no formal parameter, the value is always computed
-    return emitRuntimeValueHeaderSet(headerParam, headerParam.style, imports, indent);
+    return emitRuntimeValueHeaderSet(headerParam, headerParam.style, imports, indent, vars);
   } else if (
     headerParam.location === "method" &&
     go.isClientSideDefault(headerParam.style) &&
@@ -942,7 +1020,7 @@ function emitHeaderSet(
     // use the caller's value if specified, else compute the value
     let headerText = emitParamGroupCheck(headerParam, indent);
     indent.push();
-    headerText += `${indent.get()}req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent)}}\n`;
+    headerText += `${indent.get()}${req}.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent, vars.scope)}}\n`;
     headerText += `${indent.pop().get()}} else {\n`;
     indent.push();
     headerText += emitRuntimeValueHeaderSet(
@@ -950,15 +1028,23 @@ function emitHeaderSet(
       headerParam.style.defaultValue,
       imports,
       indent,
+      vars,
     );
     headerText += `${indent.pop().get()}}\n`;
     return headerText;
   } else if (headerParam.location === "method" && go.isClientSideDefault(headerParam.style)) {
-    return emitClientSideDefault(headerParam, headerParam.style, imports, indent, (name, val) => {
-      return `${indent.get()}req.Raw().Header[${name}] = []string{${val}}`;
-    });
+    return emitClientSideDefault(
+      headerParam,
+      headerParam.style,
+      imports,
+      indent,
+      vars,
+      (name, val) => {
+        return `${indent.get()}${req}.Raw().Header[${name}] = []string{${val}}`;
+      },
+    );
   } else {
-    return `${indent.get()}req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent)}}\n`;
+    return `${indent.get()}${req}.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatParamValue(headerParam, imports, indent, vars.scope)}}\n`;
   }
 }
 
@@ -969,6 +1055,7 @@ function emitHeaderSet(
  * @param runtimeValue the value to compute
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals currently in scope
  * @returns the code for setting the header
  */
 function emitRuntimeValueHeaderSet(
@@ -976,10 +1063,11 @@ function emitRuntimeValueHeaderSet(
   runtimeValue: go.RuntimeValue,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: HandlerVars,
 ): string {
   const paramType = go.unwrapPtr(headerParam.type);
   const setHeader = (value: string): string =>
-    `req.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatValue(value, paramType, imports)}}\n`;
+    `${vars.req}.Raw().Header["${getRequestHeaderName(headerParam.headerName)}"] = []string{${helpers.formatValue(value, paramType, imports)}}\n`;
   switch (runtimeValue.value) {
     case "now":
       if (paramType.kind !== "time") {
@@ -998,12 +1086,14 @@ function emitRuntimeValueHeaderSet(
         );
       }
       imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime");
-      // the locals are scoped to the if/else so they can't collide with any other locals.
-      // they're not derived from the param name to avoid Go keywords and package names.
-      let text = `${indent.get()}if uuidV, uuidErr := runtime.NewUUID(); uuidErr != nil {\n`;
-      text += `${indent.push().get()}return nil, uuidErr\n`;
+      // the locals are scoped to the if/else
+      const ifScope = vars.scope.child();
+      const uuidV = ifScope.declare("uuidV");
+      const uuidErr = ifScope.declare("uuidErr");
+      let text = `${indent.get()}if ${uuidV}, ${uuidErr} := runtime.NewUUID(); ${uuidErr} != nil {\n`;
+      text += `${indent.push().get()}return nil, ${uuidErr}\n`;
       text += `${indent.pop().get()}} else {\n`;
-      text += `${indent.push().get()}${setHeader("uuidV")}`;
+      text += `${indent.push().get()}${setHeader(uuidV)}`;
       text += `${indent.pop().get()}}\n`;
       return text;
     }
@@ -1055,9 +1145,10 @@ function formatPathParamValue(
   pkg: go.PackageContent,
   imports: ImportManager,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
   if (param.kind === "pathScalarParam") {
-    return helpers.formatParamValue(param, imports, indent);
+    return helpers.formatParamValue(param, imports, indent, scope);
   }
 
   const { prefix, separator } = getPathExpansionStyle(param);
@@ -1066,26 +1157,33 @@ function formatPathParamValue(
   const explode = param.kind === "pathMapParam" ? `, ${param.explode}` : "";
   const itemType = param.type.itemType;
   imports.addForType(itemType);
-  let text = `${helper}(${helpers.getParamName(param)}, ${JSON.stringify(prefix)}, ${JSON.stringify(separator)}, ${param.isEncoded}${explode}, func(value ${go.getTypeDeclaration(itemType, pkg)}) string {\n`;
+  const value = scope.child().declare("value");
+  let text = `${helper}(${helpers.getParamName(param)}, ${JSON.stringify(prefix)}, ${JSON.stringify(separator)}, ${param.isEncoded}${explode}, func(${value} ${go.getTypeDeclaration(itemType, pkg)}) string {\n`;
   indent.push();
-  text += `${indent.get()}return ${helpers.formatValue("value", itemType, imports)}\n`;
+  text += `${indent.get()}return ${helpers.formatValue(value, itemType, imports)}\n`;
   text += `${indent.pop().get()}})`;
   return text;
 }
 
-/** Emits Go code that collects and sorts map keys for deterministic expansion order. */
+/**
+ * Emits Go code that collects and sorts map keys for deterministic expansion order.
+ * Returns the code and the name of the local that contains the sorted keys.
+ */
 function emitSortedMapKeys(
   paramName: string,
   imports: ImportManager,
   indent: helpers.Indentation,
-): string {
+  scope: Scope,
+): { text: string; keys: string } {
   imports.add("sort");
-  let text = `${indent.get()}keys := make([]string, 0, len(${paramName}))\n`;
-  text += `${indent.get()}for key := range ${paramName} {\n`;
-  text += `${indent.push().get()}keys = append(keys, key)\n`;
+  const keys = scope.declare("keys");
+  const key = scope.child().declare("key");
+  let text = `${indent.get()}${keys} := make([]string, 0, len(${paramName}))\n`;
+  text += `${indent.get()}for ${key} := range ${paramName} {\n`;
+  text += `${indent.push().get()}${keys} = append(${keys}, ${key})\n`;
   text += `${indent.pop().get()}}\n`;
-  text += `${indent.get()}sort.Strings(keys)\n`;
-  return text;
+  text += `${indent.get()}sort.Strings(${keys})\n`;
+  return { text, keys };
 }
 
 /**
@@ -1097,48 +1195,58 @@ function emitQueryObject(
   param: go.QueryMapParameter,
   imports: ImportManager,
   indent: helpers.Indentation,
-  unencoded = false,
-  rawQueryValues = "rawQueryValues",
+  vars: HandlerVars,
+  unencoded: boolean,
 ): string {
+  const { rawQueryValues, reqQP, unencodedParams } = vars;
   if (!unencoded && !param.explode && param.type.itemType.kind !== "ptr") {
     const itemType = param.type.itemType;
     imports.addForType(itemType);
-    let text = `${rawQueryValues}.Set(${JSON.stringify(param.queryParameter)}, expandQueryMap(${helpers.getParamName(param)}, func(value ${go.getTypeDeclaration(itemType, pkg)}) string {\n`;
-    text += `${indent.push().get()}return ${helpers.formatValue("value", itemType, imports)}\n`;
+    const value = vars.scope.child().declare("value");
+    let text = `${rawQueryValues}.Set(${JSON.stringify(param.queryParameter)}, expandQueryMap(${helpers.getParamName(param)}, func(${value} ${go.getTypeDeclaration(itemType, pkg)}) string {\n`;
+    text += `${indent.push().get()}return ${helpers.formatValue(value, itemType, imports)}\n`;
     text += `${indent.pop().get()}}))`;
     return text;
   }
   const set = (key: string, value: string): string =>
     unencoded
-      ? `unencodedParams = append(unencodedParams, ${key} + "=" + ${value})`
-      : `reqQP.Set(${key}, ${value})`;
+      ? `${unencodedParams} = append(${unencodedParams}, ${key} + "=" + ${value})`
+      : `${reqQP}.Set(${key}, ${value})`;
+  const blockScope = vars.scope.child();
   let text = "{\n";
   indent.push();
-  const paramName = "values";
-  text += `${indent.get()}${paramName} := ${helpers.getParamName(param)}\n`;
+  const values = blockScope.declare("values");
+  text += `${indent.get()}${values} := ${helpers.getParamName(param)}\n`;
+  // only declared when the expansion isn't exploded
+  let parts = "";
   if (!param.explode) {
-    text += `${indent.get()}parts := []string{}\n`;
+    parts = blockScope.declare("parts");
+    text += `${indent.get()}${parts} := []string{}\n`;
     imports.add("strings");
   }
   const append = (key: string, value: string): string =>
     param.explode
       ? set(key, value)
-      : `parts = append(parts, ${unencoded ? key : `escapeQueryComponent(${key})`}, ${unencoded ? value : `escapeQueryComponent(${value})`})`;
-  text += emitSortedMapKeys(paramName, imports, indent);
-  text += `${indent.get()}for _, key := range keys {\n`;
-  text += `${indent.push().get()}value := ${paramName}[key]\n`;
+      : `${parts} = append(${parts}, ${unencoded ? key : `escapeQueryComponent(${key})`}, ${unencoded ? value : `escapeQueryComponent(${value})`})`;
+  const sortedKeys = emitSortedMapKeys(values, imports, indent, blockScope);
+  text += sortedKeys.text;
+  const loopScope = blockScope.child();
+  const key = loopScope.declare("key");
+  const value = loopScope.declare("value");
+  text += `${indent.get()}for _, ${key} := range ${sortedKeys.keys} {\n`;
+  text += `${indent.push().get()}${value} := ${values}[${key}]\n`;
   if (param.type.itemType.kind === "ptr") {
-    text += `${indent.get()}if value == nil {\n`;
+    text += `${indent.get()}if ${value} == nil {\n`;
     text += `${indent.push().get()}continue\n`;
     text += `${indent.pop().get()}}\n`;
   }
-  text += `${indent.get()}${append("key", helpers.formatValue("value", param.type.itemType, imports))}\n`;
+  text += `${indent.get()}${append(key, helpers.formatValue(value, param.type.itemType, imports))}\n`;
   text += `${indent.pop().get()}}\n`;
   if (!param.explode) {
     text += `${indent.get()}${
       unencoded
-        ? set(JSON.stringify(param.queryParameter), 'strings.Join(parts, ",")')
-        : `${rawQueryValues}.Set(${JSON.stringify(param.queryParameter)}, strings.Join(parts, ","))`
+        ? set(JSON.stringify(param.queryParameter), `strings.Join(${parts}, ",")`)
+        : `${rawQueryValues}.Set(${JSON.stringify(param.queryParameter)}, strings.Join(${parts}, ","))`
     }\n`;
   }
   text += `${indent.pop().get()}}`;
@@ -1153,12 +1261,14 @@ function emitQueryObject(
  * @param paramName the name of the multipart param
  * @param wireType the underlying type of the multipart param
  * @param indent the indentation helper currently in scope
+ * @param scope the scope currently in effect
  * @returns setter code or the empty string
  */
 function emitMultipartContentTypeSetter(
   paramName: string,
   wireType: go.WireType,
   indent: helpers.Indentation,
+  scope: Scope,
 ): string {
   let text = "";
   const unwrapped = helpers.recursiveUnwrapMapSlice(wireType);
@@ -1169,13 +1279,28 @@ function emitMultipartContentTypeSetter(
     case "multipartContent":
       text += `${indent.get()}${paramName}.ContentType = ${unwrapped.contentType.literal}\n`;
       break;
-    case "slice":
-      text += `${indent.get()}for i := range ${paramName} {\n`;
-      text += `${indent.push().get()}${paramName}[i].ContentType = ${unwrapped.contentType.literal}\n`;
+    case "slice": {
+      const i = scope.child().declare("i");
+      text += `${indent.get()}for ${i} := range ${paramName} {\n`;
+      text += `${indent.push().get()}${paramName}[${i}].ContentType = ${unwrapped.contentType.literal}\n`;
       text += `${indent.pop().get()}}\n`;
       break;
+    }
   }
   return text;
+}
+
+/**
+ * returns the expression for a grouped parameter's field (e.g. options.Foo).
+ *
+ * @param param the grouped method parameter
+ * @returns the field expression
+ */
+function getGroupedParamField(param: go.MethodParameter): string {
+  if (!param.group) {
+    throw new CodegenError("InternalError", `parameter ${param.name} isn't grouped`);
+  }
+  return `${naming.uncapitalize(param.group.name)}.${naming.capitalize(param.name)}`;
 }
 
 /**
@@ -1213,6 +1338,7 @@ function emitParamGroupCheck(param: go.MethodParameter, indent: helpers.Indentat
  * @param qp the query param to be set
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param vars the locals currently in scope
  * @param setter the adjacent code for setting the query param
  * @returns the code for setting the query param
  */
@@ -1220,12 +1346,13 @@ function emitQueryParam(
   qp: go.QueryParameter,
   imports: ImportManager,
   indent: helpers.Indentation,
+  vars: HandlerVars,
   setter: string,
 ): string {
   let qpText: string;
   if (qp.location === "method" && go.isClientSideDefault(qp.style)) {
-    qpText = emitClientSideDefault(qp, qp.style, imports, indent, (name, val) => {
-      return `${indent.get()}reqQP.Set(${name}, ${val})`;
+    qpText = emitClientSideDefault(qp, qp.style, imports, indent, vars, (name, val) => {
+      return `${indent.get()}${vars.reqQP}.Set(${name}, ${val})`;
     });
   } else if (
     go.isRequiredParameter(qp.style) ||
@@ -1253,34 +1380,27 @@ function emitQueryParam(
  *
  * @param setBodyExpr the expression for setting the body
  * @param indent the indentation helper currently in scope
+ * @param vars the locals currently in scope
  * @param contentType optional value for setting the Content-Type header
  * @returns the code for setting the body
  */
 function emitSetBodyWithErrCheck(
   setBodyExpr: string,
   indent: helpers.Indentation,
+  vars: HandlerVars,
   contentType?: string,
 ): string {
+  const { req, err } = vars;
   let content = "";
   if (contentType) {
-    content += `${indent.get()}req.Raw().Header["Content-Type"] = []string{${contentType}}\n`;
+    content += `${indent.get()}${req}.Raw().Header["Content-Type"] = []string{${contentType}}\n`;
   }
-  content += `${indent.get()}if err := ${setBodyExpr}; err != nil {\n`;
-  content += `${indent.push().get()}return nil, err\n`;
+  // the error is scoped to the if statement. reusing the name of the outer
+  // error is safe as setBodyExpr can't reference the outer error.
+  content += `${indent.get()}if ${err} := ${setBodyExpr}; ${err} != nil {\n`;
+  content += `${indent.push().get()}return nil, ${err}\n`;
   content += `${indent.pop().get()}}\n`;
   return content;
-}
-
-/**
- * returns the var name to use for a param's client-side default value
- *
- * @param param the param for which to name the var
- * @returns the var name
- */
-function getClientSideDefaultVarName(
-  param: go.HeaderCollectionParameter | go.HeaderScalarParameter | go.QueryParameter,
-): string {
-  return naming.uncapitalize(param.name) + "Default";
 }
 
 /**
@@ -1288,11 +1408,13 @@ function getClientSideDefaultVarName(
  *
  * @param method the method for which to find the value depending on src
  * @param src the source containing the value
+ * @param scope the scope currently in effect
  * @returns the code containing the Content-Type value
  */
 function getContentTypeValue(
   method: go.MethodType | go.NextPageMethod,
   src: go.BodyParameterContentTypeKind,
+  scope: Scope,
 ): string {
   switch (src.kind) {
     case "literal":
@@ -1302,7 +1424,14 @@ function getContentTypeValue(
       for (const param of method.parameters) {
         if (param.kind === "headerScalarParam" && param.name === src.name) {
           if (go.isClientSideDefault(param.style)) {
-            return getClientSideDefaultVarName(param);
+            const defaultVar = scope.lookup(param);
+            if (!defaultVar) {
+              throw new CodegenError(
+                "InternalError",
+                `missing client-side default for parameter ${param.name}`,
+              );
+            }
+            return defaultVar;
           }
           let paramName = helpers.getParamName(param);
           if (param.type.kind === "constant") {
@@ -1393,9 +1522,10 @@ function emitQueryExpansion(
   params: Array<go.QueryParameter>,
   imports: ImportManager,
   indent: helpers.Indentation,
-  unencoded = false,
-  rawQueryValues = "rawQueryValues",
+  vars: HandlerVars,
+  unencoded: boolean,
 ): string {
+  const { rawQueryValues, unencodedParams } = vars;
   if (
     !unencoded &&
     params.every(
@@ -1404,17 +1534,15 @@ function emitQueryExpansion(
   ) {
     const args = params.flatMap((param) => [
       JSON.stringify(param.queryParameter),
-      helpers.formatParamValue(param, imports, indent),
+      helpers.formatParamValue(param, imports, indent, vars.scope),
     ]);
     return `${indent.get()}setQueryExpansion(${rawQueryValues}, ${JSON.stringify(expansion.queryParameter)}${args.length > 0 ? `, ${args.join(", ")}` : ""})\n`;
   }
   if (unencoded) {
     imports.add("strings");
   }
-  const parts = helpers.getUniqueVarName(
-    params.map((param) => ({ name: helpers.getParamName(param).split(".")[0] })),
-    ["parts", "queryParts"],
-  );
+  const block = nested(vars);
+  const parts = block.scope.declare("parts", "queryParts");
   let text = `${indent.get()}{\n`;
   text += `${indent.push().get()}${parts} := []string{}\n`;
   for (const param of params) {
@@ -1426,6 +1554,7 @@ function emitQueryExpansion(
         param.style,
         imports,
         indent,
+        block,
         (_, value) => `${indent.get()}${append(value)}\n`,
       );
     } else {
@@ -1433,13 +1562,14 @@ function emitQueryExpansion(
         param,
         imports,
         indent,
-        append(helpers.formatParamValue(param, imports, indent)),
+        block,
+        append(helpers.formatParamValue(param, imports, indent, block.scope)),
       );
     }
   }
   if (unencoded) {
     text += `${indent.get()}if len(${parts}) > 0 {\n`;
-    text += `${indent.push().get()}unencodedParams = append(unencodedParams, ${JSON.stringify(expansion.queryParameter)}+"="+strings.Join(${parts}, ","))\n`;
+    text += `${indent.push().get()}${unencodedParams} = append(${unencodedParams}, ${JSON.stringify(expansion.queryParameter)}+"="+strings.Join(${parts}, ","))\n`;
     text += `${indent.pop().get()}}\n`;
   } else {
     text += `${indent.get()}setQueryExpansion(${rawQueryValues}, ${JSON.stringify(expansion.queryParameter)}, ${parts}...)\n`;
