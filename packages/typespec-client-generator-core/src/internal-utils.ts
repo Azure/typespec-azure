@@ -1112,7 +1112,11 @@ export function handleVersioningMutationForGlobalNamespace(context: TCGCContext)
     }
   });
   if (servicesNs.size === 0) {
-    listServices(context.program).map((v) => servicesNs.add(v.type));
+    for (const service of listServices(context.program)) {
+      if (!unsafe_Realm.realmForType.has(service.type)) {
+        servicesNs.add(service.type);
+      }
+    }
   }
 
   // No service, thus no versioning mutation needed

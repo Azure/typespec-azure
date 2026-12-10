@@ -1,5 +1,31 @@
 # Change Log - @azure-tools/typespec-azure-resource-manager
 
+## 0.75.0
+
+### Features
+
+- [#6038](https://github.com/Azure/typespec-azure/pull/6038) Add `missing-error-response` to require a generic `@error` response for otherwise undeclared failure status codes across HTTP methods.
+- [#6092](https://github.com/Azure/typespec-azure/pull/6092) Extend `use-standard-response-codes` to validate ARM PATCH response codes and require an empty `202` body for long-running PATCH operations. The rule remains disabled in the resource-manager ruleset.
+- [#5423](https://github.com/Azure/typespec-azure/pull/5423) Extend `arm-resource-operation-response` to require PUT request bodies to match their associated resource and both 200 and 201 response bodies to use standard ARM resource models or custom resources declared with `CustomAzureResource<true>`. This covers the authoring guidance of `PutRequestResponseSchemeArm`, `PutGetPatchResponseSchema`, and `XmsResourceInPutResponse`.
+
+  Check resource operation contracts at each resolved scope, including resource models reused at multiple scopes.
+- [#5735](https://github.com/Azure/typespec-azure/pull/5735) Expose ARM resource metadata, parent relationships, and associated operations through the compiler type-info provider for IDE hovers and programmatic inspection.
+- [#6165](https://github.com/Azure/typespec-azure/pull/6165) Add `private-link-resource-schema` to validate the expected properties in private endpoint connection and private link resource responses.
+- [#5294](https://github.com/Azure/typespec-azure/pull/5294) Add the `no-unsafe-patch-body-properties` ARM linter rule to check ARM PATCH body presence and shape, PATCH resource-property layout and type compatibility, immutable ARM fields, lifecycle-defined update restrictions, optionality, defaults, and update visibility. Required fields in replacement array elements are allowed, and top-level `identity` is exempt from optionality, default, and resource/input visibility checks.
+
+  Migrates checks from `ConsistentPatchProperties`, `UnSupportedPatchProperties`, `PatchBodyParametersSchema`, and `PatchPropertiesCorrespondToPutProperties`.
+- [#6028](https://github.com/Azure/typespec-azure/pull/6028) Add `require-error-decorator` to require `@error` on 4xx and 5xx response models, except HEAD 404 responses.
+- [#6164](https://github.com/Azure/typespec-azure/pull/6164) Add the `resource-envelope-schema` rule for ARM resource identity properties and tags.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Add the opt-in `use-standard-resource-path` ARM rule for resource path shape, tracked-resource scope, and provider namespace validation.
+
+### Bug Fixes
+
+- [#6044](https://github.com/Azure/typespec-azure/pull/6044) Merge `list-operation-missing-pageable` into `list-response-envelope`, checking collection paging metadata and response envelopes together. Replace configurations and suppressions for the retired rule ID with `list-response-envelope`; the combined rule remains disabled in the resource-manager preset.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Fix `resolveArmResources` to match nested resources with parents at the same scope and path.
+- [#6056](https://github.com/Azure/typespec-azure/pull/6056) Check query parameters on list operations regardless of their route or HTTP method.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Validate resolved ARM resource lifecycle and list paths by segment count and the final resource type or type/name pair.
+
+
 ## 0.74.0
 
 ### Features
