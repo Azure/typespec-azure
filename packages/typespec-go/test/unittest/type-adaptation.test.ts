@@ -124,6 +124,26 @@ describe("Recursive type adaptation", () => {
     ).rejects.toThrow(/Test\.[AB]\.Widget and Test\.[AB]\.Widget both map to type name Widget/);
   });
 
+  it.each([
+    { modelName: "CreateWidgetOptions", kind: "options type" },
+    { modelName: "CreateWidgetResponse", kind: "response envelope" },
+  ])("rejects a synthesized $kind colliding with model $modelName", async ({ modelName, kind }) => {
+    await expect(
+      emitGoFor(
+        `
+          @service namespace Test;
+          model ${modelName} { name: string; }
+          @route("/widgets") @put op createWidget(@body body: ${modelName}): ${modelName};
+        `,
+        { "single-client": true },
+      ),
+    ).rejects.toThrow(
+      new RegExp(
+        `${kind} ${modelName} for method \\w+\\.CreateWidget collides with model ${modelName}`,
+      ),
+    );
+  });
+
   it("retains fields on mutually recursive models and union variants", async () => {
     const files = await emitGoFor(`
       @service namespace Test;

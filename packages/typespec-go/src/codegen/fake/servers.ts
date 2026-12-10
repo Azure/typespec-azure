@@ -936,9 +936,14 @@ function dispatchForOperationBody(
       } else if (type.kind === "scalar") {
         switch (type.type) {
           case "bool":
-            imports.add("strconv");
-            // ParseBool happens in place, so no need to set assignedValue
-            caseContent += parsePrimitiveType(caseScope, type.type, paramVar).text;
+            if (destIsByValue) {
+              // ParseBool happens in place, so no need to set assignedValue
+              caseContent += parsePrimitiveType(caseScope, type.type, paramVar).text;
+            } else {
+              const parsed = parsePrimitiveType(caseScope, type.type);
+              caseContent += parsed.text;
+              assignedValue = parsed.parsed;
+            }
             break;
           case "float32":
           case "float64":

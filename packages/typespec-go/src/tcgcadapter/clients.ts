@@ -54,6 +54,12 @@ export class ClientAdapter {
     sdkClient: tcgc.SdkClientType<tcgc.SdkHttpOperation>;
   }>;
 
+  // maps the options types and response envelopes synthesized for methods to their source method
+  private readonly methodTypeSources = new Map<
+    go.Struct | go.ResponseEnvelope,
+    { sdkMethod: tcgc.SdkServiceMethod<tcgc.SdkHttpOperation>; method: go.MethodType }
+  >();
+
   constructor(ta: TypeAdapter) {
     this.ta = ta;
     this.clientParams = new Map<string, go.MethodParameter>();
@@ -91,7 +97,77 @@ export class ClientAdapter {
       }
     }
 
+    this.ensureUniqueTypeNames();
     this.adaptCloudConfig();
+  }
+
+  /**
+   * the Go package is flat, so synthesized types (e.g. method options types and response
+   * envelopes) can collide with authored type names. report the collisions instead of
+   * generating code that doesn't compile.
+   */
+  private ensureUniqueTypeNames(): void {
+    const pkg = this.ta.getPkg();
+    const declarations = new Map<string, { decl: object; desc: string }>();
+    const collisions = new Array<string>();
+    let target: DiagnosticTarget | undefined;
+
+    const add = function (decl: object, name: string, desc: string): void {
+      const existing = declarations.get(name);
+      if (!existing) {
+        declarations.set(name, { decl, desc });
+      } else if (existing.decl !== decl) {
+        collisions.push(`${desc} collides with ${existing.desc}`);
+      }
+    };
+
+    for (const model of pkg.models) {
+      add(model, model.name, `model ${model.name}`);
+    }
+    for (const constant of pkg.constants) {
+      add(constant, constant.name, `enum ${constant.name}`);
+    }
+    for (const iface of pkg.interfaces) {
+      add(iface, iface.name, `interface ${iface.name}`);
+    }
+    for (const union of pkg.unions) {
+      add(union, union.name, `union ${union.name}`);
+    }
+    for (const client of pkg.clients) {
+      add(client, client.name, `client ${client.name}`);
+      if (client.instance?.kind === "constructable") {
+        const options = client.instance.options;
+        if (options.kind === "clientOptions") {
+          add(options, options.name, `client options type ${options.name}`);
+        }
+      }
+    }
+
+    const addMethodTypes = (
+      decls: Array<go.Struct | go.ResponseEnvelope>,
+      kind: "options type" | "response envelope",
+    ): void => {
+      for (const decl of decls) {
+        const source = this.methodTypeSources.get(decl);
+        const countBefore = collisions.length;
+        add(
+          decl,
+          decl.name,
+          source
+            ? `${kind} ${decl.name} for method ${this.getFullyQualifiedMethodName(source.method)}`
+            : `${kind === "options type" ? "parameter group" : kind} ${decl.name}`,
+        );
+        if (collisions.length > countBefore && !target) {
+          target = source?.sdkMethod.__raw?.node;
+        }
+      }
+    };
+    addMethodTypes(pkg.paramGroups, "options type");
+    addMethodTypes(pkg.responseEnvelopes, "response envelope");
+
+    if (collisions.length > 0) {
+      throw new AdapterError("NameCollision", collisions.join("\n"), target);
+    }
   }
 
   private recursiveAdaptClient(
@@ -1638,7 +1714,9 @@ export class ClientAdapter {
     }
 
     // we must do this after adapting method params as it can add optional params
-    this.ta.getPkg().paramGroups.push(this.adaptParameterGroup(method.optionalParamsGroup));
+    const optionsType = this.adaptParameterGroup(method.optionalParamsGroup);
+    this.methodTypeSources.set(optionsType, { sdkMethod, method });
+    this.ta.getPkg().paramGroups.push(optionsType);
 
     if (this.ta.codeModel.options["generate-samples"]) {
       this.adaptHttpOperationExamples(sdkMethod, method, paramMapping.exampleParams);
@@ -2693,6 +2771,7 @@ export class ClientAdapter {
       },
       method,
     );
+    this.methodTypeSources.set(respEnv, { sdkMethod, method });
     this.ta.getPkg().responseEnvelopes.push(respEnv);
 
     const pageableRespHeadersMap: RespHeadersMapForPageable = new Map();
