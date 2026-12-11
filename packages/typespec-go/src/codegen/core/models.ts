@@ -602,6 +602,15 @@ function generateDiscriminatorMarkerMethod(
           `failed to find field for ${type.rootType.name}.${field.name} in type ${modelDef.Model.name}`,
         );
       }
+      // an override can narrow the property's type (e.g. int64 to int32) which isn't assignable in Go
+      const fieldType = go.getTypeDeclaration(field.type, modelDef.Model.pkg);
+      const childFieldType = go.getTypeDeclaration(childField.type, modelDef.Model.pkg);
+      if (fieldType !== childFieldType) {
+        throw new CodegenError(
+          "UnsupportedTsp",
+          `field ${modelDef.Model.name}.${childField.name} of type ${childFieldType} overrides ${type.rootType.name}.${field.name} of type ${fieldType} which is not supported`,
+        );
+      }
       method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${childField.name},\n`;
     }
     method += `${indent.pop().get()}}\n}\n\n`;

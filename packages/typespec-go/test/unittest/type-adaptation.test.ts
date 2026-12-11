@@ -233,6 +233,19 @@ describe("Recursive type adaptation", () => {
     expect(getBase).toContain(expected);
   });
 
+  it("rejects an override that narrows the base property's type", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @discriminator("kind") model Base { kind: string; value: int64; }
+        model Child extends Base { kind: "child"; @clientName("renamedValue") value: int32; }
+        @route("/base") @get op getBase(): Base;
+      `),
+    ).rejects.toThrow(
+      "field Child.RenamedValue of type *int32 overrides Base.Value of type *int64 which is not supported",
+    );
+  });
+
   it("retains an inherited XML attribute when a subtype adds an element with the same name", async () => {
     const files = await emitGoFor(`
       @service namespace Test;
