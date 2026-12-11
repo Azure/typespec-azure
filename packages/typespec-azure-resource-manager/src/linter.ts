@@ -69,6 +69,7 @@ import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js"
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardOperationsResponseRule } from "./rules/use-standard-operations-response.js";
 import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
@@ -88,6 +89,7 @@ const rules = [
   lroResponseMismatchRule,
   missingErrorResponseRule,
   useStandardErrorRule,
+  useStandardOperationsResponseRule,
   armResourceActionNoSegmentRule,
   armResourceDuplicatePropertiesRule,
   armResourceEnvelopeProperties,

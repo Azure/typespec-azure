@@ -76,6 +76,7 @@ export default {
     "@azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes": true,
     "@azure-tools/typespec-azure-resource-manager/lro-response-mismatch": false,
     "@azure-tools/typespec-azure-resource-manager/use-standard-error": false,
+    "@azure-tools/typespec-azure-resource-manager/use-standard-operations-response": false,
     "@azure-tools/typespec-azure-resource-manager/require-error-decorator": false,
     "@azure-tools/typespec-azure-resource-manager/missing-error-response": false,
     "@azure-tools/typespec-azure-resource-manager/arm-resource-action-no-segment": true,
