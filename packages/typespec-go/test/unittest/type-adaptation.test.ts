@@ -246,6 +246,38 @@ describe("Recursive type adaptation", () => {
     );
   });
 
+  it.each([
+    {
+      name: "unknown",
+      tsp: `model Child extends Base { kind: "child"; value?: string; }`,
+      base: "value?: unknown;",
+      expected: "Value: c.Value,",
+    },
+    {
+      name: "a discriminated base",
+      tsp: `@discriminator("kind") model Pet { kind: string; }
+            model Dog extends Pet { kind: "dog"; }
+            model Child extends Base { kind: "child"; pet?: Dog; }`,
+      base: "pet?: Pet;",
+      expected: "Pet: c.Pet,",
+    },
+  ])(
+    "accepts an override that narrows $name to an assignable type",
+    async ({ tsp, base, expected }) => {
+      const files = await emitGoFor(
+        `
+        @service namespace Test;
+        @discriminator("kind") model Base { kind: string; ${base} }
+        ${tsp}
+        @route("/base") @get op getBase(): Base;
+      `,
+        { "rawjson-as-bytes": false },
+      );
+      const getBase = files.get("zz_models.go")!.match(/func \(c \*Child\) GetBase\(\)[^}]*\}/)![0];
+      expect(getBase).toContain(expected);
+    },
+  );
+
   it("retains an inherited XML attribute when a subtype adds an element with the same name", async () => {
     const files = await emitGoFor(`
       @service namespace Test;

@@ -603,9 +603,9 @@ function generateDiscriminatorMarkerMethod(
         );
       }
       // an override can narrow the property's type (e.g. int64 to int32) which isn't assignable in Go
-      const fieldType = go.getTypeDeclaration(field.type, modelDef.Model.pkg);
-      const childFieldType = go.getTypeDeclaration(childField.type, modelDef.Model.pkg);
-      if (fieldType !== childFieldType) {
+      if (!isAssignable(field.type, childField.type, modelDef.Model.pkg)) {
+        const fieldType = go.getTypeDeclaration(field.type, modelDef.Model.pkg);
+        const childFieldType = go.getTypeDeclaration(childField.type, modelDef.Model.pkg);
         throw new CodegenError(
           "UnsupportedTsp",
           `field ${modelDef.Model.name}.${childField.name} of type ${childFieldType} overrides ${type.rootType.name}.${field.name} of type ${fieldType} which is not supported`,
@@ -620,6 +620,35 @@ function generateDiscriminatorMarkerMethod(
     desc: `${interfaceMethod} implements the ${type.name} interface for type ${modelDef.Model.name}.`,
     text: method,
   });
+}
+
+/**
+ * determines if a value of type source can be assigned to a field of type target in Go
+ *
+ * @param target the type of the field being assigned
+ * @param source the type of the value being assigned
+ * @param pkg the package in which the assignment is made
+ * @returns true if the assignment compiles
+ */
+function isAssignable(target: go.WireType, source: go.WireType, pkg: go.PackageType): boolean {
+  if (target.kind === "any") {
+    return true;
+  } else if (target.kind === "interface") {
+    // a discriminated type implements its interface and any of the interface's parents
+    let iface =
+      source.kind === "interface"
+        ? source
+        : go.isPtr(source, "polymorphicModel")
+          ? source.ptrType.interface
+          : undefined;
+    for (; iface; iface = iface.parent) {
+      if (iface === target) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return go.getTypeDeclaration(target, pkg) === go.getTypeDeclaration(source, pkg);
 }
 
 function generateToMultipartForm(modelDef: ModelDef, indent: helpers.Indentation) {
