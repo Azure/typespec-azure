@@ -5,9 +5,7 @@
 # --------------------------------------------------------------------------
 import pytest
 from azure.core.exceptions import HttpResponseError
-
-from specs.azure.clientgenerator.core.lro.result import ResultClient
-from specs.azure.clientgenerator.core.lro.result.models import Job, JobResult
+from specs.azure.clientgenerator.core.lro.result import ResultClient, models
 
 
 @pytest.fixture
@@ -16,37 +14,33 @@ def client():
         yield client
 
 
-def test_default_lro_result(client):
+def test_lro_result_create_default(client):
     result = client.begin_create_default(
         id="default",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     ).result()
 
-    assert result == Job(
-        {
-            "id": "default",
-            "status": "Succeeded",
-            "result": {"value": "completed"},
-        }
-    )
+    assert result.id == "default"
+    assert result.status == "Succeeded"
+    assert result.result == models.JobResult(value="completed")
 
 
-def test_client_lro_result(client):
+def test_lro_result_create_with_client_lro_result(client):
     result = client.begin_create_with_client_lro_result(
         id="client-result",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     ).result()
 
-    assert result == JobResult(value="completed")
+    assert result == models.JobResult(value="completed")
 
 
 def test_default_lro_result_failure(client):
     with pytest.raises(HttpResponseError):
         client.begin_create_default_failure(
             id="default-failure",
-            resource=Job(status="Running"),
+            resource=models.Job(status="Running"),
             polling_interval=0,
         ).result()
 
@@ -55,6 +49,6 @@ def test_client_lro_result_failure(client):
     with pytest.raises(HttpResponseError):
         client.begin_create_client_result_failure(
             id="client-result-failure",
-            resource=Job(status="Running"),
+            resource=models.Job(status="Running"),
             polling_interval=0,
         ).result()
