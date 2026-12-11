@@ -554,7 +554,7 @@ func hasLiteralValue[T comparable](rawMsg map[string]json.RawMessage, field stri
 }
 ```
 
-# Discriminated subtypes from different hierarchies with the same discriminator value also probe their shape
+# Discriminated subtypes that share a discriminator value with another variant also probe their shape
 
 ## TypeSpec
 
@@ -596,8 +596,19 @@ union Content {
   ImageA,
 }
 
+model PlainImage {
+  kind: "image";
+  caption: string;
+}
+
+union ImageOrPlain {
+  ImageA,
+  PlainImage,
+}
+
 model Message {
   content: Content;
+  image?: ImageOrPlain;
 }
 
 @route("/message")
@@ -661,6 +672,47 @@ func (c *Content) UnmarshalJSON(data []byte) (err error) {
 		err = json.Unmarshal(data, &c.TextA)
 	} else if hasLiteralValue[string](rawMsg, "kind", "text") && hasRequiredFields(rawMsg, "b", "kind") {
 		err = json.Unmarshal(data, &c.TextB)
+	} else {
+		err = errors.New("could not determine variant")
+	}
+	return
+}
+
+func (i ImageOrPlain) MarshalJSON() ([]byte, error) {
+	var val any
+	set := 0
+	if i.ImageA != nil {
+		val = i.ImageA
+		set++
+	}
+	if i.PlainImage != nil {
+		val = i.PlainImage
+		set++
+	}
+	switch set {
+	case 0:
+		return nil, fmt.Errorf("%T has no value", i)
+	case 1:
+		return json.Marshal(val)
+	default:
+		return nil, fmt.Errorf("set only one field in %T", i)
+	}
+}
+
+func (i *ImageOrPlain) UnmarshalJSON(data []byte) (err error) {
+	defer func() {
+		if err != nil {
+			err = fmt.Errorf("unmarshalling type %T: %s", i, err.Error())
+		}
+	}()
+	var rawMsg map[string]json.RawMessage
+	if err = json.Unmarshal(data, &rawMsg); err != nil {
+		return
+	}
+	if hasLiteralValue[string](rawMsg, "kind", "image") && hasRequiredFields(rawMsg, "kind", "url") {
+		err = json.Unmarshal(data, &i.ImageA)
+	} else if hasLiteralValue[string](rawMsg, "kind", "image") && hasRequiredFields(rawMsg, "caption", "kind") {
+		err = json.Unmarshal(data, &i.PlainImage)
 	} else {
 		err = errors.New("could not determine variant")
 	}

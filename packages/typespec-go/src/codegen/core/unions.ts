@@ -411,8 +411,12 @@ function getLiteralFields(model: go.Model | go.PolymorphicModel): Array<go.Model
     const type = go.unwrapPtr(field.type);
     return (
       field.annotations.required &&
-      // discriminators are matched separately via the model's discriminator value
-      !field.annotations.isDiscriminator &&
+      // the subtype's discriminator is matched separately via the model's discriminator value.
+      // discriminators inherited from an enclosing hierarchy are retained as literal checks.
+      !(
+        model.kind === "polymorphicModel" &&
+        field.serializedName === model.interface.discriminatorField
+      ) &&
       type.kind === "literal" &&
       (type.type.kind === "string" || type.type.kind === "scalar")
     );
@@ -483,9 +487,9 @@ function getDiscriminatorValue(model: go.PolymorphicModel): go.Literal {
 }
 
 /**
- * determines if no other variant shares the subtype's discriminator field and value.
- * discriminator values are only unique within a hierarchy, so subtypes from
- * different hierarchies can have the same discriminator field and value.
+ * determines if no other variant can share the subtype's discriminator field and value.
+ * discriminator values are only unique within a hierarchy, so subtypes from different
+ * hierarchies, or models with a literal or untyped field of the same name, can collide.
  *
  * @param model the subtype to inspect
  * @param fields the object variants within the union
@@ -497,22 +501,40 @@ function isUniquelyDiscriminated(
   fields: Array<go.UnionField>,
   getType: (field: go.UnionField) => go.WireType,
 ): boolean {
-  // compare the wire values as constants from different enums can share a value
-  const getKey = (subtype: go.PolymorphicModel): string => {
-    const literal = getDiscriminatorValue(subtype).literal;
-    const value =
-      (<go.ConstantValue>literal)?.kind === "constantValue"
-        ? (<go.ConstantValue>literal).value
-        : literal;
-    return JSON.stringify([subtype.interface.discriminatorField, value]);
-  };
-  const key = getKey(model);
-  return (
-    fields.filter((field) => {
-      const other = getObjectModel(getType(field));
-      return other?.kind === "polymorphicModel" && getKey(other) === key;
-    }).length === 1
-  );
+  const discriminatorField = model.interface.discriminatorField;
+  const value = getLiteralWireValue(getDiscriminatorValue(model));
+  return !fields.some((field) => {
+    const other = getObjectModel(getType(field));
+    if (!other || other === model) {
+      return false;
+    }
+    if (
+      other.kind === "polymorphicModel" &&
+      other.interface.discriminatorField === discriminatorField
+    ) {
+      return getLiteralWireValue(getDiscriminatorValue(other)) === value;
+    }
+    const otherField = other.fields.find((f) => f.serializedName === discriminatorField);
+    if (!otherField) {
+      return false;
+    }
+    // only a field with a different literal value can't carry the discriminator value
+    const otherType = go.unwrapPtr(otherField.type);
+    return otherType.kind !== "literal" || getLiteralWireValue(otherType) === value;
+  });
+}
+
+/**
+ * returns the value of a literal as it appears on the wire.
+ * constants from different enums can share a value, so their names aren't compared.
+ *
+ * @param literal the literal to inspect
+ * @returns the wire value
+ */
+function getLiteralWireValue(literal: go.Literal): unknown {
+  return (<go.ConstantValue>literal.literal)?.kind === "constantValue"
+    ? (<go.ConstantValue>literal.literal).value
+    : literal.literal;
 }
 
 /**
