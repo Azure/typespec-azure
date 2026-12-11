@@ -937,11 +937,15 @@ export class TypeAdapter {
 
     let discriminatorField: string | undefined;
     switch (src.kind) {
-      case "model":
-        discriminatorField = src.properties.find(
+      case "model": {
+        const discriminatorProp = src.properties.find(
           (prop) => prop.kind === "property" && prop.discriminator,
-        )?.serializationOptions.json?.name;
+        );
+        // types used only in SSE payloads (e.g. @@usage without JSON) have no JSON options
+        discriminatorField =
+          discriminatorProp?.serializationOptions.json?.name ?? discriminatorProp?.serializedName;
         break;
+      }
       case "union": {
         if (!src.discriminatedOptions) {
           throw new AdapterError(
@@ -1267,16 +1271,7 @@ export class TypeAdapter {
       }
     }
 
-    let serializedName: string;
-    if (prop.serializationOptions.json) {
-      serializedName = prop.serializationOptions.json.name;
-    } else if (prop.serializationOptions.xml) {
-      serializedName = prop.serializationOptions.xml.name;
-    } else {
-      // there are some edge cases where serializationOptions is empty so we fall back to serializedName.
-      // e.g. /typespec-go/test/tsp/HardwareSecurityModules.Management/CloudHsmCluster.tsp#L99-L105
-      serializedName = prop.serializedName;
-    }
+    const serializedName = helpers.getSerializedName(prop);
 
     const fieldName = helpers.getEffectiveName({
       name: prop.name,
@@ -1660,6 +1655,13 @@ export class TypeAdapter {
           `external type ${type.importPath}.${type.name} is not supported as a union variant`,
           variant.__raw?.node,
         );
+      } else if (type.kind === "polymorphicModel" && type.interface.rootType === type) {
+        // a discriminated base held by value would drop the fields of its subtypes
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `discriminated base type ${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
       } else if (!go.isUnionVariantType(type)) {
         throw new AdapterError(
           "UnsupportedTsp",
@@ -2035,6 +2037,7 @@ function recursiveVariantFieldName(type: go.WireType): string {
   switch (type.kind) {
     case "constant":
     case "model":
+    case "polymorphicModel":
       return type.name;
     case "encodedBytes":
       return "Bytes";

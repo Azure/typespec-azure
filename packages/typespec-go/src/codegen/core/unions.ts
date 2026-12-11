@@ -261,7 +261,7 @@ function generateUnmarshalJson(
     content: text,
     emitFloat: mixedTypes ? mixedTypes.emitFloat : false,
     emitProbe: mixedTypes ? true : false,
-    emitRequired: mixedTypes ? mixedTypes.emitRequired : true,
+    emitRequired: mixedTypes ? mixedTypes.emitRequired : hasProbeFields(goUnion.fields),
     emitLiteral: mixedTypes ? mixedTypes.emitLiteral : hasLiteralFields(goUnion.fields),
   };
 }
@@ -332,26 +332,39 @@ function generateObjectMatch(
     const type = getType(field);
     if (type.kind === "map") {
       break;
-    } else if (!go.isPtr(type, "model")) {
+    }
+    const model = getObjectModel(type);
+    if (!model) {
       // we already validated this earlier. however it lets
       // the compiler treat field.type as a model type.
       throw new CodegenError("InternalError", `unexpected union type ${type.kind}`);
     }
 
-    const conditions = getLiteralFields(type.ptrType).map((modelField) => {
+    const conditions = getLiteralFields(model).map((modelField) => {
       const literal = go.unwrapPtr(modelField.type);
       if (literal.kind !== "literal") {
         throw new CodegenError("InternalError", `expected literal for ${modelField.name}`);
       }
       return `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(modelField.serializedName)}, ${helpers.formatLiteralValue(literal, false)})`;
     });
-    const probeFields = getJsonFieldsForProbe(type.ptrType, requiredOnly);
-    const probeArgs = ["rawMsg", ...probeFields].join(", ");
-    conditions.push(
-      requiredOnly && probeFields.length === 0
-        ? "rawMsg != nil"
-        : `hasRequiredFields(${probeArgs})`,
-    );
+    if (model.kind === "polymorphicModel") {
+      // the discriminator value identifies the subtype so field presence isn't probed
+      const literal = model.discriminatorValue;
+      if (!literal) {
+        throw new CodegenError("InternalError", `missing discriminator value for ${model.name}`);
+      }
+      conditions.unshift(
+        `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(model.interface.discriminatorField)}, ${helpers.formatLiteralValue(literal, false)})`,
+      );
+    } else {
+      const probeFields = getJsonFieldsForProbe(model, requiredOnly);
+      const probeArgs = ["rawMsg", ...probeFields].join(", ");
+      conditions.push(
+        requiredOnly && probeFields.length === 0
+          ? "rawMsg != nil"
+          : `hasRequiredFields(${probeArgs})`,
+      );
+    }
     const condition = conditions.join(" && ");
     const body = (indent: helpers.Indentation) => onMatch(field, indent);
     if (i === 0) {
@@ -379,16 +392,28 @@ function generateObjectMatch(
 }
 
 /**
+ * returns the model for a JSON object variant
+ *
+ * @param type the variant's wire payload type
+ * @returns the model or undefined if the type isn't pointer-to-model
+ */
+function getObjectModel(type: go.WireType): go.Model | go.PolymorphicModel | undefined {
+  return go.isPtr(type, "model", "polymorphicModel") ? type.ptrType : undefined;
+}
+
+/**
  * returns the required string and scalar literal fields used to identify a model
  *
  * @param model the model to inspect
  * @returns the fields with literal constraints that can be probed in JSON
  */
-function getLiteralFields(model: go.Model): Array<go.ModelField> {
+function getLiteralFields(model: go.Model | go.PolymorphicModel): Array<go.ModelField> {
   return model.fields.filter((field) => {
     const type = go.unwrapPtr(field.type);
     return (
       field.annotations.required &&
+      // discriminators are matched separately via the model's discriminator value
+      !field.annotations.isDiscriminator &&
       type.kind === "literal" &&
       (type.type.kind === "string" || type.type.kind === "scalar")
     );
@@ -396,20 +421,47 @@ function getLiteralFields(model: go.Model): Array<go.ModelField> {
 }
 
 /**
+ * returns the number of literal values used to match a model, including any discriminator value
+ *
+ * @param model the model to inspect
+ * @returns the count of literal values probed in JSON
+ */
+function getMatchLiteralCount(model: go.Model | go.PolymorphicModel): number {
+  return getLiteralFields(model).length + (model.kind === "polymorphicModel" ? 1 : 0);
+}
+
+/**
  * determines if any variant's payload is a model with probeable literal fields
  *
  * @param fields the variants to inspect
  * @param getType returns each variant's wire payload type, defaulting to its field type
- * @returns true if any payload model has required string or scalar literal fields
+ * @returns true if any payload model is a discriminated subtype or has required string or scalar literal fields
  */
 function hasLiteralFields(
   fields: Array<go.UnionField>,
   getType: (field: go.UnionField) => go.WireType = (field) => field.type,
 ): boolean {
   return fields.some((field) => {
-    const type = getType(field);
-    return go.isPtr(type, "model") && getLiteralFields(type.ptrType).length > 0;
+    const model = getObjectModel(getType(field));
+    return (
+      model !== undefined &&
+      (model.kind === "polymorphicModel" || getLiteralFields(model).length > 0)
+    );
   });
+}
+
+/**
+ * determines if matching the variants requires probing for field presence
+ *
+ * @param fields the object variants to inspect
+ * @param getType returns each variant's wire payload type, defaulting to its field type
+ * @returns true if any payload model isn't a discriminated subtype
+ */
+function hasProbeFields(
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType = (field) => field.type,
+): boolean {
+  return fields.some((field) => getObjectModel(getType(field))?.kind === "model");
 }
 
 /**
@@ -529,7 +581,7 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
   return {
     cases: mixedTypes,
     emitFloat: mixedNumbers.length > 1,
-    emitRequired: groupedObjects.length > 1,
+    emitRequired: groupedObjects.length > 1 && hasProbeFields(groupedObjects),
     emitLiteral: groupedObjects.length > 1 && hasLiteralFields(groupedObjects),
   };
 }
@@ -579,29 +631,31 @@ function groupJsonObjects(
   const objectFields = new Array<go.UnionField>();
   for (const field of fields) {
     const type = getType(field);
-    if (type.kind === "map" || go.isPtr(type, "model")) {
+    if (type.kind === "map" || getObjectModel(type)) {
       objectFields.push(field);
     }
   }
 
-  // Literal constraints are stronger evidence than field presence.
+  // Discriminator values and literal constraints are stronger evidence than field presence.
   // Probe field count breaks ties; maps remain the fallback.
   objectFields.sort((a, b) => {
     const aType = getType(a);
     const bType = getType(b);
-    if (go.isPtr(aType, "model") && go.isPtr(bType, "model")) {
+    const aModel = getObjectModel(aType);
+    const bModel = getObjectModel(bType);
+    if (aModel && bModel) {
       return (
-        getLiteralFields(bType.ptrType).length - getLiteralFields(aType.ptrType).length ||
+        getMatchLiteralCount(bModel) - getMatchLiteralCount(aModel) ||
         (requiredOnly
-          ? bType.ptrType.fields.filter((field) => field.annotations.required).length -
-            aType.ptrType.fields.filter((field) => field.annotations.required).length
-          : bType.ptrType.fields.length - aType.ptrType.fields.length)
+          ? bModel.fields.filter((field) => field.annotations.required).length -
+            aModel.fields.filter((field) => field.annotations.required).length
+          : bModel.fields.length - aModel.fields.length)
       );
     } else if (aType.kind === "map" && bType.kind === "map") {
       return 0;
     } else if (aType.kind === "map") {
       return 1;
-    } else if (go.isPtr(aType, "model")) {
+    } else if (aModel) {
       return -1;
     }
     throw new CodegenError("InternalError", `unexpected union types ${a.type.kind} ${b.type.kind}`);
@@ -686,6 +740,7 @@ function getJsonProbeKindForType(variantType: go.UnionVariantType): string {
       }
     case "map":
     case "model":
+    case "polymorphicModel":
       return "jsonObject";
     case "scalar":
       return getScalarProbe(unwrapped.type);
@@ -806,7 +861,8 @@ function generateSerdeSseType(
 
     const events = groupSseEvents(goUnion);
     result.content += generateSseDecoder(goUnion, events, imports, indent);
-    result.emitRequired ||= events.message.length > 1;
+    result.emitRequired ||=
+      events.message.length > 1 && hasProbeFields(events.message, getSsePayloadType);
     result.emitLiteral ||=
       events.message.length > 1 && hasLiteralFields(events.message, getSsePayloadType);
   }

@@ -311,7 +311,11 @@ export function aggregateProperties(
       if (tcgc.isHttpMetadata(sdkContext, parentProp)) {
         continue;
       }
-      const exists = allProps.find((p) => p.name === parentProp.name);
+      // a property can be overridden with a different client name (e.g. @@clientName on the
+      // subtype's discriminator), so also match on the name used on the wire.
+      const exists = allProps.find(
+        (p) => p.name === parentProp.name || getSerializedName(p) === getSerializedName(parentProp),
+      );
       if (exists) {
         // don't add the duplicate. the TS compiler has better enforcement than OpenAPI
         // to ensure that duplicate fields with different types aren't added.
@@ -326,4 +330,21 @@ export function aggregateProperties(
     parent = parent.baseModel;
   }
   return { props: allProps, addlProps: addlProps };
+}
+
+/**
+ * returns the name of the property as it appears on the wire
+ *
+ * @param prop the property to inspect
+ * @returns the serialized name
+ */
+export function getSerializedName(prop: tcgc.SdkModelPropertyType): string {
+  if (prop.serializationOptions.json) {
+    return prop.serializationOptions.json.name;
+  } else if (prop.serializationOptions.xml) {
+    return prop.serializationOptions.xml.name;
+  }
+  // there are some edge cases where serializationOptions is empty so we fall back to serializedName.
+  // e.g. /typespec-go/test/tsp/HardwareSecurityModules.Management/CloudHsmCluster.tsp#L99-L105
+  return prop.serializedName;
 }

@@ -192,6 +192,47 @@ describe("Recursive type adaptation", () => {
     },
   );
 
+  it("adapts subtypes whose discriminator has a different client name", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      union FieldKind { string, text: "text" }
+      @discriminator("type") model Field { type: FieldKind; }
+      model TextField extends Field { @clientName("fieldType") type: FieldKind.text; }
+      @route("/field") @get op getField(): Field;
+    `);
+    const models = files.get("zz_models.go")!;
+    expect(models).toMatch(/type TextField struct \{\s+\/\/ REQUIRED\s+FieldType \*FieldKind\s+\}/);
+    expect(models).toContain("Type: t.FieldType,");
+    expect(files.get("zz_models_serde.go")).toContain('objectMap["type"] = FieldKindText');
+  });
+
+  it("rejects a discriminated base type as a union variant", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @discriminator("kind")
+        model Fish { kind: string; }
+        model Shark extends Fish { kind: "shark"; }
+        model Tank { resident: Fish | string; }
+        @route("/tank") @get op getTank(): Tank;
+      `),
+    ).rejects.toThrow("discriminated base type Fish is not supported as a union variant");
+  });
+
+  it("adapts a discriminated hierarchy without JSON usage", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      @discriminator("kind")
+      model Fish { kind: string; }
+      model Shark extends Fish { kind: "shark"; }
+      @@usage(Fish, Usage.output);
+      @@access(Fish, Access.public);
+      @route("/ping") @get op ping(): void;
+    `);
+    expect(files.get("zz_interfaces.go")).toContain("type FishClassification interface");
+    expect(files.get("zz_models.go")).toContain("func (s *Shark) GetFish() *Fish");
+  });
+
   it("rejects service configurations with mismatched OAuth2 scope suffixes", async () => {
     await expect(
       emitGoFor(`

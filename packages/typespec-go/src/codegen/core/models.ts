@@ -590,7 +590,14 @@ function generateDiscriminatorMarkerMethod(
     method += `\n${indent.get()}return &${type.rootType.name}{\n`;
     indent.push();
     for (const field of type.rootType.fields) {
-      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${field.name},\n`;
+      // the child's field can have a different name when it overrides the root's
+      // property with a different client name (e.g. a renamed discriminator).
+      const childField =
+        modelDef.Model.fields.find((f) => f.name === field.name) ??
+        modelDef.Model.fields.find(
+          (f) => field.serializedName !== "" && f.serializedName === field.serializedName,
+        );
+      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${childField?.name ?? field.name},\n`;
     }
     method += `${indent.pop().get()}}\n}\n\n`;
   }

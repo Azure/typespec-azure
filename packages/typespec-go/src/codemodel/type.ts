@@ -523,7 +523,7 @@ export enum UnionStructFlags {
 export type UnionVariantType = Map | Slice | Ptr<UnionVariantPtrType>;
 
 /** the pointer-capable wire types that can be a union variant */
-export type UnionVariantPtrType = Constant | Literal | Model | Scalar | String;
+export type UnionVariantPtrType = Constant | Literal | Model | PolymorphicModel | Scalar | String;
 
 /** the wire types accepted as a union variant, prior to pointer-wrapping */
 export type UnionVariantWireType = Map | Slice | UnionVariantPtrType;
@@ -810,6 +810,7 @@ export function isUnionVariantType(type: Exclude<WireType, Ptr>): type is UnionV
     case "literal":
     case "map":
     case "model":
+    case "polymorphicModel":
     case "scalar":
     case "slice":
     case "string":
