@@ -8,6 +8,16 @@ title: "use-operation-decorator"
 
 Validate that ARM Resource operations use the correct decorator for the HTTP verb.
 
+This rule is disabled by default in the `@azure-tools/typespec-azure-resource-manager/all` ruleset. Enable it explicitly in `tspconfig.yaml`:
+
+```yaml
+linter:
+  extends:
+    - "@azure-tools/typespec-azure-resource-manager/all"
+  enable:
+    "@azure-tools/typespec-azure-resource-manager/use-operation-decorator": true
+```
+
 :::note
 This rule only applies to custom operations. Operations using standard ARM resource templates (e.g. `ArmResourceRead`, `ArmResourceCreateOrReplaceAsync`) automatically satisfy this rule unless the http verb is overridden in the spec with additional http verb decorators.
 :::
