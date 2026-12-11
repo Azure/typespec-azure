@@ -1,13 +1,7 @@
-import {
-  createRule,
-  fileRef,
-  isTemplateDeclarationOrInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 
-export const useScopeForExtensionRoutingRule = createRule({
+export const useScopeForExtensionRoutingRule = createHttpRule({
   name: "use-scope-for-extension-routing",
   docs: fileRef.fromPackageRoot("src/rules/use-scope-for-extension-routing.md"),
   description: "Require scope-based paths when explicitly enabled for RPaaS extension routing.",
@@ -18,21 +12,13 @@ export const useScopeForExtensionRoutingRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         if (countProviderSegments(httpOperation.path) <= 1) {
           return;
         }
 
         context.reportDiagnostic({
-          target: operation,
+          target: httpOperation.operation,
           format: {
             path: httpOperation.path,
           },

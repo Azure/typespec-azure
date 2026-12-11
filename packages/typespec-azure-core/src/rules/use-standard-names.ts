@@ -1,15 +1,8 @@
-import {
-  type Operation,
-  createRule,
-  fileRef,
-  ignoreDiagnostics,
-  isList,
-  isTemplateDeclarationOrInstance,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef, isList } from "@typespec/compiler";
 import { isListOperation } from "@typespec/rest";
+import { createHttpRule } from "./http-rule.js";
 
-export const useStandardNames = createRule({
+export const useStandardNames = createHttpRule({
   name: "use-standard-names",
   docs: fileRef.fromPackageRoot("src/rules/use-standard-names.md"),
   description: "Use recommended names for operations.",
@@ -28,9 +21,8 @@ export const useStandardNames = createRule({
   },
   create(context) {
     return {
-      operation: (op: Operation) => {
-        if (isTemplateDeclarationOrInstance(op)) return;
-        const httpOp = ignoreDiagnostics(getHttpOperation(context.program, op));
+      httpOperation: (httpOp) => {
+        const op = httpOp.operation;
         const verb = httpOp.verb;
         const name = op.name;
         const statusCodes = httpOp.responses.map((x) => x.statusCodes.toString());

@@ -58,6 +58,34 @@ describe("resource name filed should be marked with 'read' visibility and an @pa
         message: `The resource 'name' field should be marked with 'read' visibility and an @path decorator.`,
       });
   });
+
+  it("ignores intermediate template instances when concrete resource defines valid name", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace
+        namespace Microsoft.Foo;
+
+        model ResourceBase {
+          name?: string;
+        }
+
+        @Azure.ResourceManager.Private.genericResourceInternal
+        model ResourceInstance<Props extends {}> extends ResourceBase {
+          properties?: Props;
+        }
+
+        model FooResource is ResourceInstance<{}> {
+          @key("foo")
+          @segment("foo")
+          @visibility(Lifecycle.Read)
+          @path
+          name: string;
+        }
+        `,
+      )
+      .toBeValid();
+  });
 });
 
 describe("resource name must not use invalid char", () => {

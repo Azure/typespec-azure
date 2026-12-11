@@ -1,8 +1,8 @@
-import { createRule, fileRef, listOperationsIn, listServices } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef } from "@typespec/compiler";
 import { markAsLroKey } from "../internal-utils.js";
 
-export const noGetLroRule = createRule({
+export const noGetLroRule = createHttpRule({
   name: "no-get-lro",
   description: "GET SDK operations must not be marked as long-running with Legacy.markAsLro.",
   severity: "warning",
@@ -12,16 +12,10 @@ export const noGetLroRule = createRule({
     default: "GET SDK operations must not be marked as long-running with Legacy.markAsLro.",
   },
   create(context) {
-    const globalNamespace = context.program.getGlobalNamespaceType();
-    const services = listServices(context.program).map((service) => service.type);
-    const serviceOperations = new Set(
-      (services.length > 0 ? services : [globalNamespace]).flatMap((namespace) =>
-        listOperationsIn(namespace, { recursive: namespace !== globalNamespace }),
-      ),
-    );
     return {
-      operation(operation) {
-        if (!serviceOperations.has(operation)) return;
+      httpOperation(httpOperation) {
+        if (httpOperation.verb !== "get") return;
+        const { operation } = httpOperation;
         const marker: Record<string | symbol, unknown> | undefined = context.program
           .stateMap(markAsLroKey)
           .get(operation);
@@ -32,9 +26,7 @@ export const noGetLroRule = createRule({
         ) {
           return;
         }
-        if (getHttpOperation(context.program, operation)[0].verb === "get") {
-          context.reportDiagnostic({ target: operation });
-        }
+        context.reportDiagnostic({ target: operation });
       },
     };
   },

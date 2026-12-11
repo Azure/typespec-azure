@@ -1,5 +1,5 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getKeyName,
   isTemplateDeclarationOrInstance,
@@ -11,7 +11,7 @@ import {
   type Operation,
   type Program,
 } from "@typespec/compiler";
-import { getHttpOperation, isPathParam } from "@typespec/http";
+import { isPathParam } from "@typespec/http";
 import { getActionDetails, getSegment } from "@typespec/rest";
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmOperationKind } from "../operations.js";
@@ -125,7 +125,7 @@ function isValidTrackedScope(path: string): boolean {
   return resourceGroupScopePattern.test(path);
 }
 
-export const useStandardResourcePathRule = createRule({
+export const useStandardResourcePathRule = createHttpRule({
   name: "use-standard-resource-path",
   description: "ARM resource paths must use valid resource, provider, and scope segments.",
   severity: "warning",
@@ -244,8 +244,9 @@ export const useStandardResourcePathRule = createRule({
           }
         }
       },
-      operation(target) {
+      httpOperation(httpOperation) {
         const program = context.program;
+        const target = httpOperation.operation;
         if (
           isTemplateDeclarationOrInstance(target) ||
           isTemplatedInterfaceOperation(target) ||
@@ -260,7 +261,6 @@ export const useStandardResourcePathRule = createRule({
         const serviceNamespace = getArmProviderNamespace(program, namespace);
         if (serviceNamespace === undefined) return;
 
-        const [httpOperation] = getHttpOperation(program, target);
         // Inherited operations retain library source namespaces, so report on their owning interface.
         const diagnosticTarget = isInternalTypeSpec(program, target)
           ? (target.interface ?? target)
