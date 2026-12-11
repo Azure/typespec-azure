@@ -6,9 +6,8 @@
 import pytest
 import pytest_asyncio
 from azure.core.exceptions import HttpResponseError
-
+from specs.azure.clientgenerator.core.lro.result import models
 from specs.azure.clientgenerator.core.lro.result.aio import ResultClient
-from specs.azure.clientgenerator.core.lro.result.models import Job, JobResult
 
 
 @pytest_asyncio.fixture
@@ -18,40 +17,36 @@ async def client():
 
 
 @pytest.mark.asyncio
-async def test_default_lro_result(client):
+async def test_lro_result_create_default(client):
     poller = await client.begin_create_default(
         id="default",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     )
     result = await poller.result()
 
-    assert result == Job(
-        {
-            "id": "default",
-            "status": "Succeeded",
-            "result": {"value": "completed"},
-        }
-    )
+    assert result.id == "default"
+    assert result.status == "Succeeded"
+    assert result.result == models.JobResult(value="completed")
 
 
 @pytest.mark.asyncio
-async def test_client_lro_result(client):
+async def test_lro_result_create_with_client_lro_result(client):
     poller = await client.begin_create_with_client_lro_result(
         id="client-result",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     )
     result = await poller.result()
 
-    assert result == JobResult(value="completed")
+    assert result == models.JobResult(value="completed")
 
 
 @pytest.mark.asyncio
 async def test_default_lro_result_failure(client):
     poller = await client.begin_create_default_failure(
         id="default-failure",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     )
     with pytest.raises(HttpResponseError):
@@ -62,7 +57,7 @@ async def test_default_lro_result_failure(client):
 async def test_client_lro_result_failure(client):
     poller = await client.begin_create_client_result_failure(
         id="client-result-failure",
-        resource=Job(status="Running"),
+        resource=models.Job(status="Running"),
         polling_interval=0,
     )
     with pytest.raises(HttpResponseError):
