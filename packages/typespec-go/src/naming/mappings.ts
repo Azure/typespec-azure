@@ -69,6 +69,57 @@ export const CommonAcronyms = [
   "^xss$",
 ];
 
+/** names of the azcore packages referenced by generated code */
+export const AzcorePackageNames = [
+  "arm",
+  "azcore",
+  "azfake",
+  "cloud",
+  "datetime",
+  "policy",
+  "runtime",
+  "server",
+  "streaming",
+  "to",
+];
+
+/** unexported package-level declarations that generated code can emit */
+export const GeneratedHelperNames = [
+  "ServiceName",
+  "moduleName",
+  "moduleVersion",
+  // query-expansion.ts
+  "encodeQuery",
+  "escapeQueryComponent",
+  "expandQueryArray",
+  "expandQueryMap",
+  "preserveQueryExpansions",
+  "setQueryExpansion",
+  // path-expansion.ts
+  "expandPathArray",
+  "expandPathMap",
+  "expandPathMatrix",
+  // models.ts
+  "populate",
+  "populateAny",
+  "populateAsString",
+  "populateByteArray",
+  "populateMultipartJSON",
+  "populateStringArray",
+  "populateTime",
+  "unpopulate",
+  "unpopulateFromString",
+  "unpopulateStringArray",
+  "unpopulateTime",
+  // xml-additional-props.ts
+  "additionalProperties",
+  // unions.ts
+  "hasLiteralValue",
+  "hasRequiredFields",
+  "jsonNumberIsFloat",
+  "probeJSONKind",
+];
+
 export const ReservedWords = [
   // Reserved keywords -- list retrieved from http://golang.org/ref/spec#Keywords
   "break",
@@ -98,8 +149,10 @@ export const ReservedWords = [
   "var",
 
   // Reserved predeclared identifiers -- list retrieved from http://golang.org/ref/spec#Predeclared_identifiers
+  "any",
   "bool",
   "byte",
+  "comparable",
   "complex64",
   "complex128",
   "error",

@@ -20,6 +20,10 @@ export function buildMetadata(
     result.apiVersions = Object.fromEntries(metadata.apiVersions);
   }
 
+  if (metadata.resourceProviders && metadata.resourceProviders.length > 0) {
+    result.resourceProviders = metadata.resourceProviders;
+  }
+
   result.emitterVersion = packageJson.version;
 
   return result;

@@ -875,7 +875,7 @@ function generateSseDecoder(
 ): string {
   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming");
 
-  const funcName = `decode${goUnion.name}`;
+  const funcName = go.getSseDecoderName(goUnion);
 
   const article = goUnion.name.match(/^[aeiou]/i) ? "an" : "a";
   let summary = `${funcName} maps an SSE event to ${article} ${goUnion.name} value.`;

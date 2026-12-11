@@ -1,3 +1,4 @@
+import { isArmProviderNamespace } from "@azure-tools/typespec-azure-resource-manager";
 import {
   type Enum,
   type Interface,
@@ -222,7 +223,11 @@ function getRootClients(context: TCGCContext): ClientCreationResult {
     // ── Explicit @client path ──
 
     // Build client hierarchy
-    if (explicitClients.some((client) => isArm(client.services))) {
+    if (
+      explicitClients.some((client) =>
+        client.services.some((service) => isArmProviderNamespace(context.program, service)),
+      )
+    ) {
       context.arm = true;
     }
 
@@ -342,7 +347,7 @@ function getRootClients(context: TCGCContext): ClientCreationResult {
       isService(context.program, ns),
     );
     if (serviceNamespaces.length >= 1) {
-      if (serviceNamespaces.some((ns) => isArm(ns))) {
+      if (serviceNamespaces.some((ns) => isArmProviderNamespace(context.program, ns))) {
         context.arm = true;
       }
       clients = [];
@@ -623,13 +628,4 @@ function createSubClient(
   context.__clientToOperationsCache!.set(subClient, []);
 
   return subClient;
-}
-
-function isArm(service: Namespace[] | Namespace): boolean {
-  if (Array.isArray(service)) {
-    return service.some((s) => isArm(s));
-  }
-  return service.decorators.some(
-    (decorator) => decorator.decorator.name === "$armProviderNamespace",
-  );
 }

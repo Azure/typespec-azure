@@ -7,6 +7,7 @@ import * as go from "../../codemodel/index.js";
 import * as naming from "../../naming/naming.js";
 import { CodegenError } from "./errors.js";
 import { ImportManager } from "./imports.js";
+import type { Scope } from "./scope.js";
 
 // variable to be used to determine comment length when calling comment from @azure-tools
 export const commentLength = 120;
@@ -113,6 +114,7 @@ export function canonicalizeHeaderName(name: string): string {
  * @param paramIn where the path parameter check is being emitted
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param ctorParamName the name of the constructor's param when paramIn is ctor (defaults to param.name)
  * @returns the code to check the path parameter for emptiness
  */
 export function emitEmptyPathParamCheck(
@@ -120,9 +122,10 @@ export function emitEmptyPathParamCheck(
   paramIn: "ctor" | "method",
   imports: ImportManager,
   indent: Indentation,
+  ctorParamName = param.name,
 ): string {
   imports.add("errors");
-  let text = `${indent.get()}if ${paramIn === "ctor" ? param.name : getParamName(param)} == "" {\n`;
+  let text = `${indent.get()}if ${paramIn === "ctor" ? ctorParamName : getParamName(param)} == "" {\n`;
   text += `${indent.push().get()}return nil, errors.New("parameter ${param.name} cannot be empty")\n`;
   text += `${indent.pop().get()}}\n`;
   return text;
@@ -243,7 +246,11 @@ export function getConsolidatedCtorParams(
 
 // returns the parameters for the internal request creator method.
 // e.g. "i int, s string"
-export function getCreateRequestParametersSig(method: go.MethodType | go.NextPageMethod): string {
+// nextLink is the name of the injected nextLink param for nextLink pagers.
+export function getCreateRequestParametersSig(
+  method: go.MethodType | go.NextPageMethod,
+  nextLink: string,
+): string {
   // NOTE: keep in sync with getCreateRequestParameters
   const methodParams = getMethodParameters(method);
   const params = new Array<string>();
@@ -267,7 +274,7 @@ export function getCreateRequestParametersSig(method: go.MethodType | go.NextPag
     method.strategy?.kind === "nextLink"
   ) {
     // inject the nextLink param right before the options param
-    params.splice(-1, 0, "nextLink string");
+    params.splice(-1, 0, `${nextLink} string`);
   }
   return params.join(", ");
 }
@@ -363,30 +370,6 @@ export function getMethodParameters(
   return combined;
 }
 
-/**
- * Returns the first candidate not used by a parameter, or the last candidate
- * with a numeric suffix if all candidates collide.
- */
-export function getUniqueVarName(
-  params: ReadonlyArray<{ name: string }>,
-  candidates: readonly [string, ...string[]],
-): string {
-  const names = new Set(params.map((param) => param.name));
-  for (const candidate of candidates) {
-    if (!names.has(candidate)) {
-      return candidate;
-    }
-  }
-  const lastCandidate = candidates[candidates.length - 1];
-  for (let suffix = 0; suffix < 100; ++suffix) {
-    const candidate = `${lastCandidate}${suffix}`;
-    if (!names.has(candidate)) {
-      return candidate;
-    }
-  }
-  throw new CodegenError("InternalError", "failed to create unique variable name");
-}
-
 // returns the fully-qualified parameter name.  this is usually just the name
 // but will include the client or optional param group name prefix as required.
 export function getParamName(param: go.MethodParameter): string {
@@ -416,6 +399,7 @@ export function formatParamValue(
   param: go.MethodParameter,
   imports: ImportManager,
   indent: Indentation,
+  scope: Scope,
 ): string {
   const paramName = getParamName(param);
   switch (param.kind) {
@@ -431,12 +415,14 @@ export function formatParamValue(
 
       const separator = getDelimiterForCollectionFormat(param.collectionFormat);
 
-      const emitConvertOver = function (paramName: string, format: string): string {
-        const encodedVar = `encoded${naming.capitalize(param.name)}`;
+      const emitConvertOver = function (paramName: string, format: (i: string) => string): string {
+        const closureScope = scope.child();
+        const encodedVar = closureScope.declare(`encoded${naming.capitalize(param.name)}`);
+        const i = closureScope.child().declare("i");
         let content = "strings.Join(func() []string {\n";
         content += `${indent.push().get()}${encodedVar} := make([]string, len(${paramName}))\n`;
-        content += `${indent.get()}for i := 0; i < len(${paramName}); i++ {\n`;
-        content += `${indent.push().get()}${encodedVar}[i] = ${format}\n`;
+        content += `${indent.get()}for ${i} := 0; ${i} < len(${paramName}); ${i}++ {\n`;
+        content += `${indent.push().get()}${encodedVar}[${i}] = ${format(i)}\n`;
         content += `${indent.pop().get()}}\n`;
         content += `${indent.get()}return ${encodedVar}\n`;
         content += `${indent.pop().get()}}(), "${separator}")`;
@@ -450,7 +436,8 @@ export function formatParamValue(
           imports.add("strings");
           return emitConvertOver(
             paramName,
-            `base64.${formatBytesEncoding(unwrappedElement.encoding)}Encoding.EncodeToString(${paramName}[i])`,
+            (i) =>
+              `base64.${formatBytesEncoding(unwrappedElement.encoding)}Encoding.EncodeToString(${paramName}[${i}])`,
           );
         case "string":
           imports.add("strings");
@@ -458,11 +445,10 @@ export function formatParamValue(
         case "time": {
           imports.add("strings");
           imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime/datetime");
-          const elemVal = unwrappedElement.utc ? `${paramName}[i].UTC()` : `${paramName}[i]`;
-          return emitConvertOver(
-            paramName,
-            `datetime.${unwrappedElement.format}(${elemVal}).String()`,
-          );
+          return emitConvertOver(paramName, (i) => {
+            const elemVal = unwrappedElement.utc ? `${paramName}[${i}].UTC()` : `${paramName}[${i}]`;
+            return `datetime.${unwrappedElement.format}(${elemVal}).String()`;
+          });
         }
         default:
           imports.add("fmt");
@@ -518,40 +504,48 @@ export function getMediaFormat(
 
 /**
  * Emits the code for parsing scalar types from a string.
- * The parsing error result is placed into a local var named "err".
  *
  * @param scalar the type of scalar to parse
  * @param src the source var that contains the scalar in string format
  * @param dst the destination var that contains the result
+ * @param err the var that contains the parsing error
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
+ * @param scope the scope in which dst is declared, used to declare any intermediate var
  * @returns the scalar parsing code
  */
 export function emitScalarParsing(
   scalar: go.Scalar | go.Constant,
   src: string,
   dst: string,
+  err: string,
   imports: ImportManager,
   indent: Indentation,
+  scope?: Scope,
 ): string {
   imports.add("strconv");
+  const intermediate = (): string => (scope ? scope.declare(`${dst}32`) : `${dst}32`);
   switch (scalar.type) {
     case "bool":
-      return `${indent.get()}${dst}, err := strconv.ParseBool(${src})\n`;
-    case "float32":
+      return `${indent.get()}${dst}, ${err} := strconv.ParseBool(${src})\n`;
+    case "float32": {
+      const parsed = intermediate();
       return (
-        `${indent.get()}${dst}32, err := strconv.ParseFloat(${src}, 32)\n` +
-        `${indent.get()}${dst} := float32(${dst}32)\n`
+        `${indent.get()}${parsed}, ${err} := strconv.ParseFloat(${src}, 32)\n` +
+        `${indent.get()}${dst} := float32(${parsed})\n`
       );
+    }
     case "float64":
-      return `${indent.get()}${dst}, err := strconv.ParseFloat(${src}, 64)\n`;
-    case "int32":
+      return `${indent.get()}${dst}, ${err} := strconv.ParseFloat(${src}, 64)\n`;
+    case "int32": {
+      const parsed = intermediate();
       return (
-        `${indent.get()}${dst}32, err := strconv.ParseInt(${src}, 10, 32)\n` +
-        `${indent.get()}${dst} := int32(${dst}32)\n`
+        `${indent.get()}${parsed}, ${err} := strconv.ParseInt(${src}, 10, 32)\n` +
+        `${indent.get()}${dst} := int32(${parsed})\n`
       );
+    }
     case "int64":
-      return `${indent.get()}${dst}, err := strconv.ParseInt(${src}, 10, 64)\n`;
+      return `${indent.get()}${dst}, ${err} := strconv.ParseInt(${src}, 10, 64)\n`;
     default:
       throw new CodegenError("InternalError", `unhandled scalar type ${scalar.type}`);
   }
@@ -564,6 +558,7 @@ export function emitScalarParsing(
  * @param srcVar the name of the variable that contains the value to parse
  * @param time the modeled time associated with srcVar
  * @param dstVar the name of the variable to contain the parsed value
+ * @param err the var that contains the parsing error
  * @param imports the import manager currently in scope
  * @param indent the indentation helper currently in scope
  * @returns the time parsing code
@@ -572,6 +567,7 @@ export function emitTimeParsing(
   srcVar: string,
   time: go.Time,
   dstVar: string,
+  err: string,
   imports: ImportManager,
   indent: Indentation,
 ): string {
@@ -581,17 +577,17 @@ export function emitTimeParsing(
     case "RFC1123":
     case "RFC3339":
     case "RFC7231":
-      text = `${indent.get()}${dstVar}, err := time.Parse(${time.format === "RFC3339" ? RFC3339Format : RFC1123Format}, ${srcVar})\n`;
+      text = `${indent.get()}${dstVar}, ${err} := time.Parse(${time.format === "RFC3339" ? RFC3339Format : RFC1123Format}, ${srcVar})\n`;
       break;
     case "PlainDate":
-      text = `${indent.get()}${dstVar}, err := time.Parse(${plainDateFormat}, ${srcVar})\n`;
+      text = `${indent.get()}${dstVar}, ${err} := time.Parse(${plainDateFormat}, ${srcVar})\n`;
       break;
     case "PlainTime":
-      text = `${indent.get()}${dstVar}, err := time.Parse(${plainTimeFormat}, ${srcVar})\n`;
+      text = `${indent.get()}${dstVar}, ${err} := time.Parse(${plainTimeFormat}, ${srcVar})\n`;
       break;
     case "Unix":
       imports.add("strconv");
-      text = `${indent.get()}${dstVar}, err := strconv.ParseInt(${srcVar}, 10, 64)\n`;
+      text = `${indent.get()}${dstVar}, ${err} := strconv.ParseInt(${srcVar}, 10, 64)\n`;
       break;
   }
   return text;
@@ -1227,6 +1223,19 @@ export function getSerDeFormat(
   return serDeFormat;
 }
 
+/**
+ * returns the key that identifies a client parameter across clients.
+ * the same client parameter can be a distinct instance per client so it's
+ * keyed by name. credentials are keyed separately as they aren't fields
+ * and must not be conflated with a client parameter of the same name.
+ *
+ * @param param the client parameter
+ * @returns the parameter's key
+ */
+export function getClientParameterKey(param: go.ClientParameter): string {
+  return param.kind === "credentialParam" ? `credential:${param.name}` : `param:${param.name}`;
+}
+
 // return combined client parameters for all the clients
 export function getAllClientParameters(
   pkg: go.PackageContent,
@@ -1239,7 +1248,11 @@ export function getAllClientParameters(
         for (const ctorParam of ctor.parameters) {
           if (go.isAPIVersionParameter(ctorParam)) {
             continue;
-          } else if (allClientParams.find((param) => param.name === ctorParam.name)) {
+          } else if (
+            allClientParams.find(
+              (param) => getClientParameterKey(param) === getClientParameterKey(ctorParam),
+            )
+          ) {
             continue;
           }
           allClientParams.push(ctorParam);
@@ -1271,10 +1284,11 @@ export function getCommonClientParameters(
           if (go.isAPIVersionParameter(ctorParam)) {
             continue;
           }
-          let entry = paramCount.get(ctorParam.name);
+          const key = getClientParameterKey(ctorParam);
+          let entry = paramCount.get(key);
           if (!entry) {
             entry = { uses: 0, param: ctorParam };
-            paramCount.set(ctorParam.name, entry);
+            paramCount.set(key, entry);
           }
 
           ++entry.uses;
