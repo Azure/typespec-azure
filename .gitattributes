@@ -19,3 +19,9 @@ docs/spec.html               merge=binary linguist-generated=true
 *.json                       linguist-language=JSON-with-Comments
 
 .github/workflows/*.lock.yml linguist-generated=true merge=ours
+# Generated code checked in for docs, tests and type definitions. Exclude it from GitHub
+# language statistics and collapse it in diffs.
+packages/typespec-java/docs/samples/specification/*/generated/**   linguist-generated=true
+packages/*/generated-defs/**                                         linguist-generated=true
+packages/typespec-go/test/unittest/scenario-suites/**                linguist-generated=true
+packages/typespec-ts/test/modular-unit/scenario-suites/**            linguist-generated=true
