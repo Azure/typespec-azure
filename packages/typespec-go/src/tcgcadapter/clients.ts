@@ -2050,6 +2050,37 @@ export class ClientAdapter {
           }
           continue; // Skip regular parameter handling
         }
+      } else if (
+        opParam.kind === "body" &&
+        isMultipartBodyType(opParam.type) &&
+        opParam.type.isGeneratedName &&
+        opParam.type.properties.length > 1
+      ) {
+        // an inline multipart body with multiple parts is spread into a param per part
+        for (const part of opParam.type.properties) {
+          const partStyle = this.adaptParameterStyle(part);
+          const partParam = this.adaptMultipartFormParameter(
+            part.name,
+            opParam.type,
+            partStyle,
+            go.isRequiredParameter(partStyle),
+          );
+          partParam.docs.summary = part.summary;
+          partParam.docs.description = part.doc;
+          addParameterToMethod(partParam, opParam);
+          if (!go.isRequiredParameter(partStyle)) {
+            if (!optionalGroup) {
+              throw new AdapterError(
+                "InternalError",
+                `optional parameter ${part.name} has no optional parameter group`,
+                part.__raw?.node,
+              );
+            }
+            partParam.group = optionalGroup;
+            optionalGroup.params.push(partParam);
+          }
+        }
+        continue;
       } else {
         adaptedParam = this.adaptMethodParameter(method, opParam);
         if (method.kind !== "nextPageMethod" && go.isPageableMethod(method)) {
@@ -2642,7 +2673,8 @@ export class ClientAdapter {
 
   /**
    * adapts a multipart form body parameter from its tcgc representation.
-   * for generated wrapper types (isGeneratedName), unwraps to the inner property.
+   * for generated wrapper types (isGeneratedName), unwraps to the inner property
+   * named paramName (or the only property when there's just one).
    * for file parts with a fixed content type (e.g. HttpPart<File<"image/png">>),
    * uses a MultipartContent type with the content type baked in.
    */
@@ -2657,16 +2689,19 @@ export class ClientAdapter {
     let isExactName = false;
     let partName: string | undefined;
     if (paramType.isGeneratedName) {
-      // tcgc wraps inline multipart params in a generated model with a single property.
-      // unwrap to the inner property to get the actual param name and type.
-      if (paramType.properties.length !== 1) {
+      // tcgc wraps inline multipart params in a generated model. when the inline body is
+      // spread into multiple method params, select the part corresponding to this param.
+      const prop =
+        paramType.properties.length === 1
+          ? paramType.properties[0]
+          : paramType.properties.find((p) => p.name === paramName);
+      if (!prop) {
         throw new AdapterError(
           "InternalError",
-          `unexpected number of properties: ${paramType.properties.length}`,
+          `didn't find multipart part for parameter ${paramName}`,
           paramType.__raw?.node,
         );
       }
-      const prop = paramType.properties[0];
       paramName = prop.name;
       isExactName = prop.isExactName;
       multipartOptions = prop.serializationOptions.multipart;

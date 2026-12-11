@@ -1924,12 +1924,12 @@ function parseHeaderPathQueryParams(
         indent.push();
         for (const param of params) {
           let byRef = "&";
+          // optional multipart params are declared as their pointer type thus are already by ref
           if (
             param.type.kind !== "ptr" ||
             (!go.isRequiredParameter(param.style) &&
               param.kind !== "bodyParam" &&
-              !go.isFormBodyParameter(param) &&
-              param.kind !== "multipartFormBodyParam")
+              !go.isFormBodyParameter(param))
           ) {
             byRef = "";
           }

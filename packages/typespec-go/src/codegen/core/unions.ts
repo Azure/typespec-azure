@@ -58,7 +58,8 @@ function generateUnionTypes(
 ): string {
   let text = "";
   for (const goUnion of goUnions) {
-    text += helpers.formatDocCommentWithPrefix(goUnion.name, goUnion.docs);
+    // the adapter has already prefixed the union's docs with its name
+    text += helpers.formatDocComment(goUnion.docs);
     text += `type ${goUnion.name} struct {\n`;
     indent.push();
     for (const field of helpers.getUnionFields(goUnion)) {
@@ -290,6 +291,80 @@ function generateUnmarshalObjects(goUnion: go.UnionStruct, indent: helpers.Inden
     (field, indent) => `${indent.get()}err = json.Unmarshal(data, &${receiver}.${field.name})\n`,
     (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
   );
+  return text;
+}
+
+/**
+ * generates the unmarshalling code for a JSON string when multiple variants are strings.
+ * string literal variants are matched first, followed by the known values of enum variants.
+ * any other value is unmarshalled into the string variant, else the first enum variant.
+ *
+ * @param goUnion the type for which to emit the code
+ * @param fields the variants that are unmarshalled from a JSON string
+ * @param indent the indentation helper currently in scope
+ * @returns the text for unmarshalling JSON strings
+ */
+function generateUnmarshalStrings(
+  goUnion: go.UnionStruct,
+  fields: Array<go.UnionField>,
+  indent: helpers.Indentation,
+): string {
+  const receiver = getReceiverName(goUnion);
+  const unmarshal = (field: go.UnionField) => (indent: helpers.Indentation) =>
+    `${indent.get()}err = json.Unmarshal(data, &${receiver}.${field.name})\n`;
+
+  // a value can only be matched by one case, the first variant to claim it wins
+  const claimed = new Set<string>();
+  const cases = new Array<helpers.caseStatement>();
+  const addCase = (field: go.UnionField, values: Array<unknown>) => {
+    const unclaimed = values.map((value) => String(value)).filter((value) => !claimed.has(value));
+    if (unclaimed.length === 0) {
+      return;
+    }
+    unclaimed.forEach((value) => claimed.add(value));
+    cases.push({
+      expression: unclaimed.map((value) => helpers.formatGoStringLiteral(value)).join(", "),
+      clause: unmarshal(field),
+    });
+  };
+
+  const fallback =
+    fields.find((field) => go.unwrapPtr(field.type).kind === "string") ??
+    fields.find((field) => go.unwrapPtr(field.type).kind === "constant");
+
+  for (const field of fields) {
+    const type = go.unwrapPtr(field.type);
+    if (type.kind === "literal") {
+      let value = getLiteralWireValue(type);
+      if (typeof value === "string" && value.length > 1 && value.startsWith('"')) {
+        // string literals can be stored quoted
+        value = JSON.parse(value);
+      }
+      addCase(field, [value]);
+    }
+  }
+  for (const field of fields) {
+    const type = go.unwrapPtr(field.type);
+    // the fallback receives its known values via the default case
+    if (type.kind === "constant" && field !== fallback) {
+      addCase(
+        field,
+        type.values.map((value) => value.value),
+      );
+    }
+  }
+
+  const jsonStr = "jsonStr";
+  let text = `${indent.get()}var ${jsonStr} string\n`;
+  text += `${indent.get()}${helpers.buildIfBlock(indent, {
+    condition: `err = json.Unmarshal(data, &${jsonStr}); err != nil`,
+    body: (indent) => `${indent.get()}return\n`,
+  })}\n`;
+  text += `${indent.get()}${helpers.buildSwitchCase(indent, jsonStr, cases, {
+    clause: fallback
+      ? unmarshal(fallback)
+      : (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
+  })}`;
   return text;
 }
 
@@ -592,12 +667,16 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
   }
 
   const mixedNumbers = groupMixedJsonNumbers(goUnion);
+  const mixedStrings = goUnion.fields.filter(
+    (field) => getJsonProbeKindForType(field.type) === "jsonString",
+  );
 
   const mixedTypes = new Array<helpers.caseStatement>();
   const receiver = getReceiverName(goUnion);
   for (const field of goUnion.fields) {
     if (
       (mixedNumbers.length > 1 && mixedNumbers.includes(field)) ||
+      (mixedStrings.length > 1 && mixedStrings.includes(field)) ||
       (groupedObjects.length > 1 && groupedObjects.includes(field))
     ) {
       // will process after since they will collapse into a single case statement
@@ -633,6 +712,13 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     });
   }
 
+  if (mixedStrings.length > 1) {
+    mixedTypes.push({
+      expression: "jsonString",
+      clause: (indent) => generateUnmarshalStrings(goUnion, mixedStrings, indent),
+    });
+  }
+
   if (groupedObjects.length > 1) {
     mixedTypes.push({
       expression: "jsonObject",
@@ -640,7 +726,7 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     });
   }
 
-  if (mixedNumbers.length > 1 || groupedObjects.length > 1) {
+  if (mixedNumbers.length > 1 || mixedStrings.length > 1 || groupedObjects.length > 1) {
     mixedTypes.sort((a, b) => helpers.sortAscending(a.expression, b.expression));
   }
 
