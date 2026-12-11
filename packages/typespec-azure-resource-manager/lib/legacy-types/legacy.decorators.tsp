@@ -26,6 +26,42 @@ model CustomResourceOptions {
  */
 extern dec customAzureResource(target: Model, options?: valueof CustomResourceOptions);
 
+/** Options for customizing the behavior of a non-standard resource */
+model NonStandardResourceOptions {
+  /** Should the resource be marked with `x-ms-azure-resource` in OpenAPI. Default false. */
+  isAzureResource?: boolean;
+}
+
+/**
+ * Registers a model as an Azure Resource Manager resource without requiring the model to follow
+ * the standard resource shape. The model's properties, the visibility of its `name` property
+ * and its emitted schema are left unchanged.
+ *
+ * This decorator should only be used to describe existing stable APIs whose resource models
+ * cannot be expressed using the standard resource templates without a breaking change.
+ * New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+ *
+ * If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+ * resource name parameter and resource type segment. Otherwise, this information comes from the
+ * resource operations associated with the model.
+ * @param target The model to register as a resource
+ * @param options Options for customizing the behavior of the resource
+ *
+ * @example
+ * ```typespec
+ * @Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+ * model Widget {
+ *   @key("widgetName")
+ *   @segment("widgets")
+ *   @path
+ *   name: string;
+ *
+ *   properties?: WidgetProperties;
+ * }
+ * ```
+ */
+extern dec nonStandardResource(target: Model, options?: valueof NonStandardResourceOptions);
+
 /**
  * Specify an external reference that should be used when emitting this type.
  * @param jsonRef - External reference(e.g. "../../common.json#/definitions/Foo")

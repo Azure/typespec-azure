@@ -57,6 +57,8 @@ import type {
   FeatureDecorator,
   FeatureOptionsDecorator,
   FeaturesDecorator,
+  NonStandardResourceDecorator,
+  NonStandardResourceOptions,
 } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import { reportDiagnostic } from "./lib.js";
 import {
@@ -77,7 +79,12 @@ import {
   getArmResourceOperationList,
   resolveResourceOperations,
 } from "./operations.js";
-import { getArmResource, listArmResources, registerArmResource } from "./private.decorators.js";
+import {
+  getArmResource,
+  listArmResources,
+  registerArmResource,
+  registerNonStandardResource,
+} from "./private.decorators.js";
 import {
   evaluateResourceNameExpression,
   getResourceNameExpression,
@@ -428,6 +435,14 @@ export const $customAzureResource: CustomAzureResourceDecorator = (
   const optionsValue = options ?? { isAzureResource: false };
   if (isTemplateDeclaration(entity)) return;
   setCustomResource(program, entity, optionsValue);
+};
+
+export const $nonStandardResource: NonStandardResourceDecorator = (
+  context: DecoratorContext,
+  entity: Model,
+  options?: NonStandardResourceOptions,
+) => {
+  registerNonStandardResource(context, entity, options);
 };
 
 function getProperty(

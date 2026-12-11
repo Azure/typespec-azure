@@ -21,6 +21,16 @@ export interface CustomResourceOptions {
 }
 
 /**
+ * Options for customizing the behavior of a non-standard resource
+ */
+export interface NonStandardResourceOptions {
+  /**
+   * Should the resource be marked with `x-ms-azure-resource` in OpenAPI. Default false.
+   */
+  readonly isAzureResource?: boolean;
+}
+
+/**
  * Route options for an operation
  */
 export interface ArmOperationOptions {
@@ -70,6 +80,40 @@ export type CustomAzureResourceDecorator = (
   context: DecoratorContext,
   target: Model,
   options?: CustomResourceOptions,
+) => DecoratorValidatorCallbacks | void;
+
+/**
+ * Registers a model as an Azure Resource Manager resource without requiring the model to follow
+ * the standard resource shape. The model's properties, the visibility of its `name` property
+ * and its emitted schema are left unchanged.
+ *
+ * This decorator should only be used to describe existing stable APIs whose resource models
+ * cannot be expressed using the standard resource templates without a breaking change.
+ * New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+ *
+ * If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+ * resource name parameter and resource type segment. Otherwise, this information comes from the
+ * resource operations associated with the model.
+ *
+ * @param target The model to register as a resource
+ * @param options Options for customizing the behavior of the resource
+ * @example
+ * ```typespec
+ * @Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+ * model Widget {
+ *   @key("widgetName")
+ *   @segment("widgets")
+ *   @path
+ *   name: string;
+ *
+ *   properties?: WidgetProperties;
+ * }
+ * ```
+ */
+export type NonStandardResourceDecorator = (
+  context: DecoratorContext,
+  target: Model,
+  options?: NonStandardResourceOptions,
 ) => DecoratorValidatorCallbacks | void;
 
 /**
@@ -158,6 +202,7 @@ export type FeatureDecorator = (
 
 export type AzureResourceManagerLegacyDecorators = {
   customAzureResource: CustomAzureResourceDecorator;
+  nonStandardResource: NonStandardResourceDecorator;
   externalTypeRef: ExternalTypeRefDecorator;
   armOperationRoute: ArmOperationRouteDecorator;
   armExternalType: ArmExternalTypeDecorator;
