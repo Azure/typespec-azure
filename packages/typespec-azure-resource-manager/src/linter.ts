@@ -52,11 +52,13 @@ import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-mi
 import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
 import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
+import { resourceMissingListRule } from "./rules/resource-missing-list.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
+import { trackedResourceRequiredOperationsRule } from "./rules/tracked-resource-required-operations.js";
 import { unsupportedTypeRule } from "./rules/unsupported-type.js";
 import { useApiVersionRule } from "./rules/use-api-version.js";
 import { useApplicationJsonContentTypeRule } from "./rules/use-application-json-content-type.js";
@@ -68,6 +70,7 @@ import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js"
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardOperationsResponseRule } from "./rules/use-standard-operations-response.js";
 import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
@@ -87,6 +90,7 @@ const rules = [
   lroResponseMismatchRule,
   missingErrorResponseRule,
   useStandardErrorRule,
+  useStandardOperationsResponseRule,
   armResourceActionNoSegmentRule,
   armResourceDuplicatePropertiesRule,
   armResourceEnvelopeProperties,
@@ -145,6 +149,8 @@ const rules = [
   noResourceNameConflictRule,
   noResourceDuplicatesRule,
   requireErrorDecoratorRule,
+  trackedResourceRequiredOperationsRule,
+  resourceMissingListRule,
 ];
 
 export const $linter = defineLinter({
@@ -156,6 +162,8 @@ export const $linter = defineLinter({
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
           rule !== useScopeForExtensionRoutingRule &&
             rule !== useStandardResourcePathRule &&
+            rule !== trackedResourceRequiredOperationsRule &&
+            rule !== resourceMissingListRule &&
             rule !== useOperationDecoratorRule,
         ]),
       ),

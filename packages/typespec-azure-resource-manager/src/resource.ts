@@ -85,6 +85,7 @@ import {
   type ResourceNameExpression,
 } from "./resource-name.js";
 import { ArmStateKeys } from "./state.js";
+import { normalizeArmResourcePath } from "./utils.js";
 
 export type ArmResourceKind =
   "Tracked" | "Proxy" | "Extension" | "Virtual" | "Custom" | "BuiltIn" | "Generic";
@@ -1181,13 +1182,13 @@ function getResourceParent(
     .filter((s) => s.length > 0)
     .slice(0, -2)
     .join("/")}`;
-  const normalizedParentPath = normalizePathForResourceIdentity(parentPath);
+  const normalizedParentPath = normalizeArmResourcePath(parentPath);
   for (const resource of knownResources) {
     if (
       resource.resourceType.types.length + 1 === child.resourceType.types.length &&
       resource.resourceType.provider === child.resourceType.provider &&
       resource.resourceType.types.join("/") === child.resourceType.types.slice(0, -1).join("/") &&
-      normalizePathForResourceIdentity(resource.resourceInstancePath) === normalizedParentPath
+      normalizeArmResourcePath(resource.resourceInstancePath) === normalizedParentPath
     ) {
       return resource;
     }
@@ -1228,7 +1229,7 @@ function getResourceScope(
   if (resource.scope !== undefined) return resource.scope;
   if (resource.parent !== undefined)
     return getResourceScope(knownResources, resource.parent, resourcesToProcess);
-  const partsIndex = resource.resourceInstancePath.lastIndexOf("/providers");
+  const partsIndex = getLastProviderIndex(resource.resourceInstancePath);
   if (partsIndex === 0) return "Tenant";
 
   const segments = resource.resourceInstancePath
@@ -1326,6 +1327,10 @@ function isVariableSegment(segment: string): boolean {
   return segment.startsWith("{") && segment.endsWith("}");
 }
 
+function getLastProviderIndex(path: string): number {
+  return [...path.matchAll(/\/providers(?=\/|$)/gi)].at(-1)?.index ?? -1;
+}
+
 /**
  * Extracts the scope prefix from a resource instance path.
  * The scope prefix is the portion of the path before the last `/providers/` occurrence.
@@ -1334,27 +1339,9 @@ function isVariableSegment(segment: string): boolean {
  *   - `/providers/Microsoft.Foo/bars/{name}` → `` (empty)
  */
 function getScopePrefix(resourceInstancePath: string): string {
-  const lastProviders = resourceInstancePath.lastIndexOf("/providers/");
+  const lastProviders = getLastProviderIndex(resourceInstancePath);
   if (lastProviders <= 0) return "";
   return resourceInstancePath.slice(0, lastProviders);
-}
-
-/**
- * Normalizes a path for scope comparison by lowercasing static segments
- * and replacing variable segments with a placeholder.
- */
-function normalizePathForScopeComparison(path: string): string {
-  return path
-    .split("/")
-    .map((s) => (isVariableSegment(s) ? "{}" : s.toLowerCase()))
-    .join("/");
-}
-
-function normalizePathForResourceIdentity(path: string): string {
-  return path
-    .split("/")
-    .map((s) => (isVariableSegment(s) ? "{}" : s.toLowerCase()))
-    .join("/");
 }
 
 function isResourceIdentityOperation(kind: ArmOperationKind): boolean {
@@ -1385,7 +1372,7 @@ function getResourceInfo(operation: ArmResourceOperation): ResolvedResourceInfo 
 
 export function parseArmResourceInstancePath(path: string): ResourcePathInfo | undefined {
   const segments = path.split("/").filter((s) => s.length > 0);
-  const providerIndex = segments.findLastIndex((s) => s === "providers");
+  const providerIndex = segments.findLastIndex((s) => s.toLowerCase() === "providers");
 
   if (providerIndex === -1) {
     return parseKnownProviderlessResourcePath(path, segments);
@@ -1489,8 +1476,8 @@ function isListOperationMatch(
     );
   }
 
-  const operationPath = normalizePathForResourceIdentity(candidate.armOperation.path);
-  const resourcePath = normalizePathForResourceIdentity(resource.resourceInstancePath);
+  const operationPath = normalizeArmResourcePath(candidate.armOperation.path);
+  const resourcePath = normalizeArmResourcePath(resource.resourceInstancePath);
   const collectionPath = resourcePath.slice(0, resourcePath.lastIndexOf("/"));
   if (operationPath === collectionPath) return true;
 
@@ -1506,8 +1493,8 @@ function isActionOperationMatch(
   operation: ArmResourceOperation,
   resource: ResolvedResourceOperations,
 ): boolean {
-  const operationPath = normalizePathForResourceIdentity(operation.httpOperation.path);
-  const instancePath = normalizePathForResourceIdentity(resource.resourceInstancePath);
+  const operationPath = normalizeArmResourcePath(operation.httpOperation.path);
+  const instancePath = normalizeArmResourcePath(resource.resourceInstancePath);
   return operationPath.startsWith(`${instancePath}/`);
 }
 
@@ -1618,9 +1605,7 @@ export function isResourceOperationMatch(
   if (!source.resourceNameIsExplicit && !target.resourceNameIsExplicit) {
     const sourceScope = getScopePrefix(source.resourceInstancePath);
     const targetScope = getScopePrefix(target.resourceInstancePath);
-    if (
-      normalizePathForScopeComparison(sourceScope) !== normalizePathForScopeComparison(targetScope)
-    )
+    if (normalizeArmResourcePath(sourceScope) !== normalizeArmResourcePath(targetScope))
       return false;
   }
 
@@ -1654,8 +1639,8 @@ function isResourceIdentityMatch(
   }
 
   return (
-    normalizePathForResourceIdentity(source.resourceInstancePath) ===
-    normalizePathForResourceIdentity(target.resourceInstancePath)
+    normalizeArmResourcePath(source.resourceInstancePath) ===
+    normalizeArmResourcePath(target.resourceInstancePath)
   );
 }
 

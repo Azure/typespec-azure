@@ -279,6 +279,26 @@ describe("resource list matching", () => {
     expect(provider.resources?.[0].operations.lists.map((op) => op.name)).toEqual(["list"]);
   });
 
+  it("resolves a mixed-case instance path and its containing scope", async () => {
+    const instancePath =
+      "/Subscriptions/{subscriptionId}/ResourceGroups/{resourceGroupName}/Providers/Microsoft.Test/Widgets/{widgetName}";
+    const listPath =
+      "/subscriptions/{subscription}/resourcegroups/{group}/providers/microsoft.test/widgets";
+    const { program } = await Tester.compile(`
+      @armProviderNamespace namespace Microsoft.Test;
+      model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+      interface Widgets {
+        @route("${instancePath}") @get @armResourceRead(Widget)
+        op read(${pathParameters(instancePath)}): Widget;
+        @route("${listPath}") @get @armResourceList(Widget)
+        op list(${pathParameters(listPath)}): ResourceListResult<Widget>;
+      }
+    `);
+    const resource = resolveArmResources(program).resources?.[0];
+    expect(resource?.scope).toBe("ResourceGroup");
+    expect(resource?.operations.lists.map((op) => op.name)).toEqual(["list"]);
+  });
+
   it("attaches a parent list to every equivalent-path standard and legacy identity", async () => {
     const { program } = await Tester.compile(`
       @armProviderNamespace namespace Microsoft.Test;
