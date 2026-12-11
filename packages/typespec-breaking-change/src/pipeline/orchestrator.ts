@@ -1,3 +1,4 @@
+import type { DiffKind } from "@azure-tools/typespec-azure-core";
 import type { Namespace, Program } from "@typespec/compiler";
 import { computeDiffs } from "../diff/diff-engine.js";
 import { detectAmbiguousSuppressions } from "../suppression/ambiguity.js";
@@ -497,7 +498,7 @@ function deduplicateBySourceType(findings: Finding[]): Finding[] {
 /**
  * Mapping from Request/Response property kind suffixes to their Resource equivalent.
  */
-const REQUEST_RESPONSE_PAIRS: Record<string, string> = {
+const REQUEST_RESPONSE_PAIRS: Partial<Record<string, DiffKind>> = {
   PropertyAdded: "ResourcePropertyAdded",
   PropertyRemoved: "ResourcePropertyRemoved",
   PropertyRenamed: "ResourcePropertyRenamed",
@@ -527,43 +528,40 @@ function mergeRequestResponseToResource(findings: Finding[]): Finding[] {
   const result: Finding[] = [];
   const consumed = new Set<Finding>();
 
-  // Index Response findings by (element + version + suffix + suppressed)
-  const responseIndex = new Map<string, Finding>();
-  for (const f of findings) {
-    if (!f.diff.kind.startsWith("Response")) continue;
-    const suffix = getPropertySuffix(f.diff.kind, "Response");
-    if (!suffix || !REQUEST_RESPONSE_PAIRS[suffix]) continue;
+  const responses = new Map<string, Finding>();
+  const requests: { finding: Finding; key: string; mergedKind: DiffKind }[] = [];
+  for (const finding of findings) {
+    const { kind } = finding.diff;
+    const isRequest = kind.startsWith("Request");
+    if (!isRequest && !kind.startsWith("Response")) continue;
+    const suffix = kind.slice(isRequest ? "Request".length : "Response".length);
+    const mergedKind = REQUEST_RESPONSE_PAIRS[suffix];
+    if (!mergedKind) continue;
 
-    const key = buildMergeKey(f, suffix);
-    if (key) responseIndex.set(key, f);
-  }
-
-  // First pass: find all Request findings that have a Response match
-  for (const f of findings) {
-    if (!f.diff.kind.startsWith("Request")) continue;
-    const suffix = getPropertySuffix(f.diff.kind, "Request");
-    if (!suffix || !REQUEST_RESPONSE_PAIRS[suffix]) continue;
-
-    const key = buildMergeKey(f, suffix);
-    if (key) {
-      const match = responseIndex.get(key);
-      if (match && match.suppressed === f.suppressed) {
-        // Mark both as consumed, emit a Resource finding
-        consumed.add(f);
-        consumed.add(match);
-        const mergedKind = REQUEST_RESPONSE_PAIRS[suffix] as any;
-        const merged: Finding = {
-          ...f,
-          diff: { ...f.diff, kind: mergedKind },
-          severity: "error",
-          rule: "resource-contract-change",
-        };
-        result.push(merged);
-      }
+    const key = buildMergeKey(finding, suffix);
+    if (isRequest) {
+      requests.push({ finding, key, mergedKind });
+    } else {
+      responses.set(key, finding);
     }
   }
 
-  // Second pass: emit all non-consumed findings in original order
+  // A response can occur before or after its request. Wait until indexing is
+  // complete to emit resource findings in request order.
+  for (const { finding, key, mergedKind } of requests) {
+    const response = responses.get(key);
+    if (!response) continue;
+
+    consumed.add(finding);
+    consumed.add(response);
+    result.push({
+      ...finding,
+      diff: { ...finding.diff, kind: mergedKind },
+      severity: "error",
+      rule: "resource-contract-change",
+    });
+  }
+
   for (const f of findings) {
     if (!consumed.has(f)) {
       result.push(f);
@@ -573,12 +571,7 @@ function mergeRequestResponseToResource(findings: Finding[]): Finding[] {
   return result;
 }
 
-function getPropertySuffix(kind: string, prefix: string): string | undefined {
-  if (!kind.startsWith(prefix)) return undefined;
-  return kind.substring(prefix.length);
-}
-
-function buildMergeKey(f: Finding, suffix: string): string | undefined {
+function buildMergeKey(f: Finding, suffix: string): string {
   const versionKey = `${f.versionPair.baseVersion}|${f.versionPair.headVersion}`;
   const suppressedKey = f.suppressed ? "s" : "u";
   const identityKey = getMergeIdentityKey(f);
