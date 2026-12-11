@@ -62,32 +62,32 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "createOrUpdate".',
+          'Resource PUT operation must use operation templates or be decorated with @armResourceCreateOrUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "createOrUpdate".',
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "read" or "list" or "action".',
+          'Resource GET operation must use operation templates or be decorated with @armResourceRead or @armResourceList or @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "read" or "list" or "action".',
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource PATCH operation must be decorated with @armResourceUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "update".',
+          'Resource PATCH operation must use operation templates or be decorated with @armResourceUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "update".',
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource DELETE operation must be decorated with @armResourceDelete or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "delete".',
+          'Resource DELETE operation must use operation templates or be decorated with @armResourceDelete or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "delete".',
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource POST operation must be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "action".',
+          'Resource POST operation must use operation templates or be decorated with @armResourceAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "action".',
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          'Resource HEAD operation must be decorated with @armResourceCheckExistence or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "checkExistence".',
+          'Resource HEAD operation must use operation templates or be decorated with @armResourceCheckExistence or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation. Generic ARM resource operation decorators must use operationType "checkExistence".',
       },
     ]);
 });
@@ -160,25 +160,25 @@ describe("Resource operation verbs", () => {
       .toBeValid();
   });
 
-  it.each([
-    ["providerOperation", "get"],
-    ["providerOperation", "post"],
-    ["armResourceCollectionAction", "get"],
-    ["armResourceCollectionAction", "post"],
-  ])("does not accept provider-only @%s on a resource %s operation", async (decorator, verb) => {
-    await tester
-      .expect(
-        resourceOperationSetup(`
-          @${decorator}
+  it.each(["get", "post"])(
+    "does not accept @providerOperation on a resource %s operation",
+    async (verb) => {
+      await tester
+        .expect(
+          resourceOperationSetup(`
+          @providerOperation
           @${verb}
           action(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource>;
         `),
-      )
-      .toEmitDiagnostics({
-        code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-        message: new RegExp(`Resource ${verb.toUpperCase()} operation must be decorated with`),
-      });
-  });
+        )
+        .toEmitDiagnostics({
+          code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+          message: new RegExp(
+            `Resource ${verb.toUpperCase()} operation must use operation templates or be decorated with`,
+          ),
+        });
+    },
+  );
 
   it.each([
     ["armResourceRead(FooResource)", "head", "HEAD", "@armResourceCheckExistence"],
@@ -195,7 +195,7 @@ describe("Resource operation verbs", () => {
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message: new RegExp(
-          `Resource ${upperVerb} operation must be decorated with ${requiredDecorator}`,
+          `Resource ${upperVerb} operation must use operation templates or be decorated with ${requiredDecorator}`,
         ),
       });
   });
@@ -220,7 +220,7 @@ describe("Resource operation verbs", () => {
         .toEmitDiagnostics({
           code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
           message: new RegExp(
-            `Resource ${upperVerb} operation must be decorated with ${requiredDecorator}`,
+            `Resource ${upperVerb} operation must use operation templates or be decorated with ${requiredDecorator}`,
           ),
         });
     },
@@ -231,7 +231,8 @@ describe("Resource operation verbs", () => {
       .expect(resourceOperationSetup(`@get operation(query: string): string;`))
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-        message: /Resource GET operation must be decorated with @armResourceRead/,
+        message:
+          /Resource GET operation must use operation templates or be decorated with @armResourceRead/,
       });
   });
 });
@@ -472,8 +473,7 @@ describe("Provider operations", () => {
       )
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-        message:
-          "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+        message: "Provider operations must be decorated with @providerOperation.",
       });
   });
 
@@ -484,7 +484,7 @@ describe("Provider operations", () => {
           ``,
           `
         interface Operations {
-          @armResourceCollectionAction
+          @providerOperation
           list is Azure.ResourceManager.Operations.list;
         }
       `,
@@ -556,31 +556,28 @@ describe("Provider operations", () => {
         )
         .toEmitDiagnostics({
           code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-          message:
-            "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+          message: "Provider operations must be decorated with @providerOperation.",
         });
     },
   );
 
-  it.each([
-    ["get", "providerOperation"],
-    ["post", "providerOperation"],
-    ["get", "armResourceCollectionAction"],
-    ["post", "armResourceCollectionAction"],
-  ])("accepts provider %s operations with @%s", async (verb, decorator) => {
-    await tester
-      .expect(
-        providerOperationSetup(`
-        @${decorator}
+  it.each(["get", "post"])(
+    "accepts provider %s operations with @providerOperation",
+    async (verb) => {
+      await tester
+        .expect(
+          providerOperationSetup(`
+        @providerOperation
         @${verb}
         operation(
           ...Azure.ResourceManager.Foundations.DefaultBaseParameters<TenantActionScope>,
           ...Azure.ResourceManager.Foundations.DefaultProviderNamespace
         ): string;
       `),
-      )
-      .toBeValid();
-  });
+        )
+        .toBeValid();
+    },
+  );
 
   it.each(["put", "patch", "delete", "head"])(
     "rejects @providerOperation using %s",
@@ -615,7 +612,8 @@ describe("Provider operations", () => {
       )
       .toEmitDiagnostics({
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-        message: /Resource GET operation must be decorated with @armResourceRead/,
+        message:
+          /Resource GET operation must use operation templates or be decorated with @armResourceRead/,
       });
   });
 
@@ -636,8 +634,7 @@ describe("Provider operations", () => {
         .toEmitDiagnostics([
           {
             code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-            message:
-              "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+            message: "Provider operations must be decorated with @providerOperation.",
           },
           {
             code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",

@@ -16,9 +16,8 @@ export const useOperationDecoratorRule = createRule({
   description: "Validate ARM Resource operations use the correct decorator for the HTTP verb.",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-operation-decorator",
   messages: {
-    default: paramMessage`Resource ${"verb"} operation must be decorated with ${"decorator"}. Generic ARM resource operation decorators must use operationType ${"operationType"}.`,
-    providerDecorator:
-      "Provider operations must be decorated with @providerOperation or @armResourceCollectionAction.",
+    default: paramMessage`Resource ${"verb"} operation must use operation templates or be decorated with ${"decorator"}. Generic ARM resource operation decorators must use operationType ${"operationType"}.`,
+    providerDecorator: "Provider operations must be decorated with @providerOperation.",
     providerVerb: paramMessage`Provider ${"verb"} operation must use GET or POST.`,
     invalidOperationType: paramMessage`Resource ${"verb"} operation decorator ${"decorator"} must use operationType ${"operationType"}.`,
   },

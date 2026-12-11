@@ -147,6 +147,7 @@ Edit `packages/<pkg>/src/rules/<rule-name>.md`:
 
 - Replace all placeholder text
 - Write a clear description of what the rule checks and why
+- Keep rule documentation focused on the spec author's requirements, impact, and remediation. Do not describe the rule's implementation details, internal diagnostic identifiers, or enabled/disabled status in rulesets; rule enablement is managed separately.
 - Provide realistic ❌ Incorrect and ✅ Correct examples using actual TypeSpec patterns
 - Add a required **`## Impact`** section: a bulleted `**Area:**` line (e.g. `API`, `SDK`, `Emitters`) followed by a short paragraph describing what breaks or degrades when the rule is violated
 - Add a required **`## Suppression`** section: state whether suppression is acceptable and why, and point to the correct fix. Suppressions use the `#suppress "<rule-id>" "<justification-string>"` **directive** placed on the line above the target — NOT a `// suppress` comment

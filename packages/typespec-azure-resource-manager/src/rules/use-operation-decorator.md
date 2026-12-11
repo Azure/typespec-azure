@@ -8,18 +8,8 @@ title: "use-operation-decorator"
 
 Validate that ARM Resource operations use the correct decorator for the HTTP verb.
 
-This rule is disabled by default in the `@azure-tools/typespec-azure-resource-manager/all` ruleset. Enable it explicitly in `tspconfig.yaml`:
-
-```yaml
-linter:
-  extends:
-    - "@azure-tools/typespec-azure-resource-manager/all"
-  enable:
-    "@azure-tools/typespec-azure-resource-manager/use-operation-decorator": true
-```
-
 :::note
-This rule only applies to custom operations. Operations using standard ARM resource templates (e.g. `ArmResourceRead`, `ArmResourceCreateOrReplaceAsync`) automatically satisfy this rule unless the http verb is overridden in the spec with additional http verb decorators.
+Use standard ARM resource operation templates (e.g. `ArmResourceRead`, `ArmResourceCreateOrReplaceAsync`) or the matching ARM resource operation decorators. Overriding a template's HTTP verb must still satisfy the requirements for that verb.
 :::
 
 | HTTP Verb | Required decorator(s)                                           |
@@ -31,15 +21,13 @@ This rule only applies to custom operations. Operations using standard ARM resou
 | POST      | `@armResourceAction`                                            |
 | HEAD      | `@armResourceCheckExistence`                                    |
 
-Provider operations must use GET or POST and be decorated with `@providerOperation` or `@armResourceCollectionAction`. The `ArmProviderActionSync` and `ArmProviderActionAsync` templates already apply `@armResourceCollectionAction`. A provider-scoped path alone does not satisfy this rule. Provider operations have separate diagnostics for missing decorators and unsupported HTTP verbs.
-
-For library versions that do not yet expose `@providerOperation`, use `@armResourceCollectionAction` or a standard provider action template.
+Provider operations must use GET or POST and be decorated with `@providerOperation`. A provider-scoped path alone does not satisfy this requirement.
 
 Resource operations must use a resource operation decorator from the table above or a generic ARM resource operation decorator. Provider-only decorators do not satisfy this requirement, including when applied to an operation with resource key parameters.
 
 Private extension, legacy, and built-in resource operation decorators are also accepted when their `operationType` matches the HTTP verb: `createOrUpdate` for PUT, `read`, `list`, or `action` for GET, `update` for PATCH, `delete` for DELETE, `action` for POST, and `checkExistence` for HEAD.
 
-For HEAD, `@extensionResourceOperation`, `@legacyResourceOperation`, `@builtInResourceOperation`, and `@legacyExtensionResourceOperation` must each specify `operationType: "checkExistence"`. This is required even if `@armResourceCheckExistence` is also present. The missing-decorator diagnostic includes the required operation type, and an existing generic decorator with a different operation type produces an `invalidOperationType` diagnostic.
+For HEAD, `@extensionResourceOperation`, `@legacyResourceOperation`, `@builtInResourceOperation`, and `@legacyExtensionResourceOperation` must each specify `operationType: "checkExistence"`. This is required even if `@armResourceCheckExistence` is also present.
 
 ## Impact
 
