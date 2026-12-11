@@ -206,6 +206,33 @@ describe("Recursive type adaptation", () => {
     expect(files.get("zz_models_serde.go")).toContain('objectMap["type"] = FieldKindText');
   });
 
+  it.each([
+    {
+      name: "a renamed override with a different wire name",
+      tsp: `@discriminator("kind") model Base { kind: string; value: string; }
+            model Child extends Base {
+              kind: "child";
+              @clientName("renamedValue") @encodedName("application/json", "value2") value: string;
+            }`,
+      expected: "Value: c.RenamedValue,",
+    },
+    {
+      name: "an unrelated field named like the base property",
+      tsp: `union FieldKind { string, text: "text" }
+            @discriminator("type") model Base { type: FieldKind; }
+            model Child extends Base { @clientName("type") label: string; @clientName("fieldType") type: FieldKind.text; }`,
+      expected: "Type: c.FieldType,",
+    },
+  ])("maps the base model's fields from $name", async ({ tsp, expected }) => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      ${tsp}
+      @route("/base") @get op getBase(): Base;
+    `);
+    const getBase = files.get("zz_models.go")!.match(/func \(c \*Child\) GetBase\(\)[^}]*\}/)![0];
+    expect(getBase).toContain(expected);
+  });
+
   it("retains an inherited XML attribute when a subtype adds an element with the same name", async () => {
     const files = await emitGoFor(`
       @service namespace Test;

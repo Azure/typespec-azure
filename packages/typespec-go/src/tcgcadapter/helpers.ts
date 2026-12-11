@@ -292,16 +292,23 @@ export function isHttpFileType(model: tcgc.SdkModelType): boolean {
 
 // aggregate the properties from the provided type and its parent types.
 // this includes any inherited additional properties.
+// origins maps each property to the base-most property it overrides (or itself).
 export function aggregateProperties(
   sdkContext: tcgc.SdkContext,
   model: tcgc.SdkModelType,
-): { props: Array<tcgc.SdkModelPropertyType>; addlProps?: tcgc.SdkType } {
+): {
+  props: Array<tcgc.SdkModelPropertyType>;
+  addlProps?: tcgc.SdkType;
+  origins: Map<tcgc.SdkModelPropertyType, tcgc.SdkModelPropertyType>;
+} {
   const allProps = new Array<tcgc.SdkModelPropertyType>();
+  const origins = new Map<tcgc.SdkModelPropertyType, tcgc.SdkModelPropertyType>();
   for (const prop of model.properties) {
     if (tcgc.isHttpMetadata(sdkContext, prop)) {
       continue;
     }
     allProps.push(prop);
+    origins.set(prop, prop);
   }
 
   let addlProps = model.additionalProperties;
@@ -312,20 +319,25 @@ export function aggregateProperties(
         continue;
       }
       // a subtype can override a property with a different client name (e.g. @@clientName on
-      // the subtype's discriminator), so also match on the original TypeSpec property name.
-      const exists = allProps.find(
-        (p) =>
-          p.name === parentProp.name ||
-          (p.__raw !== undefined &&
+      // the subtype's discriminator), so match on the declared TypeSpec name first. this is how
+      // the compiler identifies overrides (see getOverriddenProperty in @typespec/compiler).
+      // __raw is used only as an identity key as tcgc doesn't expose the overridden property.
+      // TODO: https://github.com/Azure/typespec-azure/issues/6340
+      const exists =
+        allProps.find(
+          (p) =>
+            p.__raw !== undefined &&
             parentProp.__raw !== undefined &&
-            p.__raw.name === parentProp.__raw.name),
-      );
+            p.__raw.name === parentProp.__raw.name,
+        ) ?? allProps.find((p) => p.name === parentProp.name);
       if (exists) {
         // don't add the duplicate. the TS compiler has better enforcement than OpenAPI
         // to ensure that duplicate fields with different types aren't added.
+        origins.set(exists, parentProp);
         continue;
       }
       allProps.push(parentProp);
+      origins.set(parentProp, parentProp);
     }
     // if we haven't found additional properties yet and the parent has it, use it
     if (!addlProps && parent.additionalProperties) {
@@ -333,5 +345,5 @@ export function aggregateProperties(
     }
     parent = parent.baseModel;
   }
-  return { props: allProps, addlProps: addlProps };
+  return { props: allProps, addlProps: addlProps, origins: origins };
 }

@@ -33,6 +33,8 @@ export class TypeAdapter {
   private unionUsage?: Map<tcgc.SdkUnionType | tcgc.SdkEnumType, UnionUsage>;
 
   private readonly unionInterfaces = new Map<tcgc.SdkUnionType, go.Interface>();
+  // ids shared by model fields adapted from the same base-most property
+  private readonly propertyIds = new Map<tcgc.SdkModelPropertyType, number>();
 
   // maps a Go type name to the tcgc type it was created from
   private readonly typeNameSources = new Map<
@@ -1208,7 +1210,17 @@ export class TypeAdapter {
 
   private getModelFields(model: tcgc.SdkModelType): Array<go.ModelField> {
     const content = helpers.aggregateProperties(this.ctx, model);
-    const fields = content.props.map((prop) => this.getModelField(prop, model));
+    const fields = content.props.map((prop) => {
+      const field = this.getModelField(prop, model);
+      const origin = content.origins.get(prop) ?? prop;
+      let propertyId = this.propertyIds.get(origin);
+      if (propertyId === undefined) {
+        propertyId = this.propertyIds.size;
+        this.propertyIds.set(origin, propertyId);
+      }
+      field.propertyId = propertyId;
+      return field;
+    });
     if (content.addlProps) {
       const annotations = new go.ModelFieldAnnotations(false, false, true, false);
       const addlPropsType = new go.Map(this.getMapValueType(content.addlProps, false, false));

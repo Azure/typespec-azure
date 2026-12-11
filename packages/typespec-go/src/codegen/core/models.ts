@@ -5,6 +5,7 @@
 
 import * as go from "../../codemodel/index.js";
 import * as naming from "../../naming/index.js";
+import { CodegenError } from "./errors.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
 import { Scope } from "./scope.js";
@@ -592,12 +593,16 @@ function generateDiscriminatorMarkerMethod(
     for (const field of type.rootType.fields) {
       // the child's field can have a different name when it overrides the root's
       // property with a different client name (e.g. a renamed discriminator).
-      const childField =
-        modelDef.Model.fields.find((f) => f.name === field.name) ??
-        modelDef.Model.fields.find(
-          (f) => field.serializedName !== "" && f.serializedName === field.serializedName,
+      const childField = modelDef.Model.fields.find((f) =>
+        field.propertyId !== undefined ? f.propertyId === field.propertyId : f.name === field.name,
+      );
+      if (!childField) {
+        throw new CodegenError(
+          "InternalError",
+          `failed to find field for ${type.rootType.name}.${field.name} in type ${modelDef.Model.name}`,
         );
-      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${childField?.name ?? field.name},\n`;
+      }
+      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${childField.name},\n`;
     }
     method += `${indent.pop().get()}}\n}\n\n`;
   }

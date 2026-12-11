@@ -230,6 +230,12 @@ export interface ModelField extends StructField {
 
   /** contains XML-specific serde info */
   xmlKind?: XMLKind;
+
+  /**
+   * identifies the base-most property this field was adapted from.
+   * fields that inherit or override the same property within a model hierarchy share the value.
+   */
+  propertyId?: number;
 }
 
 /** additional settings for a model type */
