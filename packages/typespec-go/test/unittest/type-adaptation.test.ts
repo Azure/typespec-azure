@@ -192,6 +192,131 @@ describe("Recursive type adaptation", () => {
     },
   );
 
+  it("adapts subtypes whose discriminator has a different client name", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      union FieldKind { string, text: "text" }
+      @discriminator("type") model Field { type: FieldKind; }
+      model TextField extends Field { @clientName("fieldType") type: FieldKind.text; }
+      @route("/field") @get op getField(): Field;
+    `);
+    const models = files.get("zz_models.go")!;
+    expect(models).toMatch(/type TextField struct \{\s+\/\/ REQUIRED\s+FieldType \*FieldKind\s+\}/);
+    expect(models).toContain("Type: t.FieldType,");
+    expect(files.get("zz_models_serde.go")).toContain('objectMap["type"] = FieldKindText');
+  });
+
+  it.each([
+    {
+      name: "a renamed override with a different wire name",
+      tsp: `@discriminator("kind") model Base { kind: string; value: string; }
+            model Child extends Base {
+              kind: "child";
+              @clientName("renamedValue") @encodedName("application/json", "value2") value: string;
+            }`,
+      expected: "Value: c.RenamedValue,",
+    },
+    {
+      name: "an unrelated field named like the base property",
+      tsp: `union FieldKind { string, text: "text" }
+            @discriminator("type") model Base { type: FieldKind; }
+            model Child extends Base { @clientName("type") label: string; @clientName("fieldType") type: FieldKind.text; }`,
+      expected: "Type: c.FieldType,",
+    },
+  ])("maps the base model's fields from $name", async ({ tsp, expected }) => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      ${tsp}
+      @route("/base") @get op getBase(): Base;
+    `);
+    const getBase = files.get("zz_models.go")!.match(/func \(c \*Child\) GetBase\(\)[^}]*\}/)![0];
+    expect(getBase).toContain(expected);
+  });
+
+  it("rejects an override that narrows the base property's type", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @discriminator("kind") model Base { kind: string; value: int64; }
+        model Child extends Base { kind: "child"; @clientName("renamedValue") value: int32; }
+        @route("/base") @get op getBase(): Base;
+      `),
+    ).rejects.toThrow(
+      "field Child.RenamedValue of type *int32 overrides Base.Value of type *int64 which is not supported",
+    );
+  });
+
+  it.each([
+    {
+      name: "unknown",
+      tsp: `model Child extends Base { kind: "child"; value?: string; }`,
+      base: "value?: unknown;",
+      expected: "Value: c.Value,",
+    },
+    {
+      name: "a discriminated base",
+      tsp: `@discriminator("kind") model Pet { kind: string; }
+            model Dog extends Pet { kind: "dog"; }
+            model Child extends Base { kind: "child"; pet?: Dog; }`,
+      base: "pet?: Pet;",
+      expected: "Pet: c.Pet,",
+    },
+  ])(
+    "accepts an override that narrows $name to an assignable type",
+    async ({ tsp, base, expected }) => {
+      const files = await emitGoFor(
+        `
+        @service namespace Test;
+        @discriminator("kind") model Base { kind: string; ${base} }
+        ${tsp}
+        @route("/base") @get op getBase(): Base;
+      `,
+        { "rawjson-as-bytes": false },
+      );
+      const getBase = files.get("zz_models.go")!.match(/func \(c \*Child\) GetBase\(\)[^}]*\}/)![0];
+      expect(getBase).toContain(expected);
+    },
+  );
+
+  it("retains an inherited XML attribute when a subtype adds an element with the same name", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      model Base { @Xml.attribute @Xml.name("id") attributeId: string; }
+      model Child extends Base { @Xml.name("id") elementId: string; }
+      @route("/child") @get op getChild(): { @header contentType: "application/xml"; @body body: Child };
+    `);
+    const child = files.get("zz_models.go")!.match(/type Child struct \{[^}]*\}/)![0];
+    expect(child).toContain("AttributeID *string");
+    expect(child).toContain("ElementID *string");
+  });
+
+  it("rejects a discriminated base type as a union variant", async () => {
+    await expect(
+      emitGoFor(`
+        @service namespace Test;
+        @discriminator("kind")
+        model Fish { kind: string; }
+        model Shark extends Fish { kind: "shark"; }
+        model Tank { resident: Fish | string; }
+        @route("/tank") @get op getTank(): Tank;
+      `),
+    ).rejects.toThrow("discriminated base type Fish is not supported as a union variant");
+  });
+
+  it("adapts a discriminated hierarchy without JSON usage", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      @discriminator("kind")
+      model Fish { kind: string; }
+      model Shark extends Fish { kind: "shark"; }
+      @@usage(Fish, Usage.output);
+      @@access(Fish, Access.public);
+      @route("/ping") @get op ping(): void;
+    `);
+    expect(files.get("zz_interfaces.go")).toContain("type FishClassification interface");
+    expect(files.get("zz_models.go")).toContain("func (s *Shark) GetFish() *Fish");
+  });
+
   it("rejects service configurations with mismatched OAuth2 scope suffixes", async () => {
     await expect(
       emitGoFor(`
