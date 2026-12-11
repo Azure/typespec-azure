@@ -491,7 +491,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars", "basses"],
           },
           resourceInstancePath:
-            "/Subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/Providers/{providerName}/{resourceType}/{resourceName}/{childResourceType}/{childResourceName}/providers/Microsoft.Bar/Bars/{barName}/Basses/{name}",
+            "/Subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/Providers/{providerName}/{resourceType}/{resourceName}/{childResourceType}/{childResourceName}/Providers/Microsoft.Bar/Bars/{barName}/Basses/{name}",
         },
         target: {
           resourceType: {
@@ -634,7 +634,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars"],
           },
           resourceInstancePath:
-            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Foo/bars/{barName}",
+            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/Providers/Microsoft.Foo/bars/{barName}",
           resourceName: "Bars",
         },
         target: {
@@ -643,7 +643,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars"],
           },
           resourceInstancePath:
-            "/subscriptions/{subscriptionId}/providers/Microsoft.Foo/bars/{barName}",
+            "/subscriptions/{subscriptionId}/Providers/Microsoft.Foo/bars/{barName}",
           resourceName: "Bars",
         },
       },

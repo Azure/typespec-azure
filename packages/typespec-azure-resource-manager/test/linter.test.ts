@@ -18,6 +18,7 @@ it("keeps opt-in rules outside the general ARM all ruleset", () => {
         "use-scope-for-extension-routing",
         "use-standard-resource-path",
         "tracked-resource-required-operations",
+        "resource-missing-list",
       ].includes(rule.name),
     );
   }
