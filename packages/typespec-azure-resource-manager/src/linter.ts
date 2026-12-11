@@ -163,7 +163,8 @@ export const $linter = defineLinter({
           rule !== useScopeForExtensionRoutingRule &&
             rule !== useStandardResourcePathRule &&
             rule !== trackedResourceRequiredOperationsRule &&
-            rule !== resourceMissingListRule,
+            rule !== resourceMissingListRule &&
+            rule !== useOperationDecoratorRule,
         ]),
       ),
     },
