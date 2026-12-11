@@ -830,6 +830,10 @@ function dispatchForOperationBody(
     content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
     content += `${indent.get()}${reader} := multipart.NewReader(req.Body, ${params}["boundary"])\n`;
     for (const param of multipartBodyParams) {
+      // literal parts have no formal parameter
+      if (go.isLiteralParameter(param.style)) {
+        continue;
+      }
       content += `${indent.get()}var ${scope.declareFor(param, param.name)} ${go.getTypeDeclaration(param.type, pkg)}\n`;
     }
 
@@ -977,6 +981,13 @@ function dispatchForOperationBody(
           caseContent += `${indent.get()}ContentType: ${contentType},\n`;
           caseContent += `${indent.get()}Filename: ${filename},\n`;
           caseContent += `${indent.pop().get()}})\n`;
+        } else if (!destIsByValue) {
+          caseContent += `${indent.get()}${paramVar} = &streaming.MultipartContent{\n`;
+          indent.push();
+          caseContent += `${indent.get()}Body: ${bodyContent},\n`;
+          caseContent += `${indent.get()}ContentType: ${contentType},\n`;
+          caseContent += `${indent.get()}Filename: ${filename},\n`;
+          caseContent += `${indent.pop().get()}}\n`;
         } else {
           caseContent += `${indent.get()}${paramVar}.Body = ${bodyContent}\n`;
           caseContent += `${indent.get()}${paramVar}.ContentType = ${contentType}\n`;
@@ -1014,8 +1025,14 @@ function dispatchForOperationBody(
     };
 
     for (const param of multipartBodyParams) {
+      if (go.isLiteralParameter(param.style)) {
+        // the part's value is fixed so it's accepted but not passed to the fake
+        content += `${indent.get()}case ${helpers.formatGoStringLiteral(param.partName)}:\n`;
+        continue;
+      }
       const paramVar = scope.lookup(param)!;
-      if (isModelType(param.type)) {
+      // a form data model is sent as a part per field, other models are sent as a JSON part
+      if (isModelType(param.type) && param.type.annotations.multipartFormData) {
         for (const field of param.type.fields) {
           content += emitCase(
             field.serializedName,

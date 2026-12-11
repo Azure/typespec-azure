@@ -317,11 +317,17 @@ function generateUnmarshalStrings(
   const claimed = new Set<string>();
   const cases = new Array<helpers.caseStatement>();
   const addCase = (field: go.UnionField, values: Array<unknown>) => {
-    const unclaimed = values.map((value) => String(value)).filter((value) => !claimed.has(value));
+    const unclaimed = new Array<string>();
+    for (const value of values.map((value) => String(value))) {
+      // also skips duplicate values within the same variant (e.g. enum members with the same value)
+      if (!claimed.has(value)) {
+        claimed.add(value);
+        unclaimed.push(value);
+      }
+    }
     if (unclaimed.length === 0) {
       return;
     }
-    unclaimed.forEach((value) => claimed.add(value));
     cases.push({
       expression: unclaimed.map((value) => helpers.formatGoStringLiteral(value)).join(", "),
       clause: unmarshal(field),
@@ -335,12 +341,7 @@ function generateUnmarshalStrings(
   for (const field of fields) {
     const type = go.unwrapPtr(field.type);
     if (type.kind === "literal") {
-      let value = getLiteralWireValue(type);
-      if (typeof value === "string" && value.length > 1 && value.startsWith('"')) {
-        // string literals can be stored quoted
-        value = JSON.parse(value);
-      }
-      addCase(field, [value]);
+      addCase(field, [getLiteralWireValue(type)]);
     }
   }
   for (const field of fields) {

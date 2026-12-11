@@ -2059,16 +2059,25 @@ export class ClientAdapter {
         // an inline multipart body with multiple parts is spread into a param per part
         for (const part of opParam.type.properties) {
           const partStyle = this.adaptParameterStyle(part);
+          if (partStyle === "flag") {
+            throw new AdapterError(
+              "UnsupportedTsp",
+              `optional literal multipart part ${part.name} is not supported`,
+              part.__raw?.node,
+            );
+          }
+          // literal parts have no formal parameter, their fixed value is always sent
+          const isLiteral = go.isLiteralParameter(partStyle);
           const partParam = this.adaptMultipartFormParameter(
             part.name,
             opParam.type,
             partStyle,
-            go.isRequiredParameter(partStyle),
+            go.isRequiredParameter(partStyle) || isLiteral,
           );
           partParam.docs.summary = part.summary;
           partParam.docs.description = part.doc;
           addParameterToMethod(partParam, opParam);
-          if (!go.isRequiredParameter(partStyle)) {
+          if (!go.isRequiredParameter(partStyle) && !isLiteral) {
             if (!optionalGroup) {
               throw new AdapterError(
                 "InternalError",
@@ -2722,6 +2731,9 @@ export class ClientAdapter {
         paramAsSdkType.kind === "array",
         multipartOptions.defaultContentTypes[0],
       );
+      if (!byVal && type.kind === "multipartContent") {
+        type = this.ta.getPtrType(type);
+      }
     } else if (paramAsSdkType.kind === "bytes" && paramAsSdkType.encode === "bytes") {
       type = this.ta.getReadSeekCloser(false);
     } else {

@@ -776,10 +776,32 @@ union ModeOrCustom {
   NamedToolChoice,
 }
 
+enum Level {
+  Low: "low",
+  Minimal: "low",
+  High: "high",
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Testing string variants"
+union LevelOrCustom {
+  string,
+  Level,
+  NamedToolChoice,
+}
+
+#suppress "@azure-tools/typespec-client-generator-core/use-union-hierarchy" "Testing string variants"
+union QuotedOrCustom {
+  string,
+  quoted: "\"q\"",
+  NamedToolChoice,
+}
+
 model Settings {
   approval?: ApprovalSetting;
   toolChoice?: ToolChoice;
   mode?: ModeOrCustom;
+  level?: LevelOrCustom;
+  quoted?: QuotedOrCustom;
 }
 
 @route("/settings")
@@ -803,10 +825,22 @@ type ApprovalSetting struct {
 	String          *string
 }
 
+type LevelOrCustom struct {
+	Level           *Level
+	NamedToolChoice *NamedToolChoice
+	String          *string
+}
+
 type ModeOrCustom struct {
 	LiteralString   *string
 	NamedToolChoice *NamedToolChoice
 	ToolChoiceMode  *ToolChoiceMode
+}
+
+type QuotedOrCustom struct {
+	LiteralString   *string
+	NamedToolChoice *NamedToolChoice
+	String          *string
 }
 
 type ToolChoice struct {
@@ -892,6 +926,61 @@ func (a *ApprovalSetting) UnmarshalJSON(data []byte) (err error) {
 	return
 }
 
+func (l LevelOrCustom) MarshalJSON() ([]byte, error) {
+	var val any
+	set := 0
+	if l.Level != nil {
+		val = l.Level
+		set++
+	}
+	if l.NamedToolChoice != nil {
+		val = l.NamedToolChoice
+		set++
+	}
+	if l.String != nil {
+		val = l.String
+		set++
+	}
+	switch set {
+	case 0:
+		return nil, fmt.Errorf("%T has no value", l)
+	case 1:
+		return json.Marshal(val)
+	default:
+		return nil, fmt.Errorf("set only one field in %T", l)
+	}
+}
+
+func (l *LevelOrCustom) UnmarshalJSON(data []byte) (err error) {
+	defer func() {
+		if err != nil {
+			err = fmt.Errorf("unmarshalling type %T: %s", l, err.Error())
+		}
+	}()
+	switch probeJSONKind(data) {
+	case jsonObject:
+		err = json.Unmarshal(data, &l.NamedToolChoice)
+	case jsonString:
+		var jsonStr string
+		if err = json.Unmarshal(data, &jsonStr); err != nil {
+			return
+		}
+		switch jsonStr {
+		case "high", "low":
+			err = json.Unmarshal(data, &l.Level)
+		default:
+			err = json.Unmarshal(data, &l.String)
+		}
+	case jsonEmpty:
+		err = errors.New("unexpected end of JSON input")
+	case jsonNull:
+		err = nil
+	default:
+		err = errors.New("unexpected JSON token")
+	}
+	return
+}
+
 func (m ModeOrCustom) MarshalJSON() ([]byte, error) {
 	var val any
 	set := 0
@@ -936,6 +1025,61 @@ func (m *ModeOrCustom) UnmarshalJSON(data []byte) (err error) {
 			err = json.Unmarshal(data, &m.LiteralString)
 		default:
 			err = json.Unmarshal(data, &m.ToolChoiceMode)
+		}
+	case jsonEmpty:
+		err = errors.New("unexpected end of JSON input")
+	case jsonNull:
+		err = nil
+	default:
+		err = errors.New("unexpected JSON token")
+	}
+	return
+}
+
+func (q QuotedOrCustom) MarshalJSON() ([]byte, error) {
+	var val any
+	set := 0
+	if q.LiteralString != nil {
+		val = q.LiteralString
+		set++
+	}
+	if q.NamedToolChoice != nil {
+		val = q.NamedToolChoice
+		set++
+	}
+	if q.String != nil {
+		val = q.String
+		set++
+	}
+	switch set {
+	case 0:
+		return nil, fmt.Errorf("%T has no value", q)
+	case 1:
+		return json.Marshal(val)
+	default:
+		return nil, fmt.Errorf("set only one field in %T", q)
+	}
+}
+
+func (q *QuotedOrCustom) UnmarshalJSON(data []byte) (err error) {
+	defer func() {
+		if err != nil {
+			err = fmt.Errorf("unmarshalling type %T: %s", q, err.Error())
+		}
+	}()
+	switch probeJSONKind(data) {
+	case jsonObject:
+		err = json.Unmarshal(data, &q.NamedToolChoice)
+	case jsonString:
+		var jsonStr string
+		if err = json.Unmarshal(data, &jsonStr); err != nil {
+			return
+		}
+		switch jsonStr {
+		case "\"q\"":
+			err = json.Unmarshal(data, &q.LiteralString)
+		default:
+			err = json.Unmarshal(data, &q.String)
 		}
 	case jsonEmpty:
 		err = errors.New("unexpected end of JSON input")

@@ -28,6 +28,23 @@ op uploadFile(
     filename?: HttpPart<string>;
   },
 ): FileInfo;
+
+model ImageMetadata {
+  name: string;
+}
+
+@post
+@route("/images")
+op uploadImage(
+  @header contentType: "multipart/form-data",
+  @multipartBody body: {
+    kind: HttpPart<"image">;
+    caption: HttpPart<string>;
+    image: HttpPart<File<"image/png">>;
+    thumbnail?: HttpPart<File<"image/png">>;
+    metadata: HttpPart<ImageMetadata>;
+  },
+): FileInfo;
 ```
 
 ## Emitter configuration
@@ -47,9 +64,11 @@ package testmodule
 
 import (
 	"context"
+	"encoding/json"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming"
 	"io"
 	"net/http"
 )
@@ -133,6 +152,65 @@ func (client *MultipartInlineClient) uploadFileHandleResponse(resp *http.Respons
 	}
 	return result, nil
 }
+
+// UploadImage -
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - MultipartInlineClientUploadImageOptions contains the optional parameters for the MultipartInlineClient.UploadImage
+//     method.
+func (client *MultipartInlineClient) UploadImage(ctx context.Context, caption string, imageParam streaming.MultipartContent, metadata ImageMetadata, options *MultipartInlineClientUploadImageOptions) (MultipartInlineClientUploadImageResponse, error) {
+	var err error
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MultipartInlineClient.UploadImage")
+	req, err := client.uploadImageCreateRequest(ctx, caption, imageParam, metadata, options)
+	if err != nil {
+		return MultipartInlineClientUploadImageResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return MultipartInlineClientUploadImageResponse{}, err
+	}
+	return client.uploadImageHandleResponse(httpResp, http.StatusOK)
+}
+
+// uploadImageCreateRequest creates the UploadImage request.
+func (client *MultipartInlineClient) uploadImageCreateRequest(ctx context.Context, caption string, imageParam streaming.MultipartContent, metadata ImageMetadata, options *MultipartInlineClientUploadImageOptions) (*policy.Request, error) {
+	urlPath := "/images"
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
+	if err != nil {
+		return nil, err
+	}
+	req.Raw().Header["Accept"] = []string{"application/json"}
+	imageParam.ContentType = "image/png"
+	formData := map[string]any{}
+	formData["kind"] = "image"
+	formData["caption"] = caption
+	formData["image"] = imageParam
+	if options != nil && options.Thumbnail != nil {
+		thumbnail := *options.Thumbnail
+		thumbnail.ContentType = "image/png"
+		formData["thumbnail"] = thumbnail
+	}
+	metadataJSON, err := json.Marshal(metadata)
+	if err != nil {
+		return nil, err
+	}
+	formData["metadata"] = metadataJSON
+	if err := runtime.SetMultipartFormData(req, formData); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
+// uploadImageHandleResponse handles the UploadImage response.
+func (client *MultipartInlineClient) uploadImageHandleResponse(resp *http.Response, successCodes ...int) (MultipartInlineClientUploadImageResponse, error) {
+	result := MultipartInlineClientUploadImageResponse{}
+	if !runtime.HasStatusCode(resp, successCodes...) {
+		return result, runtime.NewResponseError(resp)
+	}
+	if err := runtime.UnmarshalAsJSON(resp, &result.FileInfo); err != nil {
+		return MultipartInlineClientUploadImageResponse{}, err
+	}
+	return result, nil
+}
 ```
 
 ## The generated fake server parses each part
@@ -147,6 +225,7 @@ package fake
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	azfake "github.com/Azure/azure-sdk-for-go/sdk/azcore/fake"
@@ -168,6 +247,10 @@ type MultipartInlineServer struct {
 	// UploadFile is the fake for method MultipartInlineClient.UploadFile
 	// HTTP status codes to indicate success: http.StatusOK
 	UploadFile func(ctx context.Context, file io.ReadSeekCloser, purpose testmodule.FilePurpose, options *testmodule.MultipartInlineClientUploadFileOptions) (resp azfake.Responder[testmodule.MultipartInlineClientUploadFileResponse], errResp azfake.ErrorResponder)
+
+	// UploadImage is the fake for method MultipartInlineClient.UploadImage
+	// HTTP status codes to indicate success: http.StatusOK
+	UploadImage func(ctx context.Context, caption string, imageParam streaming.MultipartContent, metadata testmodule.ImageMetadata, options *testmodule.MultipartInlineClientUploadImageOptions) (resp azfake.Responder[testmodule.MultipartInlineClientUploadImageResponse], errResp azfake.ErrorResponder)
 }
 
 // NewMultipartInlineServerTransport creates a new instance of MultipartInlineServerTransport with the provided implementation.
@@ -206,6 +289,8 @@ func (m *MultipartInlineServerTransport) dispatchToMethodFake(req *http.Request,
 			switch method {
 			case "MultipartInlineClient.UploadFile":
 				res.resp, res.err = m.dispatchUploadFile(req)
+			case "MultipartInlineClient.UploadImage":
+				res.resp, res.err = m.dispatchUploadImage(req)
 			default:
 				res.err = fmt.Errorf("unhandled API %s", method)
 			}
@@ -273,6 +358,87 @@ func (m *MultipartInlineServerTransport) dispatchUploadFile(req *http.Request) (
 		}
 	}
 	respr, errRespr := m.srv.UploadFile(req.Context(), file, purpose, options)
+	if respErr := server.GetError(errRespr, req); respErr != nil {
+		return nil, respErr
+	}
+	respContent := server.GetResponseContent(respr)
+	if !slices.Contains([]int{http.StatusOK}, respContent.HTTPStatus) {
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusOK", respContent.HTTPStatus)}
+	}
+	resp, err := server.MarshalResponseAsJSON(respContent, server.GetResponse(respr).FileInfo, req)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (m *MultipartInlineServerTransport) dispatchUploadImage(req *http.Request) (*http.Response, error) {
+	if m.srv.UploadImage == nil {
+		return nil, &nonRetriableError{errors.New("fake for method UploadImage not implemented")}
+	}
+	_, params, err := mime.ParseMediaType(req.Header.Get("Content-Type"))
+	if err != nil {
+		return nil, err
+	}
+	reader := multipart.NewReader(req.Body, params["boundary"])
+	var caption string
+	var imageParam streaming.MultipartContent
+	var Thumbnail *streaming.MultipartContent
+	var metadata testmodule.ImageMetadata
+	for {
+		var part *multipart.Part
+		part, err = reader.NextPart()
+		if errors.Is(err, io.EOF) {
+			break
+		} else if err != nil {
+			return nil, err
+		}
+		var content []byte
+		switch fn := part.FormName(); fn {
+		case "kind":
+		case "caption":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			caption = string(content)
+		case "image":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			imageParam.Body = streaming.NopCloser(bytes.NewReader(content))
+			imageParam.ContentType = part.Header.Get("Content-Type")
+			imageParam.Filename = part.FileName()
+		case "thumbnail":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			Thumbnail = &streaming.MultipartContent{
+				Body:        streaming.NopCloser(bytes.NewReader(content)),
+				ContentType: part.Header.Get("Content-Type"),
+				Filename:    part.FileName(),
+			}
+		case "metadata":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			if err = json.Unmarshal(content, &metadata); err != nil {
+				return nil, err
+			}
+		default:
+			return nil, fmt.Errorf("unexpected part %s", fn)
+		}
+	}
+	var options *testmodule.MultipartInlineClientUploadImageOptions
+	if !reflect.ValueOf(Thumbnail).IsZero() {
+		options = &testmodule.MultipartInlineClientUploadImageOptions{
+			Thumbnail: Thumbnail,
+		}
+	}
+	respr, errRespr := m.srv.UploadImage(req.Context(), caption, imageParam, metadata, options)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}
