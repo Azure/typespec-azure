@@ -348,15 +348,14 @@ function generateObjectMatch(
       return `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(modelField.serializedName)}, ${helpers.formatLiteralValue(literal, false)})`;
     });
     if (model.kind === "polymorphicModel") {
-      // the discriminator value identifies the subtype so field presence isn't probed
-      const literal = model.discriminatorValue;
-      if (!literal) {
-        throw new CodegenError("InternalError", `missing discriminator value for ${model.name}`);
-      }
+      const literal = getDiscriminatorValue(model);
       conditions.unshift(
         `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(model.interface.discriminatorField)}, ${helpers.formatLiteralValue(literal, false)})`,
       );
-    } else {
+    }
+    // a discriminator value that's unique within the union identifies the subtype
+    // so field presence isn't probed. otherwise fall back to probing the shape.
+    if (model.kind === "model" || !isUniquelyDiscriminated(model, jsonObjects, getType)) {
       const probeFields = getJsonFieldsForProbe(model, requiredOnly);
       const probeArgs = ["rawMsg", ...probeFields].join(", ");
       conditions.push(
@@ -455,13 +454,65 @@ function hasLiteralFields(
  *
  * @param fields the object variants to inspect
  * @param getType returns each variant's wire payload type, defaulting to its field type
- * @returns true if any payload model isn't a discriminated subtype
+ * @returns true if any payload model isn't identified by a unique discriminator value
  */
 function hasProbeFields(
   fields: Array<go.UnionField>,
   getType: (field: go.UnionField) => go.WireType = (field) => field.type,
 ): boolean {
-  return fields.some((field) => getObjectModel(getType(field))?.kind === "model");
+  return fields.some((field) => {
+    const model = getObjectModel(getType(field));
+    return (
+      model?.kind === "model" ||
+      (model?.kind === "polymorphicModel" && !isUniquelyDiscriminated(model, fields, getType))
+    );
+  });
+}
+
+/**
+ * returns the discriminator value of a discriminated subtype
+ *
+ * @param model the subtype to inspect
+ * @returns the discriminator value
+ */
+function getDiscriminatorValue(model: go.PolymorphicModel): go.Literal {
+  if (!model.discriminatorValue) {
+    throw new CodegenError("InternalError", `missing discriminator value for ${model.name}`);
+  }
+  return model.discriminatorValue;
+}
+
+/**
+ * determines if no other variant shares the subtype's discriminator field and value.
+ * discriminator values are only unique within a hierarchy, so subtypes from
+ * different hierarchies can have the same discriminator field and value.
+ *
+ * @param model the subtype to inspect
+ * @param fields the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @returns true if the discriminator identifies the subtype
+ */
+function isUniquelyDiscriminated(
+  model: go.PolymorphicModel,
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): boolean {
+  // compare the wire values as constants from different enums can share a value
+  const getKey = (subtype: go.PolymorphicModel): string => {
+    const literal = getDiscriminatorValue(subtype).literal;
+    const value =
+      (<go.ConstantValue>literal)?.kind === "constantValue"
+        ? (<go.ConstantValue>literal).value
+        : literal;
+    return JSON.stringify([subtype.interface.discriminatorField, value]);
+  };
+  const key = getKey(model);
+  return (
+    fields.filter((field) => {
+      const other = getObjectModel(getType(field));
+      return other?.kind === "polymorphicModel" && getKey(other) === key;
+    }).length === 1
+  );
 }
 
 /**
@@ -472,7 +523,10 @@ function hasProbeFields(
  * @param requiredOnly omit optional fields for SSE payload matching
  * @returns the list of field names
  */
-function getJsonFieldsForProbe(model: go.Model, requiredOnly: boolean): Array<string> {
+function getJsonFieldsForProbe(
+  model: go.Model | go.PolymorphicModel,
+  requiredOnly: boolean,
+): Array<string> {
   const fields = requiredOnly
     ? model.fields.filter((field) => field.annotations.required)
     : model.fields;

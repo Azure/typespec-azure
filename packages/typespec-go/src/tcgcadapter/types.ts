@@ -1271,7 +1271,16 @@ export class TypeAdapter {
       }
     }
 
-    const serializedName = helpers.getSerializedName(prop);
+    let serializedName: string;
+    if (prop.serializationOptions.json) {
+      serializedName = prop.serializationOptions.json.name;
+    } else if (prop.serializationOptions.xml) {
+      serializedName = prop.serializationOptions.xml.name;
+    } else {
+      // there are some edge cases where serializationOptions is empty so we fall back to serializedName.
+      // e.g. /typespec-go/test/tsp/HardwareSecurityModules.Management/CloudHsmCluster.tsp#L99-L105
+      serializedName = prop.serializedName;
+    }
 
     const fieldName = helpers.getEffectiveName({
       name: prop.name,

@@ -206,6 +206,18 @@ describe("Recursive type adaptation", () => {
     expect(files.get("zz_models_serde.go")).toContain('objectMap["type"] = FieldKindText');
   });
 
+  it("retains an inherited XML attribute when a subtype adds an element with the same name", async () => {
+    const files = await emitGoFor(`
+      @service namespace Test;
+      model Base { @Xml.attribute @Xml.name("id") attributeId: string; }
+      model Child extends Base { @Xml.name("id") elementId: string; }
+      @route("/child") @get op getChild(): { @header contentType: "application/xml"; @body body: Child };
+    `);
+    const child = files.get("zz_models.go")!.match(/type Child struct \{[^}]*\}/)![0];
+    expect(child).toContain("AttributeID *string");
+    expect(child).toContain("ElementID *string");
+  });
+
   it("rejects a discriminated base type as a union variant", async () => {
     await expect(
       emitGoFor(`
