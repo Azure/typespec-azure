@@ -47,7 +47,7 @@ describe("resource name expressions", () => {
         "/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parent}/children/{child}",
         (model) => `Client${model.name}`,
       ),
-    ).toBe("ParentsChildren");
+    ).toBe("ParentChild");
     expect(
       evaluateResourceNameExpression(
         { kind: "legacy-resource", model: employee },
@@ -61,22 +61,61 @@ describe("resource name expressions", () => {
         "/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parent}/providers/Microsoft.Contoso/connections/{connection}",
         (model) => `Client${model.name}`,
       ),
-    ).toBe("ParentsConnections");
+    ).toBe("ParentConnection");
+  });
+
+  it("singularizes single-segment, multi-segment, and extension legacy resource names", () => {
+    expect(
+      getDefaultLegacyResourceName(
+        "Vault",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}",
+      ),
+    ).toBe("Vault");
+    expect(
+      getDefaultLegacyResourceName(
+        "Diagnostic",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ApiManagement/service/{serviceName}/apis/{apiId}/diagnostics/{diagnosticId}",
+      ),
+    ).toBe("ApiDiagnostic");
+    expect(
+      getDefaultLegacyResourceName(
+        "AuthorizationRule",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}",
+      ),
+    ).toBe("NamespaceAuthorizationRule");
+    expect(
+      getDefaultLegacyResourceName(
+        "BlobInventoryPolicy",
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Storage/storageAccounts/{accountName}/inventoryPolicies/{policyName}",
+      ),
+    ).toBe("StorageAccountInventoryPolicy");
+    expect(
+      getDefaultLegacyExtensionResourceName(
+        "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachineScaleSets/{scaleSetName}/virtualMachines/{vmName}/providers/Microsoft.Insights/diagnosticSettings/{settingName}",
+        "DiagnosticSetting",
+      ),
+    ).toBe("VirtualMachineDiagnosticSetting");
+    expect(
+      getDefaultLegacyExtensionResourceName(
+        "/subscriptions/{subscriptionId}/providers/Microsoft.Contoso/parents/{parent}/providers/Microsoft.Contoso/apis/{api}/diagnostics/{diagnostic}",
+        "Diagnostic",
+      ),
+    ).toBe("ParentApiDiagnostic");
   });
 
   it("preserves every legacy extension path fallback", () => {
     expect(
       getDefaultLegacyExtensionResourceName(
         "/providers/Microsoft.Contoso/connections/{connection}",
-        "Connection",
+        "Fallback",
       ),
-    ).toBe("Connections");
+    ).toBe("Connection");
     expect(
       getDefaultLegacyExtensionResourceName(
         "//providers/Microsoft.Contoso/connections/{connection}",
-        "Connection",
+        "Fallback",
       ),
-    ).toBe("Connections");
+    ).toBe("Connection");
     expect(getDefaultLegacyExtensionResourceName("/providers", "Connection")).toBe("Connection");
     expect(
       getDefaultLegacyExtensionResourceName(
@@ -89,10 +128,10 @@ describe("resource name expressions", () => {
     );
     expect(
       getDefaultLegacyResourceName(
-        "Connection",
+        "Fallback",
         "/providers/Microsoft.Contoso/connections/{connection}",
       ),
-    ).toBe("Connections");
+    ).toBe("Connection");
   });
 
   it("collects each contributing model once", () => {
