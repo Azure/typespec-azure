@@ -1,7 +1,8 @@
 import { t } from "@typespec/compiler/testing";
 import { getHttpOperation } from "@typespec/http";
 import { strictEqual } from "assert";
-import { it } from "vitest";
+import { expect, it } from "vitest";
+import { resolveArmResources } from "../src/resource.js";
 import { Tester } from "./tester.js";
 
 it("Generates armResourceAction paths correctly", async () => {
@@ -44,6 +45,110 @@ it("Generates armResourceAction paths correctly", async () => {
     getHttpOperation(program, DefaultToCamelCase)[0].path,
     "/providers/Microsoft.Contoso/widgets/{widgetName}/defaultToCamelCase",
   );
+});
+
+it("overrides metadata for legacy GET actions", async () => {
+  const { getBackup, getCommandAsync, getDiagnostics, program } = await Tester.compile(t.code`
+    @armProviderNamespace
+    namespace Microsoft.Contoso;
+
+    model Parent is ProxyResource<{}> {
+      @key("parentName")
+      @segment("parents")
+      @path
+      name: string;
+    }
+
+    model Cluster is ProxyResource<{}> {
+      @key("clusterName")
+      @segment("clusters")
+      @path
+      name: string;
+    }
+
+    @armResourceOperations
+    interface Parents {
+      read is ArmResourceRead<Parent>;
+    }
+
+    @armResourceOperations
+    interface Clusters {
+      @Azure.ResourceManager.Legacy.resourceOperation(
+        Cluster,
+        #{ operationType: "read", resourceName: "ClusterOverride" }
+      )
+      read is ArmResourceRead<Cluster>;
+
+      @Azure.ResourceManager.Legacy.resourceOperation(Cluster, #{ operationType: "action" })
+      @armResourceRead(Parent)
+      @autoRoute
+      @get
+      ${t.op("getCommandAsync")} is Azure.ResourceManager.Foundations.ArmReadOperation<
+        ResourceInstanceParameters<Cluster> & {
+          @path
+          @segment("commands")
+          commandId: string;
+        },
+        ArmResponse<{}>,
+        ErrorResponse
+      >;
+
+      @Azure.ResourceManager.Legacy.resourceOperation(
+        Cluster,
+        #{ operationType: "action", appendActionSegment: false }
+      )
+      @autoRoute
+      @get
+      ${t.op("getBackup")} is Azure.ResourceManager.Foundations.ArmReadOperation<
+        ResourceInstanceParameters<Cluster> & {
+          @path
+          @segment("backups")
+          backupId: string;
+        },
+        ArmResponse<{}>,
+        ErrorResponse
+      >;
+
+      @Azure.ResourceManager.Legacy.resourceOperation(
+        Cluster,
+        #{ operationType: "action", appendActionSegment: true }
+      )
+      @autoRoute
+      @get
+      ${t.op("getDiagnostics")} is Azure.ResourceManager.Foundations.ArmReadOperation<
+        ResourceInstanceParameters<Cluster>,
+        ArmResponse<{}>,
+        ErrorResponse
+      >;
+    }
+  `);
+
+  expect(getHttpOperation(program, getCommandAsync)[0].path).toBe(
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/clusters/{clusterName}/commands/{commandId}",
+  );
+  expect(getHttpOperation(program, getBackup)[0].path).toBe(
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/clusters/{clusterName}/backups/{backupId}",
+  );
+  expect(getHttpOperation(program, getDiagnostics)[0].path).toBe(
+    "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/clusters/{clusterName}/getDiagnostics",
+  );
+
+  const cluster = resolveArmResources(program).resources.find(
+    (resource) => resource.type.name === "Cluster",
+  );
+  expect(cluster?.resourceName).toBe("ClusterOverride");
+  expect(cluster?.operations.actions.map((operation) => operation.name).sort()).toEqual([
+    "getBackup",
+    "getCommandAsync",
+    "getDiagnostics",
+  ]);
+  expect(cluster?.operations.lifecycle.read?.map((operation) => operation.name)).toEqual(["read"]);
+
+  const parent = resolveArmResources(program).resources.find(
+    (resource) => resource.type.name === "Parent",
+  );
+  expect(parent?.operations.lifecycle.read?.map((operation) => operation.name)).toEqual(["read"]);
+  expect(parent?.operations.actions).toEqual([]);
 });
 
 it("Generates provider paths correctly", async () => {

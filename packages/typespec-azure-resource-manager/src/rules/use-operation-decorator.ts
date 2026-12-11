@@ -82,6 +82,8 @@ const genericArmResourceDecorators = [
   "$legacyExtensionResourceOperation",
 ] as const;
 
+const resourceOperationOverrideDecorator = "$resourceOperation";
+
 type GenericArmResourceDecorator = (typeof genericArmResourceDecorators)[number];
 
 // operationType argument position per decorator signature:
@@ -97,12 +99,34 @@ const operationTypeArgIndexByDecorator: Record<GenericArmResourceDecorator, numb
 };
 
 const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
-  put: ["$armResourceCreateOrUpdate", ...genericArmResourceDecorators],
-  get: ["$armResourceRead", "$armResourceList", ...genericArmResourceDecorators],
-  patch: ["$armResourceUpdate", ...genericArmResourceDecorators],
-  delete: ["$armResourceDelete", ...genericArmResourceDecorators],
-  post: ["$armResourceAction", "$armResourceCollectionAction", ...genericArmResourceDecorators],
-  head: [],
+  put: [
+    "$armResourceCreateOrUpdate",
+    resourceOperationOverrideDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  get: [
+    "$armResourceRead",
+    "$armResourceList",
+    resourceOperationOverrideDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  patch: [
+    "$armResourceUpdate",
+    resourceOperationOverrideDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  delete: [
+    "$armResourceDelete",
+    resourceOperationOverrideDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  post: [
+    "$armResourceAction",
+    "$armResourceCollectionAction",
+    resourceOperationOverrideDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  head: [resourceOperationOverrideDecorator],
 };
 
 // ARM operationType conventions:

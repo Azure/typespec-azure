@@ -767,3 +767,23 @@ The operation or interface to modify
 | ------------------- | ---------------- | ----------------------------------- |
 | sourceParameterName | `valueof string` | The name of the parameter to rename |
 | targetParameterName | `valueof string` | The new name for the parameter      |
+
+### `@resourceOperation` {#@Azure.ResourceManager.Legacy.resourceOperation}
+
+Overrides the ARM resource metadata associated with an operation.
+
+```typespec
+@Azure.ResourceManager.Legacy.resourceOperation(resourceType: Model, options: valueof Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions)
+```
+
+#### Target
+
+The operation to associate with the resource.
+`Operation`
+
+#### Parameters
+
+| Name         | Type                                                                                                                        | Description                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| resourceType | `Model`                                                                                                                     | The associated resource model.   |
+| options      | [valueof `ResourceOperationOverrideOptions`](./data-types.md#Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions) | ARM resource operation metadata. |

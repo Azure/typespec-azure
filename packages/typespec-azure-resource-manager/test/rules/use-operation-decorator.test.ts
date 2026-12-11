@@ -46,27 +46,27 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource PATCH operation must be decorated with @armResourceUpdate or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource PATCH operation must be decorated with @armResourceUpdate or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource DELETE operation must be decorated with @armResourceDelete or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource DELETE operation must be decorated with @armResourceDelete or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
     ]);
 });
@@ -110,6 +110,31 @@ it("doesn't emit diagnostic for operation templates", async () => {
     .toBeValid();
 });
 
+it("accepts @resourceOperation as an explicit metadata override", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Foo;
+
+      model FooResource is TrackedResource<{}> {
+        ...ResourceNameParameter<FooResource>;
+      }
+
+      @armResourceOperations
+      interface FooResources {
+        @Azure.ResourceManager.Legacy.resourceOperation(
+          FooResource,
+          #{ operationType: "action" }
+        )
+        @get
+        getAction(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource> | ErrorResponse;
+      }
+    `,
+    )
+    .toBeValid();
+});
+
 describe("Private ARM resource decorators", () => {
   function buildPrivateDecoratorTestSpec(operation: string = ""): string {
     return `
@@ -143,7 +168,7 @@ describe("Private ARM resource decorators", () => {
 
   it("doesn't emit a diagnostic for operations with @legacyResourceOperation", async () => {
     const content = buildPrivateDecoratorTestSpec(`
-      @legacyResourceOperation(FooResource, "read")
+      @Azure.ResourceManager.Private.legacyResourceOperation(FooResource, "read")
       @get
       getLegacy(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource> | ErrorResponse;
     `);
@@ -183,7 +208,7 @@ describe("Private ARM resource decorators", () => {
 
   it("emits diagnostic when @legacyResourceOperation operationType doesn't match the HTTP verb", async () => {
     const content = buildPrivateDecoratorTestSpec(`
-      @legacyResourceOperation(FooResource, "createOrUpdate")
+      @Azure.ResourceManager.Private.legacyResourceOperation(FooResource, "createOrUpdate")
       @post
       doAction(...ResourceInstanceParameters<FooResource>): ArmResponse<FooResource> | ErrorResponse;
     `);
@@ -295,7 +320,7 @@ describe("Provider operations", () => {
     await tester.expect(content).toEmitDiagnostics({
       code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
       message:
-        "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+        "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
     });
   });
 });

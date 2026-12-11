@@ -60,7 +60,7 @@ interface RoutedOperations<
    */
   @doc("Create a {name}", Resource)
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "createOrUpdate", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "createOrUpdate", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   @Azure.Core.Foundations.Private.defaultFinalStateVia(#["location", "azure-async-operation"])
   @put
@@ -98,7 +98,7 @@ interface RoutedOperations<
   #suppress "@azure-tools/typespec-azure-core/no-private-usage"
   @armOperationRoute(OverrideRouteOptions)
   @doc("Create a {name}", Resource)
-  @legacyResourceOperation(Resource, "createOrUpdate", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "createOrUpdate", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   @put
   CreateOrUpdateSync<
@@ -133,7 +133,7 @@ interface RoutedOperations<
    */
   @doc("Update a {name}", Resource)
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "update", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "update", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   @patch(#{ implicitOptionality: false })
   CustomPatchAsync<
@@ -173,7 +173,7 @@ interface RoutedOperations<
    */
   @doc("Update a {name}", Resource)
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "update", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "update", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   @patch(#{ implicitOptionality: false })
   CustomPatchSync<
@@ -208,7 +208,7 @@ interface RoutedOperations<
   @delete
   @deletesResource(Resource)
   @Private.armUpdateProviderNamespace
-  @legacyResourceOperation(Resource, "delete", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "delete", OverrideResourceName)
   DeleteWithoutOkAsync<
     Resource extends Foundations.SimpleResource,
     LroHeaders extends TypeSpec.Reflection.Model = ArmLroLocationHeader &
@@ -234,7 +234,7 @@ interface RoutedOperations<
   @armOperationRoute(OverrideRouteOptions)
   @delete
   @deletesResource(Resource)
-  @legacyResourceOperation(Resource, "delete", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "delete", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   DeleteSync<
     Resource extends Foundations.SimpleResource,
@@ -258,7 +258,7 @@ interface RoutedOperations<
   @armOperationRoute(OverrideRouteOptions)
   @get
   @readsResource(Resource)
-  @legacyResourceOperation(Resource, "read", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "read", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   Read<
     Resource extends Foundations.SimpleResource,
@@ -279,7 +279,7 @@ interface RoutedOperations<
    * @template OverrideResourceName Optional. The name of the resource type being acted upon.
    */
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "checkExistence", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "checkExistence", OverrideResourceName)
   @doc("Check for the existence of a {name}", Resource)
   @Private.armUpdateProviderNamespace
   @head
@@ -311,7 +311,7 @@ interface RoutedOperations<
   @list
   @listsResource(Resource)
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "list", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "list", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   List<
     Resource extends Foundations.SimpleResource,
@@ -336,7 +336,7 @@ interface RoutedOperations<
   @get
   @listsResource(Resource)
   @armOperationRoute(OverrideRouteOptions)
-  @legacyResourceOperation(Resource, "list", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "list", OverrideResourceName)
   @Private.armUpdateProviderNamespace
   ListSinglePage<
     Resource extends Foundations.SimpleResource,
@@ -359,7 +359,7 @@ interface RoutedOperations<
    * @template OverrideResourceName Optional. The name of the resource type being acted upon.
    */
   @doc("")
-  @legacyResourceOperation(Resource, "action", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "action", OverrideResourceName)
   @armOperationRoute(OverrideRouteOptions)
   @Private.enforceConstraint(Resource, Foundations.Resource)
   @post
@@ -399,7 +399,7 @@ interface RoutedOperations<
    */
   #suppress "@azure-tools/typespec-azure-core/no-response-body" "ARM"
   @doc("")
-  @legacyResourceOperation(Resource, "action", OverrideResourceName)
+  @Private.legacyResourceOperation(Resource, "action", OverrideResourceName)
   @armOperationRoute(OverrideRouteOptions)
   @Private.enforceConstraint(Resource, Foundations.Resource)
   @Private.armUpdateProviderNamespace

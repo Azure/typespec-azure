@@ -4804,6 +4804,22 @@ model Azure.ResourceManager.Legacy.ProviderParameter<Resource>
 | -------- | -------------------------------- | ----------- |
 | provider | `"Microsoft.ThisWillBeReplaced"` |             |
 
+### `ResourceOperationOverrideOptions` {#Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions}
+
+Options for overriding ARM resource operation metadata.
+
+```typespec
+model Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions
+```
+
+#### Properties
+
+| Name                 | Type                                                                                           | Description                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| operationType        | `"read" \| "createOrUpdate" \| "update" \| "delete" \| "list" \| "action" \| "checkExistence"` | The ARM operation type.                                                                                          |
+| resourceName?        | `string`                                                                                       | Optional resource name override.                                                                                 |
+| appendActionSegment? | `boolean`                                                                                      | Whether to append the operation name as the action segment when no segment is defined.<br />Defaults to `false`. |
+
 ### `ResourceWithPathParameter` {#Azure.ResourceManager.Legacy.ResourceWithPathParameter}
 
 Template that allows a model to include a path parameter property without adding the property to a request body
