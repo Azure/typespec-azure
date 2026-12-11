@@ -57,6 +57,7 @@ import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
+import { trackedResourceRequiredOperationsRule } from "./rules/tracked-resource-required-operations.js";
 import { unsupportedTypeRule } from "./rules/unsupported-type.js";
 import { useApiVersionRule } from "./rules/use-api-version.js";
 import { useApplicationJsonContentTypeRule } from "./rules/use-application-json-content-type.js";
@@ -145,6 +146,7 @@ const rules = [
   noResourceNameConflictRule,
   noResourceDuplicatesRule,
   requireErrorDecoratorRule,
+  trackedResourceRequiredOperationsRule,
 ];
 
 export const $linter = defineLinter({
@@ -154,7 +156,9 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
-          rule !== useScopeForExtensionRoutingRule && rule !== useStandardResourcePathRule,
+          rule !== useScopeForExtensionRoutingRule &&
+            rule !== useStandardResourcePathRule &&
+            rule !== trackedResourceRequiredOperationsRule,
         ]),
       ),
     },
