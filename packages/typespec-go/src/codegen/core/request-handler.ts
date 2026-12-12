@@ -850,14 +850,12 @@ function emitBody(
     // emit content type setters for direct MultipartContent params with a fixed content type.
     // this handles the case where the param itself is a MultipartContent or a slice of them
     // (i.e. not wrapped in a model struct with toMultipartFormData()).
-    // note that tsp only allows homogeneous content types, which is why it's safe
-    // to unwrap the first param's type and check its contentType field.
-    text += emitMultipartContentTypeSetter(
-      multipartBodyParams[0].name,
-      multipartBodyParams[0].type,
-      indent,
-      scope,
-    );
+    // optional params are handled when they're added to the form data.
+    for (const param of multipartBodyParams) {
+      if (go.isRequiredParameter(param.style)) {
+        text += emitMultipartContentTypeSetter(param.name, param.type, indent, scope);
+      }
+    }
     const formData = scope.declare("formData");
     if (
       multipartBodyParams.length === 1 &&
@@ -882,12 +880,53 @@ function emitBody(
     } else {
       text += `${indent.get()}${formData} := map[string]any{}\n`;
       for (const param of multipartBodyParams) {
-        const setter = `${formData}[${helpers.formatGoStringLiteral(param.partName)}] = ${helpers.getParamName(param)}`;
+        const partName = helpers.formatGoStringLiteral(param.partName);
+        if (go.isLiteralParameter(param.style)) {
+          if (param.type.kind !== "literal") {
+            throw new CodegenError(
+              "InternalError",
+              `unexpected type ${param.type.kind} for literal multipart parameter ${param.name}`,
+            );
+          }
+          // raw string literals must be escaped to preserve their exact value
+          const literalValue =
+            param.type.type.kind === "string"
+              ? helpers.formatGoStringLiteral(String(param.type.literal))
+              : helpers.formatLiteralValue(param.type, true);
+          text += `${indent.get()}${formData}[${partName}] = ${literalValue}\n`;
+          continue;
+        }
+        const emitPart = (indent: helpers.Indentation): string => {
+          let partText = "";
+          let value = helpers.getParamName(param);
+          const valueType = go.unwrapPtr(param.type);
+          if (!go.isRequiredParameter(param.style)) {
+            // set any fixed content type on a copy so the caller's value isn't modified
+            const setter = emitMultipartContentTypeSetter(value, valueType, indent, scope);
+            if (setter && param.type.kind === "ptr") {
+              const local = scope.declare(naming.uncapitalize(param.name));
+              partText += `${indent.get()}${local} := ${value}\n`;
+              value = local;
+            }
+            partText += emitMultipartContentTypeSetter(value, valueType, indent, scope);
+          }
+          if (isJSONMultipartPart(valueType)) {
+            // model parts are sent as JSON. the []byte is written with an application/json content type
+            imports.add("encoding/json");
+            const data = scope.declare(`${naming.uncapitalize(param.name)}JSON`);
+            partText += `${indent.get()}${data}, ${vars.err} := json.Marshal(${value})\n`;
+            partText += `${indent.get()}if ${vars.err} != nil {\n`;
+            partText += `${indent.push().get()}return nil, ${vars.err}\n`;
+            partText += `${indent.pop().get()}}\n`;
+            value = data;
+          }
+          return `${partText}${indent.get()}${formData}[${partName}] = ${value}\n`;
+        };
         if (go.isRequiredParameter(param.style)) {
-          text += `${indent.get()}${setter}\n`;
+          text += emitPart(indent);
         } else {
           text += emitParamGroupCheck(param, indent);
-          text += `${indent.push().get()}${setter}\n`;
+          text += emitPart(indent.push());
           text += `${indent.pop().get()}}\n`;
         }
       }
@@ -1265,6 +1304,21 @@ function emitQueryObject(
  * @param scope the scope currently in effect
  * @returns setter code or the empty string
  */
+/**
+ * determines if a multipart part's value must be marshalled to JSON
+ *
+ * @param type the part's type, with any pointer unwrapped
+ * @returns true if the part (or its elements) is a model
+ */
+function isJSONMultipartPart(type: go.WireType): boolean {
+  const unwrapped = helpers.recursiveUnwrapMapSlice(type);
+  return (
+    unwrapped.kind === "interface" ||
+    unwrapped.kind === "polymorphicModel" ||
+    (unwrapped.kind === "model" && !unwrapped.annotations.multipartFormData)
+  );
+}
+
 function emitMultipartContentTypeSetter(
   paramName: string,
   wireType: go.WireType,
