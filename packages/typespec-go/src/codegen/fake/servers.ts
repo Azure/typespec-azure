@@ -849,7 +849,10 @@ function dispatchForOperationBody(
     content += `${indent.get()}${part}, ${err} = ${reader}.NextPart()\n`;
     content += `${indent.get()}if errors.Is(${err}, io.EOF) {\n${indent.push().get()}break\n`;
     content += `${indent.pop().get()}} else if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
-    content += `${indent.get()}var ${partContent} []byte\n`;
+    // literal parts are discarded unread so the buffer is only needed for the other parts
+    if (multipartBodyParams.some((param) => !go.isLiteralParameter(param.style))) {
+      content += `${indent.get()}var ${partContent} []byte\n`;
+    }
     content += `${indent.get()}switch ${fn} := ${part}.FormName(); ${fn} {\n`;
 
     // specify boolTarget if parsing bools happens in place.

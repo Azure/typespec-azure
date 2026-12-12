@@ -3488,9 +3488,15 @@ export class ClientAdapter {
                 }
                 const key = go.isQueryParameter(goParam)
                   ? goParam.queryParameter
-                  : (<go.PartialBodyParameter>goParam).serializedName;
+                  : goParam.kind === "multipartFormBodyParam"
+                    ? goParam.partName
+                    : (<go.PartialBodyParameter>goParam).serializedName;
                 const propertyValue = (<tcgc.SdkModelExampleValue>param.value).value[key];
-                if (isQueryMember && propertyValue === undefined) {
+                if (
+                  propertyValue === undefined &&
+                  (isQueryMember || !go.isRequiredParameter(goParam.style))
+                ) {
+                  // the example omits this optional value
                   continue;
                 }
                 const paramExample = new go.ParameterExample(

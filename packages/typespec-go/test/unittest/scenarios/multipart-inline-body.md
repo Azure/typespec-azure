@@ -45,6 +45,16 @@ op uploadImage(
     metadata: HttpPart<ImageMetadata>;
   },
 ): FileInfo;
+
+@post
+@route("/markers")
+op sendMarkers(
+  @header contentType: "multipart/form-data",
+  @multipartBody body: {
+    kind: HttpPart<"a\"b">;
+    version: HttpPart<"v1">;
+  },
+): void;
 ```
 
 ## Emitter configuration
@@ -101,6 +111,43 @@ func NewMultipartInlineClientWithNoCredential(endpoint string, options *Multipar
 		internal: cl,
 	}
 	return client, nil
+}
+
+// SendMarkers -
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - MultipartInlineClientSendMarkersOptions contains the optional parameters for the MultipartInlineClient.SendMarkers
+//     method.
+func (client *MultipartInlineClient) SendMarkers(ctx context.Context, options *MultipartInlineClientSendMarkersOptions) (MultipartInlineClientSendMarkersResponse, error) {
+	var err error
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MultipartInlineClient.SendMarkers")
+	req, err := client.sendMarkersCreateRequest(ctx, options)
+	if err != nil {
+		return MultipartInlineClientSendMarkersResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return MultipartInlineClientSendMarkersResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
+		return MultipartInlineClientSendMarkersResponse{}, runtime.NewResponseError(httpResp)
+	}
+	return MultipartInlineClientSendMarkersResponse{}, nil
+}
+
+// sendMarkersCreateRequest creates the SendMarkers request.
+func (client *MultipartInlineClient) sendMarkersCreateRequest(ctx context.Context, _ *MultipartInlineClientSendMarkersOptions) (*policy.Request, error) {
+	urlPath := "/markers"
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
+	if err != nil {
+		return nil, err
+	}
+	formData := map[string]any{}
+	formData["kind"] = "a\"b"
+	formData["version"] = "v1"
+	if err := runtime.SetMultipartFormData(req, formData); err != nil {
+		return nil, err
+	}
+	return req, nil
 }
 
 // UploadFile -
@@ -244,6 +291,10 @@ import (
 
 // MultipartInlineServer is a fake server for instances of the testmodule.MultipartInlineClient type.
 type MultipartInlineServer struct {
+	// SendMarkers is the fake for method MultipartInlineClient.SendMarkers
+	// HTTP status codes to indicate success: http.StatusNoContent
+	SendMarkers func(ctx context.Context, options *testmodule.MultipartInlineClientSendMarkersOptions) (resp azfake.Responder[testmodule.MultipartInlineClientSendMarkersResponse], errResp azfake.ErrorResponder)
+
 	// UploadFile is the fake for method MultipartInlineClient.UploadFile
 	// HTTP status codes to indicate success: http.StatusOK
 	UploadFile func(ctx context.Context, file io.ReadSeekCloser, purpose testmodule.FilePurpose, options *testmodule.MultipartInlineClientUploadFileOptions) (resp azfake.Responder[testmodule.MultipartInlineClientUploadFileResponse], errResp azfake.ErrorResponder)
@@ -287,6 +338,8 @@ func (m *MultipartInlineServerTransport) dispatchToMethodFake(req *http.Request,
 		}
 		if !intercepted {
 			switch method {
+			case "MultipartInlineClient.SendMarkers":
+				res.resp, res.err = m.dispatchSendMarkers(req)
 			case "MultipartInlineClient.UploadFile":
 				res.resp, res.err = m.dispatchUploadFile(req)
 			case "MultipartInlineClient.UploadImage":
@@ -305,6 +358,45 @@ func (m *MultipartInlineServerTransport) dispatchToMethodFake(req *http.Request,
 	case res := <-resultChan:
 		return res.resp, res.err
 	}
+}
+
+func (m *MultipartInlineServerTransport) dispatchSendMarkers(req *http.Request) (*http.Response, error) {
+	if m.srv.SendMarkers == nil {
+		return nil, &nonRetriableError{errors.New("fake for method SendMarkers not implemented")}
+	}
+	_, params, err := mime.ParseMediaType(req.Header.Get("Content-Type"))
+	if err != nil {
+		return nil, err
+	}
+	reader := multipart.NewReader(req.Body, params["boundary"])
+	for {
+		var part *multipart.Part
+		part, err = reader.NextPart()
+		if errors.Is(err, io.EOF) {
+			break
+		} else if err != nil {
+			return nil, err
+		}
+		switch fn := part.FormName(); fn {
+		case "kind":
+		case "version":
+		default:
+			return nil, fmt.Errorf("unexpected part %s", fn)
+		}
+	}
+	respr, errRespr := m.srv.SendMarkers(req.Context(), nil)
+	if respErr := server.GetError(errRespr, req); respErr != nil {
+		return nil, respErr
+	}
+	respContent := server.GetResponseContent(respr)
+	if !slices.Contains([]int{http.StatusNoContent}, respContent.HTTPStatus) {
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusNoContent", respContent.HTTPStatus)}
+	}
+	resp, err := server.NewResponse(respContent, req, nil)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
 }
 
 func (m *MultipartInlineServerTransport) dispatchUploadFile(req *http.Request) (*http.Response, error) {
@@ -457,5 +549,99 @@ func (m *MultipartInlineServerTransport) dispatchUploadImage(req *http.Request) 
 var multipartInlineServerTransportInterceptor interface {
 	// Do returns true if the server transport should use the returned response/error
 	Do(*http.Request) (*http.Response, error, bool)
+}
+```
+
+# Samples for an inline multipart body map each part from the example and omit optional parts
+
+```yaml
+generate-samples: true
+```
+
+## TypeSpec
+
+```tsp
+@service(#{ title: "Multipart samples" })
+namespace MultipartSamples;
+
+model FileInfo {
+  id: string;
+}
+
+@post
+@route("/files")
+op uploadFile(
+  @header contentType: "multipart/form-data",
+  @multipartBody body: {
+    purpose: HttpPart<string>;
+    file: HttpPart<bytes>;
+    filename?: HttpPart<string>;
+  },
+): FileInfo;
+```
+
+## The example inputs
+
+```json examples/uploadFile.json
+{
+  "operationId": "uploadFile",
+  "title": "uploadFile",
+  "parameters": {
+    "body": {
+      "purpose": "assistants",
+      "file": "aGVsbG8="
+    }
+  },
+  "responses": {
+    "200": {
+      "body": {
+        "id": "f1"
+      }
+    }
+  }
+}
+```
+
+## The generated sample passes each required part
+
+```go multipartsamples_client_example_test
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License. See License.txt in the project root for license information.
+// Code generated by Microsoft (R) Go Code Generator. DO NOT EDIT.
+
+package testmodule_test
+
+import (
+	"bytes"
+	"context"
+	"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming"
+	"github.com/Azure/azure-sdk-for-go/sdk/azidentity"
+	"log"
+	"testmodule"
+)
+
+// Generated from example definition: uploadFile.json
+func ExampleMultipartSamplesClient_UploadFile() {
+	cred, err := azidentity.NewDefaultAzureCredential(nil)
+	if err != nil {
+		log.Fatalf("failed to obtain a credential: %v", err)
+	}
+	ctx := context.Background()
+	client, err := testmodule.NewMultipartSamplesClientWithNoCredential("<endpoint>", nil)
+	if err != nil {
+		log.Fatalf("failed to create client: %v", err)
+	}
+	res, err := client.UploadFile(ctx, "assistants", streaming.NopCloser(bytes.NewReader([]byte("aGVsbG8="))), nil)
+	if err != nil {
+		log.Fatalf("failed to finish the request: %v", err)
+	}
+	// You could use response here. We use blank identifier for just demo purposes.
+	_ = res
+	// If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes.
+	// res = testmodule.MultipartSamplesClientUploadFileResponse{
+	// 	FileInfo: testmodule.FileInfo{
+	// 		ID: to.Ptr("f1"),
+	// 	},
+	// }
 }
 ```

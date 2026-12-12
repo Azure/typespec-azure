@@ -888,7 +888,12 @@ function emitBody(
               `unexpected type ${param.type.kind} for literal multipart parameter ${param.name}`,
             );
           }
-          text += `${indent.get()}${formData}[${partName}] = ${helpers.formatLiteralValue(param.type, true)}\n`;
+          // raw string literals must be escaped to preserve their exact value
+          const literalValue =
+            param.type.type.kind === "string"
+              ? helpers.formatGoStringLiteral(String(param.type.literal))
+              : helpers.formatLiteralValue(param.type, true);
+          text += `${indent.get()}${formData}[${partName}] = ${literalValue}\n`;
           continue;
         }
         const emitPart = (indent: helpers.Indentation): string => {
