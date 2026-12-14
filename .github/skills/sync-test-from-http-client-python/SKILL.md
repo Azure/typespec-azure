@@ -7,6 +7,11 @@ description: "Bump @typespec/http-client-python to the latest published npm vers
 
 Check for a newer published `@typespec/http-client-python` version (bumping `pnpm-workspace.yaml` and `pnpm-lock.yaml` when available), sync shared Python emitter test cases and CI helpers from the upstream `core/packages/http-client-python` submodule into `packages/typespec-python`, and validate that every synced test works with the installed `@typespec/http-client-python` package.
 
+> **Local execution only (not Copilot cloud agent):** Run this skill locally for now rather than in GitHub Copilot cloud agent. It is not currently compatible with Copilot cloud agent because:
+>
+> - It requires the Azure Artifacts CFS feed (`https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/`), which is not in Copilot cloud agent's default firewall allowlist.
+> - `.github/workflows/copilot-setup-steps.yml` does not initialize the `core` submodule or provision Node, `pnpm`, workspace dependencies, or the Python `venv`/`tox` environment needed for regeneration and mock API tests.
+
 ## Architecture and Scope
 
 - `@azure-tools/typespec-python` (`packages/typespec-python`) is a wrapper around the published npm package `@typespec/http-client-python` pinned in `pnpm-workspace.yaml` and `pnpm-lock.yaml`.
@@ -54,16 +59,19 @@ Run commands from the repository root unless a step specifies `packages/typespec
 
 ### 1. Bump `@typespec/http-client-python` if a Newer Version Is Published
 
-1. Query npm for the latest published version of `@typespec/http-client-python`:
+Use the Azure SDK CFS feed `https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/` for version queries and installation so newly published versions are resolved promptly even behind corporate npm proxies. Do not silently fall back to `npmjs.org` or a lagging proxy feed if the CFS feed is unavailable.
+
+1. Query the CFS feed for the latest published version of `@typespec/http-client-python`:
 
    ```bash
-   npm view @typespec/http-client-python version
+   npm view @typespec/http-client-python version --registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/
    ```
 
 2. Compare that version with the catalog entry in `pnpm-workspace.yaml` (`"@typespec/http-client-python": ">=X.Y.Z <1.0.0"`) and the resolved version in `pnpm-lock.yaml`.
 3. If the latest published version is newer than the currently resolved version:
    - Update `"@typespec/http-client-python"` in `pnpm-workspace.yaml` to `">=<latest> <1.0.0"`.
-   - Run `pnpm install` from the repository root so `pnpm-lock.yaml` resolves the new version (set `UV_DEFAULT_INDEX` first if behind a corporate PyPI proxy). Inspect `git diff --stat pnpm-lock.yaml` to ensure only `@typespec/http-client-python` entries changed and no internal npm proxy tarball URLs were written into the lockfile; verify with `pnpm install --frozen-lockfile`.
+   - Run `pnpm install --config.@typespec:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/` from the repository root (scope the CFS feed to `@typespec` rather than setting a global `--registry`, which can downgrade unrelated packages' `sha512` hashes to `sha1` or hit `401` on optional platform bindings). Set `UV_DEFAULT_INDEX` first if behind a corporate PyPI proxy.
+   - Inspect `git diff --stat pnpm-lock.yaml` to ensure only `@typespec/http-client-python` (and any of its updated dependencies) changed and no unrelated packages' hashes or internal proxy tarball URLs were rewritten. If unrelated entries were rewritten, revert `pnpm-lock.yaml`, update only `@typespec/http-client-python`'s entries using `npm view @typespec/http-client-python@<latest> dist dependencies peerDependencies --registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/ --json`, and verify with `pnpm install --frozen-lockfile --config.@typespec:registry=https://pkgs.dev.azure.com/azure-sdk/public/_packaging/azure-sdk-for-js/npm/registry/`.
    - Rebuild `@azure-tools/typespec-python` (`pnpm turbo run --filter "@azure-tools/typespec-python..." build`).
 
 ### 2. Inspect Drift and Version Compatibility
@@ -198,3 +206,15 @@ Report clearly:
 - Synced files (added, modified, removed) and any `spector.config.yaml` changes.
 - Any deferred/reverted tests and the exact reason (including upstream PR/version dependency).
 - Validation commands executed and their outcomes.
+
+## Post-Process Review
+
+1. After the sync (and PR, if applicable) is completed, review the full run: commands executed, command output, manual interventions, validation results, changed files, and any environment quirks.
+2. Update this skill only when the completed run provides concrete evidence and a strong reason for the change, such as:
+   - A documented step failed or produced an incorrect result.
+   - The agent needed an undocumented manual correction to complete the sync or validation.
+   - A step was ambiguous enough to create a real risk or delay.
+   - A command was unnecessary or could be replaced by a demonstrably safer or more reliable command.
+3. Do not change the skill based on preference, speculation, or an unobserved edge case. For every update, record the observed evidence and explain why the edit improves future runs.
+4. Keep any skill update minimal, validate its formatting and spelling (`prettier`, `cspell`), and keep it separate from unrelated PRs unless the user explicitly asks to include it there.
+5. If the review finds no evidence-backed improvement, leave the skill unchanged and state that no update was warranted.
