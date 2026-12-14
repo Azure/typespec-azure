@@ -27,7 +27,7 @@ Resource operations must use a resource operation decorator from the table above
 
 Private extension, legacy, and built-in resource operation decorators are also accepted when their `operationType` matches the HTTP verb: `createOrUpdate` for PUT, `read`, `list`, or `action` for GET, `update` for PATCH, `delete` for DELETE, `action` for POST, and `checkExistence` for HEAD.
 
-For HEAD, `@extensionResourceOperation`, `@legacyResourceOperation`, `@builtInResourceOperation`, and `@legacyExtensionResourceOperation` must each specify `operationType: "checkExistence"`. This is required even if `@armResourceCheckExistence` is also present.
+For HEAD, `@extensionResourceOperation`, `@legacyResourceOperation`, `@builtInResourceOperation`, and `@legacyExtensionResourceOperation` must each specify `operationType: "checkExistence"`.
 
 ## Impact
 
