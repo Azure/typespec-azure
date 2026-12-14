@@ -89,6 +89,15 @@ export const modelAsResourceRule = createRule({
             .filter(({ httpOperation }) => httpOperation.verb === "put")
             .map(({ httpOperation }) => normalizePath(httpOperation.path)),
         );
+        const instancePaths = new Set(
+          [...operations.values()]
+            .filter(
+              ({ httpOperation }) =>
+                (httpOperation.verb === "get" || httpOperation.verb === "put") &&
+                classifyPath(httpOperation.path) === "instance",
+            )
+            .map(({ httpOperation }) => normalizePath(httpOperation.path)),
+        );
         for (const [operation, { kind, httpOperation }] of operations) {
           if (
             !candidates.has(operation) ||
@@ -117,14 +126,20 @@ export const modelAsResourceRule = createRule({
                 containsStatusCode(response.statusCodes, 200),
               );
               if (responses.length === 0) continue;
-              const resourceResponse = responses.some((response) =>
-                response.responses.some(
-                  ({ body }) => body !== undefined && isResourceResponse(body, pathKind),
+              const shapes = responses.flatMap((response) =>
+                response.responses.map(({ body }) =>
+                  body === undefined ? undefined : getResponseShape(body, pathKind),
                 ),
               );
+              const path = normalizePath(httpOperation.path);
               if (
-                !resourceResponse &&
-                !(pathKind === "instance" && putPaths.has(normalizePath(httpOperation.path)))
+                !shapes.includes("resource") &&
+                !(pathKind === "instance" && putPaths.has(path)) &&
+                !(
+                  pathKind === "collection" &&
+                  shapes.includes("untyped") &&
+                  instancePaths.has(`${path}/{}`)
+                )
               ) {
                 continue;
               }
@@ -151,19 +166,27 @@ export const modelAsResourceRule = createRule({
       },
     };
 
-    function isResourceResponse(body: HttpPayloadBody, pathKind: "instance" | "collection") {
-      if (body.bodyKind !== "single") return false;
+    /**
+     * `resource` has serialized `id`, `name` and `type`. `untyped` marks collection items with
+     * only `id` and `name`, which count only when a sibling instance operation exists.
+     */
+    function getResponseShape(
+      body: HttpPayloadBody,
+      pathKind: "instance" | "collection",
+    ): "resource" | "untyped" | undefined {
+      if (body.bodyKind !== "single") return undefined;
       const isExplicit = body.isExplicit && body.containsMetadataAnnotations;
       let resource = body.type;
       if (pathKind === "collection") {
         const value = getPayloadProperty(resource, "value", isExplicit)?.type;
         const array = value?.kind === "Union" ? getSingleNonNullMember(value) : value;
-        if (array?.kind !== "Model" || !isArrayModelType(array)) return false;
+        if (array?.kind !== "Model" || !isArrayModelType(array)) return undefined;
         resource = array.indexer.value;
       }
-      return ["id", "name", "type"].every(
-        (name) => getPayloadProperty(resource, name, isExplicit) !== undefined,
-      );
+      const has = (name: string) => getPayloadProperty(resource, name, isExplicit) !== undefined;
+      if (!has("id") || !has("name")) return undefined;
+      if (has("type")) return "resource";
+      return pathKind === "collection" ? "untyped" : undefined;
     }
 
     function getPayloadProperty(

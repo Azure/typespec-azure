@@ -392,6 +392,46 @@ describe("model-as-resource", () => {
     await tester.expect(spec(operation("get", collection, response))).toBeValid();
   });
 
+  describe("collection items without a type property", () => {
+    const models = `
+      model SubResource { id?: string; }
+      model Inherited extends SubResource { name?: string; etag?: string; }
+      model InheritedPage { value: Inherited[]; nextLink?: string; }
+      model StandalonePage { value: { id?: string; name?: string; etag?: string; properties?: {}; }[]; }
+    `;
+    function untypedSpec(registered: string, page: string) {
+      return `${setup} ${models}
+        @armResourceOperations interface Widgets { ${registered} }
+        interface Lists { ${operation("get", collection, page, "@armResourceAction(Widget)", "listItems")} }`;
+    }
+
+    it.each([
+      ["GET", "read is ArmResourceRead<Widget>;", "InheritedPage"],
+      ["PUT", "create is ArmResourceCreateOrReplaceSync<Widget>;", "StandalonePage"],
+    ])("reports a list when a sibling instance %s exists", async (_verb, registered, page) => {
+      await tester
+        .expect(untypedSpec(registered, page))
+        .toEmitDiagnostics(diagnostic("get", "armResourceList"));
+    });
+
+    it.each(["", "remove is ArmResourceDeleteSync<Widget>;"])(
+      "does not report a list without a sibling instance GET or PUT (%s)",
+      async (registered) => {
+        await tester.expect(untypedSpec(registered, "InheritedPage")).toBeValid();
+      },
+    );
+
+    it("does not apply the fallback to instance GETs", async () => {
+      await tester
+        .expect(
+          `${setup} ${models}
+          @armResourceOperations interface Widgets { read is ArmResourceRead<Widget>; }
+          interface Actions { ${operation("get", `${instance}/parts/{partName}`, "Inherited", "@armResourceAction(Widget)", "inspect")} }`,
+        )
+        .toBeValid();
+    });
+  });
+
   it("does not treat an action suffix with a page response as a collection", async () => {
     await tester.expect(spec(operation("get", `${instance}/restart/jobs`, "Page"))).toBeValid();
   });
