@@ -1,6 +1,6 @@
 # An inline multipart body with multiple parts is spread into a parameter per part
 
-Regression test: TCGC wraps an inline `@multipartBody` in a generated model and spreads its parts into separate method parameters. Each parameter must be adapted from its own part rather than assuming the generated model has a single property.
+Regression test: TCGC wraps an inline `@multipartBody` in a generated model and spreads its parts into separate method parameters. Each parameter must be adapted from its own part rather than assuming the generated model has a single property. Repeated raw byte parts (`HttpPart<bytes>[]`) are sent as one part per element.
 
 ## TypeSpec
 
@@ -53,6 +53,17 @@ op sendMarkers(
   @multipartBody body: {
     kind: HttpPart<"a\"b">;
     version: HttpPart<"v1">;
+  },
+): void;
+
+@post
+@route("/attachments")
+op uploadAttachments(
+  @header contentType: "multipart/form-data",
+  @multipartBody body: {
+    id: HttpPart<string>;
+    attachments: HttpPart<bytes>[];
+    extras?: HttpPart<bytes>[];
   },
 ): void;
 ```
@@ -144,6 +155,46 @@ func (client *MultipartInlineClient) sendMarkersCreateRequest(ctx context.Contex
 	formData := map[string]any{}
 	formData["kind"] = "a\"b"
 	formData["version"] = "v1"
+	if err := runtime.SetMultipartFormData(req, formData); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
+// UploadAttachments -
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - MultipartInlineClientUploadAttachmentsOptions contains the optional parameters for the MultipartInlineClient.UploadAttachments
+//     method.
+func (client *MultipartInlineClient) UploadAttachments(ctx context.Context, id string, attachments []io.ReadSeekCloser, options *MultipartInlineClientUploadAttachmentsOptions) (MultipartInlineClientUploadAttachmentsResponse, error) {
+	var err error
+	ctx = context.WithValue(ctx, runtime.CtxAPINameKey{}, "MultipartInlineClient.UploadAttachments")
+	req, err := client.uploadAttachmentsCreateRequest(ctx, id, attachments, options)
+	if err != nil {
+		return MultipartInlineClientUploadAttachmentsResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return MultipartInlineClientUploadAttachmentsResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
+		return MultipartInlineClientUploadAttachmentsResponse{}, runtime.NewResponseError(httpResp)
+	}
+	return MultipartInlineClientUploadAttachmentsResponse{}, nil
+}
+
+// uploadAttachmentsCreateRequest creates the UploadAttachments request.
+func (client *MultipartInlineClient) uploadAttachmentsCreateRequest(ctx context.Context, id string, attachments []io.ReadSeekCloser, options *MultipartInlineClientUploadAttachmentsOptions) (*policy.Request, error) {
+	urlPath := "/attachments"
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
+	if err != nil {
+		return nil, err
+	}
+	formData := map[string]any{}
+	formData["id"] = id
+	formData["attachments"] = attachments
+	if options != nil && options.Extras != nil {
+		formData["extras"] = options.Extras
+	}
 	if err := runtime.SetMultipartFormData(req, formData); err != nil {
 		return nil, err
 	}
@@ -295,6 +346,10 @@ type MultipartInlineServer struct {
 	// HTTP status codes to indicate success: http.StatusNoContent
 	SendMarkers func(ctx context.Context, options *testmodule.MultipartInlineClientSendMarkersOptions) (resp azfake.Responder[testmodule.MultipartInlineClientSendMarkersResponse], errResp azfake.ErrorResponder)
 
+	// UploadAttachments is the fake for method MultipartInlineClient.UploadAttachments
+	// HTTP status codes to indicate success: http.StatusNoContent
+	UploadAttachments func(ctx context.Context, id string, attachments []io.ReadSeekCloser, options *testmodule.MultipartInlineClientUploadAttachmentsOptions) (resp azfake.Responder[testmodule.MultipartInlineClientUploadAttachmentsResponse], errResp azfake.ErrorResponder)
+
 	// UploadFile is the fake for method MultipartInlineClient.UploadFile
 	// HTTP status codes to indicate success: http.StatusOK
 	UploadFile func(ctx context.Context, file io.ReadSeekCloser, purpose testmodule.FilePurpose, options *testmodule.MultipartInlineClientUploadFileOptions) (resp azfake.Responder[testmodule.MultipartInlineClientUploadFileResponse], errResp azfake.ErrorResponder)
@@ -340,6 +395,8 @@ func (m *MultipartInlineServerTransport) dispatchToMethodFake(req *http.Request,
 			switch method {
 			case "MultipartInlineClient.SendMarkers":
 				res.resp, res.err = m.dispatchSendMarkers(req)
+			case "MultipartInlineClient.UploadAttachments":
+				res.resp, res.err = m.dispatchUploadAttachments(req)
 			case "MultipartInlineClient.UploadFile":
 				res.resp, res.err = m.dispatchUploadFile(req)
 			case "MultipartInlineClient.UploadImage":
@@ -385,6 +442,71 @@ func (m *MultipartInlineServerTransport) dispatchSendMarkers(req *http.Request) 
 		}
 	}
 	respr, errRespr := m.srv.SendMarkers(req.Context(), nil)
+	if respErr := server.GetError(errRespr, req); respErr != nil {
+		return nil, respErr
+	}
+	respContent := server.GetResponseContent(respr)
+	if !slices.Contains([]int{http.StatusNoContent}, respContent.HTTPStatus) {
+		return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are http.StatusNoContent", respContent.HTTPStatus)}
+	}
+	resp, err := server.NewResponse(respContent, req, nil)
+	if err != nil {
+		return nil, err
+	}
+	return resp, nil
+}
+
+func (m *MultipartInlineServerTransport) dispatchUploadAttachments(req *http.Request) (*http.Response, error) {
+	if m.srv.UploadAttachments == nil {
+		return nil, &nonRetriableError{errors.New("fake for method UploadAttachments not implemented")}
+	}
+	_, params, err := mime.ParseMediaType(req.Header.Get("Content-Type"))
+	if err != nil {
+		return nil, err
+	}
+	reader := multipart.NewReader(req.Body, params["boundary"])
+	var id string
+	var attachments []io.ReadSeekCloser
+	var Extras []io.ReadSeekCloser
+	for {
+		var part *multipart.Part
+		part, err = reader.NextPart()
+		if errors.Is(err, io.EOF) {
+			break
+		} else if err != nil {
+			return nil, err
+		}
+		var content []byte
+		switch fn := part.FormName(); fn {
+		case "id":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			id = string(content)
+		case "attachments":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			attachments = append(attachments, streaming.NopCloser(bytes.NewReader(content)))
+		case "extras":
+			content, err = io.ReadAll(part)
+			if err != nil {
+				return nil, err
+			}
+			Extras = append(Extras, streaming.NopCloser(bytes.NewReader(content)))
+		default:
+			return nil, fmt.Errorf("unexpected part %s", fn)
+		}
+	}
+	var options *testmodule.MultipartInlineClientUploadAttachmentsOptions
+	if len(Extras) > 0 {
+		options = &testmodule.MultipartInlineClientUploadAttachmentsOptions{
+			Extras: Extras,
+		}
+	}
+	respr, errRespr := m.srv.UploadAttachments(req.Context(), id, attachments, options)
 	if respErr := server.GetError(errRespr, req); respErr != nil {
 		return nil, respErr
 	}

@@ -2736,6 +2736,14 @@ export class ClientAdapter {
       }
     } else if (paramAsSdkType.kind === "bytes" && paramAsSdkType.encode === "bytes") {
       type = this.ta.getReadSeekCloser(false);
+    } else if (
+      multipartOptions?.isMulti &&
+      paramAsSdkType.kind === "array" &&
+      paramAsSdkType.valueType.kind === "bytes" &&
+      paramAsSdkType.valueType.encode === "bytes"
+    ) {
+      // repeated raw byte parts (e.g. HttpPart<bytes>[]) are sent as one part per element
+      type = this.ta.getReadSeekCloser(true);
     } else {
       type = this.ta.getWireType(paramAsSdkType, true, true);
       if (!byVal && helpers.isPtrType(type)) {
