@@ -295,6 +295,8 @@ func (client *PetStoreNamespaceClient) Read(ctx context.Context, name string, op
 
 Operation parameters can be renamed using the `@clientName` decorator applied from the `client.tsp` file using the `@@` augment syntax. This is useful when you want different parameter names in the generated client SDK while keeping the wire name unchanged.
 
+This also applies to path and query parameters inferred from a URI template without explicit `@path` or `@query` decorators. For example, renaming `item_id` to `itemId` does not change the `{item_id}` placeholder in a route. Renaming a parameter declared in `@server` likewise preserves its original URL placeholder; only the SDK argument name changes. Header and cookie wire names are also independent of `@clientName`.
+
 :::note
 The name of an operation parameter is **not** part of the API definition for most parameter types. For query parameters, the wire name is controlled by the `@query` decorator (or the parameter name if `@query` has no arguments). Changing a parameter name is an **SDK breaking change** but not an API breaking change.
 :::

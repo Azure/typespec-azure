@@ -410,3 +410,23 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - `unsupported-scope` recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`. It checks positive/negative names and options bags, including uninstantiated templates. Custom emitters can disable this linter without changing scope resolution. `client` is not an all-client scope.
 - Shared `@dynamicModel` targets models/namespaces and requires a positive `csharp` scope. Emitters opt in with `additionalDecorators`; namespace metadata is not copied to contained models. It is separate from the legacy C# decorator.
 - `SdkClientInitializationType.serviceConfigurations` contains paired endpoint/authentication/credential entries and `defaultConfiguration`, separately from unchanged HTTP-derived constructor parameters. It uses each client's first service only and does not fall back to later services. Authentication grouping and scopes remain local to each entry; serialized compiler model references are removed.
+
+## Audience Enum Synthesis and Naming
+
+- `serviceConfigurations.audience` is a public, input-usage, extensible string enum shared per service within a TCGC context and excluded from `SdkPackage.enums`. Each configuration's OAuth2 schemes and flows must collectively supply exactly one distinct scope ending in `/.default` with a nonempty prefix. Repeated scopes across flows and API-key alternatives are allowed. Any incompatible OAuth2 scope omits the whole enum but preserves the catalog. Values strip only the suffix, not an additional trailing slash.
+- `@clientServiceAudience` resolves `name` and `members` independently through standard scoped decorator state. A scoped member map can coexist with an unscoped type name. Map keys are original configuration keys. Both type and member names support `exact()`; naming overrides do not change values or cross-language IDs, which retain the default generated enum name and original configuration keys.
+- The audience feature's source change already includes the user howto, generated decorator reference, and basic emitter guidance. Audit these existing pages rather than adding duplicate sections. Detailed scope extraction and naming are type-graph behavior covered in `test/clients/azure-service-configurations.test.ts`, not new Spector carrier scenarios.
+
+## HTTP and LRO Wire Names
+
+- HTTP path/query/header/cookie `serializedName` falls back through the HTTP decorator name, HTTP operation parameter name, and original TypeSpec name, never the SDK-renamed name. This matters for implicit URI-template parameters and renamed `@server` placeholders; endpoint arguments match the unchanged `serverUrl` using `serializedName`.
+- `SdkOperationLink` is discriminated by `location`: `ResponseHeader` carries `SdkServiceResponseHeader`, with `kind: "responseheader"` and the wire header in `serializedName`; `ResponseBody` and `Self` carry `SdkModelPropertyType`. Response-body link properties and selected operation ID properties retain JSON serialization names even for protocol-only polling models.
+- Response headers keep the declaring operation's API versions, including final-location headers declared by the polling operation. Existing LRO Spector flows exercise polling URLs and body IDs; representation, wire-name fallback, and per-operation metadata isolation are unit-test concerns.
+
+## ARM Package Provider Metadata
+
+- `SdkPackage.metadata.resourceProviders` is already documented in the emitter guideline. Entries group by provider namespace and resolved API version, with sorted, deduplicated provider-relative resource types. They exclude actions and external synthetic parents, preserve empty provider inventories, and omit the API version for unversioned services. Selected-version and mutation-realm behavior is covered in `test/package/resource-providers-metadata.test.ts`; no metadata-only Spector scenario is needed.
+
+## C# Boolean Naming Rule
+
+- `csharp-use-bool-prefix` checks effective C# names of boolean-like properties and parameters, including nullable/literal/derived boolean types. It requires a supported verb followed by another word and flags explicit leading predicate negation separately. Negative predicates have no automatic rename because `@clientName` cannot invert values. The source rule documentation and generated linter index already describe the user-facing behavior; no Spector carrier is needed for a diagnostic-only rule.
