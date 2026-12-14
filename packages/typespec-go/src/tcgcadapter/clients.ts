@@ -3486,12 +3486,13 @@ export class ClientAdapter {
                 if (isQueryMember && param.value.kind === "null") {
                   continue;
                 }
+                const modelExample = <tcgc.SdkModelExampleValue>param.value;
                 const key = go.isQueryParameter(goParam)
                   ? goParam.queryParameter
                   : goParam.kind === "multipartFormBodyParam"
-                    ? goParam.partName
+                    ? getMultipartPartExampleKey(modelExample.type, goParam.partName)
                     : (<go.PartialBodyParameter>goParam).serializedName;
-                const propertyValue = (<tcgc.SdkModelExampleValue>param.value).value[key];
+                const propertyValue = modelExample.value[key];
                 if (
                   propertyValue === undefined &&
                   (isQueryMember || !go.isRequiredParameter(goParam.style))
@@ -4102,4 +4103,27 @@ function isMultipartBodyType(type: tcgc.SdkType): type is tcgc.SdkModelType {
     }
   }
   return true;
+}
+
+/**
+ * returns the key tcgc uses for the specified multipart part in a model example.
+ * tcgc keys examples by the property's name, not its multipart part name.
+ *
+ * @param bodyType the multipart body model
+ * @param partName the multipart part name
+ * @returns the example key for the part
+ */
+function getMultipartPartExampleKey(bodyType: tcgc.SdkModelType, partName: string): string {
+  const prop = bodyType.properties.find(
+    (p) => (p.serializationOptions.multipart?.name ?? p.serializedName) === partName,
+  );
+  if (!prop) {
+    throw new AdapterError(
+      "InternalError",
+      `didn't find multipart part ${partName} for example`,
+      bodyType.__raw?.node,
+    );
+  }
+  // matches how tcgc's getSdkModelExample keys property examples
+  return prop.serializationOptions.json?.name ?? prop.__raw?.name ?? prop.name;
 }
