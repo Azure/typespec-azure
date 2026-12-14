@@ -2050,6 +2050,46 @@ export class ClientAdapter {
           }
           continue; // Skip regular parameter handling
         }
+      } else if (
+        opParam.kind === "body" &&
+        isMultipartBodyType(opParam.type) &&
+        opParam.type.isGeneratedName &&
+        opParam.type.properties.length > 1
+      ) {
+        // an inline multipart body with multiple parts is spread into a param per part
+        for (const part of opParam.type.properties) {
+          const partStyle = this.adaptParameterStyle(part);
+          if (partStyle === "flag") {
+            throw new AdapterError(
+              "UnsupportedTsp",
+              `optional literal multipart part ${part.name} is not supported`,
+              part.__raw?.node,
+            );
+          }
+          // literal parts have no formal parameter, their fixed value is always sent
+          const isLiteral = go.isLiteralParameter(partStyle);
+          const partParam = this.adaptMultipartFormParameter(
+            part.name,
+            opParam.type,
+            partStyle,
+            go.isRequiredParameter(partStyle) || isLiteral,
+          );
+          partParam.docs.summary = part.summary;
+          partParam.docs.description = part.doc;
+          addParameterToMethod(partParam, opParam);
+          if (!go.isRequiredParameter(partStyle) && !isLiteral) {
+            if (!optionalGroup) {
+              throw new AdapterError(
+                "InternalError",
+                `optional parameter ${part.name} has no optional parameter group`,
+                part.__raw?.node,
+              );
+            }
+            partParam.group = optionalGroup;
+            optionalGroup.params.push(partParam);
+          }
+        }
+        continue;
       } else {
         adaptedParam = this.adaptMethodParameter(method, opParam);
         if (method.kind !== "nextPageMethod" && go.isPageableMethod(method)) {
@@ -2162,6 +2202,18 @@ export class ClientAdapter {
           names.add(name);
           param.name = name;
         }
+      }
+      // params from different locations can share a name (e.g. a query param and an
+      // inline multipart part). each becomes a field of the options type so the names
+      // must be unique. only the Go name changes, wire names are tracked separately.
+      const fieldNames = new Set<string>();
+      for (const param of optionalGroup.params) {
+        let name = param.name;
+        while (fieldNames.has(name)) {
+          name += "Param";
+        }
+        fieldNames.add(name);
+        param.name = name;
       }
     }
 
@@ -2642,7 +2694,8 @@ export class ClientAdapter {
 
   /**
    * adapts a multipart form body parameter from its tcgc representation.
-   * for generated wrapper types (isGeneratedName), unwraps to the inner property.
+   * for generated wrapper types (isGeneratedName), unwraps to the inner property
+   * named paramName (or the only property when there's just one).
    * for file parts with a fixed content type (e.g. HttpPart<File<"image/png">>),
    * uses a MultipartContent type with the content type baked in.
    */
@@ -2657,16 +2710,19 @@ export class ClientAdapter {
     let isExactName = false;
     let partName: string | undefined;
     if (paramType.isGeneratedName) {
-      // tcgc wraps inline multipart params in a generated model with a single property.
-      // unwrap to the inner property to get the actual param name and type.
-      if (paramType.properties.length !== 1) {
+      // tcgc wraps inline multipart params in a generated model. when the inline body is
+      // spread into multiple method params, select the part corresponding to this param.
+      const prop =
+        paramType.properties.length === 1
+          ? paramType.properties[0]
+          : paramType.properties.find((p) => p.name === paramName);
+      if (!prop) {
         throw new AdapterError(
           "InternalError",
-          `unexpected number of properties: ${paramType.properties.length}`,
+          `didn't find multipart part for parameter ${paramName}`,
           paramType.__raw?.node,
         );
       }
-      const prop = paramType.properties[0];
       paramName = prop.name;
       isExactName = prop.isExactName;
       multipartOptions = prop.serializationOptions.multipart;
@@ -2687,8 +2743,19 @@ export class ClientAdapter {
         paramAsSdkType.kind === "array",
         multipartOptions.defaultContentTypes[0],
       );
+      if (!byVal && type.kind === "multipartContent") {
+        type = this.ta.getPtrType(type);
+      }
     } else if (paramAsSdkType.kind === "bytes" && paramAsSdkType.encode === "bytes") {
       type = this.ta.getReadSeekCloser(false);
+    } else if (
+      multipartOptions?.isMulti &&
+      paramAsSdkType.kind === "array" &&
+      paramAsSdkType.valueType.kind === "bytes" &&
+      paramAsSdkType.valueType.encode === "bytes"
+    ) {
+      // repeated raw byte parts (e.g. HttpPart<bytes>[]) are sent as one part per element
+      type = this.ta.getReadSeekCloser(true);
     } else {
       type = this.ta.getWireType(paramAsSdkType, true, true);
       if (!byVal && helpers.isPtrType(type)) {
@@ -3439,11 +3506,18 @@ export class ClientAdapter {
                 if (isQueryMember && param.value.kind === "null") {
                   continue;
                 }
+                const modelExample = <tcgc.SdkModelExampleValue>param.value;
                 const key = go.isQueryParameter(goParam)
                   ? goParam.queryParameter
-                  : (<go.PartialBodyParameter>goParam).serializedName;
-                const propertyValue = (<tcgc.SdkModelExampleValue>param.value).value[key];
-                if (isQueryMember && propertyValue === undefined) {
+                  : goParam.kind === "multipartFormBodyParam"
+                    ? getMultipartPartExampleKey(modelExample.type, goParam.partName)
+                    : (<go.PartialBodyParameter>goParam).serializedName;
+                const propertyValue = modelExample.value[key];
+                if (
+                  propertyValue === undefined &&
+                  (isQueryMember || !go.isRequiredParameter(goParam.style))
+                ) {
+                  // the example omits this optional value
                   continue;
                 }
                 const paramExample = new go.ParameterExample(
@@ -4049,4 +4123,27 @@ function isMultipartBodyType(type: tcgc.SdkType): type is tcgc.SdkModelType {
     }
   }
   return true;
+}
+
+/**
+ * returns the key tcgc uses for the specified multipart part in a model example.
+ * tcgc keys examples by the property's name, not its multipart part name.
+ *
+ * @param bodyType the multipart body model
+ * @param partName the multipart part name
+ * @returns the example key for the part
+ */
+function getMultipartPartExampleKey(bodyType: tcgc.SdkModelType, partName: string): string {
+  const prop = bodyType.properties.find(
+    (p) => (p.serializationOptions.multipart?.name ?? p.serializedName) === partName,
+  );
+  if (!prop) {
+    throw new AdapterError(
+      "InternalError",
+      `didn't find multipart part ${partName} for example`,
+      bodyType.__raw?.node,
+    );
+  }
+  // matches how tcgc's getSdkModelExample keys property examples
+  return prop.serializationOptions.json?.name ?? prop.__raw?.name ?? prop.name;
 }

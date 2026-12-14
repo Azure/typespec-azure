@@ -830,6 +830,10 @@ function dispatchForOperationBody(
     content += `${indent.get()}if ${vars.err()} != nil {\n${indent.push().get()}return nil, ${vars.err()}\n${indent.pop().get()}}\n`;
     content += `${indent.get()}${reader} := multipart.NewReader(req.Body, ${params}["boundary"])\n`;
     for (const param of multipartBodyParams) {
+      // literal parts have no formal parameter
+      if (go.isLiteralParameter(param.style)) {
+        continue;
+      }
       content += `${indent.get()}var ${scope.declareFor(param, param.name)} ${go.getTypeDeclaration(param.type, pkg)}\n`;
     }
 
@@ -845,7 +849,10 @@ function dispatchForOperationBody(
     content += `${indent.get()}${part}, ${err} = ${reader}.NextPart()\n`;
     content += `${indent.get()}if errors.Is(${err}, io.EOF) {\n${indent.push().get()}break\n`;
     content += `${indent.pop().get()}} else if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
-    content += `${indent.get()}var ${partContent} []byte\n`;
+    // literal parts are discarded unread so the buffer is only needed for the other parts
+    if (multipartBodyParams.some((param) => !go.isLiteralParameter(param.style))) {
+      content += `${indent.get()}var ${partContent} []byte\n`;
+    }
     content += `${indent.get()}switch ${fn} := ${part}.FormName(); ${fn} {\n`;
 
     // specify boolTarget if parsing bools happens in place.
@@ -977,6 +984,13 @@ function dispatchForOperationBody(
           caseContent += `${indent.get()}ContentType: ${contentType},\n`;
           caseContent += `${indent.get()}Filename: ${filename},\n`;
           caseContent += `${indent.pop().get()}})\n`;
+        } else if (!destIsByValue) {
+          caseContent += `${indent.get()}${paramVar} = &streaming.MultipartContent{\n`;
+          indent.push();
+          caseContent += `${indent.get()}Body: ${bodyContent},\n`;
+          caseContent += `${indent.get()}ContentType: ${contentType},\n`;
+          caseContent += `${indent.get()}Filename: ${filename},\n`;
+          caseContent += `${indent.pop().get()}}\n`;
         } else {
           caseContent += `${indent.get()}${paramVar}.Body = ${bodyContent}\n`;
           caseContent += `${indent.get()}${paramVar}.ContentType = ${contentType}\n`;
@@ -1014,8 +1028,14 @@ function dispatchForOperationBody(
     };
 
     for (const param of multipartBodyParams) {
+      if (go.isLiteralParameter(param.style)) {
+        // the part's value is fixed so it's accepted but not passed to the fake
+        content += `${indent.get()}case ${helpers.formatGoStringLiteral(param.partName)}:\n`;
+        continue;
+      }
       const paramVar = scope.lookup(param)!;
-      if (isModelType(param.type)) {
+      // a form data model is sent as a part per field, other models are sent as a JSON part
+      if (isModelType(param.type) && param.type.annotations.multipartFormData) {
         for (const field of param.type.fields) {
           content += emitCase(
             field.serializedName,
@@ -1924,12 +1944,12 @@ function parseHeaderPathQueryParams(
         indent.push();
         for (const param of params) {
           let byRef = "&";
+          // optional multipart params are declared as their pointer type thus are already by ref
           if (
             param.type.kind !== "ptr" ||
             (!go.isRequiredParameter(param.style) &&
               param.kind !== "bodyParam" &&
-              !go.isFormBodyParameter(param) &&
-              param.kind !== "multipartFormBodyParam")
+              !go.isFormBodyParameter(param))
           ) {
             byRef = "";
           }
