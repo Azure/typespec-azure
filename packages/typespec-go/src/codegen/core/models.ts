@@ -5,6 +5,7 @@
 
 import * as go from "../../codemodel/index.js";
 import * as naming from "../../naming/index.js";
+import { CodegenError } from "./errors.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
 import { Scope } from "./scope.js";
@@ -590,7 +591,27 @@ function generateDiscriminatorMarkerMethod(
     method += `\n${indent.get()}return &${type.rootType.name}{\n`;
     indent.push();
     for (const field of type.rootType.fields) {
-      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${field.name},\n`;
+      // the child's field can have a different name when it overrides the root's
+      // property with a different client name (e.g. a renamed discriminator).
+      const childField = modelDef.Model.fields.find((f) =>
+        field.propertyId !== undefined ? f.propertyId === field.propertyId : f.name === field.name,
+      );
+      if (!childField) {
+        throw new CodegenError(
+          "InternalError",
+          `failed to find field for ${type.rootType.name}.${field.name} in type ${modelDef.Model.name}`,
+        );
+      }
+      // an override can narrow the property's type (e.g. int64 to int32) which isn't assignable in Go
+      if (!isAssignable(field.type, childField.type, modelDef.Model.pkg)) {
+        const fieldType = go.getTypeDeclaration(field.type, modelDef.Model.pkg);
+        const childFieldType = go.getTypeDeclaration(childField.type, modelDef.Model.pkg);
+        throw new CodegenError(
+          "UnsupportedTsp",
+          `field ${modelDef.Model.name}.${childField.name} of type ${childFieldType} overrides ${type.rootType.name}.${field.name} of type ${fieldType} which is not supported`,
+        );
+      }
+      method += `${indent.get()}${field.name}: ${modelDef.receiverName()}.${childField.name},\n`;
     }
     method += `${indent.pop().get()}}\n}\n\n`;
   }
@@ -599,6 +620,35 @@ function generateDiscriminatorMarkerMethod(
     desc: `${interfaceMethod} implements the ${type.name} interface for type ${modelDef.Model.name}.`,
     text: method,
   });
+}
+
+/**
+ * determines if a value of type source can be assigned to a field of type target in Go
+ *
+ * @param target the type of the field being assigned
+ * @param source the type of the value being assigned
+ * @param pkg the package in which the assignment is made
+ * @returns true if the assignment compiles
+ */
+function isAssignable(target: go.WireType, source: go.WireType, pkg: go.PackageType): boolean {
+  if (target.kind === "any") {
+    return true;
+  } else if (target.kind === "interface") {
+    // a discriminated type implements its interface and any of the interface's parents
+    let iface =
+      source.kind === "interface"
+        ? source
+        : go.isPtr(source, "polymorphicModel")
+          ? source.ptrType.interface
+          : undefined;
+    for (; iface; iface = iface.parent) {
+      if (iface === target) {
+        return true;
+      }
+    }
+    return false;
+  }
+  return go.getTypeDeclaration(target, pkg) === go.getTypeDeclaration(source, pkg);
 }
 
 function generateToMultipartForm(modelDef: ModelDef, indent: helpers.Indentation) {

@@ -33,6 +33,8 @@ export class TypeAdapter {
   private unionUsage?: Map<tcgc.SdkUnionType | tcgc.SdkEnumType, UnionUsage>;
 
   private readonly unionInterfaces = new Map<tcgc.SdkUnionType, go.Interface>();
+  // ids shared by model fields adapted from the same base-most property
+  private readonly propertyIds = new Map<tcgc.SdkModelPropertyType, number>();
 
   // maps a Go type name to the tcgc type it was created from
   private readonly typeNameSources = new Map<
@@ -937,11 +939,15 @@ export class TypeAdapter {
 
     let discriminatorField: string | undefined;
     switch (src.kind) {
-      case "model":
-        discriminatorField = src.properties.find(
+      case "model": {
+        const discriminatorProp = src.properties.find(
           (prop) => prop.kind === "property" && prop.discriminator,
-        )?.serializationOptions.json?.name;
+        );
+        // types used only in SSE payloads (e.g. @@usage without JSON) have no JSON options
+        discriminatorField =
+          discriminatorProp?.serializationOptions.json?.name ?? discriminatorProp?.serializedName;
         break;
+      }
       case "union": {
         if (!src.discriminatedOptions) {
           throw new AdapterError(
@@ -1204,7 +1210,17 @@ export class TypeAdapter {
 
   private getModelFields(model: tcgc.SdkModelType): Array<go.ModelField> {
     const content = helpers.aggregateProperties(this.ctx, model);
-    const fields = content.props.map((prop) => this.getModelField(prop, model));
+    const fields = content.props.map((prop) => {
+      const field = this.getModelField(prop, model);
+      const origin = content.origins.get(prop) ?? prop;
+      let propertyId = this.propertyIds.get(origin);
+      if (propertyId === undefined) {
+        propertyId = this.propertyIds.size;
+        this.propertyIds.set(origin, propertyId);
+      }
+      field.propertyId = propertyId;
+      return field;
+    });
     if (content.addlProps) {
       const annotations = new go.ModelFieldAnnotations(false, false, true, false);
       const addlPropsType = new go.Map(this.getMapValueType(content.addlProps, false, false));
@@ -1660,6 +1676,13 @@ export class TypeAdapter {
           `external type ${type.importPath}.${type.name} is not supported as a union variant`,
           variant.__raw?.node,
         );
+      } else if (type.kind === "polymorphicModel" && type.interface.rootType === type) {
+        // a discriminated base held by value would drop the fields of its subtypes
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `discriminated base type ${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
       } else if (!go.isUnionVariantType(type)) {
         throw new AdapterError(
           "UnsupportedTsp",
@@ -2035,6 +2058,7 @@ function recursiveVariantFieldName(type: go.WireType): string {
   switch (type.kind) {
     case "constant":
     case "model":
+    case "polymorphicModel":
       return type.name;
     case "encodedBytes":
       return "Bytes";
