@@ -1,7 +1,7 @@
 ---
-changeKind: internal
+changeKind: dependencies
 packages:
   - "@azure-tools/typespec-python"
 ---
 
-Sync mock API tests and `regenerate-common.ts` from `@typespec/http-client-python`.
+Bump `@typespec/http-client-python` to `0.40.1` and sync mock API tests and `regenerate-common.ts`.

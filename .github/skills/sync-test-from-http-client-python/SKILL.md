@@ -1,11 +1,11 @@
 ---
 name: sync-test-from-http-client-python
-description: "Sync mock API tests, test assets, and shared regeneration helpers from core/packages/http-client-python into packages/typespec-python, reconcile spector.config.yaml opt-ins against the installed @typespec/http-client-python version, and validate the synced tests."
+description: "Bump @typespec/http-client-python to the latest published npm version when newer, sync mock API tests, test assets, and shared regeneration helpers from core/packages/http-client-python into packages/typespec-python, reconcile spector.config.yaml opt-ins, and validate the synced tests."
 ---
 
 # Sync Tests from http-client-python
 
-Sync shared Python emitter test cases and CI helpers from the upstream `core/packages/http-client-python` submodule into `packages/typespec-python`, and validate that every synced test works with the installed `@typespec/http-client-python` package.
+Check for a newer published `@typespec/http-client-python` version (bumping `pnpm-workspace.yaml` and `pnpm-lock.yaml` when available), sync shared Python emitter test cases and CI helpers from the upstream `core/packages/http-client-python` submodule into `packages/typespec-python`, and validate that every synced test works with the installed `@typespec/http-client-python` package.
 
 ## Architecture and Scope
 
@@ -15,7 +15,7 @@ Sync shared Python emitter test cases and CI helpers from the upstream `core/pac
 - **Version lag caveat:** `core/` tracks `microsoft/typespec` `main` and may already contain tests for unreleased `@typespec/http-client-python` features. `packages/typespec-python` tests run against the published npm version of `@typespec/http-client-python`, not against `core/packages/http-client-python`.
 - **Opt-in caveat:** `packages/typespec-python/spector.config.yaml` is opt-in. `regenerate.ts` skips any Spector spec not enabled in `spector.config.yaml`, even if `pnpm sync` copies its test file into `tests/mock_api/`.
 
-Do not modify emitter production code, Spector specs, or the `core` submodule pointer while applying this skill. Do not bump `@typespec/http-client-python` unless the user explicitly asks to bump it.
+Do not modify emitter production code, Spector specs, or the `core` submodule pointer while applying this skill.
 
 ## Prerequisites
 
@@ -52,7 +52,21 @@ Run commands from the repository root unless a step specifies `packages/typespec
 
 ## Workflow
 
-### 1. Inspect Drift and Version Compatibility
+### 1. Bump `@typespec/http-client-python` if a Newer Version Is Published
+
+1. Query npm for the latest published version of `@typespec/http-client-python`:
+
+   ```bash
+   npm view @typespec/http-client-python version
+   ```
+
+2. Compare that version with the catalog entry in `pnpm-workspace.yaml` (`"@typespec/http-client-python": ">=X.Y.Z <1.0.0"`) and the resolved version in `pnpm-lock.yaml`.
+3. If the latest published version is newer than the currently resolved version:
+   - Update `"@typespec/http-client-python"` in `pnpm-workspace.yaml` to `">=<latest> <1.0.0"`.
+   - Run `pnpm install` from the repository root so `pnpm-lock.yaml` resolves the new version (set `UV_DEFAULT_INDEX` first if behind a corporate PyPI proxy). Inspect `git diff --stat pnpm-lock.yaml` to ensure only `@typespec/http-client-python` entries changed and no internal npm proxy tarball URLs were written into the lockfile; verify with `pnpm install --frozen-lockfile`.
+   - Rebuild `@azure-tools/typespec-python` (`pnpm turbo run --filter "@azure-tools/typespec-python..." build`).
+
+### 2. Inspect Drift and Version Compatibility
 
 1. Check current drift without modifying files:
 
@@ -60,14 +74,14 @@ Run commands from the repository root unless a step specifies `packages/typespec
    pnpm --dir packages/typespec-python run sync:check
    ```
 
-   If `sync:check` reports no drift, stop and report that `packages/typespec-python` is already in sync.
+   If `sync:check` reports no drift and no version bump was made, stop and report that `packages/typespec-python` is already up to date.
 
-2. Compare the installed `@typespec/http-client-python` version (from `pnpm-lock.yaml` / `pnpm-workspace.yaml`) with `core/packages/http-client-python/package.json` and `core/packages/http-client-python/CHANGELOG.md`.
+2. Compare the installed `@typespec/http-client-python` version (after Step 1) with `core/packages/http-client-python/package.json` and `core/packages/http-client-python/CHANGELOG.md`.
 3. For each drifted or added test file, inspect the upstream git history in `core/` (for example, `git -C core log -n 5 --oneline -- <path>`) to see whether the test is:
    - Pure test coverage for behavior already supported by the installed `@typespec/http-client-python` version, or
    - Paired with an emitter code change in an unreleased `@typespec/http-client-python` version.
 
-### 2. Run `pnpm sync` and Review Changes
+### 3. Run `pnpm sync` and Review Changes
 
 1. Run the sync script:
 
@@ -83,7 +97,7 @@ Run commands from the repository root unless a step specifies `packages/typespec
    - Removed local-only files under synced directories
    - Shared helper/config updates (`eng/scripts/ci/regenerate-common.ts`, `eng/scripts/ci/config/*`, `tests/requirements/*`, `dev_requirements.txt`, `.gitignore`)
 
-### 3. Reconcile `spector.config.yaml` and Incompatible Upstream Tests
+### 4. Reconcile `spector.config.yaml` and Incompatible Upstream Tests
 
 For every newly added or modified test file under `packages/typespec-python/tests/mock_api/`:
 
@@ -98,7 +112,7 @@ For every newly added or modified test file under `packages/typespec-python/test
 
 Never weaken test assertions or edit synced upstream tests just to force them to pass.
 
-### 4. Regenerate Affected Specs and Validate
+### 5. Regenerate Affected Specs and Validate
 
 Run targeted regeneration and tests from `packages/typespec-python` rather than regenerating every spec:
 
@@ -143,7 +157,7 @@ Run targeted regeneration and tests from `packages/typespec-python` rather than 
    - Confirm whether its spec is enabled in `spector.config.yaml` and was regenerated.
    - Confirm whether it depends on an unreleased `@typespec/http-client-python` change. If so, remove/revert the incompatible test pair (and any newly added `spector.config.yaml` opt-in for it) and re-run validation for the remaining synced tests.
 
-### 5. Format, Lint, and Add Chronus Change File
+### 6. Format, Lint, and Add Chronus Change File
 
 1. Run repository formatting and linting from the repository root:
 
@@ -159,21 +173,28 @@ Run targeted regeneration and tests from `packages/typespec-python` rather than 
    pnpm --dir packages/typespec-python run format:extra:check
    ```
 
-3. Add an `internal` Chronus change file for `@azure-tools/typespec-python` when creating a PR:
+3. Add a Chronus change file for `@azure-tools/typespec-python` when creating a PR:
+   - If `@typespec/http-client-python` was bumped, use `changeKind: dependencies`:
 
-   ```bash
-   pnpm change add @azure-tools/typespec-python --kind internal --message "Sync mock API tests and shared test helpers from \`@typespec/http-client-python\`."
-   ```
+     ```bash
+     pnpm change add @azure-tools/typespec-python --kind dependencies --message "Bump \`@typespec/http-client-python\` to <version> and sync mock API tests."
+     ```
 
-   If `pnpm change add` does not create a file because changes are uncommitted, create a uniquely named `.md` file under `.chronus/changes/` with `changeKind: internal` and `packages: ["@azure-tools/typespec-python"]`, then verify with `pnpm change verify`.
+   - If only tests/helpers were synced with no dependency bump, use `changeKind: internal`:
 
-4. Check `git status --short` and `git diff --check`. Confirm `core` and unintended `pnpm-lock.yaml` changes are not staged or modified.
+     ```bash
+     pnpm change add @azure-tools/typespec-python --kind internal --message "Sync mock API tests and shared test helpers from \`@typespec/http-client-python\`."
+     ```
 
-### 6. Report
+   If `pnpm change add` does not create a file because changes are uncommitted, create a uniquely named `.md` file under `.chronus/changes/` with the matching `changeKind` and `packages: ["@azure-tools/typespec-python"]`, then verify with `pnpm change verify`.
+
+4. Check `git status --short` and `git diff --check`. Confirm `core` is unmodified, and that `pnpm-workspace.yaml` / `pnpm-lock.yaml` are only modified when `@typespec/http-client-python` was bumped.
+
+### 7. Report
 
 Report clearly:
 
-- Installed `@typespec/http-client-python` version vs `core/` commit and version.
+- Whether `@typespec/http-client-python` was bumped (old version -> new version) vs `core/` commit and version.
 - Synced files (added, modified, removed) and any `spector.config.yaml` changes.
 - Any deferred/reverted tests and the exact reason (including upstream PR/version dependency).
 - Validation commands executed and their outcomes.
