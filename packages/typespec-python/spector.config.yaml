@@ -134,6 +134,7 @@ specs:
   "type/scalar": true
   "type/union": true
   "type/union/discriminated": true
+  "type/union/discriminated/extends": true
   "versioning/added": true
   "versioning/madeOptional": true
   "versioning/removed": true
