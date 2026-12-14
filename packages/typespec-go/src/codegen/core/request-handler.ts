@@ -910,7 +910,7 @@ function emitBody(
             }
             partText += emitMultipartContentTypeSetter(value, valueType, indent, scope);
           }
-          if (isJSONMultipartPart(valueType)) {
+          if (isModelMultipartPart(valueType)) {
             // model parts are sent as JSON. the []byte is written with an application/json content type
             imports.add("encoding/json");
             const data = scope.declare(`${naming.uncapitalize(param.name)}JSON`);
@@ -1294,6 +1294,21 @@ function emitQueryObject(
 }
 
 /**
+ * determines if a multipart part's value is a model (or a slice/map of models)
+ *
+ * @param type the part's type, with any pointer unwrapped
+ * @returns true if the part (or its elements) is a model
+ */
+function isModelMultipartPart(type: go.WireType): boolean {
+  const unwrapped = helpers.recursiveUnwrapMapSlice(type);
+  return (
+    unwrapped.kind === "interface" ||
+    unwrapped.kind === "polymorphicModel" ||
+    (unwrapped.kind === "model" && !unwrapped.annotations.multipartFormData)
+  );
+}
+
+/**
  * emits Go code to set ContentType on a MultipartContent variable if it has a fixed content type.
  * handles both direct MultipartContent and slices of MultipartContent.
  * returns the empty string if there's nothing to set.
@@ -1304,21 +1319,6 @@ function emitQueryObject(
  * @param scope the scope currently in effect
  * @returns setter code or the empty string
  */
-/**
- * determines if a multipart part's value must be marshalled to JSON
- *
- * @param type the part's type, with any pointer unwrapped
- * @returns true if the part (or its elements) is a model
- */
-function isJSONMultipartPart(type: go.WireType): boolean {
-  const unwrapped = helpers.recursiveUnwrapMapSlice(type);
-  return (
-    unwrapped.kind === "interface" ||
-    unwrapped.kind === "polymorphicModel" ||
-    (unwrapped.kind === "model" && !unwrapped.annotations.multipartFormData)
-  );
-}
-
 function emitMultipartContentTypeSetter(
   paramName: string,
   wireType: go.WireType,
