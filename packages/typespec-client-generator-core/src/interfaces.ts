@@ -22,13 +22,13 @@ import type {
 } from "@typespec/compiler";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import {
+  Visibility,
   type Authentication,
   type HttpAuth,
   type HttpOperation,
   type HttpOperationResponse,
   type HttpStatusCodeRange,
   type HttpVerb,
-  Visibility,
 } from "@typespec/http";
 import type { ContextNode } from "./internal-utils.js";
 
@@ -66,7 +66,9 @@ export interface TCGCContext {
   disableUsageAccessPropagationToBase: boolean;
   flattenUnionAsEnum?: boolean;
   enableLegacyHierarchyBuilding?: boolean;
+  convertDiscriminatedUnionsToModels?: boolean;
 
+  __discriminatedUnionModels?: Map<Union, Model>;
   __referencedTypeCache: Map<Type, SdkModelType | SdkEnumType | SdkUnionType | SdkNullableType>;
   __arrayDictionaryCache: Map<Type, SdkDictionaryType | SdkArrayType>;
   __methodParameterCache: Map<ModelProperty, SdkMethodParameter>;
@@ -74,6 +76,11 @@ export interface TCGCContext {
   __responseHeaderCache: Map<ModelProperty, SdkServiceResponseHeader>;
   __generatedNames: Map<Type, string>;
   __httpOperationCache: Map<Operation, HttpOperation>;
+  __clientLroMetadataCache: Map<Operation, LroMetadata | undefined>;
+  __lroStatusMetadataCache: Map<
+    Operation,
+    { responseModel: SdkModelType; properties: SdkLroStatusMetadata[] }
+  >;
   __tspTypeToApiVersions: Map<Type, string[]>;
   __explicitClients?: Set<SdkClient>;
   __rawClientsCache?: Map<Namespace | Interface | string, SdkClient>;
@@ -86,6 +93,7 @@ export interface TCGCContext {
   __namingContextPath: ContextNode[]; // Stack tracking the current traversal position for naming anonymous types.
   __orphanTypesCache?: (Model | Enum | Union)[]; // cached result of listOrphanTypes to avoid repeated namespace traversals
   __serviceToVersionsSdkEnum?: Map<Namespace, SdkEnumType>; // the SDK enum type for the versions enum (for each service).
+  __serviceAudienceEnumCache: Map<Namespace, SdkEnumType | undefined>; // cached service-level extensible audience enum per service namespace.
   __mutatedGlobalNamespace?: Namespace; // the root of all tsp namespaces for this instance. Starting point for traversal, so we don't call mutation multiple times
   __mutatedRealm?: unsafe_Realm; // the realm that contains all mutated types for this instance
   __packageVersions?: Map<Namespace, string[]>; // the package versions (for each service) from the service versioning config and api version setting in tspconfig.
@@ -118,6 +126,8 @@ export interface SdkContext<
 export interface SdkClient {
   kind: "SdkClient";
   name: string;
+  /** Whether a string client location requires preserving the exact client name. */
+  isExactName?: boolean;
   services: Namespace[];
   /** The type associated with this client. If it is created from string client location, or is a merged client, this will be undefined. */
   type?: Namespace | Interface;
@@ -187,6 +197,11 @@ export enum InitializedByFlags {
 export interface ClientInitializationOptions {
   parameters?: Model;
   initializedBy?: InitializedByFlags;
+}
+
+export interface ClientServiceAudienceOptions {
+  name?: string;
+  members?: Record<string, string>;
 }
 
 // Types for TCGC specific type  graph
@@ -515,7 +530,10 @@ export interface SdkEnumValueType<
   name: string;
   /** Whether name should be used exactly as-is, without casing transformations. */
   isExactName: boolean;
+  /** Original enum member value, or its TypeSpec name when no value is specified. */
   value: string | number;
+  /** Protocol-specific encoded names. Unset protocols use `value`. */
+  serializationOptions?: SerializationOptions;
   enumType: SdkEnumType;
   valueType: TValueType;
   /** Unique ID for the current type. */
@@ -615,8 +633,23 @@ export interface SdkClientInitializationType extends SdkTypeBase {
   isExactName: boolean;
   /** Initialization parameters. */
   parameters: (SdkEndpointParameter | SdkCredentialParameter | SdkMethodParameter)[];
+  /** Paired deployment configurations from the first service; initialization parameters are unchanged. */
+  serviceConfigurations?: {
+    defaultConfiguration: string;
+    configurations: SdkServiceConfiguration[];
+    /** Shared service-level extensible audience enum synthesized from OAuth2 `<audience>/.default` scopes. */
+    audience?: SdkEnumType;
+  };
   /** How to initialize a client. */
   initializedBy: InitializedByFlags;
+}
+
+/** A deployment's endpoint and authentication, independent of native constructor shape. */
+export interface SdkServiceConfiguration {
+  name: string;
+  endpoint: SdkEndpointType;
+  authentication: Authentication;
+  credential?: SdkCredentialParameter;
 }
 
 /**
@@ -1212,6 +1245,57 @@ export interface SdkLroServiceMetadata {
   finalResult?: SdkModelType | SdkArrayType | SdkBuiltInType | "void";
   finalEnvelopeResult?: SdkModelType | SdkArrayType | SdkBuiltInType | "void";
   finalResultPath?: string;
+  /**
+   * Auxiliary status-monitor properties marked with `@lroStatusMetadata`, in deterministic
+   * direct-then-inherited model/property order. Emitters expose values from the latest received
+   * status-monitor response (including initial, failed, and canceled responses) on the poller or
+   * operation. Values may be absent until received and are refreshed after each poll, not persisted
+   * in continuation tokens; the next poll repopulates them after rehydration.
+   */
+  statusMetadata?: SdkLroStatusMetadata[];
+  /**
+   * Server-issued SDK long-running operation identifiers selected from the linked status-monitor
+   * operation, ordered by availability: polling URL path first, then status-monitor body property.
+   * This does not drive polling and is distinct from a caller-supplied `Operation-Id` API parameter.
+   */
+  operationId?: SdkLroOperationIdMetadata[];
+}
+
+export interface SdkLroStatusMetadata {
+  /**
+   * Exact effective property from `pollingInfo.responseModel`. The value is auxiliary operation
+   * state, not the LRO status, error, logical result, or a polling/final location.
+   */
+  property: SdkModelPropertyType;
+  /**
+   * Segments to get the selected value from `pollingInfo.responseModel`.
+   * Currently contains only `property`, including for inherited properties.
+   * Uses the effective SDK property after hierarchy reconciliation.
+   */
+  propertySegments: SdkModelPropertyType[];
+}
+
+export type SdkLroOperationIdMetadata =
+  SdkLroOperationIdPathMetadata | SdkLroOperationIdPropertyMetadata;
+
+export interface SdkLroOperationIdPathMetadata {
+  kind: "path";
+  /** Exact URI link from the status-monitor step. */
+  source: SdkOperationLink;
+  /** Exact path parameter selected from the linked status-monitor operation. */
+  pathParameter: SdkPathParameter;
+}
+
+export interface SdkLroOperationIdPropertyMetadata {
+  kind: "property";
+  /** Exact property selected from the status-monitor response model. */
+  property: SdkModelPropertyType;
+  /**
+   * Segments from `pollingInfo.responseModel` to the operation ID, using the same property
+   * objects as the response model. Currently `[property]`: only direct or inherited properties
+   * are selectable, and inheritance does not add a response-body segment.
+   */
+  propertySegments: SdkModelPropertyType[];
 }
 
 export interface SdkNextOperationReference extends SdkLogicalOperationStep {
@@ -1246,6 +1330,8 @@ export interface SdkNextOperationLink extends SdkLogicalOperationStep {
   kind: "nextOperationLink";
   responseModel: SdkModelType;
   target: SdkOperationLink;
+  /** Explicitly linked polling operation, when one was declared. */
+  operation?: SdkServiceOperation;
 }
 
 /**
@@ -1256,13 +1342,21 @@ export interface SdkLroServicePollingStep {
   responseBody?: SdkModelType;
 }
 
-export interface SdkOperationLink {
-  kind: "link";
-  /** Indicates whether the link is in the response header or response body */
-  location: "ResponseHeader" | "ResponseBody" | "Self";
-  /** The property that contains the link */
-  property: SdkModelPropertyType;
-}
+export type SdkOperationLink =
+  | {
+      kind: "link";
+      /** Indicates that the link is in a response header. */
+      location: "ResponseHeader";
+      /** The response header that contains the link. */
+      property: SdkServiceResponseHeader;
+    }
+  | {
+      kind: "link";
+      /** Indicates that the link is in the response body or is the response body itself. */
+      location: "ResponseBody" | "Self";
+      /** The property that contains the link. */
+      property: SdkModelPropertyType;
+    };
 
 interface SdkLogicalOperationStep {
   /** The TypeSpec type that is returned by following a link or calling a lined operation */
@@ -1401,7 +1495,24 @@ export interface SdkPackage<TServiceOperation extends SdkServiceOperation> {
      * If value is a string, the service is versioned with the specified version.
      */
     apiVersions?: Map<string, string>;
+    /**
+     * ARM resource providers and resource types for management-plane packages.
+     * Omitted for non-ARM packages.
+     */
+    resourceProviders?: SdkResourceProviderMetadata[];
   };
+}
+
+/**
+ * ARM resource provider metadata for management-plane packages.
+ */
+export interface SdkResourceProviderMetadata {
+  /** ARM provider namespace, for example `"Microsoft.Storage"`. */
+  providerNamespace: string;
+  /** Resolved API version for these resource types, for example `"2024-01-01"` or `"all"`. Omitted when unversioned. */
+  apiVersion?: string;
+  /** Sorted, deduplicated resource types relative to the provider, for example `["storageAccounts", "storageAccounts/blobServices"]`. */
+  resourceTypes: string[];
 }
 
 /**
@@ -1458,7 +1569,7 @@ interface SdkExampleBase {
   /** Unique example name within the operation. */
   name: string;
   doc: string;
-  /** Path to the source JSON or YAML file containing the example. */
+  /** Path to the source JSON or YAML file, with `#id` appended for YAML examples with an explicit ID. */
   filePath: string;
   rawExample: any;
 }

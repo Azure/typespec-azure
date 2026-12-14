@@ -124,7 +124,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - Azure.Core `getLroProtocolMetadata` owns protocol discovery: initial response facts, polling links and bindings, terminal states, final-state-via, and required final requests.
 - TCGC selects the native LRO client result, envelope, and extraction path from those protocol facts. `lroMetadata.finalResponse.resultSegments` is independent of paging result segments for combined LRO+paging methods.
 - `lroMetadata.__raw`, `__raw_lro_metadata`, and Core's combined `getLroMetadata` remain compatibility projections; emitter code should consume the SDK metadata.
-- Legacy `@markAsLro` is a TCGC-only synthetic fallback. It does not create native Core protocol metadata or native LRO usage flags, and applying it to an already-native LRO reports `mark-as-lro-ineffective`.
+- Legacy `@markAsLro` is a TCGC-only synthetic fallback. It does not create native Core protocol metadata or native LRO usage flags, and applying it to an already-native LRO reports the `mark-as-lro-ineffective` error.
 
 ## Diagnostics
 
@@ -280,7 +280,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - `@clientOption` accepts model references in addition to value literals. TCGC converts the reference with `getClientTypeWithDiagnostics`, so `getClientOptions` returns an SDK type rather than a raw TypeSpec model.
 - Scoped transformations on the referenced model, including `@alternateType`, are applied for the consuming emitter.
 - The decorator requires an explicit language scope even though the TypeSpec signature keeps `scope` optional to produce the targeted `decorator-requires-scope` diagnostic.
-- This behavior is emitter-defined metadata, so unit tests in `test/decorators/client-option.test.ts` cover model conversion and alternate-type preservation. The `client-control` Spector spec supplies a model-reference carrier operation for emitter integration.
+- This behavior is emitter-defined metadata, so unit tests in `test/decorators/client-option.test.ts` cover model conversion and alternate-type preservation. Do not add a `client-control` carrier spec; human review removed metadata-only carrier scenarios.
 
 ## Linter Rules Documentation
 
@@ -306,7 +306,7 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 
 ## doc-updater Mechanics
 
-- The incremental `changes.commits[].diff` only contains `packages/typespec-client-generator-core/src/` (source) diffs — NOT the doc files those same PRs may have changed. So a source PR that adds a linter rule, reference table row, or howto section will already have those docs in the tree at checkout. Always check the current doc state before adding; the doc work may already be done, leaving only cross-cutting howto notes for you.
+- The incremental `changes.commits[].diff` contains source-path diffs, including implementation, declarations, and tests, but not the website docs those same changes may have updated. A source change that adds a linter rule, reference table row, or howto section may already have its docs in the checkout. Always check the current doc state before adding; only cross-cutting howto notes may be missing.
 - Validation/diagnostic-only changes (new warnings/errors) and linter rules do not need Spector coverage — Spector demonstrates positive wire-level client generation, not error conditions. Document them as `:::caution`/`:::note` admonitions in the relevant howto section instead of new `<ClientTabs>` blocks.
 
 ## Feedback Lessons (PR #4683)
@@ -381,3 +381,32 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - The value is `undefined` when there is no associated service or no service authentication. Multi-service clients use the first service, matching existing endpoint and credential metadata behavior.
 - `tcgc-output.yaml` preserves authentication option/scheme grouping but strips each `HttpAuth.model` compiler reference. An operation-level `@useAuth` does not replace the client-level service authentication metadata.
 - This is emitter-consumed type-graph metadata with no new generated SDK or wire behavior. Document it in `guideline.md`; do not add a Spector carrier scenario.
+
+## Native LRO Customization and Feedback
+
+- `mark-as-lro-ineffective` is an error, not a warning. Human correction established this distinction; `no-get-lro` is a separate suppressible linter warning for accepted legacy GET markers, and does not change SDK LRO generation or reject native-only GET LROs.
+- `@clientLroResult` selects a native LRO envelope model or a direct/inherited status-monitor property with model, scalar, or `unknown` type. It does not create an LRO, change protocol discovery, or remove required final requests. `use-valid-client-lro-result` warns about incompatible resource-result contracts.
+- `@lroStatusMetadata` selects auxiliary status-monitor properties, not structural status/error/result/location properties. `statusMetadata[].propertySegments` currently contains the exact effective property once, including for inherited or hierarchy-rebased properties. Emitters own latest-response accessors, failure/cancellation retention, and rehydration behavior; metadata is not serialized into continuation tokens.
+- `@lroOperationId` selects at most one linked-monitor path parameter and one string-like direct/inherited response property per scope. The path source precedes the property source. A modeled polling link is required for path selection; property segments are rooted at the polling response, not the final result.
+- Existing Spector scenarios for these features live under `azure/client-generator-core/lro/{metadata,operation-id,result}`. Inspect their request/response behavior before adding another scenario; type-graph-only and diagnostic variations remain unit-test concerns.
+
+## Unified Examples and Parameter Serialization
+
+- Unified examples are discovered from `examples.yaml` and immediate YAML files under `examples/`; multi-service packages use service simple-name directories. Explicit `examples-dir` disables discovery, and fallback to JSON is per service, not per operation.
+- `SdkHttpOperationExample.filePath` is project-root-relative and includes `#id` for explicitly identified YAML examples. `rawExample` is materialized in legacy HTTP shape; there is no separate SDK `id` field. The operation's API-version wire parameter name is preserved.
+- Query/path/header/cookie parameter types retain explicit serialization metadata without acquiring default JSON/XML names or body usage flags. Example property lookup falls back from the JSON name to the original TypeSpec name, then the SDK name.
+- `replaceResponseWithBytes` produces a method response with `encode: "bytes"` without mutating HTTP response encoding, including JSON's base64 bytes representation.
+
+## Union Identity and Naming
+
+- `SdkUnionType.variants` preserves string and symbol keys, order, and distinct alternatives that share a payload type. `variantTypes` has the same ordered values; explicit null is represented by a nullable wrapper. Synthesized alternatives have unique symbol keys.
+- An exact-named nullable union marks its named wrapper as exact. An anonymous nullable wrapper introduced by `@alternateType` is generated and not exact-named, while its inner exact-named union retains its flag.
+- String `@clientLocation(exact(...))` targets preserve virtual-client names and can reuse an existing group by normalized name. The raw client's optional `isExactName` propagates to `SdkClientType`.
+- `@friendlyName` templates using `{name}` honor the source's scoped `@clientName` by default without mutating compiler names. `use-client-name-for-friendly-name-source: false` preserves original-source naming. Plain `@clientName` does not disable emitter casing; only `exact()` requests that.
+- Array union constraints use compiler element assignability and are exempt from nominal model inheritance and single-union ownership checks. Dictionary and hybrid indexed-model constraints still use model hierarchy checks.
+
+## Scoped Metadata and Service Configurations
+
+- `unsupported-scope` recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`. It checks positive/negative names and options bags, including uninstantiated templates. Custom emitters can disable this linter without changing scope resolution. `client` is not an all-client scope.
+- Shared `@dynamicModel` targets models/namespaces and requires a positive `csharp` scope. Emitters opt in with `additionalDecorators`; namespace metadata is not copied to contained models. It is separate from the legacy C# decorator.
+- `SdkClientInitializationType.serviceConfigurations` contains paired endpoint/authentication/credential entries and `defaultConfiguration`, separately from unchanged HTTP-derived constructor parameters. It uses each client's first service only and does not fall back to later services. Authentication grouping and scopes remain local to each entry; serialized compiler model references are removed.

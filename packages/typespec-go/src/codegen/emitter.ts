@@ -107,6 +107,16 @@ export class Emitter {
           await write(`${snakeClientFileName(op.name)}.go`, op.content);
         }
 
+        const pathExpansionHelpers = core.generatePathExpansionHelpers(pkg);
+        if (pathExpansionHelpers.length > 0) {
+          await write("path_helpers.go", pathExpansionHelpers);
+        }
+
+        const queryExpansionHelpers = core.generateQueryExpansionHelpers(pkg);
+        if (queryExpansionHelpers.length > 0) {
+          await write("query_helpers.go", queryExpansionHelpers);
+        }
+
         const models = core.generateModels(pkg, this.codeModel.options, emitter);
         if (models.models.length > 0) {
           await write("models.go", models.models);
@@ -160,6 +170,11 @@ export class Emitter {
 
             await write("internal.go", serverContent.internals, fakePkg.kind);
 
+            const sseEncoders = fake.generateSseEncoders(fakePkg);
+            if (sseEncoders.length > 0) {
+              await write("sse_encoders.go", sseEncoders, fakePkg.kind);
+            }
+
             const polymorphics = core.generatePolymorphicHelpers(fakePkg);
             if (polymorphics.length > 0) {
               await write("polymorphic_helpers.go", polymorphics, fakePkg.kind);
@@ -185,7 +200,7 @@ export class Emitter {
     if (this.codeModel.root.kind !== "module") {
       return;
     }
-    const cloudConfig = core.generateCloudConfig(this.codeModel.root, this.codeModel.type);
+    const cloudConfig = core.generateCloudConfig(this.codeModel.root);
     if (cloudConfig.length > 0) {
       await this.fs.write(`${this.filePrefix}cloud_config.go`, cloudConfig);
     }

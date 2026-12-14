@@ -13,7 +13,7 @@ it("keeps only RPaaS-specific routing outside the general ARM all ruleset", () =
   for (const rule of $linter.rules) {
     expect(
       $linter.ruleSets?.all.enable?.[`@azure-tools/typespec-azure-resource-manager/${rule.name}`],
-    ).toBe(rule.name !== "use-scope-for-extension-routing");
+    ).toBe(!["use-scope-for-extension-routing", "use-standard-resource-path"].includes(rule.name));
   }
 });
 

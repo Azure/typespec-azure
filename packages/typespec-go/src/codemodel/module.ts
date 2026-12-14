@@ -5,7 +5,7 @@
 
 /* eslint-disable @typescript-eslint/no-unsafe-declaration-merging -- codemodel intentionally merges interface and class declarations of the same name to define its public API shape. */
 
-import * as path from "path";
+import { getBaseFileName } from "@typespec/compiler";
 import * as client from "./client.js";
 import * as result from "./result.js";
 import * as type from "./type.js";
@@ -48,6 +48,44 @@ export interface Module extends PackageBase {
    * e.g. github.com/contoso/module
    */
   identity: string;
+
+  /** the module's cloud configuration (cloud_config.go). absent when not required */
+  cloudConfig?: CloudConfig;
+}
+
+/** the module-wide azcore cloud configuration shared by all clients in the module */
+export interface CloudConfig {
+  /** the cloud.ServiceName value used to key the module's service configurations */
+  serviceName: string;
+
+  /** the service configurations to register, at most one per target cloud. never empty */
+  configurations: Array<ServiceConfiguration>;
+}
+
+/** well-known azcore cloud configuration identifiers */
+export type WellKnownCloudName = "AzureChina" | "AzureGovernment" | "AzurePublic";
+
+/** target cloud configuration in zz_cloud_config.go */
+export type ServiceConfigurationTarget =
+  | { kind: "wellKnown"; cloudName: WellKnownCloudName }
+  | { kind: "custom"; exportedVarName: string };
+
+/**
+ * a cloud.ServiceConfiguration registered in zz_cloud_config.go.
+ * instances are owned by the module's CloudConfig and shared by all clients that use them.
+ */
+export interface ServiceConfiguration {
+  /** authored configuration name (e.g. "public", "government") */
+  name: string;
+
+  /** target cloud configuration in zz_cloud_config.go */
+  target: ServiceConfigurationTarget;
+
+  /** OAuth2 resource/audience prefix (without scope suffix such as "/.default") */
+  audience: string;
+
+  /** cloud-bound endpoint URL or host template when the endpoint is provided by the cloud configuration */
+  endpoint?: string;
 }
 
 /** represents a Go package */
@@ -92,12 +130,60 @@ export function getPackageName(pkg: FakePackage | PackageContent | TestPackage):
     case "fake":
       return pkg.kind;
     case "module":
-      return path.basename(pkg.identity.replace(/\/v\d+$/, ""));
+      return getBaseFileName(pkg.identity.replace(/\/v\d+$/, ""));
     case "package":
       return pkg.name;
     case "test":
       return `${getPackageName(pkg.src)}_test`;
   }
+}
+
+/** returns the name of the generated function that decodes SSE frames into the specified union */
+export function getSseDecoderName(union: type.UnionStruct): string {
+  return `decode${union.name}`;
+}
+
+/** returns the name of the generated fake function that encodes the specified union as SSE frames */
+export function getSseEncoderName(union: type.UnionStruct): string {
+  return `encode${union.name}`;
+}
+
+/** returns the names of the package-level declarations generated for the package's content */
+export function getPackageSymbols(pkg: PackageContent): Set<string> {
+  const symbols = new Set<string>();
+  for (const union of pkg.unions) {
+    if (union.usage & type.UnionStructFlags.SseType) {
+      symbols.add(getSseDecoderName(union));
+    }
+  }
+  for (const constant of pkg.constants) {
+    symbols.add(constant.name);
+    symbols.add(constant.valuesFuncName);
+    for (const value of constant.values) {
+      symbols.add(value.name);
+    }
+  }
+  for (const declaration of [
+    ...pkg.models,
+    ...pkg.interfaces,
+    ...pkg.unions,
+    ...pkg.paramGroups,
+    ...pkg.responseEnvelopes,
+  ]) {
+    symbols.add(declaration.name);
+  }
+  for (const client of pkg.clients) {
+    symbols.add(client.name);
+    if (client.instance?.kind === "constructable") {
+      if (client.instance.options.kind === "clientOptions") {
+        symbols.add(client.instance.options.name);
+      }
+      for (const constructor of client.instance.constructors) {
+        symbols.add(constructor.name);
+      }
+    }
+  }
+  return symbols;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -150,6 +236,27 @@ export class ContainingModule implements ContainingModule {
   constructor(identity: string) {
     this.kind = "containingModule";
     this.identity = identity;
+  }
+}
+
+export class CloudConfig implements CloudConfig {
+  constructor(serviceName: string, configurations: Array<ServiceConfiguration>) {
+    this.serviceName = serviceName;
+    this.configurations = configurations;
+  }
+}
+
+export class ServiceConfiguration implements ServiceConfiguration {
+  constructor(
+    name: string,
+    target: ServiceConfigurationTarget,
+    audience: string,
+    endpoint?: string,
+  ) {
+    this.name = name;
+    this.target = target;
+    this.audience = audience;
+    this.endpoint = endpoint;
   }
 }
 

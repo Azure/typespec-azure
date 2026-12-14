@@ -1,0 +1,21 @@
+/** Accepted first words for boolean names, compared case-insensitively. */
+export const booleanNameVerbs: ReadonlySet<string> = new Set([
+  "is",
+  "enable",
+  "include",
+  "allow",
+  "use",
+  "has",
+  "should",
+  "disable",
+  "ignore",
+  "can",
+  "force",
+  "delete",
+  "exclude",
+  "require",
+  "requires",
+  "supports",
+  "contains",
+  "allows",
+]);

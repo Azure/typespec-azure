@@ -1,5 +1,37 @@
 # Changelog - @azure-tools/typespec-azure-rulesets
 
+## 0.75.0
+
+### Features
+
+- [#5423](https://github.com/Azure/typespec-azure/pull/5423) Extend `arm-resource-operation-response` to require PUT request bodies to match their associated resource and both 200 and 201 response bodies to use standard ARM resource models or custom resources declared with `CustomAzureResource<true>`. This covers the authoring guidance of `PutRequestResponseSchemeArm`, `PutGetPatchResponseSchema`, and `XmsResourceInPutResponse`.
+
+  Check resource operation contracts at each resolved scope, including resource models reused at multiple scopes.
+- [#6124](https://github.com/Azure/typespec-azure/pull/6124) Add the `csharp-use-bool-prefix` linter rule for C# boolean property and parameter names, using a maintained list of supported predicate prefixes.
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Enable `@azure-tools/typespec-client-generator-core/use-valid-client-lro-result` in the `client-sdk` ruleset.
+- [#6164](https://github.com/Azure/typespec-azure/pull/6164) Add the `resource-envelope-schema` rule for ARM resource identity properties and tags.
+- [#6038](https://github.com/Azure/typespec-azure/pull/6038) Define `@azure-tools/typespec-azure-resource-manager/missing-error-response` as disabled in the resource-manager preset.
+- [#5997](https://github.com/Azure/typespec-azure/pull/5997) Enable `@azure-tools/typespec-client-generator-core/unsupported-scope` in the `client-sdk` ruleset.
+- [#6163](https://github.com/Azure/typespec-azure/pull/6163) Add the opt-in `use-standard-resource-path` ARM rule for resource path shape, tracked-resource scope, and provider namespace validation.
+
+### Bug Fixes
+
+- [#6044](https://github.com/Azure/typespec-azure/pull/6044) Merge `list-operation-missing-pageable` into `list-response-envelope`, checking collection paging metadata and response envelopes together. Replace configurations and suppressions for the retired rule ID with `list-response-envelope`; the combined rule remains disabled in the resource-manager preset.
+
+
+## 0.74.0
+
+### Features
+
+- [#5878](https://github.com/Azure/typespec-azure/pull/5878) Add the `no-resource-name-conflict` ARM linter rule to detect duplicate logical resource names across services. Keep the rule opt-in in the Azure `resource-manager` ruleset. Document explicit resource naming for standard operations, specific extensions, legacy templates, and different scopes.
+- [#5974](https://github.com/Azure/typespec-azure/pull/5974) Add `no-resource-duplicates` to warn when `resolveArmResources` returns distinct records with the same case-insensitive resource type and instance path, retaining path parameter names. Register the rule disabled in the central `resource-manager` ruleset pending fixes to existing service specifications; it is available through explicit enablement or the ARM library's `all` ruleset.
+- [#5561](https://github.com/Azure/typespec-azure/pull/5561) Add the `use-union-hierarchy` linter rule to require non-string named unions to declare an `extends` constraint and model variants to inherit from the declared base and belong to only one model-based union hierarchy, enabled by the `client-sdk` ruleset. String unions do not require `extends`.
+
+### Bug Fixes
+
+- [#5883](https://github.com/Azure/typespec-azure/pull/5883) Enable `no-query-in-post` and `use-model-request-body` by default in the `resource-manager` ruleset.
+
+
 ## 0.73.0
 
 No changes, version bump only.

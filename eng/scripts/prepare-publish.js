@@ -1,7 +1,15 @@
+import { existsSync, readFileSync, writeFileSync } from "fs";
+import { resolve } from "path";
 import pc from "picocolors";
 import { parseArgs } from "util";
 import { runOrExit } from "../../core/packages/internal-build-utils/dist/src/common.js";
-import { CommandFailedError, checkForChangedFiles, coreRepoRoot, repoRoot } from "./helpers.js";
+import {
+  CommandFailedError,
+  checkForChangedFiles,
+  coreRepoRoot,
+  repoRoot,
+  run,
+} from "./helpers.js";
 
 const columns = process.stdout.columns;
 function log(...args) {
@@ -26,6 +34,7 @@ const args = parseArgs({
   options: {
     noCommit: { type: "boolean" },
     onlyBumpVersions: { type: "boolean" }, // Only bump version, skip any extra steps like updating the docs and regenerating samples
+    aiReleaseNotes: { type: "boolean" }, // Generate core AI notes and the Azure changelog before consuming changesets
     skipUpToDateCheck: { type: "boolean" }, // Skip the pre-publish state check (clean repo, changelogs present)
   },
   args: process.argv.slice(2),
@@ -62,6 +71,61 @@ await typespecRun("git", "fetch", "https://github.com/microsoft/typespec", "main
 if (production) {
   await typespecRun("git", "merge", "--ff-only", "FETCH_HEAD");
 }
+
+if (args.values.aiReleaseNotes) {
+  const coreContext = getReleaseNotesContext(coreRepoRoot, ["--package", "@typespec/compiler"]);
+  const coreSlug = `typespec-${coreContext.version.replaceAll(".", "-")}`;
+  const coreOutputPath = resolve(
+    coreRepoRoot,
+    `website/src/content/docs/release-notes/${coreSlug}.mdx`,
+  );
+  const azureContext = getReleaseNotesContext(repoRoot, ["--policy", "typespec-azure"]);
+  const azureOutputPath = resolve(
+    repoRoot,
+    `website/src/content/docs/docs/release-notes/release-${azureContext.releaseDate}.mdx`,
+  );
+  for (const outputPath of [coreOutputPath, azureOutputPath]) {
+    if (existsSync(outputPath)) {
+      throw new Error(`Release notes already exist at ${outputPath}; refusing to overwrite them.`);
+    }
+  }
+
+  await typespecRun(
+    "pnpm",
+    "exec",
+    "chronus",
+    "ai-release-notes",
+    "--tool",
+    "copilot",
+    "--policy",
+    "typespec-stable",
+    "--policy",
+    "typespec-preview",
+    "--output",
+    coreOutputPath,
+  );
+  const coreNotes = readFileSync(coreOutputPath, "utf-8");
+  if (!coreNotes.trim()) {
+    throw new Error("Chronus generated empty TypeSpec release notes.");
+  }
+  writeFileSync(
+    coreOutputPath,
+    `---\nslug: release-notes/${coreSlug}\ntitle: "${coreContext.version}"\nreleaseDate: ${coreContext.releaseDate}\nversion: "${coreContext.version}"\n---\n\n${coreNotes}`,
+  );
+
+  const azureNotes = run("pnpm", ["exec", "chronus", "changelog", "--policy", "typespec-azure"], {
+    cwd: repoRoot,
+    encoding: "utf-8",
+    stdio: ["ignore", "pipe", "inherit"],
+  }).stdout;
+  if (!azureNotes.trim()) {
+    throw new Error("Chronus generated an empty TypeSpec Azure changelog.");
+  }
+  writeFileSync(azureOutputPath, `---\ntitle: "${azureContext.version}"\n---\n\n${azureNotes}`, {
+    flag: "wx",
+  });
+}
+
 // Stage the typespec core publish
 await typespecRun("pnpm", "change", "version", "--exclude", "standalone");
 if (!args.values.onlyBumpVersions) {
@@ -129,6 +193,24 @@ async function checkPrePublishState() {
   }
 
   logSuccess("Repo state is clean");
+}
+
+function getReleaseNotesContext(cwd, scope) {
+  const contextResult = run(
+    "pnpm",
+    ["exec", "chronus", "ai-release-notes", "--context-only", "--format", "json", ...scope],
+    {
+      cwd,
+      encoding: "utf-8",
+      silent: true,
+      stdio: ["ignore", "pipe", "inherit"],
+    },
+  );
+  const context = JSON.parse(contextResult.stdout);
+  if (!context.version || !context.releaseDate) {
+    throw new Error(`Chronus did not return a release version and date for ${cwd}.`);
+  }
+  return context;
 }
 
 async function doubleRun(command, ...args) {

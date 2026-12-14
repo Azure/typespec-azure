@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Install [Node.js](https://nodejs.org/en/download/) 22 or above. (Verify by running `node --version`)
-- Install [Java](https://docs.microsoft.com/java/openjdk/download) 11 or above. (Verify by running `java --version`)
+- Install [Java](https://docs.microsoft.com/java/openjdk/download) 17 or above. (Verify by running `java --version`)
 - Install [Maven](https://maven.apache.org/download.cgi). (Verify by running `mvn --version`)
 - Install [TypeSpec](https://typespec.io/).
 
@@ -116,7 +116,9 @@ Specify the human readable name of the service. The name will be used for classe
 
 **Type:** `string`
 
-Specifies the directory for legacy JSON example files and disables unified YAML discovery. When unset, TCGC looks for `examples.yaml` or `examples/*.yaml` at the project root, falling back to legacy JSON files in `examples` when no unified files are present.
+Overrides the directory for legacy JSON example files. When unset, TCGC looks for `examples.yaml` or `examples/*.yaml` at the project root, falling back to legacy JSON files in `examples` when no unified files are present.
+
+**Caution:** explicitly setting this option disables unified YAML discovery. See [Author API examples in YAML](https://azure.github.io/typespec-azure/docs/howtos/examples/).
 
 ### `generate-samples`
 

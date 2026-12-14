@@ -19,9 +19,9 @@ const azureServiceSpecs = syncAzureRestApiSpecs() + "/";
 
 const compiler = pkgRoot + "node_modules/@typespec/compiler/cmd/tsp.js";
 
-// Stub tspconfig used for every compile so that upstream tspconfig.yaml files
-// (e.g. those shipped with azure-rest-api-specs) don't bleed emitter options
-// from azure-sdk-for-go into our regenerated test fixtures.
+// Stub tspconfig for synced REST API specs so their upstream options don't
+// bleed into our fixtures. Spector and local specs use normal config discovery
+// to preserve the project root used for loading examples.
 const stubConfig = pkgRoot + ".scripts/tspconfig.yaml";
 
 // Spec selection lives in the opt-in `spector.config.*.yaml` files (see
@@ -124,6 +124,11 @@ generate("gogenerate", gogenerate, "test/local/gogenerate", [
 const fakeserver = pkgRoot + "test/tsp/FakeServer";
 generate("fakeserver", fakeserver, "test/local/fakeserver");
 
+const sseregression = pkgRoot + "test/tsp/SseRegression";
+generate("sseregression", sseregression, "test/local/sseregression", [
+  "azcore-version=1.23.4-0.20261027204849-705fff0e3d0a",
+]);
+
 const containingmod = pkgRoot + "test/tsp/ContainingMod";
 generate("containingmod", containingmod, "test/local/containingmod/subpkg", [
   "containing-module=containingmod",
@@ -147,11 +152,21 @@ function loopSpec(group, root, prefix) {
       outDir = outDir.substring(0, outDir.lastIndexOf("/"));
     }
     outDir = outDir.substring(0, outDir.lastIndexOf("/"));
-    generate(module, root + values[0], `${prefix}/${outDir}/` + module, perTestOptions);
+    const moduleDir = `${prefix}/${outDir}/` + module;
+    // a client.tsp in the module dir is a local overlay (e.g. Go-specific @@clientName
+    // renames) that's imported alongside the upstream spec.
+    const overlay = pkgRoot + moduleDir + "/client.tsp";
+    generate(
+      module,
+      root + values[0],
+      moduleDir,
+      perTestOptions,
+      existsSync(overlay) ? overlay : undefined,
+    );
   }
 }
 
-function generate(moduleName, input, outputDir, perTestOptions) {
+function generate(moduleName, input, outputDir, perTestOptions, overlay) {
   if (!should_generate(moduleName)) {
     return;
   }
@@ -221,7 +236,9 @@ function generate(moduleName, input, outputDir, perTestOptions) {
     // VS Code can attach (via the "Attach to Default Port" launch config) and bind
     // breakpoints before the short-lived emitter runs.
     const nodeArgs = debug ? "--inspect-brk=9229 " : "";
-    const command = `node ${nodeArgs}${compiler} compile ${input} --emit=${emitter} --config=${stubConfig} ${options.join(" ")}`;
+    const configArg = input.startsWith(azureServiceSpecs) ? `--config=${stubConfig} ` : "";
+    const importArg = overlay ? `--import=${overlay} ` : "";
+    const command = `node ${nodeArgs}${compiler} compile ${input} --emit=${emitter} ${configArg}${importArg}${options.join(" ")}`;
     if (switches.includes("--verbose")) {
       console.log(command);
     }
