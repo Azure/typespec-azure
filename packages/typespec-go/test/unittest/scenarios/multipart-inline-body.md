@@ -1,6 +1,6 @@
 # An inline multipart body with multiple parts is spread into a parameter per part
 
-Regression test: TCGC wraps an inline `@multipartBody` in a generated model and spreads its parts into separate method parameters. Each parameter must be adapted from its own part rather than assuming the generated model has a single property. Repeated raw byte parts (`HttpPart<bytes>[]`) are sent as one part per element.
+Regression test: TCGC wraps an inline `@multipartBody` in a generated model and spreads its parts into separate method parameters. Each parameter must be adapted from its own part rather than assuming the generated model has a single property. Repeated raw byte parts (`HttpPart<bytes>[]`) are sent as one part per element. An optional part that shares its name with an optional query parameter gets a unique options field while keeping its part name.
 
 ## TypeSpec
 
@@ -21,6 +21,7 @@ model FileInfo {
 @post
 @route("/files")
 op uploadFile(
+  @query filename?: string,
   @header contentType: "multipart/form-data",
   @multipartBody body: {
     file: HttpPart<bytes>;
@@ -92,6 +93,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming"
 	"io"
 	"net/http"
+	"strings"
 )
 
 // MultipartInlineClient contains the methods for the MultipartInline group.
@@ -226,12 +228,17 @@ func (client *MultipartInlineClient) uploadFileCreateRequest(ctx context.Context
 	if err != nil {
 		return nil, err
 	}
+	reqQP := req.Raw().URL.Query()
+	if options != nil && options.Filename != nil {
+		reqQP.Set("filename", *options.Filename)
+	}
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
 	req.Raw().Header["Accept"] = []string{"application/json"}
 	formData := map[string]any{}
 	formData["file"] = file
 	formData["purpose"] = purpose
-	if options != nil && options.Filename != nil {
-		formData["filename"] = *options.Filename
+	if options != nil && options.FilenameParam != nil {
+		formData["filename"] = *options.FilenameParam
 	}
 	if err := runtime.SetMultipartFormData(req, formData); err != nil {
 		return nil, err
@@ -525,6 +532,7 @@ func (m *MultipartInlineServerTransport) dispatchUploadFile(req *http.Request) (
 	if m.srv.UploadFile == nil {
 		return nil, &nonRetriableError{errors.New("fake for method UploadFile not implemented")}
 	}
+	qp := req.URL.Query()
 	_, params, err := mime.ParseMediaType(req.Header.Get("Content-Type"))
 	if err != nil {
 		return nil, err
@@ -532,7 +540,7 @@ func (m *MultipartInlineServerTransport) dispatchUploadFile(req *http.Request) (
 	reader := multipart.NewReader(req.Body, params["boundary"])
 	var file io.ReadSeekCloser
 	var purpose testmodule.FilePurpose
-	var Filename *string
+	var FilenameParam *string
 	for {
 		var part *multipart.Part
 		part, err = reader.NextPart()
@@ -560,15 +568,17 @@ func (m *MultipartInlineServerTransport) dispatchUploadFile(req *http.Request) (
 			if err != nil {
 				return nil, err
 			}
-			Filename = to.Ptr(string(content))
+			FilenameParam = to.Ptr(string(content))
 		default:
 			return nil, fmt.Errorf("unexpected part %s", fn)
 		}
 	}
+	filenameParam := getOptional(qp.Get("filename"))
 	var options *testmodule.MultipartInlineClientUploadFileOptions
-	if !reflect.ValueOf(Filename).IsZero() {
+	if filenameParam != nil || !reflect.ValueOf(FilenameParam).IsZero() {
 		options = &testmodule.MultipartInlineClientUploadFileOptions{
-			Filename: Filename,
+			Filename:      filenameParam,
+			FilenameParam: FilenameParam,
 		}
 	}
 	respr, errRespr := m.srv.UploadFile(req.Context(), file, purpose, options)

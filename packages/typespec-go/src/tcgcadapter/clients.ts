@@ -2203,6 +2203,18 @@ export class ClientAdapter {
           param.name = name;
         }
       }
+      // params from different locations can share a name (e.g. a query param and an
+      // inline multipart part). each becomes a field of the options type so the names
+      // must be unique. only the Go name changes, wire names are tracked separately.
+      const fieldNames = new Set<string>();
+      for (const param of optionalGroup.params) {
+        let name = param.name;
+        while (fieldNames.has(name)) {
+          name += "Param";
+        }
+        fieldNames.add(name);
+        param.name = name;
+      }
     }
 
     return {
