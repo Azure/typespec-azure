@@ -26,8 +26,12 @@ model UserProperties {
 
   /** The user's email address */
   emailAddress: string;
+
+  ...DefaultProvisioningStateProperty;
 }
 ```
+
+`DefaultProvisioningStateProperty` adds an optional, read-only `provisioningState` with the standard terminal states. If you need custom states, see the [complete example](./step05.md).
 
 ## 2. **Define a model representing the resource type**
 

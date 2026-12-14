@@ -14,9 +14,10 @@ alias ArmCommonTypeVersionSpec = {
 };
 
 /**
- * @param definitionName Definition name
- * @param version Azure Resource Manager Version
- * @param referenceFile Reference file
+ * Associates a type with a versioned ARM common-types definition reference.
+ * @param definitionName The definition name; defaults to the decorated type name
+ * @param version The ARM common-types version or version specification; defaults to "v3"
+ * @param referenceFile The reference file; defaults to "types.json"
  */
 extern dec armCommonDefinition(
   target: Model | Enum | Union,
@@ -26,9 +27,10 @@ extern dec armCommonDefinition(
 );
 
 /**
- * @param definitionName Definition name
- * @param version Azure Resource Manager Version
- * @param referenceFile Reference file
+ * Associates a model property with a versioned ARM common-types parameter reference.
+ * @param definitionName The parameter name; defaults to the decorated property name
+ * @param version The ARM common-types version or version specification; defaults to "v3"
+ * @param referenceFile The reference file; defaults to "types.json"
  */
 extern dec armCommonParameter(
   target: ModelProperty,

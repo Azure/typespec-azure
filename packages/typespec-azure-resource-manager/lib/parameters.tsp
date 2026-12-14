@@ -86,7 +86,7 @@ model ResourceGroupLocationResource is ArmLocationResource<"ResourceGroup">;
 /**
  * Template for ARM location resources.  Use the parameter to specify
  * the parent of the location resource.
- * @template BaseType The parent of the location, one of "Subscription", "Tenant", "ResourceGroup", or "Extension".
+ * @template BaseType The base scope of the location: "Subscription", "Tenant", "ResourceGroup", "Location", or "Extension". Defaults to `never`, leaving the base scope unspecified; pass a scope explicitly when using this model as a location parent.
  *
  * @example
  * ```typespec
@@ -165,7 +165,7 @@ model ResourceParentParameters<
 }
 
 /**
- * The dynamic parameters of a list call for an extension resource instance.
+ * The dynamic parameters of an extension resource instance, including its resource keys.
  * @template Resource The extension resource
  */
 alias ExtensionResourceInstanceParameters<Resource extends Foundations.SimpleResource> = ResourceInstanceParameters<
@@ -174,7 +174,7 @@ alias ExtensionResourceInstanceParameters<Resource extends Foundations.SimpleRes
 >;
 
 /**
- * The dynamic parameters of a list call for a tenant resource instance.
+ * The dynamic parameters of a tenant resource instance, including its resource keys.
  * @template Resource the tenant resource
  */
 alias TenantInstanceParameters<Resource extends Foundations.SimpleResource> = ResourceInstanceParameters<
@@ -202,7 +202,7 @@ model SubscriptionActionScope {
 }
 
 /**
- * Template used by ArmTenantAction templates.
+ * Scope model used by `ArmProviderActionSync` and `ArmProviderActionAsync`.
  *
  *  @example
  * ```typespec

@@ -12,7 +12,7 @@ namespace Azure.ResourceManager;
  *
  * @example
  * ```typespec
- *  op get is ArmResourceRead<Employee, Response = ArmResponse<Employee>>;
+ *  op get is ArmResourceRead<Employee>;
  * ```
  */
 @doc("Azure operation completed successfully.")
@@ -71,10 +71,7 @@ model ArmDeletedResponse {
  *
  * @example
  * ```typespec
- * op delete is ArmResourceDeleteWithoutOkAsync<
- *  Employee,
- *  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
- *>;
+ * op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
  * ```
  */
 @doc("Resource deletion accepted.")
@@ -84,7 +81,7 @@ model ArmDeleteAcceptedLroResponse<
 > is ArmAcceptedLroResponse<"Resource deletion accepted.", LroHeaders>;
 
 /**
- * The response for synchronous Azure Resource Manager delete ACCEPTED
+ * The Azure Resource Manager 202 response accepting a delete request
  */
 @doc("Resource deletion accepted.")
 model ArmDeleteAcceptedResponse is ArmAcceptedResponse<"Resource deletion accepted.">;
@@ -210,7 +207,7 @@ model ArmAsyncOperationHeader<
 }
 
 /**
- * The default header for lro PUT and DELETE polling
+ * The Location header for long-running operation polling
  * @template LroPollingOptions The polling options when polling the url in the location header
  * @template FinalResult The ultimate final result of the logical operation
  * @template UrlValue The value type for the location header
@@ -277,10 +274,7 @@ model ArmCombinedLroHeaders<
  *
  * @example
  * ```typespec
- * op delete is ArmResourceDeleteWithoutOkAsync<
- *  Employee,
- *  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
- * >;
+ * op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
  * ```
  */
 @doc("Resource does not exist.")
@@ -384,9 +378,10 @@ model ArmResourceExistsResponse {
 
 /**
  * Resource is not found response
+ *
+ * @example
  * ```typespec
- * @head
- * op head(...ResourceInstanceParameters<Employee>): ArmResponse<Employee>  | ArmResourceNotFoundResponse;
+ * op checkExistence is ArmResourceCheckExistence<Employee>;
  * ```
  */
 @doc("The Azure resource is not found")

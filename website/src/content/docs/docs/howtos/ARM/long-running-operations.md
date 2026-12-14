@@ -23,6 +23,8 @@ The `Azure.ResourceManager` library provides the following header models for lon
 Each header model accepts a `FinalResult` parameter that indicates the type of the logical result
 of the operation. It is important that this value matches what the operation actually returns.
 
+The `lro-location-header` rule requires a `Location` header on `202` responses. Use `ArmCombinedLroHeaders` to add `Azure-AsyncOperation` while retaining `Location`. An existing Azure-AsyncOperation-only contract requires an ARM-reviewed exception and a suppression of that rule.
+
 ## CreateOrUpdate (PUT)
 
 The `ArmResourceCreateOrReplaceAsync` and `ArmResourceCreateOrUpdateAsync` templates use
@@ -83,21 +85,7 @@ The default `LroHeaders` for PATCH is:
 ArmLroLocationHeader<FinalResult = MyResource> & Azure.Core.Foundations.RetryAfterHeader
 ```
 
-### Customizing to use an Azure-AsyncOperation header
-
-To use an `Azure-AsyncOperation` header instead of `Location`, override the `LroHeaders` parameter.
-Set `FinalResult` to the resource type:
-
-```typespec
-op update is ArmCustomPatchAsync<
-  MyResource,
-  MyResourcePatch,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = MyResource> &
-    Azure.Core.Foundations.RetryAfterHeader
->;
-```
-
-### Customizing to use both headers
+### Adding an Azure-AsyncOperation header
 
 To return both headers, use `ArmCombinedLroHeaders`. Set `FinalResult` to the resource type:
 
@@ -124,29 +112,17 @@ op delete is ArmResourceDeleteWithoutOkAsync<MyResource>;
 The default `LroHeaders` for DELETE is:
 
 ```
-ArmLroLocationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
 ```
 
-### Customizing to use an Azure-AsyncOperation header
-
-To use an `Azure-AsyncOperation` header instead of `Location`, override the `LroHeaders` parameter.
-Keep `FinalResult` as `void` because delete operations do not return a resource body:
-
-```typespec
-op delete is ArmResourceDeleteWithoutOkAsync<
-  MyResource,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
->;
-```
-
-### Customizing to use both headers
+### Adding an Azure-AsyncOperation header
 
 To return both headers, use `ArmCombinedLroHeaders`. Keep `FinalResult` as `void`:
 
 ```typespec
 op delete is ArmResourceDeleteWithoutOkAsync<
   MyResource,
-  LroHeaders = ArmCombinedLroHeaders<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```
 
@@ -177,34 +153,10 @@ op restart is ArmResourceActionNoResponseContentAsync<MyResource, RestartRequest
 The default `LroHeaders` for a no-content POST action is:
 
 ```
-ArmLroLocationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+ArmLroLocationHeader & Azure.Core.Foundations.RetryAfterHeader
 ```
 
-### Customizing to use an Azure-AsyncOperation header
-
-Override the `LroHeaders` parameter. Set `FinalResult` to match the response type of the action:
-
-```typespec
-op startMigration is ArmResourceActionAsync<
-  MyResource,
-  MigrationRequest,
-  MigrationResponse,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = MigrationResponse> &
-    Azure.Core.Foundations.RetryAfterHeader
->;
-```
-
-For an action with no response content, set `FinalResult` to `void`:
-
-```typespec
-op restart is ArmResourceActionNoResponseContentAsync<
-  MyResource,
-  RestartRequest,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
->;
-```
-
-### Customizing to use both headers
+### Adding an Azure-AsyncOperation header
 
 To return both headers, use `ArmCombinedLroHeaders`. Set `FinalResult` to match the response type:
 
@@ -224,6 +176,6 @@ For an action with no response content:
 op restart is ArmResourceActionNoResponseContentAsync<
   MyResource,
   RestartRequest,
-  LroHeaders = ArmCombinedLroHeaders<FinalResult = void> & Azure.Core.Foundations.RetryAfterHeader
+  LroHeaders = ArmCombinedLroHeaders & Azure.Core.Foundations.RetryAfterHeader
 >;
 ```

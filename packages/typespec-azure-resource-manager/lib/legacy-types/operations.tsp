@@ -123,7 +123,7 @@ interface RoutedOperations<
    * A long-running resource Update (PATCH)
    * @template Resource the resource being updated
    * @template PatchModel the PATCH request model
-   * @template LroHeaders Optional.  Allows overriding the lro headers returned on resource create
+   * @template LroHeaders Optional. Allows overriding the LRO headers returned in the accepted update response
    * @template Parameters Optional. Additional parameters after the path parameters
    * @template Response Optional. The success response(s) for the PATCH operation
    * @template OptionalRequestBody Optional. Indicates whether the request body is optional
@@ -157,7 +157,9 @@ interface RoutedOperations<
     ...ParentParameters,
     ...ResourceTypeParameter,
     ...Parameters,
-    @doc("Resource create parameters.") @armBodyRoot(OptionalRequestBody) properties: PatchModel,
+    @doc("The resource properties to be updated.")
+    @armBodyRoot(OptionalRequestBody)
+    properties: PatchModel,
   ): Response | OverrideErrorType;
 
   /**
@@ -189,7 +191,9 @@ interface RoutedOperations<
     ...ParentParameters,
     ...ResourceTypeParameter,
     ...Parameters,
-    @doc("Resource create parameters.") @armBodyRoot(OptionalRequestBody) properties: PatchModel,
+    @doc("The resource properties to be updated.")
+    @armBodyRoot(OptionalRequestBody)
+    properties: PatchModel,
   ): Response | OverrideErrorType;
 
   /**

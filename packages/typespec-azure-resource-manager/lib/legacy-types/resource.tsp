@@ -46,13 +46,13 @@ model TrackedResourceWithOptionalLocation<
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...ETagProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...Azure.ResourceManager.Legacy.EntityTagProperty;
  * }
  * ```
  */
 alias EntityTagProperty = {
-  /** "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.") */
+  /** If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. */
   @visibility(Lifecycle.Read)
   etag?: string;
 };
@@ -92,16 +92,16 @@ model ExtendedLocationOptional {
 model ResourceWithPathParameter {}
 
 /**
- * Model representing the  `kind` envelope property only for use with a polymorphic resource..
- * Spread this model into a resource model if the resource support ARM `kind`.
+ * Model representing the  `kind` envelope property only for use with a polymorphic resource.
+ * Spread this model into a resource model if the resource supports ARM `kind`.
  * @template Type The type of the kind property. Default is string. However you can pass a union with string values.
  *
  * @example
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...PolymorphicResourceKindProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty;
  * }
  * ```
  */

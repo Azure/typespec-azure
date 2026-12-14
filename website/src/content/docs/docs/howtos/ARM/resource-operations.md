@@ -257,9 +257,7 @@ Parameters to the template are the ResourceType and the model for the operation 
 
 ### Actions that take no input but produce output (data retrieval actions)
 
-Some operations return data or paged lists of data. TypeSpec does not yet provide templates for
-these kinds of actions, but here are two templates that you could reuse in your own specification,
-described in the next section of the document:
+Use `ArmResourceActionSync` or `ArmResourceActionAsync` with `void` as the request type for actions that take no input. For paged results, use a page model and mark the operation with `@list`, as shown below:
 
 - [Synchronous Resource List Actions](#synchronous-list-action)
 - [Asynchronous List Action](#asynchronous-list-action)
@@ -336,74 +334,47 @@ standard ARM response types to help with reusability and compliance.
 There are a number of model types which specify common parameters which are used in resource type
 operations:
 
-| Model                           | In           | Description                                                 |
-| ------------------------------- | ------------ | ----------------------------------------------------------- |
-| `ApiVersionParameter`           | query        | api-version parameter                                       |
-| `SubscriptionIdParameter`       | path         | Subscription ID path parameter                              |
-| `ResourceGroupNameParameter`    | path         | Resource Group Name path parameter                          |
-| `ResourceInstanceParameters<T>` | path & query | Identity parameters for a resource, with api-version        |
-| `ResourceParentParameters<T>`   | path & query | Identity Parameters for listing by parent, with api-version |
-| `ResourceUriParameter`          | path         | Resource uri path parameter for Extension resources         |
-| `OperationIdParameter`          | path         | Operation Id path parameter                                 |
+| Model                                    | In           | Description                                                 |
+| ---------------------------------------- | ------------ | ----------------------------------------------------------- |
+| `ApiVersionParameter`                    | query        | api-version parameter                                       |
+| `SubscriptionIdParameter`                | path         | Subscription ID path parameter                              |
+| `CommonTypes.ResourceGroupNameParameter` | path         | Resource Group Name path parameter                          |
+| `ResourceInstanceParameters<T>`          | path & query | Identity parameters for a resource, with api-version        |
+| `ResourceParentParameters<T>`            | path & query | Identity Parameters for listing by parent, with api-version |
+| `ResourceUriParameter`                   | path         | Resource uri path parameter for Extension resources         |
+| `CommonTypes.OperationIdParameter`       | path         | Operation Id path parameter                                 |
 
 ### Synchronous List Action
 
-Here is a sample template for resource list actions that return synchronously, using the common
-building blocks.
+Use `ArmResourceActionSync` with a `void` request and `ResourceListCustomResult` for a page of non-resource results:
 
 ```typespec
-// Template definition
-@autoRoute
-@armResourceAction(TResource)
-@post
-op ArmResourceListActionSync<
-  TResource extends Foundations.SimpleResource,
-  TResponse extends object
->(...ResourceInstanceParameters<TResource>): ArmResponse<TResponse> | ErrorResponse;
-
-// Usage
-
-// The model for each data record
 model Widget {
   name: string;
   color: string;
 }
-@armResourceOperations(MyResource)
+
+@armResourceOperations
 interface MyResourceOperations {
-  // ResourceListResult<T> produces a Pageable list of T
-  listWidgets is ArmResourceListActionSync<MyResource, ResourceListResult<Widget>>;
+  @list
+  listWidgets is ArmResourceActionSync<MyResource, void, ResourceListCustomResult<Widget>>;
 }
 ```
 
 ### Asynchronous List Action
 
-Here is a sample template for resource list actions that return asynchronously, using the common
-building blocks.
+Use `ArmResourceActionAsync` for the same action with long-running operation polling. Its default LRO headers preserve the page type as the final result:
 
 ```typespec
-// Template definition
-@autoRoute
-@armResourceAction(TResource)
-@post
-op ArmResourceListActionAsync<
-  TResource extends Foundations.SimpleResource,
-  TResponse extends object
->(...ResourceInstanceParameters<TResource>):
-  | ArmResponse<TResponse>
-  | ArmAcceptedResponse
-  | ErrorResponse;
-
-// Usage
-
-// The model for each data record
 model Widget {
   name: string;
   color: string;
 }
-@armResourceOperations(MyResource)
+
+@armResourceOperations
 interface MyResourceOperations {
-  // ResourceListResult<T> produces a Pageable list of T
-  listWidgets is ArmResourceListActionAsync<MyResource, ResourceListResult<Widget>>;
+  @list
+  listWidgets is ArmResourceActionAsync<MyResource, void, ResourceListCustomResult<Widget>>;
 }
 ```
 
@@ -452,22 +423,16 @@ select the desired path:
 @armResourceOperations
 interface OperationStatuses {
   // Tenant scope (default)
-  getTenantStatus is GetResourceOperationStatus;
+  getTenantStatus is Azure.ResourceManager.GetResourceOperationStatus;
 
   // Subscription scope
-  getSubscriptionStatus is GetResourceOperationStatus<ArmOperationStatus, SubscriptionActionScope>;
+  getSubscriptionStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionActionScope>;
 
   // Tenant + location scope
-  getTenantLocationStatus is GetResourceOperationStatus<
-    ArmOperationStatus,
-    TenantLocationActionScope
-  >;
+  getTenantLocationStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = TenantLocationActionScope>;
 
   // Subscription + location scope
-  getSubscriptionLocationStatus is GetResourceOperationStatus<
-    ArmOperationStatus,
-    SubscriptionLocationActionScope
-  >;
+  getSubscriptionLocationStatus is Azure.ResourceManager.GetResourceOperationStatus<Scope = SubscriptionLocationActionScope>;
 }
 ```
 
@@ -491,6 +456,9 @@ model WidgetOperationStatusProperties {
 
 @armResourceOperations
 interface OperationStatuses {
-  getStatus is GetResourceOperationStatus<WidgetOperationStatus, SubscriptionActionScope>;
+  getStatus is Azure.ResourceManager.GetResourceOperationStatus<
+    WidgetOperationStatus,
+    SubscriptionActionScope
+  >;
 }
 ```

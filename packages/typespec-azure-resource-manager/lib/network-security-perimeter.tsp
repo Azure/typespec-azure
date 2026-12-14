@@ -10,10 +10,10 @@ using Azure.ResourceManager.Private;
  * @template ResourceName Optional. The name of the network security perimeter configuration resource in this context, by default, this is `{targetResourceName}NetworkSecurityPerimeterConfiguration`.
  * @template ResourceParameter Optional. The name parameter for this NSP. By default, this is `NetworkSecurityPerimeterConfigurationNameParameter`.
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeNspConfigurationOps is NspConfigurations<NspConfiguration>;
+ * model MyNspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeNspConfigurationOps = NspConfigurations<MyNspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")
@@ -37,13 +37,13 @@ alias NspConfigurations<
  * provider namespace to enable NSP capabilities for their resources.
  *
  * @template KeyName Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`.
- * @template Description Optional. The documentary description of the NSP configuration resource name parameter.
+ * @template Description Optional. The description of the NSP configuration resource model.
  *
  * @example
- * ```ts
+ * ```typespec
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
- * alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
+ * model MyNspConfiguration is Azure.ResourceManager.NspConfiguration;
+ * alias EmployeeConfigOps = NspConfigurations<MyNspConfiguration>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a network security perimeter configuration for resource employee")

@@ -185,10 +185,7 @@ model Azure.ResourceManager.ArmDeleteAcceptedLroResponse<LroHeaders>
 #### Examples
 
 ```typespec
-op delete is ArmResourceDeleteWithoutOkAsync<
-  Employee,
-  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
->;
+op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
 ```
 
 #### Properties
@@ -199,7 +196,7 @@ op delete is ArmResourceDeleteWithoutOkAsync<
 
 ### `ArmDeleteAcceptedResponse` {#Azure.ResourceManager.ArmDeleteAcceptedResponse}
 
-The response for synchronous Azure Resource Manager delete ACCEPTED
+The Azure Resource Manager 202 response accepting a delete request
 
 ```typespec
 model Azure.ResourceManager.ArmDeleteAcceptedResponse
@@ -223,10 +220,7 @@ model Azure.ResourceManager.ArmDeletedNoContentResponse
 #### Examples
 
 ```typespec
-op delete is ArmResourceDeleteWithoutOkAsync<
-  Employee,
-  Response = ArmDeleteAcceptedLroResponse | ArmDeletedNoContentResponse
->;
+op delete is ArmResourceDeleteWithoutOkAsync<Employee>;
 ```
 
 #### Properties
@@ -304,9 +298,9 @@ model Azure.ResourceManager.ArmLocationResource<BaseType>
 
 #### Template Parameters
 
-| Name     | Description                                                                                   |
-| -------- | --------------------------------------------------------------------------------------------- |
-| BaseType | The parent of the location, one of "Subscription", "Tenant", "ResourceGroup", or "Extension". |
+| Name     | Description                                                                                                                                                                                                                         |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BaseType | The base scope of the location: "Subscription", "Tenant", "ResourceGroup", "Location", or "Extension". Defaults to `never`, leaving the base scope unspecified; pass a scope explicitly when using this model as a location parent. |
 
 #### Examples
 
@@ -325,7 +319,7 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 ### `ArmLroLocationHeader` {#Azure.ResourceManager.ArmLroLocationHeader}
 
-The default header for lro PUT and DELETE polling
+The Location header for long-running operation polling
 
 ```typespec
 model Azure.ResourceManager.ArmLroLocationHeader<LroPollingOptions, FinalResult, UrlValue>
@@ -508,14 +502,13 @@ op head(...ResourceInstanceParameters<Employee>): ArmResourceExistsResponse;
 Resource is not found response
 
 ```typespec
-@head
-op head(...ResourceInstanceParameters<Employee>):
-  | ArmResponse<Employee>
-  | ArmResourceNotFoundResponse;
+model Azure.ResourceManager.ArmResourceNotFoundResponse
 ```
 
+#### Examples
+
 ```typespec
-model Azure.ResourceManager.ArmResourceNotFoundResponse
+op checkExistence is ArmResourceCheckExistence<Employee>;
 ```
 
 #### Properties
@@ -569,7 +562,7 @@ model Azure.ResourceManager.ArmResponse<ResponseBody>
 #### Examples
 
 ```typespec
-op get is ArmResourceRead<Employee, Response = ArmResponse<Employee>>;
+op get is ArmResourceRead<Employee>;
 ```
 
 #### Properties
@@ -620,6 +613,7 @@ model Azure.ResourceManager.AvailabilityZonesProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
+  ...ResourceNameParameter<Foo>;
   ...AvailabilityZonesProperty;
 }
 ```
@@ -666,7 +660,7 @@ model Azure.ResourceManager.DefaultProvisioningStateProperty
 
 ```typespec
 model FooProperties {
-  // Only have standard Succeeded, Failed, Cancelled states
+  // Includes the standard Succeeded, Failed, Canceled states
   ...DefaultProvisioningStateProperty;
 }
 ```
@@ -679,7 +673,7 @@ model FooProperties {
 
 ### `EncryptionProperty` {#Azure.ResourceManager.EncryptionProperty}
 
-Model used only to spread in the `encryption` envelope property for a resource.
+Spread this model into a resource properties model to include encryption configuration.
 All encryption configuration for a resource.
 
 ```typespec
@@ -689,8 +683,8 @@ model Azure.ResourceManager.EncryptionProperty
 #### Examples
 
 ```typespec
-model Foo is TrackedResource<FooProperties> {
-  ...Encryption;
+model FooProperties {
+  ...EncryptionProperty;
 }
 ```
 
@@ -712,7 +706,7 @@ model Azure.ResourceManager.EntityTagProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...EntityTagProperty;
 }
 ```
@@ -879,7 +873,7 @@ model Azure.ResourceManager.ManagedByProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ManagedByProperty;
 }
 ```
@@ -969,20 +963,20 @@ model Azure.ResourceManager.PrivateEndpointConnectionResource<Description>
 
 #### Template Parameters
 
-| Name        | Description                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------------- |
-| Description | Optional. The documentary description of the private endpoint connection resource name parameter. |
+| Name        | Description                                                                  |
+| ----------- | ---------------------------------------------------------------------------- |
+| Description | Optional. The description of the private endpoint connection resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model PrivateEndpointConnection is PrivateEndpointConnectionResource {}
-alias EmployeeConnectionOps is PrivateEndpoints<PrivateEndpointConnection>;
+model PrivateEndpointConnection is PrivateEndpointConnectionResource;
+alias EmployeeConnectionOps = PrivateEndpoints<PrivateEndpointConnection>;
 @armResourceOperations
 interface Employees {
- @doc("get a private endpoint connection for resource employee")
- getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+  @doc("get a private endpoint connection for resource employee")
+  getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
 }
 ```
 
@@ -1018,20 +1012,20 @@ model Azure.ResourceManager.PrivateLink<Description>
 
 #### Template Parameters
 
-| Name        | Description                                                                        |
-| ----------- | ---------------------------------------------------------------------------------- |
-| Description | Optional. The documentary description of the private link resource name parameter. |
+| Name        | Description                                                   |
+| ----------- | ------------------------------------------------------------- |
+| Description | Optional. The description of the private link resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model PrivateLink is PrivateLinkResource {}
-alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+model MyPrivateLink is PrivateLink;
+alias EmployeeConnectionOps = PrivateLinks<MyPrivateLink>;
 @armResourceOperations
 interface Employees {
- @doc("get a private endpoint connection for resource employee")
- getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+  @doc("Get a private link resource for employee")
+  getPrivateLink is EmployeeConnectionOps.Read<Employee>;
 }
 ```
 
@@ -1153,7 +1147,7 @@ model Azure.ResourceManager.ResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourceKindProperty;
 }
 ```
@@ -1202,11 +1196,7 @@ model Azure.ResourceManager.ResourceListResult<Resource>
 #### Examples
 
 ```typespec
-op list is ArmResourceActionSync<
-  Resource = Employee,
-  Request = void,
-  Response = ResourceListResult<Employee>
->;
+op list is ArmResourceListByParent<Employee>;
 ```
 
 #### Properties
@@ -1218,9 +1208,9 @@ op list is ArmResourceActionSync<
 
 ### `ResourceNameParameter` {#Azure.ResourceManager.ResourceNameParameter}
 
-Spread this model into ARM resource models to specify resource name parameter for its operations. If `Resource` parameter
-is specified, the resource name will be properly camel cased and pluralized for `@key` and `@segment`
-automatically. You can also apply explicit override with `KeyName` and `SegmentName` template parameters.
+Spread this model into ARM resource models to specify the resource name parameter for their operations.
+The required `Resource` parameter determines the default `@key` name (the camel-cased resource name followed by `Name`)
+and `@segment` (the pluralized camel-cased resource name). Override these defaults with `KeyName` and `SegmentName`.
 
 For additional decorators such as `@minLength`, you can use either augment decorator on `[Resource].name` or passing in a scalar string type with decorators.
 
@@ -1242,12 +1232,7 @@ model Azure.ResourceManager.ResourceNameParameter<Resource, KeyName, SegmentName
 
 ```typespec
 model Employee is TrackedResource<EmployeeProperties> {
-  ...ResourceNameParameter<
-    Resource = Employee,
-    KeyName = "employeeName",
-    SegmentName = "employees",
-    NamePattern = "^[^<>%&:?#/\\\\]+$"
-  >;
+  ...ResourceNameParameter<Resource = Employee, NamePattern = "^[^<>%&:?#/\\\\]+$">;
 }
 ```
 
@@ -1269,7 +1254,7 @@ model Azure.ResourceManager.ResourceOperationOptions
 
 | Name               | Type      | Description                                                                                                                                |
 | ------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| resourceType?      | `Model`   | The resource type for the operations in the interface                                                                                      |
+| resourceType?      | `Model`   | Reserved for resource association; currently has no effect.                                                                                |
 | allowStaticRoutes? | `boolean` | If true, turns off autoRoute for the interface, so individual operations can choose static (`@route`) or automatic (`@autoRoute`) routing. |
 | omitTags?          | `boolean` | If true, turns off the default tagging of operations in the interface, so that individual operations must be individually tagged           |
 
@@ -1307,7 +1292,7 @@ model Azure.ResourceManager.ResourcePlanProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourcePlanProperty;
 }
 ```
@@ -1331,7 +1316,7 @@ model Azure.ResourceManager.ResourceSkuProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
+  ...ResourceNameParameter<Foo>;
   ...ResourceSkuProperty;
 }
 ```
@@ -1446,7 +1431,7 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 ### `TenantActionScope` {#Azure.ResourceManager.TenantActionScope}
 
-Template used by ArmTenantAction templates.
+Scope model used by `ArmProviderActionSync` and `ArmProviderActionAsync`.
 
 ```typespec
 model Azure.ResourceManager.TenantActionScope
@@ -1926,7 +1911,8 @@ model Azure.ResourceManager.BaseTypes.Agents.ResponseOutputProperty
 ### `ResponseProperties` {#Azure.ResourceManager.BaseTypes.Agents.ResponseProperties}
 
 Properties for a response generated by an agent for a given input,
-including its output, status, and usage.
+including its model and status. Spread `ResponseOutputProperty` into a derived
+properties model to include output items.
 
 ```typespec
 model Azure.ResourceManager.BaseTypes.Agents.ResponseProperties
@@ -2159,16 +2145,16 @@ model Azure.ResourceManager.CommonTypes.BillingScheduleChange
 
 #### Properties
 
-| Name           | Type                                                                                                                         | Description                                                                                                                                                                                                                   |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| effective      | [`BillingScheduleChangeEffectiveType`](./data-types.md#Azure.ResourceManager.CommonTypes.BillingScheduleChangeEffectiveType) | Indicates when the change is expected to become effective.                                                                                                                                                                    |
-| effectiveDate? | `utcDateTime`                                                                                                                | The absolute date when the change is expected to become effective. Required when `effective` = `AbsoluteDate`.                                                                                                                |
-| kind           | [`BillingScheduleChangeKind`](./data-types.md#Azure.ResourceManager.CommonTypes.BillingScheduleChangeKind)                   | The kind of change.                                                                                                                                                                                                           |
-| productCode?   | `Azure.Core.uuid`                                                                                                            | The new product identifier. When not specified, the resource's product code remains unchanged.                                                                                                                                |
-| productToken?  | `string`                                                                                                                     | Product token (JWT) identifying a specific version of the scheduled product. Can only be<br />specified when productCode is specified also.                                                                                   |
-| quantity?      | `int64`                                                                                                                      | The new number of instances of the product. When not specified, the resource's quantity remains unchanged.                                                                                                                    |
-| endDate?       | `utcDateTime`                                                                                                                | The new (coterminous) end date of the product. Can only be specified when effective = renewal.<br />When not specified, the resource's end date is calculated based on the renewal date and the<br />product's term duration. |
-| billingToken?  | `string`                                                                                                                     | Billing token (JWT) representing additional billing context.                                                                                                                                                                  |
+| Name           | Type                                                                                                                         | Description                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| effective      | [`BillingScheduleChangeEffectiveType`](./data-types.md#Azure.ResourceManager.CommonTypes.BillingScheduleChangeEffectiveType) | Indicates when the change is expected to become effective.                                                                                                                                                                        |
+| effectiveDate? | `utcDateTime`                                                                                                                | The absolute date when the change is expected to become effective. Required when `effective` = `AbsoluteDate`.                                                                                                                    |
+| kind           | [`BillingScheduleChangeKind`](./data-types.md#Azure.ResourceManager.CommonTypes.BillingScheduleChangeKind)                   | The kind of change.                                                                                                                                                                                                               |
+| productCode?   | `Azure.Core.uuid`                                                                                                            | The new product identifier. When not specified, the resource's product code remains unchanged.                                                                                                                                    |
+| productToken?  | `string`                                                                                                                     | Product token (JWT) identifying a specific version of the scheduled product. Can only be<br />specified when productCode is specified also.                                                                                       |
+| quantity?      | `int64`                                                                                                                      | The new number of instances of the product. When not specified, the resource's quantity remains unchanged.                                                                                                                        |
+| endDate?       | `utcDateTime`                                                                                                                | The new (coterminous) end date of the product. Can only be specified when `effective` = `Renewal`.<br />When not specified, the resource's end date is calculated based on the renewal date and the<br />product's term duration. |
+| billingToken?  | `string`                                                                                                                     | Billing token (JWT) representing additional billing context.                                                                                                                                                                      |
 
 ### `CheckNameAvailabilityRequest` {#Azure.ResourceManager.CommonTypes.CheckNameAvailabilityRequest}
 
@@ -2361,11 +2347,11 @@ model Azure.ResourceManager.CommonTypes.Identity
 
 #### Properties
 
-| Name         | Type                                                                                             | Description                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| principalId? | `Azure.Core.uuid`                                                                                | The principal ID of resource identity. The value must be an UUID. |
-| tenantId?    | `Azure.Core.uuid`                                                                                | The tenant ID of resource. The value must be an UUID.             |
-| type?        | [`ResourceIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.ResourceIdentityType) | The identity type.                                                |
+| Name         | Type                                                                                             | Description                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| principalId? | `Azure.Core.uuid`                                                                                | The principal ID of resource identity. The value must be a UUID. |
+| tenantId?    | `Azure.Core.uuid`                                                                                | The tenant ID of resource. The value must be a UUID.             |
+| type?        | [`ResourceIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.ResourceIdentityType) | The identity type.                                               |
 
 ### `IfMatchHeader` {#Azure.ResourceManager.CommonTypes.IfMatchHeader}
 
@@ -2405,12 +2391,12 @@ model Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentity
 
 #### Properties
 
-| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                                                             |
-| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.                                          |
-| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                                                            |
-| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. |
+| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                    |
+| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity. |
+| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                   |
+| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | The client ID of the delegated identity used to access the key encryption key URL. For example: f83c6b1b-4d34-47e4-bb34-9d83df58b540. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.                                           |
 
 ### `KeyVaultProperties` {#Azure.ResourceManager.CommonTypes.KeyVaultProperties}
 
@@ -2647,12 +2633,12 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationNameParameter<KeyName, R
 
 #### Template Parameters
 
-| Name                | Description                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| KeyName             | The name of the network security perimeter configuration resource name parameter.                                   |
-| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is "^[a-z][a-zA-Z0-9]*$") |
-| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                    |
-| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                  |
+| Name                | Description                                                                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| KeyName             | The name of the network security perimeter configuration resource name parameter.                                                          |
+| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is an empty string, with no pattern restriction) |
+| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                                           |
+| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                                         |
 
 #### Properties
 
@@ -2671,21 +2657,21 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationResource<KeyName, Descri
 
 #### Template Parameters
 
-| Name        | Description                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| KeyName     | Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`. |
-| Description | Optional. The documentary description of the NSP configuration resource name parameter.                                               |
+| Name        | Description                                                        |
+| ----------- | ------------------------------------------------------------------ |
+| KeyName     | The name of the NSP configuration resource name parameter.         |
+| Description | Optional. The description of the NSP configuration resource model. |
 
 #### Examples
 
-```ts
+```typespec
 namespace Microsoft.Contoso;
-model NspConfiguration is NspConfigurationResource {}
-alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
+model MyNspConfiguration is Azure.ResourceManager.NspConfiguration;
+alias EmployeeConfigOps = NspConfigurations<MyNspConfiguration>;
 @armResourceOperations
 interface Employees {
- @doc("get a network security perimeter configuration for resource employee")
- getNspConfiguration is EmployeeConfigOps.Read<Employee>;
+  @doc("get a network security perimeter configuration for resource employee")
+  getNspConfiguration is EmployeeConfigOps.Read<Employee>;
 }
 ```
 
@@ -2705,13 +2691,13 @@ model Azure.ResourceManager.CommonTypes.Operation
 
 #### Properties
 
-| Name          | Type                                                                                     | Description                                                                                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name?         | `string`                                                                                 | The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action" |
-| isDataAction? | `boolean`                                                                                | Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations.                          |
-| display?      | [`OperationDisplay`](./data-types.md#Azure.ResourceManager.CommonTypes.OperationDisplay) | Localized display information for this particular operation.                                                                                                                    |
-| origin?       | [`Origin`](./data-types.md#Azure.ResourceManager.CommonTypes.Origin)                     | The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"                                            |
-| actionType?   | [`ActionType`](./data-types.md#Azure.ResourceManager.CommonTypes.ActionType)             | Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.                                                                       |
+| Name          | Type                                                                                     | Description                                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name?         | `string`                                                                                 | The name of the operation, as per role-based access control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action" |
+| isDataAction? | `boolean`                                                                                | Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations.                      |
+| display?      | [`OperationDisplay`](./data-types.md#Azure.ResourceManager.CommonTypes.OperationDisplay) | Localized display information for this particular operation.                                                                                                                |
+| origin?       | [`Origin`](./data-types.md#Azure.ResourceManager.CommonTypes.Origin)                     | The intended executor of the operation; as in role-based access control (RBAC) and audit logs UX. Default value is "user,system"                                            |
+| actionType?   | [`ActionType`](./data-types.md#Azure.ResourceManager.CommonTypes.ActionType)             | Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.                                                                   |
 
 ### `OperationDisplay` {#Azure.ResourceManager.CommonTypes.OperationDisplay}
 
@@ -2746,7 +2732,7 @@ model Azure.ResourceManager.CommonTypes.OperationIdParameter
 
 ### `OperationListResult` {#Azure.ResourceManager.CommonTypes.OperationListResult}
 
-A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
+A list of REST API operations supported by an Azure Resource Provider. It contains a URL link to get the next set of results.
 
 ```typespec
 model Azure.ResourceManager.CommonTypes.OperationListResult
@@ -2845,14 +2831,14 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResult
 ### `PrivateEndpointConnectionListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 List of private endpoint connections associated with the specified resource before version v6.
 
 This model represents the standard `PrivateEndpointConnectionResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
 If you are migrating to v6 or above, use `PrivateEndpointConnectionResourceListResult` directly.
 
@@ -2909,7 +2895,7 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionNameParameter<K
 | KeyName             | The name of the private endpoint connection name parameter (default is "privateEndpointConnectionName") |
 | ResourceNamePattern | The regex pattern for the private endpoint connection name (default is "^[a-z][a-zA-Z0-9]*$")           |
 | MinLength           | The minimum length for the private endpoint connection name (default is 3)                              |
-| MaxLength           | The maximum length for the private endpoint connection name (default is 63                              |
+| MaxLength           | The maximum length for the private endpoint connection name (default is 63)                             |
 
 #### Properties
 
@@ -2980,14 +2966,14 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResult
 ### `PrivateLinkResourceListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 A list of private link resources for versions before v6.
 
 This model represents the standard `PrivateLinkResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
 If you are migrating to v6 or above, use `PrivateLinkResourceListResult` directly.
 
@@ -3036,7 +3022,7 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceNameParameter<Segment
 | Segment             | The resource type name for private links (default is privateLinkResources)              |
 | ResourceNamePattern | The regex pattern for the private link resource name (default is "^[a-z][a-zA-Z0-9]*$") |
 | MinLength           | The minimum length for the private link resource name (default is 3)                    |
-| MaxLength           | The maximum length for the private link resource name (default is 63                    |
+| MaxLength           | The maximum length for the private link resource name (default is 63)                   |
 
 #### Properties
 
@@ -3090,11 +3076,11 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkServiceConnectionState
 
 #### Properties
 
-| Name             | Type                                                                                                                                 | Description                                                                                      |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| status?          | [`PrivateEndpointServiceConnectionStatus`](./data-types.md#Azure.ResourceManager.CommonTypes.PrivateEndpointServiceConnectionStatus) | Indicates whether the connection has been Approved/Rejected/Removed by the owner of the service. |
-| description?     | `string`                                                                                                                             | The reason for approval/rejection of the connection.                                             |
-| actionsRequired? | `string`                                                                                                                             | A message indicating if changes on the service provider require any updates on the consumer.     |
+| Name             | Type                                                                                                                                 | Description                                                                                  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| status?          | [`PrivateEndpointServiceConnectionStatus`](./data-types.md#Azure.ResourceManager.CommonTypes.PrivateEndpointServiceConnectionStatus) | Indicates whether the connection is Pending, Approved, or Rejected.                          |
+| description?     | `string`                                                                                                                             | The reason for approval/rejection of the connection.                                         |
+| actionsRequired? | `string`                                                                                                                             | A message indicating if changes on the service provider require any updates on the consumer. |
 
 ### `ProvisioningIssue` {#Azure.ResourceManager.CommonTypes.ProvisioningIssue}
 
@@ -3131,7 +3117,7 @@ model Azure.ResourceManager.CommonTypes.ProvisioningIssueProperties
 
 ### `ProxyResource` {#Azure.ResourceManager.CommonTypes.ProxyResource}
 
-The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+The resource model definition for an Azure Resource Manager proxy resource. It will not have tags and a location
 
 ```typespec
 model Azure.ResourceManager.CommonTypes.ProxyResource
@@ -3156,7 +3142,7 @@ model Azure.ResourceManager.CommonTypes.Resource
 | id?         | `Azure.Core.armResourceIdentifier`                                           | Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} |
 | name?       | `string`                                                                     | The name of the resource                                                                                                                                                                  |
 | type?       | `Azure.Core.armResourceType`                                                 | The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"                                                                                 |
-| systemData? | [`SystemData`](./data-types.md#Azure.ResourceManager.CommonTypes.SystemData) | Azure Resource Manager metadata containing createdBy and modifiedBy information.                                                                                                          |
+| systemData? | [`SystemData`](./data-types.md#Azure.ResourceManager.CommonTypes.SystemData) | Azure Resource Manager metadata containing createdBy and lastModifiedBy information.                                                                                                      |
 
 ### `ResourceAssociation` {#Azure.ResourceManager.CommonTypes.ResourceAssociation}
 
@@ -3248,9 +3234,9 @@ model Azure.ResourceManager.CommonTypes.SubscriptionIdParameter
 
 #### Properties
 
-| Name           | Type              | Description                                                   |
-| -------------- | ----------------- | ------------------------------------------------------------- |
-| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be an UUID. |
+| Name           | Type              | Description                                                  |
+| -------------- | ----------------- | ------------------------------------------------------------ |
+| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be a UUID. |
 
 ### `SystemAssignedServiceIdentity` {#Azure.ResourceManager.CommonTypes.SystemAssignedServiceIdentity}
 
@@ -3322,7 +3308,7 @@ model Azure.ResourceManager.CommonTypes.TrackedResource
 **Deprecated**: Do not use this model. Instead, use Record<UserAssignedIdentity | null> directly. Using this model will result in a different client SDK when generated from TypeSpec compared to the Swagger.
 :::
 
-The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}. The dictionary values can be empty objects ({}) in requests.
+The set of user assigned identities associated with the resource. The userAssignedIdentities dictionary keys will be ARM resource ids in the form: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManagedIdentity/userAssignedIdentities/{identityName}'. The dictionary values can be empty objects ({}) in requests.
 
 ```typespec
 model Azure.ResourceManager.CommonTypes.UserAssignedIdentities
@@ -3577,12 +3563,12 @@ union Azure.ResourceManager.CommonTypes.IssueType
 
 #### Variants
 
-| Name                            | Type                                | Description                                                                                                                                                                                                                                                                   |
-| ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unknown                         | `"Unknown"`                         | Unknown issue type                                                                                                                                                                                                                                                            |
-| ConfigurationPropagationFailure | `"ConfigurationPropagationFailure"` | An error occurred while applying the network security perimeter (NSP) configuration.                                                                                                                                                                                          |
-| MissingPerimeterConfiguration   | `"MissingPerimeterConfiguration"`   | A network connectivity issue is happening on the resource which could be addressed either by adding new resources to the network security perimeter (NSP) or by modifying access rules.                                                                                       |
-| MissingIdentityConfiguration    | `"MissingIdentityConfiguration"`    | An managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. |
+| Name                            | Type                                | Description                                                                                                                                                                                                                                                                  |
+| ------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unknown                         | `"Unknown"`                         | Unknown issue type                                                                                                                                                                                                                                                           |
+| ConfigurationPropagationFailure | `"ConfigurationPropagationFailure"` | An error occurred while applying the network security perimeter (NSP) configuration.                                                                                                                                                                                         |
+| MissingPerimeterConfiguration   | `"MissingPerimeterConfiguration"`   | A network connectivity issue is happening on the resource which could be addressed either by adding new resources to the network security perimeter (NSP) or by modifying access rules.                                                                                      |
+| MissingIdentityConfiguration    | `"MissingIdentityConfiguration"`    | A managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. |
 
 ### `KeyEncryptionKeyIdentityType` {#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType}
 
@@ -3630,7 +3616,7 @@ union Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeterConfigurationPro
 
 ### `Origin` {#Azure.ResourceManager.CommonTypes.Origin}
 
-The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+The intended executor of the operation; as in role-based access control (RBAC) and audit logs UX. Default value is "user,system"
 
 ```typespec
 union Azure.ResourceManager.CommonTypes.Origin
@@ -3792,7 +3778,7 @@ model Azure.ResourceManager.Extension.ExtensionInstanceParameters<TargetResource
 | Name              | Type                                     | Description                                                   |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------- |
 | apiVersion        | `string`                                 | The API version to use for this operation.                    |
-| subscriptionId    | `Azure.Core.uuid`                        | The ID of the target subscription. The value must be an UUID. |
+| subscriptionId    | `Azure.Core.uuid`                        | The ID of the target subscription. The value must be a UUID.  |
 | resourceGroupName | `string`                                 | The name of the resource group. The name is case insensitive. |
 | provider          | `"Microsoft.TargetProviderNamespace"`    |                                                               |
 | extensionProvider | `"Microsoft.ExtensionProviderNamespace"` |                                                               |
@@ -3817,7 +3803,7 @@ model Azure.ResourceManager.Extension.ExtensionParentParameters<TargetResource, 
 | Name              | Type                                     | Description                                                   |
 | ----------------- | ---------------------------------------- | ------------------------------------------------------------- |
 | apiVersion        | `string`                                 | The API version to use for this operation.                    |
-| subscriptionId    | `Azure.Core.uuid`                        | The ID of the target subscription. The value must be an UUID. |
+| subscriptionId    | `Azure.Core.uuid`                        | The ID of the target subscription. The value must be a UUID.  |
 | resourceGroupName | `string`                                 | The name of the resource group. The name is case insensitive. |
 | provider          | `"Microsoft.TargetProviderNamespace"`    |                                                               |
 | extensionProvider | `"Microsoft.ExtensionProviderNamespace"` |                                                               |
@@ -3977,7 +3963,7 @@ model Azure.ResourceManager.Extension.ScopeParameter<Type>
 
 ```typespec
 model Employee {
-  ...ResourceUriParameter;
+  ...Extension.ScopeParameter;
 }
 ```
 
@@ -4038,7 +4024,7 @@ model Azure.ResourceManager.Extension.TargetBaseParameters<Resource>
 | Name              | Type                                  | Description                                                   |
 | ----------------- | ------------------------------------- | ------------------------------------------------------------- |
 | apiVersion        | `string`                              | The API version to use for this operation.                    |
-| subscriptionId    | `Azure.Core.uuid`                     | The ID of the target subscription. The value must be an UUID. |
+| subscriptionId    | `Azure.Core.uuid`                     | The ID of the target subscription. The value must be a UUID.  |
 | resourceGroupName | `string`                              | The name of the resource group. The name is case insensitive. |
 | provider          | `"Microsoft.TargetProviderNamespace"` |                                                               |
 
@@ -4061,7 +4047,7 @@ model Azure.ResourceManager.Extension.TargetParameters<Resource>
 | Name              | Type                                  | Description                                                   |
 | ----------------- | ------------------------------------- | ------------------------------------------------------------- |
 | apiVersion        | `string`                              | The API version to use for this operation.                    |
-| subscriptionId    | `Azure.Core.uuid`                     | The ID of the target subscription. The value must be an UUID. |
+| subscriptionId    | `Azure.Core.uuid`                     | The ID of the target subscription. The value must be a UUID.  |
 | resourceGroupName | `string`                              | The name of the resource group. The name is case insensitive. |
 | provider          | `"Microsoft.TargetProviderNamespace"` |                                                               |
 
@@ -4135,7 +4121,7 @@ model Azure.ResourceManager.Foundations.DefaultBaseParameters<Resource>
 | Name              | Type              | Description                                                            |
 | ----------------- | ----------------- | ---------------------------------------------------------------------- |
 | apiVersion        | `string`          | The API version to use for this operation.                             |
-| subscriptionId    | `Azure.Core.uuid` | The ID of the target subscription. The value must be an UUID.          |
+| subscriptionId    | `Azure.Core.uuid` | The ID of the target subscription. The value must be a UUID.           |
 | location          | `string`          | The name of Azure region.                                              |
 | resourceGroupName | `string`          | The name of the resource group. The name is case insensitive.          |
 | resourceUri       | `string`          | The fully qualified Azure Resource manager identifier of the resource. |
@@ -4187,11 +4173,11 @@ model Azure.ResourceManager.Foundations.LocationBaseParameters
 
 #### Properties
 
-| Name           | Type              | Description                                                   |
-| -------------- | ----------------- | ------------------------------------------------------------- |
-| apiVersion     | `string`          | The API version to use for this operation.                    |
-| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be an UUID. |
-| location       | `string`          | The location name.                                            |
+| Name           | Type              | Description                                                  |
+| -------------- | ----------------- | ------------------------------------------------------------ |
+| apiVersion     | `string`          | The API version to use for this operation.                   |
+| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be a UUID. |
+| location       | `string`          | The location name.                                           |
 
 ### `LocationScope` {#Azure.ResourceManager.Foundations.LocationScope}
 
@@ -4209,12 +4195,12 @@ model Azure.ResourceManager.Foundations.LocationScope<Resource>
 
 #### Properties
 
-| Name           | Type                             | Description                                                   |
-| -------------- | -------------------------------- | ------------------------------------------------------------- |
-| apiVersion     | `string`                         | The API version to use for this operation.                    |
-| subscriptionId | `Azure.Core.uuid`                | The ID of the target subscription. The value must be an UUID. |
-| location       | `string`                         | The location name.                                            |
-| provider       | `"Microsoft.ThisWillBeReplaced"` |                                                               |
+| Name           | Type                             | Description                                                  |
+| -------------- | -------------------------------- | ------------------------------------------------------------ |
+| apiVersion     | `string`                         | The API version to use for this operation.                   |
+| subscriptionId | `Azure.Core.uuid`                | The ID of the target subscription. The value must be a UUID. |
+| location       | `string`                         | The location name.                                           |
+| provider       | `"Microsoft.ThisWillBeReplaced"` |                                                              |
 
 ### `ProxyResourceUpdateModel` {#Azure.ResourceManager.Foundations.ProxyResourceUpdateModel}
 
@@ -4250,7 +4236,7 @@ model Azure.ResourceManager.Foundations.ResourceGroupBaseParameters
 | Name              | Type              | Description                                                   |
 | ----------------- | ----------------- | ------------------------------------------------------------- |
 | apiVersion        | `string`          | The API version to use for this operation.                    |
-| subscriptionId    | `Azure.Core.uuid` | The ID of the target subscription. The value must be an UUID. |
+| subscriptionId    | `Azure.Core.uuid` | The ID of the target subscription. The value must be a UUID.  |
 | resourceGroupName | `string`          | The name of the resource group. The name is case insensitive. |
 
 ### `ResourceGroupScope` {#Azure.ResourceManager.Foundations.ResourceGroupScope}
@@ -4272,7 +4258,7 @@ model Azure.ResourceManager.Foundations.ResourceGroupScope<Resource>
 | Name              | Type                             | Description                                                            |
 | ----------------- | -------------------------------- | ---------------------------------------------------------------------- |
 | apiVersion        | `string`                         | The API version to use for this operation.                             |
-| subscriptionId    | `Azure.Core.uuid`                | The ID of the target subscription. The value must be an UUID.          |
+| subscriptionId    | `Azure.Core.uuid`                | The ID of the target subscription. The value must be a UUID.           |
 | location          | `string`                         | The name of Azure region.                                              |
 | resourceGroupName | `string`                         | The name of the resource group. The name is case insensitive.          |
 | resourceUri       | `string`                         | The fully qualified Azure Resource manager identifier of the resource. |
@@ -4281,7 +4267,7 @@ model Azure.ResourceManager.Foundations.ResourceGroupScope<Resource>
 ### `ResourceUpdateModel` {#Azure.ResourceManager.Foundations.ResourceUpdateModel}
 
 Defines a model type used to create named resource update models
-e.g. `model MyResourceUpdate is ResourceUpdate<MyResourceProperties> {}`
+e.g. `model MyResourceUpdate is ResourceUpdateModel<MyResource, MyResourceProperties> {}`
 
 ```typespec
 model Azure.ResourceManager.Foundations.ResourceUpdateModel<Resource, Properties>
@@ -4348,10 +4334,10 @@ model Azure.ResourceManager.Foundations.SubscriptionBaseParameters
 
 #### Properties
 
-| Name           | Type              | Description                                                   |
-| -------------- | ----------------- | ------------------------------------------------------------- |
-| apiVersion     | `string`          | The API version to use for this operation.                    |
-| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be an UUID. |
+| Name           | Type              | Description                                                  |
+| -------------- | ----------------- | ------------------------------------------------------------ |
+| apiVersion     | `string`          | The API version to use for this operation.                   |
+| subscriptionId | `Azure.Core.uuid` | The ID of the target subscription. The value must be a UUID. |
 
 ### `SubscriptionScope` {#Azure.ResourceManager.Foundations.SubscriptionScope}
 
@@ -4369,11 +4355,11 @@ model Azure.ResourceManager.Foundations.SubscriptionScope<Resource>
 
 #### Properties
 
-| Name           | Type                             | Description                                                   |
-| -------------- | -------------------------------- | ------------------------------------------------------------- |
-| apiVersion     | `string`                         | The API version to use for this operation.                    |
-| subscriptionId | `Azure.Core.uuid`                | The ID of the target subscription. The value must be an UUID. |
-| provider       | `"Microsoft.ThisWillBeReplaced"` |                                                               |
+| Name           | Type                             | Description                                                  |
+| -------------- | -------------------------------- | ------------------------------------------------------------ |
+| apiVersion     | `string`                         | The API version to use for this operation.                   |
+| subscriptionId | `Azure.Core.uuid`                | The ID of the target subscription. The value must be a UUID. |
+| provider       | `"Microsoft.ThisWillBeReplaced"` |                                                              |
 
 ### `TagsUpdateModel` {#Azure.ResourceManager.Foundations.TagsUpdateModel}
 
@@ -4463,7 +4449,7 @@ model Azure.ResourceManager.Legacy.ArmOperationOptions
 | Name            | Type      | Description                            |
 | --------------- | --------- | -------------------------------------- |
 | useStaticRoute? | `boolean` | Should a static route be used          |
-| route?          | `string`  | The status route for operations to use |
+| route?          | `string`  | The static route for operations to use |
 
 ### `CustomAzureProxyResource` {#Azure.ResourceManager.Legacy.CustomAzureProxyResource}
 
@@ -4713,7 +4699,7 @@ Model representing the standard `ManagedServiceIdentity` envelope property from 
 Please note that this is only included for legacy specs with mixed v3 and v4 types, which would cause
 breaking changes due to the ManagedServiceIdentityType.SystemAndUserAssigned value changes.
 
-Do not use this if you are already on CommonTypes.Version.v4 or beyond.
+Do not use this if you are already on CommonTypes.Versions.v4 or beyond.
 
 ```typespec
 model Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property
@@ -4736,8 +4722,8 @@ model Foo is TrackedResource<FooProperties> {
 
 ### `PolymorphicResourceKindProperty` {#Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty}
 
-Model representing the `kind` envelope property only for use with a polymorphic resource..
-Spread this model into a resource model if the resource support ARM `kind`.
+Model representing the `kind` envelope property only for use with a polymorphic resource.
+Spread this model into a resource model if the resource supports ARM `kind`.
 
 ```typespec
 model Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty<Type>
@@ -4753,8 +4739,8 @@ model Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
-  ...PolymorphicResourceKindProperty;
+  ...ResourceNameParameter<Foo>;
+  ...Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty;
 }
 ```
 

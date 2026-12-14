@@ -70,11 +70,12 @@ interface TrackedResourceOperations<
     ResourceCollectionOperations<Resource, BaseParameters> {}
 
 /**
- * A composite interface for Proxy resources that include `ResourceInstanceOperations<Resource, Properties>`
- * and `ResourceListByParent<Resource>`. It includes: `GET`, `PUT`, `PATCH`, `DELETE`, ListByParent operations.
+ * A composite interface for proxy resources that includes `ResourceRead`, `ResourceCreate`,
+ * `ResourceDelete`, and `ResourceListByParent`. It includes `GET`, long-running `PUT`,
+ * long-running `DELETE`, and ListByParent operations; it does not include `PATCH`.
  *
  * The actual route depends on the resource model but would have started with
- *   `/subscriptions/{id}/resourcegroups/{rg}/providers/Microsoft.XXX/...`
+ *   `/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.XXX/...`
  *
  * This is the most common API pattern for Proxy Resources to use.
  * @template Resource the ArmResource that provides these operations
@@ -117,7 +118,7 @@ interface TenantResourceOperations<
  * @template Resource The ArmResource that provides these operations
  * @template Properties RP-specific property bag for the resource
  * @template BaseParameters The http parameters that are part of the request
- * @template PatchModel The model used for PATCH operations
+ * @template PatchModel Retained for compatibility; currently unused. PATCH uses `ResourceUpdateModel<Resource, Properties>`.
  */
 #suppress "deprecated" "This should be deprecated in a future release"
 interface ResourceInstanceOperations<
@@ -142,7 +143,7 @@ interface ResourceCollectionOperations<
 > extends ResourceListByParent<Resource, BaseParameters>, ResourceListBySubscription<Resource> {}
 
 /**
- * An interface for resources with can be listed by subscription.
+ * An interface for resources which can be listed by subscription.
  * @template Resource The ArmResource that provides these operations
  */
 interface ResourceListBySubscription<Resource extends Foundations.SimpleResource> {
@@ -353,49 +354,91 @@ interface ExtensionResourceOperations<
   extends ExtensionResourceInstanceOperations<Resource, Properties>,
     ExtensionResourceCollectionOperations<Resource> {}
 
+/**
+ * An alias for long-running resource create or update operations.
+ * @template Resource The resource that provides these operations
+ * @template BaseParameters The base HTTP parameters; defaults to `DefaultBaseParameters<Resource>`
+ */
 alias ResourceCreate<
   Resource extends Foundations.SimpleResource,
   BaseParameters = DefaultBaseParameters<Resource>
 > = ResourceCreateAsync<Resource, BaseParameters>;
 
+/**
+ * An alias for synchronous resource updates using `ResourceUpdateModel<Resource, Properties>`.
+ * @template Resource The resource that provides these operations
+ * @template Properties The resource-specific properties model
+ * @template BaseParameters The base HTTP parameters; defaults to `DefaultBaseParameters<Resource>`
+ */
 alias ResourceUpdate<
   Resource extends Foundations.SimpleResource,
   Properties extends TypeSpec.Reflection.Model,
   BaseParameters = DefaultBaseParameters<Resource>
 > = ResourceUpdateSync<Resource, Properties, BaseParameters>;
 
+/**
+ * A legacy alias for `ResourceDeleteAsync`, which allows a final 200 response. Prefer `ResourceDeleteWithoutOkAsync` for new APIs.
+ * @template Resource The resource that provides these operations
+ * @template BaseParameters The base HTTP parameters; defaults to `DefaultBaseParameters<Resource>`
+ */
 #suppress "deprecated" "This should be deprecated in a future release"
 alias ResourceDelete<
   Resource extends Foundations.SimpleResource,
   BaseParameters = DefaultBaseParameters<Resource>
 > = ResourceDeleteAsync<Resource, BaseParameters>;
 
+/**
+ * Synchronous updates of a proxy resource using the default resource base parameters.
+ * @template Resource The resource that provides these operations
+ * @template Properties The resource-specific properties model
+ */
 alias ProxyResourceUpdate<
   Resource extends Foundations.SimpleResource,
   Properties extends TypeSpec.Reflection.Model
 > = ResourceUpdate<Resource, Properties>;
 
+/**
+ * Read operations for extension resources.
+ * @template Resource The resource that provides these operations
+ */
 alias ExtensionResourceRead<Resource extends Foundations.SimpleResource> = ResourceRead<
   Resource,
   ExtensionBaseParameters
 >;
 
+/**
+ * Long-running create or update operations for extension resources.
+ * @template Resource The resource that provides these operations
+ */
 alias ExtensionResourceCreate<Resource extends Foundations.SimpleResource> = ResourceCreate<
   Resource,
   ExtensionBaseParameters
 >;
 
+/**
+ * Synchronous update operations for extension resources.
+ * @template Resource The resource that provides these operations
+ * @template Properties The resource-specific properties model
+ */
 alias ExtensionResourceUpdate<
   Resource extends Foundations.SimpleResource,
   Properties extends TypeSpec.Reflection.Model
 > = ResourceUpdate<Resource, Properties, ExtensionBaseParameters>;
 
+/**
+ * Legacy long-running delete operations, including a final 200 response for extension resources.
+ * @template Resource The resource that provides these operations
+ */
 #suppress "deprecated" "This should be deprecated in a future release"
 alias ExtensionResourceDelete<Resource extends Foundations.SimpleResource> = ResourceDelete<
   Resource,
   ExtensionBaseParameters
 >;
 
+/**
+ * List operations at the parent scope for extension resources.
+ * @template Resource The resource that provides these operations
+ */
 alias ExtensionResourceList<Resource extends Foundations.SimpleResource> = ResourceListByParent<
   Resource,
   ExtensionBaseParameters,
@@ -403,27 +446,48 @@ alias ExtensionResourceList<Resource extends Foundations.SimpleResource> = Resou
   "parent"
 >;
 
+/**
+ * Read operations for tenant resources.
+ * @template Resource The resource that provides these operations
+ */
 alias TenantResourceRead<Resource extends Foundations.SimpleResource> = ResourceRead<
   Resource,
   TenantBaseParameters
 >;
 
+/**
+ * Long-running create or update operations for tenant resources.
+ * @template Resource The resource that provides these operations
+ */
 alias TenantResourceCreate<Resource extends Foundations.SimpleResource> = ResourceCreateAsync<
   Resource,
   TenantBaseParameters
 >;
 
+/**
+ * Legacy long-running delete operations, including a final 200 response for tenant resources.
+ * @template Resource The resource that provides these operations
+ */
 #suppress "deprecated" "This should be deprecated in a future release"
 alias TenantResourceDelete<Resource extends Foundations.SimpleResource> = ResourceDelete<
   Resource,
   TenantBaseParameters
 >;
 
+/**
+ * Synchronous update operations for tenant resources.
+ * @template Resource The resource that provides these operations
+ * @template Properties The resource-specific properties model
+ */
 alias TenantResourceUpdate<
   Resource extends Foundations.SimpleResource,
   Properties extends TypeSpec.Reflection.Model
 > = ResourceUpdate<Resource, Properties, TenantBaseParameters>;
 
+/**
+ * List operations at the parent scope for tenant resources.
+ * @template Resource The resource that provides these operations
+ */
 alias TenantResourceListByParent<Resource extends Foundations.SimpleResource> = ResourceListByParent<
   Resource,
   TenantBaseParameters,

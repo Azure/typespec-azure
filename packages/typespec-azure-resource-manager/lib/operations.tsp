@@ -373,7 +373,7 @@ op ArmTagsPatchAsync<
 /**
  * A long-running resource update using the items from the resource marked with Lifecycle.Update visibility
  * @template Resource the resource being patched
- * @template Properties The model type of the resource properties
+ * @template Properties Retained for compatibility; currently unused. The PATCH payload uses `Resource`.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template LroHeaders Optional.  Allows overriding the lro headers returned in the Accepted response
  * @template Parameters Optional. Additional parameters after the path parameters
@@ -474,7 +474,7 @@ op ArmTagsPatchSync<
 /**
  * A resource update using the items from the resource marked with Lifecycle.Update visibility
  * @template Resource the resource being patched
- * @template Properties The model type of the resource properties
+ * @template Properties Retained for compatibility; currently unused. The PATCH payload uses `Resource`.
  * @template BaseParameters Optional. Allows overriding the operation parameters
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Provider Optional. The provider namespace model for the resource.
@@ -634,7 +634,7 @@ op ArmResourceDeleteSync<
  * @template Resource The resource being acted upon
  * @template Request The request model for the action
  * @template Response The response type for the action
- * @template BaseParameters Optional. Allows overriding the parameters for the operation
+ * @template BaseParameters The base parameters for the operation
  * @template Parameters Optional. Additional parameters after the path parameters
  * @template Error Optional. The error response, if non-standard.
  * @template OptionalRequestBody Optional. Indicates whether the request body is optional.
@@ -903,9 +903,8 @@ op checkGlobalNameAvailability<
 >;
 
 /**
- * Adds check location-specific name availability operation, normally used if
- * a resource name must be globally unique (for example, if the resource
- * exposes an endpoint that uses the resource name in the url)
+ * Adds a location-specific name availability operation to check whether a
+ * resource name is available in the specified location.
  * @template Request the availability request, defaults to the standard request, containing name and resource type
  * @template Response the availability response, default to the standard response
  * @template AdditionalParams A model specifying additional non-path parameters to the availability request
@@ -923,7 +922,7 @@ op checkLocalNameAvailability<
 >;
 
 /**
- * A provider action performed over a tenant
+ * A synchronous provider action at the scope selected by `Scope`
  * @template Request The request model for the action
  * @template Response The response type for the action
  * @template Scope The scope of the action (SubscriptionActionScope, TenantActionScope, or ExtensionResourceActionScope)

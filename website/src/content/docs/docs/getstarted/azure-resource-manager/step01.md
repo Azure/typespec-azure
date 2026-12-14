@@ -17,11 +17,18 @@ For example:
 ```typespec
 @armProviderNamespace
 @service(#{ title: "Contoso User Service" })
-@armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+@versioned(Versions)
 namespace Contoso.Users;
+
+/** The supported API versions. */
+enum Versions {
+  /** The 2025-01-01 API version. */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v2025_01_01: "2025-01-01",
+}
 ```
 
-If you need to use a different version of the ARM `common-types` definitions in your emitted Swagger files, change the `@armCommonTypesVersion` decorator to the version that you require.
+`@versioned` selects the API versions emitted for your service. Give each enum member its actual API-version string. `@armCommonTypesVersion` independently selects the ARM `common-types` definitions used by that API version; change it if your service requires a different common-types version.
 
 ## The `using` keyword
 

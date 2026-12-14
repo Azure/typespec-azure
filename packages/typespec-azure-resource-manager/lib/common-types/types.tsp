@@ -21,7 +21,7 @@ model Resource {
   @visibility(Lifecycle.Read)
   type?: armResourceType;
 
-  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  /** Azure Resource Manager metadata containing createdBy and lastModifiedBy information. */
   @visibility(Lifecycle.Read)
   systemData?: SystemData;
 }
@@ -49,7 +49,7 @@ model TrackedResource extends Resource {
 }
 
 /**
- * The resource model definition for a Azure Resource Manager proxy resource. It will not have tags and a location
+ * The resource model definition for an Azure Resource Manager proxy resource. It will not have tags and a location
  */
 @summary("Proxy Resource")
 model ProxyResource extends Resource {}
@@ -129,7 +129,7 @@ union SkuTier {
 }
 
 /**
- * A list of REST API operations supported by an Azure Resource Provider. It contains an URL link to get the next set of results.
+ * A list of REST API operations supported by an Azure Resource Provider. It contains a URL link to get the next set of results.
  */
 @friendlyName("OperationListResult")
 model OperationListResult is Azure.Core.Page<Operation>;
@@ -140,7 +140,7 @@ model OperationListResult is Azure.Core.Page<Operation>;
 @summary("REST API Operation")
 model Operation {
   /** 
-    The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action"
+    The name of the operation, as per role-based access control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action"
      */
   @visibility(Lifecycle.Read)
   name?: string;
@@ -155,7 +155,7 @@ model Operation {
   display?: OperationDisplay;
 
   /** 
-    The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+    The intended executor of the operation; as in role-based access control (RBAC) and audit logs UX. Default value is "user,system"
      */
   @visibility(Lifecycle.Read)
   origin?: Origin;
@@ -242,7 +242,7 @@ union ActionType {
 }
 
 /**
- * The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+ * The intended executor of the operation; as in role-based access control (RBAC) and audit logs UX. Default value is "user,system"
  */
 union Origin {
   /** Indicates the operation is initiated by a user. */
@@ -357,13 +357,13 @@ union ResourceIdentityType {
 /** Identity for the resource. */
 @removed(Versions.v6)
 model Identity {
-  /** The principal ID of resource identity. The value must be an UUID. */
+  /** The principal ID of resource identity. The value must be a UUID. */
   @removed(Versions.v6)
   @typeChangedFrom(Versions.v4, string)
   @visibility(Lifecycle.Read)
   principalId?: uuid;
 
-  /** The tenant ID of resource. The value must be an UUID. */
+  /** The tenant ID of resource. The value must be a UUID. */
   @removed(Versions.v6)
   @typeChangedFrom(Versions.v4, string)
   @visibility(Lifecycle.Read)
@@ -544,7 +544,7 @@ model ResourceGroupNameParameter {
  * The default subscriptionId parameter type.
  */
 model SubscriptionIdParameter {
-  /** The ID of the target subscription. The value must be an UUID. */
+  /** The ID of the target subscription. The value must be a UUID. */
   @typeChangedFrom(Versions.v4, string)
   @path
   @segment("subscriptions")

@@ -10,7 +10,7 @@ To generate an OpenAPI v2 (Swagger) specification from the service definition, r
 tsp compile . --emit @azure-tools/typespec-autorest
 ```
 
-This will create a file in the `tsp-output` subfolder called `openapi.json`.
+The emitter writes `openapi.json` beneath its output directory, normally `tsp-output/@azure-tools/typespec-autorest/`. The `output-file` setting in your generated `tspconfig.yaml` determines the remaining resource-manager and API-version subfolders.
 
 You can learn more about the `typespec-autorest` emitter and its options by reading its [README.md](https://github.com/Azure/typespec-azure/blob/main/packages/typespec-autorest/README.md).
 
@@ -32,12 +32,20 @@ using Azure.ResourceManager;
 
 /** Contoso Resource Provider management API */
 @armProviderNamespace
-@service(#{ title: "ContosoProviderHubClient" })
-@armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-namespace Microsoft.ContosoProviderHub;
+@service(#{ title: "Contoso User Service" })
+@versioned(Versions)
+namespace Contoso.Users;
+
+/** The supported API versions. */
+enum Versions {
+  /** The 2025-01-01 API version. */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v2025_01_01: "2025-01-01",
+}
 
 interface Operations extends Azure.ResourceManager.Operations {}
 
+/** The resource provisioning state. */
 @lroStatus
 union ProvisioningState {
   ResourceProvisioningState,
@@ -66,6 +74,7 @@ model UserProperties {
   emailAddress: string;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 
@@ -95,18 +104,18 @@ interface Users {
   listByResourceGroup is ArmResourceListByParent<User>;
   listBySubscription is ArmListBySubscription<User>;
   /** Send a notification to the user */
-  @segment("notify")
-  NotifyUser is ArmResourceActionNoContentSync<User, NotificationDetails>;
+  @action("notify")
+  notifyUser is ArmResourceActionNoContentSync<User, NotificationDetails>;
 }
 
 /** An address resource belonging to a user resource */
 @parentResource(User)
-model AddressResource is ProxyResource<AddressResourceProperties> {
-  ...ResourceNameParameter<AddressResource, KeyName = "addressName", SegmentName = "addresses">;
+model Address is ProxyResource<AddressProperties> {
+  ...ResourceNameParameter<Address>;
 }
 
-/** The properties of AddressResource */
-model AddressResourceProperties {
+/** The properties of Address */
+model AddressProperties {
   /** The street address */
   streetAddress: string;
 
@@ -120,22 +129,20 @@ model AddressResourceProperties {
   zip: int32;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 
 @armResourceOperations
 interface Addresses {
-  get is ArmResourceRead<AddressResource>;
-  create is ArmResourceCreateOrReplaceSync<AddressResource>;
+  get is ArmResourceRead<Address>;
+  create is ArmResourceCreateOrReplaceSync<Address>;
   update is ArmCustomPatchSync<
-    AddressResource,
-    Azure.ResourceManager.Foundations.ResourceUpdateModel<
-      AddressResource,
-      AddressResourceProperties
-    >
+    Address,
+    Azure.ResourceManager.Foundations.ResourceUpdateModel<Address, AddressProperties>
   >;
-  delete is ArmResourceDeleteSync<AddressResource>;
-  listByParent is ArmResourceListByParent<AddressResource>;
+  delete is ArmResourceDeleteSync<Address>;
+  listByParent is ArmResourceListByParent<Address>;
   checkGlobalName is checkGlobalNameAvailability;
 }
 ```
