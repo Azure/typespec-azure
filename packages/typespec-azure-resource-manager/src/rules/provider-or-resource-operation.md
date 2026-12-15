@@ -1,15 +1,16 @@
-Every exposed ARM operation needs an explicit classification: an operation associated with a registered ARM resource model, or a provider operation marked with `@providerOperation`.
+Every ARM operation must be either a resource operation associated with a registered ARM resource, or a provider operation marked with `@providerOperation`.
 
-The rule checks the exact model referenced by a resource operation decorator, even when the operation does not follow a conventional resource path. `@Legacy.customAzureResource` and the custom-resource templates do **not** register a resource by themselves. Use a standard resource template, such as `ProxyResource`, `TrackedResource`, or `Legacy.GenericResource`, or an appropriate resource registration decorator.
+This rule reports an operation when:
 
-For operations without either classification, the rule inspects the resolved HTTP verb and the path after the last `/providers/<namespace>/` segment:
+- its resource operation decorator or template references a model that is not registered as an ARM resource, or
+- it is not associated with a registered resource and is not marked with `@providerOperation`.
 
-- GET, PUT, PATCH, DELETE, and HEAD instance paths alternate static resource-type segments with path parameters.
-- GET collection paths end with a static segment naming a registered resource type at that provider, scope, and parent ancestry; other GET paths with a trailing static segment need `@providerOperation`.
-- POST resource actions have an instance prefix followed by a static action segment, rather than a known child resource-type segment.
-- A static instance name is recognized only when it matches a registered singleton at that provider, scope, and resource-type ancestry.
+`@Legacy.customAzureResource` and the custom-resource templates do **not** register a resource by themselves. Use a standard resource template, such as `ProxyResource`, `TrackedResource`, or `ExtensionResource`, or an appropriate resource registration decorator.
 
-An unclassified resource-shaped operation needs an ARM resource operation decorator or template referencing a registered model. Other unclassified operations need `@providerOperation`. Standard provider actions, name availability operations, operation-status operations, and modern and legacy provider operations-list templates apply that decorator automatically.
+To fix a violation:
+
+- For an operation on a resource, use the standard resource operation templates, or apply the matching resource operation decorator (`@armResourceRead`, `@armResourceCreateOrUpdate`, `@armResourceUpdate`, `@armResourceDelete`, `@armResourceList`, or `@armResourceAction`) with the registered resource model.
+- For an operation that does not belong to a resource, such as a subscription-level or tenant-level action, add `@providerOperation`. The standard provider operation templates, such as the operations list and name availability check, already apply it.
 
 #### Incorrect
 
@@ -57,11 +58,4 @@ Missing registration can make resource metadata consumers omit an operation or r
 
 ## Suppression
 
-Prefer registering the resource and applying the appropriate operation decorator, or marking a genuine provider operation with `@providerOperation`. Suppression is acceptable temporarily when migrating an existing specification and the metadata gap is understood and tracked.
-
-```typespec
-#suppress "@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation" "Legacy metadata migration is tracked separately."
-@get
-@route("/information")
-op information(): string;
-```
+Do not suppress. Prefer registering the resource and applying the appropriate operation decorator, or marking a genuine provider operation with `@providerOperation`. Suppression will result in problems with Bicep templates, management SDKs and other artifacts created from the API spec.

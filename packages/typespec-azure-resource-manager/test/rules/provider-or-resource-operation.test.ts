@@ -23,135 +23,167 @@ const code = "@azure-tools/typespec-azure-resource-manager/provider-or-resource-
 const root =
   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test";
 const widget = `model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }`;
+const part = `@parentResource(Widget) model Part is ProxyResource<{}> { ...ResourceNameParameter<Part>; }`;
+const looksLikeResource = /looks like an ARM resource operation/;
+const needsProvider = /Mark it with @providerOperation/;
+const unregistered = (name: string) => ({
+  code,
+  message: new RegExp(`The resource "${name}" for this operation is not a registered ARM resource`),
+});
+
 function service(content: string): string {
   return `@armProviderNamespace namespace Microsoft.Test; ${content}`;
 }
-function operation(verb: string, suffix: string, decorators = ""): string {
+function operation(verb: string, suffix: string, decorators = "", name = "test"): string {
   const path = `${root}/${suffix}`;
   const params = [...path.matchAll(/\{([^}]+)\}/g)].map((m) => `@path ${m[1]}: string`);
-  return `@route("${path}") @${verb} ${decorators} op test(${params.join(", ")}): void;`;
+  return `@route("${path}") @${verb} ${decorators} op ${name}(${params.join(", ")}): void;`;
+}
+function operations(cases: [verb: string, suffix: string, decorators?: string][]): string {
+  return cases
+    .map(([verb, suffix, decorators], i) => operation(verb, suffix, decorators, `case${i}`))
+    .join("\n");
 }
 
 describe("structural inference", () => {
-  it.each([
-    ["get", "widgets/{name}", "read"],
-    ["put", "widgets/{name}", "createOrUpdate"],
-    ["patch", "widgets/{name}", "update"],
-    ["delete", "widgets/{name}", "delete"],
-    ["head", "widgets/{name}", "checkExistence"],
-    ["post", "widgets/{name}/restart", "action"],
-    ["get", "widgets/{name}/parts/{part}", "read"],
-    ["get", "widgets/{name}/providers/Microsoft.Extension/parts/{part}", "read"],
-  ])("detects %s %s without any registered model", async (verb, path, kind) => {
-    await tester.expect(service(operation(verb, path))).toEmitDiagnostics({
-      code,
-      message: `This ${kind} operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.`,
-    });
-  });
-
-  it.each([
-    ["get", "widgets/default"],
-    ["put", "{type}/{name}"],
-    ["post", "checkNameAvailability"],
-    ["get", "usages"],
-    ["get", "widgets/{name}/parts/current/extra"],
-  ])("requires provider registration for %s %s", async (verb, path) => {
-    await tester.expect(service(operation(verb, path))).toEmitDiagnostics({
-      code,
-      message:
-        "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
-    });
-  });
-
-  it("allows explicit provider registration to exempt inference", async () => {
+  it("classifies unclassified operations by route shape", async () => {
+    const resourceShaped: [string, string, string][] = [
+      ["get", "widgets/{name}", "read"],
+      ["put", "widgets/{name}", "createOrUpdate"],
+      ["patch", "widgets/{name}", "update"],
+      ["delete", "widgets/{name}", "delete"],
+      ["head", "widgets/{name}", "checkExistence"],
+      ["post", "widgets/{name}/restart", "action"],
+      ["get", "widgets/{name}/parts/{part}", "read"],
+      ["get", "widgets/{name}/providers/Microsoft.Extension/parts/{part}", "read"],
+    ];
+    const providerShaped: [string, string, string?][] = [
+      ["get", "widgets/default"],
+      ["put", "{type}/{name}"],
+      ["post", "checkNameAvailability"],
+      ["get", "usages"],
+      ["get", "widgets/{name}/parts/current/extra"],
+      // The collection-action flag is neither provider nor resource registration.
+      ["post", "checkOtherAvailability", "@armResourceCollectionAction"],
+    ];
     await tester
-      .expect(service(operation("get", "widgets/{name}", "@providerOperation")))
-      .toBeValid();
+      .expect(
+        service(
+          operations([
+            ...resourceShaped.map(([verb, path]): [string, string] => [verb, path]),
+            ...providerShaped,
+            ["get", "gadgets/{name}", "@providerOperation"],
+          ]),
+        ),
+      )
+      .toEmitDiagnostics([
+        ...resourceShaped.map(([, , kind]) => ({
+          code,
+          message: `This ${kind} operation looks like an ARM resource operation. Use an ARM resource operation decorator or template associated with a registered resource model.`,
+        })),
+        ...providerShaped.map(() => ({
+          code,
+          message:
+            "This operation is not classified as an ARM resource operation. Mark it with @providerOperation or use a standard provider operation template.",
+        })),
+      ]);
   });
 });
 
 describe("resource registration", () => {
-  it.each([
-    ["get", "armResourceRead"],
-    ["put", "armResourceCreateOrUpdate"],
-    ["patch", "armResourceUpdate"],
-    ["delete", "armResourceDelete"],
-    ["head", "armResourceCheckExistence"],
-    ["get", "armResourceList"],
-    ["post", "armResourceAction"],
-  ])("rejects custom-only registration for %s @%s", async (verb, decorator) => {
+  it("reports every operation that references an unregistered model", async () => {
+    const lifecycle = [
+      ["get", "armResourceRead"],
+      ["put", "armResourceCreateOrUpdate"],
+      ["patch", "armResourceUpdate"],
+      ["delete", "armResourceDelete"],
+      ["head", "armResourceCheckExistence"],
+      ["get", "armResourceList"],
+      ["post", "armResourceAction"],
+    ];
+    const privateDecorators = [
+      'legacyResourceOperation(Custom, "read")',
+      'legacyExtensionResourceOperation(Custom, "read")',
+      'extensionResourceOperation(Widget, Custom, "read")',
+      'builtInResourceOperation(Widget, Custom, "read")',
+    ];
     await tester
       .expect(
         service(`
-      @Legacy.customAzureResource model Widget {}
+      ${widget}
+      @Legacy.customAzureResource model Custom {}
+      @Legacy.customAzureResource(#{isAzureResource: true}) model AzureCustom {}
+      model CustomResource is Legacy.CustomAzureResource {}
+      model CustomProxy is Legacy.CustomAzureProxyResource {}
+      @Legacy.customAzureResource model Derived extends Widget {}
+      namespace Other { @Legacy.customAzureResource model Widget {} }
       interface Widgets {
-        ${operation(verb, "widgets/{name}", `@${decorator}(Widget)`).replace("op test", "test")}
+        ${lifecycle
+          .map(([verb, decorator], i) =>
+            operation(
+              verb,
+              `lifecycle${i}/{name}`,
+              `@${decorator}(Custom)`,
+              `lifecycle${i}`,
+            ).replace("op ", ""),
+          )
+          .join("\n")}
+        @armResourceRead(AzureCustom) @get @route("/azureCustom") azureCustom(): void;
+        @armResourceRead(CustomResource) @get @route("/customResource") customResource(): void;
+        @armResourceRead(CustomProxy) @get @route("/customProxy") customProxy(): void;
+        ${privateDecorators
+          .map(
+            (decorator, i) =>
+              `@Azure.ResourceManager.Private.${decorator} @get @route("/private${i}") private${i}(): void;`,
+          )
+          .join("\n")}
+        @providerOperation @armResourceRead(Custom) @get @route("/conceal") conceal(): void;
+        @armResourceRead(Derived) @get @route("/derived") derived(): void;
+        @armResourceRead(Other.Widget) @get @route("/sameName") sameName(): void;
+        @armResourceRead(Widget) @armResourceRead(Custom) @get @route("/second") second(): void;
+      }
+      interface Template<T extends {}> {
+        @armResourceRead(T) @get @route("/inherited") inherited(): void;
+      }
+      interface Inherited extends Template<Custom> {}
+      ${operation("get", "standalone", "@armResourceRead(Custom)", "standalone")}
+    `),
+      )
+      .toEmitDiagnostics([
+        unregistered("Custom"),
+        ...lifecycle.map(() => unregistered("Custom")),
+        unregistered("AzureCustom"),
+        unregistered("CustomResource"),
+        unregistered("CustomProxy"),
+        ...privateDecorators.map(() => unregistered("Custom")),
+        unregistered("Custom"),
+        unregistered("Derived"),
+        unregistered("Widget"),
+        unregistered("Custom"),
+        unregistered("Custom"),
+      ]);
+  });
+
+  it("accepts custom operations on registered models, including list-only resources", async () => {
+    await tester
+      .expect(
+        service(`
+      ${widget}
+      @armResourceOperations interface Widgets { list is ArmResourceListByParent<Widget>; }
+      @Azure.ResourceManager.Private.armResourceInternal({}) @Legacy.customAzureResource
+      model Internal { @key @path @segment("internals") name: string; }
+      @Azure.ResourceManager.Private.armResourceWithParameter({}, "parameters", "name") @Legacy.customAzureResource
+      model WithParameter { @key @path @segment("parameters") name: string; }
+      @armVirtualResource @Legacy.customAzureResource
+      model Virtual { @key @path @segment("virtuals") name: string; }
+      interface Custom {
+        @get @route("/internal") @armResourceRead(Internal) internalRead(): void;
+        @get @route("/parameter") @armResourceRead(WithParameter) parameter(): void;
+        @get @route("/virtual") @armResourceRead(Virtual) virtualRead(): void;
       }
     `),
       )
-      .toEmitDiagnostics({
-        code,
-        message:
-          'The resource "Widget" for this operation is not a registered ARM resource. Use a standard resource template or a resource registration decorator.',
-      });
-  });
-
-  it.each([
-    "@Legacy.customAzureResource(#{isAzureResource: true}) model Widget {}",
-    "model Widget is Legacy.CustomAzureResource {}",
-    "model Widget is Legacy.CustomAzureProxyResource {}",
-  ])("rejects an unregistered custom model: %s", async (model) => {
-    await tester
-      .expect(
-        service(`${model}
-      interface Widgets { @get @route("/information") @armResourceRead(Widget) read(): void; }
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
-  });
-
-  it("checks a standalone decorator even when interface-only registration skipped it", async () => {
-    await tester
-      .expect(
-        service(`
-      @Legacy.customAzureResource model Widget {}
-      ${operation("get", "information", "@armResourceRead(Widget)")}
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
-  });
-
-  it.each([
-    'legacyResourceOperation(Custom, "read")',
-    'legacyExtensionResourceOperation(Custom, "read")',
-    'extensionResourceOperation(Widget, Custom, "read")',
-    'builtInResourceOperation(Widget, Custom, "read")',
-  ])("checks the operated-on model of @Private.%s", async (decorator) => {
-    await tester
-      .expect(
-        service(`
-          ${widget}
-          @Legacy.customAzureResource model Custom {}
-          interface Widgets {
-            @Azure.ResourceManager.Private.${decorator}
-            @get @route("/information") read(): void;
-          }
-        `),
-      )
-      .toEmitDiagnostics({ code, message: /The resource "Custom".*not a registered ARM resource/ });
-  });
-
-  it("does not allow provider registration to conceal an unregistered model", async () => {
-    await tester
-      .expect(
-        service(`
-      @Legacy.customAzureResource model Widget {}
-      interface Widgets {
-        @providerOperation @armResourceRead(Widget) @get @route("/information") read(): void;
-      }
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
+      .toBeValid();
   });
 
   it("warns about mixed valid resource and provider registration", async () => {
@@ -165,213 +197,115 @@ describe("resource registration", () => {
       )
       .toEmitDiagnostics({ code, message: /both a provider operation and a resource operation/ });
   });
-
-  it("accepts a registered list-only resource without a resolved identity", async () => {
-    await tester
-      .expect(
-        service(`${widget}
-      @armResourceOperations interface Widgets { list is ArmResourceListByParent<Widget>; }
-    `),
-      )
-      .toBeValid();
-  });
-
-  it.each([
-    "@Azure.ResourceManager.Private.armResourceInternal({})",
-    '@Azure.ResourceManager.Private.armResourceWithParameter({}, "widgets", "name")',
-    "@armVirtualResource",
-  ])("accepts custom operations with actual registration: %s", async (registration) => {
-    await tester
-      .expect(
-        service(`
-      ${registration} @Legacy.customAzureResource
-      model Widget { @key @path @segment("widgets") name: string; }
-      interface Widgets { @get @route("/information") @armResourceRead(Widget) read(): void; }
-    `),
-      )
-      .toBeValid();
-  });
-
-  it("does not match another registered model by name", async () => {
-    await tester
-      .expect(
-        service(`
-      namespace Registered { ${widget} }
-      namespace Custom { @Legacy.customAzureResource model Widget {} }
-      interface Widgets {
-        @get @route("/information") @armResourceRead(Custom.Widget) read(): void;
-      }
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
-  });
-
-  it("does not accept an unregistered derived model in place of its registered base", async () => {
-    await tester
-      .expect(
-        service(`
-      ${widget}
-      @Legacy.customAzureResource model Custom extends Widget {}
-      interface Widgets {
-        @get @route("/information") @armResourceRead(Custom) read(): void;
-      }
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
-  });
-
-  it("checks every model association rather than accepting the first registered model", async () => {
-    await tester
-      .expect(
-        service(`
-      ${widget}
-      @Legacy.customAzureResource model Custom {}
-      interface Widgets {
-        @armResourceRead(Widget) @armResourceRead(Custom)
-        @get @route("/information") read(): void;
-      }
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /The resource "Custom".*not a registered ARM resource/ });
-  });
 });
 
-describe("singleton inference", () => {
-  it.each(["get", "put", "patch", "delete", "head"])(
-    "detects %s on a registered singleton without identity operations",
-    async (verb) => {
-      await tester
-        .expect(
-          service(`
-      @singleton ${widget}
-      ${operation(verb, "widgets/default")}
-    `),
-        )
-        .toEmitDiagnostics({ code, message: /looks like an ARM resource operation/ });
-    },
-  );
+describe("singleton and collection inference", () => {
+  it("detects every lifecycle verb on a registered singleton without identity operations", async () => {
+    const verbs = ["get", "put", "patch", "delete", "head"];
+    await tester
+      .expect(
+        service(`@singleton ${widget}
+          ${operations(verbs.map((verb) => [verb, "widgets/default"]))}`),
+      )
+      .toEmitDiagnostics(verbs.map(() => ({ code, message: looksLikeResource })));
+  });
 
-  it.each([
-    ["widgets/current", true],
-    ["widgets/default", false],
-    ["other/current", false],
-    ["widgets/current/parts", true],
-    ["widgets/current/restart", true],
-  ])("matches the registered singleton path %s: %s", async (path, matches) => {
+  it("matches only the registered singleton name and its descendants", async () => {
     await tester
       .expect(
         service(`
       @singleton("current") ${widget}
-      @parentResource(Widget) model Part is ProxyResource<{}> { ...ResourceNameParameter<Part>; }
-      ${operation(path.endsWith("restart") ? "post" : "get", path)}
+      ${part}
+      ${operations([
+        ["get", "widgets/current"],
+        ["get", "widgets/default"],
+        ["get", "other/current"],
+        ["get", "widgets/current/parts"],
+        ["post", "widgets/current/restart"],
+      ])}
     `),
-      )
-      .toEmitDiagnostics({
-        code,
-        message: matches
-          ? /looks like an ARM resource operation/
-          : /Mark it with @providerOperation/,
-      });
-  });
-
-  it("does not borrow singleton evidence from another service", async () => {
-    await tester
-      .expect(
-        `
-      @armProviderNamespace("Microsoft.Test") namespace A { @singleton ${widget} }
-      @armProviderNamespace("Microsoft.Test") namespace B {
-        ${operation("get", "widgets/default")}
-      }
-    `,
-      )
-      .toEmitDiagnostics({ code, message: /Mark it with @providerOperation/ });
-  });
-
-  it("does not match a singleton in another scope", async () => {
-    await tester
-      .expect(
-        service(`
-      @subscriptionResource @singleton ${widget}
-      ${operation("get", "widgets/default")}
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /Mark it with @providerOperation/ });
-  });
-
-  it("matches singleton children of a library-defined location parent in each service", async () => {
-    const declarations = `
-      @parentResource(ArmLocationResource<"ResourceGroup">) @singleton ${widget}
-      ${operation("get", "locations/{location}/widgets/default")}
-    `;
-    await tester
-      .expect(
-        `
-        @armProviderNamespace("Microsoft.Test") namespace A { ${declarations} }
-        @armProviderNamespace("Microsoft.Test") namespace B { ${declarations} }
-      `,
       )
       .toEmitDiagnostics([
-        { code, message: /looks like an ARM resource operation/ },
-        { code, message: /looks like an ARM resource operation/ },
+        { code, message: looksLikeResource },
+        { code, message: needsProvider },
+        { code, message: needsProvider },
+        { code, message: looksLikeResource },
+        { code, message: looksLikeResource },
       ]);
   });
 
-  it("matches a closed singleton key union", async () => {
+  it("matches a closed singleton key union but not a singleton in another scope", async () => {
     await tester
       .expect(
         service(`
       @singleton model Widget is ProxyResource<{}> {
         @key @path @segment("widgets") name: "primary" | "secondary";
       }
-      ${operation("get", "widgets/secondary")}
+      @subscriptionResource @singleton model Gadget is ProxyResource<{}> {
+        ...ResourceNameParameter<Gadget>;
+      }
+      ${operations([
+        ["get", "widgets/secondary"],
+        ["get", "gadgets/default"],
+      ])}
     `),
       )
-      .toEmitDiagnostics({ code, message: /looks like an ARM resource operation/ });
+      .toEmitDiagnostics([
+        { code, message: looksLikeResource },
+        { code, message: needsProvider },
+      ]);
   });
 
-  it.each([true, false])(
-    "matches singleton ancestors independently of declaration order: %s",
-    async (resourceFirst) => {
-      const models = `
-      @singleton ${widget}
-      @parentResource(Widget) model Part is ProxyResource<{}> { ...ResourceNameParameter<Part>; }
+  it("scopes singleton evidence to each service, independent of declaration order", async () => {
+    const models = `@singleton ${widget} ${part}`;
+    const nested = operation("get", "widgets/default/parts/{name}");
+    const locationChild = `
+      @parentResource(ArmLocationResource<"ResourceGroup">) @singleton model Gadget is ProxyResource<{}> {
+        ...ResourceNameParameter<Gadget>;
+      }
+      ${operation("get", "locations/{location}/gadgets/default", "", "location")}
     `;
-      const candidate = operation("get", "widgets/default/parts/{name}");
-      await tester
-        .expect(service(resourceFirst ? models + candidate : candidate + models))
-        .toEmitDiagnostics({ code, message: /looks like an ARM resource operation/ });
-    },
-  );
+    await tester
+      .expect(
+        `
+      @armProviderNamespace("Microsoft.Test") namespace A { ${models} ${nested} ${locationChild} }
+      @armProviderNamespace("Microsoft.Test") namespace B { ${nested} ${models} ${locationChild} }
+      @armProviderNamespace("Microsoft.Test") namespace C { ${operation("get", "widgets/default")} }
+    `,
+      )
+      .toEmitDiagnostics([
+        { code, message: looksLikeResource },
+        { code, message: looksLikeResource },
+        { code, message: looksLikeResource },
+        { code, message: looksLikeResource },
+        { code, message: needsProvider },
+      ]);
+  });
 
-  it.each([
-    ["widgets", /This list operation looks like/],
-    ["widgets/{name}/parts", /This list operation looks like/],
-    ["gadgets", /Mark it with @providerOperation/],
-    ["widgets/{name}/usages", /Mark it with @providerOperation/],
-  ])("infers a GET list only when %s ends in a registered type", async (path, message) => {
+  it("infers GET lists only for registered types and POST actions only for non-type segments", async () => {
     await tester
       .expect(
         service(`
       ${widget}
-      @parentResource(Widget) model Part is ProxyResource<{}> { ...ResourceNameParameter<Part>; }
+      ${part}
       @armResourceOperations interface Widgets { get is ArmResourceRead<Widget>; }
       @armResourceOperations interface Parts { get is ArmResourceRead<Part>; }
-      ${operation("get", path)}
+      ${operations([
+        ["get", "widgets"],
+        ["get", "widgets/{name}/parts"],
+        ["get", "gadgets"],
+        ["get", "widgets/{name}/usages"],
+        ["post", "widgets/{name}/parts"],
+      ])}
     `),
       )
-      .toEmitDiagnostics({ code, message });
-  });
-
-  it("does not infer an action when the terminal segment is a known child resource type", async () => {
-    await tester
-      .expect(
-        service(`
-      ${widget}
-      @parentResource(Widget) model Part is ProxyResource<{}> { ...ResourceNameParameter<Part>; }
-      ${operation("post", "widgets/{name}/parts")}
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /Mark it with @providerOperation/ });
+      .toEmitDiagnostics([
+        { code, message: /This list operation looks like/ },
+        { code, message: /This list operation looks like/ },
+        { code, message: needsProvider },
+        { code, message: needsProvider },
+        { code, message: needsProvider },
+      ]);
   });
 });
 
@@ -396,7 +330,7 @@ describe("provider templates and scope", () => {
     },
   );
 
-  it("ignores non-ARM services and uninstantiated templates", async () => {
+  it("ignores non-ARM services, nested non-ARM services, and uninstantiated templates", async () => {
     await tester
       .expect(
         `
@@ -404,40 +338,11 @@ describe("provider templates and scope", () => {
       @armProviderNamespace namespace Microsoft.Test {
         @get op Template<T>(): T;
         interface Generic<T> { @get info(): T; }
+        @service namespace DataPlane { @get @route("/information") op information(): void; }
       }
     `,
       )
       .toBeValid();
-  });
-
-  it("does not lint a nested non-ARM service as part of its enclosing ARM service", async () => {
-    await tester
-      .expect(
-        service(`
-      @service namespace DataPlane { @get @route("/information") op information(): void; }
-    `),
-      )
-      .toBeValid();
-  });
-
-  it("checks concrete inherited template operations", async () => {
-    await tester
-      .expect(
-        service(`
-      @Legacy.customAzureResource model Widget {}
-      interface Template<T extends {}> {
-        @armResourceRead(T) @get @route("/information") read(): void;
-      }
-      interface Widgets extends Template<Widget> {}
-    `),
-      )
-      .toEmitDiagnostics({ code, message: /not a registered ARM resource/ });
-  });
-
-  it("does not accept the collection-action flag as provider or resource-model registration", async () => {
-    await tester
-      .expect(service(operation("post", "checkNameAvailability", "@armResourceCollectionAction")))
-      .toEmitDiagnostics({ code, message: /Mark it with @providerOperation/ });
   });
 
   it("supports compiler suppression on the exposed operation", async () => {
@@ -461,8 +366,6 @@ describe("provider templates and scope", () => {
         @armResourceRead(Widget) @get @route("/information") read(): void;
       }
     `;
-    const expected = { code, message: /not a registered ARM resource/ };
-    await tester.expect(spec).toEmitDiagnostics(expected);
     const projectedTester = createLinterRuleTester(
       await Tester.createInstance(),
       {
@@ -475,7 +378,7 @@ describe("provider templates and scope", () => {
       },
       "@azure-tools/typespec-azure-resource-manager",
     );
-    await projectedTester.expect(spec).toEmitDiagnostics(expected);
+    await projectedTester.expect(spec).toEmitDiagnostics(unregistered("Widget"));
   });
 });
 
@@ -527,6 +430,17 @@ describe("standard resource templates", () => {
     (name) =>
       `Extension.${name}<Extension.Subscription, Widget${name.startsWith("ActionNo") ? ", void" : name.startsWith("Action") ? ", void, void" : ""}>`,
   );
+  const extensionScopes = [
+    "Extension.Tenant",
+    "Extension.Subscription",
+    "Extension.ResourceGroup",
+    "Extension.ManagementGroup",
+    "Extension.ServiceGroup",
+    "Extension.ScopeParameter",
+  ].flatMap((scope) => [
+    `Extension.Read<${scope}, Widget>`,
+    `Extension.ListByTarget<${scope}, Widget>`,
+  ]);
 
   it.each([
     [
@@ -537,7 +451,7 @@ describe("standard resource templates", () => {
     [
       "extension",
       `model Widget is ExtensionResource<{}> { ...ResourceNameParameter<Widget>; }`,
-      extension,
+      [...extension, ...extensionScopes],
     ],
   ])("accepts batched %s operation variants", async (_family, model, templates) => {
     await tester
@@ -558,43 +472,35 @@ describe("standard resource templates", () => {
       .toBeValid();
   });
 
-  it.each([
-    ["TrackedResource", "TrackedResourceOperations"],
-    ["ProxyResource", "ProxyResourceOperations"],
-  ])("accepts the %s aggregate interface", async (model, operations) => {
+  it("accepts aggregate interfaces and legacy routed operations", async () => {
+    const routes = (alias: string, operations: string, model: string, segment: string) => `
+      alias ${alias} = ${operations}<
+        { ...SubscriptionIdParameter; ...Legacy.Provider; },
+        { @path @key @segment("${segment}") name: string; }
+      >;
+      @armResourceOperations interface ${model}s {
+        read is ${alias}.Read<${model}>;
+        create is ${alias}.CreateOrUpdateSync<${model}>;
+        update is ${alias}.CustomPatchSync<${model}>;
+        delete is ${alias}.DeleteSync<${model}>;
+        list is ${alias}.List<${model}>;
+      }
+    `;
     await tester
       .expect(
         service(`
-      model Widget is ${model}<{}> { ...ResourceNameParameter<Widget>; }
-      @armResourceOperations interface Widgets extends ${operations}<Widget, {}> {}
+      model Tracked is TrackedResource<{}> { ...ResourceNameParameter<Tracked>; }
+      model Proxy is ProxyResource<{}> { ...ResourceNameParameter<Proxy>; }
+      @armResourceOperations interface TrackedOps extends TrackedResourceOperations<Tracked, {}> {}
+      @armResourceOperations interface ProxyOps extends ProxyResourceOperations<Proxy, {}> {}
+      model Legacy1 is Legacy.GenericResource<{}>;
+      model Routed is Legacy.GenericResource<{}>;
+      ${routes("LegacyRoutes", "Legacy.LegacyOperations", "Legacy1", "legacies")}
+      ${routes("RoutedRoutes", "Legacy.RoutedOperations", "Routed", "routeds")}
     `),
       )
       .toBeValid();
   });
-
-  it.each(["Legacy.LegacyOperations", "Legacy.RoutedOperations"])(
-    "accepts %s with a registered generic resource",
-    async (operations) => {
-      await tester
-        .expect(
-          service(`
-      model Widget is Legacy.GenericResource<{}>;
-      alias Routes = ${operations}<
-        { ...SubscriptionIdParameter; ...Legacy.Provider; },
-        { @path @key @segment("widgets") name: string; }
-      >;
-      @armResourceOperations interface Widgets {
-        read is Routes.Read<Widget>;
-        create is Routes.CreateOrUpdateSync<Widget>;
-        update is Routes.CustomPatchSync<Widget>;
-        delete is Routes.DeleteSync<Widget>;
-        list is Routes.List<Widget>;
-      }
-    `),
-        )
-        .toBeValid();
-    },
-  );
 
   it("accepts specialized built-in models and validates the operated-on model rather than its parent", async () => {
     await tester
@@ -623,27 +529,6 @@ describe("standard resource templates", () => {
         configurations is Configurations.ListByParent<Widget>;
       }
     `,
-      )
-      .toBeValid();
-  });
-
-  it.each([
-    "Extension.Tenant",
-    "Extension.Subscription",
-    "Extension.ResourceGroup",
-    "Extension.ManagementGroup",
-    "Extension.ServiceGroup",
-    "Extension.ScopeParameter",
-  ])("accepts extension resources at %s scope", async (scope) => {
-    await tester
-      .expect(
-        service(`
-        model Widget is ExtensionResource<{}> { ...ResourceNameParameter<Widget>; }
-        @armResourceOperations interface Widgets {
-          read is Extension.Read<${scope}, Widget>;
-          list is Extension.ListByTarget<${scope}, Widget>;
-        }
-      `),
       )
       .toBeValid();
   });
