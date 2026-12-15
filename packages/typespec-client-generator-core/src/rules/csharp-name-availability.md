@@ -30,12 +30,10 @@ op checkNameAvailability(@body body: NameAvailabilityRequest): NameAvailabilityR
 
 The rule does not choose a noun or offer automatic fixes: review the contract and generated C# scope for collisions before renaming. The C# emitter normally changes non-exact model names ending in `Request` or `Response` to `Content` or `Result`; exact names are preserved. A customization, compatibility baseline, or collision can preserve a different name, and those inputs are not visible to this rule. It recognizes explicit action metadata, not operations identified only by their names or routes. For associated payload and reason types, it only checks names containing `NameAvailability`, `NameUnavailable`, or `NameUnavailability`, so a differently named transport type requires manual review. It does not resolve alternate types, method overrides, internal non-body parameter types, implicit or multipart request bodies, ambiguous success responses, inherited reason properties, or complex identifier transformations. It does not compare nouns containing acronyms or digits. A compliant naming pattern alone does not establish that the chosen noun identifies the correct domain.
 
+The rule cannot tell whether an API has already shipped. Before renaming, check the compatibility baseline or review the generated API changes.
+
 ## Impact
 
 - **Area:** SDK
 
 Unqualified or inconsistent names can make unrelated availability APIs difficult to distinguish in C#.
-
-## Suppression
-
-Suppression is appropriate when a generated name must be preserved for compatibility or when the rule cannot account for the actual generated surface. Establish a compatibility baseline or review changed APIs externally: the rule cannot tell whether an API has already shipped or is new.
