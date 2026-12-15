@@ -763,6 +763,22 @@ Widgets.get:
     });
   });
 
+  it("loads escaped placeholders as literal strings in an unversioned service", async () => {
+    const instance = await SimpleTester.createInstance();
+    instance.fs.addTypeSpecFile(
+      "examples.yaml",
+      simpleExample.replace("body: result", 'body: "{{upload-token}}/{{api-version}}"'),
+    );
+    const { program } = await instance.compile(simpleSpec);
+    const context = await createSdkContextForTester(program);
+    expectDiagnostics(context.diagnostics, []);
+    const operation = httpMethod(context.sdkPackage.clients[0].children![0].methods[0]).operation;
+    strictEqual(
+      operation.examples?.[0].responses[0].bodyValue?.value,
+      "{upload-token}/{api-version}",
+    );
+  });
+
   it("reports unreadable YAML instead of failing SDK generation", async () => {
     const instance = await SimpleTester.createInstance();
     instance.fs.addTypeSpecFile("examples.yaml", simpleExample);
