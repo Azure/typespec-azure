@@ -92,22 +92,24 @@ is rejected: general many-to-many analysis is not supported.
 
 Optional options:
 
-| Option                                  | Meaning                                                                                                                                         |
-| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--scope source`                        | Default. Source findings; versions are not aligned.                                                                                             |
-| `--scope http-reachable`                | Retain source locations in the selected-version HTTP graph.                                                                                     |
-| `--scope boolean-http`                  | Boolean HTTP metadata alignment; only Azure Core `no-boolean`.                                                                                  |
-| `--concurrency N`                       | Positive integer, default `2`.                                                                                                                  |
-| `--filter TEXT`                         | Case-sensitive literal project-path substring, not a regex.                                                                                     |
-| `--limit N`                             | Positive integer; omit with the filter for the full discovered population.                                                                      |
-| `--baseline-run PATH`                   | Completed retained schema-2 run; bypass Swagger generation and validation.                                                                      |
-| `--staging-supplement PATH`             | Immutable ARM/common staging-only Spectral observations bound to that exact baseline; requires `--baseline-run`.                                |
-| `--baseline-compatibility-receipt PATH` | Reviewed JSON receipt for a changed candidate/runtime installation; requires `--baseline-run`.                                                  |
-| `--baseline-policy strict`              | Default. Require identical or reviewed lint-only compatible runtimes.                                                                           |
-| `--baseline-policy frozen-reference`    | Compare against historical Swagger under an explicit backward-compatibility assumption; requires `--baseline-run`, without a lint-only receipt. |
-| `--candidate-working-tree true`         | Content-bind an uncommitted candidate instead of requiring a clean candidate checkout.                                                          |
-| `--native-mode target-only`             | Compile once with only mapped rules; retain target options and source suppressions. Default is `configured`.                                    |
-| `--native-budget-seconds N`             | Positive native-stage time limit, up to 2147483 seconds. Setup and baseline verification are excluded.                                          |
+| Option                                  | Meaning                                                                                                                                                                                                                                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--scope source`                        | Default. Source findings; versions are not aligned.                                                                                                                                                                                                                                                  |
+| `--scope http-reachable`                | Retain source locations in the selected-version HTTP graph.                                                                                                                                                                                                                                          |
+| `--scope boolean-http`                  | Boolean HTTP metadata alignment; only Azure Core `no-boolean`.                                                                                                                                                                                                                                       |
+| `--concurrency N`                       | Positive integer, default `2`.                                                                                                                                                                                                                                                                       |
+| `--filter TEXT`                         | Case-sensitive literal project-path substring, not a regex.                                                                                                                                                                                                                                          |
+| `--limit N`                             | Positive integer; omit with the filter for the full discovered population.                                                                                                                                                                                                                           |
+| `--baseline-run PATH`                   | Completed retained schema-2 run; bypass Swagger generation and validation.                                                                                                                                                                                                                           |
+| `--staging-supplement PATH`             | Immutable ARM/common staging-only Spectral observations bound to that exact baseline; requires `--baseline-run`.                                                                                                                                                                                     |
+| `--baseline-compatibility-receipt PATH` | Reviewed JSON receipt for a changed candidate/runtime installation; requires `--baseline-run`.                                                                                                                                                                                                       |
+| `--baseline-policy strict`              | Default. Require identical or reviewed lint-only compatible runtimes.                                                                                                                                                                                                                                |
+| `--baseline-policy frozen-reference`    | Compare against historical Swagger under an explicit backward-compatibility assumption; requires `--baseline-run`, without a lint-only receipt.                                                                                                                                                      |
+| `--candidate-working-tree true`         | Content-bind an uncommitted candidate instead of requiring a clean candidate checkout.                                                                                                                                                                                                               |
+| `--native-mode target-only`             | Compile once with only mapped rules; retain target options and source suppressions. Default is `configured`.                                                                                                                                                                                         |
+| `--native-budget-seconds N`             | Positive native-stage time limit, up to 2147483 seconds. Setup and baseline verification are excluded.                                                                                                                                                                                               |
+| `--capture-suppressed true`             | Capture pre-suppression diagnostics on the same compiled program (separating `rawDiagnostics` from `suppressedDiagnostics` with multiset reconciliation).                                                                                                                                            |
+| `--batch-manifest PATH`                 | Schema-1 JSON manifest of independent `1:1`, `1:M`, or `M:1` entries sharing one candidate and baseline; compiles each project once and writes per-entry reports under `entries/<id>/`. Requires `--scope source`; mutually exclusive with `--validator-rule`, `--tsp-rule`, and `--native-package`. |
 
 Unknown options and duplicate singleton options are errors. Output must be new
 or empty and outside both input checkouts. Candidate and specs inputs must be
@@ -120,8 +122,15 @@ tooling-checkout package manager.
 Parsed configuration uses `validatorRules: string[]` and `tspRules: string[]`;
 the legacy `validatorRule` field contains the first validator ID. Other fields
 use camel case: `candidateRepo`, `specsRepo`, `tgzDir`, `output`, `scope`,
-`concurrency`, optional `filter`, `limit`, `baselineRun`, and
-`baselineCompatibilityReceipt`. There is no mapping-file CLI option.
+`concurrency`, optional `filter`, `limit`, `baselineRun`,
+`baselineCompatibilityReceipt`, `batchManifest`, and `captureSuppressed`.
+Target IDs may refer either to registered `$linter.rules` or to official
+`$lib.diagnostics` library diagnostics (such as
+`@azure-tools/typespec-azure-core/no-operation-at-original-uri`, evaluated via
+`getLroMetadata` over non-template operations, or
+`@azure-tools/typespec-client-generator-core/duplicate-client-name`, evaluated
+via `$onValidate` when a project does not directly import TCGC). Target kinds
+and library-diagnostic invocation provenance are recorded in every project receipt.
 
 Working-tree snapshots record the base commit, status, binary diff and index-diff
 hashes, and hashes of changed tracked/untracked files, including deleted paths.

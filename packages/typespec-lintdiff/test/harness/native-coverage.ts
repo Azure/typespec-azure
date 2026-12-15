@@ -31,9 +31,29 @@ export interface NativeProjectResult {
   error?: string;
   rawDiagnostics: NativeDiagnostic[];
   diagnostics: NativeDiagnostic[];
+  suppressedDiagnostics?: NativeDiagnostic[];
+  suppressionReconciliation?: {
+    configuredCount: number;
+    preSuppressionCount: number;
+    capturedSuppressedCount: number;
+    unmatchedConfiguredCount: number;
+  };
+  targetKinds?: Record<string, "linter-rule" | "library-diagnostic">;
+  libraryDiagnosticProvenance?: Record<string, string>;
   packages: NativePackage[];
   defaultTargetDiagnostics?: Array<{ rule: string; message: string }>;
   defaultActivation?: "not-assessed";
+}
+
+export interface BatchEntry {
+  id: string;
+  validatorRules: string[];
+  tspRules: string[];
+}
+
+export interface BatchManifest {
+  schemaVersion: 1;
+  entries: BatchEntry[];
 }
 
 interface DatasetProject {
@@ -56,12 +76,15 @@ interface ProjectCounts {
   validatorRawCount: number;
   validatorFileIndependentCount: number;
   nativeRawCount: number;
+  nativeSuppressedCount?: number;
+  nativeTotalWithSuppressedCount?: number;
   nativeDefaultCount: number | null;
   nativeAlignedCount: number;
   nativeSourceCount: number;
   nativeLocationlessCount: number;
   difference: number;
   rawDifference: number;
+  inclusiveRawDifference?: number;
 }
 
 export interface Config {
@@ -72,6 +95,8 @@ export interface Config {
   validatorRule: string;
   validatorRules: string[];
   tspRules: string[];
+  batchManifest?: string;
+  batchEntries?: BatchEntry[];
   nativePackage?: string;
   scope: "source" | "http-reachable" | "boolean-http";
   concurrency: number;
@@ -84,6 +109,107 @@ export interface Config {
   candidateWorkingTree?: boolean;
   nativeBudgetSeconds?: number;
   nativeMode?: "configured" | "target-only";
+  captureSuppressed?: boolean;
+}
+
+export function parseBatchManifest(file: string): BatchManifest {
+  const raw = JSON.parse(fs.readFileSync(file, "utf8")) as Partial<BatchManifest>;
+  if (raw?.schemaVersion !== 1 || !Array.isArray(raw.entries) || raw.entries.length === 0) {
+    throw new Error("Batch manifest must have schemaVersion: 1 and a non-empty entries array.");
+  }
+  const seenIds = new Set<string>();
+  const entries: BatchEntry[] = raw.entries.map((entry, index) => {
+    if (!entry || typeof entry.id !== "string" || !/^[a-z0-9][a-z0-9._-]*$/i.test(entry.id)) {
+      throw new Error(`Invalid batch entry id at index ${index}.`);
+    }
+    const idKey = entry.id.toLowerCase();
+    if (seenIds.has(idKey)) throw new Error(`Duplicate batch entry id: ${entry.id}`);
+    seenIds.add(idKey);
+    if (!Array.isArray(entry.validatorRules) || entry.validatorRules.length === 0) {
+      throw new Error(`Batch entry ${entry.id} requires at least one validator rule.`);
+    }
+    if (!Array.isArray(entry.tspRules) || entry.tspRules.length === 0) {
+      throw new Error(`Batch entry ${entry.id} requires at least one TypeSpec target.`);
+    }
+    const validatorRules: string[] = [];
+    for (const rule of entry.validatorRules) {
+      if (
+        typeof rule !== "string" ||
+        !/^[A-Za-z][A-Za-z0-9._-]*$/.test(rule) ||
+        validatorRules.includes(rule)
+      ) {
+        throw new Error(`Invalid or duplicate validator rule in batch entry ${entry.id}: ${rule}`);
+      }
+      validatorRules.push(rule);
+    }
+    const tspRules: string[] = [];
+    for (const rule of entry.tspRules) {
+      if (
+        typeof rule !== "string" ||
+        !/^@azure-tools\/[^/]+\/[^/]+$/.test(rule) ||
+        tspRules.includes(rule)
+      ) {
+        throw new Error(`Invalid or duplicate TypeSpec target in batch entry ${entry.id}: ${rule}`);
+      }
+      tspRules.push(rule);
+    }
+    if (validatorRules.length > 1 && tspRules.length > 1) {
+      throw new Error(
+        `Batch entry ${entry.id} uses general many-to-many mapping, which is not supported.`,
+      );
+    }
+    return { id: entry.id, validatorRules, tspRules };
+  });
+  return { schemaVersion: 1, entries };
+}
+
+export function sliceNativeProjectResult(
+  receipt: NativeProjectResult,
+  tspRules: string[],
+): NativeProjectResult {
+  const selected = new Set(tspRules);
+  const filterDiag = (items: NativeDiagnostic[]) => items.filter((item) => selected.has(item.rule));
+  const rawDiagnostics = filterDiag(receipt.rawDiagnostics);
+  const diagnostics = filterDiag(receipt.diagnostics);
+  const suppressedDiagnostics = receipt.suppressedDiagnostics
+    ? filterDiag(receipt.suppressedDiagnostics)
+    : undefined;
+  const targetKinds = receipt.targetKinds
+    ? Object.fromEntries(Object.entries(receipt.targetKinds).filter(([key]) => selected.has(key)))
+    : undefined;
+  const libraryDiagnosticProvenance = receipt.libraryDiagnosticProvenance
+    ? Object.fromEntries(
+        Object.entries(receipt.libraryDiagnosticProvenance).filter(([key]) => selected.has(key)),
+      )
+    : undefined;
+  return {
+    ...receipt,
+    rawDiagnostics,
+    diagnostics,
+    ...(suppressedDiagnostics !== undefined
+      ? {
+          suppressedDiagnostics,
+          suppressionReconciliation: {
+            configuredCount: rawDiagnostics.length,
+            preSuppressionCount: rawDiagnostics.length + suppressedDiagnostics.length,
+            capturedSuppressedCount: suppressedDiagnostics.length,
+            unmatchedConfiguredCount:
+              receipt.suppressionReconciliation?.unmatchedConfiguredCount ?? 0,
+          },
+        }
+      : {}),
+    ...(receipt.defaultTargetDiagnostics !== undefined
+      ? {
+          defaultTargetDiagnostics: receipt.defaultTargetDiagnostics.filter((item) =>
+            selected.has(item.rule),
+          ),
+        }
+      : {}),
+    ...(targetKinds && Object.keys(targetKinds).length > 0 ? { targetKinds } : {}),
+    ...(libraryDiagnosticProvenance && Object.keys(libraryDiagnosticProvenance).length > 0
+      ? { libraryDiagnosticProvenance }
+      : {}),
+  };
 }
 
 export function parseNativeCoverageArgs(args: string[]): Config {
@@ -97,6 +223,7 @@ export function parseNativeCoverageArgs(args: string[]): Config {
     "--output",
     "--validator-rule",
     "--tsp-rule",
+    "--batch-manifest",
     "--native-package",
     "--scope",
     "--concurrency",
@@ -109,6 +236,7 @@ export function parseNativeCoverageArgs(args: string[]): Config {
     "--candidate-working-tree",
     "--native-budget-seconds",
     "--native-mode",
+    "--capture-suppressed",
   ]);
   for (let index = 0; index < args.length; index += 2) {
     const name = args[index];
@@ -148,24 +276,45 @@ export function parseNativeCoverageArgs(args: string[]): Config {
   if (scope !== "source" && scope !== "http-reachable" && scope !== "boolean-http") {
     throw new Error(`Unsupported comparison scope: ${scope}`);
   }
+  const batchManifestPath = values.get("--batch-manifest");
   const nativePackage = values.get("--native-package");
-  if (nativePackage !== undefined) {
-    if (
-      !/^@azure-tools\/typespec-(azure-core|azure-resource-manager|client-generator-core)$/.test(
-        nativePackage,
-      )
-    ) {
-      throw new Error("--native-package must name an official native destination package.");
+  let batchEntries: BatchEntry[] | undefined;
+  let effectiveValidatorRules = validatorRules;
+  let effectiveTspRules = tspRules;
+  if (batchManifestPath !== undefined) {
+    if (validatorRules.length > 0 || tspRules.length > 0 || nativePackage !== undefined) {
+      throw new Error(
+        "--batch-manifest cannot be combined with --validator-rule, --tsp-rule, or --native-package.",
+      );
     }
-    if (tspRules.length > 0 || scope !== "source") {
-      throw new Error("--native-package evidence requires source scope and no --tsp-rule.");
+    if (scope !== "source") {
+      throw new Error("--batch-manifest currently supports only --scope source.");
     }
-  } else if (tspRules.length === 0) {
-    throw new Error("At least one --tsp-rule or an explicit --native-package is required.");
-  }
-  if (validatorRules.length === 0) throw new Error("At least one --validator-rule is required.");
-  if (validatorRules.length > 1 && tspRules.length > 1) {
-    throw new Error("General many-to-many mappings are not supported.");
+    const manifest = parseBatchManifest(batchManifestPath);
+    batchEntries = manifest.entries;
+    effectiveValidatorRules = [
+      ...new Set(manifest.entries.flatMap((entry) => entry.validatorRules)),
+    ];
+    effectiveTspRules = [...new Set(manifest.entries.flatMap((entry) => entry.tspRules))];
+  } else {
+    if (nativePackage !== undefined) {
+      if (
+        !/^@azure-tools\/typespec-(azure-core|azure-resource-manager|client-generator-core)$/.test(
+          nativePackage,
+        )
+      ) {
+        throw new Error("--native-package must name an official native destination package.");
+      }
+      if (tspRules.length > 0 || scope !== "source") {
+        throw new Error("--native-package evidence requires source scope and no --tsp-rule.");
+      }
+    } else if (tspRules.length === 0) {
+      throw new Error("At least one --tsp-rule or an explicit --native-package is required.");
+    }
+    if (validatorRules.length === 0) throw new Error("At least one --validator-rule is required.");
+    if (validatorRules.length > 1 && tspRules.length > 1) {
+      throw new Error("General many-to-many mappings are not supported.");
+    }
   }
   if (values.has("--baseline-compatibility-receipt") && !values.has("--baseline-run")) {
     throw new Error("--baseline-compatibility-receipt requires --baseline-run.");
@@ -187,6 +336,10 @@ export function parseNativeCoverageArgs(args: string[]): Config {
   if (candidateWorkingTree !== "true" && candidateWorkingTree !== "false") {
     throw new Error("--candidate-working-tree must be true or false.");
   }
+  const captureSuppressed = values.get("--capture-suppressed") ?? "false";
+  if (captureSuppressed !== "true" && captureSuppressed !== "false") {
+    throw new Error("--capture-suppressed must be true or false.");
+  }
   const nativeMode = values.get("--native-mode") ?? "configured";
   if (nativeMode !== "configured" && nativeMode !== "target-only") {
     throw new Error(`Unsupported native mode: ${nativeMode}`);
@@ -197,7 +350,8 @@ export function parseNativeCoverageArgs(args: string[]): Config {
   }
   if (
     scope === "boolean-http" &&
-    (tspRules.length !== 1 || tspRules[0] !== "@azure-tools/typespec-azure-core/no-boolean")
+    (effectiveTspRules.length !== 1 ||
+      effectiveTspRules[0] !== "@azure-tools/typespec-azure-core/no-boolean")
   ) {
     throw new Error("boolean-http alignment is supported only for Azure Core no-boolean.");
   }
@@ -206,9 +360,11 @@ export function parseNativeCoverageArgs(args: string[]): Config {
     specsRepo: required("--specs-repo"),
     tgzDir: required("--tgz-dir"),
     output: required("--output"),
-    validatorRule: validatorRules[0],
-    validatorRules,
-    tspRules,
+    validatorRule: effectiveValidatorRules[0],
+    validatorRules: effectiveValidatorRules,
+    tspRules: effectiveTspRules,
+    batchManifest: batchManifestPath,
+    batchEntries,
     nativePackage,
     scope,
     concurrency: positiveInteger("--concurrency", 2)!,
@@ -221,6 +377,7 @@ export function parseNativeCoverageArgs(args: string[]): Config {
     candidateWorkingTree: candidateWorkingTree === "true",
     nativeBudgetSeconds,
     nativeMode,
+    captureSuppressed: captureSuppressed === "true",
   };
 }
 
@@ -256,6 +413,7 @@ export function buildNativeCoverageReport(
   const unassessedProjects: Array<{ project: string; reason: string }> = [];
   const rows: ProjectCounts[] = [];
   let unassessedValidatorRawCount = 0;
+  const hasSuppressedCapture = native.some((item) => item.suppressedDiagnostics !== undefined);
   for (const project of projects) {
     const receipt = receipts.get(project.sourcePath);
     if (!receipt) throw new Error(`Missing native project receipt: ${project.sourcePath}`);
@@ -278,12 +436,26 @@ export function buildNativeCoverageReport(
       swagger.map((item) => JSON.stringify([item.rule, item.path])),
     ).size;
     const nativeSourceCount = new Set(receipt.diagnostics.map(sourceIdentity)).size;
+    const nativeSuppressedCount = hasSuppressedCapture
+      ? (receipt.suppressedDiagnostics?.length ?? 0)
+      : undefined;
+    const nativeTotalWithSuppressedCount =
+      nativeSuppressedCount !== undefined
+        ? receipt.diagnostics.length + nativeSuppressedCount
+        : undefined;
     rows.push({
       project: project.sourcePath,
       apiVersion: project.apiVersion,
       validatorRawCount: swagger.length,
       validatorFileIndependentCount,
       nativeRawCount: receipt.rawDiagnostics.length,
+      ...(nativeSuppressedCount !== undefined
+        ? {
+            nativeSuppressedCount,
+            nativeTotalWithSuppressedCount,
+            inclusiveRawDifference: swagger.length - nativeTotalWithSuppressedCount!,
+          }
+        : {}),
       nativeDefaultCount:
         receipt.defaultActivation === "not-assessed"
           ? null
@@ -310,6 +482,45 @@ export function buildNativeCoverageReport(
   const nativeSet = new Set(nativeProjects);
   const assessable = new Set(rows.map((row) => row.project));
   const overlapProjects = validatorProjects.filter((project) => nativeSet.has(project));
+  const suppressionSummary = hasSuppressedCapture
+    ? (() => {
+        const nativeSuppressedProjects = rows
+          .filter((row) => (row.nativeSuppressedCount ?? 0) > 0)
+          .map((row) => row.project)
+          .sort();
+        const nativeInclusiveProjects = rows
+          .filter((row) => (row.nativeTotalWithSuppressedCount ?? 0) > 0)
+          .map((row) => row.project)
+          .sort();
+        const inclusiveSet = new Set(nativeInclusiveProjects);
+        const inclusiveOverlapProjects = validatorProjects.filter((project) =>
+          inclusiveSet.has(project),
+        );
+        return {
+          nativeSuppressedCount: rows.reduce(
+            (total, row) => total + (row.nativeSuppressedCount ?? 0),
+            0,
+          ),
+          nativeTotalWithSuppressedCount: rows.reduce(
+            (total, row) => total + (row.nativeTotalWithSuppressedCount ?? 0),
+            0,
+          ),
+          nativeSuppressedProjects,
+          nativeInclusiveProjects,
+          inclusiveOverlapProjects,
+          inclusiveValidatorOnlyProjects: validatorProjects.filter(
+            (project) => !inclusiveSet.has(project),
+          ),
+          inclusiveNativeOnlyProjects: nativeInclusiveProjects.filter(
+            (project) => !validatorSet.has(project),
+          ),
+          observedInclusiveProjectCoveragePercent:
+            validatorProjects.length === 0
+              ? null
+              : (inclusiveOverlapProjects.length / validatorProjects.length) * 100,
+        };
+      })()
+    : undefined;
   const sum = (
     field:
       | "validatorRawCount"
@@ -369,6 +580,7 @@ export function buildNativeCoverageReport(
     nativeAlignedCount: sum("nativeAlignedCount"),
     nativeSourceCount: sum("nativeSourceCount"),
     nativeLocationlessCount: sum("nativeLocationlessCount"),
+    ...(suppressionSummary ?? {}),
     rawValidatorExcess: rows.reduce((total, row) => total + Math.max(0, row.rawDifference), 0),
     rawNativeExcess: rows.reduce((total, row) => total + Math.max(0, -row.rawDifference), 0),
     projectsWithEqualRawCounts: rows.filter((row) => row.rawDifference === 0).length,
@@ -1098,7 +1310,10 @@ export async function command(
   }
 }
 
-function markdown(report: ReturnType<typeof buildNativeCoverageReport>, config: Config): string {
+function markdown(
+  report: ReturnType<typeof buildNativeCoverageReport>,
+  config: Pick<Config, "validatorRules" | "tspRules" | "scope" | "filter" | "limit">,
+): string {
   const lines = [
     "# Native TypeSpec coverage analysis",
     "",
@@ -1123,6 +1338,12 @@ function markdown(report: ReturnType<typeof buildNativeCoverageReport>, config: 
     `| Observed validator-project coverage | ${report.observedProjectCoveragePercent ?? "N/A"} |`,
     `| Validator raw / file-independent paths | ${report.validatorRawCount} / ${report.validatorFileIndependentCount} |`,
     `| Native raw / aligned / source targets | ${report.nativeRawCount} / ${report.nativeAlignedCount} / ${report.nativeSourceCount} |`,
+    ...(report.nativeSuppressedCount !== undefined
+      ? [
+          `| Native captured suppressed / suppression-inclusive total | ${report.nativeSuppressedCount} / ${report.nativeTotalWithSuppressedCount} |`,
+          `| Suppression-inclusive native / overlap projects | ${report.nativeInclusiveProjects?.length ?? 0} / ${report.inclusiveOverlapProjects?.length ?? 0} (${report.observedInclusiveProjectCoveragePercent ?? "N/A"}%) |`,
+        ]
+      : []),
     `| Native findings under project defaults | ${report.nativeDefaultCount ?? "not assessed"} |`,
     `| Validator excess / native excess | ${report.validatorExcess} / ${report.nativeExcess} |`,
     `| Raw validator excess / raw native excess (primary) | ${report.rawValidatorExcess} / ${report.rawNativeExcess} |`,
@@ -1234,9 +1455,12 @@ export async function runNativeCoverage(config: Config): Promise<void> {
       swagger: "latest-emitted-api-version; production ARM validator; no readme suppressions",
       native: config.nativePackage
         ? "package evidence only; existing project configuration; no selected native lint or comparable finding counts"
-        : config.nativeMode === "target-only"
-          ? "mapped rules only; configured/inherited target options and source suppressions retained; project default activation not assessed"
-          : "existing project configuration plus explicit mapped-rule enablement; source suppressions retained",
+        : (config.nativeMode === "target-only"
+            ? "mapped rules only; configured/inherited target options and source suppressions retained; project default activation not assessed"
+            : "existing project configuration plus explicit mapped-rule enablement; source suppressions retained") +
+          (config.captureSuppressed
+            ? "; pre-suppression diagnostics captured separately on the same compiled program"
+            : ""),
       equivalence: "manual decision required; no fuzzy matching or name-only normalization",
       baseline: config.baselinePolicy ?? "strict",
     },
@@ -1402,6 +1626,7 @@ export async function runNativeCoverage(config: Config): Promise<void> {
             nativePackage: config.nativePackage,
             scope: config.scope,
             nativeMode: config.nativeMode,
+            captureSuppressed: config.captureSuppressed,
           });
           try {
             await command(
@@ -1439,32 +1664,132 @@ export async function runNativeCoverage(config: Config): Promise<void> {
     );
     nativeExecution.finishedAt = new Date().toISOString();
     nativeExecution.budgetExceeded = deadline !== undefined && Date.now() >= deadline;
-    const report = config.nativePackage
-      ? buildNativePackageEvidenceReport(
+    let unassessedCount = 0;
+    if (config.batchEntries && config.batchEntries.length > 0) {
+      const summaryEntries: Array<{
+        id: string;
+        validatorRules: string[];
+        tspRules: string[];
+        assessableProjectCount: number;
+        unassessedProjectCount: number;
+        validatorRawCount: number;
+        nativeAlignedCount: number;
+        nativeSuppressedCount?: number;
+        nativeTotalWithSuppressedCount?: number;
+        validatorProjectCount: number;
+        nativeProjectCount: number;
+        overlapProjectCount: number;
+        inclusiveNativeProjectCount?: number;
+        inclusiveOverlapProjectCount?: number;
+        reportDir: string;
+      }> = [];
+      for (const entry of config.batchEntries) {
+        const entryValidator = entry.validatorRules.flatMap((rule) => members.get(rule) ?? []);
+        const entryNative = native.map((receipt) =>
+          sliceNativeProjectResult(receipt, entry.tspRules),
+        );
+        const entryReport = buildNativeCoverageReport(
           dataset.projects,
-          validator,
-          native,
-          config.nativePackage,
-          config.validatorRules,
-        )
-      : buildNativeCoverageReport(dataset.projects, validator, native, config.validatorRules);
-    writeJson(path.join(output, "coverage.json"), {
-      ...report,
-      baselineComparison: manifest.baselineReuse ?? { policy: "fresh" },
-      validatorProfiles: config.validatorRules.map((rule) => ({
-        rule,
-        profile: supplement?.members.has(rule) ? "arm-staging-spectral" : "production-arm",
-      })),
-      ...(supplement ? { stagingSupplementIdentity: supplement.identity } : {}),
-      nativeExecution: manifest.nativeExecution,
-    });
-    fs.writeFileSync(
-      path.join(output, "coverage.md"),
-      (supplement
-        ? `Swagger staging supplement: \`${supplement.identity}\` (explicit ARM/common Spectral staging; production observations remain separate).\n\n`
-        : "") +
-        ("assessmentMode" in report ? packageEvidenceMarkdown(report) : markdown(report, config)),
-    );
+          entryValidator,
+          entryNative,
+          entry.validatorRules,
+        );
+        unassessedCount = Math.max(unassessedCount, entryReport.unassessedProjects.length);
+        const entryDir = path.join(output, "entries", entry.id);
+        writeJson(path.join(entryDir, "coverage.json"), {
+          ...entryReport,
+          batchEntryId: entry.id,
+          tspRules: entry.tspRules,
+          baselineComparison: manifest.baselineReuse ?? { policy: "fresh" },
+          validatorProfiles: entry.validatorRules.map((rule) => ({
+            rule,
+            profile: supplement?.members.has(rule) ? "arm-staging-spectral" : "production-arm",
+          })),
+          ...(supplement ? { stagingSupplementIdentity: supplement.identity } : {}),
+          nativeExecution: manifest.nativeExecution,
+        });
+        fs.writeFileSync(
+          path.join(entryDir, "coverage.md"),
+          (supplement
+            ? `Swagger staging supplement: \`${supplement.identity}\` (explicit ARM/common Spectral staging; production observations remain separate).\n\n`
+            : "") +
+            markdown(entryReport, {
+              validatorRules: entry.validatorRules,
+              tspRules: entry.tspRules,
+              scope: config.scope,
+              filter: config.filter,
+              limit: config.limit,
+            }),
+        );
+        summaryEntries.push({
+          id: entry.id,
+          validatorRules: entry.validatorRules,
+          tspRules: entry.tspRules,
+          assessableProjectCount: entryReport.assessableProjectCount,
+          unassessedProjectCount: entryReport.unassessedProjects.length,
+          validatorRawCount: entryReport.validatorRawCount,
+          nativeAlignedCount: entryReport.nativeAlignedCount,
+          ...(entryReport.nativeSuppressedCount !== undefined
+            ? {
+                nativeSuppressedCount: entryReport.nativeSuppressedCount,
+                nativeTotalWithSuppressedCount: entryReport.nativeTotalWithSuppressedCount,
+                inclusiveNativeProjectCount: entryReport.nativeInclusiveProjects?.length ?? 0,
+                inclusiveOverlapProjectCount: entryReport.inclusiveOverlapProjects?.length ?? 0,
+              }
+            : {}),
+          validatorProjectCount: entryReport.validatorProjects.length,
+          nativeProjectCount: entryReport.nativeProjects.length,
+          overlapProjectCount: entryReport.overlapProjects.length,
+          reportDir: path.relative(output, entryDir).replaceAll("\\", "/"),
+        });
+      }
+      writeJson(path.join(output, "batch-summary.json"), {
+        schemaVersion: 1,
+        baselineComparison: manifest.baselineReuse ?? { policy: "fresh" },
+        nativeExecution: manifest.nativeExecution,
+        entries: summaryEntries,
+      });
+      const mdLines = [
+        "# Batch native TypeSpec coverage summary",
+        "",
+        "| Entry | Validator(s) | TypeSpec target(s) | Assessable | Swagger raw | Native configured | Native suppressed | Native total | Swagger / Overlap projects |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ...summaryEntries.map(
+          (item) =>
+            `| \`${item.id}\` | ${item.validatorRules.map((r) => `\`${r}\``).join(", ")} | ${item.tspRules.map((r) => `\`${r}\``).join(", ")} | ${item.assessableProjectCount} | ${item.validatorRawCount} | ${item.nativeAlignedCount} | ${item.nativeSuppressedCount ?? "N/A"} | ${item.nativeTotalWithSuppressedCount ?? item.nativeAlignedCount} | ${item.validatorProjectCount} / ${item.inclusiveOverlapProjectCount ?? item.overlapProjectCount} |`,
+        ),
+        "",
+      ];
+      fs.writeFileSync(path.join(output, "coverage.md"), mdLines.join("\n"));
+    } else {
+      const report = config.nativePackage
+        ? buildNativePackageEvidenceReport(
+            dataset.projects,
+            validator,
+            native,
+            config.nativePackage,
+            config.validatorRules,
+          )
+        : buildNativeCoverageReport(dataset.projects, validator, native, config.validatorRules);
+      unassessedCount = report.unassessedProjects.length;
+      writeJson(path.join(output, "coverage.json"), {
+        ...report,
+        baselineComparison: manifest.baselineReuse ?? { policy: "fresh" },
+        validatorProfiles: config.validatorRules.map((rule) => ({
+          rule,
+          profile: supplement?.members.has(rule) ? "arm-staging-spectral" : "production-arm",
+        })),
+        ...(supplement ? { stagingSupplementIdentity: supplement.identity } : {}),
+        nativeExecution: manifest.nativeExecution,
+      });
+      fs.writeFileSync(
+        path.join(output, "coverage.md"),
+        (supplement
+          ? `Swagger staging supplement: \`${supplement.identity}\` (explicit ARM/common Spectral staging; production observations remain separate).\n\n`
+          : "") +
+          ("assessmentMode" in report ? packageEvidenceMarkdown(report) : markdown(report, config)),
+      );
+    }
     if (
       contentIdentity(snapshot(candidateRepo, config.candidateWorkingTree)) !==
         contentIdentity(candidate) ||
@@ -1495,16 +1820,14 @@ export async function runNativeCoverage(config: Config): Promise<void> {
         }
       }
     }
-    manifest.status = report.unassessedProjects.length > 0 ? "incomplete" : "complete";
+    manifest.status = unassessedCount > 0 ? "incomplete" : "complete";
     writeJson(path.join(output, "manifest.json"), {
       ...manifest,
       finishedAt: new Date().toISOString(),
     });
     console.log(`Coverage report: ${path.join(output, "coverage.md")}`);
-    if (report.unassessedProjects.length > 0) {
-      throw new Error(
-        `${report.unassessedProjects.length} project(s) remain unassessed; inspect coverage.json.`,
-      );
+    if (unassessedCount > 0) {
+      throw new Error(`${unassessedCount} project(s) remain unassessed; inspect coverage.json.`);
     }
   } catch (error) {
     writeJson(path.join(output, "manifest.json"), {
