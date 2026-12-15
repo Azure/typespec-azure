@@ -1,7 +1,7 @@
 import { type CompilerOptions, createTypeSpecLibrary } from "@typespec/compiler";
 import { expectDiagnostics, mockFile } from "@typespec/compiler/testing";
 import { it } from "vitest";
-import { AzureCoreTester } from "../tester.js";
+import { ArmTester, AzureCoreTester } from "../tester.js";
 
 const rule = "@azure-tools/typespec-client-generator-core/csharp-no-operation-suffix";
 const coreCsharp = "@typespec/http-client-csharp";
@@ -83,7 +83,7 @@ it("uses C# overrides, including exact names that do not get normalized", async 
       @get @route("/submission") op getSubmission(): WidgetSubmissionResult;
       @get @route("/polling") op getPolling(): WidgetPollingStatus;
     `),
-    { code: rule, message: /C# model.*WidgetSubmissionResult/ },
+    { code: rule, message: /C# model.*WidgetSubmissionOperation/ },
   );
 });
 
@@ -93,16 +93,16 @@ const publicStatus = `
   @get op getStatus(): WidgetDeploymentOperation;
 `;
 
-it("does not apply the data-plane projection to the management emitter", async () => {
-  expectDiagnostics(await diagnose(publicStatus, managementCsharp), []);
+it("also checks management-plane DTOs", async () => {
+  expectDiagnostics(await diagnose(publicStatus, managementCsharp), { code: rule });
 });
 
-it("recognizes default public access with keepAll, even in a lint-only compile", async () => {
+it("checks default-public models without requiring keepAll", async () => {
   const status = `
     model WidgetDeploymentOperation { progress: int32; }
     @get op getStatus(): WidgetDeploymentOperation;
   `;
-  expectDiagnostics(await diagnose(status), []);
+  expectDiagnostics(await diagnose(status), { code: rule });
   expectDiagnostics(
     await diagnose(status, coreCsharp, {
       noEmit: true,
@@ -112,7 +112,7 @@ it("recognizes default public access with keepAll, even in a lint-only compile",
   );
 });
 
-it("skips unreferenced, internal, and inherited models", async () => {
+it("checks project declarations and inherited DTOs, but excludes internal models", async () => {
   expectDiagnostics(
     await diagnose(`
       @access(Access.public, "csharp")
@@ -127,11 +127,14 @@ it("skips unreferenced, internal, and inherited models", async () => {
       model InheritedOperation extends BaseModel {}
       @get @route("/inherited") op getInherited(): InheritedOperation;
     `),
-    [],
+    [
+      { code: rule, message: /C# model.*UnusedOperation/ },
+      { code: rule, message: /C# model.*InheritedOperation/ },
+    ],
   );
 });
 
-it("skips ambiguous projected names", async () => {
+it("does not suppress violations because two models share a name", async () => {
   expectDiagnostics(
     await diagnose(`
       namespace First {
@@ -145,6 +148,129 @@ it("skips ambiguous projected names", async () => {
       @get @route("/first") op getFirst(): First.WidgetOperation;
       @get @route("/second") op getSecond(): Second.WidgetOperation;
     `),
+    [{ code: rule }, { code: rule }],
+  );
+});
+
+it("runs without an emitter configured", async () => {
+  expectDiagnostics(
+    await serviceTester.diagnose(publicStatus, {
+      compilerOptions: { noEmit: true, linterRuleSet: { enable: { [rule]: true } } },
+    }),
+    { code: rule },
+  );
+});
+
+it("checks versioned services with custom client layouts and emitter options", async () => {
+  expectDiagnostics(
+    await diagnose(
+      `
+      enum Versions { v1, v2 }
+      @@versioned(TestService, Versions);
+      @client({name: "WidgetsClient", service: TestService})
+      namespace Widgets {
+        model WidgetOperation { status: string; }
+        @get op getStatus(): WidgetOperation;
+      }
+      `,
+      coreCsharp,
+      { noEmit: true, options: { [coreCsharp]: { "api-version": "v1", plugins: ["custom"] } } },
+    ),
+    { code: rule },
+  );
+});
+
+it("checks multiple services", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      @service namespace Other {
+        model OtherOperation { status: string; }
+        @get @route("/other") op getStatus(): OtherOperation;
+      }
+      model WidgetOperation { status: string; }
+      @get op getStatus(): WidgetOperation;
+    `),
+    [{ code: rule }, { code: rule }],
+  );
+});
+
+it("does not treat a TypeSpec base named Operation as a framework operation", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      model Operation<T> { value: T; }
+      model WidgetOperationBase extends Operation<string> {}
+      model WidgetDeploymentOperation extends WidgetOperationBase {}
+      @get op getStatus(): WidgetDeploymentOperation;
+    `),
+    { code: rule, message: /WidgetDeploymentOperation/ },
+  );
+});
+
+it("excludes alternate types, including models mapped to framework operation objects", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      @alternateType({identity: "Azure.Operation"}, "csharp")
+      model WidgetOperation { status: string; }
+      @get op getStatus(): WidgetOperation;
+    `),
+    [],
+  );
+});
+
+it("inherits internal access from namespaces", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      @access(Access.internal, "csharp")
+      namespace Hidden {
+        model HiddenOperation { status: string; }
+      }
+    `),
+    [],
+  );
+});
+
+it("respects language scopes and only matches the suffix", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      @clientName("PythonWidgetStatus", "python")
+      model WidgetOperation { status: string; }
+      model OperationStatus { status: string; }
+      model WidgetOperations { status: string; }
+      @clientName(exact("widgetoperation"), "csharp")
+      model WidgetStatus { status: string; }
+    `),
+    { code: rule, message: /WidgetOperation/ },
+  );
+});
+
+it("checks named DTOs copied from templates", async () => {
+  expectDiagnostics(
+    await diagnose(`
+      model Payload<T> { value: T; }
+      model WidgetOperation is Payload<string>;
+      @get op getStatus(): WidgetOperation;
+    `),
+    { code: rule, message: /WidgetOperation/ },
+  );
+});
+
+it("excludes imported models, including Azure Core and ARM library declarations", async () => {
+  expectDiagnostics(
+    await ArmTester.files({
+      "node_modules/foreign-models/package.json": JSON.stringify({
+        name: "foreign-models",
+        tspMain: "main.tsp",
+      }),
+      "node_modules/foreign-models/main.tsp": "namespace Foreign; model ForeignOperation {}",
+    })
+      .import("foreign-models")
+      .diagnose(
+        `
+      @service namespace TestService;
+      @get op getStatus(): Foreign.ForeignOperation;
+      `,
+        { compilerOptions: { noEmit: true, linterRuleSet: { enable: { [rule]: true } } } },
+      ),
     [],
   );
 });
