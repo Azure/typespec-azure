@@ -25,6 +25,4 @@ model WidgetDeploymentOperation {
 
 Choose a name that describes the DTO's role and verify that it is unique in the generated C# namespace. Prefer a C#-scoped override when preserving the shared name; do not change the wire contract.
 
-## Suppression
-
-Review the change against the shipped SDK's compatibility baseline. Suppression is appropriate when a rename would break an existing public SDK contract.
+Review any rename against the shipped SDK's compatibility baseline.
