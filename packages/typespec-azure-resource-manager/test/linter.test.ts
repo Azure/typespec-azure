@@ -19,7 +19,7 @@ it("keeps opt-in rules outside the general ARM all ruleset", () => {
         "use-standard-resource-path",
         "tracked-resource-required-operations",
         "resource-missing-list",
-        "use-operation-decorator",
+        "use-provider-operation-verb",
       ].includes(rule.name),
     );
   }
@@ -43,29 +43,31 @@ it.each([false, true])(
 );
 
 it.each([false, true])(
-  "selects operation decorator validation explicitly rather than through ARM all: %s",
+  "selects provider verb validation explicitly rather than through ARM all: %s",
   async (explicitlyEnabled) => {
-    const operationDecoratorCode =
-      "@azure-tools/typespec-azure-resource-manager/use-operation-decorator";
+    const providerVerbCode =
+      "@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb";
     const [, diagnostics] = await Tester.compileAndDiagnose(
       `
-        interface CustomOperations {
-          @get
-          @route("/custom")
-          read(): string;
+        @armProviderNamespace
+        namespace Microsoft.Contoso;
+
+        interface ProviderOperations {
+          @put
+          checkCapacity is ArmProviderActionSync;
         }
       `,
       {
         compilerOptions: {
           linterRuleSet: {
             extends: ["@azure-tools/typespec-azure-resource-manager/all"],
-            enable: explicitlyEnabled ? { [operationDecoratorCode]: true } : {},
+            enable: explicitlyEnabled ? { [providerVerbCode]: true } : {},
           },
         },
       },
     );
-    expect(
-      diagnostics.filter((diagnostic) => diagnostic.code === operationDecoratorCode),
-    ).toHaveLength(explicitlyEnabled ? 1 : 0);
+    expect(diagnostics.filter((diagnostic) => diagnostic.code === providerVerbCode)).toHaveLength(
+      explicitlyEnabled ? 1 : 0,
+    );
   },
 );

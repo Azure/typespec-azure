@@ -4,77 +4,54 @@ import type {
   Operation,
   Program,
 } from "@typespec/compiler";
-import { createRule, isTemplateInstance, paramMessage } from "@typespec/compiler";
+import { createRule, fileRef, isTemplateInstance, paramMessage } from "@typespec/compiler";
 import type { HttpVerb } from "@typespec/http";
 import { getOperationVerb } from "@typespec/http";
-import { getResourceTypeForKeyParam, getSegment } from "@typespec/rest";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { getSegment } from "@typespec/rest";
+import {
+  isSourceOperationResourceManagerInternal,
+  isTemplatedInterfaceOperation,
+} from "./utils.js";
 
 export const useOperationDecoratorRule = createRule({
   name: "use-operation-decorator",
   severity: "warning",
   description: "Validate ARM Resource operations use the correct decorator for the HTTP verb.",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-operation-decorator",
+  docs: fileRef.fromPackageRoot("src/rules/use-operation-decorator.md"),
   messages: {
     default: paramMessage`Resource ${"verb"} operation must use operation templates or be decorated with ${"decorator"}. Generic ARM resource operation decorators must use operationType ${"operationType"}.`,
-    providerDecorator: "Provider operations must be decorated with @providerOperation.",
-    providerVerb: paramMessage`Provider ${"verb"} operation must use GET or POST.`,
     invalidOperationType: paramMessage`Resource ${"verb"} operation decorator ${"decorator"} must use operationType ${"operationType"}.`,
   },
   create(context) {
     return {
       operation: (operation: Operation) => {
-        if (!isTemplateInstance(operation)) {
+        if (
+          !isSourceOperationResourceManagerInternal(operation) &&
+          !isTemplateInstance(operation)
+        ) {
           const verb = getOperationVerb(context.program, operation);
           if (verb && isTemplatedInterfaceOperation(operation) === false) {
-            if (isArmProviderOperation(context.program, operation)) {
-              if (
-                !operation.decorators.some((d) =>
-                  providerOperationDecorators.includes(d.decorator.name),
-                )
-              ) {
-                context.reportDiagnostic({
-                  messageId: "providerDecorator",
-                  target: operation,
-                });
-              }
-              if (verb !== "get" && verb !== "post") {
-                context.reportDiagnostic({
-                  messageId: "providerVerb",
-                  target: operation,
-                  format: { verb: verb.toUpperCase() },
-                });
-              }
-              return;
-            }
-
             const requiredDecorators = resourceOperationDecorators[verb];
+            const allowedOperationTypes = operationTypesByVerb[verb];
             if (requiredDecorators?.length > 0) {
               const decorator = operation.decorators.find(
                 (d) => requiredDecorators.indexOf(d.decorator.name) >= 0,
               );
-              if (!decorator) {
+              if (!decorator && !isArmProviderOperation(context.program, operation)) {
                 context.reportDiagnostic({
                   messageId: "default",
                   target: operation,
                   format: {
                     verb: verb.toUpperCase(),
                     decorator: requiredDecorators.map((d) => `@${d.substring(1)}`).join(" or "),
-                    operationType: operationTypesByVerb[verb].map((x) => `"${x}"`).join(" or "),
+                    operationType: allowedOperationTypes.map((x) => `"${x}"`).join(" or "),
                   },
                 });
-              }
-              for (const decorator of operation.decorators.filter((d) =>
-                isGenericArmResourceDecorator(d.decorator.name),
-              )) {
-                const allowedOperationTypes = operationTypesByVerb[verb];
+              } else if (decorator) {
                 const operationType = getGenericDecoratorOperationType(decorator);
 
-                if (
-                  allowedOperationTypes !== undefined &&
-                  operationType !== undefined &&
-                  !allowedOperationTypes.includes(operationType)
-                ) {
+                if (operationType !== undefined && !allowedOperationTypes.includes(operationType)) {
                   context.reportDiagnostic({
                     messageId: "invalidOperationType",
                     target: operation,
@@ -119,36 +96,27 @@ const operationTypeArgIndexByDecorator: Record<GenericArmResourceDecorator, numb
 
 const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
   put: ["$armResourceCreateOrUpdate", ...genericArmResourceDecorators],
-  get: [
-    "$armResourceRead",
-    "$armResourceList",
-    "$armResourceAction",
-    ...genericArmResourceDecorators,
-  ],
+  get: ["$armResourceRead", "$armResourceList", ...genericArmResourceDecorators],
   patch: ["$armResourceUpdate", ...genericArmResourceDecorators],
   delete: ["$armResourceDelete", ...genericArmResourceDecorators],
-  post: ["$armResourceAction", ...genericArmResourceDecorators],
-  head: ["$armResourceCheckExistence", ...genericArmResourceDecorators],
+  post: ["$armResourceAction", "$armResourceCollectionAction", ...genericArmResourceDecorators],
+  head: [],
 };
-
-const resourceOperationDecoratorNames = new Set(Object.values(resourceOperationDecorators).flat());
-const providerOperationDecorators = ["$providerOperation", "$armResourceCollectionAction"];
 
 // ARM operationType conventions:
 // - PUT => createOrUpdate
-// - GET => read, list, or action
+// - GET => read or list
 // - PATCH => update
 // - DELETE => delete
 // - POST => action
-// - HEAD => checkExistence
 // This map is used only for generic private decorators that encode operation type as an argument.
 const operationTypesByVerb: Record<HttpVerb, readonly string[]> = {
   put: ["createOrUpdate"],
-  get: ["read", "list", "action"],
+  get: ["read", "list"],
   patch: ["update"],
   delete: ["delete"],
   post: ["action"],
-  head: ["checkExistence"],
+  head: [],
 };
 
 function isGenericArmResourceDecorator(name: string): name is GenericArmResourceDecorator {
@@ -174,25 +142,9 @@ function isStaticSegment(segment: string | undefined): boolean {
 }
 
 function isArmProviderOperation(program: Program, operation: Operation): boolean {
-  if (operation.decorators.some((d) => resourceOperationDecoratorNames.has(d.decorator.name))) {
-    return false;
-  }
-
-  if (
-    [...operation.parameters.properties.values()].some(
-      (p) => getResourceTypeForKeyParam(program, p) !== undefined,
-    )
-  ) {
-    return false;
-  }
-
-  if (operation.decorators.some((d) => providerOperationDecorators.includes(d.decorator.name))) {
-    return true;
-  }
-
   let isProviderAction = false;
 
-  for (const property of operation.parameters.properties.values()) {
+  for (const [index, [, property]] of [...operation.parameters.properties].entries()) {
     const segment = getSegment(program, property);
 
     if (segment === "providers") {
@@ -200,7 +152,12 @@ function isArmProviderOperation(program: Program, operation: Operation): boolean
     } else if (isProviderAction && !isStaticSegment(segment)) {
       return false;
     }
+
+    const isLastSegment = index === operation.parameters.properties.size - 1;
+    if (isLastSegment && !segment) {
+      return true;
+    }
   }
 
-  return isProviderAction;
+  return false;
 }
