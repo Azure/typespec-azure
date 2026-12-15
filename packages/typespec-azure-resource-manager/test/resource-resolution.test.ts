@@ -937,6 +937,11 @@ model Temporary is ProxyResource<{}> {
 interface Operations extends Azure.ResourceManager.Operations {}
 
 @added(Versions.v2)
+@providerOperation
+@route("/providers/Microsoft.ContosoProviderHub/health")
+@get op health(): string;
+
+@added(Versions.v2)
 @route("/providers/Microsoft.ContosoProviderHub/status")
 interface ProviderStatus {
   @returnTypeChangedFrom(Versions.v3, string)
@@ -1015,6 +1020,7 @@ interface Temporaries {
     });
     expect(oldWidget.operations.lifecycle.createOrUpdate).toBeUndefined();
     expect(v1.providerOperations?.map((x) => x.name)).not.toContain("status");
+    expect(v1.providerOperations?.map((x) => x.name)).not.toContain("health");
 
     const oldWidgetRealm = unsafe_Realm.realmForType.get(oldWidget.type);
     expect(oldWidgetRealm).toBeDefined();
@@ -1038,6 +1044,10 @@ interface Temporaries {
     expect(widget.operations.lifecycle.createOrUpdate).toHaveLength(1);
     expect(widget.operations.lifecycle.update).toHaveLength(1);
     expect(v2.providerOperations?.map((x) => x.name)).toContain("status");
+    expect(v2.providerOperations?.find((x) => x.name === "health")).toMatchObject({
+      operationGroup: "ContosoProviderHub",
+      kind: "other",
+    });
     expect(
       v2.providerOperations?.find((x) => x.name === "status")?.operation.returnType,
     ).toMatchObject({
