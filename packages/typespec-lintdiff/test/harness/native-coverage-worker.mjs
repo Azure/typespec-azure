@@ -347,9 +347,15 @@ async function run() {
           );
           libraryDiagnosticProvenance[targetCode] = "compile";
         } else {
-          const tcgc = await load("@azure-tools/typespec-client-generator-core");
+          await load("@azure-tools/typespec-client-generator-core");
+          const tcgcPkg = packages.find(
+            (item) => item.name === "@azure-tools/typespec-client-generator-core",
+          );
+          const tcgcValidate = await import(
+            pathToFileURL(path.resolve(path.dirname(tcgcPkg.entrypoint), "validate.js")).href
+          );
           const { configured, suppressed } = probeLibrary(targetCode, () => {
-            tcgc.$onValidate(program);
+            tcgcValidate.$onValidate(program);
           });
           probedLibraryConfigured.push(...configured);
           probedLibrarySuppressed.push(...suppressed);

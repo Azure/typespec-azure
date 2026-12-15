@@ -287,6 +287,27 @@ linter:
       expect(result.rawDiagnostics.some((d) => d.rule === diag)).toBe(true);
     });
 
+    it("evaluates TCGC duplicate-client-name cleanly via validate.js when main.tsp does not import TCGC", () => {
+      const diag = "@azure-tools/typespec-client-generator-core/duplicate-client-name";
+      const result = evaluate(
+        `
+        @service namespace Contoso;
+        model Widget { id: string; }
+        `,
+        {
+          nativeMode: "target-only",
+          captureSuppressed: true,
+          validatorRule: "UniqueXmsEnumName",
+          tspRules: [diag],
+        },
+        { config: "" },
+      );
+      expect(result.status).toBe("success");
+      expect(result.targetKinds?.[diag]).toBe("library-diagnostic");
+      expect(result.libraryDiagnosticProvenance?.[diag]).toBe("explicit-onValidate");
+      expect(result.rawDiagnostics).toEqual([]);
+    });
+
     it.each([
       ["configured", "get", "fixedGroup", false, 1],
       ["configured", "get", "{resourceGroupName}", false, 0],
