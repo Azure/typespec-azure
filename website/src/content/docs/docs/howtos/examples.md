@@ -61,6 +61,7 @@ Widgets.update:
 - **`id`** is a filename stem: `GetWidget` generates `GetWidget.json`, without storing `.json` in YAML.
 - **`title`** identifies an example lineage. For multiple examples of one operation, use distinct titles and filenames; keep the title stable when adding a version of the same example.
 - **Versions and values:** omit the request's `api-version`. Use `{api-version}` inside URLs such as `nextLink: https://example.test/widgets?api-version={api-version}`. Use actual booleans/numbers, not strings such as `"true"`, and only parameters and headers supported by your API.
+- **Literal braces:** double the braces in request and response string values. For example, `token: "{{upload-token}}"` produces the literal string `{upload-token}` in generated examples. Quote YAML strings that start with `{`.
 
 Keep each operation's examples together, and do not split an interface across files.
 

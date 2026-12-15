@@ -30,7 +30,7 @@ export interface BuildLineagesOptions {
  * Collapse an operation's collected examples into unified variants: group by lineage (example
  * name), order by version, keep one base entry, and emit a `since` variant only when the content
  * or its field order changes from the previously-emitted entry. If the operation has a single
- * lineage, the `title` is omitted (single-example case).
+ * lineage whose name matches its file name, only `id` is stored.
  */
 export function buildLineages(
   examples: readonly CollectedExample[],
@@ -97,9 +97,9 @@ function orderKeys(variant: MigratedVariant): MigratedVariant {
 }
 
 /**
- * Assign the minimal `title` / `id` needed for the emitter to reconstruct the original
- * x-ms-examples key and file name. Both are omitted whenever they follow the default convention
- * (key = `operationId`, file = `<operationId>.json`), so the common case stays clean.
+ * Assign the minimal `title` / `id` needed to reconstruct the original x-ms-examples key and file
+ * name. The name is always stored: consumers such as TCGC derive the default `operationId` from
+ * TypeSpec, whose casing can differ from the legacy Swagger `operationId`.
  */
 function assignNaming(
   variant: MigratedVariant,
@@ -108,10 +108,6 @@ function assignNaming(
   const { operationId, key, fileName, singleLineage } = info;
 
   if (singleLineage) {
-    // Both key and file name are the defaults => nothing to store.
-    if (key === operationId && fileName === defaultLegacyExampleFilename(operationId)) {
-      return;
-    }
     // The key is recoverable from the file name (`Foo.json` -> key `Foo`) => store only the file.
     if (key === stripJsonExtension(fileName)) {
       variant.id = stripJsonExtension(fileName);

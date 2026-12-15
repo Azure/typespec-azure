@@ -10,6 +10,7 @@ import { armNoPathCasingConflictsRule } from "./rules/arm-no-path-casing-conflic
 import { armNoRecordRule } from "./rules/arm-no-record.js";
 import { armPostResponseCodesRule } from "./rules/arm-post-response-codes.js";
 import { armPutResponseCodesRule } from "./rules/arm-put-response-codes.js";
+import { armResourceActionAttachmentRule } from "./rules/arm-resource-action-attachment.js";
 import { armResourceActionNoSegmentRule } from "./rules/arm-resource-action-no-segment.js";
 import { armResourceDuplicatePropertiesRule } from "./rules/arm-resource-duplicate-property.js";
 import { interfacesRule } from "./rules/arm-resource-interfaces.js";
@@ -92,6 +93,7 @@ const rules = [
   missingErrorResponseRule,
   useStandardErrorRule,
   useStandardOperationsResponseRule,
+  armResourceActionAttachmentRule,
   armResourceActionNoSegmentRule,
   armResourceDuplicatePropertiesRule,
   armResourceEnvelopeProperties,

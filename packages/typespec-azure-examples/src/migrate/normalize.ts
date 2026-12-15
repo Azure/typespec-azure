@@ -1,3 +1,5 @@
+import { API_VERSION_PLACEHOLDER } from "../placeholders.js";
+
 /**
  * Normalize embedded concrete API-version strings to the `{api-version}` placeholder.
  *
@@ -9,6 +11,11 @@
 /** Recursively replace occurrences of `version` in string values with `{api-version}`. */
 export function normalizeApiVersion<T>(value: T, version: string): T {
   return normalize(value, buildMatcher([version])) as T;
+}
+
+/** Normalize raw legacy JSON strings, escaping literal braces before inserting placeholders. */
+export function normalizeLegacyExample<T>(value: T, version: string): T {
+  return normalize(value, buildMatcher([version]), true) as T;
 }
 
 /**
@@ -47,21 +54,21 @@ function buildMatcher(versions: readonly string[]): Matcher {
   };
 }
 
-function normalize(value: unknown, matcher: Matcher): unknown {
+function normalize(value: unknown, matcher: Matcher, escapeBraces = false): unknown {
   if (typeof value === "string") {
     // A scalar whose entire value is a bare api-version is real data (e.g. a `date` field), not a
     // version embedded in a URL or header — leave it untouched so migration stays lossless.
     if (matcher.bare.test(value)) return value;
-    matcher.embedded.lastIndex = 0;
-    return value.replace(matcher.embedded, "{api-version}");
+    const text = escapeBraces ? value.replace(/[{}]/g, (brace) => brace + brace) : value;
+    return text.replace(matcher.embedded, API_VERSION_PLACEHOLDER);
   }
   if (Array.isArray(value)) {
-    return value.map((item) => normalize(item, matcher));
+    return value.map((item) => normalize(item, matcher, escapeBraces));
   }
   if (value !== null && typeof value === "object") {
     const out: Record<string, unknown> = {};
     for (const [key, item] of Object.entries(value)) {
-      out[key] = normalize(item, matcher);
+      out[key] = normalize(item, matcher, escapeBraces);
     }
     return out;
   }
