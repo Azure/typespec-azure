@@ -392,8 +392,8 @@ export class ClientAdapter {
               const templateArg = endpointType.templateArguments[i];
               if (i === 0) {
                 // the first template arg is always the endpoint parameter.
-                // NOTE: we force the endpoint param to be required, omitting
-                // any potential for client-side default.
+                // NOTE: we force the endpoint param to be a required string,
+                // ignoring any authored type or client-side default.
                 const adaptedParam = this.adaptURIParam(templateArg, true);
                 adaptedParam.docs.summary = param.summary;
                 adaptedParam.docs.description = param.doc;
@@ -1249,17 +1249,19 @@ export class ClientAdapter {
    * creates a new Go URI parameter from the specified tcgc path parameter
    *
    * @param sdkParam the tcgc parameter to adapt
-   * @param forceRequired when true, the parameter is not optional regardless of authoring
+   * @param isEndpoint when true, the parameter is the caller-supplied endpoint which is
+   * always a required string regardless of authoring (e.g. a literal type or default value)
    * @returns the adapted URI parameter
    */
-  private adaptURIParam(sdkParam: tcgc.SdkPathParameter, forceRequired: boolean): go.URIParameter {
+  private adaptURIParam(sdkParam: tcgc.SdkPathParameter, isEndpoint: boolean): go.URIParameter {
     rejectExternalType(sdkParam.type, `endpoint parameter ${sdkParam.name}`, sdkParam.__raw?.node);
-    const paramType = sdkParam.isApiVersionParam
-      ? this.ta.getStringType()
-      : this.ta.getWireType(sdkParam.type, true, false);
+    const paramType =
+      isEndpoint || sdkParam.isApiVersionParam
+        ? this.ta.getStringType()
+        : this.ta.getWireType(sdkParam.type, true, false);
 
     if (go.isURIParameterType(paramType)) {
-      const style = forceRequired ? "required" : this.adaptParameterStyle(sdkParam);
+      const style = isEndpoint ? "required" : this.adaptParameterStyle(sdkParam);
       if (this.ta.codeModel.type === "azure-arm" && !go.isRequiredParameter(style)) {
         throw new AdapterError(
           "UnsupportedTsp",
@@ -1270,7 +1272,7 @@ export class ClientAdapter {
       const uriParam = new go.URIParameter(
         sdkParam.name,
         sdkParam.serializedName,
-        sdkParam.optional && !forceRequired && !go.isClientSideDefault(style)
+        sdkParam.optional && !isEndpoint && !go.isClientSideDefault(style)
           ? this.ta.getPtrType(paramType)
           : paramType,
         style,
@@ -1772,6 +1774,34 @@ export class ClientAdapter {
       paramMapping.get(opParam)?.push(adaptedParam);
     };
 
+    // adds an adapted parameter to the method, moving it to the options group when optional
+    const addAdaptedParameter = (adaptedParam: go.MethodParameter, opParam: OperationParamType) => {
+      if (
+        go.isClientSideDefault(adaptedParam.style) &&
+        !adaptedParam.docs.summary &&
+        !adaptedParam.docs.description
+      ) {
+        adaptedParam.docs.summary = helpers.getClientDefaultValueDoc(
+          adaptedParam.style.defaultValue,
+        );
+      }
+
+      addParameterToMethod(adaptedParam, opParam);
+
+      if (adaptedParam.style !== "required" && !go.isLiteralParameter(adaptedParam.style)) {
+        // add optional method param to the options param group
+        if (!optionalGroup) {
+          throw new AdapterError(
+            "InternalError",
+            `optional parameter ${adaptedParam.name} has no optional parameter group`,
+            opParam.__raw?.node,
+          );
+        }
+        adaptedParam.group = optionalGroup;
+        optionalGroup.params.push(adaptedParam);
+      }
+    };
+
     // we must enumerate parameters, not operation.parameters, as it
     // contains the params in tsp order as well as any spread params.
     for (const param of sdkMethod.parameters) {
@@ -1955,9 +1985,62 @@ export class ClientAdapter {
           }
           correspondingOpParams.push(propertyOpParam);
         }
-        if (correspondingOpParams.length === 0) {
-          // No properties mapped to HTTP params, treat as regular parameter
-          adaptedParam = this.adaptMethodParameter(method, opParam);
+        if (correspondingOpParams.length !== modelProperties.length) {
+          // not every property maps to an HTTP param so it's not a parameter group. this is a
+          // @bodyRoot model that mixes HTTP metadata with body properties (or whose remaining
+          // properties aren't sent, e.g. due to visibility). each operation param it maps to is
+          // adapted like a regular param. i.e. required metadata is positional, optional metadata
+          // goes in the options, and any body properties are sent as the model.
+          const mappedOpParams = allOpParams.filter((op: OperationParamType) =>
+            op.correspondingMethodParams.some(
+              (methodParam: tcgc.SdkModelPropertyType | tcgc.SdkMethodParameter) =>
+                methodParam === param ||
+                modelProperties.some((property) => property === methodParam),
+            ),
+          );
+          const requestVisibility = http.resolveRequestVisibility(
+            this.ta.ctx.program,
+            sdkMethod.operation.__raw.operation,
+            sdkMethod.operation.verb,
+          );
+          const pageableParams = new Array<go.HeaderScalarParameter | go.QueryParameter>();
+          for (const mappedOpParam of mappedOpParams) {
+            if (
+              mappedOpParam.kind === "body" &&
+              mappedOpParam.type.kind === "model" &&
+              !helpers
+                .aggregateProperties(this.ta.ctx, mappedOpParam.type)
+                .props.some(
+                  (prop) =>
+                    !prop.__raw ||
+                    http.isVisible(this.ta.ctx.program, prop.__raw, requestVisibility),
+                )
+            ) {
+              // none of the body properties are visible in the request (e.g. a GET)
+              continue;
+            }
+            const mappedParam = this.adaptMethodParameter(method, mappedOpParam);
+            // metadata docs come from the model property, the body's from the method param
+            const docSource = mappedOpParam.kind === "body" ? param : mappedOpParam;
+            mappedParam.docs.summary = docSource.summary;
+            mappedParam.docs.description = docSource.doc;
+            addAdaptedParameter(mappedParam, mappedOpParam);
+            switch (mappedParam.kind) {
+              case "headerScalarParam":
+              case "queryCollectionParam":
+              case "queryMapParam":
+              case "queryScalarParam":
+                pageableParams.push(mappedParam);
+            }
+          }
+          if (
+            pageableParams.length > 0 &&
+            method.kind !== "nextPageMethod" &&
+            go.isPageableMethod(method)
+          ) {
+            pageableParamsMap.set(param, pageableParams);
+          }
+          continue;
         } else {
           // Parameter group handling:
           // - Required params stay in the named parameter group
@@ -2105,30 +2188,7 @@ export class ClientAdapter {
 
       adaptedParam.docs.summary = param.summary;
       adaptedParam.docs.description = param.doc;
-      if (
-        go.isClientSideDefault(adaptedParam.style) &&
-        !adaptedParam.docs.summary &&
-        !adaptedParam.docs.description
-      ) {
-        adaptedParam.docs.summary = helpers.getClientDefaultValueDoc(
-          adaptedParam.style.defaultValue,
-        );
-      }
-
-      addParameterToMethod(adaptedParam, opParam);
-
-      if (adaptedParam.style !== "required" && !go.isLiteralParameter(adaptedParam.style)) {
-        // add optional method param to the options param group
-        if (!optionalGroup) {
-          throw new AdapterError(
-            "InternalError",
-            `optional parameter ${param.name} has no optional parameter group`,
-            param.__raw?.node,
-          );
-        }
-        adaptedParam.group = optionalGroup;
-        optionalGroup.params.push(adaptedParam);
-      }
+      addAdaptedParameter(adaptedParam, opParam);
     }
 
     // client params aren't included in method.parameters so
