@@ -46,27 +46,27 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource PUT operation must be decorated with @armResourceCreateOrUpdate or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource PATCH operation must be decorated with @armResourceUpdate or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource PATCH operation must be decorated with @armResourceUpdate or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource DELETE operation must be decorated with @armResourceDelete or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource DELETE operation must be decorated with @armResourceDelete or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
     ]);
 });
@@ -110,12 +110,14 @@ it("doesn't emit diagnostic for operation templates", async () => {
     .toBeValid();
 });
 
-it("accepts @resourceOperation as an explicit metadata override", async () => {
+it("accepts @nonStandardResourceOperation without namespace clashes", async () => {
   await tester
     .expect(
       `
       @armProviderNamespace
       namespace Microsoft.Foo;
+
+      using Azure.ResourceManager.Legacy;
 
       model FooResource is TrackedResource<{}> {
         ...ResourceNameParameter<FooResource>;
@@ -123,7 +125,7 @@ it("accepts @resourceOperation as an explicit metadata override", async () => {
 
       @armResourceOperations
       interface FooResources {
-        @Azure.ResourceManager.Legacy.resourceOperation(
+        @nonStandardResourceOperation(
           FooResource,
           #{ operationType: "action" }
         )
@@ -320,7 +322,7 @@ describe("Provider operations", () => {
     await tester.expect(content).toEmitDiagnostics({
       code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
       message:
-        "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @resourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+        "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
     });
   });
 });

@@ -13,7 +13,7 @@ import type {
 /**
  * Options for overriding ARM resource operation metadata.
  */
-export interface ResourceOperationOverrideOptions {
+export interface NonStandardResourceOperationOptions {
   /**
    * The ARM operation type.
    */
@@ -87,11 +87,11 @@ export interface ArmFeatureOptions {
  * @param resourceType The associated resource model.
  * @param options ARM resource operation metadata.
  */
-export type ResourceOperationDecorator = (
+export type NonStandardResourceOperationDecorator = (
   context: DecoratorContext,
   target: Operation,
   resourceType: Model,
-  options: ResourceOperationOverrideOptions,
+  options: NonStandardResourceOperationOptions,
 ) => DecoratorValidatorCallbacks | void;
 
 /**
@@ -191,7 +191,7 @@ export type FeatureDecorator = (
 ) => DecoratorValidatorCallbacks | void;
 
 export type AzureResourceManagerLegacyDecorators = {
-  resourceOperation: ResourceOperationDecorator;
+  nonStandardResourceOperation: NonStandardResourceOperationDecorator;
   customAzureResource: CustomAzureResourceDecorator;
   externalTypeRef: ExternalTypeRefDecorator;
   armOperationRoute: ArmOperationRouteDecorator;

@@ -1,7 +1,7 @@
 import type { Model, Operation, Program } from "@typespec/compiler";
 import type {
-  ResourceOperationDecorator,
-  ResourceOperationOverrideOptions,
+  NonStandardResourceOperationDecorator,
+  NonStandardResourceOperationOptions,
 } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import type {
   ArmLifecycleOperationKind,
@@ -11,11 +11,11 @@ import type {
 import { applyLegacyResourceOperation } from "./private.decorators.js";
 import { ArmStateKeys } from "./state.js";
 
-export const $resourceOperation: ResourceOperationDecorator = (
+export const $nonStandardResourceOperation: NonStandardResourceOperationDecorator = (
   context,
   target,
   resourceType,
-  options: ResourceOperationOverrideOptions,
+  options: NonStandardResourceOperationOptions,
 ) => {
   removeArmResourceOperation(context.program, target);
   applyLegacyResourceOperation(

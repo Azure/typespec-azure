@@ -4734,6 +4734,22 @@ model Foo is TrackedResource<FooProperties> {
 | --------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
 | identity? | [`ManagedServiceIdentityV4`](./data-types.md#Azure.ResourceManager.Legacy.ManagedServiceIdentityV4) | The managed service identities assigned to this resource. |
 
+### `NonStandardResourceOperationOptions` {#Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions}
+
+Options for overriding ARM resource operation metadata.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions
+```
+
+#### Properties
+
+| Name                 | Type                                                                                           | Description                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| operationType        | `"read" \| "createOrUpdate" \| "update" \| "delete" \| "list" \| "action" \| "checkExistence"` | The ARM operation type.                                                                                          |
+| resourceName?        | `string`                                                                                       | Optional resource name override.                                                                                 |
+| appendActionSegment? | `boolean`                                                                                      | Whether to append the operation name as the action segment when no segment is defined.<br />Defaults to `false`. |
+
 ### `PolymorphicResourceKindProperty` {#Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty}
 
 Model representing the `kind` envelope property only for use with a polymorphic resource..
@@ -4803,22 +4819,6 @@ model Azure.ResourceManager.Legacy.ProviderParameter<Resource>
 | Name     | Type                             | Description |
 | -------- | -------------------------------- | ----------- |
 | provider | `"Microsoft.ThisWillBeReplaced"` |             |
-
-### `ResourceOperationOverrideOptions` {#Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions}
-
-Options for overriding ARM resource operation metadata.
-
-```typespec
-model Azure.ResourceManager.Legacy.ResourceOperationOverrideOptions
-```
-
-#### Properties
-
-| Name                 | Type                                                                                           | Description                                                                                                      |
-| -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| operationType        | `"read" \| "createOrUpdate" \| "update" \| "delete" \| "list" \| "action" \| "checkExistence"` | The ARM operation type.                                                                                          |
-| resourceName?        | `string`                                                                                       | Optional resource name override.                                                                                 |
-| appendActionSegment? | `boolean`                                                                                      | Whether to append the operation name as the action segment when no segment is defined.<br />Defaults to `false`. |
 
 ### `ResourceWithPathParameter` {#Azure.ResourceManager.Legacy.ResourceWithPathParameter}
 

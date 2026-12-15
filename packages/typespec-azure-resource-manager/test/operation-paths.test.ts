@@ -73,13 +73,16 @@ it("overrides metadata for legacy GET actions", async () => {
 
     @armResourceOperations
     interface Clusters {
-      @Azure.ResourceManager.Legacy.resourceOperation(
+      @Azure.ResourceManager.Legacy.nonStandardResourceOperation(
         Cluster,
         #{ operationType: "read", resourceName: "ClusterOverride" }
       )
       read is ArmResourceRead<Cluster>;
 
-      @Azure.ResourceManager.Legacy.resourceOperation(Cluster, #{ operationType: "action" })
+      @Azure.ResourceManager.Legacy.nonStandardResourceOperation(
+        Cluster,
+        #{ operationType: "action" }
+      )
       @armResourceRead(Parent)
       @autoRoute
       @get
@@ -93,7 +96,7 @@ it("overrides metadata for legacy GET actions", async () => {
         ErrorResponse
       >;
 
-      @Azure.ResourceManager.Legacy.resourceOperation(
+      @Azure.ResourceManager.Legacy.nonStandardResourceOperation(
         Cluster,
         #{ operationType: "action", appendActionSegment: false }
       )
@@ -109,7 +112,7 @@ it("overrides metadata for legacy GET actions", async () => {
         ErrorResponse
       >;
 
-      @Azure.ResourceManager.Legacy.resourceOperation(
+      @Azure.ResourceManager.Legacy.nonStandardResourceOperation(
         Cluster,
         #{ operationType: "action", appendActionSegment: true }
       )

@@ -268,12 +268,12 @@ rule identifies duplicate logical resource names. Enable it explicitly because i
 default in the Azure `resource-manager` ruleset.
 
 For existing specifications whose templates or decorators produce incorrect ARM metadata, apply
-`Azure.ResourceManager.Legacy.resourceOperation` as the outermost operation decorator. Pass the
+`Azure.ResourceManager.Legacy.nonStandardResourceOperation` as the outermost operation decorator. Pass the
 resource model as the first argument and put the operation type and other overrides in the options
 object:
 
 ```typespec
-@Azure.ResourceManager.Legacy.resourceOperation(
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(
   Employee,
   #{
     operationType: "read",
@@ -287,12 +287,12 @@ payload, or ARM resource type.
 
 ### Register unregistered resources
 
-Add `@resourceOperation` when a resource has an instance route but no operation decorator that
+Add `@nonStandardResourceOperation` when a resource has an instance route but no operation decorator that
 registers it in ARM metadata. Register its read or create-or-update operation so the resource has
 an identity path:
 
 ```typespec
-@Azure.ResourceManager.Legacy.resourceOperation(Employee, #{ operationType: "read" })
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
 @autoRoute
 @get
 op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
@@ -301,7 +301,7 @@ op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> |
 ### Reassociate operations registered on a parent resource
 
 If an existing decorator associates an operation with its parent resource, place
-`@resourceOperation` above it and specify the child model. The outer decorator replaces the earlier
+`@nonStandardResourceOperation` above it and specify the child model. The outer decorator replaces the earlier
 ARM association:
 
 ```typespec
@@ -309,7 +309,7 @@ model Department is ProxyResource<{}> {
   ...ResourceNameParameter<Department>;
 }
 
-@Azure.ResourceManager.Legacy.resourceOperation(Employee, #{ operationType: "read" })
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
 @armResourceRead(Department)
 @autoRoute
 @get
@@ -320,7 +320,7 @@ Set `resourceName` in the same options object when the corrected resource occurr
 distinct logical name:
 
 ```typespec
-@Azure.ResourceManager.Legacy.resourceOperation(
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(
   Employee,
   #{
     operationType: "read",
@@ -336,7 +336,7 @@ example, a GET route below an existing resource can be an action rather than the
 lifecycle read:
 
 ```typespec
-@Azure.ResourceManager.Legacy.resourceOperation(
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(
   Employee,
   #{ operationType: "action", appendActionSegment: false }
 )

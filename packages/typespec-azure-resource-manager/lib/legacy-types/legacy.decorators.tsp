@@ -14,7 +14,7 @@ model ArmOperationOptions {
 }
 
 /** Options for overriding ARM resource operation metadata. */
-model ResourceOperationOverrideOptions {
+model NonStandardResourceOperationOptions {
   /** The ARM operation type. */
   operationType:
     | "read"
@@ -41,10 +41,10 @@ model ResourceOperationOverrideOptions {
  * @param resourceType The associated resource model.
  * @param options ARM resource operation metadata.
  */
-extern dec resourceOperation(
+extern dec nonStandardResourceOperation(
   target: Operation,
   resourceType: Model,
-  options: valueof ResourceOperationOverrideOptions
+  options: valueof NonStandardResourceOperationOptions
 );
 
 /** Options for customizing the behavior of a custom azure resource */
