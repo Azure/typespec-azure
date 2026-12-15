@@ -298,7 +298,7 @@ an identity path:
 op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
 ```
 
-### Reassociate operations registered on a parent resource
+### Associate operations with the correct resource
 
 If an existing decorator associates an operation with its parent resource, place
 `@nonStandardResourceOperation` above it and specify the child model. The outer decorator replaces the earlier
