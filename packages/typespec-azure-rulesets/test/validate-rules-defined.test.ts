@@ -25,6 +25,16 @@ const linters = {
 };
 
 describe("expect all rules to be defined", () => {
+  it("keeps resource-data naming opt-in across general Azure rulesets", () => {
+    for (const name of ["client-sdk", "data-plane", "resource-manager"]) {
+      strictEqual(
+        $linter.ruleSets?.[name].enable?.[
+          "@azure-tools/typespec-client-generator-core/csharp-resource-data-suffix"
+        ],
+        false,
+      );
+    }
+  });
   describe.each([
     ["data-plane", [linters.azureCore]],
     ["resource-manager", [linters.azureCore, linters.resourceManager]],

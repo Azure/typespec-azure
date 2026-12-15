@@ -142,6 +142,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-client-generator-core/csharp-use-bool-prefix`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-use-bool-prefix)                     | Boolean properties and parameters should start with a verb and read affirmatively for C# SDKs.                                                                      |
 | [`@azure-tools/typespec-client-generator-core/no-get-lro`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/no-get-lro)                                             | GET SDK operations must not be marked as long-running with Legacy.markAsLro.                                                                                        |
 | [`@azure-tools/typespec-client-generator-core/unsupported-scope`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/unsupported-scope)                               | Use supported scopes for TCGC decorators.                                                                                                                           |
+| [`@azure-tools/typespec-client-generator-core/csharp-resource-data-suffix`](https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-resource-data-suffix)           | Reserve the Data suffix for ARM resource-data models in C# SDKs.                                                                                                    |
 
 ## Decorators
 

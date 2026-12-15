@@ -2,6 +2,7 @@ import type { LinterRuleSet } from "@typespec/compiler";
 
 export default {
   enable: {
+    "@azure-tools/typespec-client-generator-core/csharp-resource-data-suffix": false,
     // Azure core
     "@azure-tools/typespec-azure-core/operation-missing-api-version": true,
     "@azure-tools/typespec-azure-core/auth-required": true,

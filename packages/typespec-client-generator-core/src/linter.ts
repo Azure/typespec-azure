@@ -1,6 +1,7 @@
 import { defineLinter } from "@typespec/compiler";
 import { csharpModelSuffixRule } from "./rules/csharp-model-suffix.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";
+import { csharpResourceDataSuffixRule } from "./rules/csharp-resource-data-suffix.js";
 import { csharpUseBoolPrefixRule } from "./rules/csharp-use-bool-prefix.js";
 import { csharpUseStandardAcronymsRule } from "./rules/csharp-use-standard-acronyms.js";
 import { getOperationNameRule } from "./rules/get-operation-name.rule.js";
@@ -29,12 +30,14 @@ const rules = [
   csharpUseBoolPrefixRule,
   noGetLroRule,
   unsupportedScopeRule,
+  csharpResourceDataSuffixRule,
 ];
 
 const csharpRules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
   csharpModelSuffixRule,
+  csharpResourceDataSuffixRule,
   csharpUseBoolPrefixRule,
   csharpUseStandardAcronymsRule,
 ];
