@@ -142,6 +142,15 @@ describe("expect all rules to be defined", () => {
     }
   });
 
+  it.each(["client-sdk", "data-plane", "resource-manager"])(
+    "explicitly disables reserved C# type-name guidance in %s",
+    (rulesetName) => {
+      const ruleName = "@azure-tools/typespec-client-generator-core/csharp-no-type-name-conflict";
+      strictEqual($linter.ruleSets?.[rulesetName].enable?.[ruleName], false);
+      strictEqual($linter.ruleSets?.[rulesetName].disable?.[ruleName], undefined);
+    },
+  );
+
   it("enables consolidated ARM common-types version guidance", () => {
     const ruleset = $linter.ruleSets?.["resource-manager"];
     ok(ruleset);
