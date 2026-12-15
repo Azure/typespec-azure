@@ -2005,19 +2005,20 @@ export class ClientAdapter {
           );
           const pageableParams = new Array<go.HeaderScalarParameter | go.QueryParameter>();
           for (const mappedOpParam of mappedOpParams) {
-            if (
-              mappedOpParam.kind === "body" &&
-              mappedOpParam.type.kind === "model" &&
-              !helpers
-                .aggregateProperties(this.ta.ctx, mappedOpParam.type)
-                .props.some(
+            if (mappedOpParam.kind === "body" && mappedOpParam.type.kind === "model") {
+              const content = helpers.aggregateProperties(this.ta.ctx, mappedOpParam.type);
+              if (
+                // additional properties can always be sent
+                !content.addlProps &&
+                !content.props.some(
                   (prop) =>
                     !prop.__raw ||
                     http.isVisible(this.ta.ctx.program, prop.__raw, requestVisibility),
                 )
-            ) {
-              // none of the body properties are visible in the request (e.g. a GET)
-              continue;
+              ) {
+                // none of the body properties are visible in the request (e.g. a GET)
+                continue;
+              }
             }
             const mappedParam = this.adaptMethodParameter(method, mappedOpParam);
             // metadata docs come from the model property, the body's from the method param

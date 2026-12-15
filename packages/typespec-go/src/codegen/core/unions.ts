@@ -130,12 +130,15 @@ function generateSerdeSumType(
       continue;
     }
 
-    imports.add("errors");
     imports.add("encoding/json");
     imports.add("fmt");
     content += generateMarshalJson(goUnion, indent);
     const result = generateUnmarshalJson(goUnion, indent);
     content += result.content;
+    // an object-only union whose variants always match (e.g. via a fallback) has no error branch
+    if (result.content.includes("errors.New(")) {
+      imports.add("errors");
+    }
 
     // don't overwrite an existing true with false
     emitProbe = emitProbe ? true : result.emitProbe;
@@ -391,10 +394,10 @@ function generateUnmarshalStrings(
 
 /**
  * generates the unmarshalling code for a JSON array when multiple variants are slices.
- * the variant is chosen by the JSON kind of the array's first element. when multiple
- * variants contain JSON objects, the first element is matched like an object variant
- * (e.g. by its discriminator value). an empty array matches any variant so it's
- * unmarshalled into the first one.
+ * the variant is chosen by the JSON kind of the array's first non-null element. when multiple
+ * variants contain JSON objects, that element is matched like an object variant
+ * (e.g. by its discriminator value). an empty or all-null array matches any variant so it's
+ * unmarshalled into the first one whose elements can be null, else the first one.
  *
  * @param goUnion the type for which to emit the code
  * @param fields the variants that are unmarshalled from a JSON array
@@ -436,7 +439,7 @@ function generateUnmarshalArrays(
       clause: (indent) => {
         let text = `${indent.get()}var rawMsg map[string]json.RawMessage\n`;
         text += `${indent.get()}${helpers.buildIfBlock(indent, {
-          condition: "err = json.Unmarshal(elements[0], &rawMsg); err != nil",
+          condition: "err = json.Unmarshal(element, &rawMsg); err != nil",
           body: (indent) => `${indent.get()}return\n`,
         })}\n`;
         text += generateObjectMatch(
@@ -458,12 +461,22 @@ function generateUnmarshalArrays(
     condition: "err = json.Unmarshal(data, &elements); err != nil",
     body: (indent) => `${indent.get()}return\n`,
   })}\n`;
-  text += `${indent.get()}${helpers.buildIfBlock(indent, {
-    condition: "len(elements) == 0",
-    body: (indent) =>
-      `${generateUnmarshalVariant(receiver, fields[0], indent)}${indent.get()}return\n`,
+  // null elements don't identify the variant so the first non-null element is probed
+  text += `${indent.get()}var element json.RawMessage\n`;
+  text += `${indent.get()}for _, each := range elements {\n`;
+  text += `${indent.push().get()}${helpers.buildIfBlock(indent, {
+    condition: "probeJSONKind(each) != jsonNull",
+    body: (indent) => `${indent.get()}element = each\n${indent.get()}break\n`,
   })}\n`;
-  text += `${indent.get()}${helpers.buildSwitchCase(indent, "probeJSONKind(elements[0])", cases, {
+  text += `${indent.pop().get()}}\n`;
+  // an empty or all-null array matches any variant, so prefer one whose elements can be null
+  const emptyTarget = fields.find((field) => getSliceElementType(field).kind === "ptr") ?? fields[0];
+  text += `${indent.get()}${helpers.buildIfBlock(indent, {
+    condition: "element == nil",
+    body: (indent) =>
+      `${generateUnmarshalVariant(receiver, emptyTarget, indent)}${indent.get()}return\n`,
+  })}\n`;
+  text += `${indent.get()}${helpers.buildSwitchCase(indent, "probeJSONKind(element)", cases, {
     clause: (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
   })}`;
   return text;
@@ -543,7 +556,7 @@ function generateObjectMatch(
 
     let condition: string;
     if (type.kind === "interface") {
-      condition = getInterfaceMatchCondition(goUnion, type);
+      condition = getInterfaceMatchCondition(goUnion, type, jsonObjects, getType, requiredOnly);
     } else {
       const model = getObjectModel(type);
       if (!model) {
@@ -624,20 +637,60 @@ function getModelMatchCondition(
 /**
  * creates the condition that matches a JSON object to the specified discriminated type.
  * the object matches when its discriminator contains the value of any known subtype.
+ * when another variant can carry one of those values, the base model's shape is also probed.
  *
  * @param goUnion the union type containing the variant
  * @param iface the interface for the discriminated type
+ * @param jsonObjects the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @param requiredOnly omit optional fields for SSE payload matching
  * @returns the text for the condition
  */
-function getInterfaceMatchCondition(goUnion: go.UnionStruct, iface: go.Interface): string {
+function getInterfaceMatchCondition(
+  goUnion: go.UnionStruct,
+  iface: go.Interface,
+  jsonObjects: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+  requiredOnly: boolean,
+): string {
   const values = getInterfaceDiscriminatorValues(iface);
   if (values.length === 0) {
     // a base type without subtypes can only be identified by its discriminator's presence
     return `hasRequiredFields(rawMsg, ${JSON.stringify(iface.discriminatorField)})`;
   }
-  return values
+  const condition = values
     .map((value) => formatHasLiteralValue(goUnion, iface.discriminatorField, value))
     .join(" || ");
+  if (!iface.rootType || isInterfaceUniquelyDiscriminated(iface, jsonObjects, getType)) {
+    return condition;
+  }
+  const probeFields = getJsonFieldsForProbe(iface.rootType, requiredOnly);
+  const probe = `hasRequiredFields(${["rawMsg", ...probeFields].join(", ")})`;
+  return values.length > 1 ? `(${condition}) && ${probe}` : `${condition} && ${probe}`;
+}
+
+/**
+ * determines if no other variant can carry any of the interface's discriminator values
+ *
+ * @param iface the interface to inspect
+ * @param fields the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @returns true if the discriminator values identify the interface
+ */
+function isInterfaceUniquelyDiscriminated(
+  iface: go.Interface,
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): boolean {
+  return getInterfaceDiscriminatorValues(iface).every((value) =>
+    isDiscriminatorValueUnique(
+      iface.discriminatorField,
+      getLiteralWireValue(value),
+      iface,
+      fields,
+      getType,
+    ),
+  );
 }
 
 /**
@@ -786,7 +839,10 @@ function hasProbeFields(
   return fields.some((field) => {
     const type = getType(field);
     if (type.kind === "interface") {
-      return type.possibleTypes.length === 0;
+      return (
+        type.possibleTypes.length === 0 ||
+        (type.rootType !== undefined && !isInterfaceUniquelyDiscriminated(type, fields, getType))
+      );
     }
     const model = getObjectModel(type);
     return (
@@ -824,12 +880,37 @@ function isUniquelyDiscriminated(
   fields: Array<go.UnionField>,
   getType: (field: go.UnionField) => go.WireType,
 ): boolean {
-  const discriminatorField = model.interface.discriminatorField;
-  const value = getLiteralWireValue(getDiscriminatorValue(model));
+  return isDiscriminatorValueUnique(
+    model.interface.discriminatorField,
+    getLiteralWireValue(getDiscriminatorValue(model)),
+    model,
+    fields,
+    getType,
+  );
+}
+
+/**
+ * determines if no variant other than self can carry the discriminator field and value
+ *
+ * @param discriminatorField the serialized name of the discriminator field
+ * @param value the discriminator's wire value
+ * @param self the variant type that owns the value
+ * @param fields the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @returns true if the discriminator value identifies self
+ */
+function isDiscriminatorValueUnique(
+  discriminatorField: string,
+  value: unknown,
+  self: go.WireType,
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): boolean {
   return !fields.some((field) => {
     const type = getType(field);
     if (type.kind === "interface") {
       return (
+        type !== self &&
         type.discriminatorField === discriminatorField &&
         getInterfaceDiscriminatorValues(type).some(
           (other) => getLiteralWireValue(other) === value,
@@ -837,7 +918,7 @@ function isUniquelyDiscriminated(
       );
     }
     const other = getObjectModel(type);
-    if (!other || other === model) {
+    if (!other || other === self) {
       return false;
     }
     if (

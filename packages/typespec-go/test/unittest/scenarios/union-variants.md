@@ -1262,11 +1262,18 @@ func (s *StoreOptions) UnmarshalJSON(data []byte) (err error) {
 		if err = json.Unmarshal(data, &elements); err != nil {
 			return
 		}
-		if len(elements) == 0 {
+		var element json.RawMessage
+		for _, each := range elements {
+			if probeJSONKind(each) != jsonNull {
+				element = each
+				break
+			}
+		}
+		if element == nil {
 			err = json.Unmarshal(data, &s.SliceOfString)
 			return
 		}
-		switch probeJSONKind(elements[0]) {
+		switch probeJSONKind(element) {
 		case jsonObject:
 			err = json.Unmarshal(data, &s.SliceOfVectorStore)
 		case jsonString:
@@ -1489,14 +1496,21 @@ func (m *MessageContent) UnmarshalJSON(data []byte) (err error) {
 		if err = json.Unmarshal(data, &elements); err != nil {
 			return
 		}
-		if len(elements) == 0 {
+		var element json.RawMessage
+		for _, each := range elements {
+			if probeJSONKind(each) != jsonNull {
+				element = each
+				break
+			}
+		}
+		if element == nil {
 			err = json.Unmarshal(data, &m.SliceOfRefusalContentItem)
 			return
 		}
-		switch probeJSONKind(elements[0]) {
+		switch probeJSONKind(element) {
 		case jsonObject:
 			var rawMsg map[string]json.RawMessage
-			if err = json.Unmarshal(elements[0], &rawMsg); err != nil {
+			if err = json.Unmarshal(element, &rawMsg); err != nil {
 				return
 			}
 			if hasLiteralValue[string](rawMsg, "type", "refusal") {
