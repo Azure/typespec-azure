@@ -28,7 +28,7 @@ model GovernmentAuth is OAuth2Auth<[
   }
 ]>;
 
-const Configurations: AzureServiceConfigurations = #{
+const Configurations: Record<AzureServiceConfiguration> = #{
   government: #{
     endpoint: "http://localhost:3000/government",
     authentication: typeref(GovernmentAuth),

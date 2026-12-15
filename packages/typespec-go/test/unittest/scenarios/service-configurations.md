@@ -264,7 +264,7 @@ model ChinaAuth
     }
   ]>;
 
-const Configurations: AzureServiceConfigurations = #{
+const Configurations: Record<AzureServiceConfiguration> = #{
   public: #{
     endpoint: "{endpoint}",
     parameters: typeref({
@@ -860,7 +860,7 @@ model GovernmentAuth
     }
   ]>;
 
-const Configurations: AzureServiceConfigurations = #{
+const Configurations: Record<AzureServiceConfiguration> = #{
   public: #{
     endpoint: "https://{endpoint}.{hostEndpoint}.public.example.com",
     parameters: typeref({
@@ -1162,7 +1162,7 @@ model GovernmentAuth
     }
   ]>;
 
-const Configurations: AzureServiceConfigurations = #{
+const Configurations: Record<AzureServiceConfiguration> = #{
   public: #{
     endpoint: "https://{account}.public.example.com",
     parameters: typeref({

@@ -335,7 +335,7 @@ describe("Recursive type adaptation", () => {
           scopes: ["https://government.example.com/user_impersonation"];
         }]>;
 
-        const Configurations: AzureServiceConfigurations = #{
+        const Configurations: Record<AzureServiceConfiguration> = #{
           public: #{
             endpoint: "https://public.example.com",
             authentication: typeref(PublicCustomScope),
@@ -369,7 +369,7 @@ describe("Recursive type adaptation", () => {
           scopes: ["https://government.example.com/.default"];
         }]>;
 
-        const Configurations: AzureServiceConfigurations = #{
+        const Configurations: Record<AzureServiceConfiguration> = #{
           public: #{
             endpoint: "{endpoint}",
             parameters: typeref({ endpoint: url }),
@@ -407,7 +407,7 @@ describe("Recursive type adaptation", () => {
           scopes: ["https://government.example.com/.default"];
         }]>;
 
-        const Configurations: AzureServiceConfigurations = #{
+        const Configurations: Record<AzureServiceConfiguration> = #{
           public: #{
             endpoint: "https://{port}.public.example.com",
             parameters: typeref({ port: string }),
@@ -512,7 +512,7 @@ describe("Recursive type adaptation", () => {
           scopes: ["https://api.example.com/.default"];
         }]>;
 
-        const Configurations: AzureServiceConfigurations = #{
+        const Configurations: Record<AzureServiceConfiguration> = #{
           public: #{
             endpoint: "https://{region}.example.com",
             parameters: typeref({ region?: string = "eastus" }),
@@ -545,7 +545,7 @@ describe("Recursive type adaptation", () => {
           scopes: ["https://first.example.com/.default"];
         }]>;
 
-        const Configurations: AzureServiceConfigurations = #{
+        const Configurations: Record<AzureServiceConfiguration> = #{
           public: #{
             endpoint: "{endpoint}",
             parameters: typeref({ endpoint: url }),
@@ -712,7 +712,7 @@ describe("Recursive type adaptation", () => {
         scopes: ["https://government.example.us/.default"];
       }]>;
 
-      const Configurations: AzureServiceConfigurations = #{
+      const Configurations: Record<AzureServiceConfiguration> = #{
         public: #{
           endpoint: "https://{c}.{options}.{credential}.{runtime}.{ServiceName}.{cloud}{region_name}{regionName}.public.example.com:{port}",
           parameters: typeref({
@@ -806,7 +806,7 @@ describe("Recursive type adaptation", () => {
         scopes: ["https://government.example.us/.default"];
       }]>;
 
-      const Configurations: AzureServiceConfigurations = #{
+      const Configurations: Record<AzureServiceConfiguration> = #{
         public: #{
           endpoint: "https://public.example.com",
           authentication: typeref(PublicAuth),
