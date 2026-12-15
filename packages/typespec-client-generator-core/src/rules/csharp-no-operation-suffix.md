@@ -2,7 +2,7 @@ The [.NET SDK naming guidelines](https://github.com/Azure/azure-sdk-for-net/blob
 
 The rule reports project-defined DTO names ending in `Operation`, using C#-scoped name overrides. It applies to data-plane and management-plane models, including inherited DTOs and LRO status or submission payloads. A TypeSpec base named `Operation` does not make a DTO an SDK operation object.
 
-This is a declaration-level check, including unused named models. Internal models, template declarations/instances, imported library types, and models replaced with `@alternateType` are excluded. It does not generate an SDK or inspect operation classes produced by the C# emitter or written by hand.
+This is a declaration-level check, including unused named models. It does not generate an SDK or inspect operation classes produced by the C# emitter or written by hand.
 
 #### ❌ Incorrect
 
