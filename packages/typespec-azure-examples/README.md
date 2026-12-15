@@ -81,6 +81,10 @@ Use `--schema-only` for format-only validation; that does not establish API comp
   one file.
 - `{api-version}` is the only supported placeholder, and `api-version` must not appear as a
   request parameter.
+- In request and response string values, double literal braces: `token: "{{upload-token}}"`
+  materializes as `"token": "{upload-token}"`. Use `{{api-version}}` for the literal text
+  `{api-version}` and `{api-version}` for version substitution. Quote YAML strings that start with
+  `{`. Field names and metadata are not interpolated.
 
 ## `tsp-examples add`
 
@@ -138,6 +142,8 @@ What it does:
 - Normalizes embedded version strings (in `Location`, `Azure-AsyncOperation`, `nextLink`, ...) to
   the `{api-version}` placeholder, then dedupes identical examples across versions into `since`
   lineages — one base entry plus a `since` variant whenever the content changes.
+- Escapes braces in legacy JSON string values so literal text is preserved, including any
+  `{api-version}` already present in the JSON.
 
 Options: `--out <dir>` (default `.`), `--namespace <ns>`, `--service <path>`,
 `--split-by-interface`, `--dry-run`, `--warn-as-error`.
