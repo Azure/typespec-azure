@@ -1,39 +1,22 @@
-This rule checks names against the .NET guidance for [name-availability APIs](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-check-name-availability), [request types](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-request-suffix), and [response types](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-response-suffix).
+Avoid unqualified C# names such as `CheckNameAvailability`, `NameAvailabilityContent`, `NameAvailabilityResult`, and `NameUnavailableReason`. Include the actual resource or provider concept, following the [.NET naming guidance](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-check-name-availability). Generic `Request`, `Response`, `Parameters`, and `CheckNameAvailability`-prefixed type variants are also reported.
 
-Name-availability APIs should use one meaningful resource or provider noun across the C# method, dedicated request, result, and reason type. Distinct child-resource checks can use a distinct noun. The rule recognizes REST actions and contract-backed route/method forms, respects C#-scoped names, and checks exposed convenience payloads. Protocol-only methods do not necessarily expose their transport models.
-
-For example, a widget check with `CheckNameAvailability`, `NameAvailabilityRequest`, `NameAvailabilityResponse`, and `CheckNameAvailabilityReason` needs review. If the contract really checks widget names, a coordinated C# surface could use `CheckWidgetNameAvailability`, `WidgetNameAvailabilityContent`, `WidgetNameAvailabilityResult`, and `WidgetNameUnavailableReason`. A check for widget children may need a different noun. Use C#-scoped `@clientName` overrides when other languages should retain the existing names; do not change routes or serialized names.
+#### ❌ Incorrect
 
 ```typespec
-@clientName("WidgetNameAvailabilityContent", "csharp")
-model NameAvailabilityRequest {
-  name: string;
-}
-
-@clientName("WidgetNameAvailabilityResult", "csharp")
-model NameAvailabilityResponse {
-  nameAvailable: boolean;
-  reason?: CheckNameAvailabilityReason;
-}
-
-@clientName("WidgetNameUnavailableReason", "csharp")
-enum CheckNameAvailabilityReason {
-  Invalid,
-  AlreadyExists,
-}
-
-@clientName("CheckWidgetNameAvailability", "csharp")
-@post
-@action("checkNameAvailability")
-op checkNameAvailability(@body body: NameAvailabilityRequest): NameAvailabilityResponse;
+op checkNameAvailability(name: string): boolean;
 ```
 
-Choose the noun from the actual contract, not a mechanical RP prefix. Use C#-scoped overrides without changing routes or serialized names. No automatic rename is offered. Non-exact `Request`/`Response` names normally become `Content`/`Result`, but generated names must be reviewed where collisions, customizations or compatibility affect projection.
+#### ✅ Correct
 
-Custom contracts, ambiguous transport roles, and the final emitter-specific surface still require generated C# API review. A matching pattern alone does not establish the correct domain. Check the shipped compatibility baseline before renaming; preserve existing public names when a rename would break compatibility.
+```typespec
+@clientName("CheckWidgetNameAvailability", "csharp")
+op checkNameAvailability(name: string): boolean;
+```
+
+Examples assume a service context and client-generator-core decorators in scope. The check uses effective C# names for service operations and non-internal project models, enums, and enum-shaped unions. It does not infer operation semantics, choose replacement names, or validate the business noun. Choose a meaningful name and check compatibility before renaming a shipped API; no automatic rename is offered.
 
 ## Impact
 
 - **Area:** SDK
 
-Unqualified or inconsistent names can make unrelated availability APIs difficult to distinguish in C#.
+Unqualified names make different resources' availability APIs difficult to distinguish in C#.
