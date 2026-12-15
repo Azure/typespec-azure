@@ -1,6 +1,6 @@
 This rule checks names against the .NET guidance for [name-availability APIs](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-check-name-availability), [request types](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-request-suffix), and [response types](https://github.com/Azure/azure-sdk-for-net/blob/main/.github/skills/code-review/references/naming-rules.md#naming-response-suffix).
 
-For an explicitly identified `checkNameAvailability` REST action, the rule checks the C# method and, when exposed by a convenience API, directly associated request and success-response models and the response's `reason` enum. It compares straightforward qualified nouns across that family and respects C#-scoped names. Protocol-only methods are checked, but their raw transport models are not assumed to be public.
+Name-availability APIs should use one meaningful resource or provider noun across the C# method, dedicated request, result, and reason type. Distinct child-resource checks can use a distinct noun. The rule recognizes REST actions and contract-backed route/method forms, respects C#-scoped names, and checks exposed convenience payloads. Protocol-only methods do not necessarily expose their transport models.
 
 For example, a widget check with `CheckNameAvailability`, `NameAvailabilityRequest`, `NameAvailabilityResponse`, and `CheckNameAvailabilityReason` needs review. If the contract really checks widget names, a coordinated C# surface could use `CheckWidgetNameAvailability`, `WidgetNameAvailabilityContent`, `WidgetNameAvailabilityResult`, and `WidgetNameUnavailableReason`. A check for widget children may need a different noun. Use C#-scoped `@clientName` overrides when other languages should retain the existing names; do not change routes or serialized names.
 
@@ -28,9 +28,9 @@ enum CheckNameAvailabilityReason {
 op checkNameAvailability(@body body: NameAvailabilityRequest): NameAvailabilityResponse;
 ```
 
-The rule does not choose a noun or offer automatic fixes: review the contract and generated C# scope for collisions before renaming. The C# emitter normally changes non-exact model names ending in `Request` or `Response` to `Content` or `Result`; exact names are preserved. A customization, compatibility baseline, or collision can preserve a different name, and those inputs are not visible to this rule. It recognizes explicit action metadata, not operations identified only by their names or routes. For associated payload and reason types, it only checks names containing `NameAvailability`, `NameUnavailable`, or `NameUnavailability`, so a differently named transport type requires manual review. It does not resolve alternate types, method overrides, internal non-body parameter types, implicit or multipart request bodies, ambiguous success responses, inherited reason properties, or complex identifier transformations. It does not compare nouns containing acronyms or digits. A compliant naming pattern alone does not establish that the chosen noun identifies the correct domain.
+Choose the noun from the actual contract, not a mechanical RP prefix. Use C#-scoped overrides without changing routes or serialized names. No automatic rename is offered. Non-exact `Request`/`Response` names normally become `Content`/`Result`, but generated names must be reviewed where collisions, customizations or compatibility affect projection.
 
-The rule cannot tell whether an API has already shipped. Before renaming, check the compatibility baseline or review the generated API changes.
+Custom contracts, ambiguous transport roles, and the final emitter-specific surface still require generated C# API review. A matching pattern alone does not establish the correct domain. Check the shipped compatibility baseline before renaming; preserve existing public names when a rename would break compatibility.
 
 ## Impact
 
