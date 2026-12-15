@@ -144,6 +144,8 @@ What it does:
   lineages — one base entry plus a `since` variant whenever the content changes.
 - Escapes braces in legacy JSON string values so literal text is preserved, including any
   `{api-version}` already present in the JSON.
+- Always records each example's legacy name as `id` or `title`, so SDK example names keep their
+  Swagger `operationId` casing.
 
 Options: `--out <dir>` (default `.`), `--namespace <ns>`, `--service <path>`,
 `--split-by-interface`, `--dry-run`, `--warn-as-error`.
