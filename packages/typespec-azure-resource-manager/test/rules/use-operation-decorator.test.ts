@@ -39,6 +39,7 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
           @patch(#{implicitOptionality: true}) update(...ResourceInstanceParameters<FooResource>, @bodyRoot properties: Foundations.ResourceUpdateModel<FooResource, {}>): ArmResponse<FooResource> | ErrorResponse;
           @delete delete(...ResourceInstanceParameters<FooResource>): | ArmDeletedResponse | ArmDeleteAcceptedResponse | ArmDeletedNoContentResponse | ErrorResponse;
           @post action(...ResourceInstanceParameters<FooResource>) : ArmResponse<FooResource> | ErrorResponse;
+          @head checkExistence(...ResourceInstanceParameters<FooResource>): void;
         }
       `,
     )
@@ -67,6 +68,11 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
           "Resource POST operation must be decorated with @armResourceAction or @armResourceCollectionAction or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+      },
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+        message:
+          "Resource HEAD operation must be decorated with @armResourceCheckExistence or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
     ]);
 });
@@ -195,6 +201,24 @@ describe("Private ARM resource decorators", () => {
     await tester.expect(content).toBeValid();
   });
 
+  it("doesn't emit a diagnostic for HEAD operations with @armResourceCheckExistence", async () => {
+    const content = buildPrivateDecoratorTestSpec(`
+      @armResourceCheckExistence(FooResource)
+      @head
+      checkExistence(...ResourceInstanceParameters<FooResource>): void;
+    `);
+    await tester.expect(content).toBeValid();
+  });
+
+  it("doesn't emit a diagnostic for HEAD operations with a generic resource decorator", async () => {
+    const content = buildPrivateDecoratorTestSpec(`
+      @legacyResourceOperation(FooResource, "checkExistence")
+      @head
+      checkExistence(...ResourceInstanceParameters<FooResource>): void;
+    `);
+    await tester.expect(content).toBeValid();
+  });
+
   it("emits diagnostic when @extensionResourceOperation operationType doesn't match the HTTP verb", async () => {
     const content = buildPrivateDecoratorTestSpec(`
       @extensionResourceOperation(FooResource, BarResource, "createOrUpdate")
@@ -244,6 +268,19 @@ describe("Private ARM resource decorators", () => {
       code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
       message:
         'Resource POST operation decorator @legacyExtensionResourceOperation must use operationType "action".',
+    });
+  });
+
+  it("emits diagnostic when a generic HEAD decorator doesn't use checkExistence", async () => {
+    const content = buildPrivateDecoratorTestSpec(`
+      @legacyResourceOperation(FooResource, "read")
+      @head
+      checkExistence(...ResourceInstanceParameters<FooResource>): void;
+    `);
+    await tester.expect(content).toEmitDiagnostics({
+      code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
+      message:
+        'Resource HEAD operation decorator @legacyResourceOperation must use operationType "checkExistence".',
     });
   });
 });

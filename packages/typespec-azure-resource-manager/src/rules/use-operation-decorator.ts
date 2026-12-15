@@ -126,7 +126,11 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
     nonStandardResourceOperationDecorator,
     ...genericArmResourceDecorators,
   ],
-  head: [nonStandardResourceOperationDecorator],
+  head: [
+    "$armResourceCheckExistence",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
 };
 
 // ARM operationType conventions:
@@ -135,6 +139,7 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
 // - PATCH => update
 // - DELETE => delete
 // - POST => action
+// - HEAD => checkExistence
 // This map is used only for generic private decorators that encode operation type as an argument.
 const operationTypesByVerb: Partial<Record<HttpVerb, readonly string[]>> = {
   put: ["createOrUpdate"],
@@ -142,6 +147,7 @@ const operationTypesByVerb: Partial<Record<HttpVerb, readonly string[]>> = {
   patch: ["update"],
   delete: ["delete"],
   post: ["action"],
+  head: ["checkExistence"],
 };
 
 function isGenericArmResourceDecorator(name: string): name is GenericArmResourceDecorator {
