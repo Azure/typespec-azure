@@ -175,7 +175,7 @@ describe("resource registration", () => {
       @Azure.ResourceManager.Private.armResourceWithParameter({}, "parameters", "name") @Legacy.customAzureResource
       model WithParameter { @key @path @segment("parameters") name: string; }
       @armVirtualResource @Legacy.customAzureResource
-      model Virtual { @key @path @segment("virtuals") name: string; }
+      model Virtual { @key @path @segment("virtualWidgets") name: string; }
       interface Custom {
         @get @route("/internal") @armResourceRead(Internal) internalRead(): void;
         @get @route("/parameter") @armResourceRead(WithParameter) parameter(): void;
