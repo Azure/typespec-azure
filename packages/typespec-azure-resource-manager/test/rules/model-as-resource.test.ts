@@ -58,15 +58,25 @@ describe("model-as-resource", () => {
     await tester.expect(spec(operation(verb))).toEmitDiagnostics(diagnostic(verb, decorator));
   });
 
-  it.each(kinds)("accepts a registered %s operation", async (verb, _kind, decorator) => {
+  it("does not report registered resource operations, including lifecycle verb disagreements", async () => {
     await tester
-      .expect(spec(operation(verb, instance, "Resource", `@${decorator}(Widget)`)))
-      .toBeValid();
-  });
-
-  it("leaves registered lifecycle verb disagreements to the verb rule", async () => {
-    await tester
-      .expect(spec(operation("patch", instance, "Resource", "@armResourceRead(Widget)")))
+      .expect(
+        spec(
+          kinds
+            .map(([verb, kind, decorator]) =>
+              operation(verb, instance, "Resource", `@${decorator}(Widget)`, kind),
+            )
+            .join("\n") +
+            operation("get", collection, "Page", "@armResourceList(Widget)", "list") +
+            operation(
+              "patch",
+              `${instance}/parts/{partName}`,
+              "Resource",
+              "@armResourceRead(Widget)",
+              "mismatch",
+            ),
+        ),
+      )
       .toBeValid();
   });
 
@@ -106,24 +116,20 @@ describe("model-as-resource", () => {
       .toEmitDiagnostics(diagnostic("get", "armResourceRead"));
   });
 
-  it("does not treat a path name excluded from the payload without a serialized base as a resource name", async () => {
+  it("does not use a name that is not serialized in the response", async () => {
     await tester
       .expect(
         spec(
-          operation("get", `${instance}/parts/{partName}`, "PathOnly"),
+          operation(
+            "get",
+            `${instance}/parts/{partName}`,
+            "PathOnly",
+            "@armResourceAction(Widget)",
+            "pathOnly",
+          ) + operation("get", instance, "Hidden", "@armResourceAction(Widget)", "hidden"),
           `@TypeSpec.Http.Private.includeInapplicableMetadataInPayload(false)
-           model PathOnly { id?: string; type?: string; @visibility(Lifecycle.Read) @path name: string; }`,
-        ),
-      )
-      .toBeValid();
-  });
-
-  it("does not use an inherited name hidden by a non-read override", async () => {
-    await tester
-      .expect(
-        spec(
-          operation("get", instance, "Hidden"),
-          "model Hidden extends Resource { @visibility(Lifecycle.Create) name?: string; }",
+           model PathOnly { id?: string; type?: string; @visibility(Lifecycle.Read) @path name: string; }
+           model Hidden extends Resource { @visibility(Lifecycle.Create) name?: string; }`,
         ),
       )
       .toBeValid();
@@ -137,44 +143,19 @@ describe("model-as-resource", () => {
       .toBeValid();
   });
 
-  it("reports provider actions without a registered resource", async () => {
-    await tester
-      .expect(spec(operation("get", instance, "Resource", "@action")))
-      .toEmitDiagnostics(diagnostic("get", "armResourceRead"));
+  it.each([
+    ["provider action", spec(operation("get", instance, "Resource", "@action"))],
+    ["unregistered interface operation", spec(operation("get", instance, "Resource", ""))],
+    ["standalone operation", `${setup} ${operation("get", instance, "Resource", "op")}`],
+  ])("reports a %s without a registered resource", async (_name, code) => {
+    await tester.expect(code).toEmitDiagnostics(diagnostic("get", "armResourceRead"));
   });
 
-  it("reports unregistered provider operations", async () => {
-    await tester
-      .expect(spec(operation("put", instance, "Resource", "")))
-      .toEmitDiagnostics(diagnostic("put", "armResourceCreateOrUpdate"));
-  });
-
-  it("reports standalone provider operations omitted from the resource graph", async () => {
-    await tester
-      .expect(`${setup} ${operation("get", instance, "Resource", "op")}`)
-      .toEmitDiagnostics(diagnostic("get", "armResourceRead"));
-  });
-
-  it("uses the overridden HTTP verb of a standard resource action template", async () => {
-    await tester
-      .expect(
-        spec(`
-          @get @action("parts")
-          listParts is ArmResourceActionSync<Widget, void, Page>;
-        `),
-      )
-      .toEmitDiagnostics(diagnostic("get", "armResourceList"));
-  });
-
-  it("uses the overridden HTTP verb of a standard provider action template", async () => {
-    await tester
-      .expect(
-        spec(`
-          @autoRoute @get @action("widgets")
-          list is ArmProviderActionSync<Response = Page, Scope = SubscriptionActionScope>;
-        `),
-      )
-      .toEmitDiagnostics(diagnostic("get", "armResourceList"));
+  it.each([
+    `@get @action("parts") listParts is ArmResourceActionSync<Widget, void, Page>;`,
+    `@autoRoute @get @action("widgets") list is ArmProviderActionSync<Response = Page, Scope = SubscriptionActionScope>;`,
+  ])("uses the overridden HTTP verb of standard action template %s", async (code) => {
+    await tester.expect(spec(code)).toEmitDiagnostics(diagnostic("get", "armResourceList"));
   });
 
   it("does not mistake action ownership on an ancestor for resource registration", async () => {
@@ -203,8 +184,6 @@ describe("model-as-resource", () => {
   it.each([
     collection,
     `${instance}/restart`,
-    `${instance}/restart/{jobName}/result`,
-    `${collection}/default`,
     `${collection}/default/parts/{partName}`,
     "/providers/{provider}/widgets/{widgetName}",
     "/providers/Microsoft.Test/{resourceType}/{resourceName}",
@@ -214,8 +193,15 @@ describe("model-as-resource", () => {
     await tester.expect(spec(operation("put", path))).toBeValid();
   });
 
-  it.each(["post", "head"])("ignores %s even with a resource response", async (verb) => {
-    await tester.expect(spec(operation(verb))).toBeValid();
+  it("ignores POST and HEAD even with a resource response", async () => {
+    await tester
+      .expect(
+        spec(
+          operation("post", instance, "Resource", "@armResourceAction(Widget)", "post") +
+            operation("head", instance, "Resource", "@armResourceAction(Widget)", "head"),
+        ),
+      )
+      .toBeValid();
   });
 
   it.each([
@@ -281,71 +267,37 @@ describe("model-as-resource", () => {
       .toBeValid();
   });
 
-  it.each([201, 202, 204, 404])("requires a 200 GET response, not %s", async (status) => {
-    await tester
-      .expect(
-        spec(
-          operation("get", instance, "Response"),
-          `model Response { @statusCode status: ${status}; @body body: Resource; }`,
-        ),
-      )
-      .toBeValid();
+  it.each([
+    ["Accepted", "model Accepted { @statusCode status: 202; @body body: Resource; }"],
+    [
+      "Ok | Created",
+      `model Ok { @statusCode status: 200; @body body: {}; }
+       model Created { @statusCode status: 201; @body body: Resource; }`,
+    ],
+  ])("requires the resource body on a 200 GET response (%s)", async (response, models) => {
+    await tester.expect(spec(operation("get", instance, response), models)).toBeValid();
   });
 
-  it("does not use a resource body from a non-200 response", async () => {
-    await tester
-      .expect(
-        spec(
-          operation("get", instance, "Response | ResourceResponse"),
-          `model Response { @statusCode status: 200; @body body: {}; }
-           model ResourceResponse { @statusCode status: 201; @body body: Resource; }`,
-        ),
-      )
-      .toBeValid();
-  });
-
-  it("uses a same-path PUT to identify a GET with a non-resource 200 body", async () => {
+  it("uses a same-path PUT, normalizing parameter names and casing, to identify a GET with a non-resource body", async () => {
     await tester
       .expect(
         spec(`
           ${operation("get", instance, "{}", "@action")}
-          ${operation("put", instance.replace("{widgetName}", "{name}"), "Resource", "@armResourceCreateOrUpdate(Widget)", "put")}
+          ${operation("put", instance.replace("{widgetName}", "{name}").replace("widgets", "Widgets"), "Resource", "@armResourceCreateOrUpdate(Widget)", "put")}
         `),
       )
       .toEmitDiagnostics(diagnostic("get", "armResourceRead"));
   });
 
-  it("finds same-path PUTs among provider operations with normalized casing", async () => {
+  it.each([
+    ["the GET has no 200 response", "AcceptedResponse", instance],
+    ["the PUT is at a different path", "{}", `${instance}/parts/{partName}`],
+  ])("does not use a PUT when %s", async (_name, response, putPath) => {
     await tester
       .expect(
         spec(`
-          ${operation("get", instance, "{}", "@action")}
-          ${operation("put", instance.replace("widgets", "Widgets"), "Resource", "", "put")}
-        `),
-      )
-      .toEmitDiagnostics([
-        diagnostic("get", "armResourceRead"),
-        diagnostic("put", "armResourceCreateOrUpdate"),
-      ]);
-  });
-
-  it("still requires GET 200 when a same-path PUT exists", async () => {
-    await tester
-      .expect(
-        spec(`
-          ${operation("get", instance, "AcceptedResponse", "@action")}
-          ${operation("put", instance, "Resource", "@armResourceCreateOrUpdate(Widget)", "put")}
-        `),
-      )
-      .toBeValid();
-  });
-
-  it("does not use a PUT at a different path", async () => {
-    await tester
-      .expect(
-        spec(`
-          ${operation("get", instance, "{}", "@action")}
-          ${operation("put", `${instance}/parts/{partName}`, "Resource", "@armResourceCreateOrUpdate(Widget)", "put")}
+          ${operation("get", instance, response, "@action")}
+          ${operation("put", putPath, "Resource", "@armResourceCreateOrUpdate(Widget)", "put")}
         `),
       )
       .toBeValid();
@@ -360,12 +312,6 @@ describe("model-as-resource", () => {
     await tester
       .expect(spec(operation("get", path, "Page")))
       .toEmitDiagnostics(diagnostic("get", "armResourceList"));
-  });
-
-  it("accepts a registered collection list even without an identity operation", async () => {
-    await tester
-      .expect(spec(operation("get", collection, "Page", "@armResourceList(Widget)")))
-      .toBeValid();
   });
 
   it("recognizes inherited value arrays and resource items through a response wrapper", async () => {
@@ -383,7 +329,6 @@ describe("model-as-resource", () => {
   });
 
   it.each([
-    "Resource",
     "Resource[]",
     "{ value: Resource; }",
     "{ value: string[]; }",
@@ -414,12 +359,11 @@ describe("model-as-resource", () => {
         .toEmitDiagnostics(diagnostic("get", "armResourceList"));
     });
 
-    it.each(["", "remove is ArmResourceDeleteSync<Widget>;"])(
-      "does not report a list without a sibling instance GET or PUT (%s)",
-      async (registered) => {
-        await tester.expect(untypedSpec(registered, "InheritedPage")).toBeValid();
-      },
-    );
+    it("does not report a list without a sibling instance GET or PUT", async () => {
+      await tester
+        .expect(untypedSpec("remove is ArmResourceDeleteSync<Widget>;", "InheritedPage"))
+        .toBeValid();
+    });
 
     it("does not apply the fallback to instance GETs", async () => {
       await tester

@@ -1,23 +1,5 @@
 ARM operations that describe a resource should use resource operation decorators or standard ARM resource operation templates, not action templates with overridden HTTP verbs.
 
-This rule is disabled by default: it is not part of the `all` ruleset of this library and is turned off in the `resource-manager` ruleset of `@azure-tools/typespec-azure-rulesets`. It inspects resolved HTTP verbs, paths, and responses, including operations associated with an ancestor resource and provider-level operations. Enable it explicitly:
-
-```yaml
-linter:
-  enable:
-    "@azure-tools/typespec-azure-resource-manager/model-as-resource": true
-```
-
-An instance path has a literal `/providers/<provider>/` followed by alternating literal resource types and resource-name parameters, ending in a parameter. Collection paths have the same structure but end in a literal resource type. Nested and extension-resource paths are supported. Literal singleton names are not inferred.
-
-For actions and unregistered operations, the rule checks:
-
-- Instance `PUT`, `PATCH`, and `DELETE`: use `@armResourceCreateOrUpdate`, `@armResourceUpdate`, and `@armResourceDelete`, respectively.
-- Instance `GET`: use `@armResourceRead` if a 200 response exists and either its body has `id`, `name`, and `type` properties or a `PUT` exists at the same path.
-- Collection `GET`: use `@armResourceList` when a 200 response body has a `value` array of models with `id`, `name`, and `type` properties. A `nextLink` is optional. Items with serialized `id` and `name` but no `type` also qualify when a `GET` or `PUT` exists at the corresponding instance path (`<collection path>/{name}`).
-
-Response wrappers, inherited properties, JSON property names, and read visibility are respected. `POST`, non-resource GET payloads, and registered lifecycle/list operations are not diagnosed. A wrong HTTP verb on an already registered lifecycle operation is a separate concern.
-
 ## Impact
 
 - **Area:** Emitters, SDK
@@ -34,7 +16,7 @@ model Widget is ProxyResource<{}> {
 
 ## ❌ Incorrect
 
-Overriding an action's HTTP verb does not register a resource read operation. This interface uses an explicit route; `@armResourceOperations` would apply `@autoRoute` and append an action segment, producing an action path instead.
+Overriding an action's HTTP verb does not register a resource read operation.
 
 ```typespec
 interface Widgets {

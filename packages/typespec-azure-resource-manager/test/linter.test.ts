@@ -19,6 +19,7 @@ it("keeps opt-in rules outside the general ARM all ruleset", () => {
         "use-standard-resource-path",
         "tracked-resource-required-operations",
         "resource-missing-list",
+        "model-as-resource",
       ].includes(rule.name),
     );
   }
