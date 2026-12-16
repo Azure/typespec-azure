@@ -909,13 +909,16 @@ function isDiscriminatorValueUnique(
   return !fields.some((field) => {
     const type = getType(field);
     if (type.kind === "interface") {
-      return (
-        type !== self &&
-        type.discriminatorField === discriminatorField &&
-        getInterfaceDiscriminatorValues(type).some(
+      if (type === self) {
+        return false;
+      } else if (type.discriminatorField === discriminatorField) {
+        return getInterfaceDiscriminatorValues(type).some(
           (other) => getLiteralWireValue(other) === value,
-        )
-      );
+        );
+      }
+      // a different hierarchy can still have an ordinary field with the same name
+      const models = type.rootType ? [type.rootType, ...type.possibleTypes] : type.possibleTypes;
+      return models.some((model) => canFieldCarryValue(model, discriminatorField, value));
     }
     const other = getObjectModel(type);
     if (!other || other === self) {
@@ -927,14 +930,30 @@ function isDiscriminatorValueUnique(
     ) {
       return getLiteralWireValue(getDiscriminatorValue(other)) === value;
     }
-    const otherField = other.fields.find((f) => f.serializedName === discriminatorField);
-    if (!otherField) {
-      return false;
-    }
-    // only a field with a different literal value can't carry the discriminator value
-    const otherType = go.unwrapPtr(otherField.type);
-    return otherType.kind !== "literal" || getLiteralWireValue(otherType) === value;
+    return canFieldCarryValue(other, discriminatorField, value);
   });
+}
+
+/**
+ * determines if the model has a field with the specified name that can contain the value
+ *
+ * @param model the model to inspect
+ * @param fieldName the serialized name of the field
+ * @param value the wire value
+ * @returns true if the field exists and isn't a literal with a different value
+ */
+function canFieldCarryValue(
+  model: go.Model | go.PolymorphicModel,
+  fieldName: string,
+  value: unknown,
+): boolean {
+  const field = model.fields.find((f) => f.serializedName === fieldName);
+  if (!field) {
+    return false;
+  }
+  // only a field with a different literal value can't carry the value
+  const fieldType = go.unwrapPtr(field.type);
+  return fieldType.kind !== "literal" || getLiteralWireValue(fieldType) === value;
 }
 
 /**

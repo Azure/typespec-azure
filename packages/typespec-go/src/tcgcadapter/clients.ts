@@ -4058,16 +4058,18 @@ function areCloudEndpointBindingsEqual(
 /**
  * returns the model's properties including those inherited from its base models, base-most first.
  * a property overridden by a derived model is only included once, from the most derived model.
+ * overrides are matched on the declared TypeSpec name as the client name can differ (e.g. @clientName).
  *
  * @param model the model whose properties to return
  * @returns the properties
  */
 function getPropertiesWithInherited(model: tcgc.SdkModelType): Array<tcgc.SdkModelPropertyType> {
+  const getKey = (prop: tcgc.SdkModelPropertyType) => prop.__raw?.name ?? prop.name;
   const seen = new Set<string>();
   const levels = new Array<Array<tcgc.SdkModelPropertyType>>();
   for (let current: tcgc.SdkModelType | undefined = model; current; current = current.baseModel) {
-    levels.unshift(current.properties.filter((prop) => !seen.has(prop.name)));
-    current.properties.forEach((prop) => seen.add(prop.name));
+    levels.unshift(current.properties.filter((prop) => !seen.has(getKey(prop))));
+    current.properties.forEach((prop) => seen.add(getKey(prop)));
   }
   return levels.flat();
 }

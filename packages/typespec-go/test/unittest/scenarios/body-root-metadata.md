@@ -1,6 +1,6 @@
 # A `@bodyRoot` model mixing HTTP metadata with body properties promotes the metadata to parameters
 
-Required metadata is positional and optional metadata goes in the options, while the remaining properties are sent as the model. Metadata inherited from a base model is included. When none of the body properties are visible in the request (e.g. a GET), no body is sent unless the model has additional properties.
+Required metadata is positional and optional metadata goes in the options, while the remaining properties are sent as the model. Metadata inherited from a base model is included, and a model containing only metadata (including a renamed override of an inherited property) remains a parameter group. When none of the body properties are visible in the request (e.g. a GET), no body is sent unless the model has additional properties.
 
 ## TypeSpec
 
@@ -56,6 +56,15 @@ model InheritedOptions extends TaggedBase {
 @post
 @route("/inherited/{id}")
 op inherited(@bodyRoot body: InheritedOptions): void;
+
+model RenamedOptions extends TaggedBase {
+  @clientName("renamedTag") @header("x-tag") tag: string;
+  @query filter: string;
+}
+
+@post
+@route("/renamed")
+op renamed(@bodyRoot body: RenamedOptions): void;
 ```
 
 ## The metadata is promoted and the remaining properties are the body
@@ -212,6 +221,41 @@ func (client *BodyRootMetadataClient) inheritedCreateRequest(ctx context.Context
 	if err := runtime.MarshalAsJSON(req, body); err != nil {
 		return nil, err
 	}
+	return req, nil
+}
+
+// Renamed -
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - body - RenamedOptions contains a group of parameters for the BodyRootMetadataClient.Renamed method.
+//   - options - BodyRootMetadataClientRenamedOptions contains the optional parameters for the BodyRootMetadataClient.Renamed
+//     method.
+func (client *BodyRootMetadataClient) Renamed(ctx context.Context, body RenamedOptions, options *BodyRootMetadataClientRenamedOptions) (BodyRootMetadataClientRenamedResponse, error) {
+	var err error
+	req, err := client.renamedCreateRequest(ctx, body, options)
+	if err != nil {
+		return BodyRootMetadataClientRenamedResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return BodyRootMetadataClientRenamedResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
+		return BodyRootMetadataClientRenamedResponse{}, runtime.NewResponseError(httpResp)
+	}
+	return BodyRootMetadataClientRenamedResponse{}, nil
+}
+
+// renamedCreateRequest creates the Renamed request.
+func (client *BodyRootMetadataClient) renamedCreateRequest(ctx context.Context, body RenamedOptions, _ *BodyRootMetadataClientRenamedOptions) (*policy.Request, error) {
+	urlPath := "/renamed"
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
+	if err != nil {
+		return nil, err
+	}
+	reqQP := req.Raw().URL.Query()
+	reqQP.Set("filter", body.Filter)
+	req.Raw().URL.RawQuery = strings.ReplaceAll(reqQP.Encode(), "+", "%20")
+	req.Raw().Header["x-tag"] = []string{body.RenamedTag}
 	return req, nil
 }
 
