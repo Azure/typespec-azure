@@ -104,6 +104,18 @@ describe("expect all rules to be defined", () => {
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });
 
+  it("keeps provider verb validation opt-in without disabling resource decorator validation", () => {
+    const enable = $linter.ruleSets?.["resource-manager"].enable;
+    strictEqual(
+      enable?.["@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb"],
+      false,
+    );
+    strictEqual(
+      enable?.["@azure-tools/typespec-azure-resource-manager/use-operation-decorator"],
+      true,
+    );
+  });
+
   it("keeps ARM resource list validation opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-missing-list";
     strictEqual(
