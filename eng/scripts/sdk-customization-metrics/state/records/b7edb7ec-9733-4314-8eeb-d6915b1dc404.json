@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 1,
+  "id": "b7edb7ec-9733-4314-8eeb-d6915b1dc404",
+  "observedAt": "2026-12-16T22:07:32.029Z",
+  "identity": "python:azure-batch:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-batch",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/batch/azure-batch"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "2a391c02dfc66550f00c19b5a7b92f6c67f5efd0"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 61,
+    "eligibleFiles": 26,
+    "capturedFiles": 3,
+    "skipped": [
+      {
+        "path": "sdk/batch/azure-batch/azure/batch/_operations/_patch.py",
+        "reason": "Review budget; only lines 1-497 sent for review"
+      },
+      {
+        "path": "sdk/batch/azure-batch/azure/batch/aio/_operations/_patch.py",
+        "reason": "Review budget; only lines 1-490 sent for review"
+      },
+      {
+        "path": "sdk/batch/azure-batch/azure/batch/aio/_patch.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/azure-batch/azure/batch/models/_patch.py",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/_operations/_patch.py",
+      "text": "# pylint: disable=too-many-lines\n# ------------------------------------\n# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n# ------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\nimport datetime\nfrom typing import Any, Callable, cast, Deque, Dict, List, Optional, Iterable, Iterator, TypeVar, Union\nimport collections\nimport logging\nimport threading\n\nfrom azure.core import MatchConditions\nfrom azure.core.exceptions import (\n    HttpResponseError,\n)\nfrom azure.core.polling import LROPoller\nfrom azure.core.rest import HttpResponse, HttpRequest\nfrom azure.core.pipeline import PipelineResponse\nfrom azure.core.tracing.decorator import distributed_trace\n\nfrom .. import models as _models\nfrom ._polling import (\n    DeallocateNodePollingMethod,\n    DeleteJobPollingMethod,\n    DeleteJobSchedulePollingMethod,\n    DeletePoolPollingMethod,\n    DisableJobPollingMethod,\n    EnableJobPollingMethod,\n    RebootNodePollingMethod,\n    ReimageNodePollingMethod,\n    RemoveNodePollingMethod,\n    ResizePoolPollingMethod,\n    StartNodePollingMethod,\n    StopPoolResizePollingMethod,\n    TerminateJobPollingMethod,\n    TerminateJobSchedulePollingMethod,\n)\nfrom ._operations import (\n    _BatchClientOperationsMixin as BatchClientOperationsMixinGenerated,\n)\n\nT = TypeVar(\"T\")\nClsType = Optional[Callable[[PipelineResponse[HttpRequest, HttpResponse], T, Dict[str, Any]], Any]]\n\nMAX_TASKS_PER_REQUEST = 100\n_LOGGER = logging.getLogger(__name__)\n\n__all__: List[str] = [\n    \"_BatchClientOperationsMixin\",\n]  # Add all objects you want publicly available to users at this package level\n\n\ndef _to_timedelta(value: Optional[Union[int, datetime.timedelta]]) -> Optional[datetime.timedelta]:\n    \"\"\"Convert integer seconds to a timedelta, passing through None and timedelta values.\n\n    :param value: The timeout in seconds, or an existing timedelta.\n    :type value: int or ~datetime.timedelta or None\n    :return: The timeout as a timedelta, or None.\n    :rtype: ~datetime.timedelta or None\n    \"\"\"\n    if value is None or isinstance(value, datetime.timedelta):\n        return value\n    return datetime.timedelta(seconds=value)\n\n\nclass _BatchClientOperationsMixin(BatchClientOperationsMixinGenerated):\n    \"\"\"Customize generated code\"\"\"\n\n    @distributed_trace\n    def begin_delete_job(\n        self,\n        job_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        force: Optional[bool] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Deletes a Job with Long Running Operation support.\n\n        Deleting a Job also deletes all Tasks that are part of that Job, and all Job\n        statistics. This also overrides the retention period for Task data; that is, if\n        the Job contains Tasks which are still retained on Compute Nodes, the Batch\n        services deletes those Tasks' working directories and all their contents.  When\n        a Delete Job request is received, the Batch service sets the Job to the\n        deleting state. All update operations on a Job that is in deleting state will\n        fail with status code 409 (Conflict), with additional information indicating\n        that the Job is being deleted.\n\n        :param job_id: The ID of the Job to delete. Required.\n        :type job_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the inital request to\n         delete the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead. Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword force: If true, the server will delete the Job even if the corresponding nodes have\n         not fully processed the deletion. The default value is false. Default value is None.\n        :paramtype force: bool\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: An LROPoller that can be used to wait for the job deletion to complete\n        :rtype: ~azure.core.polling.LROPoller[None]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            self._delete_job_internal(\n                job_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                force=force,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeleteJobPollingMethod(\n            client=self,\n            initial_response=pipeline_response,\n            deserialization_callback=None,\n            job_id=job_id,\n            polling_interval=polling_interval,\n        )\n        return LROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    def begin_disable_job(\n        self,\n        job_id: str,\n        disable_options: _models.BatchJobDisableOptions,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Disables a Job with Long Running Operation support.\n\n        The Batch Service immediately moves the Job to the disabling state. Batch then\n        uses the disableTasks parameter to determine what to do with the currently\n        running Tasks of the Job. The Job remains in the disabling state until the\n        disable operation is completed and all Tasks have been dealt with according to\n        the disableTasks option; the Job then moves to the disabled state. No new Tasks\n        are started under the Job until it moves back to active state. If you try to\n        disable a Job that is in any state other than active, disabling, or disabled,\n        the request fails with status code 409.\n\n        :param job_id: The ID of the Job to disable. Required.\n        :type job_id: str\n        :param disable_options: The options to use for disabling the Job. Required.\n        :type disable_options: ~azure.batch.models.BatchJobDisableOptions\n        :keyword service_timeout: The maximum time that the server can spend processing the inital request to\n         disable the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            self._disable_job_internal(\n                job_id,\n                disable_options=disable_options,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DisableJobPollingMethod(\n            self, pipeline_response, None, job_id, polling_interval=polling_interval\n        )\n        return LROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    def begin_enable_job(\n        self,\n        job_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Enables a Job with Long Running Operation support.\n        When you call this API, the Batch service sets a disabled Job to the enabling\n        state. After the this operation is completed, the Job moves to the active\n        state, and scheduling of new Tasks under the Job resumes. The Batch service\n        does not allow a Task to remain in the active state for more than 180 days.\n        Therefore, if you enable a Job containing active Tasks which were added more\n        than 180 days ago, those Tasks will not run.\n\n        :param job_id: The ID of the Job to enable. Required.\n        :type job_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the intal request to\n         enable the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            self._enable_job_internal(\n                job_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = EnableJobPollingMethod(\n            self, pipeline_response, None, job_id, polling_interval=polling_interval\n        )\n        return LROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    def begin_delete_job_schedule(\n        self,\n        job_schedule_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Deletes a Job Schedule with Long Running Operation support.\n\n        When you delete a Job Schedule, this also deletes all Jobs and Tasks under\n        that schedule. When Tasks are deleted, all the files in their working\n        directories on the Compute Nodes are also deleted (the retention period is\n        ignored). The Job Schedule statistics are no longer accessible once the Job\n        Schedule is deleted, though they are still counted towards Account lifetime\n        statistics.\n\n        :param job_schedule_id: The ID of the Job Schedule to delete. Required.\n        :type job_schedule_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the initial request to\n         delete the Job Schedule, in seconds. The default is 30 seconds. If the value is larger than 30,\n         the default will be used instead. Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: An LROPoller that can be used to wait for the job schedule deletion to complete\n        :rtype: ~azure.core.polling.LROPoller[None]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            self._delete_job_schedule_internal(\n                job_schedule_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeleteJobSchedulePollingMethod(\n            self, pipeline_response, None, job_schedule_id, polling_interval=polling_interval\n        )\n        return LROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    def begin_delete_pool(\n        self,\n        pool_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Deletes a Pool from specified Account with Long Running Operation support.\n\n        When you request that a Pool be deleted, the following actions occur: the Pool\n        state is set to deleting; any ongoing resize operation on the Pool are stopped;\n        the Batch service starts resizing the Pool to zero Compute Nodes; any Tasks\n        running on existing Compute Nodes are terminated and requeued (as if a resize\n        Pool operation had been requested with the default requeue option); finally,\n        the Pool is removed from the system. Because running Tasks are requeued, the\n        user can rerun these Tasks by updating their Job to target a different Pool.\n        The Tasks can then run on the new Pool. If you want to override the requeue\n        behavior, then you should call resize Pool explicitly to shrink the Pool to\n        zero size before deleting the Pool. If you call an Update, Patch or Delete API\n        on a Pool in the deleting state, it will fail with HTTP status code 409 with\n        error code PoolBeingDeleted.\n\n        :param pool_id: The ID of the Pool to get. Required.\n        :type pool_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the initial request\n         to delete the Pool, in seconds. The default is 30 seconds. If the value is larger than 30,\n         the default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            self._delete_pool_internal(\n                pool_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeletePoolPollingMethod(\n            self, pipeline_response, None, pool_id, polling_interval=polling_interval\n        )\n        return LROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    def begin_deallocate_node(\n        self,\n        pool_id: str,\n        node_id: str,\n        options: Optional[_models.BatchNodeDeallocateOptions] = None,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> LROPoller[None]:\n        \"\"\"Deallocates a Compute Node with Long Running Operation support.\n\n        You can deallocate a Compute Node only if it is in an idle or running state.\n\n        :param pool_id: The ID of the Pool that contains the Compute Node. Required.",
+      "contentHash": "dc52169605ebb573473af6c6ab19bf791fe62c8c7e8956bdc87f728a3e762d4d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/batch/azure-batch/azure/batch/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 497,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/_patch.py",
+      "text": "# ------------------------------------\n# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n# ------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\nimport base64\nimport hmac\nimport hashlib\nfrom datetime import datetime\nfrom typing import Optional, Union\n\nfrom azure.core.pipeline.policies import SansIOHTTPPolicy\nfrom azure.core.credentials import AzureNamedKeyCredential, TokenCredential\nfrom azure.core.exceptions import (\n    ClientAuthenticationError,\n    HttpResponseError,\n    ODataV4Format,\n    ResourceExistsError,\n    ResourceModifiedError,\n    ResourceNotFoundError,\n)\nfrom azure.core.pipeline import PipelineResponse, PipelineRequest\n\nfrom ._client import BatchClient as GenerateBatchClient\nfrom . import models as _models\nfrom ._utils.serialization import (\n    Serializer,\n    TZ_UTC,\n)\nfrom ._utils.model_base import _failsafe_deserialize\n\ntry:\n    from urlparse import urlparse, parse_qs\nexcept ImportError:\n    from urllib.parse import urlparse, parse_qs\n__all__ = [\n    \"BatchClient\",\n]  # Add all objects you want publicly available to users at this package level\n\n\nclass BatchSharedKeyAuthPolicy(SansIOHTTPPolicy):\n\n    headers_to_sign = [\n        \"content-encoding\",\n        \"content-language\",\n        \"content-length\",\n        \"content-md5\",\n        \"content-type\",\n        \"date\",\n        \"if-modified-since\",\n        \"if-match\",\n        \"if-none-match\",\n        \"if-unmodified-since\",\n        \"range\",\n    ]\n\n    def __init__(self, credential: AzureNamedKeyCredential):\n        super(BatchSharedKeyAuthPolicy, self).__init__()\n        self._account_name = credential.named_key.name\n        self._key = credential.named_key.key\n\n    def on_request(self, request: PipelineRequest):\n        if not request.http_request.headers.get(\"ocp-date\"):\n            now = datetime.utcnow()\n            now = now.replace(tzinfo=TZ_UTC)\n            request.http_request.headers[\"ocp-date\"] = Serializer.serialize_rfc(now)\n        url = urlparse(request.http_request.url)\n        uri_path = url.path\n\n        # method to sign\n        string_to_sign = request.http_request.method + \"\\n\"\n\n        # get headers to sign\n        request_header_dict = {key.lower(): val for key, val in request.http_request.headers.items() if val}\n\n        if request.http_request.method not in [\"GET\", \"HEAD\"]:\n            if \"content-length\" not in request_header_dict:\n                request_header_dict[\"content-length\"] = \"0\"\n\n        request_headers = [str(request_header_dict.get(x, \"\")) for x in self.headers_to_sign]\n\n        string_to_sign += \"\\n\".join(request_headers) + \"\\n\"\n\n        # get ocp- header to sign\n        ocp_headers = []\n        for name, value in request.http_request.headers.items():\n            if \"ocp-\" in name and value:\n                ocp_headers.append((name.lower(), value))\n        for name, value in sorted(ocp_headers):\n            string_to_sign += \"{}:{}\\n\".format(name, value)\n        # get account_name and uri path to sign\n        string_to_sign += \"/{}{}\".format(self._account_name, uri_path)\n\n        # get query string to sign if it is not table service\n        query_to_sign = parse_qs(url.query)\n\n        for name in sorted(query_to_sign.keys()):\n            value = query_to_sign[name][0]\n            if value:\n                string_to_sign += \"\\n{}:{}\".format(name, value)\n        # sign the request\n        auth_string = \"SharedKey {}:{}\".format(self._account_name, self._sign_string(string_to_sign))\n\n        request.http_request.headers[\"Authorization\"] = auth_string\n\n        return super().on_request(request)\n\n    def _sign_string(self, string_to_sign):\n\n        _key = self._key.encode(\"utf-8\")\n        string_to_sign = string_to_sign.encode(\"utf-8\")\n\n        try:\n            key = base64.b64decode(_key)\n        except TypeError as exc:\n            raise ValueError(\"Invalid key value: {}\".format(self._key)) from exc\n        signed_hmac_sha256 = hmac.HMAC(key, string_to_sign, hashlib.sha256)\n        digest = signed_hmac_sha256.digest()\n\n        return base64.b64encode(digest).decode(\"utf-8\")\n\n\nclass BatchErrorFormat(ODataV4Format):\n    def __init__(self, odata_error):\n        try:\n            if odata_error:\n                super().__init__(odata_error)\n            self.message = odata_error[\"message\"][\"value\"]\n            if \"values\" in odata_error:\n                for item in odata_error[\"values\"]:\n                    self.details.append(ODataV4Format({\"code\": item[\"key\"], \"message\": item[\"value\"]}))\n        except KeyError:\n            super().__init__(odata_error)\n\n\nclass BatchExceptionPolicy(SansIOHTTPPolicy):\n\n    def on_response(self, request: PipelineRequest, response: PipelineResponse):\n        req = request.http_request\n        res = response.http_response\n\n        if not (res.status_code >= 200 and res.status_code < 300):\n            raise_error = HttpResponseError\n            error = _failsafe_deserialize(_models.BatchError, res)\n\n            # for 412 status code error handling\n            if_match = req.headers.get(\"If-Match\")\n            if_none_match = req.headers.get(\"If-None-Match\")\n\n            if if_match == \"*\":\n                raise_error = ResourceNotFoundError\n            elif if_match is not None:\n                raise_error = ResourceModifiedError\n            elif if_none_match == \"*\":\n                raise_error = ResourceNotFoundError\n            elif res.status_code == 401:\n                raise_error = ClientAuthenticationError\n            elif res.status_code == 404:\n                raise_error = ResourceNotFoundError\n            elif res.status_code == 409:\n                raise_error = ResourceExistsError\n            elif res.status_code == 304:\n                raise_error = ResourceModifiedError\n\n            raise raise_error(response=res, model=error, error_format=BatchErrorFormat)\n\n\nclass BatchClient(GenerateBatchClient):\n    \"\"\"BatchClient.\n\n    :param endpoint: The Azure Batch account endpoint.\n    :type endpoint: str\n    :param credential: The token or Shared Key credential used to authenticate requests.\n    :type credential: ~azure.core.credentials.TokenCredential or\n     ~azure.core.credentials.AzureNamedKeyCredential\n\n    :keyword api_version: The service API version. Defaults to ``2026-10-01``.\n     Overriding it may result in unsupported behavior.\n    :paramtype api_version: str\n    \"\"\"\n\n    def __init__(\n        self,\n        endpoint: str,\n        credential: Union[AzureNamedKeyCredential, TokenCredential],\n        *,\n        api_version: Optional[str] = \"2026-10-01\",\n        **kwargs\n    ) -> None:\n        per_call_policies = kwargs.pop(\"per_call_policies\", [])\n        per_call_policies.append(BatchExceptionPolicy())\n        super().__init__(\n            endpoint=endpoint,\n            api_version=api_version,\n            credential=credential,  # type: ignore\n            authentication_policy=kwargs.pop(\"authentication_policy\", self._format_shared_key_credential(credential)),\n            per_call_policies=per_call_policies,\n            **kwargs\n        )\n\n    def _format_shared_key_credential(self, credential):\n        if isinstance(credential, AzureNamedKeyCredential):\n            return BatchSharedKeyAuthPolicy(credential)\n        return None\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n",
+      "contentHash": "51e9f52d75953a4e700b5c8868d50c255bb8fbe2207083def1a6cc9d5c214a65",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/batch/azure-batch/azure/batch/_patch.py",
+      "startLine": 1,
+      "endLine": 216,
+      "kind": "handwritten-marker",
+      "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/aio/_operations/_patch.py",
+      "text": "# pylint: disable=too-many-lines, C4763\n# ------------------------------------\n# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n# ------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\nimport asyncio\nimport datetime\nimport collections\nimport logging\nfrom typing import Any, cast, Callable, Deque, Dict, AsyncIterator, List, Iterable, Optional, TypeVar, Union\n\nfrom azure.batch import models as _models\nfrom azure.core import MatchConditions\nfrom azure.core.exceptions import (\n    HttpResponseError,\n)\nfrom azure.core.polling import AsyncLROPoller\nfrom azure.core.rest import HttpResponse, HttpRequest\nfrom azure.core.tracing.decorator import distributed_trace\nfrom azure.core.pipeline import PipelineResponse\n\nfrom ._polling_async import (\n    DeallocateNodePollingMethodAsync,\n    DeleteJobPollingMethodAsync,\n    DeleteJobSchedulePollingMethodAsync,\n    DeletePoolPollingMethodAsync,\n    DisableJobPollingMethodAsync,\n    EnableJobPollingMethodAsync,\n    RebootNodePollingMethodAsync,\n    ReimageNodePollingMethodAsync,\n    RemoveNodePollingMethodAsync,\n    ResizePoolPollingMethodAsync,\n    StartNodePollingMethodAsync,\n    StopPoolResizePollingMethodAsync,\n    TerminateJobPollingMethodAsync,\n    TerminateJobSchedulePollingMethodAsync,\n)\nfrom ._operations import (\n    _BatchClientOperationsMixin as BatchClientOperationsMixinGenerated,\n)\n\n\nT = TypeVar(\"T\")\nClsType = Optional[Callable[[PipelineResponse[HttpRequest, HttpResponse], T, Dict[str, Any]], Any]]\n\nMAX_TASKS_PER_REQUEST = 100\n_LOGGER = logging.getLogger(__name__)\n\n__all__: List[str] = [\n    \"_BatchClientOperationsMixin\",\n]  # Add all objects you want publicly available to users at this package level\n\n\ndef _to_timedelta(value: Optional[Union[int, datetime.timedelta]]) -> Optional[datetime.timedelta]:\n    \"\"\"Convert integer seconds to a timedelta, passing through None and timedelta values.\n\n    :param value: The timeout in seconds, or an existing timedelta.\n    :type value: int or ~datetime.timedelta or None\n    :return: The timeout as a timedelta, or None.\n    :rtype: ~datetime.timedelta or None\n    \"\"\"\n    if value is None or isinstance(value, datetime.timedelta):\n        return value\n    return datetime.timedelta(seconds=value)\n\n\nclass _BatchClientOperationsMixin(BatchClientOperationsMixinGenerated):\n    \"\"\"Customize generated code\"\"\"\n\n    @distributed_trace\n    async def begin_delete_job(\n        self,\n        job_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        force: Optional[bool] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:\n        \"\"\"Deletes a Job with Long Running Operation support.\n\n        Deleting a Job also deletes all Tasks that are part of that Job, and all Job\n        statistics. This also overrides the retention period for Task data; that is, if\n        the Job contains Tasks which are still retained on Compute Nodes, the Batch\n        services deletes those Tasks' working directories and all their contents.  When\n        a Delete Job request is received, the Batch service sets the Job to the\n        deleting state. All update operations on a Job that is in deleting state will\n        fail with status code 409 (Conflict), with additional information indicating\n        that the Job is being deleted.\n\n        :param job_id: The ID of the Job to delete. Required.\n        :type job_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the inital request to\n         delete the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead. Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword force: If true, the server will delete the Job even if the corresponding nodes have\n         not fully processed the deletion. The default value is false. Default value is None.\n        :paramtype force: bool\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: An LROPoller that can be used to wait for the job deletion to complete\n        :rtype: ~azure.core.polling.LROPoller[None]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        # cast otherwise mypy complains about incompatible return type\n        pipeline_response = cast(\n            PipelineResponse,\n            await self._delete_job_internal(\n                job_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                force=force,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeleteJobPollingMethodAsync(\n            self, pipeline_response, None, job_id, polling_interval=polling_interval\n        )\n        return AsyncLROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    async def begin_disable_job(\n        self,\n        job_id: str,\n        disable_options: _models.BatchJobDisableOptions,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:\n        \"\"\"Disables a Job with Long Running Operation support.\n\n        The Batch Service immediately moves the Job to the disabling state. Batch then\n        uses the disableTasks parameter to determine what to do with the currently\n        running Tasks of the Job. The Job remains in the disabling state until the\n        disable operation is completed and all Tasks have been dealt with according to\n        the disableTasks option; the Job then moves to the disabled state. No new Tasks\n        are started under the Job until it moves back to active state. If you try to\n        disable a Job that is in any state other than active, disabling, or disabled,\n        the request fails with status code 409.\n\n        :param job_id: The ID of the Job to disable. Required.\n        :type job_id: str\n        :param disable_options: The options to use for disabling the Job. Required.\n        :type disable_options: ~azure.batch.models.BatchJobDisableOptions\n        :keyword service_timeout: The maximum time that the server can spend processing the inital request to\n         disable the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            await self._disable_job_internal(\n                job_id,\n                disable_options=disable_options,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DisableJobPollingMethodAsync(\n            self, pipeline_response, None, job_id, polling_interval=polling_interval\n        )\n        return AsyncLROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    async def begin_enable_job(\n        self,\n        job_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:\n        \"\"\"Enables a Job with Long Running Operation support.\n        When you call this API, the Batch service sets a disabled Job to the enabling\n        state. After the this operation is completed, the Job moves to the active\n        state, and scheduling of new Tasks under the Job resumes. The Batch service\n        does not allow a Task to remain in the active state for more than 180 days.\n        Therefore, if you enable a Job containing active Tasks which were added more\n        than 180 days ago, those Tasks will not run.\n\n        :param job_id: The ID of the Job to enable. Required.\n        :type job_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the intal request to\n         enable the Job, in seconds. The default is 30 seconds. If the value is larger than 30, the\n         default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            await self._enable_job_internal(\n                job_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = EnableJobPollingMethodAsync(\n            self, pipeline_response, None, job_id, polling_interval=polling_interval\n        )\n        return AsyncLROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    async def begin_delete_job_schedule(\n        self,\n        job_schedule_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:\n        \"\"\"Deletes a Job Schedule with Long Running Operation support.\n\n        When you delete a Job Schedule, this also deletes all Jobs and Tasks under\n        that schedule. When Tasks are deleted, all the files in their working\n        directories on the Compute Nodes are also deleted (the retention period is\n        ignored). The Job Schedule statistics are no longer accessible once the Job\n        Schedule is deleted, though they are still counted towards Account lifetime\n        statistics.\n\n        :param job_schedule_id: The ID of the Job Schedule to delete. Required.\n        :type job_schedule_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the initial request to\n         delete the Job Schedule, in seconds. The default is 30 seconds. If the value is larger than 30,\n         the default will be used instead. Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: An LROPoller that can be used to wait for the job schedule deletion to complete\n        :rtype: ~azure.core.polling.LROPoller[None]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            await self._delete_job_schedule_internal(\n                job_schedule_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeleteJobSchedulePollingMethodAsync(\n            self, pipeline_response, None, job_schedule_id, polling_interval=polling_interval\n        )\n        return AsyncLROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    async def begin_delete_pool(\n        self,\n        pool_id: str,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        if_modified_since: Optional[datetime.datetime] = None,\n        if_unmodified_since: Optional[datetime.datetime] = None,\n        etag: Optional[str] = None,\n        match_condition: Optional[MatchConditions] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:\n        \"\"\"Deletes a Pool from specified Account with Long Running Operation support.\n\n        When you request that a Pool be deleted, the following actions occur: the Pool\n        state is set to deleting; any ongoing resize operation on the Pool are stopped;\n        the Batch service starts resizing the Pool to zero Compute Nodes; any Tasks\n        running on existing Compute Nodes are terminated and requeued (as if a resize\n        Pool operation had been requested with the default requeue option); finally,\n        the Pool is removed from the system. Because running Tasks are requeued, the\n        user can rerun these Tasks by updating their Job to target a different Pool.\n        The Tasks can then run on the new Pool. If you want to override the requeue\n        behavior, then you should call resize Pool explicitly to shrink the Pool to\n        zero size before deleting the Pool. If you call an Update, Patch or Delete API\n        on a Pool in the deleting state, it will fail with HTTP status code 409 with\n        error code PoolBeingDeleted.\n\n        :param pool_id: The ID of the Pool to get. Required.\n        :type pool_id: str\n        :keyword service_timeout: The maximum time that the server can spend processing the initial request\n         to delete the Pool, in seconds. The default is 30 seconds. If the value is larger than 30,\n         the default will be used instead.\". Default value is None.\n        :paramtype service_timeout: int\n        :keyword ocp_date: The time the request was issued. Client libraries typically set this to the\n         current system clock time; set it explicitly if you are calling the REST API\n         directly. Default value is None.\n        :paramtype ocp_date: ~datetime.datetime\n        :keyword if_modified_since: A timestamp indicating the last modified time of the resource known\n         to the\n         client. The operation will be performed only if the resource on the service has\n         been modified since the specified time. Default value is None.\n        :paramtype if_modified_since: ~datetime.datetime\n        :keyword if_unmodified_since: A timestamp indicating the last modified time of the resource\n         known to the\n         client. The operation will be performed only if the resource on the service has\n         not been modified since the specified time. Default value is None.\n        :paramtype if_unmodified_since: ~datetime.datetime\n        :keyword etag: check if resource is changed. Set None to skip checking etag. Default value is\n         None.\n        :paramtype etag: str\n        :keyword match_condition: The match condition to use upon the etag. Default value is None.\n        :paramtype match_condition: ~azure.core.MatchConditions\n        :keyword polling_interval: The interval in seconds between polling attempts. Default value is 5.\n        :paramtype polling_interval: int\n        :return: None\n        :rtype: None\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n\n        def capture_pipeline_response(pipeline_response, _deserialized, _response_headers):\n            return pipeline_response\n\n        pipeline_response = cast(\n            PipelineResponse,\n            await self._delete_pool_internal(\n                pool_id,\n                service_timeout=_to_timedelta(service_timeout),\n                ocp_date=ocp_date,\n                if_modified_since=if_modified_since,\n                if_unmodified_since=if_unmodified_since,\n                etag=etag,\n                match_condition=match_condition,\n                cls=capture_pipeline_response,\n                **kwargs,\n            ),\n        )\n\n        polling_method = DeletePoolPollingMethodAsync(\n            self, pipeline_response, None, pool_id, polling_interval=polling_interval\n        )\n        return AsyncLROPoller(self, pipeline_response, lambda _: None, polling_method, **kwargs)\n\n    @distributed_trace\n    async def begin_deallocate_node(\n        self,\n        pool_id: str,\n        node_id: str,\n        options: Optional[_models.BatchNodeDeallocateOptions] = None,\n        *,\n        service_timeout: Optional[int] = None,\n        ocp_date: Optional[datetime.datetime] = None,\n        polling_interval: int = 5,\n        **kwargs: Any\n    ) -> AsyncLROPoller[None]:",
+      "contentHash": "5fc1c1e319613c01dae91f9b89ce4451dde95915afe200d8ca476239c57fcf4e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/batch/azure-batch/azure/batch/aio/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 490,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/batch/azure-batch/pyproject.toml",
+      "text": "[build-system]\nrequires = [\n    \"setuptools>=77.0.3\",\n    \"wheel\",\n]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-batch\"\nauthors = [\n    { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Batch Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 5 - Production/Stable\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\n    \"azure\",\n    \"azure sdk\",\n]\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.37.0\",\n    \"typing-extensions>=4.6.0\",\n]\ndynamic = [\n    \"version\",\n    \"readme\",\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python\"\n\n[tool.setuptools.dynamic.version]\nattr = \"azure.batch._version.VERSION\"\n\n[tool.setuptools.dynamic.readme]\nfile = [\n    \"README.md\",\n    \"CHANGELOG.md\",\n]\ncontent-type = \"text/markdown\"\n\n[tool.setuptools.packages.find]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\n    \"py.typed\",\n]\n\n[tool.azure-sdk-build]\npylint = true\npyright = true\nmypy = true\nverifytypes = true\nci_enabled = true\nsphinx = true\nwhl_no_aio = false\n\n[tool.azure-sdk-conda]\nin_bundle = false\n\n[packaging]\npackage_name = \"azure-batch\"\npackage_nspkg = \"azure-nspkg\"\npackage_pprint_name = \"Batch\"\npackage_doc_id = \"batch\"\nis_stable = true\nis_arm = false\nauto_update = false\n",
+      "contentHash": "66a095349985023b15a82053603f263542b4d72127d7cd7bac6c57ecb1828dc0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/batch/azure-batch/pyproject.toml"
+    },
+    {
+      "path": "sdk/batch/azure-batch/tsp-location.yaml",
+      "text": "directory: specification/batch/data-plane/Batch\ncommit: 0b01059c3d95a84bc84ff16a4bb0fd10f66f3abd\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "b6c882c8a43f16a5d28161f1f7156fa234344e0c381d71d134b21cc2e3d291c3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/batch/azure-batch/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "ac2e5a8e12a897b98432cfdafc60c0b1389f733f481570b4cf589752f194d2c7",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "3da23e58c9e37579f7f593b2fdfaf1c4f20a72ca86fd821027c422bb0ef78083",
+        "category": "LRO / polling",
+        "subtype": "Job deletion poller",
+        "explanation": "begin_delete_job captures the internal delete operation's PipelineResponse and returns a None-result LROPoller using DeleteJobPollingMethod, the job ID, and a caller-selectable interval defaulting to five seconds.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "An exported mixin subclass in the marked operations patch explicitly adds the begin method and selects its polling strategy.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_job"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 52,
+            "endLine": 87
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 132,
+            "endLine": 158
+          }
+        ]
+      },
+      {
+        "key": "fc21c92376c6e60bbe44f758c9f156c30b00a2c7855483a27757a3422ef10b96",
+        "category": "LRO / polling",
+        "subtype": "Job disabling poller",
+        "explanation": "begin_disable_job submits the disable options through the internal operation, captures its PipelineResponse, and returns a None-result LROPoller using DisableJobPollingMethod with a default five-second interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported subclass in _operations/_patch.py implements the LRO wrapper rather than merely exposing a generated poller.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_disable_job"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 160,
+            "endLine": 174
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 220,
+            "endLine": 242
+          }
+        ]
+      },
+      {
+        "key": "eb3be364976db3ebe58c35a2e7c69dbe8b38a9290619b3abd06a91151aeef6fb",
+        "category": "LRO / polling",
+        "subtype": "Job enabling poller",
+        "explanation": "begin_enable_job captures the internal enable operation's PipelineResponse and returns a None-result LROPoller using EnableJobPollingMethod, the job ID, and the requested polling interval, defaulting to five seconds.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch's exported mixin subclass explicitly implements this begin operation and strategy selection.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_enable_job"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 244,
+            "endLine": 257
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 298,
+            "endLine": 319
+          }
+        ]
+      },
+      {
+        "key": "4539ea409fed9bf33f86b6a24ca2433f60271459d241dcbea68808f506d40ec2",
+        "category": "LRO / polling",
+        "subtype": "Job schedule deletion poller",
+        "explanation": "begin_delete_job_schedule captures the internal deletion response and returns a None-result LROPoller configured with DeleteJobSchedulePollingMethod, the schedule ID, and a default five-second polling interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "A concrete method in the exported marked patch subclass adds the LRO contract around the internal operation.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_job_schedule"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 321,
+            "endLine": 334
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 374,
+            "endLine": 395
+          }
+        ]
+      },
+      {
+        "key": "e32bd36977bff0c4dd108a23986f99b5f175f1e5ea1e2be42b162fcdc4bc27c7",
+        "category": "LRO / polling",
+        "subtype": "Pool deletion poller",
+        "explanation": "begin_delete_pool captures the internal pool deletion response and returns a None-result LROPoller using DeletePoolPollingMethod with the pool ID and a configurable interval defaulting to five seconds.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported marked patch subclass implements the wrapper and explicitly chooses the operation-specific polling method.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_pool"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 397,
+            "endLine": 410
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 458,
+            "endLine": 479
+          }
+        ]
+      },
+      {
+        "key": "423364ad143154f34444fe822acc9434339fa72e51554c1cc1b6c06bca68e523",
+        "category": "LRO / polling",
+        "subtype": "Async job deletion poller",
+        "explanation": "The async begin_delete_job awaits the internal delete operation with a PipelineResponse capture callback and returns a None-result AsyncLROPoller using DeleteJobPollingMethodAsync and a default five-second interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported mixin subclass in the marked aio operations patch explicitly adds this asynchronous LRO wrapper.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_job"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 53,
+            "endLine": 88
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 133,
+            "endLine": 156
+          }
+        ]
+      },
+      {
+        "key": "d01f51d6d9f4ef4514ad2800e4dc2be1d490704582b7e9f3794f285a52c76eb3",
+        "category": "LRO / polling",
+        "subtype": "Async job disabling poller",
+        "explanation": "The async begin_disable_job awaits the internal disable operation, captures its PipelineResponse, and returns a None-result AsyncLROPoller configured with DisableJobPollingMethodAsync, the job ID, and the requested interval, defaulting to five seconds.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked aio patch's exported subclass implements the method and operation-specific strategy selection.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_disable_job"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 158,
+            "endLine": 172
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 218,
+            "endLine": 240
+          }
+        ]
+      },
+      {
+        "key": "5e76a5e9f5140ff93e5eee58bcf3b370e4c969e3113763b07870d859a7756523",
+        "category": "LRO / polling",
+        "subtype": "Async job enabling poller",
+        "explanation": "The async begin_enable_job captures the awaited internal enable response and constructs a None-result AsyncLROPoller using EnableJobPollingMethodAsync with the job ID and a default five-second interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported aio patch subclass contains a substantive begin implementation rather than an empty patch or generated poller.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_enable_job"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 242,
+            "endLine": 255
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 296,
+            "endLine": 317
+          }
+        ]
+      },
+      {
+        "key": "92395b7834d41a103c10796b63a6f3292ef1f2de5081008f74f8e8c6df9cc207",
+        "category": "LRO / polling",
+        "subtype": "Async job schedule deletion poller",
+        "explanation": "The async begin_delete_job_schedule captures the awaited internal deletion response and returns a None-result AsyncLROPoller using DeleteJobSchedulePollingMethodAsync, the schedule ID, and a configurable five-second-default interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked aio operations patch explicitly implements this exported LRO wrapper around the internal operation.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_job_schedule"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 319,
+            "endLine": 332
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 372,
+            "endLine": 393
+          }
+        ]
+      },
+      {
+        "key": "fff2572d9529ac633c74ab018e4b1efcece2d05733f6903e99024e5fb8ff8559",
+        "category": "LRO / polling",
+        "subtype": "Async pool deletion poller",
+        "explanation": "The async begin_delete_pool captures the internal pool deletion PipelineResponse and returns a None-result AsyncLROPoller using DeletePoolPollingMethodAsync, the pool ID, and a default five-second interval.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported aio patch subclass defines this method and explicitly selects its polling strategy.",
+        "symbols": [
+          "_BatchClientOperationsMixin.begin_delete_pool"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 395,
+            "endLine": 408
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 456,
+            "endLine": 477
+          }
+        ]
+      },
+      {
+        "key": "0461e853b046b0fc1fbd3abab13132a2fb3dfd787bf81b5fb28d5e5c3d50a89f",
+        "category": "Serialization",
+        "subtype": "Integer seconds adapted to native duration",
+        "explanation": "The sync patch accepts integer-second service_timeout values, converts them to timedelta before internal calls, and preserves existing timedelta or None values.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "A concrete helper in the marked sync operations patch is called explicitly by the patched operation wrappers.",
+        "symbols": [
+          "_to_timedelta"
+        ],
+        "evidence": [
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 57,
+            "endLine": 67
+          },
+          {
+            "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+            "startLine": 135,
+            "endLine": 148
+          }
+        ]
+      },
+      {
+        "key": "0e7aae70d191f649969c552ba5622f64a0252e2107370390e90f34165947ee34",
+        "category": "Serialization",
+        "subtype": "Async operation integer timeout adaptation",
+        "explanation": "The async operations patch independently converts integer-second service_timeout inputs to timedelta before internal calls while passing timedelta and None through unchanged.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked aio operations patch implements and invokes its own concrete timeout adapter.",
+        "symbols": [
+          "_to_timedelta"
+        ],
+        "evidence": [
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 58,
+            "endLine": 68
+          },
+          {
+            "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+            "startLine": 137,
+            "endLine": 150
+          }
+        ]
+      },
+      {
+        "key": "a896762b6962e9eba87afa7bcb66555928a73969a2a3db46755ffc76d9da3dcf",
+        "category": "Crypto / signing",
+        "subtype": "Canonicalized SharedKey HMAC authentication",
+        "explanation": "BatchSharedKeyAuthPolicy supplies ocp-date when missing, assembles the HTTP method, designated headers, sorted ocp headers, account-qualified path, and sorted query names into a signing string, then base64-decodes the account key and computes a base64 HMAC-SHA256 signature for the SharedKey Authorization header.",
+        "pattern": "shared-key-request-signing",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "A substantive policy in the marked client patch implements canonicalization and signing itself and is selected by the patched client for named-key credentials.",
+        "symbols": [
+          "BatchSharedKeyAuthPolicy.on_request",
+          "BatchSharedKeyAuthPolicy._sign_string"
+        ],
+        "evidence": [
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 44,
+            "endLine": 123
+          }
+        ]
+      },
+      {
+        "key": "1881f53a67ae1e8f53dd5159c328a5029130e86d3ca2a80f1bee6164371fddf8",
+        "category": "Auth",
+        "subtype": "Credential-dependent authentication policy",
+        "explanation": "The exported BatchClient subclass accepts token or named-key credentials and supplies BatchSharedKeyAuthPolicy for AzureNamedKeyCredential, otherwise returning None for authentication-policy selection. An explicitly supplied authentication_policy is passed through instead.",
+        "pattern": "credential-auth-policy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The nonempty client patch export list exposes a subclass whose constructor and credential formatter implement this credential-dependent policy choice.",
+        "symbols": [
+          "BatchClient.__init__",
+          "BatchClient._format_shared_key_credential"
+        ],
+        "evidence": [
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 39,
+            "endLine": 41
+          },
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 185,
+            "endLine": 207
+          }
+        ]
+      },
+      {
+        "key": "042d6f45a5d64d0a3e120416f87c048629b2bc6d125c124f7a4023c09c560b49",
+        "category": "Retry / error handling",
+        "subtype": "Batch message and key-value error details",
+        "explanation": "BatchErrorFormat extracts the nested message.value and turns each values entry into an OData detail whose code and message come from key and value, falling back to the base formatter on missing keys.",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch adds a concrete ODataV4Format subclass and passes it into exceptions raised by its response policy.",
+        "symbols": [
+          "BatchErrorFormat.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 126,
+            "endLine": 136
+          },
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 168,
+            "endLine": 168
+          }
+        ]
+      },
+      {
+        "key": "c84350e27b2bc957d2af5608c01c55969c224f500dfc7018469a5337c49888d8",
+        "category": "Retry / error handling",
+        "subtype": "Conditional-header and HTTP status exception translation",
+        "explanation": "The patched client installs BatchExceptionPolicy for each call. For every non-2xx response the policy deserializes BatchError and chooses an SDK exception using If-Match/If-None-Match precedence, then status mappings for 401, 404, 409, and 304, attaching the Batch error formatter and model.",
+        "pattern": "status-specific-error-translation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked client patch implements and explicitly installs a response policy that overrides generic error translation.",
+        "symbols": [
+          "BatchExceptionPolicy.on_response",
+          "BatchClient.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 139,
+            "endLine": 168
+          },
+          {
+            "id": "eaec9d93446a4cee073fb78bf92588032f8fe99d26cababd68fc8b31b1741fe0",
+            "startLine": 193,
+            "endLine": 201
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "3da23e58c9e37579f7f593b2fdfaf1c4f20a72ca86fd821027c422bb0ef78083",
+        "status": "accepted",
+        "reason": "The exported sync patch subclass defines begin_delete_job, captures the internal response, and constructs DeleteJobPollingMethod and a None-result LROPoller at the cited lines; this is not merely an imported poller."
+      },
+      {
+        "key": "fc21c92376c6e60bbe44f758c9f156c30b00a2c7855483a27757a3422ef10b96",
+        "status": "accepted",
+        "reason": "The exported sync subclass defines begin_disable_job and explicitly builds its operation-specific polling method and None-result LROPoller after the internal call."
+      },
+      {
+        "key": "eb3be364976db3ebe58c35a2e7c69dbe8b38a9290619b3abd06a91151aeef6fb",
+        "status": "accepted",
+        "reason": "The marked sync patch defines begin_enable_job and constructs the stated polling strategy and LROPoller around its captured internal response."
+      },
+      {
+        "key": "4539ea409fed9bf33f86b6a24ca2433f60271459d241dcbea68808f506d40ec2",
+        "status": "accepted",
+        "reason": "The marked sync patch defines begin_delete_job_schedule and returns a None-result LROPoller with DeleteJobSchedulePollingMethod and its configurable interval."
+      },
+      {
+        "key": "e32bd36977bff0c4dd108a23986f99b5f175f1e5ea1e2be42b162fcdc4bc27c7",
+        "status": "accepted",
+        "reason": "The sync patch explicitly implements begin_delete_pool, captures its internal response, and selects DeletePoolPollingMethod for the returned LROPoller."
+      },
+      {
+        "key": "423364ad143154f34444fe822acc9434339fa72e51554c1cc1b6c06bca68e523",
+        "status": "accepted",
+        "reason": "The exported async patch subclass defines begin_delete_job and awaits the internal call before constructing DeleteJobPollingMethodAsync and an AsyncLROPoller."
+      },
+      {
+        "key": "d01f51d6d9f4ef4514ad2800e4dc2be1d490704582b7e9f3794f285a52c76eb3",
+        "status": "accepted",
+        "reason": "The marked async patch implements begin_disable_job and constructs its named async polling method and None-result AsyncLROPoller from the awaited internal response."
+      },
+      {
+        "key": "5e76a5e9f5140ff93e5eee58bcf3b370e4c969e3113763b07870d859a7756523",
+        "status": "accepted",
+        "reason": "The exported async subclass defines begin_enable_job and uses the captured internal response to create EnableJobPollingMethodAsync and an AsyncLROPoller."
+      },
+      {
+        "key": "92395b7834d41a103c10796b63a6f3292ef1f2de5081008f74f8e8c6df9cc207",
+        "status": "accepted",
+        "reason": "The async patch defines begin_delete_job_schedule and builds the stated polling method and AsyncLROPoller after awaiting the internal operation."
+      },
+      {
+        "key": "fff2572d9529ac633c74ab018e4b1efcece2d05733f6903e99024e5fb8ff8559",
+        "status": "accepted",
+        "reason": "The async patch defines begin_delete_pool, awaits the internal deletion, and returns an AsyncLROPoller with DeletePoolPollingMethodAsync."
+      },
+      {
+        "key": "0461e853b046b0fc1fbd3abab13132a2fb3dfd787bf81b5fb28d5e5c3d50a89f",
+        "status": "revised",
+        "reason": "The conversion is real, but it adapts public timeout input to the generated internal operation's duration parameter; the cited code does not perform wire serialization. Classify the operation input convenience rather than Serialization.",
+        "finding": {
+          "key": "0461e853b046b0fc1fbd3abab13132a2fb3dfd787bf81b5fb28d5e5c3d50a89f",
+          "category": "Convenience methods",
+          "subtype": "Seconds-based timeout input adaptation",
+          "explanation": "The sync patch converts an integer service_timeout into datetime.timedelta before calling the internal operation and passes through existing timedelta or None values.",
+          "pattern": "alternative-input-forms",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The substantive _to_timedelta helper in the exported sync operations patch is called by its operation wrapper before delegating to the internal operation.",
+          "symbols": [
+            "_to_timedelta"
+          ],
+          "evidence": [
+            {
+              "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+              "startLine": 57,
+              "endLine": 67
+            },
+            {
+              "id": "b5ca0c1580e1adb2913d8b44b184760b60ef498ab9669ff7c7b55465413bb88a",
+              "startLine": 135,
+              "endLine": 148
+            }
+          ]
+        }
+      },
+      {
+        "key": "0e7aae70d191f649969c552ba5622f64a0252e2107370390e90f34165947ee34",
+        "status": "revised",
+        "reason": "The async helper and call site support the conversion, but this is public operation input adaptation, not demonstrated wire serialization. The reusable shape is accepting a seconds value or existing duration.",
+        "finding": {
+          "key": "0e7aae70d191f649969c552ba5622f64a0252e2107370390e90f34165947ee34",
+          "category": "Convenience methods",
+          "subtype": "Async seconds-based timeout input adaptation",
+          "explanation": "The async patch converts integer service_timeout values to datetime.timedelta before awaiting the internal operation and leaves existing timedelta or None values unchanged.",
+          "pattern": "alternative-input-forms",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The exported async operations patch defines its own substantive _to_timedelta helper and invokes it in the patched async operation.",
+          "symbols": [
+            "_to_timedelta"
+          ],
+          "evidence": [
+            {
+              "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+              "startLine": 58,
+              "endLine": 68
+            },
+            {
+              "id": "07f5e4fa1ce962dafcd297fd5a2652bc2d87625475223ec9147f0140faaeb4e8",
+              "startLine": 137,
+              "endLine": 150
+            }
+          ]
+        }
+      },
+      {
+        "key": "a896762b6962e9eba87afa7bcb66555928a73969a2a3db46755ffc76d9da3dcf",
+        "status": "accepted",
+        "reason": "The marked client patch implements request canonicalization, key decoding, HMAC-SHA256 signing, and the SharedKey header in a concrete policy; the reusable signing pattern and category fit."
+      },
+      {
+        "key": "1881f53a67ae1e8f53dd5159c328a5029130e86d3ca2a80f1bee6164371fddf8",
+        "status": "accepted",
+        "reason": "The exported client subclass overrides construction and chooses BatchSharedKeyAuthPolicy for AzureNamedKeyCredential, otherwise returning None, while forwarding an explicit authentication_policy when present. The cited patch establishes this selection, not the behavior of uninspected generated token auth."
+      },
+      {
+        "key": "042d6f45a5d64d0a3e120416f87c048629b2bc6d125c124f7a4023c09c560b49",
+        "status": "accepted",
+        "reason": "BatchErrorFormat in the client patch reads the nested message and maps values entries into OData details, catching KeyError to call the base formatter; BatchExceptionPolicy supplies that formatter on raised errors."
+      },
+      {
+        "key": "c84350e27b2bc957d2af5608c01c55969c224f500dfc7018469a5337c49888d8",
+        "status": "accepted",
+        "reason": "The marked patch adds BatchExceptionPolicy to per-call policies and the policy selects exception classes from conditional headers before status checks, deserializing BatchError and attaching BatchErrorFormat for non-2xx responses."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Three evidence files were supplied from 26 eligible files. Sync operation evidence ends at line 497 in begin_deallocate_node documentation; async operation evidence ends at line 490 at that method's signature. No deallocation body or later operation behavior is inferred.",
+      "The ten LRO findings are the five fully visible synchronous wrapper instances and their five separate asynchronous implementations. The imported polling strategy implementations are not supplied, so their completion-state rules, HTTP polling patterns, and error behavior are not assessed.",
+      "Task batching, partial-failure handling, and other functionality are not inferred from MAX_TASKS_PER_REQUEST, imports, or omitted source. The aio client patch and model patch were not supplied.",
+      "Integer timeout adaptation is observed, but the evidence does not establish a prior public release signature or compatibility motivation. No backward-compatibility finding or historical cause is asserted.",
+      "Despite a comment referring to 412, the visible exception policy tests conditional headers for every non-2xx response before considering status-specific branches. The assessment describes that actual precedence and does not silently constrain it to 412.",
+      "Tracing decorators, generated dependencies, metadata, documentation-only service behavior, and the no-op patch_sdk skeleton are not separate findings. The supplied substantive patch subclasses and nonempty exports establish customization provenance.",
+      "Only three supplied patch excerpts are reviewable: sync operations lines 1-497, client patch lines 1-216, and async operations lines 1-490; the rest of the two operations patches and the listed aio/client and models patches were not supplied.",
+      "Coverage is partial (3 captured files from 26 eligible files, 61 discovered). Findings and empty omissions describe supplied evidence only, not the whole library.",
+      "The imported sync and async polling-method implementations and generated client/operation definitions were not supplied. Their internals, generated API differences, and whether a particular generator already supports these behaviors cannot be independently checked from this request.",
+      "The excerpts end during begin_deallocate_node signatures, so those incomplete methods do not support additional findings."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 1634,
+      "provenance": "Python patch",
+      "contentHash": "223a7767a906f74129e9f0ab4ca75510c3cfc69cb352f486dae3accbfe0fcf42"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/_patch.py",
+      "startLine": 1,
+      "endLine": 216,
+      "provenance": "Python patch",
+      "contentHash": "51e9f52d75953a4e700b5c8868d50c255bb8fbe2207083def1a6cc9d5c214a65"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/aio/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 1613,
+      "provenance": "Python patch",
+      "contentHash": "0a38083214ac797169e49cf54c38e3545097cf55533cfdd95ad0b7a43aebe759"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/aio/_patch.py",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "Python patch",
+      "contentHash": "48725f1937916b7d468611812173586b45e025687fa56d0aa585380880191dc7"
+    },
+    {
+      "path": "sdk/batch/azure-batch/azure/batch/models/_patch.py",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "Python patch",
+      "contentHash": "881cf1813dea95f30574bcd3a550f2f87b32324e15669ac6460b5e97f5d49865"
+    }
+  ]
+}
