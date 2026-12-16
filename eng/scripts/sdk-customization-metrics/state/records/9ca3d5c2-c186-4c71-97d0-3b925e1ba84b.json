@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "9ca3d5c2-c186-4c71-97d0-3b925e1ba84b",
+  "observedAt": "2026-12-16T23:31:05.975Z",
+  "identity": "dotnet:azure.resourcemanager.healthbot:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.HealthBot",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/healthbot/Azure.ResourceManager.HealthBot"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "dfa22eb51c0b52bf8f0f984cf4861df6a5be07a8"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 82,
+    "eligibleFiles": 66,
+    "capturedFiles": 5,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing Azure.Core;\nusing Azure.ResourceManager.HealthBot.Models;\n\nnamespace Azure.ResourceManager.HealthBot\n{\n    // Customization rationale:\n    // The previous SDK declared a constructor `HealthBotData(AzureLocation location, HealthBotSku sku)`\n    // with `sku` as a required (non-nullable) parameter. The TypeSpec-generated constructor only\n    // accepts `location` because `sku` is modeled as optional in the spec. Removing the original\n    // 2-arg constructor is a breaking change for callers, so we re-add it here as a partial-class\n    // customization with the same null-check semantics as before.\n    public partial class HealthBotData\n    {\n        /// <summary> Initializes a new instance of <see cref=\"HealthBotData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        /// <param name=\"sku\"> SKU of the Azure Health Bot. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"sku\"/> is null. </exception>\n        public HealthBotData(AzureLocation location, HealthBotSku sku) : base(location)\n        {\n            Argument.AssertNotNull(sku, nameof(sku));\n\n            Sku = sku;\n        }\n    }\n}\n",
+      "contentHash": "fa64c53c85e4ba9bcf5535d2ae27aa278dd4c653e7f31d3c062f4daab147bd15",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "kind": "handwritten-marker",
+      "id": "02dce280913a6890ea5afed063eda43fda5efa9ff8e84b9129f8fe10979b9bf5"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.SkuName.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.ResourceManager.HealthBot.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.HealthBot\n{\n    public partial class HealthBotData\n    {\n        // Customization rationale:\n        // The previous SDK exposed a top-level `SkuName` convenience property on HealthBotData that\n        // delegated to Sku.Name. There is no flatten in the TypeSpec spec that would synthesize this\n        // accessor, and adding such a flatten would conflict with the existing `Sku` property. To\n        // preserve the public API surface we re-introduce `SkuName` here as a customization that\n        // forwards reads/writes to the underlying `Sku` instance. `[CodeGenMember(\"SkuName\")]`\n        // suppresses any duplicate auto-generated stub from the model factory.\n        /// <summary> The name of the Azure Health Bot SKU. </summary>\n        [CodeGenMember(\"SkuName\")]\n        public HealthBotSkuName? SkuName\n        {\n            get => Sku?.Name;\n            set\n            {\n                if (value.HasValue)\n                {\n                    Sku = new HealthBotSku(value.Value);\n                }\n                else\n                {\n                    Sku = null;\n                }\n            }\n        }\n    }\n}\n",
+      "contentHash": "b0f5e99df9d2a071efb4adc3729d24d37cac0afacf4c4f15529909bea96edd54",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.SkuName.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "handwritten-marker",
+      "id": "8fd7fc91b695ec42dfd407c3a3cc5e2123c55319fa853f0b819ec79c04b57b1e"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager.HealthBot.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.HealthBot\n{\n    /// <summary>\n    /// A Class representing a HealthBot along with the instance operations that can be performed on it.\n    /// If you have a <see cref=\"ResourceIdentifier\"/> you can construct a <see cref=\"HealthBotResource\"/>\n    /// from an instance of <see cref=\"ArmClient\"/> using the GetHealthBotResource method.\n    /// Otherwise you can get one from its parent resource <see cref=\"ResourceGroupResource\"/> using the GetHealthBot method.\n    /// </summary>\n    public partial class HealthBotResource : ArmResource\n    {\n        // Customization rationale:\n        // The previous SDK exposed synchronous and asynchronous `Update(HealthBotPatch, ...)` overloads\n        // that did not accept a `WaitUntil` parameter (the patch endpoint is non-LRO in this RP and\n        // the legacy SDK returned a direct Response<HealthBotResource>). The TypeSpec emitter now\n        // generates only the `Update(WaitUntil, HealthBotPatch, ...)` overloads. Dropping the legacy\n        // overloads would be a breaking change for callers, so we re-add them here as forwarders that\n        // pass `WaitUntil.Completed` and unwrap the operation result. They are hidden from IntelliSense\n        // via `[EditorBrowsable(Never)]` to steer new code toward the LRO-shaped API.\n        /// <summary>\n        /// Patch a HealthBot.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthBot/healthBots/{botName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>Bots_Update</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2021-08-24</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"HealthBotResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"patch\"> The parameters to provide for the required Azure Health Bot. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"patch\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<HealthBotResource>> UpdateAsync(HealthBotPatch patch, CancellationToken cancellationToken = default)\n        {\n            var response = await UpdateAsync(WaitUntil.Completed, patch, cancellationToken).ConfigureAwait(false);\n            return Response.FromValue(response.Value, response.GetRawResponse());\n        }\n\n        /// <summary>\n        /// Patch a HealthBot.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthBot/healthBots/{botName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>Bots_Update</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2021-08-24</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"HealthBotResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"patch\"> The parameters to provide for the required Azure Health Bot. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"patch\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<HealthBotResource> Update(HealthBotPatch patch, CancellationToken cancellationToken = default)\n        {\n            var response = Update(WaitUntil.Completed, patch, cancellationToken);\n            return Response.FromValue(response.Value, response.GetRawResponse());\n        }\n    }\n}\n",
+      "contentHash": "c3118ae74422ea0753a61f63e8efa6fc6f916ca202db8f907e721a2811424cb9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotResource.cs",
+      "startLine": 1,
+      "endLine": 94,
+      "kind": "handwritten-marker",
+      "id": "e57acab05d5ea37ae98d8bfafbc767f819b99ff104c6de28efecb9a0841e1526"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSku.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.HealthBot.Models\n{\n    public partial class HealthBotSku\n    { }\n}\n",
+      "contentHash": "390c79521b37c79a726fe7c7df038a1b5c1227785ff0dc9ce90a0b2e484e287c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSku.cs",
+      "startLine": 1,
+      "endLine": 10,
+      "kind": "handwritten-marker",
+      "id": "690516e5065bee725b35fea80e80a2314b5699db067b501a2b260b85bd086e5a"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSkuName.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.HealthBot.Models\n{\n    /// <summary> The name of the Azure Health Bot SKU. </summary>\n    public enum HealthBotSkuName\n    {\n        /// <summary> F0. </summary>\n        F0,\n        /// <summary> S1. </summary>\n        S1,\n        /// <summary> C0. </summary>\n        C0,\n        /// <summary> PES. </summary>\n        PES,\n        /// <summary> C1. </summary>\n        C1\n    }\n}\n",
+      "contentHash": "79d7a7352adf2f411347a9f928201d5c0cf1ee31e2466d68769f8c6100d7d683",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSkuName.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "kind": "handwritten-marker",
+      "id": "ded36e999b7e4992cf063fb834b6fa12a7b804889b1fcd166a6eac704c0fb98a"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/README.md",
+      "text": "# Microsoft Azure Health Bot management client library for .NET\n\nMicrosoft Azure Health Bot Service is a cloud platform that empowers developers in Healthcare organizations to build and deploy their compliant, AI-powered virtual health assistants and health bots, that help them improve processes and reduce costs. It allows you to offer your users intelligent and personalized access to health-related information and interactions through a natural conversation experience.\n\nThis library supports managing Microsoft Azure Health Bot resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Health Bot management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.HealthBot\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "fcbccaa17c0945fbec6dd06558a1011e0c9334c76bc20f981889d4606760708a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/README.md"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Azure.ResourceManager.HealthBot.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.4.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.3.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.HealthBot</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.HealthBot.</Description>\n    <PackageTags>azure;management;arm;resource manager;healthbot</PackageTags>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "f44b09207fc2ef518d83f0c940f8ed0d98481c4562ab33427886d5471f4cb6ef",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/src/Azure.ResourceManager.HealthBot.csproj"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/tsp-location.yaml",
+      "text": "directory: specification/healthbot/HealthBot.Management\ncommit: 7eedf0843327d688a23ed89a7c2921cbfc129dfe\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "a90730ee812cd0ea4a93a7903d9bb428bd1236b5f67a391ed5e915c5f996ee1c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/healthbot/Azure.ResourceManager.HealthBot/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "496bf4e242d70ba39ecb53cba9e15df6e14ddd4af0d871f154f001b228b58638",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b9035ecf2c14afe0a55e19a8aaf622bfdd473f25a870f3f4f2c8707bd1164b5b",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "HealthBotData exposes the two-argument location/SKU constructor, rejects a null SKU, initializes the base with location and assigns Sku. The supplied rationale identifies this implemented overload as preserving the previous SDK constructor.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The constructor body is in src/Custom outside Generated; the finding is supported by its implemented null check and assignment, not just its compatibility comment.",
+        "symbols": [
+          "HealthBotData.HealthBotData(AzureLocation, HealthBotSku)"
+        ],
+        "evidence": [
+          {
+            "id": "02dce280913a6890ea5afed063eda43fda5efa9ff8e84b9129f8fe10979b9bf5",
+            "startLine": 13,
+            "endLine": 17
+          },
+          {
+            "id": "02dce280913a6890ea5afed063eda43fda5efa9ff8e84b9129f8fe10979b9bf5",
+            "startLine": 24,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "12c55c54f7e4092c52ed09df89fbb416e8f136615a66cf06016c0ef822fcf1a1",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "SkuName returns Sku?.Name; assigning a value replaces Sku with a new HealthBotSku, while assigning null clears Sku. CodeGenMember binds the property name. The supplied rationale identifies this concrete forwarding API as retaining the earlier release's top-level property.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The attributed property and its getter/setter implementation are in src/Custom outside Generated.",
+        "symbols": [
+          "HealthBotData.SkuName"
+        ],
+        "evidence": [
+          {
+            "id": "8fd7fc91b695ec42dfd407c3a3cc5e2123c55319fa853f0b819ec79c04b57b1e",
+            "startLine": 14,
+            "endLine": 19
+          },
+          {
+            "id": "8fd7fc91b695ec42dfd407c3a3cc5e2123c55319fa853f0b819ec79c04b57b1e",
+            "startLine": 21,
+            "endLine": 36
+          }
+        ]
+      },
+      {
+        "key": "a53e1c7c588eedf22b0f2a76fa3cf0d63a54f6e0e8da8656b59cbf1416191a77",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "The synchronous and asynchronous Update overloads omit WaitUntil, forward with WaitUntil.Completed and return Response<HealthBotResource> from the operation value and raw response. Both are hidden from IntelliSense. The supplied rationale identifies these implemented signatures as the previous SDK API.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Both forwarding bodies and EditorBrowsable attributes occur in src/Custom outside Generated; this is a compatibility API adapter, not evidence of an independently implemented poller.",
+        "symbols": [
+          "HealthBotResource.Update(HealthBotPatch, CancellationToken)",
+          "HealthBotResource.UpdateAsync(HealthBotPatch, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "e57acab05d5ea37ae98d8bfafbc767f819b99ff104c6de28efecb9a0841e1526",
+            "startLine": 25,
+            "endLine": 31
+          },
+          {
+            "id": "e57acab05d5ea37ae98d8bfafbc767f819b99ff104c6de28efecb9a0841e1526",
+            "startLine": 56,
+            "endLine": 61
+          },
+          {
+            "id": "e57acab05d5ea37ae98d8bfafbc767f819b99ff104c6de28efecb9a0841e1526",
+            "startLine": 87,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "dec37468d4e765bcb26e196824e3a0e2324030c13837b5b98a3a8ca38ea054ee",
+        "category": "Model overrides",
+        "subtype": "Closed SKU-name enum",
+        "explanation": "HealthBotSkuName is a public closed enum declaring F0, S1, C0, PES and C1.",
+        "pattern": "closed-enum-api",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete enum declaration lives in src/Custom/Models outside Generated, which the supplied .NET folder rule classifies as handwritten.",
+        "symbols": [
+          "HealthBotSkuName"
+        ],
+        "evidence": [
+          {
+            "id": "ded36e999b7e4992cf063fb834b6fa12a7b804889b1fcd166a6eac704c0fb98a",
+            "startLine": 11,
+            "endLine": 23
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b9035ecf2c14afe0a55e19a8aaf622bfdd473f25a870f3f4f2c8707bd1164b5b",
+        "status": "accepted",
+        "reason": "The constructor is implemented outside Generated in src/Custom/HealthBotData.cs:24-29, requires a non-null SKU and assigns it after initializing the base with location. The compatibility rationale at lines 13-17 explicitly identifies the old two-argument signature; the finding attributes that history to the supplied rationale rather than presenting it as independently verified. Backcompat uses the backward-compatibility-shim pattern and generatorAddressable no."
+      },
+      {
+        "key": "12c55c54f7e4092c52ed09df89fbb416e8f136615a66cf06016c0ef822fcf1a1",
+        "status": "accepted",
+        "reason": "The src/Custom property at HealthBotData.SkuName.cs:21-36 is implemented by hand: its getter projects Sku?.Name and its setter constructs or clears Sku; the CodeGenMember annotation is visible on line 21. Lines 14-19 identify the earlier top-level property as the stated compatibility rationale, not independently established release history. Its normalized Backcompat pattern and non-addressable judgment reflect retention of an earlier public member."
+      },
+      {
+        "key": "a53e1c7c588eedf22b0f2a76fa3cf0d63a54f6e0e8da8656b59cbf1416191a77",
+        "status": "accepted",
+        "reason": "The two src/Custom overloads at HealthBotResource.cs:56-61 and 87-92 omit WaitUntil, delegate with WaitUntil.Completed and turn the operation value and raw response into Response<HealthBotResource>; both carry EditorBrowsable(Never). Lines 25-31 state the compatibility rationale. These are an old-signature adapter, not an independently implemented poller; one behavior spans its sync and async forms. The normalized Backcompat pattern and generatorAddressable no are consistent with that rationale."
+      },
+      {
+        "key": "dec37468d4e765bcb26e196824e3a0e2324030c13837b5b98a3a8ca38ea054ee",
+        "status": "accepted",
+        "reason": "The complete public HealthBotSkuName enum and its five declared members are at src/Custom/Models/HealthBotSkuName.cs:11-23, outside Generated under the supplied .NET provenance rule. This is a separate, implemented closed model type, not the empty HealthBotSku partial class. The existing closed-enum-api pattern describes its shape; generating a closed enum is plausible, although no current generator capability is established."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: five of 66 eligible files were captured from 82 discovered files. No package-wide absence conclusion is supported.",
+      "HealthBotSku's captured partial declaration is empty scaffolding and is not counted.",
+      "Earlier release source and generated counterparts were not supplied. Compatibility intent is stated in the supplied rationales and the current adapter implementations are visible; historical equivalence and claims about the specification or generated signatures are not independently verified.",
+      "The closed enum's implementation is visible, but its own declaration does not establish an earlier-release compatibility purpose; it is assessed as a closed enum rather than inferred to be an additional compatibility shim.",
+      "Only five of 66 eligible files were captured in a partial extraction; this assessment covers the supplied evidence, not the entire library.",
+      "Generated implementations and the earlier release's API are not supplied, so historical compatibility and claims about the generated replacement are supported only by the attributed source comments, not independently confirmed. The concrete handwritten behavior and its location are directly visible.",
+      "The supplied HealthBotSku.cs contains only an empty partial declaration at lines 7-8, which does not establish a separate customization."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.SkuName.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b0f5e99df9d2a071efb4adc3729d24d37cac0afacf4c4f15529909bea96edd54"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotData.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa64c53c85e4ba9bcf5535d2ae27aa278dd4c653e7f31d3c062f4daab147bd15"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/HealthBotResource.cs",
+      "startLine": 1,
+      "endLine": 94,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c3118ae74422ea0753a61f63e8efa6fc6f916ca202db8f907e721a2811424cb9"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSku.cs",
+      "startLine": 1,
+      "endLine": 10,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "390c79521b37c79a726fe7c7df038a1b5c1227785ff0dc9ce90a0b2e484e287c"
+    },
+    {
+      "path": "sdk/healthbot/Azure.ResourceManager.HealthBot/src/Custom/Models/HealthBotSkuName.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "79d7a7352adf2f411347a9f928201d5c0cf1ee31e2466d68769f8c6100d7d683"
+    }
+  ]
+}

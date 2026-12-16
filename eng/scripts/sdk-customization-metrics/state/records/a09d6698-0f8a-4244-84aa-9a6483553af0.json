@@ -1,0 +1,1904 @@
+{
+  "schemaVersion": 1,
+  "id": "a09d6698-0f8a-4244-84aa-9a6483553af0",
+  "observedAt": "2026-12-16T23:31:05.945Z",
+  "identity": "dotnet:azure.ai.projects.agents:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.AI.Projects.Agents",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/ai/Azure.AI.Projects.Agents"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "2f27dc0eaa5a5683f3c7667202a40e58db0e645f"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 841,
+    "eligibleFiles": 789,
+    "capturedFiles": 2,
+    "skipped": [
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministration.RestClient.cs",
+        "reason": "Review budget; only lines 1-412 sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationClient.cs",
+        "reason": "Review budget; only lines 1-309 sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentListOrder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentOptimizationJob.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentOptimizationJobs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentSessionFiles.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentToolboxes.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BetaVoiceAgentEndpointConversations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BetaVoiceAgentTelephony.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BrowserAutomationPreviewToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ClientConnectionProviderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.Experimental.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.Projects.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeInterpreterToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CreateAgentFromCodeOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/DeclarativeAgentDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/FabricIQPreviewToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/HostedAgentDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/ClientPipelineExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/FoundryFeaturesPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/FoundryOpenAIError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalCreateAgentRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAIAsyncCollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAICollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAICollectionResultOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAIPaginatedListResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalUpdateAgentRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/JsonPatchExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolboxTool.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ModelSamplingParams.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectAgentSkills.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentRecord.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentsModelFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentVersion.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentVersionCreationOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/PstnTelephonyTransferDestination.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ResponsesToolExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/SessionLogEvent.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ShellToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/StructuredInputDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/OpenTelemetryConstants.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/OpenTelemetryScope.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/RecordedResponse.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/TelemetryObjectSerialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/TelemetryEndpointKind.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ToolChoiceOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ToolChoiceOption.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VersionIndicatorType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentLlmGeneratedGreetingConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMaxOutputTokens.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMaxOutputTokens.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMcpTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMcpTool.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentToolChoiceLiteral.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceConversation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WebIQPreviewToolboxTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WebSearchToolExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WorkflowAgentDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/CustomSerializationHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/ClientResultExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/FileHelper.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/ResponseItemHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministration.RestClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel;\nusing System.ClientModel.Primitives;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.AI.Projects.Agents.Telemetry;\n\nnamespace Azure.AI.Projects.Agents;\n\npublic partial class AgentAdministrationClient\n{\n    /// <summary>\n    /// [Protocol Method] Creates the agent.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual ClientResult CreateAgent(BinaryContent content, string foundryFeatures = default, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgent(_endpoint, content, options);\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentRequest(content, foundryFeatures, options);\n            var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));\n            otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Creates the agent.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual async Task<ClientResult> CreateAgentAsync(BinaryContent content, string foundryFeatures = default, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgent(_endpoint, content, options);\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentRequest(content, foundryFeatures, options);\n            var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));\n            otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Create a new agent version.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\"> The name of the agent to create/modify. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual ClientResult CreateAgentVersion(string agentName, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionRequest(agentName, content, foundryFeatures, options);\n            var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Create a new agent version.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\"> The name of the agent to create/modify. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual async Task<ClientResult> CreateAgentVersionAsync(string agentName, BinaryContent content, string foundryFeatures = default, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionRequest(agentName, content, foundryFeatures, options);\n            var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Creates a new agent version from code. Uploads the code zip and creates a new version\n    /// for an existing agent. The SHA-256 hex digest of the zip is provided in the\n    /// `x-ms-code-zip-sha256` header for integrity and dedup.\n    /// The request body is multipart/form-data with a JSON metadata part and a binary code part (part order is irrelevant).\n    /// Maximum upload size is 250 MB.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\">\n    /// The unique name that identifies the agent. Name can be used to retrieve/update/delete the agent.\n    /// <list type=\"bullet\"><item><description>Must start and end with alphanumeric characters,</description></item><item><description>Can contain hyphens in the middle</description></item><item><description>Must not exceed 63 characters.</description></item></list>\n    /// </param>\n    /// <param name=\"codeZipSha256\"> SHA-256 hex digest of the uploaded code zip. Used for change detection (dedup) and integrity verification. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"contentType\"> The contentType to use which has the multipart/form-data boundary. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    internal virtual async Task<ClientResult> CreateAgentVersionFromCodeAsync(string agentName, string codeZipSha256, BinaryContent content, string contentType, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(agentName, codeZipSha256, content, contentType, options);\n            ClientResult result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception e)\n        {\n            otelScope?.RecordError(e);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Creates a new agent version from code. Uploads the code zip and creates a new version\n    /// for an existing agent. The SHA-256 hex digest of the zip is provided in the\n    /// `x-ms-code-zip-sha256` header for integrity and dedup.\n    /// The request body is multipart/form-data with a JSON metadata part and a binary code part (part order is irrelevant).\n    /// Maximum upload size is 250 MB.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\">\n    /// The unique name that identifies the agent. Name can be used to retrieve/update/delete the agent.\n    /// <list type=\"bullet\"><item><description>Must start and end with alphanumeric characters,</description></item><item><description>Can contain hyphens in the middle</description></item><item><description>Must not exceed 63 characters.</description></item></list>\n    /// </param>\n    /// <param name=\"codeZipSha256\"> SHA-256 hex digest of the uploaded code zip. Used for change detection (dedup) and integrity verification. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"contentType\"> The contentType to use which has the multipart/form-data boundary. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    internal virtual ClientResult CreateAgentVersionFromCode(string agentName, string codeZipSha256, BinaryContent content, string contentType, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionFromCodeRequest(agentName, codeZipSha256, content, contentType, options);\n            ClientResult result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception e)\n        {\n            otelScope?.RecordError(e);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Create a new agent version from a manifest.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\"> The name of the agent to create a version for. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual ClientResult CreateAgentVersionFromManifest(string agentName, BinaryContent content, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(agentName, content, options);\n            var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Create a new agent version from a manifest.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"agentName\"> The name of the agent to create a version for. </param>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual async Task<ClientResult> CreateAgentVersionFromManifestAsync(string agentName, BinaryContent content, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgentVersion(_endpoint, agentName, content, options);\n\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentVersionFromManifestRequest(agentName, content, options);\n            var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));\n            otelScope?.RecordCreateAgentVersionResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Creates an agent from a manifest.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual ClientResult CreateAgentFromManifest(BinaryContent content, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgent(_endpoint, content, options);\n\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentFromManifestRequest(content, options);\n            var result = ClientResult.FromResponse(Pipeline.ProcessMessage(message, options));\n            otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary>\n    /// [Protocol Method] Creates an agent from a manifest.\n    /// <list type=\"bullet\">\n    /// <item>\n    /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n    /// </item>\n    /// </list>\n    /// </summary>\n    /// <param name=\"content\"> The content to send as the body of the request. </param>\n    /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    /// <returns> The response returned from the service. </returns>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public virtual async Task<ClientResult> CreateAgentFromManifestAsync(BinaryContent content, RequestOptions options = null)\n    {\n        using var otelScope = OpenTelemetryScope.StartCreateAgent(_endpoint, content, options);\n\n        Argument.AssertNotNull(content, nameof(content));\n\n        try\n        {\n            using PipelineMessage message = CreateCreateAgentFromManifestRequest(content, options);\n            var result = ClientResult.FromResponse(await Pipeline.ProcessMessageAsync(message, options).ConfigureAwait(false));\n            otelScope?.RecordCreateAgentResponse(result, message.BufferResponse);\n            return result;\n        }\n        catch (Exception ex)\n        {\n            otelScope?.RecordError(ex);\n            throw;\n        }\n    }\n\n    /// <summary> Retrieves a specific version of an agent. </summary>\n    /// <param name=\"agentName\"> The name of the agent to retrieve. </param>\n    /// <param name=\"agentVersion\"> The version of the agent to retrieve. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"agentVersion\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> or <paramref name=\"agentVersion\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual ClientResult<ProjectsAgentVersion> GetAgentVersion(string agentName, string agentVersion, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNullOrEmpty(agentVersion, nameof(agentVersion));\n\n        ClientResult result = GetAgentVersion(agentName, agentVersion, cancellationToken.ToRequestOptions());\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary> Retrieves a specific version of an agent. </summary>\n    /// <param name=\"agentName\"> The name of the agent to retrieve. </param>\n    /// <param name=\"agentVersion\"> The version of the agent to retrieve. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"agentVersion\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> or <paramref name=\"agentVersion\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual async Task<ClientResult<ProjectsAgentVersion>> GetAgentVersionAsync(string agentName, string agentVersion, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNullOrEmpty(agentVersion, nameof(agentVersion));\n\n        ClientResult result = await GetAgentVersionAsync(agentName, agentVersion, cancellationToken.ToRequestOptions()).ConfigureAwait(false);\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary>\n    /// [Protocol Method] Updates the agent by adding a new version if there are any changes to the agent definition.\n    /// If no changes, returns the existing agent version.",
+      "contentHash": "b8ec7e9214072ab6fd26f1e99fb3eaaf304420e4e4966ad58f74ed91b62cf836",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministration.RestClient.cs",
+      "startLine": 1,
+      "endLine": 412,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.IO;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.AI.Projects.Agents.Custom.Internal;\n\nnamespace Azure.AI.Projects.Agents;\n\n[CodeGenSuppress(\"CreateAgent\", typeof(string), typeof(ProjectsAgentDefinition), typeof(AgentState?), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(DigitalWorkerType?), typeof(bool?), typeof(AgentEndpointConfiguration), typeof(AgentCard), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentAsync\", typeof(string), typeof(ProjectsAgentDefinition), typeof(AgentState?), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(DigitalWorkerType?), typeof(bool?), typeof(AgentEndpointConfiguration), typeof(AgentCard), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentFromManifest\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentFromManifestAsync\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentVersionFromManifest\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentVersionFromManifestAsync\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentFromCode\", typeof(string), typeof(string), typeof(BinaryContent), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"CreateAgentFromCodeAsync\", typeof(string), typeof(string), typeof(BinaryContent), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"CreateAgentFromCode\", typeof(string), typeof(string), typeof(AgentFromCodeOptions), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentFromCodeAsync\", typeof(string), typeof(string), typeof(AgentFromCodeOptions), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgentFromCode\", typeof(string), typeof(string), typeof(BinaryContent), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"UpdateAgentFromCodeAsync\", typeof(string), typeof(string), typeof(BinaryContent), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"UpdateAgentFromCode\", typeof(string), typeof(string), typeof(CreateAgentVersionFromCodeContent), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgentFromCodeAsync\", typeof(string), typeof(string), typeof(CreateAgentVersionFromCodeContent), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetAgents\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetAgentsAsync\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetAgentVersions\", typeof(string), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(bool?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetAgentVersionsAsync\", typeof(string), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(AgentDefinitionOptInKeys?), typeof(bool?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetAgentVersions\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetAgentVersionsAsync\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetInternalAgentResponsesClient\")]\n[CodeGenSuppress(\"CreateAgentVersion\", typeof(string), typeof(ProjectsAgentDefinition), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(DigitalWorkerType?), typeof(bool?), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateAgentVersionAsync\", typeof(string), typeof(ProjectsAgentDefinition), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(DigitalWorkerType?), typeof(bool?), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgent\", typeof(string), typeof(ProjectsAgentDefinition), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgentAsync\", typeof(string), typeof(ProjectsAgentDefinition), typeof(IDictionary<string, string>), typeof(string), typeof(AgentBlueprintReference), typeof(AgentDefinitionOptInKeys), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgentFromManifest\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"UpdateAgentFromManifestAsync\", typeof(string), typeof(string), typeof(IDictionary<string, BinaryData>), typeof(IDictionary<string, string>), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessions\", typeof(string), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessionsAsync\", typeof(string), typeof(int?), typeof(AgentListOrder?), typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessions\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetSessionsAsync\", typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"CreateSession\", typeof(string), typeof(VersionIndicator), typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"CreateSessionAsync\", typeof(string), typeof(VersionIndicator), typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSession\", typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessionAsync\", typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"DeleteSession\", typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"DeleteSessionAsync\", typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessionLogStream\", typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetSessionLogStreamAsync\", typeof(string), typeof(string), typeof(string), typeof(CancellationToken))]\npublic partial class AgentAdministrationClient\n{\n    private AgentToolboxes _cachedAgentsToolboxes;\n    [Experimental(\"AAIP001\")]\n    private ProjectAgentSkills _cachedAgentSkills;\n    private AgentOptimizationJobs _cachedAgentOptimizationJobs;\n    [Experimental(\"AAIP001\")]\n    private BetaVoiceAgentsConversations _cachedAgentEndpointConversations;\n    [Experimental(\"AAIP001\")]\n    private BetaVoiceAgentsTelephony _cachedAgentTelephony;\n    private AgentOptimizationJobCandidates _cachedAgentOptimizationJobCandidates;\n    /// <summary>\n    /// Initializes a new <see cref=\"AgentAdministrationClient\"/> with the specified\n    /// service endpoint and authentication token provider.\n    /// </summary>\n    /// <param name=\"endpoint\">The service endpoint to target.</param>\n    /// <param name=\"tokenProvider\">The token provider used to authenticate requests.</param>\n    /// <param name=\"options\">Optional client configuration options.</param>\n    public AgentAdministrationClient(Uri endpoint, AuthenticationTokenProvider tokenProvider, AgentAdministrationClientOptions options = null)\n    {\n        Argument.AssertNotNull(endpoint, nameof(endpoint));\n        Argument.AssertNotNull(tokenProvider, nameof(tokenProvider));\n        options ??= new();\n\n        Dictionary<string, object>[] _flows = new Dictionary<string, object>[]\n        {\n            new Dictionary<string, object>\n            {\n                { GetTokenOptions.ScopesPropertyName, new string[] { \"https://ai.azure.com/.default\" } },\n                { GetTokenOptions.AuthorizationUrlPropertyName, \"https://login.microsoftonline.com/common/oauth2/v2.0/authorize\" }\n            }\n        };\n        _endpoint = endpoint;\n        Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] {\n            new UserAgentPolicy(typeof(InternalProjectsClient).Assembly),\n            new BearerTokenPolicy(tokenProvider, _flows),\n            new FoundryFeaturesPolicy(\"MemoryStores=V1Preview,WorkflowAgents=V1Preview,Evaluations=V1Preview,Schedules=V1Preview,RedTeams=V1Preview,AgentEndpoints=V1Preview,Skills=V1Preview,Insights=V1Preview,DataGenerationJobs=V1Preview,Models=V1Preview,Routines=V2Preview,ExternalAgents=V1Preview,DraftAgents=V1Preview,VoiceAgents=V1Preview,ModelRouterControls=V1Preview,AgentInsights=V1Preview,DigitalWorker=V1Preview,GitHubCopilot=V1Preview,FineTuningSessions=V1Preview,MicrosoftCopilot=V1Preview\"),\n        }, Array.Empty<PipelinePolicy>());\n        _apiVersion = options.Version;\n        ClientDiagnostics = new ClientDiagnostics(options, true);\n    }\n\n    /// <summary> Initializes a new instance of AgentsClient. </summary>\n    /// <param name=\"endpoint\"> Service endpoint. </param>\n    /// <param name=\"options\"> The options for configuring the client. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/> is null. </exception>\n    public AgentAdministrationClient(Uri endpoint, AgentAdministrationClientOptions options)\n    {\n        Argument.AssertNotNull(endpoint, nameof(endpoint));\n\n        options ??= new AgentAdministrationClientOptions();\n\n        _endpoint = endpoint;\n        Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AgentAdministrationClient).Assembly) }, Array.Empty<PipelinePolicy>());\n        _apiVersion = options.Version;\n        ClientDiagnostics = new ClientDiagnostics(options, true);\n    }\n\n    /// <summary> Retrieves the agent. </summary>\n    /// <param name=\"agentName\"> The name of the agent to retrieve. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual ClientResult<ProjectsAgentRecord> GetAgent(string agentName, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n\n        ClientResult result = GetAgent(agentName, cancellationToken.ToRequestOptions());\n        return result.ToProjectAgentsResult<ProjectsAgentRecord>();\n    }\n\n    /// <summary> Retrieves the agent. </summary>\n    /// <param name=\"agentName\"> The name of the agent to retrieve. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual async Task<ClientResult<ProjectsAgentRecord>> GetAgentAsync(string agentName, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n\n        ClientResult result = await GetAgentAsync(agentName, cancellationToken.ToRequestOptions()).ConfigureAwait(false);\n        return result.ToProjectAgentsResult<ProjectsAgentRecord>();\n    }\n\n    /// <summary> Create a new agent version. </summary>\n    /// <param name=\"agentName\"> The name of the agent for which a new version should be created. </param>\n    /// <param name=\"options\"> Options, including the definition, for the new agent version to create. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"options\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual ClientResult<ProjectsAgentVersion> CreateAgentVersion(string agentName, ProjectsAgentVersionCreationOptions options, string foundryFeatures = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(options, nameof(options));\n\n        ClientResult result = CreateAgentVersion(\n            agentName: agentName,\n            content: BinaryContent.Create(ModelReaderWriter.Write(options, ModelSerializationExtensions.WireOptions, AzureAIProjectsAgentsContext.Default)),\n            foundryFeatures: foundryFeatures,\n            options: cancellationToken.ToRequestOptions());\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary> Create a new agent version. </summary>\n    /// <param name=\"agentName\"> The name of the agent for which a new version should be created. </param>\n    /// <param name=\"options\"> Options, including the definition, for the new agent version to create. </param>\n    /// <param name=\"foundryFeatures\">Optional experimental features to be used.</param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"agentName\"/> or <paramref name=\"options\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"agentName\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual async Task<ClientResult<ProjectsAgentVersion>> CreateAgentVersionAsync(string agentName, ProjectsAgentVersionCreationOptions options = null, string foundryFeatures = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNull(options, nameof(options));\n\n        ClientResult result = await CreateAgentVersionAsync(\n            agentName: agentName,\n            content: BinaryContent.Create(ModelReaderWriter.Write(options, ModelSerializationExtensions.WireOptions, AzureAIProjectsAgentsContext.Default)),\n            foundryFeatures: foundryFeatures,\n            options: cancellationToken.ToRequestOptions()).ConfigureAwait(false);\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary> Creates a new version of an agent from an agent manifest. </summary>\n    /// <param name=\"agentName\">The name of the agent to create a version for.</param>\n    /// <param name=\"manifestId\">The identifier of the agent manifest to use.</param>\n    /// <param name=\"options\">Options describing the manifest-based creation request.</param>\n    /// <param name=\"cancellationToken\">The cancellation token to use.</param>\n    public virtual ClientResult<ProjectsAgentVersion> CreateAgentVersionFromManifest(string agentName, string manifestId, AgentManifestOptions options = null, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNullOrEmpty(manifestId, nameof(manifestId));\n        Argument.AssertNotNull(options, nameof(options));\n\n        options ??= new();\n\n        using BinaryContent content = BinaryContent.Create(options);\n        ClientResult result = CreateAgentVersionFromManifest(agentName, content: content, options: cancellationToken.ToRequestOptions());\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary> Creates a new version of an agent from an agent manifest. </summary>\n    /// <param name=\"agentName\">The name of the agent to create a version for.</param>\n    /// <param name=\"manifestId\">The identifier of the agent manifest to use.</param>\n    /// <param name=\"options\">Options describing the manifest-based creation request.</param>\n    /// <param name=\"cancellationToken\">The cancellation token to use.</param>\n    public virtual async Task<ClientResult<ProjectsAgentVersion>> CreateAgentVersionFromManifestAsync(string agentName, string manifestId, AgentManifestOptions options = null, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(agentName, nameof(agentName));\n        Argument.AssertNotNullOrEmpty(manifestId, nameof(manifestId));\n        Argument.AssertNotNull(options, nameof(options));\n\n        using BinaryContent content = BinaryContent.Create(options);\n        ClientResult result = await CreateAgentVersionFromManifestAsync(agentName, content: content, options: cancellationToken.ToRequestOptions()).ConfigureAwait(false);\n        return result.ToProjectAgentsResult<ProjectsAgentVersion>();\n    }\n\n    /// <summary> Returns the list of all agents. </summary>\n    /// <param name=\"kind\"> Filter agents by kind. If not provided, all agents are returned. </param>\n    /// <param name=\"limit\">\n    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\n    /// default is 20.\n    /// </param>\n    /// <param name=\"order\">\n    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\n    /// for descending order.\n    /// </param>\n    /// <param name=\"after\">\n    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.\n    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.\n    /// </param>\n    /// <param name=\"before\">\n    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.\n    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.\n    /// </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual CollectionResult<ProjectsAgentRecord> GetAgents(ProjectsAgentKind? kind = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)\n    {\n        return new InternalOpenAICollectionResultOfT<ProjectsAgentRecord>(\n            Pipeline,\n            messageGenerator: (localCollectionOptions, localRequestOptions)\n                => CreateGetAgentsRequest(\n                    localCollectionOptions.Filters.Count > 0 ? localCollectionOptions.Filters[0] : null,\n                    localCollectionOptions.Limit,\n                    localCollectionOptions.Order,\n                    localCollectionOptions.AfterId,\n                    localCollectionOptions.BeforeId,\n                    localRequestOptions),\n            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ProjectsAgentRecord>(e, o),\n            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, filters: [kind?.ToString()]),\n            cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> Returns the list of all agents. </summary>\n    /// <param name=\"kind\"> Filter agents by kind. If not provided, all agents are returned. </param>\n    /// <param name=\"limit\">\n    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\n    /// default is 20.\n    /// </param>\n    /// <param name=\"order\">\n    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\n    /// for descending order.\n    /// </param>\n    /// <param name=\"after\">\n    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.\n    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n    /// subsequent call can include after=obj_foo in order to fetch the next page of the list.\n    /// </param>\n    /// <param name=\"before\">\n    /// A cursor for use in pagination. `before` is an object ID that defines your place in the list.\n    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n    /// subsequent call can include before=obj_foo in order to fetch the previous page of the list.\n    /// </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual AsyncCollectionResult<ProjectsAgentRecord> GetAgentsAsync(ProjectsAgentKind? kind = default, int? limit = default, AgentListOrder? order = default, string after = default, string before = default, CancellationToken cancellationToken = default)\n    {\n        return new InternalOpenAIAsyncCollectionResultOfT<ProjectsAgentRecord>(\n            Pipeline,\n            messageGenerator: (localCollectionOptions, localRequestOptions)\n                => CreateGetAgentsRequest(\n                    localCollectionOptions.Filters.Count > 0 ? localCollectionOptions.Filters[0] : null,\n                    localCollectionOptions.Limit,\n                    localCollectionOptions.Order,\n                    localCollectionOptions.AfterId,\n                    localCollectionOptions.BeforeId,\n                    localRequestOptions),\n            dataItemDeserializer: (e, o) => CustomSerializationHelpers.DeserializeProjectOpenAIType<ProjectsAgentRecord>(e, o),\n            new InternalOpenAICollectionResultOptions(limit, order?.ToString(), after, before, filters: [kind?.ToString()]),\n            cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> Returns the list of versions of an agent. </summary>\n    /// <param name=\"agentName\"> The name of the agent to retrieve versions for. </param>\n    /// <param name=\"limit\">\n    /// A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\n    /// default is 20.\n    /// </param>\n    /// <param name=\"order\">\n    /// Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\n    /// for descending order.\n    /// </param>\n    /// <param name=\"after\">\n    /// A cursor for use in pagination. `after` is an object ID that defines your place in the list.\n    /// For instance, if you make a list request and receive 100 objects, ending with obj_foo, your",
+      "contentHash": "f6e5f2eb98f8bb43cec62f9008706df168686a3e1277f7360013f2bfcbebd90d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationClient.cs",
+      "startLine": 1,
+      "endLine": 309,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Azure.AI.Projects.Agents.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>\n      The official .NET library for performing CRUD operations on Agents in Microsoft Foundry.\n\n      This library features the client to perform Agent administration operations. It depends on and builds from the official OpenAI library for .NET to maintain rapid upstream feature propagation and\n      ongoing forward compatibility.\n    </Description>\n    <AssemblyTitle>Microsoft Azure.AI.Projects.Agents client library</AssemblyTitle>\n    <Version>3.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>3.0.0</ApiCompatVersion>\n    <PackageTags>Azure.AI.Projects.Agents</PackageTags>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n    <IncludeOperationsSharedSource>true</IncludeOperationsSharedSource>\n    <IncludeSystemClientModelSharedSourceForTracing>true</IncludeSystemClientModelSharedSourceForTracing>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"OpenAI\" />\n    <PackageReference Include=\"Azure.Core\" />\n    <PackageReference Include=\"Azure.AI.Extensions.OpenAI\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "48f2e80d487850c1a531453c14a305e71bfd3f534d15103d5bfcc2c7db3799eb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects.Agents/src/Azure.AI.Projects.Agents.csproj"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-projects-agents\ncommit: ead2f13b747475e8ad58d078bcda66a66d3eb476\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/agents\n- specification/ai-foundry/data-plane/Foundry/src/common\n- specification/ai-foundry/data-plane/Foundry/src/memory-stores\n- specification/ai-foundry/data-plane/Foundry/src/openai\n- specification/ai-foundry/data-plane/Foundry/src/openai/conversations\n- specification/ai-foundry/data-plane/Foundry/src/openai/evaluations\n- specification/ai-foundry/data-plane/Foundry/src/openai/responses\n- specification/ai-foundry/data-plane/Foundry/src/red-teams\n- specification/ai-foundry/data-plane/Foundry/src/tools\n- specification/ai-foundry/data-plane/Foundry/src/toolboxes\n- specification/ai-foundry/data-plane/Foundry/src/skills\n- specification/ai-foundry/data-plane/Foundry/src/agents-session-files\n- specification/ai-foundry/data-plane/Foundry/src/managed-blueprints\n- specification/ai-foundry/data-plane/Foundry/src/agents-optimization\n- specification/ai-foundry/data-plane/Foundry/src/sdk-common\n- specification/ai-foundry/data-plane/Foundry/src/voice-agents\n\nemitterPackageJsonPath: eng/http-client-csharp-emitter-package.json\n",
+      "contentHash": "9a482fc5cb9ee0dd4d6cd9138f881b898b70273ebab33e47a74c6fd3ce2495b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects.Agents/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "d4158ff0136e6ad33769a7b3ebe95fbe17ba5f3809dc63a34f75650a3850f5a6",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "cc2497fc3736f0f6efb02dbb990eeecbdf8553be4e73acca7b0e1c0941f8a4c8",
+        "category": "Tracing / telemetry",
+        "subtype": "Agent creation request/response telemetry",
+        "explanation": "The hidden synchronous and asynchronous protocol CreateAgent methods start a disposable OpenTelemetry create scope, validate content, build and process the request, record the result with BufferResponse and record caught exceptions before rethrowing.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit telemetry and transport method bodies are in src/Custom outside Generated, despite the RestClient filename.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgent(BinaryContent, string, RequestOptions)",
+          "AgentAdministrationClient.CreateAgentAsync(BinaryContent, string, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 30,
+            "endLine": 48
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 64,
+            "endLine": 82
+          }
+        ]
+      },
+      {
+        "key": "8d694f5b6d5deea177ec50e64a9e7f108a651a5ea48f68d6ee4a354d49976e63",
+        "category": "Tracing / telemetry",
+        "subtype": "Agent version creation telemetry",
+        "explanation": "The hidden protocol CreateAgentVersion pair starts a version-creation scope with endpoint, name and content, validates inputs, processes the generated request and records response or caught error telemetry.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The telemetry-wrapped request-processing bodies live under src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentVersion(string, BinaryContent, string, RequestOptions)",
+          "AgentAdministrationClient.CreateAgentVersionAsync(string, BinaryContent, string, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 100,
+            "endLine": 119
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 137,
+            "endLine": 156
+          }
+        ]
+      },
+      {
+        "key": "05964e178e59a227fd1602f220c310fb735fa2dea2f4c4e8590abdba5a4e340a",
+        "category": "Tracing / telemetry",
+        "subtype": "Internal code-version request telemetry",
+        "explanation": "Internal CreateAgentVersionFromCode and its async counterpart wrap request processing in a version-creation telemetry scope, forward agentName, caller-supplied digest, BinaryContent and contentType into the request builder, record the response with BufferResponse and record/rethrow caught exceptions.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both internal protocol implementations and their telemetry calls are under src/Custom outside Generated. No digest computation or multipart assembly is visible here.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentVersionFromCode(string, string, BinaryContent, string, RequestOptions)",
+          "AgentAdministrationClient.CreateAgentVersionFromCodeAsync(string, string, BinaryContent, string, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 180,
+            "endLine": 195
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 219,
+            "endLine": 234
+          }
+        ]
+      },
+      {
+        "key": "a17981cd5baab5e8e637b91f123b018aafc2e8fe456971268ce3e321ed88421d",
+        "category": "Tracing / telemetry",
+        "subtype": "Manifest-based version creation telemetry",
+        "explanation": "The hidden protocol CreateAgentVersionFromManifest pair starts a version-creation scope, validates name and content, processes the manifest request and records the response or caught error before returning or rethrowing.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The implemented scope lifecycle and telemetry callbacks are outside Generated in src/Custom.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentVersionFromManifest(string, BinaryContent, RequestOptions)",
+          "AgentAdministrationClient.CreateAgentVersionFromManifestAsync(string, BinaryContent, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 251,
+            "endLine": 271
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 288,
+            "endLine": 308
+          }
+        ]
+      },
+      {
+        "key": "389b19a08e2c6305d688d1af5de10d42a41aa325d48b29d81bcfab5a11b7feab",
+        "category": "Tracing / telemetry",
+        "subtype": "Manifest-based agent creation telemetry",
+        "explanation": "The hidden protocol CreateAgentFromManifest pair starts the create-agent telemetry scope, validates content, sends the manifest request, records the response with BufferResponse and records caught exceptions before rethrowing.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These complete telemetry-wrapped method bodies occur in src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentFromManifest(BinaryContent, RequestOptions)",
+          "AgentAdministrationClient.CreateAgentFromManifestAsync(BinaryContent, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 323,
+            "endLine": 342
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 357,
+            "endLine": 376
+          }
+        ]
+      },
+      {
+        "key": "66880bc1c5772132ca032c7b8ae6d5055336ef275bdad9a6f7555a5cd11dfd8e",
+        "category": "Model overrides",
+        "subtype": "Agent-version result model mapping",
+        "explanation": "Typed GetAgentVersion and GetAgentVersionAsync validate both identifiers, convert cancellation to RequestOptions, call protocol overloads and map the result through ToProjectAgentsResult<ProjectsAgentVersion>.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The typed result adapter bodies are in src/Custom outside Generated; the actual conversion helper implementation is not supplied.",
+        "symbols": [
+          "AgentAdministrationClient.GetAgentVersion(string, string, CancellationToken)",
+          "AgentAdministrationClient.GetAgentVersionAsync(string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 385,
+            "endLine": 392
+          },
+          {
+            "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+            "startLine": 401,
+            "endLine": 408
+          }
+        ]
+      },
+      {
+        "key": "b69a75cf22a3dae18454de59413749417ad27dca53b0fb0890f5aa2cc6024d3b",
+        "category": "Model overrides",
+        "subtype": "Suppress flattened generated creation signatures",
+        "explanation": "CodeGenSuppress removes generation of the typed CreateAgent and CreateAgentAsync signatures taking separate definition, state, metadata, blueprint, digital-worker, endpoint, card and opt-in parameters.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The two explicit suppression attributes are in src/Custom outside Generated. No replacement body for this typed family is included in the excerpt.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgent(string, ProjectsAgentDefinition, AgentState?, IDictionary<string, string>, string, AgentBlueprintReference, DigitalWorkerType?, bool?, AgentEndpointConfiguration, AgentCard, AgentDefinitionOptInKeys, CancellationToken)",
+          "AgentAdministrationClient.CreateAgentAsync(string, ProjectsAgentDefinition, AgentState?, IDictionary<string, string>, string, AgentBlueprintReference, DigitalWorkerType?, bool?, AgentEndpointConfiguration, AgentCard, AgentDefinitionOptInKeys, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 18,
+            "endLine": 19
+          }
+        ]
+      },
+      {
+        "key": "2ed72f5d325feaef2682d59d57d73519f799f27019ce69babaad16bdb856b308",
+        "category": "Model overrides",
+        "subtype": "Suppress generated manifest creation parameters",
+        "explanation": "The typed CreateAgentFromManifest and CreateAgentFromManifestAsync signatures with two strings, BinaryData and string dictionaries, another string and CancellationToken are explicitly suppressed.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete generator-suppression attributes are outside Generated under src/Custom; the finding does not assume the eventual replacement implementation.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentFromManifest(string, string, IDictionary<string, BinaryData>, IDictionary<string, string>, string, CancellationToken)",
+          "AgentAdministrationClient.CreateAgentFromManifestAsync(string, string, IDictionary<string, BinaryData>, IDictionary<string, string>, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 20,
+            "endLine": 21
+          }
+        ]
+      },
+      {
+        "key": "6c2b1d33d5bad43a1c22e5a8344b8be1a2d52f0803a27f261cb5a845d456eb57",
+        "category": "Model overrides",
+        "subtype": "Suppress code-creation protocol and typed overloads",
+        "explanation": "CreateAgentFromCode and CreateAgentFromCodeAsync generation is suppressed for both BinaryContent/contentType/RequestOptions signatures and AgentFromCodeOptions/CancellationToken signatures.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Four active CodeGenSuppress attributes in src/Custom outside Generated establish the suppressed overload families.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentFromCode",
+          "AgentAdministrationClient.CreateAgentFromCodeAsync"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 24,
+            "endLine": 27
+          }
+        ]
+      },
+      {
+        "key": "c299b6d22039519122581439f437ebb6ece6eee9f7e3061b30dddd815902ee2b",
+        "category": "Model overrides",
+        "subtype": "Suppress code-update protocol and typed overloads",
+        "explanation": "UpdateAgentFromCode and UpdateAgentFromCodeAsync generation is suppressed for raw BinaryContent/contentType/RequestOptions signatures and typed CreateAgentVersionFromCodeContent/CancellationToken signatures.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The four explicit suppression attributes are under src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.UpdateAgentFromCode",
+          "AgentAdministrationClient.UpdateAgentFromCodeAsync"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 28,
+            "endLine": 31
+          }
+        ]
+      },
+      {
+        "key": "22305cbe8bac8784c5c55923891268e5ea258a6b9cd85146254ea6e88a2661fc",
+        "category": "Model overrides",
+        "subtype": "Suppress typed and protocol version listing",
+        "explanation": "GetAgentVersions and GetAgentVersionsAsync generation is suppressed for both enum-based typed overloads and string-based protocol overloads, including opt-in and nullable boolean inputs.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The actual suppression metadata is in src/Custom outside Generated. The excerpt ends before a version-list replacement body.",
+        "symbols": [
+          "AgentAdministrationClient.GetAgentVersions",
+          "AgentAdministrationClient.GetAgentVersionsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 34,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "7ff21f7883605a14de1db408e794ff8a25a05c5e941ca736a5532016900719eb",
+        "category": "Model overrides",
+        "subtype": "Suppress generated responses-client accessor",
+        "explanation": "The parameterless GetInternalAgentResponsesClient member is explicitly suppressed from generation.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The active CodeGenSuppress attribute is in src/Custom outside Generated; there is no replacement factory body in the supplied excerpts.",
+        "symbols": [
+          "AgentAdministrationClient.GetInternalAgentResponsesClient"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 38,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "e3e34c0a89878c7dd24b8ad32cab1af9a7ce37be7e115dc5ef3b9a3101a392fd",
+        "category": "Model overrides",
+        "subtype": "Suppress flattened generated update signatures",
+        "explanation": "Typed UpdateAgent and UpdateAgentAsync signatures with separate definition, metadata, string, blueprint and opt-in parameters are suppressed.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The two generator-customization attributes occur under src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.UpdateAgent(string, ProjectsAgentDefinition, IDictionary<string, string>, string, AgentBlueprintReference, AgentDefinitionOptInKeys, CancellationToken)",
+          "AgentAdministrationClient.UpdateAgentAsync(string, ProjectsAgentDefinition, IDictionary<string, string>, string, AgentBlueprintReference, AgentDefinitionOptInKeys, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 41,
+            "endLine": 42
+          }
+        ]
+      },
+      {
+        "key": "94288026c25a506ef35043789d239c1e2494fc2a24fc974ca2f6f17cb7758024",
+        "category": "Model overrides",
+        "subtype": "Suppress generated manifest-update parameters",
+        "explanation": "UpdateAgentFromManifest and UpdateAgentFromManifestAsync signatures with separate strings and BinaryData/string dictionaries are explicitly suppressed.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The concrete suppression metadata is outside Generated in src/Custom.",
+        "symbols": [
+          "AgentAdministrationClient.UpdateAgentFromManifest",
+          "AgentAdministrationClient.UpdateAgentFromManifestAsync"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 43,
+            "endLine": 44
+          }
+        ]
+      },
+      {
+        "key": "94e6801a8772aa9c72dbfc97a05f09f84c32b745d3bef441103bde60e1575eda",
+        "category": "Model overrides",
+        "subtype": "Suppress session-list overload families",
+        "explanation": "GetSessions and GetSessionsAsync generation is suppressed for both typed AgentListOrder/CancellationToken and string-order/RequestOptions signatures.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Four active suppression attributes in src/Custom outside Generated support this surface-shaping finding, without establishing an unseen pagination implementation.",
+        "symbols": [
+          "AgentAdministrationClient.GetSessions",
+          "AgentAdministrationClient.GetSessionsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 45,
+            "endLine": 48
+          }
+        ]
+      },
+      {
+        "key": "14930dadb7c90fc1d171ed473acea58f5d8a668a978b321b051d9da452422677",
+        "category": "Model overrides",
+        "subtype": "Suppress typed session creation",
+        "explanation": "CreateSession and CreateSessionAsync signatures taking string, VersionIndicator, two further strings and CancellationToken are suppressed from generation.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The two explicit suppression attributes are in src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.CreateSession(string, VersionIndicator, string, string, CancellationToken)",
+          "AgentAdministrationClient.CreateSessionAsync(string, VersionIndicator, string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 49,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "ecbcc2c411be3232bf96f44eafe185db74d4c1f9af665deff77fcb03fb774a80",
+        "category": "Model overrides",
+        "subtype": "Suppress typed session retrieval",
+        "explanation": "The two-string/CancellationToken GetSession and GetSessionAsync signatures are explicitly suppressed.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The source contains active CodeGenSuppress attributes outside Generated under src/Custom.",
+        "symbols": [
+          "AgentAdministrationClient.GetSession(string, string, CancellationToken)",
+          "AgentAdministrationClient.GetSessionAsync(string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 51,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "67555b55a847ddd171b3ab3e727ccdeffd2ffccd82b4c7c982b8370abc58f2ef",
+        "category": "Model overrides",
+        "subtype": "Suppress typed session deletion",
+        "explanation": "DeleteSession and DeleteSessionAsync generation is suppressed for signatures taking two strings and CancellationToken.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The two suppression attributes reside in src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.DeleteSession(string, string, CancellationToken)",
+          "AgentAdministrationClient.DeleteSessionAsync(string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 53,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "4925de8362f33e95344db3b2552b07e075a5b52f30d404e366df94e50a42095a",
+        "category": "Model overrides",
+        "subtype": "Suppress generated session-log entrypoints",
+        "explanation": "GetSessionLogStream and GetSessionLogStreamAsync signatures with three strings and CancellationToken are explicitly suppressed; no stream processing implementation is visible.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The source attributes are under src/Custom outside Generated; method names alone are not used to infer SSE behavior.",
+        "symbols": [
+          "AgentAdministrationClient.GetSessionLogStream(string, string, string, CancellationToken)",
+          "AgentAdministrationClient.GetSessionLogStreamAsync(string, string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 55,
+            "endLine": 56
+          }
+        ]
+      },
+      {
+        "key": "c2cb826a85fd10864393d759b41f86ff98f370f102626825b916f38ff3bf7732",
+        "category": "Auth",
+        "subtype": "Bearer-token client with fixed authorization flow",
+        "explanation": "The token-provider constructor validates endpoint and provider, defaults options, builds an auth flow with the ai.azure.com default scope and common OAuth authorization URL, and installs an InternalProjectsClient-assembly UserAgentPolicy, BearerTokenPolicy and FoundryFeaturesPolicy. It stores endpoint/version and initializes diagnostics.",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete authorization-flow and pipeline setup is under src/Custom outside Generated. Related constructor behaviors are kept in one finding.",
+        "symbols": [
+          "AgentAdministrationClient.AgentAdministrationClient(Uri, AuthenticationTokenProvider, AgentAdministrationClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 75,
+            "endLine": 97
+          }
+        ]
+      },
+      {
+        "key": "50b0fe4fbb3fcf4bb5d07c5c9c281080344c0f166650bb10958165b8e902b051",
+        "category": "Auth",
+        "subtype": "Credential-free pipeline constructor",
+        "explanation": "The endpoint/options constructor validates endpoint, defaults options and constructs a pipeline with an AgentAdministrationClient-assembly UserAgentPolicy but no explicit authentication policy in the supplied policy array, then stores version and diagnostics.",
+        "pattern": "optional-credential-client",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The concrete constructor and its distinct policy array are in src/Custom outside Generated; caller-supplied options may still affect the pipeline.",
+        "symbols": [
+          "AgentAdministrationClient.AgentAdministrationClient(Uri, AgentAdministrationClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 103,
+            "endLine": 113
+          }
+        ]
+      },
+      {
+        "key": "2f87ccce57c4b9b318ad2d2785bb28e78300001d9a00c0ed65b6337dfbb6b050",
+        "category": "Model overrides",
+        "subtype": "Agent record result mapping",
+        "explanation": "Typed GetAgent and GetAgentAsync validate the name, call the protocol overload with cancellation-derived RequestOptions and convert the result through ToProjectAgentsResult<ProjectsAgentRecord>.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The typed model adapter bodies are under src/Custom outside Generated, and visibly name the public record type rather than merely returning a raw response.",
+        "symbols": [
+          "AgentAdministrationClient.GetAgent(string, CancellationToken)",
+          "AgentAdministrationClient.GetAgentAsync(string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 121,
+            "endLine": 127
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 135,
+            "endLine": 141
+          }
+        ]
+      },
+      {
+        "key": "d1cccda4010c9a1ec156eb3bb830f0e84eeff709c160e29376b78f0e6c4c411b",
+        "category": "Model overrides",
+        "subtype": "Options-model creation and public result mapping",
+        "explanation": "The flattened generated version-creation signatures are suppressed. Replacement CreateAgentVersion methods accept ProjectsAgentVersionCreationOptions, validate name/options, serialize with wire options and AzureAIProjectsAgentsContext, invoke the BinaryContent overload with feature and cancellation options, and convert the result to ProjectsAgentVersion.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Suppression metadata and complete options-model adapter bodies are in src/Custom outside Generated.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentVersion(string, ProjectsAgentVersionCreationOptions, string, CancellationToken)",
+          "AgentAdministrationClient.CreateAgentVersionAsync(string, ProjectsAgentVersionCreationOptions, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 39,
+            "endLine": 40
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 151,
+            "endLine": 162
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 172,
+            "endLine": 183
+          }
+        ]
+      },
+      {
+        "key": "3f12371d554b6a638520891cb6dea3e8f60106472fa0f09c03003cb93cfaadbc",
+        "category": "Model overrides",
+        "subtype": "Manifest options-model adapter",
+        "explanation": "Flattened generated manifest-version signatures are suppressed. The shown replacements validate agentName, manifestId and AgentManifestOptions, serialize options into disposable BinaryContent, call the protocol overload and map its result to ProjectsAgentVersion. manifestId is validated but is not forwarded or assigned in either shown body; the synchronous body includes options defaulting after its null assertion.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The active suppression metadata and complete model-adapter implementations are under src/Custom outside Generated; the description follows code rather than the summary's claimed manifest behavior.",
+        "symbols": [
+          "AgentAdministrationClient.CreateAgentVersionFromManifest(string, string, AgentManifestOptions, CancellationToken)",
+          "AgentAdministrationClient.CreateAgentVersionFromManifestAsync(string, string, AgentManifestOptions, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 22,
+            "endLine": 23
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 190,
+            "endLine": 201
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 208,
+            "endLine": 217
+          }
+        ]
+      },
+      {
+        "key": "c770e764078aca3b3e484bb46d75327ba1a45586e95f665011a9bc87507b06db",
+        "category": "Pagination",
+        "subtype": "Collection request callback and public item deserializer",
+        "explanation": "GetAgents and GetAgentsAsync create InternalOpenAI collection results with a request-builder callback that maps the first filter, limit, order and after/before IDs into CreateGetAgentsRequest. They convert kind/order to strings, carry cancellation-derived options and supply DeserializeProjectOpenAIType<ProjectsAgentRecord> as the item deserializer. The raw generated GetAgents overload pair is suppressed.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The callback wiring, item projection and generator suppression are concrete code under src/Custom outside Generated. The pager implementation itself is not supplied.",
+        "symbols": [
+          "AgentAdministrationClient.GetAgents(ProjectsAgentKind?, int?, AgentListOrder?, string, string, CancellationToken)",
+          "AgentAdministrationClient.GetAgentsAsync(ProjectsAgentKind?, int?, AgentListOrder?, string, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 32,
+            "endLine": 33
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 241,
+            "endLine": 256
+          },
+          {
+            "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+            "startLine": 280,
+            "endLine": 295
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "cc2497fc3736f0f6efb02dbb990eeecbdf8553be4e73acca7b0e1c0941f8a4c8",
+        "status": "accepted",
+        "reason": "Both complete protocol bodies in the Custom directory explicitly start a create-agent scope and record responses or exceptions. The existing traced-convenience-method catalog pattern describes spans around client operations even though these particular methods are protocol methods."
+      },
+      {
+        "key": "8d694f5b6d5deea177ec50e64a9e7f108a651a5ea48f68d6ee4a354d49976e63",
+        "status": "accepted",
+        "reason": "Both version-creation protocol bodies in Custom start a version scope, record the processed response, and record caught exceptions. The cited lines identify both method signatures and the telemetry behavior."
+      },
+      {
+        "key": "05964e178e59a227fd1602f220c310fb735fa2dea2f4c4e8590abdba5a4e340a",
+        "status": "accepted",
+        "reason": "The two internal code-version methods under Custom explicitly instrument pipeline processing and record results or exceptions. The proposal correctly does not infer digest computation or multipart assembly from the request-builder invocation."
+      },
+      {
+        "key": "a17981cd5baab5e8e637b91f123b018aafc2e8fe456971268ce3e321ed88421d",
+        "status": "accepted",
+        "reason": "Both manifest-version protocol methods in Custom start the version scope, process the request, and record response or error; the exact cited ranges include those operations."
+      },
+      {
+        "key": "389b19a08e2c6305d688d1af5de10d42a41aa325d48b29d81bcfab5a11b7feab",
+        "status": "accepted",
+        "reason": "The manifest-agent protocol methods are under Custom and visibly instrument both synchronous and asynchronous sends with response and exception recording."
+      },
+      {
+        "key": "66880bc1c5772132ca032c7b8ae6d5055336ef275bdad9a6f7555a5cd11dfd8e",
+        "status": "revised",
+        "reason": "These are client method overloads returning a typed public result, not modifications to model members. The helper implementation is outside the supplied evidence; describe only the visible adapter and use Convenience methods rather than Model overrides.",
+        "finding": {
+          "key": "66880bc1c5772132ca032c7b8ae6d5055336ef275bdad9a6f7555a5cd11dfd8e",
+          "category": "Convenience methods",
+          "subtype": "Typed public-model retrieval adapter",
+          "explanation": "GetAgentVersion and GetAgentVersionAsync validate both identifiers, call their protocol overloads with cancellation-derived request options, and return ToProjectAgentsResult<ProjectsAgentVersion>.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The typed overload bodies are in src/Custom outside Generated; the implementation of the result-conversion helper was not supplied.",
+          "symbols": [
+            "AgentAdministrationClient.GetAgentVersion(string, string, CancellationToken)",
+            "AgentAdministrationClient.GetAgentVersionAsync(string, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+              "startLine": 385,
+              "endLine": 392
+            },
+            {
+              "id": "379e64d64f80dd8780a18e5d4a7bf6499d5de0d68b8c526db06d6efe145ec4f8",
+              "startLine": 401,
+              "endLine": 408
+            }
+          ]
+        }
+      },
+      {
+        "key": "b69a75cf22a3dae18454de59413749417ad27dca53b0fb0890f5aa2cc6024d3b",
+        "status": "revised",
+        "reason": "The suppression attributes affect generated client method signatures, not model members; Other is more accurate than Model overrides. They establish the suppression intent but not the implementation of any replacement.",
+        "finding": {
+          "key": "b69a75cf22a3dae18454de59413749417ad27dca53b0fb0890f5aa2cc6024d3b",
+          "category": "Other",
+          "subtype": "Suppress flattened client creation overloads",
+          "explanation": "CodeGenSuppress attributes target the synchronous and asynchronous flattened CreateAgent overloads with separate definition and configuration arguments.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Active CodeGenSuppress attributes are in src/Custom outside Generated; no replacement for these signatures appears in the supplied excerpts.",
+          "symbols": [
+            "AgentAdministrationClient.CreateAgent(string, ProjectsAgentDefinition, AgentState?, IDictionary<string, string>, string, AgentBlueprintReference, DigitalWorkerType?, bool?, AgentEndpointConfiguration, AgentCard, AgentDefinitionOptInKeys, CancellationToken)",
+            "AgentAdministrationClient.CreateAgentAsync(string, ProjectsAgentDefinition, AgentState?, IDictionary<string, string>, string, AgentBlueprintReference, DigitalWorkerType?, bool?, AgentEndpointConfiguration, AgentCard, AgentDefinitionOptInKeys, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 18,
+              "endLine": 19
+            }
+          ]
+        }
+      },
+      {
+        "key": "2ed72f5d325feaef2682d59d57d73519f799f27019ce69babaad16bdb856b308",
+        "status": "revised",
+        "reason": "The attributes suppress client methods rather than override models. No replacement method body for this overload family is included.",
+        "finding": {
+          "key": "2ed72f5d325feaef2682d59d57d73519f799f27019ce69babaad16bdb856b308",
+          "category": "Other",
+          "subtype": "Suppress flattened manifest-agent creation overloads",
+          "explanation": "CodeGenSuppress targets the synchronous and asynchronous CreateAgentFromManifest signatures with separate string and dictionary arguments.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes occur under src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.CreateAgentFromManifest(string, string, IDictionary<string, BinaryData>, IDictionary<string, string>, string, CancellationToken)",
+            "AgentAdministrationClient.CreateAgentFromManifestAsync(string, string, IDictionary<string, BinaryData>, IDictionary<string, string>, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 20,
+              "endLine": 21
+            }
+          ]
+        }
+      },
+      {
+        "key": "6c2b1d33d5bad43a1c22e5a8344b8be1a2d52f0803a27f261cb5a845d456eb57",
+        "status": "revised",
+        "reason": "The four attributes change generated client API surface, not model members. The same creation family and symbols remain one finding, with no inference about unseen implementation.",
+        "finding": {
+          "key": "6c2b1d33d5bad43a1c22e5a8344b8be1a2d52f0803a27f261cb5a845d456eb57",
+          "category": "Other",
+          "subtype": "Suppress code-creation client overloads",
+          "explanation": "CodeGenSuppress targets CreateAgentFromCode and CreateAgentFromCodeAsync for both BinaryContent/RequestOptions and AgentFromCodeOptions/CancellationToken signatures.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Four active suppression attributes appear in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.CreateAgentFromCode",
+            "AgentAdministrationClient.CreateAgentFromCodeAsync"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 24,
+              "endLine": 27
+            }
+          ]
+        }
+      },
+      {
+        "key": "c299b6d22039519122581439f437ebb6ece6eee9f7e3061b30dddd815902ee2b",
+        "status": "revised",
+        "reason": "This is suppression of generated client overloads, not an override of a model. Neither code-upload implementation nor replacement is in these citations.",
+        "finding": {
+          "key": "c299b6d22039519122581439f437ebb6ece6eee9f7e3061b30dddd815902ee2b",
+          "category": "Other",
+          "subtype": "Suppress code-update client overloads",
+          "explanation": "CodeGenSuppress targets UpdateAgentFromCode and UpdateAgentFromCodeAsync for both BinaryContent/RequestOptions and CreateAgentVersionFromCodeContent/CancellationToken signatures.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Four active suppression attributes appear in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.UpdateAgentFromCode",
+            "AgentAdministrationClient.UpdateAgentFromCodeAsync"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 28,
+              "endLine": 31
+            }
+          ]
+        }
+      },
+      {
+        "key": "22305cbe8bac8784c5c55923891268e5ea258a6b9cd85146254ea6e88a2661fc",
+        "status": "revised",
+        "reason": "These attributes target generated client list overloads, not models. No replacement pager or version-list method body is supplied.",
+        "finding": {
+          "key": "22305cbe8bac8784c5c55923891268e5ea258a6b9cd85146254ea6e88a2661fc",
+          "category": "Other",
+          "subtype": "Suppress version-list client overloads",
+          "explanation": "CodeGenSuppress targets synchronous and asynchronous GetAgentVersions for both enum-based typed and string-based protocol argument lists.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Four suppression attributes are under src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetAgentVersions",
+            "AgentAdministrationClient.GetAgentVersionsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 34,
+              "endLine": 37
+            }
+          ]
+        }
+      },
+      {
+        "key": "7ff21f7883605a14de1db408e794ff8a25a05c5e941ca736a5532016900719eb",
+        "status": "revised",
+        "reason": "The attribute suppresses a generated client accessor, not a model member; no alternate factory is visible.",
+        "finding": {
+          "key": "7ff21f7883605a14de1db408e794ff8a25a05c5e941ca736a5532016900719eb",
+          "category": "Other",
+          "subtype": "Suppress generated subclient accessor",
+          "explanation": "CodeGenSuppress targets the parameterless GetInternalAgentResponsesClient member.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The active suppression attribute is under src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetInternalAgentResponsesClient"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 38,
+              "endLine": 38
+            }
+          ]
+        }
+      },
+      {
+        "key": "e3e34c0a89878c7dd24b8ad32cab1af9a7ce37be7e115dc5ef3b9a3101a392fd",
+        "status": "revised",
+        "reason": "These attributes target client method signatures rather than model members. The supplied excerpt does not show replacement update methods.",
+        "finding": {
+          "key": "e3e34c0a89878c7dd24b8ad32cab1af9a7ce37be7e115dc5ef3b9a3101a392fd",
+          "category": "Other",
+          "subtype": "Suppress flattened agent-update overloads",
+          "explanation": "CodeGenSuppress targets UpdateAgent and UpdateAgentAsync signatures taking separate definition, metadata, blueprint and opt-in parameters.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes appear in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.UpdateAgent(string, ProjectsAgentDefinition, IDictionary<string, string>, string, AgentBlueprintReference, AgentDefinitionOptInKeys, CancellationToken)",
+            "AgentAdministrationClient.UpdateAgentAsync(string, ProjectsAgentDefinition, IDictionary<string, string>, string, AgentBlueprintReference, AgentDefinitionOptInKeys, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 41,
+              "endLine": 42
+            }
+          ]
+        }
+      },
+      {
+        "key": "94288026c25a506ef35043789d239c1e2494fc2a24fc974ca2f6f17cb7758024",
+        "status": "revised",
+        "reason": "The suppressions target client methods rather than model members; the excerpt does not establish a replacement update implementation.",
+        "finding": {
+          "key": "94288026c25a506ef35043789d239c1e2494fc2a24fc974ca2f6f17cb7758024",
+          "category": "Other",
+          "subtype": "Suppress flattened manifest-update overloads",
+          "explanation": "CodeGenSuppress targets UpdateAgentFromManifest and UpdateAgentFromManifestAsync signatures with separate string and dictionary arguments.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both suppression attributes are under src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.UpdateAgentFromManifest",
+            "AgentAdministrationClient.UpdateAgentFromManifestAsync"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 43,
+              "endLine": 44
+            }
+          ]
+        }
+      },
+      {
+        "key": "94e6801a8772aa9c72dbfc97a05f09f84c32b745d3bef441103bde60e1575eda",
+        "status": "revised",
+        "reason": "The attributes remove generated session-list client overloads, not model members; they do not prove an unseen pager implementation.",
+        "finding": {
+          "key": "94e6801a8772aa9c72dbfc97a05f09f84c32b745d3bef441103bde60e1575eda",
+          "category": "Other",
+          "subtype": "Suppress session-list client overloads",
+          "explanation": "CodeGenSuppress targets GetSessions and GetSessionsAsync for both AgentListOrder/CancellationToken and string-order/RequestOptions signatures.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Four active suppression attributes appear in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetSessions",
+            "AgentAdministrationClient.GetSessionsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 45,
+              "endLine": 48
+            }
+          ]
+        }
+      },
+      {
+        "key": "14930dadb7c90fc1d171ed473acea58f5d8a668a978b321b051d9da452422677",
+        "status": "revised",
+        "reason": "The attributes target generated client methods, not model members. The replacement session-creation behavior is outside the excerpt.",
+        "finding": {
+          "key": "14930dadb7c90fc1d171ed473acea58f5d8a668a978b321b051d9da452422677",
+          "category": "Other",
+          "subtype": "Suppress typed session-creation overloads",
+          "explanation": "CodeGenSuppress targets CreateSession and CreateSessionAsync signatures with VersionIndicator and CancellationToken.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes are in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.CreateSession(string, VersionIndicator, string, string, CancellationToken)",
+            "AgentAdministrationClient.CreateSessionAsync(string, VersionIndicator, string, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 49,
+              "endLine": 50
+            }
+          ]
+        }
+      },
+      {
+        "key": "ecbcc2c411be3232bf96f44eafe185db74d4c1f9af665deff77fcb03fb774a80",
+        "status": "revised",
+        "reason": "The handwritten attributes suppress client retrieval overloads rather than modifying models; no replacement retrieval body is present.",
+        "finding": {
+          "key": "ecbcc2c411be3232bf96f44eafe185db74d4c1f9af665deff77fcb03fb774a80",
+          "category": "Other",
+          "subtype": "Suppress typed session-retrieval overloads",
+          "explanation": "CodeGenSuppress targets GetSession and GetSessionAsync signatures with two strings and CancellationToken.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes are in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetSession(string, string, CancellationToken)",
+            "AgentAdministrationClient.GetSessionAsync(string, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 51,
+              "endLine": 52
+            }
+          ]
+        }
+      },
+      {
+        "key": "67555b55a847ddd171b3ab3e727ccdeffd2ffccd82b4c7c982b8370abc58f2ef",
+        "status": "revised",
+        "reason": "The suppression changes generated client methods, not models; the supplied excerpt does not show deletion behavior.",
+        "finding": {
+          "key": "67555b55a847ddd171b3ab3e727ccdeffd2ffccd82b4c7c982b8370abc58f2ef",
+          "category": "Other",
+          "subtype": "Suppress typed session-deletion overloads",
+          "explanation": "CodeGenSuppress targets DeleteSession and DeleteSessionAsync signatures with two strings and CancellationToken.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes are in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.DeleteSession(string, string, CancellationToken)",
+            "AgentAdministrationClient.DeleteSessionAsync(string, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 53,
+              "endLine": 54
+            }
+          ]
+        }
+      },
+      {
+        "key": "4925de8362f33e95344db3b2552b07e075a5b52f30d404e366df94e50a42095a",
+        "status": "revised",
+        "reason": "The attributes target client entrypoints rather than models. They do not establish streaming mechanics or a replacement body.",
+        "finding": {
+          "key": "4925de8362f33e95344db3b2552b07e075a5b52f30d404e366df94e50a42095a",
+          "category": "Other",
+          "subtype": "Suppress session-log client entrypoints",
+          "explanation": "CodeGenSuppress targets GetSessionLogStream and GetSessionLogStreamAsync signatures with three strings and CancellationToken.",
+          "pattern": "hide-generated-surface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both active suppression attributes are in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetSessionLogStream(string, string, string, CancellationToken)",
+            "AgentAdministrationClient.GetSessionLogStreamAsync(string, string, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 55,
+              "endLine": 56
+            }
+          ]
+        }
+      },
+      {
+        "key": "c2cb826a85fd10864393d759b41f86ff98f370f102626825b916f38ff3bf7732",
+        "status": "accepted",
+        "reason": "The handwritten constructor validates the token provider, configures the displayed authorization flow and bearer policy, and wires a feature policy into the pipeline. Its fixed scope is visible; no claim about the unseen feature-policy implementation is needed."
+      },
+      {
+        "key": "50b0fe4fbb3fcf4bb5d07c5c9c281080344c0f166650bb10958165b8e902b051",
+        "status": "accepted",
+        "reason": "The separate endpoint/options constructor in Custom creates a pipeline whose displayed policy array has only UserAgentPolicy. The proposal carefully limits its claim to no explicit authentication policy in that array, not all possible option-based behavior."
+      },
+      {
+        "key": "2f87ccce57c4b9b318ad2d2785bb28e78300001d9a00c0ed65b6337dfbb6b050",
+        "status": "revised",
+        "reason": "These client overloads adapt protocol results to a public typed result; they do not override model members. The conversion helper's implementation was not supplied.",
+        "finding": {
+          "key": "2f87ccce57c4b9b318ad2d2785bb28e78300001d9a00c0ed65b6337dfbb6b050",
+          "category": "Convenience methods",
+          "subtype": "Typed public-model retrieval adapter",
+          "explanation": "GetAgent and GetAgentAsync validate the name, call protocol overloads with cancellation-derived request options, and return ToProjectAgentsResult<ProjectsAgentRecord>.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both typed overload bodies occur in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.GetAgent(string, CancellationToken)",
+            "AgentAdministrationClient.GetAgentAsync(string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 121,
+              "endLine": 127
+            },
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 135,
+              "endLine": 141
+            }
+          ]
+        }
+      },
+      {
+        "key": "d1cccda4010c9a1ec156eb3bb830f0e84eeff709c160e29376b78f0e6c4c411b",
+        "status": "revised",
+        "reason": "The actual customization is a client overload accepting a request options model and returning a typed result, not an override of a model. ModelReaderWriter.Write is called but its serialization implementation is not shown.",
+        "finding": {
+          "key": "d1cccda4010c9a1ec156eb3bb830f0e84eeff709c160e29376b78f0e6c4c411b",
+          "category": "Convenience methods",
+          "subtype": "Options-model client creation overload",
+          "explanation": "The flattened CreateAgentVersion generation is suppressed; the replacement synchronous and asynchronous overloads accept ProjectsAgentVersionCreationOptions, serialize it to BinaryContent with wire options, forward the feature parameter and cancellation options to protocol overloads, and return typed ProjectsAgentVersion results.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Suppression attributes and both implemented overloads are in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.CreateAgentVersion(string, ProjectsAgentVersionCreationOptions, string, CancellationToken)",
+            "AgentAdministrationClient.CreateAgentVersionAsync(string, ProjectsAgentVersionCreationOptions, string, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 39,
+              "endLine": 40
+            },
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 151,
+              "endLine": 162
+            },
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 172,
+              "endLine": 183
+            }
+          ]
+        }
+      },
+      {
+        "key": "3f12371d554b6a638520891cb6dea3e8f60106472fa0f09c03003cb93cfaadbc",
+        "status": "revised",
+        "reason": "This is a client overload reshaping its request options and typed return, not a model override. The shown bodies validate manifestId without forwarding it; the synchronous null assertion precedes options defaulting, so neither manifestId propagation nor optional-null support can be assumed.",
+        "finding": {
+          "key": "3f12371d554b6a638520891cb6dea3e8f60106472fa0f09c03003cb93cfaadbc",
+          "category": "Convenience methods",
+          "subtype": "Manifest options-model client overload",
+          "explanation": "The generated flattened CreateAgentVersionFromManifest signatures are suppressed; replacement overloads validate agentName, manifestId and options, create BinaryContent from options, invoke protocol overloads, and return typed ProjectsAgentVersion results. The cited bodies do not pass manifestId to the request.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Suppression attributes and complete replacement overloads appear in src/Custom outside Generated.",
+          "symbols": [
+            "AgentAdministrationClient.CreateAgentVersionFromManifest(string, string, AgentManifestOptions, CancellationToken)",
+            "AgentAdministrationClient.CreateAgentVersionFromManifestAsync(string, string, AgentManifestOptions, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 22,
+              "endLine": 23
+            },
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 190,
+              "endLine": 201
+            },
+            {
+              "id": "9557217c9e50718a5785345fedb2600c3dd8a73576e0dd73701caaf9bf35b00a",
+              "startLine": 208,
+              "endLine": 217
+            }
+          ]
+        }
+      },
+      {
+        "key": "c770e764078aca3b3e484bb46d75327ba1a45586e95f665011a9bc87507b06db",
+        "status": "accepted",
+        "reason": "The handwritten GetAgents pair and suppression attributes support the cited collection callback, cursor and filter mapping, and item deserializer; the proposal does not claim that the unseen collection-result classes implement a particular pagination loop."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: two of 789 eligible files were captured from 841 discovered files. Both captured files are excerpts, ending at REST-client line 412 and client line 309; many other customization files are explicitly budget-skipped.",
+      "Suppression-only findings establish specific generator-output exclusions, not that an operation is unavailable in the final SDK. Replacement methods may exist in the omitted portions. No reason beyond visible surface shaping is assigned to those exclusions.",
+      "Protocol telemetry bodies are visible, but OpenTelemetryScope implementations and request-builder bodies are absent. Exact span attributes, captured payload contents, HTTP paths/headers and wire encoding are not inferred.",
+      "Comments describing multipart uploads, SHA-256 integrity/deduplication and a 250 MB limit do not show multipart assembly, hashing or size enforcement. The visible code-version methods only forward caller-supplied digest/content/contentType values.",
+      "The manifest-version adapter validates manifestId without forwarding or assigning it in the supplied bodies. Options default to null in the public signatures but are asserted non-null; the synchronous fallback follows that assertion. The async typed version-creation overload likewise defaults options to null and then asserts non-null. No runtime tests were run.",
+      "Typed conversion helpers, serializers, AgentManifestOptions and public model definitions are not provided. Visible calls establish model mapping but not its internal field conversions or polymorphic behavior.",
+      "The list callback and item-deserializer selection are visible; continuation extraction, page termination, cancellation during iteration and limit enforcement depend on omitted collection implementations.",
+      "Experimental attributes shown on private cache fields are not evidence of additional public experimental APIs, and cache-field declarations alone do not establish subclient factories or caching behavior.",
+      "No obsolete members or explicit earlier-release forwarding shims are shown in this request, so no Backcompat purpose is inferred from suppression or handwritten status alone.",
+      "Only two bounded src/Custom excerpts were supplied: AgentAdministration.RestClient.cs lines 1–412 and AgentAdministrationClient.cs lines 1–309. Coverage reports 841 discovered files, 789 eligible files and two captured files; skipped files and later lines cannot be assessed, and no library-wide absence conclusion follows.",
+      "Generated counterparts and the implementations of request builders, collection results, conversion and serialization helpers, feature policy, and telemetry scopes were not supplied. Conclusions concern the visible handwritten call sites and suppression attributes, not those unseen internals.",
+      "The manifest-version overloads accept a manifestId but the shown request calls do not pass it; the sync overload asserts options non-null before defaulting it. These observations limit the claimed semantics without proving service behavior.",
+      "The two captured source files are under src/Custom, which the supplied .NET guidance classifies as handwritten; the generated folder and other sources are outside this review."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministration.RestClient.cs",
+      "startLine": 1,
+      "endLine": 847,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "70084829342be49fd74db9f14408ba131edcb49367fce61cb2c3cf16498e1cf1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationClient.cs",
+      "startLine": 1,
+      "endLine": 1179,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd4baac5c673547e6b644d5be883e5a0339865e47cb3bee7884365915b41d6ea"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentAdministrationSettings.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e08d610c4b8dc70eaaf82f91946970a8ff9c9a1f3dc9bf7353651a63778ffb08"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentListOrder.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5c333273664e3112061f6c203ccb364157a22a6c6138805582ee3e33492adde"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentOptimizationJob.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "258c22f69a08aaede8a02f90a8f4ce1bf2bb0d29eef16ed341c85c81b60a9646"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentOptimizationJobs.cs",
+      "startLine": 1,
+      "endLine": 99,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "530a4e4ef6c1c1941d31a65ed2bf35e791b16bd6dbe5ac35d4cc542c969d7cc9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentSessionFiles.cs",
+      "startLine": 1,
+      "endLine": 249,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6860f8ba6b2067d2b4b0e5f1345328b879273fb0c5b8dd992ed7fb485512eda7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/AgentToolboxes.cs",
+      "startLine": 1,
+      "endLine": 226,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7b3f439b7c5be16a833bb0e425772fbf8120f61b5d06fd012310e4c749d0da75"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BetaVoiceAgentEndpointConversations.cs",
+      "startLine": 1,
+      "endLine": 487,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1d3f0b9bb7fbdd3bf1ae77db9a4c17f52cef7182f1aaaa2fc6c302d0230ff15d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BetaVoiceAgentTelephony.cs",
+      "startLine": 1,
+      "endLine": 694,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "64ab07b4ebf6af0fb298bd30302914a7e9df1c40d056421e641ed15dd11cacaa"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/BrowserAutomationPreviewToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6205f37a2e2c663b7aafc83e9cd5b23c91c6a7a3e37c2cf9b3fef40697e7f4cb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ClientConnectionProviderExtensions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0831f33d48f5b88de54fdab9c0b91606b5cdb9d76f2f070391eb692f760c664a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.Experimental.cs",
+      "startLine": 1,
+      "endLine": 8,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e3a7aaadeec7a321140a5e9f92469d24d781e15b91a37b6d74a6478b0128f70e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.Projects.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f66a06ac1bd633a24c63c4c5944066d781470ea42ac12496f30bfa3a8d5b0cd4"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeGenStubs.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1fd661dd870ad180ea65a2d04a9c2cdeade17d5169df4c9d770dd3af349d8642"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CodeInterpreterToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "065d413f0e68170cc183753cbb1c6a65ace0edbbb6d3997a1bd4a453e2d0a517"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/CreateAgentFromCodeOptions.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "56613b54fcde5675f66638787156a3afa5463798168c34d42a9dc789617921cf"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/DeclarativeAgentDefinition.cs",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "29345be646e85efe6cf87bcd85c2978f6b19ba82aeef8cd6b16855fef77ace3b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/FabricIQPreviewToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7253b4231499dc71d962e26a80563f024bc0e3f6e430164040cf995cfdf58a5b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/HostedAgentDefinition.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "936f15dbcbba5b0d250da6f0f0c46ee0c4dd5b212f567c8288f1567fdd5a0626"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/ClientPipelineExtensions.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "03031b821e4ecd3ad756574ada8df37e1e305f6236674152546c1d8a50da8924"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/FoundryFeaturesPolicy.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5c59cfdd805a593b73e2c3c99ae59559c9db968054ba9deb6ff53ce24643d466"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/FoundryOpenAIError.cs",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "617512f93b2b197f10ad5a2215fec5acea6255366f3346eee9a13207e01aeb99"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalCreateAgentRequest.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d49eaa4d3b4d5ed157715f41dce3ef8fa9edba66a1383ba309bc84f599fb2260"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAIAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 94,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8f0fa0d42a31548f7ae81be783b30700349ea3cec9c576611553dcdbada9194a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAICollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2024aac18f01fdc834a57b07c4418a628660295e99386fecc457248380ecd19b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAICollectionResultOptions.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4fe5ce9c8d93d92fedf4571bf69f1fba59a01bdc3f2bfa5cbdf9542dd2be5a07"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalOpenAIPaginatedListResultOfT.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "18b827e62b7a9345f18af2b8b301344781cfe98e649fa46796ff2897567b87d6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Internal/InternalUpdateAgentRequest.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d9fc794965a2bca2104f062faba8f3a2f32423c6b641ff310603e1049cf62b3b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/JsonPatchExtensions.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "623e3ab0a6d3767b6658ebdcaecbba7c3baf476d613b636a26920b25499f22f5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolExtensions.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "383ecb936c7850dcb53d121068513a28e82e92bfbfc75c22d18948a420d183bc"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolboxTool.Serialization.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f1f0fd7f39b46d4e46cbbf4f485448d82a042292ff7f5392ae0b60495eea0955"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/McpToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "723c503d8b7cae24f4f86899f5daa946b5c27328fc85fd4972c656caba87b471"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ModelSamplingParams.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f10470ee021b49ea23ca4003bf7516b2d8ba82070228d2cb0f96d483dce3ae6e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectAgentSkills.cs",
+      "startLine": 1,
+      "endLine": 168,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2cdf50fd6b4a4341c45061b7dee9aa0572b5a63fd73d13cd224efe5e8e8c84aa"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentDefinition.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "829517d356e84195018d6c78537690b7fc0e0c2f9a4720dbe7d09912f28fa148"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentRecord.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5fd5168a75ab2b58146d82c26a7e33509f88b05d92c7e43e00d1f1ebdfe8b274"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentVersion.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8a3c2bdd14d1d7530baaaad1a3dd3279cff0137927155b38b697b2389c8cf4da"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentVersionCreationOptions.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2f5a59b97c0882197824e30d237ced079d5d93d2214a160a2f4a24d8e1f2ee74"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ProjectsAgentsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 306,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0e9929703fb3e147452ec19d6989052b13dcff2f7755a3970fb4075922b29c03"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/PstnTelephonyTransferDestination.cs",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3d325d76b53bc7062d782db54db59d98c545f3434a6b56f52282dceabd0b74ef"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ResponsesToolExtensions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "82250654d953057fbf859f90382c607b4a030f977d4fc9a074769e4361227ef6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/SessionLogEvent.Serialization.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7360a614c5c5e7ee28a96f050ff49b80988565b7b9140e7058898e55c6e71c6f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ShellToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f4ec29f06537b47e754c769dc56147130b859b9796bf8c224d91a52c9e96072e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/StructuredInputDefinition.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aa197efc6b1e6c779e4b74fe4dbff867f377dd27b716ded66f1f97aa45320f9f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/OpenTelemetryConstants.cs",
+      "startLine": 1,
+      "endLine": 110,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d7681c9359b5deddced44be60d3afbcee36505936ef3ce5c547befc15e070807"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/OpenTelemetryScope.cs",
+      "startLine": 1,
+      "endLine": 865,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d974c729b2fc01e11df32ae47d5bb3a09e929a01b7e245c039910a3a6170c5d4"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/RecordedResponse.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c853aa6d2d8ff8e42ffab6ea80f040d3ca047901dfc5e4064c457cb211c65b03"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/Telemetry/TelemetryObjectSerialization.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "96bc2a316227db586400dd14427664ea81ccdd78861775dd34f0169022eeb27c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/TelemetryEndpointKind.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "635b7c966e045fa64166cc12ba53d5398fce3d0420ad7a0778797035922847f3"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ToolChoiceOption.Serialization.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0eac9098fac3ae8f787e4efe6f1c87c44774eaac3c03e6f477950731ae2173e5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/ToolChoiceOption.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3ac4dd38ec0f17d1e3c05986514078bc8d8a46f2e758702f40d86078a17bdf90"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VersionIndicatorType.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a5845acf9d13eb2e73858fece5fcbc2c81a1a650d518e24f764ac17dfc177626"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentDefinition.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a392b8fd462c832fecc2b1bbf99a17a61f539f4bdc8a2c396688e7aef69c9e47"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentLlmGeneratedGreetingConfig.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4b2e4cfccdb8ec3f03312c121fc681dcb985b334249cacccf0a5da2ab65b56df"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMaxOutputTokens.Serialization.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b7673e40614a6f7e9d926fe8afd7db303b3cfe0f9e5b013e2cb64b695bd15972"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMaxOutputTokens.cs",
+      "startLine": 1,
+      "endLine": 106,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cf2e041947c51206ec86d9e1510b79f83b7691b629c0b300f381f63204a4d679"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMcpTool.Serialization.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "57c3a7b2da4c953d29654177b338175d1082bcd01a724d080688450eeb05370e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentMcpTool.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "baf222c5483b6c527631074ff2a3624d994986a58f4fe18bc962fa1bd14c9d42"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceAgentToolChoiceLiteral.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b9a07ee6fa6c95a563d5d35b26bc8631f712ac0d9c13f754fa23b8cd81db5bd"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/VoiceConversation.cs",
+      "startLine": 1,
+      "endLine": 10,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6669f4cdab4a171ccbe3c8857173b5275a4d51239d0e084de79d58e5bed8c24c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WebIQPreviewToolboxTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6a41084aac8462bf8a9a6e5af7bbb921082c28fb60af4e0f4695329d433a8505"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WebSearchToolExtensions.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b39dbee9d8b86abc640017823140656da0dc2d8865764ad9ff358acadc1f1172"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Custom/WorkflowAgentDefinition.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a05f0e4a3ee55c1b7b61f1101cf8d2ab7f1976bdd94670dbcd9aa06ef4ab46cb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/ClientResultExtensions.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f1acb8d48672e93c8da3451f35d1666b05d575ee3876d65c41e0c08e5f5a7880"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/CustomSerializationHelpers.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "952de07e0f27ed925d32b2ff0e6b29da422bcb20621f3ff6ef40298e85b23840"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/FileHelper.cs",
+      "startLine": 1,
+      "endLine": 88,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6e4743e228bfd5c0f4eecbd50f45b82d8e6d172b625a1a65c5b00d8f134b042a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects.Agents/src/Helpers/ResponseItemHelpers.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "daadff044f158f82760cbd6966647efede3737a9e22aa2c240401c7bb91ee4bc"
+    }
+  ]
+}
