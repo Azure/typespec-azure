@@ -398,8 +398,7 @@ it("does not infer a resource occurrence from a list alone", async () => {
 it("checks the response schema of a PATCH-only resource", async () => {
   await tester
     .expect(
-      (t) => `
-      ${models}
+      t.code`${models}
       @armResourceOperations interface Widgets {
         @patch @armResourceUpdate(Widget)
         ${t.op("update")}(...ResourceInstanceParameters<Widget>, @bodyRoot body: Widget): ArmResponse<Other>;
