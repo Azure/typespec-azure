@@ -1,12 +1,12 @@
 A resource operation must use the ARM operation template or decorator that matches its HTTP method. For custom resource operations, use the matching decorator below. If you use a generic ARM resource operation decorator, set its `operationType` to a matching value.
 
-| HTTP method | Resource operation decorator             | Generic `operationType` |
-| ----------- | ---------------------------------------- | ----------------------- |
-| PUT         | `@armResourceCreateOrUpdate`             | `createOrUpdate`        |
-| GET         | `@armResourceRead` or `@armResourceList` | `read` or `list`        |
-| PATCH       | `@armResourceUpdate`                     | `update`                |
-| DELETE      | `@armResourceDelete`                     | `delete`                |
-| POST        | `@armResourceAction`                     | `action`                |
+| HTTP method | Resource operation decorator                                    | Generic `operationType`     |
+| ----------- | --------------------------------------------------------------- | --------------------------- |
+| PUT         | `@armResourceCreateOrUpdate`                                    | `createOrUpdate`            |
+| GET         | `@armResourceRead`, `@armResourceList`, or `@armResourceAction` | `read`, `list`, or `action` |
+| PATCH       | `@armResourceUpdate`                                            | `update`                    |
+| DELETE      | `@armResourceDelete`                                            | `delete`                    |
+| POST        | `@armResourceAction`                                            | `action`                    |
 
 #### ❌ Incorrect
 
@@ -48,8 +48,4 @@ A missing or mismatched decorator can prevent tools from associating the operati
 
 ## Suppression
 
-Suppress only when the matching template or decorator would change an existing API contract. Place the directive directly above the operation and state why the existing contract must be preserved:
-
-```tsp
-#suppress "@azure-tools/typespec-azure-resource-manager/use-operation-decorator" "<reason the existing API contract must be preserved>"
-```
+This diagnostic should almost never be suppressed. Adding the appropriate operation decorator has no impact on the wire API. Omitting it can affect Bicep, management SDKs, and other resource-aware artifacts generated from the API specification.

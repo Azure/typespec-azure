@@ -57,6 +57,8 @@ import type {
   FeatureDecorator,
   FeatureOptionsDecorator,
   FeaturesDecorator,
+  NonStandardResourceDecorator,
+  NonStandardResourceOptions,
 } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import { reportDiagnostic } from "./lib.js";
 import {
@@ -75,9 +77,15 @@ import {
   type ArmResourceOperations,
   getArmResourceOperationData,
   getArmResourceOperationList,
+  isProviderOperation,
   resolveResourceOperations,
 } from "./operations.js";
-import { getArmResource, listArmResources, registerArmResource } from "./private.decorators.js";
+import {
+  getArmResource,
+  listArmResources,
+  registerArmResource,
+  registerNonStandardResource,
+} from "./private.decorators.js";
 import {
   evaluateResourceNameExpression,
   getResourceNameExpression,
@@ -428,6 +436,14 @@ export const $customAzureResource: CustomAzureResourceDecorator = (
   const optionsValue = options ?? { isAzureResource: false };
   if (isTemplateDeclaration(entity)) return;
   setCustomResource(program, entity, optionsValue);
+};
+
+export const $nonStandardResource: NonStandardResourceDecorator = (
+  context: DecoratorContext,
+  entity: Model,
+  options?: NonStandardResourceOptions,
+) => {
+  registerNonStandardResource(context, entity, options);
 };
 
 function getProperty(
@@ -955,8 +971,12 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
   // Add the unmarked operations
   const resolved: StructuralProvider = {
     resources: resources,
-    providerOperations: [
-      ...getUnassociatedOperationsForContainer(program, providerNamespace),
+    providerOperations: dedupeProviderOperations([
+      ...getUnassociatedOperationsForContainer(
+        program,
+        providerNamespace,
+        getAttachedOperations(resources),
+      ),
       ...[...unmatchedLists.values()].filter(
         (list) =>
           isTypeDeclaredInNamespace(list.operation, providerNamespace) &&
@@ -964,7 +984,7 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
             resource.operations.lists.some((operation) => operation.operation === list.operation),
           ),
       ),
-    ],
+    ]),
   };
 
   programProviders.set(providerNamespace, resolved);
@@ -1653,10 +1673,55 @@ export function getUnassociatedOperations(program: Program): ArmResourceOperatio
 function getUnassociatedOperationsForContainer(
   program: Program,
   container: Namespace | Interface,
+  attachedOperations?: Set<Operation>,
 ): ArmResourceOperation[] {
-  return getAllOperations(program, container)
-    .map((op) => getResourceOperation(program, op))
+  return getAllOperations(program, container, attachedOperations)
+    .map((op) => getResourceOperation(program, op) ?? getNamespaceProviderOperation(program, op))
     .filter((op) => op !== undefined) as ArmResourceOperation[];
+}
+
+function getNamespaceProviderOperation(
+  program: Program,
+  operation: Operation,
+): ArmResourceOperation | undefined {
+  if (operation.interface !== undefined || operation.namespace === undefined) return undefined;
+  if (!isProviderOperation(program, operation)) return undefined;
+  const [httpOp, _] = getHttpOperation(program, operation);
+  return {
+    path: httpOp.path,
+    httpOperation: httpOp,
+    name: operation.name,
+    kind: "other",
+    operation: operation,
+    operationGroup: operation.namespace.name,
+    resourceModelName: "",
+  };
+}
+
+function getAttachedOperations(resources: StructuralResolvedResource[]): Set<Operation> {
+  const attached = new Set<Operation>();
+  for (const resource of resources) {
+    const { lifecycle, lists, actions } = resource.operations;
+    for (const operation of [
+      ...Object.values(lifecycle).flat(),
+      ...lists,
+      ...actions,
+      ...(resource.associatedOperations ?? []),
+    ]) {
+      if (operation !== undefined) attached.add(operation.operation);
+    }
+  }
+  return attached;
+}
+
+function dedupeProviderOperations(operations: ArmResourceOperation[]): ArmResourceOperation[] {
+  const seen = new Set<string>();
+  return operations.filter((operation) => {
+    const key = `${operation.httpOperation.verb} ${operation.path} ${operation.name}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function getResourceOperation(
@@ -1687,24 +1752,33 @@ function isArmResourceOperation(program: Program, operation: Operation): boolean
   return getArmResourceOperationData(program, operation) !== undefined;
 }
 
-function getAllOperations(program: Program, container: Namespace | Interface): Operation[] {
+function getAllOperations(
+  program: Program,
+  container: Namespace | Interface,
+  attachedOperations?: Set<Operation>,
+): Operation[] {
   const operations: Operation[] = [];
   for (const op of container.operations.values()) {
     if (
       op.kind === "Operation" &&
       op.isFinished &&
       (!isTemplateDeclarationOrInstance(op) || isTemplateInstance(op)) &&
-      !isArmResourceOperation(program, op)
+      (!isArmResourceOperation(program, op) ||
+        // A provider operation that is also a resource operation stays with its resource,
+        // unless that resource is not registered.
+        (attachedOperations !== undefined &&
+          isProviderOperation(program, op) &&
+          !attachedOperations.has(op)))
     ) {
       operations.push(op);
     }
   }
   if (container.kind === "Namespace") {
     for (const child of container.namespaces.values()) {
-      operations.push(...getAllOperations(program, child));
+      operations.push(...getAllOperations(program, child, attachedOperations));
     }
     for (const iface of container.interfaces.values()) {
-      operations.push(...getAllOperations(program, iface));
+      operations.push(...getAllOperations(program, iface, attachedOperations));
     }
   }
   return operations;

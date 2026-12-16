@@ -1,9 +1,5 @@
 import { Tester } from "#test/tester.js";
-import {
-  createLinterRuleTester,
-  mockFile,
-  type LinterRuleTester,
-} from "@typespec/compiler/testing";
+import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeAll, it } from "vitest";
 import { useProviderOperationVerbRule } from "../../src/rules/use-provider-operation-verb.js";
 
@@ -11,21 +7,7 @@ let tester: LinterRuleTester;
 const code = "@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb";
 
 beforeAll(async () => {
-  // The provider decorator is not available on the December release branch.
-  const runner = await Tester.files({
-    "provider-operation.js": mockFile.js({
-      $decorators: {
-        "Azure.ResourceManager": { providerOperation: function $providerOperation() {} },
-      },
-    }),
-    "provider-operation.tsp": `
-      import "./provider-operation.js";
-      namespace Azure.ResourceManager;
-      extern dec providerOperation(target: TypeSpec.Reflection.Operation);
-    `,
-  })
-    .import("./provider-operation.tsp")
-    .createInstance();
+  const runner = await Tester.createInstance();
   tester = createLinterRuleTester(
     runner,
     useProviderOperationVerbRule,

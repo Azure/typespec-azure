@@ -8,7 +8,11 @@ import {
 } from "@typespec/compiler";
 import { getOperationVerb } from "@typespec/http";
 import { getResourceTypeForKeyParam, getSegment } from "@typespec/rest";
-import { getArmResourceOperationData, isArmCollectionAction } from "../operations.js";
+import {
+  getArmResourceOperationData,
+  isArmCollectionAction,
+  isProviderOperation,
+} from "../operations.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
 export const useProviderOperationVerbRule = createRule({
@@ -58,11 +62,7 @@ function isArmProviderOperation(program: Program, operation: Operation): boolean
     return false;
   }
 
-  // The provider decorator ships separately from this rule.
-  if (
-    isArmCollectionAction(program, operation) ||
-    operation.decorators.some(({ decorator }) => decorator.name === "$providerOperation")
-  ) {
+  if (isProviderOperation(program, operation) || isArmCollectionAction(program, operation)) {
     return true;
   }
 

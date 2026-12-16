@@ -22,14 +22,8 @@ interface ProviderOperations {
 
 - **Area:** API
 
-A different HTTP method can mislead callers about whether an operation retrieves information or performs an action.
+Provider actions that use verbs other than POST or GET violate the [ARM RPC guidelines](https://eng.ms/docs/products/arm/api_contracts/guidelines/rpc).
 
 ## Suppression
 
-Suppress only when changing the method would break an existing API contract. Place the directive directly above the operation and explain why the method must stay:
-
-```tsp
-#suppress "@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb" "Existing clients call this operation with PUT."
-@put
-checkCapacity is ArmProviderActionSync;
-```
+Suppress only when changing the method would break an existing stable API contract.

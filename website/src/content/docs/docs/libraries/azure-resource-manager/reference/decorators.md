@@ -448,6 +448,24 @@ See more details on [different Azure Resource Manager resource type here.](https
 
 None
 
+### `@providerOperation` {#@Azure.ResourceManager.providerOperation}
+
+Marks an operation as a provider operation rather than an operation on a resource.
+Standard provider action and operations list templates apply this decorator automatically.
+Use resource operation templates or decorators for operations on registered resource models.
+
+```typespec
+@Azure.ResourceManager.providerOperation
+```
+
+#### Target
+
+`Operation`
+
+#### Parameters
+
+None
+
 ### `@resourceBaseType` {#@Azure.ResourceManager.resourceBaseType}
 
 This decorator sets the base type of the given resource, indicating where in the
@@ -747,6 +765,52 @@ The service namespace
 | Name     | Type   | Description                         |
 | -------- | ------ | ----------------------------------- |
 | features | `Enum` | The enum that contains the features |
+
+### `@nonStandardResource` {#@Azure.ResourceManager.Legacy.nonStandardResource}
+
+Registers a model as an Azure Resource Manager resource without requiring the model to follow
+the standard resource shape. The model's properties, the visibility of its `name` property
+and its emitted schema are left unchanged.
+
+ARM operation templates can use a decorated model without requiring it to extend a
+standard resource model. Other template requirements still apply.
+
+This decorator should only be used to describe existing stable APIs whose resource models
+cannot be expressed using the standard resource templates without a breaking change.
+New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+
+If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+resource name parameter and resource type segment. Otherwise, this information comes from the
+resource operations associated with the model.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(options?: valueof Azure.ResourceManager.Legacy.NonStandardResourceOptions)
+```
+
+#### Target
+
+The model to register as a resource
+`Model`
+
+#### Parameters
+
+| Name    | Type                                                                                                            | Description                                          |
+| ------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| options | [valueof `NonStandardResourceOptions`](./data-types.md#Azure.ResourceManager.Legacy.NonStandardResourceOptions) | Options for customizing the behavior of the resource |
+
+#### Examples
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+model Widget {
+  @key("widgetName")
+  @segment("widgets")
+  @path
+  name: string;
+
+  properties?: WidgetProperties;
+}
+```
 
 ### `@renamePathParameter` {#@Azure.ResourceManager.Legacy.renamePathParameter}
 

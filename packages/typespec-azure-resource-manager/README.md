@@ -105,6 +105,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/require-error-decorator`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/require-error-decorator)                                     | Require @error on 4xx and 5xx response models, except HEAD 404 responses.                                                                                                                                                                             |
 | [`@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/tracked-resource-required-operations)           | Tracked ARM resources must define PUT and PATCH lifecycle operations.                                                                                                                                                                                 |
 | [`@azure-tools/typespec-azure-resource-manager/resource-missing-list`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-missing-list)                                         | ARM resources must have a list operation at their containing or parent scope.                                                                                                                                                                         |
+| [`@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation)                       | Ensure ARM operations are associated with registered resources or explicitly marked as provider operations.                                                                                                                                           |
 
 ## Decorators
 
@@ -130,6 +131,7 @@ Available ruleSets:
 - [`@featureFiles`](#@featurefiles)
 - [`@identifiers`](#@identifiers)
 - [`@locationResource`](#@locationresource)
+- [`@providerOperation`](#@provideroperation)
 - [`@resourceBaseType`](#@resourcebasetype)
 - [`@resourceGroupResource`](#@resourcegroupresource)
 - [`@singleton`](#@singleton)
@@ -577,6 +579,24 @@ See more details on [different Azure Resource Manager resource type here.](https
 
 None
 
+#### `@providerOperation`
+
+Marks an operation as a provider operation rather than an operation on a resource.
+Standard provider action and operations list templates apply this decorator automatically.
+Use resource operation templates or decorators for operations on registered resource models.
+
+```typespec
+@Azure.ResourceManager.providerOperation
+```
+
+##### Target
+
+`Operation`
+
+##### Parameters
+
+None
+
 #### `@resourceBaseType`
 
 This decorator sets the base type of the given resource, indicating where in the
@@ -755,6 +775,7 @@ model ContosoApplianceAgent is TrackedResource<ContosoApplianceProperties> {
 - [`@feature`](#@feature)
 - [`@featureOptions`](#@featureoptions)
 - [`@features`](#@features)
+- [`@nonStandardResource`](#@nonstandardresource)
 - [`@renamePathParameter`](#@renamepathparameter)
 
 #### `@armExternalType`
@@ -887,6 +908,52 @@ The service namespace
 | Name     | Type   | Description                         |
 | -------- | ------ | ----------------------------------- |
 | features | `Enum` | The enum that contains the features |
+
+#### `@nonStandardResource`
+
+Registers a model as an Azure Resource Manager resource without requiring the model to follow
+the standard resource shape. The model's properties, the visibility of its `name` property
+and its emitted schema are left unchanged.
+
+ARM operation templates can use a decorated model without requiring it to extend a
+standard resource model. Other template requirements still apply.
+
+This decorator should only be used to describe existing stable APIs whose resource models
+cannot be expressed using the standard resource templates without a breaking change.
+New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+
+If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+resource name parameter and resource type segment. Otherwise, this information comes from the
+resource operations associated with the model.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(options?: valueof Azure.ResourceManager.Legacy.NonStandardResourceOptions)
+```
+
+##### Target
+
+The model to register as a resource
+`Model`
+
+##### Parameters
+
+| Name    | Type                                                                | Description                                          |
+| ------- | ------------------------------------------------------------------- | ---------------------------------------------------- |
+| options | [valueof `NonStandardResourceOptions`](#nonstandardresourceoptions) | Options for customizing the behavior of the resource |
+
+##### Examples
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+model Widget {
+  @key("widgetName")
+  @segment("widgets")
+  @path
+  name: string;
+
+  properties?: WidgetProperties;
+}
+```
 
 #### `@renamePathParameter`
 
