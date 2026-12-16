@@ -105,6 +105,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/tracked-resource-required-operations)           | Tracked ARM resources must define PUT and PATCH lifecycle operations.                                                                                                                                                                                 |
 | [`@azure-tools/typespec-azure-resource-manager/resource-missing-list`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-missing-list)                                         | ARM resources must have a list operation at their containing or parent scope.                                                                                                                                                                         |
 | [`@azure-tools/typespec-azure-resource-manager/model-as-resource`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/model-as-resource)                                                 | Model resource-shaped ARM operations as resource operations.                                                                                                                                                                                          |
+| [`@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation)                       | Ensure ARM operations are associated with registered resources or explicitly marked as provider operations.                                                                                                                                           |
 
 ## Decorators
 
@@ -130,6 +131,7 @@ Available ruleSets:
 - [`@featureFiles`](#@featurefiles)
 - [`@identifiers`](#@identifiers)
 - [`@locationResource`](#@locationresource)
+- [`@providerOperation`](#@provideroperation)
 - [`@resourceBaseType`](#@resourcebasetype)
 - [`@resourceGroupResource`](#@resourcegroupresource)
 - [`@singleton`](#@singleton)
@@ -572,6 +574,24 @@ See more details on [different Azure Resource Manager resource type here.](https
 ##### Target
 
 `Model`
+
+##### Parameters
+
+None
+
+#### `@providerOperation`
+
+Marks an operation as a provider operation rather than an operation on a resource.
+Standard provider action and operations list templates apply this decorator automatically.
+Use resource operation templates or decorators for operations on registered resource models.
+
+```typespec
+@Azure.ResourceManager.providerOperation
+```
+
+##### Target
+
+`Operation`
 
 ##### Parameters
 
