@@ -777,6 +777,7 @@ model ContosoApplianceAgent is TrackedResource<ContosoApplianceProperties> {
 - [`@featureOptions`](#@featureoptions)
 - [`@features`](#@features)
 - [`@nonStandardResource`](#@nonstandardresource)
+- [`@nonStandardResourceOperation`](#@nonstandardresourceoperation)
 - [`@renamePathParameter`](#@renamepathparameter)
 
 #### `@armExternalType`
@@ -955,6 +956,26 @@ model Widget {
   properties?: WidgetProperties;
 }
 ```
+
+#### `@nonStandardResourceOperation`
+
+Overrides the ARM resource metadata associated with an operation.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(resourceType: Model, options: valueof Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions)
+```
+
+##### Target
+
+The operation to associate with the resource.
+`Operation`
+
+##### Parameters
+
+| Name         | Type                                                                                  | Description                      |
+| ------------ | ------------------------------------------------------------------------------------- | -------------------------------- |
+| resourceType | `Model`                                                                               | The associated resource model.   |
+| options      | [valueof `NonStandardResourceOperationOptions`](#nonstandardresourceoperationoptions) | ARM resource operation metadata. |
 
 #### `@renamePathParameter`
 
