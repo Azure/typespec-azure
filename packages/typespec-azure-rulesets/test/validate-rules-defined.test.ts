@@ -100,6 +100,17 @@ describe("expect all rules to be defined", () => {
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });
 
+  it("keeps ARM resource list validation opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-missing-list";
+    strictEqual(
+      ResourceManagerLinter.rules.filter((rule) => rule.name === "resource-missing-list").length,
+      1,
+    );
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
   it("keeps combined SDK naming guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/use-correct-verb";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
@@ -318,6 +329,14 @@ describe("expect all rules to be defined", () => {
 
   it("keeps ARM resource-group path guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps required tracked-resource operations opt-in", () => {
+    const ruleName =
+      "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });

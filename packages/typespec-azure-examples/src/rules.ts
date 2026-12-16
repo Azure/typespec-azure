@@ -1,4 +1,5 @@
 import { isQuotedScalar, locationAt, type LoadedExampleFile } from "./loader.js";
+import { API_VERSION_PLACEHOLDER, PLACEHOLDER_TOKEN } from "./placeholders.js";
 import type { ExampleDiagnostic } from "./types.js";
 
 /** File-level metadata keys allowed to be `$`-prefixed. */
@@ -11,6 +12,8 @@ export interface SemanticContext {
    * `since ∈ service.yaml` check is skipped (e.g. no `service.yaml` was found).
    */
   readonly serviceVersions?: readonly string[];
+  /** Set to false when the consumer has no API version to substitute. Defaults to true. */
+  readonly allowApiVersionPlaceholder?: boolean;
 }
 
 /** Run all per-file semantic rules (RFC §3) against a single loaded file. */
@@ -77,7 +80,7 @@ function checkOperation(
     checkResponses(file, operation, i, v.responses, diagnostics);
     checkSince(file, ctx, operation, i, v, diagnostics);
     checkExplicitApiVersion(file, operation, i, v.request, diagnostics);
-    checkPlaceholders(file, operation, i, v, diagnostics);
+    checkPlaceholders(file, ctx, operation, i, v, diagnostics);
 
     const title = typeof v.title === "string" ? v.title : "";
     const hasSince = typeof v.since === "string";
@@ -196,23 +199,39 @@ function checkExplicitApiVersion(
   }
 }
 
-const PLACEHOLDER_RE = /\{([A-Za-z0-9._-]+)\}/g;
-
 function checkPlaceholders(
   file: LoadedExampleFile,
+  ctx: SemanticContext,
   operation: string,
   index: number,
   variant: Record<string, unknown>,
   diagnostics: ExampleDiagnostic[],
 ): void {
   const offenders = new Set<string>();
-  collectStrings(variant, (value) => {
-    let match: RegExpExecArray | null;
-    PLACEHOLDER_RE.lastIndex = 0;
-    while ((match = PLACEHOLDER_RE.exec(value)) !== null) {
-      if (match[1] !== "api-version") offenders.add(match[0]);
+  let usesApiVersion = false;
+  const check = (value: string) => {
+    for (const [token] of value.matchAll(PLACEHOLDER_TOKEN)) {
+      if (token === API_VERSION_PLACEHOLDER) {
+        usesApiVersion = true;
+      } else if (token !== "{{" && token !== "}}") {
+        offenders.add(token);
+      }
     }
-  });
+  };
+  collectStrings(variant.request, check);
+  collectStrings(variant.responses, check);
+  if (usesApiVersion && ctx.allowApiVersionPlaceholder === false) {
+    diagnostics.push(
+      diag(
+        file,
+        [operation, index],
+        "error",
+        "unversioned-placeholder",
+        () => "The {api-version} placeholder requires a versioned service.",
+        operation,
+      ),
+    );
+  }
   if (offenders.size > 0) {
     diagnostics.push(
       diag(
@@ -221,7 +240,7 @@ function checkPlaceholders(
         "error",
         "unsupported-placeholder",
         () =>
-          `Unsupported placeholder(s) ${[...offenders].map((o) => `'${o}'`).join(", ")}. '{api-version}' is the only supported placeholder.`,
+          `Unsupported placeholder(s) ${[...offenders].map((o) => `'${o}'`).join(", ")}. '{api-version}' is the only supported placeholder. Use '{{' and '}}' for literal braces.`,
         operation,
       ),
     );
