@@ -1,6 +1,0 @@
-# New libraries with handwritten code found in the December 16 refresh. Scans are committed;
-# review only (no rescan).
-dotnet:azure.resourcemanager.networksecurity:module-v1
-dotnet:azure.resourcemanager.sovereign:module-v1
-go:github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sovereign/armsovereign:module-v1
-python:azure-mgmt-sovereign:module-v1

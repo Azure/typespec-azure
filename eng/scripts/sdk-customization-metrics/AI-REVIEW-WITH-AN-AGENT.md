@@ -22,33 +22,42 @@ is bounded, including libraries whose assessments are complete.
 
 The December 16 refresh rescanned every library whose folder changed. A rescan keeps its
 library's last review when its evidence is identical (same files, line ranges and text; see
-`carriedAnalysis` in `store.ts`), which covered 237 libraries. Two lists remain:
+`carriedAnalysis` in `store.ts`), which covered 237 libraries. Everything still needing review
+is in two lists, done in this order:
 
-- [`review-targets/rereview-2026-12.txt`](./review-targets/rereview-2026-12.txt): 108 libraries
-  whose handwritten code changed (74 .NET, 14 Python, 12 Java, 7 Go, 1 JavaScript). Their
-  December scans were **not** committed, so the dashboard keeps showing their last reviewed
-  scan. Rescan them first, as in the November re-review, and commit each batch's scan records
-  together with its reviews.
-- [`review-targets/new-2026-12.txt`](./review-targets/new-2026-12.txt): 4 new libraries with
-  handwritten code. Their scans are committed; review only.
+1. [`review-targets/rereview-2026-12.txt`](./review-targets/rereview-2026-12.txt): 108 libraries
+   whose handwritten code changed (74 .NET, 14 Python, 12 Java, 7 Go, 1 JavaScript). Their
+   December scans were **not** committed, so the dashboard keeps showing their last reviewed
+   scan. Rescan them first and commit each batch's scan records together with its reviews.
+   11 cohorts (10 x 10, then 8).
+2. [`review-targets/review-only-2026-12.txt`](./review-targets/review-only-2026-12.txt): 38
+   libraries whose scans are committed: 4 new libraries with handwritten code, then the 34
+   JavaScript libraries from the November JavaScript run (its 35th is in list 1). Review only.
+   4 cohorts (10, 10, 10, 8).
 
 ```bash
 cd eng/scripts/sdk-customization-metrics
 export AM="copilot/gpt-6.1-sol" RM="copilot/gpt-6-sol"
-# once: rescan the 108 (no --skip-unchanged); do NOT commit these scan records yet
+# once: rescan list 1 (no --skip-unchanged); do NOT commit these scan records yet
 mise exec -- node cli.ts collect --state state --from-inventory --plane all --reader git \
   --only @review-targets/rereview-2026-12.txt
 review() {
   mise exec -- node cli.ts review --state state --plane all --exchange .local/exchange-2026-12 \
     --analyst-model "$AM" --reviewer-model "$RM" --only "$1" --limit 10
 }
-# review @review-targets/rereview-2026-12.txt   (11 cohorts: 10 x 10, then 8)
-# review @review-targets/new-2026-12.txt        (1 cohort of 4)
+# review @review-targets/rereview-2026-12.txt     # list 1
+# review @review-targets/review-only-2026-12.txt  # list 2
 ```
 
-Commit messages say "December batch N". The JavaScript run below is a separate list.
+Commit messages say "December batch N" (numbered across both lists, 1 to 15).
 
-## JavaScript run, November 2026 (to do)
+JavaScript evidence differs from other languages (`guidelines/javascript.md`): merge-flow edits
+are the changed lines of a `src/` file with 3 lines of context, not the whole file; where the
+generated copy has newer code that `src/` lacks, suspect a missed merge (an author bug), not a
+customization; full wrappers (`src/generated/`) are handwritten code around the emitter output,
+so report what the wrapper adds, not "wraps the generated client".
+
+## JavaScript run, November 2026 (folded into the December run)
 
 Scope: the 35 JavaScript libraries in
 [`review-targets/javascript-2026-11.txt`](./review-targets/javascript-2026-11.txt), which have
