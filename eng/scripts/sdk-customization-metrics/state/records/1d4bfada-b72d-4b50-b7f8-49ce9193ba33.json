@@ -1,0 +1,987 @@
+{
+  "schemaVersion": 1,
+  "id": "1d4bfada-b72d-4b50-b7f8-49ce9193ba33",
+  "observedAt": "2026-12-16T22:31:59.641Z",
+  "identity": "dotnet:azure.messaging.webpubsub.chat:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Messaging.WebPubSub.Chat",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "e57eb7f440f476b1b09614b72d90cec69941bd5d"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 108,
+    "eligibleFiles": 83,
+    "capturedFiles": 11,
+    "skipped": [
+      {
+        "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/BuiltInChatRoles.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    /// <summary> Built-in roles supported by Web PubSub Chat. </summary>\n    public static class BuiltInChatRoles\n    {\n        /// <summary> The default user role with room creation and room listing permissions. </summary>\n        public const string UserNormal = \"user.normal\";\n\n        /// <summary> The room member role with publish, history, and invite permissions. </summary>\n        public const string RoomMember = \"room.member\";\n\n        /// <summary> The room operator role with all room permissions, including removing users. </summary>\n        public const string RoomOperator = \"room.operator\";\n    }\n}\n",
+      "contentHash": "6d82449d6a811f07a173b875854b40f1e6f254c3152f57a49c453eda816f5ff7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/BuiltInChatRoles.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "kind": "unknown",
+      "id": "6e7f85c8df8c930a528be234d8a607952d7b79d276b6d8fe994c513b4eb4d02f"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/ClientAccessUriOptions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    /// <summary>\n    /// Options for generating a client access URI via\n    /// <see cref=\"WebPubSubChatServiceClient.GetClientAccessUri(ClientAccessUriOptions, System.Threading.CancellationToken)\"/>.\n    /// </summary>\n    public class ClientAccessUriOptions\n    {\n        /// <summary>\n        /// Optional user ID to embed in the token. When set, the token is bound to this user.\n        /// </summary>\n        public string UserId { get; set; }\n\n        /// <summary>\n        /// How long the token remains valid. Defaults to one hour.\n        /// </summary>\n        public TimeSpan ExpiresAfter { get; set; } = TimeSpan.FromHours(1);\n    }\n}\n",
+      "contentHash": "378ac07e2407d715b15e8c5ebc8426f1309fad96066dad07ac73cb30f4833829",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/ClientAccessUriOptions.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "kind": "unknown",
+      "id": "fc56e86142201ee6955d61cb1cc2eabb9857c84da14cef365925dfc65347e5cd"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/MessageQueryOptions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    /// <summary> Options for querying messages in a conversation. </summary>\n    public class MessageQueryOptions\n    {\n        /// <summary> Gets or sets the latest message ID (exclusive) for pagination. </summary>\n        public string LatestMessageId { get; set; }\n\n        /// <summary> Gets or sets the earliest message ID (exclusive) for pagination. </summary>\n        public string EarliestMessageId { get; set; }\n\n        /// <summary> Gets or sets the maximum number of result items per page. </summary>\n        public int? MaxPageSize { get; set; }\n    }\n}\n",
+      "contentHash": "476ed05de89d917f7d87a30b30d15af3ac1782a4daae7fddaf20f88a59b8df2b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/MessageQueryOptions.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "kind": "unknown",
+      "id": "4199a8122c3731feb4d3c80770cf5222f9d472759b0638792606bf32c3e82dc1"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessage.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    // PATCH uses UpdateMessageOptions; preserve the original required-argument constructor.\n    [CodeGenSuppress(\"WebPubSubChatMessage\")]\n    public partial class WebPubSubChatMessage\n    {\n        // ModelReaderWriter needs a non-public parameterless constructor for deserialization.\n        internal WebPubSubChatMessage()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"WebPubSubChatMessage\"/>. </summary>\n        /// <param name=\"createdBy\"> User who created the message. </param>\n        /// <param name=\"content\"> Message content. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"createdBy\"/> or <paramref name=\"content\"/> is null. </exception>\n        internal WebPubSubChatMessage(string createdBy, WebPubSubChatMessageContent content)\n        {\n            Argument.AssertNotNull(createdBy, nameof(createdBy));\n            Argument.AssertNotNull(content, nameof(content));\n\n            CreatedBy = createdBy;\n            Content = content;\n        }\n\n        // WebPubSubChatMessage is output-only on the public API; message updates use UpdateMessageOptions.\n        /// <summary> User who created the message. </summary>\n        public string CreatedBy { get; }\n\n        // WebPubSubChatMessage is output-only on the public API; message updates use UpdateMessageOptions.\n        /// <summary> Message content. </summary>\n        public WebPubSubChatMessageContent Content { get; }\n    }\n}\n",
+      "contentHash": "45011896e0164f09fec20b654d4eeec3f083cb13604dfb1231568ceb687d3cff",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessage.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "kind": "unknown",
+      "id": "27931355fc973192b7ff3adada47875f85c3ffc7c120b88c3e06953fe86642b0"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessageContent.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    [CodeGenSuppress(\"WebPubSubChatMessageContent\")]\n    public partial class WebPubSubChatMessageContent\n    {\n        internal WebPubSubChatMessageContent()\n        {\n        }\n\n        /// <summary> Gets the text content. </summary>\n        public string Text { get; }\n\n        /// <summary> Gets the binary content, serialized as a Base64-encoded string. </summary>\n        public BinaryData Binary { get; }\n\n        /// <summary> Creates message content containing text. </summary>\n        /// <param name=\"text\"> The text content. </param>\n        /// <returns> Message content containing only text. </returns>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"text\"/> is null. </exception>\n        public static WebPubSubChatMessageContent FromText(string text)\n        {\n            Argument.AssertNotNull(text, nameof(text));\n\n            return new WebPubSubChatMessageContent(text, null, additionalBinaryDataProperties: null);\n        }\n\n        /// <summary> Creates message content containing binary data. </summary>\n        /// <param name=\"binary\"> The binary content. </param>\n        /// <returns> Message content containing only binary data. </returns>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"binary\"/> is null. </exception>\n        public static WebPubSubChatMessageContent FromBinary(BinaryData binary)\n        {\n            Argument.AssertNotNull(binary, nameof(binary));\n\n            return new WebPubSubChatMessageContent(null, binary, additionalBinaryDataProperties: null);\n        }\n    }\n}\n",
+      "contentHash": "1244fe3f3dfb34c143355a006051d68ae7c96e7226aafeff214c729f6c38e4c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessageContent.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "kind": "unknown",
+      "id": "e9abbebabe9fe38a23fb108db21dc69721fb798d02387e59716ac241705748cb"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatTopic.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    // PATCH uses UpdateTopicOptions, so topic construction must still require a title.\n    [CodeGenSuppress(\"WebPubSubChatTopic\")]\n    [CodeGenSuppress(\"WebPubSubChatTopic\", typeof(string), typeof(WebPubSubChatTopicState))]\n    public partial class WebPubSubChatTopic\n    {\n        // ModelReaderWriter needs a non-public parameterless constructor for deserialization.\n        internal WebPubSubChatTopic()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"WebPubSubChatTopic\"/>. </summary>\n        /// <param name=\"title\"> Topic title. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"title\"/> is null. </exception>\n        public WebPubSubChatTopic(string title)\n        {\n            Argument.AssertNotNull(title, nameof(title));\n\n            Title = title;\n        }\n\n        // Default State to Normal so callers constructing a topic for CreateOrReplaceTopic do not have to pass it.\n        /// <summary>\n        /// Gets or sets the current lifecycle state of the topic. Defaults to <see cref=\"WebPubSubChatTopicState.Normal\"/>.\n        /// On <see cref=\"WebPubSubChatServiceClient.CreateOrReplaceTopic(string, string, WebPubSubChatTopic, MatchConditions, System.Threading.CancellationToken)\"/> (PUT),\n        /// <see cref=\"State\"/> defaults to <see cref=\"WebPubSubChatTopicState.Normal\"/> and the service resets the topic state to <see cref=\"WebPubSubChatTopicState.Normal\"/>\n        /// unless <see cref=\"State\"/> is explicitly set (for example, to <see cref=\"WebPubSubChatTopicState.Archived\"/>).\n        /// </summary>\n        public WebPubSubChatTopicState State { get; set; } = WebPubSubChatTopicState.Normal;\n    }\n}\n",
+      "contentHash": "3c31b5e9a5e873d2f4218991ee0e64e220a156a7ae6d67241e39ba8d0c057b7d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatTopic.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "kind": "unknown",
+      "id": "c563b73a7e47b2652567cf07377e208e665b180be2c169ab24402023f5947f1c"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateMessageOptions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.Core;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    /// <summary> Properties to update on a message. Unset properties are unchanged. </summary>\n    public class UpdateMessageOptions\n    {\n        private string _createdBy;\n        private WebPubSubChatMessageContent _content;\n        private bool _createdByIsSet;\n        private bool _contentIsSet;\n\n        /// <summary> Gets or sets the user who created the message. Leave unset to keep the creator unchanged; assign null to clear it. </summary>\n        public string CreatedBy\n        {\n            get => _createdBy;\n            set\n            {\n                _createdBy = value;\n                _createdByIsSet = true;\n            }\n        }\n\n        /// <summary> Gets or sets the replacement message content. Leave unset to keep the content unchanged; assign null to clear it to empty text. </summary>\n        /// <remarks> Supply either text or binary content. The supplied content replaces the entire existing content, including its type. </remarks>\n        public WebPubSubChatMessageContent Content\n        {\n            get => _content;\n            set\n            {\n                _content = value;\n                _contentIsSet = true;\n            }\n        }\n\n        internal RequestContent ToRequestContent()\n        {\n            var content = new Utf8JsonRequestContent();\n            content.JsonWriter.WriteStartObject();\n            if (_createdByIsSet)\n            {\n                content.JsonWriter.WriteString(\"createdBy\"u8, CreatedBy);\n            }\n            if (_contentIsSet)\n            {\n                content.JsonWriter.WritePropertyName(\"content\"u8);\n                if (Content == null)\n                {\n                    content.JsonWriter.WriteNullValue();\n                }\n                else\n                {\n                    content.JsonWriter.WriteObjectValue(Content, ModelSerializationExtensions.WireOptions);\n                }\n            }\n            content.JsonWriter.WriteEndObject();\n            return content;\n        }\n    }\n}\n",
+      "contentHash": "6d53cf60d59988fdc06aec96635ab519a6e3c3fff46277df6ee7917c20ca48d2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateMessageOptions.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "kind": "unknown",
+      "id": "0fea18188599cdd6bb7b64d105a6f4254c53b216f61ad5fbcd6ac36b852be6ac"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateTopicOptions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.Core;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    /// <summary> Properties to update on a topic. Unset properties are unchanged. </summary>\n    public class UpdateTopicOptions\n    {\n        /// <summary> Gets or sets the topic title. Null leaves the title unchanged. </summary>\n        public string Title { get; set; }\n\n        /// <summary> Gets or sets the topic state. Null leaves the state unchanged. </summary>\n        public WebPubSubChatTopicState? State { get; set; }\n\n        internal RequestContent ToRequestContent()\n        {\n            var content = new Utf8JsonRequestContent();\n            content.JsonWriter.WriteStartObject();\n            if (Title != null)\n            {\n                content.JsonWriter.WriteString(\"title\"u8, Title);\n            }\n            if (State.HasValue)\n            {\n                content.JsonWriter.WriteString(\"state\"u8, State.Value.ToString());\n            }\n            content.JsonWriter.WriteEndObject();\n            return content;\n        }\n    }\n}\n",
+      "contentHash": "949a2c98eac3ee873ee7ed41c226f5b1b49f00720b826d1c6a5bc69a35da4a92",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateTopicOptions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "kind": "unknown",
+      "id": "3d8eeffb61d40e8b069a5e64b755dc21bae1dfcb7affe8e984915cea61aad1b2"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient_helpers.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    public partial class WebPubSubChatServiceClient\n    {\n        private static readonly string[] ChatClientRoles = new[]\n        {\n            \"webpubsub.getGroupState\",\n            \"webpubsub.setGroupState\"\n        };\n\n        // Token generation intentionally does not delegate to WebPubSubServiceClient. Doing so would\n        // require a second options instance and a second pipeline, but ClientOptions cannot be copied\n        // losslessly through its public API: reading Transport does not preserve whether it was explicitly\n        // set, and policies added through AddPolicy cannot be enumerated. Retaining the credentials here\n        // lets both chat operations and token generation use the one pipeline built from the caller's options.\n        private readonly AzureKeyCredential _keyCredential;\n        private readonly TokenCredential _tokenCredential;\n\n        /// <summary>\n        /// Generates a client access URI that a client can use to connect to the Web PubSub Chat service.\n        /// The URI includes a JWT access token as a query parameter.\n        /// </summary>\n        /// <param name=\"options\">Options controlling the generated token. Pass <c>null</c> to use defaults.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <returns>A <see cref=\"Uri\"/> that a client can use to connect, with the access token included.</returns>\n#pragma warning disable AZC0015 // Unexpected client method return type.\n        public virtual Uri GetClientAccessUri(\n            ClientAccessUriOptions options = null,\n            CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = ClientDiagnostics.CreateScope(\"WebPubSubChatServiceClient.GetClientAccessUri\");\n            scope.Start();\n            try\n            {\n                options ??= new ClientAccessUriOptions();\n                TimeSpan expiresAfter = GetExpiresAfter(options);\n\n                string token = _keyCredential != null\n                    ? GenerateClientToken(options, expiresAfter)\n                    : RequestClientToken(options, expiresAfter, cancellationToken);\n                return CreateClientAccessUri(token);\n            }\n            catch (Exception ex)\n            {\n                scope.Failed(ex);\n                throw;\n            }\n        }\n#pragma warning restore AZC0015\n\n        /// <summary>\n        /// Generates a client access URI that a client can use to connect to the Web PubSub Chat service.\n        /// The URI includes a JWT access token as a query parameter.\n        /// </summary>\n        /// <param name=\"options\">Options controlling the generated token. Pass <c>null</c> to use defaults.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <returns>A <see cref=\"Uri\"/> that a client can use to connect, with the access token included.</returns>\n#pragma warning disable AZC0015 // Unexpected client method return type.\n        public virtual async Task<Uri> GetClientAccessUriAsync(\n            ClientAccessUriOptions options = null,\n            CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = ClientDiagnostics.CreateScope(\"WebPubSubChatServiceClient.GetClientAccessUri\");\n            scope.Start();\n            try\n            {\n                options ??= new ClientAccessUriOptions();\n                TimeSpan expiresAfter = GetExpiresAfter(options);\n\n                string token = _keyCredential != null\n                    ? GenerateClientToken(options, expiresAfter)\n                    : await RequestClientTokenAsync(options, expiresAfter, cancellationToken).ConfigureAwait(false);\n                return CreateClientAccessUri(token);\n            }\n            catch (Exception ex)\n            {\n                scope.Failed(ex);\n                throw;\n            }\n        }\n#pragma warning restore AZC0015\n\n        private string GenerateClientToken(ClientAccessUriOptions options, TimeSpan expiresAfter)\n        {\n            if (_keyCredential == null)\n            {\n                throw new InvalidOperationException(\"GetClientAccessUri requires the client to be constructed with credentials.\");\n            }\n\n            string endpoint = _endpoint.AbsoluteUri;\n            if (!endpoint.EndsWith(\"/\", StringComparison.Ordinal))\n            {\n                endpoint += \"/\";\n            }\n\n            return WebPubSubClientAccessTokenGenerator.Generate(\n                _keyCredential,\n                $\"{endpoint}{GetRelativeClientEndpoint()}\",\n                DateTimeOffset.UtcNow.Add(expiresAfter),\n                options.UserId,\n                ChatClientRoles);\n        }\n\n        private string RequestClientToken(ClientAccessUriOptions options, TimeSpan expiresAfter, CancellationToken cancellationToken)\n        {\n            EnsureTokenCredential();\n            int minutesToExpire = Math.Max((int)expiresAfter.TotalMinutes, 1);\n            return GenerateClientToken(options.UserId, ChatClientRoles, minutesToExpire, cancellationToken).Value.Token;\n        }\n\n        private async Task<string> RequestClientTokenAsync(ClientAccessUriOptions options, TimeSpan expiresAfter, CancellationToken cancellationToken)\n        {\n            EnsureTokenCredential();\n            int minutesToExpire = Math.Max((int)expiresAfter.TotalMinutes, 1);\n            Response<GenerateClientTokenResult> response = await GenerateClientTokenAsync(options.UserId, ChatClientRoles, minutesToExpire, cancellationToken).ConfigureAwait(false);\n            return response.Value.Token;\n        }\n\n        private Uri CreateClientAccessUri(string token)\n        {\n            UriBuilder clientEndpoint = new UriBuilder(_endpoint)\n            {\n                Scheme = _endpoint.Scheme == \"http\" ? \"ws\" : \"wss\"\n            };\n\n            return new Uri($\"{clientEndpoint}{GetRelativeClientEndpoint()}?access_token={token}\");\n        }\n\n        private string GetRelativeClientEndpoint() => $\"client/hubs/{_hub}\";\n\n        private void EnsureTokenCredential()\n        {\n            if (_tokenCredential == null)\n            {\n                throw new InvalidOperationException(\"GetClientAccessUri requires the client to be constructed with credentials.\");\n            }\n        }\n\n        private static TimeSpan GetExpiresAfter(ClientAccessUriOptions options)\n            => options.ExpiresAfter == default ? TimeSpan.FromHours(1) : options.ExpiresAfter;\n    }\n}\n",
+      "contentHash": "681d254d681edba0b9d729d6d2d5bac7f5c6358577ff918e623276a6faf8ae53",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient_helpers.cs",
+      "startLine": 1,
+      "endLine": 151,
+      "kind": "unknown",
+      "id": "13a0094e796b585ae0b1d0c0588e608e8a588c2599a6af1c2ce5d4400b97dfa8"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Messaging.WebPubSub.Chat\n{\n    // The generated settings-based constructor passes null as the authentication policy and ignores\n    // settings.ConnectionString and settings.CredentialProvider. Suppress it and replace it with a\n    // custom constructor that wires up either key authentication from ConnectionString or bearer token\n    // authentication from CredentialProvider.\n#pragma warning disable SCME0002 // Needed to reference experimental WebPubSubChatServiceClientSettings in CodeGenSuppress; remove when SCME0002 is no longer experimental.\n    [CodeGenSuppress(\"WebPubSubChatServiceClient\", typeof(WebPubSubChatServiceClientSettings))]\n#pragma warning restore SCME0002\n    [CodeGenSuppress(\"WebPubSubChatServiceClient\", typeof(Uri), typeof(string), typeof(TokenCredential))]\n    [CodeGenSuppress(\"WebPubSubChatServiceClient\", typeof(Uri), typeof(string), typeof(TokenCredential), typeof(WebPubSubChatServiceClientOptions))]\n    [CodeGenSuppress(\"WebPubSubChatServiceClient\", typeof(HttpPipelinePolicy), typeof(Uri), typeof(string), typeof(WebPubSubChatServiceClientOptions))]\n    [CodeGenSuppress(\"GetMessages\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetMessagesAsync\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(CancellationToken))]\n    public partial class WebPubSubChatServiceClient\n    {\n        internal virtual Pageable<WebPubSubChatMessage> GetMessages(string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, CancellationToken cancellationToken)\n        {\n            Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));\n\n            return new GetMessagesCollectionResultOfT(\n                this,\n                conversationId,\n                latestMessageId,\n                earliestMessageId,\n                maxPageSize,\n                cancellationToken.ToRequestContext(),\n                \"WebPubSubChatServiceClient.GetMessages\");\n        }\n\n        internal virtual AsyncPageable<WebPubSubChatMessage> GetMessagesAsync(string conversationId, string latestMessageId, string earliestMessageId, int? maxPageSize, CancellationToken cancellationToken)\n        {\n            Argument.AssertNotNullOrEmpty(conversationId, nameof(conversationId));\n\n            return new GetMessagesAsyncCollectionResultOfT(\n                this,\n                conversationId,\n                latestMessageId,\n                earliestMessageId,\n                maxPageSize,\n                cancellationToken.ToRequestContext(),\n                \"WebPubSubChatServiceClient.GetMessages\");\n        }\n\n        /// <summary>\n        /// The hub name this client is connected to.\n        /// </summary>\n        public virtual string Hub => _hub;\n\n        /// <summary> Query messages in a conversation from latest to earliest. </summary>\n        /// <remarks>\n        /// Message IDs are pagination cursors. The returned pageable follows the response nextLink.\n        /// Resume from a saved continuation token with <c>AsPages(continuationToken)</c>.\n        /// </remarks>\n        /// <param name=\"conversationId\"> Conversation identifier. </param>\n        /// <param name=\"options\"> Options for querying messages. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"conversationId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"conversationId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        public virtual Pageable<WebPubSubChatMessage> GetMessages(string conversationId, MessageQueryOptions options = null, CancellationToken cancellationToken = default)\n        {\n            return GetMessages(\n                conversationId,\n                options?.LatestMessageId,\n                options?.EarliestMessageId,\n                options?.MaxPageSize,\n                cancellationToken);\n        }\n\n        /// <summary> Query messages in a conversation from latest to earliest. </summary>\n        /// <remarks>\n        /// Message IDs are pagination cursors. The returned pageable follows the response nextLink.\n        /// Resume from a saved continuation token with <c>AsPages(continuationToken)</c>.\n        /// </remarks>\n        /// <param name=\"conversationId\"> Conversation identifier. </param>\n        /// <param name=\"options\"> Options for querying messages. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"conversationId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"conversationId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        public virtual AsyncPageable<WebPubSubChatMessage> GetMessagesAsync(string conversationId, MessageQueryOptions options = null, CancellationToken cancellationToken = default)\n        {\n            return GetMessagesAsync(\n                conversationId,\n                options?.LatestMessageId,\n                options?.EarliestMessageId,\n                options?.MaxPageSize,\n                cancellationToken);\n        }\n\n        /// <summary> Updates a message. </summary>\n        /// <param name=\"conversationId\">Conversation identifier.</param>\n        /// <param name=\"messageId\">Message identifier.</param>\n        /// <param name=\"options\">The message properties to update. Unset properties are unchanged.</param>\n        /// <param name=\"matchConditions\">Conditions for the request.</param>\n        /// <param name=\"cancellationToken\">The cancellation token that can be used to cancel the operation.</param>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"conversationId\"/>, <paramref name=\"messageId\"/> or <paramref name=\"options\"/> is null.</exception>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"conversationId\"/> or <paramref name=\"messageId\"/> is an empty string.</exception>\n        /// <exception cref=\"RequestFailedException\">Service returned a non-success status code.</exception>\n        /// <returns>The updated message.</returns>\n        public virtual Response<WebPubSubChatMessage> UpdateMessage(\n            string conversationId,\n            string messageId,\n            UpdateMessageOptions options,\n            MatchConditions matchConditions = default,\n            CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(options, nameof(options));\n\n            using RequestContent content = options.ToRequestContent();\n            Response response = UpdateMessage(conversationId, messageId, content, matchConditions, cancellationToken.ToRequestContext());\n            return Response.FromValue((WebPubSubChatMessage)response, response);\n        }\n\n        /// <summary> Updates a message. </summary>\n        /// <param name=\"conversationId\">Conversation identifier.</param>\n        /// <param name=\"messageId\">Message identifier.</param>\n        /// <param name=\"options\">The message properties to update. Unset properties are unchanged.</param>\n        /// <param name=\"matchConditions\">Conditions for the request.</param>\n        /// <param name=\"cancellationToken\">The cancellation token that can be used to cancel the operation.</param>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"conversationId\"/>, <paramref name=\"messageId\"/> or <paramref name=\"options\"/> is null.</exception>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"conversationId\"/> or <paramref name=\"messageId\"/> is an empty string.</exception>\n        /// <exception cref=\"RequestFailedException\">Service returned a non-success status code.</exception>\n        /// <returns>The updated message.</returns>\n        public virtual async Task<Response<WebPubSubChatMessage>> UpdateMessageAsync(\n            string conversationId,\n            string messageId,\n            UpdateMessageOptions options,\n            MatchConditions matchConditions = default,\n            CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(options, nameof(options));\n\n            using RequestContent content = options.ToRequestContent();\n            Response response = await UpdateMessageAsync(conversationId, messageId, content, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);\n            return Response.FromValue((WebPubSubChatMessage)response, response);\n        }\n\n        /// <summary> Updates the supplied properties of a topic. </summary>\n        /// <param name=\"roomId\"> The room identifier. </param>\n        /// <param name=\"topicId\"> The topic identifier. </param>\n        /// <param name=\"options\"> The topic properties to update. Unset properties are unchanged. </param>\n        /// <param name=\"matchConditions\"> Conditions for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"roomId\"/>, <paramref name=\"topicId\"/> or <paramref name=\"options\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"roomId\"/> or <paramref name=\"topicId\"/> is empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The updated topic. </returns>\n        public virtual Response<WebPubSubChatTopic> UpdateTopic(\n            string roomId,\n            string topicId,\n            UpdateTopicOptions options,\n            MatchConditions matchConditions = default,\n            CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(options, nameof(options));\n\n            using RequestContent content = options.ToRequestContent();\n            Response response = UpdateTopic(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext());\n            return Response.FromValue((WebPubSubChatTopic)response, response);\n        }\n\n        /// <summary> Updates the supplied properties of a topic. </summary>\n        /// <param name=\"roomId\"> The room identifier. </param>\n        /// <param name=\"topicId\"> The topic identifier. </param>\n        /// <param name=\"options\"> The topic properties to update. Unset properties are unchanged. </param>\n        /// <param name=\"matchConditions\"> Conditions for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"roomId\"/>, <paramref name=\"topicId\"/> or <paramref name=\"options\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"roomId\"/> or <paramref name=\"topicId\"/> is empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The updated topic. </returns>\n        public virtual async Task<Response<WebPubSubChatTopic>> UpdateTopicAsync(\n            string roomId,\n            string topicId,\n            UpdateTopicOptions options,\n            MatchConditions matchConditions = default,\n            CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(options, nameof(options));\n\n            using RequestContent content = options.ToRequestContent();\n            Response response = await UpdateTopicAsync(roomId, topicId, content, matchConditions, cancellationToken.ToRequestContext()).ConfigureAwait(false);\n            return Response.FromValue((WebPubSubChatTopic)response, response);\n        }\n\n        internal WebPubSubChatServiceClient(HttpPipelinePolicy authenticationPolicy, Uri endpoint, string hub, WebPubSubChatServiceClientOptions options)\n        {\n            Argument.AssertNotNull(endpoint, nameof(endpoint));\n            Argument.AssertNotNullOrEmpty(hub, nameof(hub));\n\n            options ??= new WebPubSubChatServiceClientOptions();\n\n            _endpoint = endpoint;\n            _hub = hub;\n\n            HttpPipelinePolicy[] perCallPolicies = options.ReverseProxyEndpoint == null\n                ? Array.Empty<HttpPipelinePolicy>()\n                : new HttpPipelinePolicy[] { new ReverseProxyPolicy(options.ReverseProxyEndpoint) };\n            HttpPipelinePolicy[] perRetryPolicies = authenticationPolicy == null\n                ? Array.Empty<HttpPipelinePolicy>()\n                : new HttpPipelinePolicy[] { authenticationPolicy };\n            Pipeline = HttpPipelineBuilder.Build(options, perCallPolicies, perRetryPolicies, new ResponseClassifier());\n\n            _apiVersion = options.Version;\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n        }\n\n        /// <summary> Initializes a new instance of WebPubSubChatServiceClient. </summary>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"hub\"> Target hub name. </param>\n        /// <param name=\"credential\"> A credential used to authenticate to the service. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/>, <paramref name=\"hub\"/> or <paramref name=\"credential\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"hub\"/> is an empty string, and was expected to be non-empty. </exception>\n        public WebPubSubChatServiceClient(Uri endpoint, string hub, TokenCredential credential)\n            : this(endpoint, hub, credential, new WebPubSubChatServiceClientOptions())\n        {\n        }\n\n        /// <summary> Initializes a new instance of WebPubSubChatServiceClient. </summary>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"hub\"> Target hub name. </param>\n        /// <param name=\"credential\"> A credential used to authenticate to the service. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/>, <paramref name=\"hub\"/> or <paramref name=\"credential\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"hub\"/> is an empty string, and was expected to be non-empty. </exception>\n        public WebPubSubChatServiceClient(Uri endpoint, string hub, TokenCredential credential, WebPubSubChatServiceClientOptions options)\n            : this(new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes), endpoint, hub, options)\n        {\n            _tokenCredential = credential;\n        }\n\n        /// <summary>\n        /// Initializes a new instance of <see cref=\"WebPubSubChatServiceClient\"/> using a connection string.\n        /// </summary>\n        /// <param name=\"connectionString\">Connection string containing Endpoint and AccessKey.</param>\n        /// <param name=\"hub\">Target hub name, which should start with alphabetic characters and only contain alpha-numeric characters or underscore.</param>\n        public WebPubSubChatServiceClient(string connectionString, string hub)\n            : this(connectionString, hub, new WebPubSubChatServiceClientOptions())\n        {\n        }\n\n        /// <summary>\n        /// Initializes a new instance of <see cref=\"WebPubSubChatServiceClient\"/> using a connection string.\n        /// </summary>\n        /// <param name=\"connectionString\">Connection string containing Endpoint and AccessKey.</param>\n        /// <param name=\"hub\">Target hub name, which should start with alphabetic characters and only contain alpha-numeric characters or underscore.</param>\n        /// <param name=\"options\">The options for configuring the client.</param>\n        public WebPubSubChatServiceClient(string connectionString, string hub, WebPubSubChatServiceClientOptions options)\n            : this(ConnectionStringParser.Parse(connectionString), hub, options)\n        {\n        }\n\n        /// <summary>\n        /// Initializes a new instance of <see cref=\"WebPubSubChatServiceClient\"/> using an endpoint and <see cref=\"AzureKeyCredential\"/>.\n        /// </summary>\n        /// <param name=\"endpoint\">Service endpoint.</param>\n        /// <param name=\"hub\">Target hub name.</param>\n        /// <param name=\"credential\">An <see cref=\"AzureKeyCredential\"/> used to authenticate requests.</param>\n        public WebPubSubChatServiceClient(Uri endpoint, string hub, AzureKeyCredential credential)\n            : this(endpoint, hub, credential, new WebPubSubChatServiceClientOptions())\n        {\n        }\n\n        /// <summary>\n        /// Initializes a new instance of <see cref=\"WebPubSubChatServiceClient\"/> using an endpoint and <see cref=\"AzureKeyCredential\"/>.\n        /// </summary>\n        /// <param name=\"endpoint\">Service endpoint.</param>\n        /// <param name=\"hub\">Target hub name.</param>\n        /// <param name=\"credential\">An <see cref=\"AzureKeyCredential\"/> used to authenticate requests.</param>\n        /// <param name=\"options\">The options for configuring the client.</param>\n        public WebPubSubChatServiceClient(Uri endpoint, string hub, AzureKeyCredential credential, WebPubSubChatServiceClientOptions options)\n            : this(new WebPubSubAuthenticationPolicy(credential ?? throw new ArgumentNullException(nameof(credential))), endpoint, hub, options ?? new WebPubSubChatServiceClientOptions())\n        {\n            _keyCredential = credential;\n        }\n\n        private WebPubSubChatServiceClient((Uri Endpoint, AzureKeyCredential Credential) parsed, string hub, WebPubSubChatServiceClientOptions options)\n            : this(parsed.Endpoint, hub, parsed.Credential, options)\n        {\n        }\n\n        /// <summary> Initializes a new instance of WebPubSubChatServiceClient from a <see cref=\"WebPubSubChatServiceClientSettings\"/>. </summary>\n        /// <param name=\"settings\"> The settings for WebPubSubChatServiceClient. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"settings\"/> is null, or <see cref=\"WebPubSubChatServiceClientSettings.Hub\"/> is null, or <see cref=\"WebPubSubChatServiceClientSettings.Endpoint\"/> is null when <see cref=\"WebPubSubChatServiceClientSettings.ConnectionString\"/> is not set. </exception>\n        /// <exception cref=\"ArgumentException\"> <see cref=\"WebPubSubChatServiceClientSettings.Hub\"/> is an empty string, or neither <see cref=\"WebPubSubChatServiceClientSettings.ConnectionString\"/> nor a <see cref=\"TokenCredential\"/> <see cref=\"System.ClientModel.Primitives.ClientSettings.CredentialProvider\"/> is configured. </exception>\n        [Experimental(\"SCME0002\")]\n        public WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings settings)\n            : this(ResolveSettings(settings))\n        {\n        }\n\n        private WebPubSubChatServiceClient((HttpPipelinePolicy AuthenticationPolicy, Uri Endpoint, string Hub, WebPubSubChatServiceClientOptions Options, AzureKeyCredential KeyCredential, TokenCredential TokenCredential) resolved)\n            : this(resolved.AuthenticationPolicy, resolved.Endpoint, resolved.Hub, resolved.Options)\n        {\n            _keyCredential = resolved.KeyCredential;\n            _tokenCredential = resolved.TokenCredential;\n        }\n\n        [Experimental(\"SCME0002\")]\n        private static (HttpPipelinePolicy AuthenticationPolicy, Uri Endpoint, string Hub, WebPubSubChatServiceClientOptions Options, AzureKeyCredential KeyCredential, TokenCredential TokenCredential) ResolveSettings(WebPubSubChatServiceClientSettings settings)\n        {\n            Argument.AssertNotNull(settings, nameof(settings));\n            Argument.AssertNotNullOrEmpty(settings.Hub, nameof(settings.Hub));\n\n            if (!string.IsNullOrEmpty(settings.ConnectionString))\n            {\n                (Uri endpoint, AzureKeyCredential credential) = ConnectionStringParser.Parse(settings.ConnectionString);\n                return (new WebPubSubAuthenticationPolicy(credential), endpoint, settings.Hub, settings.Options, credential, null);\n            }\n\n            if (settings.CredentialProvider is TokenCredential tokenCredential)\n            {\n                Argument.AssertNotNull(settings.Endpoint, nameof(settings.Endpoint));\n                return (new BearerTokenAuthenticationPolicy(tokenCredential, AuthorizationScopes), settings.Endpoint, settings.Hub, settings.Options, null, tokenCredential);\n            }\n\n            string key = settings.Credential?.Key;\n            if (!string.IsNullOrEmpty(key))\n            {\n                Argument.AssertNotNull(settings.Endpoint, nameof(settings.Endpoint));\n                var credential = new AzureKeyCredential(key);\n                return (new WebPubSubAuthenticationPolicy(credential), settings.Endpoint, settings.Hub, settings.Options, credential, null);\n            }\n\n            throw new ArgumentException(\"Either ConnectionString or a TokenCredential CredentialProvider must be configured.\", nameof(settings));\n        }\n    }\n}\n",
+      "contentHash": "06fde096c9c4a2e079233b45135ccb15260abb3f15a0ca296f816f17d354cf6b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient.cs",
+      "startLine": 1,
+      "endLine": 341,
+      "kind": "unknown",
+      "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClientBuilderExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Extensions;\nusing Azure.Messaging.WebPubSub.Chat;\n\nnamespace Microsoft.Extensions.Azure\n{\n    /// <summary>\n    /// Extension methods to add <see cref=\"WebPubSubChatServiceClient\"/> to an Azure client factory builder.\n    /// </summary>\n    public static class WebPubSubChatServiceClientBuilderExtensions\n    {\n        /// <summary>\n        /// Registers a <see cref=\"WebPubSubChatServiceClient\"/> instance with the provided <paramref name=\"connectionString\"/> and <paramref name=\"hub\"/>.\n        /// </summary>\n        /// <param name=\"builder\"> The builder to register with. </param>\n        /// <param name=\"connectionString\"> Connection string for the Web PubSub service instance. </param>\n        /// <param name=\"hub\"> Target hub name. </param>\n        public static IAzureClientBuilder<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions> AddWebPubSubChatServiceClient<TBuilder>(this TBuilder builder, string connectionString, string hub)\n            where TBuilder : IAzureClientFactoryBuilder\n        {\n            return builder.RegisterClientFactory<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions>(options => new WebPubSubChatServiceClient(connectionString, hub, options));\n        }\n\n        /// <summary>\n        /// Registers a <see cref=\"WebPubSubChatServiceClient\"/> instance with the provided <paramref name=\"endpoint\"/> and <paramref name=\"hub\"/>.\n        /// </summary>\n        /// <param name=\"builder\"> The builder to register with. </param>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"hub\"> Target hub name. </param>\n        public static IAzureClientBuilder<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions> AddWebPubSubChatServiceClient<TBuilder>(this TBuilder builder, Uri endpoint, string hub)\n            where TBuilder : IAzureClientFactoryBuilderWithCredential\n        {\n            return builder.RegisterClientFactory<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions>((options, credential) => new WebPubSubChatServiceClient(endpoint, hub, credential, options));\n        }\n\n        /// <summary>\n        /// Registers a <see cref=\"WebPubSubChatServiceClient\"/> instance with the provided <paramref name=\"endpoint\"/>, <paramref name=\"hub\"/>, and <paramref name=\"credential\"/>.\n        /// </summary>\n        /// <param name=\"builder\"> The builder to register with. </param>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"hub\"> Target hub name. </param>\n        /// <param name=\"credential\"> A credential used to authenticate to the service. </param>\n        public static IAzureClientBuilder<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions> AddWebPubSubChatServiceClient<TBuilder>(this TBuilder builder, Uri endpoint, string hub, AzureKeyCredential credential)\n            where TBuilder : IAzureClientFactoryBuilder\n        {\n            return builder.RegisterClientFactory<WebPubSubChatServiceClient, WebPubSubChatServiceClientOptions>(options => new WebPubSubChatServiceClient(endpoint, hub, credential, options));\n        }\n    }\n}\n",
+      "contentHash": "6d7347f8cc9ff8f1e2f59d872173fd0477e64b8ede9bfd70371dc7908a82c808",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 54,
+      "kind": "unknown",
+      "id": "6ced7b7a2f716c97b1291a2a03e425b6e44bcec3f48a2b9ebdd4fd7feb189cfc"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/README.md",
+      "text": "# Azure Web PubSub Chat client library for .NET\n\nAzure Web PubSub Chat provides rooms, membership, roles, topics, and persistent\nmessage history for real-time chat applications hosted on Azure Web PubSub.\n\nUse the client library for Azure Web PubSub Chat to:\n\n- Manage rooms, users, membership, and permissions from a trusted server.\n- Discover rooms, users, and the rooms associated with a user.\n- Create topics and manage their lifecycle and conversations.\n- Read message history and update or delete messages.\n- Generate access URIs for real-time chat clients.\n\n[Source code](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat) |\n[Package (NuGet)](https://www.nuget.org/packages/Azure.Messaging.WebPubSub.Chat) |\n[API reference documentation](https://learn.microsoft.com/dotnet/api/azure.messaging.webpubsub.chat) |\n[Product documentation](https://learn.microsoft.com/azure/azure-web-pubsub/) |\n[Samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples) |\n[Changelog](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/CHANGELOG.md)\n\n## Getting started\n\n### Install the package\n\nInstall the client library with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Messaging.WebPubSub.Chat\n```\n\n### Prerequisites\n\n- An [Azure subscription](https://azure.microsoft.com/free/).\n- An Azure Web PubSub resource with Chat enabled. Follow the\n  [service documentation](https://learn.microsoft.com/azure/azure-web-pubsub/)\n  to provision a resource.\n- A .NET project compatible with .NET Standard 2.0 or later.\n- The resource endpoint, a hub name, and credentials authorized to use Chat.\n  Find the endpoint and connection string on the resource's **Keys** page in\n  the Azure portal.\n\n### Authenticate the client\n\nRun this library in a trusted server application. Never expose the resource's\naccess key or connection string to a browser, mobile application, or source\ncontrol. Load secrets from secure configuration, such as environment variables\nor Azure Key Vault.\n\nFor Microsoft Entra ID authentication, install `Azure.Identity`:\n\n```dotnetcli\ndotnet add package Azure.Identity\n```\n\nImport the namespaces used in the examples:\n\n```csharp\nusing System;\nusing Azure;\nusing Azure.Core;\nusing Azure.Identity;\nusing Azure.Messaging.WebPubSub.Chat;\n```\n\nUse `DefaultAzureCredential` with an identity granted the\n**Web PubSub Service Owner** role on the resource. For local development, sign\nin with `az login`. For production, prefer a managed identity.\nSee [Microsoft Entra authorization](https://learn.microsoft.com/azure/azure-web-pubsub/howto-authorize-from-application).\n\n```C# Snippet:WebPubSubChatAuthenticateWithEntraId\nvar client = new WebPubSubChatServiceClient(\n    new Uri(\"https://<instance>.webpubsub.azure.com\"),\n    \"chat\",\n    new DefaultAzureCredential());\n```\n\nAlternatively, use the connection string when local authentication is enabled:\n\n```C# Snippet:WebPubSubChatAuthenticateWithConnectionString\n// <ChatDotNet_AuthenticateWithConnectionString>\nvar client = new WebPubSubChatServiceClient(\"<connection-string>\", \"chat\");\n// </ChatDotNet_AuthenticateWithConnectionString>\n```\n\nConnection-string and\naccess-key clients generate the client token locally.\n\nIf you store the endpoint and access key separately, use `AzureKeyCredential`:\n\n```C# Snippet:WebPubSubChatAuthenticateWithKeyCredential\nvar client = new WebPubSubChatServiceClient(\n    new Uri(\"https://<instance>.webpubsub.azure.com\"),\n    \"chat\",\n    new AzureKeyCredential(\"<access-key>\"));\n```\n\n## Key concepts\n\n### Hub\n\nA hub is a logical collection of WebSocket connections. A chat hub adds built-in rooms, member management, message persistence, and chat-specific APIs.\n\nThis SDK applies only to chat hubs. Chat must be enabled on the target hub before the SDK can manage roles, users, rooms, members, conversations, or messages.\n\n### Role and permission\n\nA role is a named collection of Chat permissions. User role names start with `user.`, and room role names start with `room.`. Do not combine user and room permissions in one role.\n\nUser roles control operations such as creating rooms. Room roles control what a member can do in a particular room, such as publishing messages or reading message history.\n\n### User\n\nA user represents an identity participating in chat, such as a human end user or an application. Client access credentials associate WebSocket connections with a user ID.\n\n### Room\n\nA room groups users together and is the primary organizational unit for chat interactions. Every room has an automatically created default conversation.\n\n### Room member\n\nA room member represents a user added to a room. Membership controls which users can receive and send messages in the room. In the service API, each room member is assigned a room role.\n\n### Conversation and message history\n\nA conversation is an ordered message stream within a room. Every room has a default conversation, and additional named conversations can be created through topics.\n\nMessages sent to a conversation are delivered in real time to the room's connected members. The chat service manages ordering and persistence, allowing members to load message history after reconnecting or joining later. The service client can list, update, and delete persisted messages.\n\n### Topic\n\nA topic represents a named conversation within a room. Topics can be created,\nrenamed, archived, and soft deleted independently of the room's default conversation.\n\n## Examples\n\nThese examples assume an authenticated `client` as described above.\n\n- [Create a room](#create-a-room)\n- [Discover rooms](#discover-rooms)\n- [Discover users](#discover-users)\n- [Discover a user's rooms](#discover-a-users-rooms)\n- [Create a topic](#create-a-topic)\n- [Read message history](#read-message-history)\n- [Generate a client access URI](#generate-a-client-access-uri)\n\n### Create a room\n\nCreate or replace a room with a caller-specified ID:\n\n```C# Snippet:WebPubSubChatCreateRoom\nWebPubSubChatRoom room = client.CreateOrReplaceRoom(\"room1\", new WebPubSubChatRoom(\"General\")).Value;\n\nConsole.WriteLine($\"Room {room.Id} default conversation: {room.DefaultConversationId}\");\n```\n\nSee [Manage rooms and members](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample1_ManageRoomsAndMembers.md)\nfor separate examples of creating users and adding members.\n\n### Discover rooms\n\nEnumerate the rooms in the hub:\n\n```C# Snippet:WebPubSubChatDiscoverRooms\nawait foreach (WebPubSubChatRoom room in client.GetRoomsAsync(maxPageSize: 20))\n{\n    Console.WriteLine($\"{room.Id}: {room.Title}\");\n}\n```\n\n### Discover users\n\nList user profiles, including polymorphic human-user profiles:\n\n```C# Snippet:WebPubSubChatDiscoverUsers\nawait foreach (WebPubSubChatUser user in client.GetUsersAsync(maxPageSize: 20))\n{\n    Console.WriteLine($\"{user.Id}: {user.Nickname}\");\n}\n```\n\n### Discover a user's rooms\n\nCreate `user1` and add it to a room before running this example:\n\n```C# Snippet:WebPubSubChatDiscoverUserRooms\nawait foreach (WebPubSubChatRoom room in client.GetRoomsForUserAsync(\"user1\"))\n{\n    Console.WriteLine($\"User belongs to {room.Title} ({room.Id})\");\n}\n```\n\n### Create a topic\n\nCreate `room1` first. This example creates `planning` only if it does not exist.\nUse a different topic ID when rerunning it:\n\n```C# Snippet:WebPubSubChatCreateTopic\nWebPubSubChatTopic topic = await client.CreateOrReplaceTopicAsync(\n    \"room1\", \"planning\", new WebPubSubChatTopic(\"Planning\"),\n    new MatchConditions { IfNoneMatch = ETag.All });\nConsole.WriteLine($\"{topic.Id}: {topic.ConversationId}\");\n```\n\nSee [Topics and discovery](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample4_TopicsAndDiscovery.md)\nfor separate examples of listing, retrieving, archiving, and soft deleting\ntopics, as well as resuming pagination.\n\n### Read message history\n\nGiven a room returned by an earlier create or get operation, read its default\nconversation's history:\n\n```C# Snippet:WebPubSubChatReadMessageHistory\n// <ChatDotNet_ReadMessageHistory>\nWebPubSubChatRoom room = client.GetRoom(\"room1\").Value;\n\nforeach (WebPubSubChatMessage message in client.GetMessages(room.DefaultConversationId))\n{\n    Console.WriteLine($\"{message.CreatedBy}: {message.Content.Text}\");\n}\n// </ChatDotNet_ReadMessageHistory>\n```\n\nSee [Read and manage messages](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample3_Messages.md)\nfor querying a conversation and updating or deleting messages.\n\n### Generate a client access URI\n\nGiven an existing user, generate a short-lived URI for a real-time client.\nTreat the URI as a credential: do not log it or send it to an unauthorized\nrecipient:\n\n```C# Snippet:WebPubSubChatGenerateClientAccessUri\n// <ChatDotNet_GenerateClientAccessUri>\nUri clientAccessUri = client.GetClientAccessUri(new ClientAccessUriOptions\n{\n    UserId = \"user1\",\n    ExpiresAfter = TimeSpan.FromHours(1),\n});\n// </ChatDotNet_GenerateClientAccessUri>\n```\n\nSee [Roles and permissions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples/Sample2_RolesAndPermissions.md)\nto define custom permissions and inspect built-in roles.\n\n## Troubleshooting\n\n### Setting up console logging\n\nEnable console logging to inspect requests to the service. Add\n`using Azure.Core.Diagnostics;` and keep the listener alive while using the client:\n\n```C# Snippet:WebPubSubChatEnableLogging\nusing AzureEventSourceListener listener = AzureEventSourceListener.CreateConsoleLogger();\n```\n\nFor more information, see [Azure SDK logging](https://learn.microsoft.com/dotnet/azure/sdk/logging).\nAvoid enabling content logging for sensitive chat messages in production.\n\n## Next steps\n\n- Browse the [compiled samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tests/Samples)\n  for membership, roles, message history, topics, and pagination.\n- Read the [Azure Web PubSub documentation](https://learn.microsoft.com/azure/azure-web-pubsub/)\n  for resource provisioning, authentication, and real-time application design.\n- Report bugs or request features in [GitHub issues](https://github.com/Azure/azure-sdk-for-net/issues).\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (for example, label, comment). Follow the instructions provided by the bot. You'll only need to do this action once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any other questions or comments.\n",
+      "contentHash": "a529e353c911394a9809ec8a4c93b13379c2807312f787cb0eb447f3d0050c5c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/README.md"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Azure.Messaging.WebPubSub.Chat.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>Azure SDK client library for the Web PubSub Chat service</Description>\n    <AssemblyTitle>Azure SDK for Web PubSub Chat</AssemblyTitle>\n    <Version>1.0.0</Version>\n    <PackageTags>Azure.Messaging.WebPubSub.Chat</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)RawRequestUriBuilder.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)TypeFormatters.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)RequestHeaderExtensions.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AppContextSwitchHelper.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ClientDiagnostics.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)DiagnosticScopeFactory.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)DiagnosticScope.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)HttpMessageSanitizer.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)TrimmingAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <!--\n      Shared source linked from the sibling Azure.Messaging.WebPubSub package's src/Shared folder.\n      Those files are the single source of truth (owned by Azure.Messaging.WebPubSub) and are\n      compiled into this package so the AzureKeyCredential auth flow stays identical between the two\n      clients. Do NOT copy/fork these files - edit them in Azure.Messaging.WebPubSub/src/Shared and\n      both packages pick up the change. (Linked rather than exposed via InternalsVisibleTo to avoid AZC0011.)\n    -->\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\WebPubSubAuthenticationPolicy.cs\" LinkBase=\"Shared/WebPubSub\" />\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\ReverseProxyPolicy.cs\" LinkBase=\"Shared/WebPubSub\" />\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\JwtBuilder.cs\" LinkBase=\"Shared/WebPubSub\" />\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\WebPubSubClientAccessTokenGenerator.cs\" LinkBase=\"Shared/WebPubSub\" />\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\NS2Bridge.cs\" LinkBase=\"Shared/WebPubSub\" />\n    <Compile Include=\"..\\..\\Azure.Messaging.WebPubSub\\src\\Shared\\ConnectionStringParser.cs\" LinkBase=\"Shared/WebPubSub\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "ce6398705ef187faca467c5edb9177a1362036b1380f3ea38f8ffe6bf30b2172",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Azure.Messaging.WebPubSub.Chat.csproj"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tsp-location.yaml",
+      "text": "directory: specification/webpubsub/data-plane/WebPubSubChat\ncommit: 36c916c9e76feec01c7e0721e2cc233003a1cdb8\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json",
+      "contentHash": "56ba80eeeb2816d32336c07d0f9670ce66456796b745d76f683c4f875cf45916",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "57d8b2c5ab0340fb1c4f1bcaba8bd4be3de12d599e8ddbcfafc10d54ce8421bf",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "209bea7cd20c85e9b315a7eb08206e0a6d70f14c1baf8537f15509b06d323df2",
+        "category": "Model overrides",
+        "subtype": "Public role constants",
+        "pattern": "public-constant-definitions",
+        "generatorAddressable": "yes",
+        "explanation": "BuiltInChatRoles exposes the user.normal, room.member and room.operator role strings as public constants.",
+        "handwrittenRationale": "The concrete C# declarations are in src/BuiltInChatRoles.cs outside Generated/, which the supplied .NET guidance identifies as handwritten.",
+        "symbols": [
+          "BuiltInChatRoles.UserNormal",
+          "BuiltInChatRoles.RoomMember",
+          "BuiltInChatRoles.RoomOperator"
+        ],
+        "evidence": [
+          {
+            "id": "6e7f85c8df8c930a528be234d8a607952d7b79d276b6d8fe994c513b4eb4d02f",
+            "startLine": 7,
+            "endLine": 16
+          }
+        ]
+      },
+      {
+        "key": "8d108c17431962098af695cac916319e90497db23f968e016315b53e42b03549",
+        "category": "Model overrides",
+        "subtype": "Token generation options",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "explanation": "ClientAccessUriOptions supplies UserId and a TimeSpan ExpiresAfter initialized to one hour.",
+        "handwrittenRationale": "This public options class is implemented outside Generated/ under src/.",
+        "symbols": [
+          "ClientAccessUriOptions"
+        ],
+        "evidence": [
+          {
+            "id": "fc56e86142201ee6955d61cb1cc2eabb9857c84da14cef365925dfc65347e5cd",
+            "startLine": 12,
+            "endLine": 22
+          }
+        ]
+      },
+      {
+        "key": "60d588ae521746cad3af9851716e02ac41246c0defc7be1af8d4b6db5e42c5e8",
+        "category": "Model overrides",
+        "subtype": "Message query options model",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "explanation": "MessageQueryOptions groups latest and earliest message cursors with nullable MaxPageSize.",
+        "handwrittenRationale": "The class is defined in src/MessageQueryOptions.cs outside Generated/.",
+        "symbols": [
+          "MessageQueryOptions"
+        ],
+        "evidence": [
+          {
+            "id": "4199a8122c3731feb4d3c80770cf5222f9d472759b0638792606bf32c3e82dc1",
+            "startLine": 7,
+            "endLine": 16
+          }
+        ]
+      },
+      {
+        "key": "fa5e50d939daf3d6eecc20db4afb7535e61a4839724223d9a48b354dfa0116e0",
+        "category": "Model overrides",
+        "subtype": "Internal model construction",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "explanation": "WebPubSubChatMessage suppresses its generated parameterless constructor and provides internal parameterless and validated createdBy/content constructors.",
+        "handwrittenRationale": "CodeGenSuppress and replacement constructors occur in a partial model outside Generated/.",
+        "symbols": [
+          "WebPubSubChatMessage.WebPubSubChatMessage"
+        ],
+        "evidence": [
+          {
+            "id": "27931355fc973192b7ff3adada47875f85c3ffc7c120b88c3e06953fe86642b0",
+            "startLine": 11,
+            "endLine": 30
+          }
+        ]
+      },
+      {
+        "key": "64f168475ebc8d0abce8c1fdd00e2287684f22e00f6f3e1d49bac0b27cb90490",
+        "category": "Model overrides",
+        "subtype": "Output-only message members",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "explanation": "CreatedBy and Content are explicitly exposed as get-only properties on the message model.",
+        "handwrittenRationale": "These property declarations extend the model outside Generated/.",
+        "symbols": [
+          "WebPubSubChatMessage.CreatedBy",
+          "WebPubSubChatMessage.Content"
+        ],
+        "evidence": [
+          {
+            "id": "27931355fc973192b7ff3adada47875f85c3ffc7c120b88c3e06953fe86642b0",
+            "startLine": 32,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "60a608c456cd13daf510a41deb58e2b7b1f57fab3efcfcd161a151084ec46209",
+        "category": "Model overrides",
+        "subtype": "Restricted default construction",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "explanation": "WebPubSubChatMessageContent suppresses the generated parameterless constructor and supplies an internal one.",
+        "handwrittenRationale": "The suppression and replacement are in a partial class outside Generated/.",
+        "symbols": [
+          "WebPubSubChatMessageContent.WebPubSubChatMessageContent"
+        ],
+        "evidence": [
+          {
+            "id": "e9abbebabe9fe38a23fb108db21dc69721fb798d02387e59716ac241705748cb",
+            "startLine": 10,
+            "endLine": 15
+          }
+        ]
+      },
+      {
+        "key": "1e7d4573d409c53d8ab664e96a17c16d1632f7feac7e61010877197d3372df97",
+        "category": "Model overrides",
+        "subtype": "Read-only content variants",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "explanation": "Message content exposes Text and Binary as get-only properties.",
+        "handwrittenRationale": "The explicit properties are in src/Models outside Generated/.",
+        "symbols": [
+          "WebPubSubChatMessageContent.Text",
+          "WebPubSubChatMessageContent.Binary"
+        ],
+        "evidence": [
+          {
+            "id": "e9abbebabe9fe38a23fb108db21dc69721fb798d02387e59716ac241705748cb",
+            "startLine": 17,
+            "endLine": 21
+          }
+        ]
+      },
+      {
+        "key": "ef3f5233c09279f65189ea83558d0aa1b9617b743ce2da436962e5c365a5fa2a",
+        "category": "Model overrides",
+        "subtype": "Text and binary variant factories",
+        "pattern": "union-option-model",
+        "generatorAddressable": "yes",
+        "explanation": "FromText and FromBinary reject null input and construct message content with only the corresponding variant populated.",
+        "handwrittenRationale": "The factory implementations are in the model partial outside Generated/.",
+        "symbols": [
+          "WebPubSubChatMessageContent.FromText",
+          "WebPubSubChatMessageContent.FromBinary"
+        ],
+        "evidence": [
+          {
+            "id": "e9abbebabe9fe38a23fb108db21dc69721fb798d02387e59716ac241705748cb",
+            "startLine": 27,
+            "endLine": 42
+          }
+        ]
+      },
+      {
+        "key": "1c6f5eeaea999850f2a28208e445c967febe7eae5aaca17d5b4947805b5029f6",
+        "category": "Model overrides",
+        "subtype": "Required title constructor",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "explanation": "WebPubSubChatTopic suppresses parameterless and title/state generated constructors, supplies an internal parameterless constructor and exposes a public title-only constructor that rejects null.",
+        "handwrittenRationale": "CodeGenSuppress and explicit constructors are outside Generated/.",
+        "symbols": [
+          "WebPubSubChatTopic.WebPubSubChatTopic"
+        ],
+        "evidence": [
+          {
+            "id": "c563b73a7e47b2652567cf07377e208e665b180be2c169ab24402023f5947f1c",
+            "startLine": 11,
+            "endLine": 28
+          }
+        ]
+      },
+      {
+        "key": "ac3e6dbf0e1eafb7c49ab5d109cd95f284f1ae71c983a5c9dcabbf37bc258c55",
+        "category": "Model overrides",
+        "subtype": "Default topic lifecycle state",
+        "pattern": "model-default-value",
+        "generatorAddressable": "yes",
+        "explanation": "The settable State property is initialized to WebPubSubChatTopicState.Normal.",
+        "handwrittenRationale": "The property initializer is implemented outside Generated/.",
+        "symbols": [
+          "WebPubSubChatTopic.State"
+        ],
+        "evidence": [
+          {
+            "id": "c563b73a7e47b2652567cf07377e208e665b180be2c169ab24402023f5947f1c",
+            "startLine": 30,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "40e59e691e33edbc3d1e6a2a706cb0ec4a9af0a7e1ae6950fbb3c27f4c5bfdef",
+        "category": "Model overrides",
+        "subtype": "Presence-tracking update model",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "explanation": "UpdateMessageOptions exposes CreatedBy and Content setters that record whether each value has been assigned, including assignments of null.",
+        "handwrittenRationale": "The complete options class and setter state are defined under src/ outside Generated/.",
+        "symbols": [
+          "UpdateMessageOptions.CreatedBy",
+          "UpdateMessageOptions.Content"
+        ],
+        "evidence": [
+          {
+            "id": "0fea18188599cdd6bb7b64d105a6f4254c53b216f61ad5fbcd6ac36b852be6ac",
+            "startLine": 9,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "837e1dd589216c05c4682a7698f6ca8085200833a3739be8dbbeb62eccd0228e",
+        "category": "Serialization",
+        "subtype": "Presence-aware merge patch",
+        "pattern": "conditional-field-serialization",
+        "generatorAddressable": "yes",
+        "explanation": "ToRequestContent omits unassigned message fields, writes assigned CreatedBy, and emits either explicit null or serialized Content when Content was assigned.",
+        "handwrittenRationale": "The explicit JSON writer and presence tests are outside Generated/.",
+        "symbols": [
+          "UpdateMessageOptions.ToRequestContent"
+        ],
+        "evidence": [
+          {
+            "id": "0fea18188599cdd6bb7b64d105a6f4254c53b216f61ad5fbcd6ac36b852be6ac",
+            "startLine": 39,
+            "endLine": 60
+          }
+        ]
+      },
+      {
+        "key": "72a6ab38cb0d46f9f7d30389f010b7785cc8d5c359f5725531c0b67fc7e963ec",
+        "category": "Model overrides",
+        "subtype": "Partial topic update model",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "explanation": "UpdateTopicOptions provides optional Title and nullable State properties for partial updates.",
+        "handwrittenRationale": "This options class is defined outside Generated/.",
+        "symbols": [
+          "UpdateTopicOptions.Title",
+          "UpdateTopicOptions.State"
+        ],
+        "evidence": [
+          {
+            "id": "3d8eeffb61d40e8b069a5e64b755dc21bae1dfcb7affe8e984915cea61aad1b2",
+            "startLine": 9,
+            "endLine": 15
+          }
+        ]
+      },
+      {
+        "key": "b223791ad82fe38e33d64f625da5a2298b21855868b51547ec9c64c3c561f33e",
+        "category": "Serialization",
+        "subtype": "Null-omitting topic update",
+        "pattern": "conditional-field-serialization",
+        "generatorAddressable": "yes",
+        "explanation": "ToRequestContent emits title only when non-null and state only when present, converting state to its string representation.",
+        "handwrittenRationale": "The explicit conditional JSON writer is under src/ outside Generated/.",
+        "symbols": [
+          "UpdateTopicOptions.ToRequestContent"
+        ],
+        "evidence": [
+          {
+            "id": "3d8eeffb61d40e8b069a5e64b755dc21bae1dfcb7affe8e984915cea61aad1b2",
+            "startLine": 17,
+            "endLine": 30
+          }
+        ]
+      },
+      {
+        "key": "c52c646bd66a9e07f6080bfafff36d3505ebaafda05685142a9d189d3b14fc7b",
+        "category": "Pagination",
+        "subtype": "Cursor and page-size options mapping",
+        "pattern": "page-size-option-alias",
+        "generatorAddressable": "yes",
+        "explanation": "The client suppresses the scalar public GetMessages overloads, retains internal collection-result construction, and exposes sync/async overloads unpacking MessageQueryOptions into cursor and page-size arguments.",
+        "handwrittenRationale": "CodeGenSuppress, internal replacements and public options overloads are implemented in src/WebPubSubChatServiceClient.cs outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClient.GetMessages",
+          "WebPubSubChatServiceClient.GetMessagesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 24,
+            "endLine": 54
+          },
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 72,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "1596eebd2d15af805e4a6bf3c1cad9aa932eaa6808b9f0f9deb29a6e2f0de8db",
+        "category": "Model overrides",
+        "subtype": "Client hub accessor",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "explanation": "The client exposes its stored _hub through a public virtual Hub property.",
+        "handwrittenRationale": "The property is declared in the client partial outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClient.Hub"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 56,
+            "endLine": 59
+          }
+        ]
+      },
+      {
+        "key": "b84d78c0d89cade003d8a79a62debdb1da54d8b1e385c9917b356d8d0a156594",
+        "category": "Model overrides",
+        "subtype": "Update options to typed message result",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "explanation": "UpdateMessage and its async counterpart accept UpdateMessageOptions, create its request content, forward match conditions and cancellation, and project the protocol response to WebPubSubChatMessage.",
+        "handwrittenRationale": "These implemented overloads are outside Generated/ and explicitly bridge the separate update options model.",
+        "symbols": [
+          "WebPubSubChatServiceClient.UpdateMessage",
+          "WebPubSubChatServiceClient.UpdateMessageAsync"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 113,
+            "endLine": 149
+          }
+        ]
+      },
+      {
+        "key": "ba904299bf50843dd35038b98970d11dd60e4d54889e78bbe53f49fda7277220",
+        "category": "Model overrides",
+        "subtype": "Update options to typed topic result",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "explanation": "UpdateTopic and its async counterpart accept UpdateTopicOptions, serialize them, forward match conditions and cancellation, and return a typed WebPubSubChatTopic response.",
+        "handwrittenRationale": "These implemented model-mapping overloads are in the client partial outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClient.UpdateTopic",
+          "WebPubSubChatServiceClient.UpdateTopicAsync"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 161,
+            "endLine": 196
+          }
+        ]
+      },
+      {
+        "key": "b71c6529676f92a099eaa7850a027bed45d9dc361321226a19597a53f06dc883",
+        "category": "Other",
+        "subtype": "Reverse proxy pipeline policy",
+        "pattern": "client-endpoint-normalization",
+        "generatorAddressable": "yes",
+        "explanation": "The internal policy-based constructor adds ReverseProxyPolicy as a per-call policy only when ReverseProxyEndpoint is configured and installs any authentication policy per retry.",
+        "handwrittenRationale": "This replaced pipeline-building constructor is implemented outside Generated/; the policy's own rewriting implementation is not supplied.",
+        "symbols": [
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(HttpPipelinePolicy, Uri, string, WebPubSubChatServiceClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 199,
+            "endLine": 219
+          }
+        ]
+      },
+      {
+        "key": "68ab759548174bb63f06c30f983a590074db65535462ae4aba86e20e72dfd7d2",
+        "category": "Auth",
+        "subtype": "Bearer and key credential construction",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "TokenCredential constructors install BearerTokenAuthenticationPolicy with AuthorizationScopes and retain the token credential; AzureKeyCredential constructors install WebPubSubAuthenticationPolicy and retain the key credential.",
+        "handwrittenRationale": "The explicit credential constructors are outside Generated/, with suppression of generated token constructors visible in the same file.",
+        "symbols": [
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(Uri, string, TokenCredential)",
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(Uri, string, TokenCredential, WebPubSubChatServiceClientOptions)",
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(Uri, string, AzureKeyCredential)",
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(Uri, string, AzureKeyCredential, WebPubSubChatServiceClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 227,
+            "endLine": 243
+          },
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 272,
+            "endLine": 288
+          }
+        ]
+      },
+      {
+        "key": "775a3a2c8a85eff679022823b65b12b4988be1a7c870ffdd6c16f93f587f8dc8",
+        "category": "Auth",
+        "subtype": "Connection string constructor",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "explanation": "String constructors parse a connection string into endpoint and AzureKeyCredential and delegate through a private tuple constructor.",
+        "handwrittenRationale": "The constructor chain and parser invocation are in the client partial outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(string, string)",
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(string, string, WebPubSubChatServiceClientOptions)",
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient((Uri Endpoint, AzureKeyCredential Credential), string, WebPubSubChatServiceClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 250,
+            "endLine": 264
+          },
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 290,
+            "endLine": 293
+          }
+        ]
+      },
+      {
+        "key": "d11c0145ad16b4bcae9f4eae5830a0c5e4d1ba18589991c2d76f6e218315ab40",
+        "category": "Auth",
+        "subtype": "Settings credential resolution",
+        "pattern": "credential-auth-policy",
+        "generatorAddressable": "yes",
+        "explanation": "The replacement settings constructor resolves connection-string auth first, then TokenCredential, then a configured key; it validates required endpoint/hub values, rejects unsupported settings and retains the resolved credentials.",
+        "handwrittenRationale": "The settings constructor is explicitly suppressed and replaced outside Generated/ with ResolveSettings and tuple construction.",
+        "symbols": [
+          "WebPubSubChatServiceClient.WebPubSubChatServiceClient(WebPubSubChatServiceClientSettings)",
+          "WebPubSubChatServiceClient.ResolveSettings"
+        ],
+        "evidence": [
+          {
+            "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+            "startLine": 299,
+            "endLine": 338
+          }
+        ]
+      },
+      {
+        "key": "442b0102319ee55b0ac24744d0f0b384fa080d46ccb7e6c6e7cc79f97f2400b0",
+        "category": "Auth",
+        "subtype": "Locally signed or service-issued client access URI",
+        "pattern": "client-access-token-uri",
+        "generatorAddressable": "yes",
+        "explanation": "GetClientAccessUri and its async counterpart choose local key-based token generation or a service token request, use fixed group-state roles and a default one-hour lifetime, enforce at least one minute for service-issued tokens, and construct a ws/wss hub URI containing access_token. Both operations record diagnostic failures.",
+        "handwrittenRationale": "The credential branching, token arguments, URI composition and diagnostic scopes are implemented in the helpers partial outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClient.GetClientAccessUri",
+          "WebPubSubChatServiceClient.GetClientAccessUriAsync",
+          "WebPubSubChatServiceClient.GenerateClientToken(ClientAccessUriOptions, TimeSpan)",
+          "WebPubSubChatServiceClient.RequestClientToken",
+          "WebPubSubChatServiceClient.RequestClientTokenAsync",
+          "WebPubSubChatServiceClient.CreateClientAccessUri",
+          "WebPubSubChatServiceClient.GetRelativeClientEndpoint",
+          "WebPubSubChatServiceClient.EnsureTokenCredential",
+          "WebPubSubChatServiceClient.GetExpiresAfter"
+        ],
+        "evidence": [
+          {
+            "id": "13a0094e796b585ae0b1d0c0588e608e8a588c2599a6af1c2ce5d4400b97dfa8",
+            "startLine": 14,
+            "endLine": 18
+          },
+          {
+            "id": "13a0094e796b585ae0b1d0c0588e608e8a588c2599a6af1c2ce5d4400b97dfa8",
+            "startLine": 36,
+            "endLine": 149
+          }
+        ]
+      },
+      {
+        "key": "ba087452cac97845c4a08030633770557702da9f3f3aabd62d9fec3cba82fd73",
+        "category": "Convenience methods",
+        "subtype": "Azure client factory registration",
+        "pattern": "client-builder-registration",
+        "generatorAddressable": "yes",
+        "explanation": "AddWebPubSubChatServiceClient registers factories for connection strings, factory-provided credentials or explicit AzureKeyCredential, retaining endpoint/hub arguments.",
+        "handwrittenRationale": "The three extension method implementations are outside Generated/.",
+        "symbols": [
+          "WebPubSubChatServiceClientBuilderExtensions.AddWebPubSubChatServiceClient"
+        ],
+        "evidence": [
+          {
+            "id": "6ced7b7a2f716c97b1291a2a03e425b6e44bcec3f48a2b9ebdd4fd7feb189cfc",
+            "startLine": 23,
+            "endLine": 51
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "209bea7cd20c85e9b315a7eb08206e0a6d70f14c1baf8537f15509b06d323df2",
+        "status": "revised",
+        "reason": "The three public role constants are supported by the cited handwritten file, but constants on a static class are not model overrides. Generating contract-defined constants is plausible, although the supplied source does not show the contract.",
+        "finding": {
+          "key": "209bea7cd20c85e9b315a7eb08206e0a6d70f14c1baf8537f15509b06d323df2",
+          "category": "Other",
+          "subtype": "Public role constants",
+          "pattern": "public-constant-definitions",
+          "generatorAddressable": "yes",
+          "explanation": "BuiltInChatRoles declares public constants for the user.normal, room.member, and room.operator role strings.",
+          "handwrittenRationale": "The declarations are in src/BuiltInChatRoles.cs outside Generated/.",
+          "symbols": [
+            "BuiltInChatRoles.UserNormal",
+            "BuiltInChatRoles.RoomMember",
+            "BuiltInChatRoles.RoomOperator"
+          ],
+          "evidence": [
+            {
+              "id": "6e7f85c8df8c930a528be234d8a607952d7b79d276b6d8fe994c513b4eb4d02f",
+              "startLine": 7,
+              "endLine": 16
+            }
+          ]
+        }
+      },
+      {
+        "key": "8d108c17431962098af695cac916319e90497db23f968e016315b53e42b03549",
+        "status": "accepted",
+        "reason": "The public handwritten options class declares UserId and an ExpiresAfter duration initialized to one hour; a generator could plausibly provide a public options model and default."
+      },
+      {
+        "key": "60d588ae521746cad3af9851716e02ac41246c0defc7be1af8d4b6db5e42c5e8",
+        "status": "accepted",
+        "reason": "The handwritten MessageQueryOptions class exposes both cursor properties and nullable MaxPageSize; this is a public options-model shape a generator could plausibly produce, distinct from the client's paging-argument mapping."
+      },
+      {
+        "key": "fa5e50d939daf3d6eecc20db4afb7535e61a4839724223d9a48b354dfa0116e0",
+        "status": "accepted",
+        "reason": "CodeGenSuppress and the two explicit internal constructors with argument checks support the proposed model-construction change; the file is outside Generated/. No prior-version compatibility is established by the comment alone."
+      },
+      {
+        "key": "64f168475ebc8d0abce8c1fdd00e2287684f22e00f6f3e1d49bac0b27cb90490",
+        "status": "accepted",
+        "reason": "Both cited properties are explicitly get-only in a handwritten model partial, a distinct public-model writability choice."
+      },
+      {
+        "key": "60a608c456cd13daf510a41deb58e2b7b1f57fab3efcfcd161a151084ec46209",
+        "status": "accepted",
+        "reason": "CodeGenSuppress and an explicit internal parameterless constructor support this replacement of the model's construction surface outside Generated/."
+      },
+      {
+        "key": "1e7d4573d409c53d8ab664e96a17c16d1632f7feac7e61010877197d3372df97",
+        "status": "accepted",
+        "reason": "Text and Binary are explicitly get-only on the handwritten partial model; this property-shape change is separate from the factories that create variants."
+      },
+      {
+        "key": "ef3f5233c09279f65189ea83558d0aa1b9617b743ce2da436962e5c365a5fa2a",
+        "status": "accepted",
+        "reason": "The cited public factories validate their distinct input forms and construct the corresponding content variant in a handwritten model partial."
+      },
+      {
+        "key": "1c6f5eeaea999850f2a28208e445c967febe7eae5aaca17d5b4947805b5029f6",
+        "status": "accepted",
+        "reason": "The cited suppression attributes and explicitly implemented internal parameterless and public validated title-only constructors support the model constructor-shape change; comments do not establish historical compatibility."
+      },
+      {
+        "key": "ac3e6dbf0e1eafb7c49ab5d109cd95f284f1ae71c983a5c9dcabbf37bc258c55",
+        "status": "accepted",
+        "reason": "The handwritten State initializer visibly defaults to Normal; a model property default is plausibly expressible by generation."
+      },
+      {
+        "key": "40e59e691e33edbc3d1e6a2a706cb0ec4a9af0a7e1ae6950fbb3c27f4c5bfdef",
+        "status": "accepted",
+        "reason": "The public update-options setters maintain explicit presence bits even on null assignment; this is the model API/state aspect of the behavior, separate from the JSON writer cited in the next proposal."
+      },
+      {
+        "key": "837e1dd589216c05c4682a7698f6ca8085200833a3739be8dbbeb62eccd0228e",
+        "status": "accepted",
+        "reason": "The handwritten JSON writer tests assignment flags, omits unset fields, and writes explicit null or serialized content for assigned Content; conditional-field serialization is plausibly generator-addressable."
+      },
+      {
+        "key": "72a6ab38cb0d46f9f7d30389f010b7785cc8d5c359f5725531c0b67fc7e963ec",
+        "status": "accepted",
+        "reason": "The handwritten public update-options class defines nullable/optional topic fields, a model shape distinct from its conditional wire serialization."
+      },
+      {
+        "key": "b223791ad82fe38e33d64f625da5a2298b21855868b51547ec9c64c3c561f33e",
+        "status": "accepted",
+        "reason": "The explicit handwritten writer omits null Title and absent State and writes the present State as a string, supporting the conditional-field serialization pattern."
+      },
+      {
+        "key": "c52c646bd66a9e07f6080bfafff36d3505ebaafda05685142a9d189d3b14fc7b",
+        "status": "accepted",
+        "reason": "The suppression attributes, internal pageable constructors, and public sync/async methods visibly map an options object's cursors and page size to scalar paging arguments. The supplied source does not show the underlying next-link loop, which the proposal does not claim to implement."
+      },
+      {
+        "key": "1596eebd2d15af805e4a6bf3c1cad9aa932eaa6808b9f0f9deb29a6e2f0de8db",
+        "status": "revised",
+        "reason": "The public Hub accessor is handwritten and supported, but a client context property is not a model override; exposing stored client context is plausibly generator-addressable.",
+        "finding": {
+          "key": "1596eebd2d15af805e4a6bf3c1cad9aa932eaa6808b9f0f9deb29a6e2f0de8db",
+          "category": "Other",
+          "subtype": "Client hub accessor",
+          "pattern": "client-context-property",
+          "generatorAddressable": "yes",
+          "explanation": "WebPubSubChatServiceClient exposes its stored _hub through a public virtual Hub property.",
+          "handwrittenRationale": "Hub is declared in src/WebPubSubChatServiceClient.cs outside Generated/.",
+          "symbols": [
+            "WebPubSubChatServiceClient.Hub"
+          ],
+          "evidence": [
+            {
+              "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+              "startLine": 56,
+              "endLine": 59
+            }
+          ]
+        }
+      },
+      {
+        "key": "b84d78c0d89cade003d8a79a62debdb1da54d8b1e385c9917b356d8d0a156594",
+        "status": "accepted",
+        "reason": "The handwritten sync/async methods convert the public update-options model to request content and the protocol response to a typed message, a public-model mapping rather than merely an arbitrary wrapper."
+      },
+      {
+        "key": "ba904299bf50843dd35038b98970d11dd60e4d54889e78bbe53f49fda7277220",
+        "status": "accepted",
+        "reason": "The handwritten sync/async methods convert UpdateTopicOptions to request content and the response to a typed topic; this is a distinct public-model mapping for topic updates."
+      },
+      {
+        "key": "b71c6529676f92a099eaa7850a027bed45d9dc361321226a19597a53f06dc883",
+        "status": "revised",
+        "reason": "The constructor visibly installs a ReverseProxyPolicy only when its option is set, but the policy implementation and any actual URL rewriting are not supplied; whether that specific behavior is generatable is unclear.",
+        "finding": {
+          "key": "b71c6529676f92a099eaa7850a027bed45d9dc361321226a19597a53f06dc883",
+          "category": "Other",
+          "subtype": "Conditional reverse-proxy policy installation",
+          "pattern": "client-endpoint-normalization",
+          "generatorAddressable": "unclear",
+          "explanation": "The client constructor conditionally installs ReverseProxyPolicy as a per-call policy when ReverseProxyEndpoint is configured and installs its supplied authentication policy per retry; the policy's rewriting behavior is not visible.",
+          "handwrittenRationale": "The pipeline construction and conditional policy selection are implemented in src/WebPubSubChatServiceClient.cs outside Generated/.",
+          "symbols": [
+            "WebPubSubChatServiceClient.WebPubSubChatServiceClient(HttpPipelinePolicy, Uri, string, WebPubSubChatServiceClientOptions)"
+          ],
+          "evidence": [
+            {
+              "id": "bac71ef0e6db35187279ae0d9fd3757db3d9cfb129e554c25204d4950a2896d1",
+              "startLine": 199,
+              "endLine": 219
+            }
+          ]
+        }
+      },
+      {
+        "key": "68ab759548174bb63f06c30f983a590074db65535462ae4aba86e20e72dfd7d2",
+        "status": "accepted",
+        "reason": "The cited constructors select bearer versus key authentication policies and retain their credentials outside Generated/; credential-specific client construction is plausibly generatable. The key policy implementation itself is not supplied."
+      },
+      {
+        "key": "775a3a2c8a85eff679022823b65b12b4988be1a7c870ffdd6c16f93f587f8dc8",
+        "status": "accepted",
+        "reason": "The cited handwritten constructors call a connection-string parser and delegate the parsed endpoint and credential to the key-based constructor; no claim about the unseen parser's internals is needed."
+      },
+      {
+        "key": "d11c0145ad16b4bcae9f4eae5830a0c5e4d1ba18589991c2d76f6e218315ab40",
+        "status": "accepted",
+        "reason": "The suppressed settings constructor and ResolveSettings implementation visibly select connection-string, token, or key authentication in that order and construct the corresponding policy; this differs from the direct credential constructors."
+      },
+      {
+        "key": "442b0102319ee55b0ac24744d0f0b384fa080d46ccb7e6c6e7cc79f97f2400b0",
+        "status": "revised",
+        "reason": "The supplied helper proves a branch between a named shared token-generation helper and a service-token operation call, plus ws/wss URI construction, but does not show the shared helper's signing internals. The service-specific roles and token flow leave generator addressability unclear.",
+        "finding": {
+          "key": "442b0102319ee55b0ac24744d0f0b384fa080d46ccb7e6c6e7cc79f97f2400b0",
+          "category": "Auth",
+          "subtype": "Credential-dependent client access URI",
+          "pattern": "client-access-token-uri",
+          "generatorAddressable": "unclear",
+          "explanation": "GetClientAccessUri and GetClientAccessUriAsync call a shared token generator for key credentials or a service token operation for token credentials, pass fixed group-state roles and an expiration, then construct a ws/wss hub URI containing access_token; both methods record diagnostic failures.",
+          "handwrittenRationale": "Credential branching, token arguments, URI construction, and diagnostic scopes appear in src/WebPubSubChatServiceClient_helpers.cs outside Generated/; the shared token generator's implementation is not supplied.",
+          "symbols": [
+            "WebPubSubChatServiceClient.GetClientAccessUri",
+            "WebPubSubChatServiceClient.GetClientAccessUriAsync",
+            "WebPubSubChatServiceClient.GenerateClientToken(ClientAccessUriOptions, TimeSpan)",
+            "WebPubSubChatServiceClient.RequestClientToken",
+            "WebPubSubChatServiceClient.RequestClientTokenAsync",
+            "WebPubSubChatServiceClient.CreateClientAccessUri",
+            "WebPubSubChatServiceClient.GetRelativeClientEndpoint",
+            "WebPubSubChatServiceClient.EnsureTokenCredential",
+            "WebPubSubChatServiceClient.GetExpiresAfter"
+          ],
+          "evidence": [
+            {
+              "id": "13a0094e796b585ae0b1d0c0588e608e8a588c2599a6af1c2ce5d4400b97dfa8",
+              "startLine": 14,
+              "endLine": 18
+            },
+            {
+              "id": "13a0094e796b585ae0b1d0c0588e608e8a588c2599a6af1c2ce5d4400b97dfa8",
+              "startLine": 36,
+              "endLine": 149
+            }
+          ]
+        }
+      },
+      {
+        "key": "ba087452cac97845c4a08030633770557702da9f3f3aabd62d9fec3cba82fd73",
+        "status": "accepted",
+        "reason": "The handwritten extension methods register three client factories using a connection string, a factory credential, or an explicit key credential, matching the client-builder-registration pattern."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 11 of 83 eligible files from 108 discovered files were captured, and WebPubSubChatServiceClientOptions.cs was explicitly skipped for review budget. No absence claim follows.",
+      "All supplied C# evidence is labeled unknown, but every cited file is under src/ outside Generated/, which the supplied .NET folder rule explicitly identifies as handwritten.",
+      "Generated counterpart implementations, linked authentication/token/parser/proxy sources, and the actual page-following implementations are not supplied. Their internals are not assessed; constructor and paging findings describe only the visible wiring.",
+      "Comments mentioning original constructors do not establish an earlier released API; the constructor findings are not classified as backward compatibility.",
+      "Coverage is partial: 11 of 83 eligible files were captured, and WebPubSubChatServiceClientOptions.cs was explicitly skipped. This assessment cannot establish the absence of other customizations.",
+      "No generated source, service specification, earlier release API, or implementation of the linked shared token, connection-string, authentication, and reverse-proxy helpers is supplied. Suppression attributes and folder placement support the cited handwritten code, but comparisons with unseen generated or previous public APIs remain limited.",
+      "The captured client refers to paging collection-result types and a service-token operation, but their implementations are not supplied; no handwritten next-link loop, signing implementation, or proxy rewrite is inferred."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/BuiltInChatRoles.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d82449d6a811f07a173b875854b40f1e6f254c3152f57a49c453eda816f5ff7"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/ClientAccessUriOptions.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "378ac07e2407d715b15e8c5ebc8426f1309fad96066dad07ac73cb30f4833829"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/MessageQueryOptions.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "476ed05de89d917f7d87a30b30d15af3ac1782a4daae7fddaf20f88a59b8df2b"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessage.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45011896e0164f09fec20b654d4eeec3f083cb13604dfb1231568ceb687d3cff"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatMessageContent.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1244fe3f3dfb34c143355a006051d68ae7c96e7226aafeff214c729f6c38e4c0"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/Models/WebPubSubChatTopic.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3c31b5e9a5e873d2f4218991ee0e64e220a156a7ae6d67241e39ba8d0c057b7d"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateMessageOptions.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d53cf60d59988fdc06aec96635ab519a6e3c3fff46277df6ee7917c20ca48d2"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/UpdateTopicOptions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "949a2c98eac3ee873ee7ed41c226f5b1b49f00720b826d1c6a5bc69a35da4a92"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient.cs",
+      "startLine": 1,
+      "endLine": 341,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "06fde096c9c4a2e079233b45135ccb15260abb3f15a0ca296f816f17d354cf6b"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 54,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d7347f8cc9ff8f1e2f59d872173fd0477e64b8ede9bfd70371dc7908a82c808"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClientOptions.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7530d1c81994b240246d142d62712f4554671266fa5336f6a50f5d4c0b258641"
+    },
+    {
+      "path": "sdk/webpubsub/Azure.Messaging.WebPubSub.Chat/src/WebPubSubChatServiceClient_helpers.cs",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "681d254d681edba0b9d729d6d2d5bac7f5c6358577ff918e623276a6faf8ae53"
+    }
+  ]
+}
