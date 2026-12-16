@@ -14,7 +14,6 @@
       }
     ]
   },
-  "reproduce": "node eng/scripts/generate-azc0034-catalog.ts 7fd40f58a9785a8529f83e6fa09ee052dff8a0cf",
   "reservedTypeNames": {
     "AbstractiveSummarizeAction": {
       "qualifiedName": "Azure.AI.TextAnalytics.AbstractiveSummarizeAction",
