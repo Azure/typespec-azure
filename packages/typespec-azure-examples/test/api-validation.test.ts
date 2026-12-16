@@ -378,6 +378,93 @@ Widgets.create:
     expect(diagnostics[0].message).toContain("unevaluated");
   });
 
+  it("validates polymorphic values against the subtype selected by the discriminator", async () => {
+    const document = {
+      ...contract,
+      definitions: {
+        RuleKind: {
+          type: "string",
+          enum: ["eduQualification", "businessVerification"],
+          "x-ms-enum": { name: "RuleKind", modelAsString: true },
+        },
+        RuleProperties: {
+          type: "object",
+          properties: {
+            kind: { $ref: "#/definitions/RuleKind", readOnly: true },
+            evaluationState: { type: "string", readOnly: true },
+          },
+          discriminator: "kind",
+          required: ["kind"],
+        },
+        EduQualificationRuleProperties: {
+          type: "object",
+          properties: {
+            domains: {
+              type: "array",
+              items: { type: "object", properties: { domainNames: { type: "array" } } },
+            },
+          },
+          required: ["domains"],
+          allOf: [{ $ref: "#/definitions/RuleProperties" }],
+          "x-ms-discriminator-value": "eduQualification",
+        },
+        BusinessVerificationRuleProperties: {
+          type: "object",
+          properties: { externalId: { type: "string" } },
+          allOf: [{ $ref: "#/definitions/RuleProperties" }],
+          "x-ms-discriminator-value": "businessVerification",
+        },
+        Widget: {
+          type: "object",
+          properties: { properties: { $ref: "#/definitions/RuleProperties" } },
+        },
+      },
+    };
+    const check = (body: string) =>
+      validateApiExamples(
+        [
+          loadExampleFile(
+            "examples.yaml",
+            `
+Widgets.create:
+  - request: { path: { id: "1" }, body: {} }
+    responses:
+      200:
+        body: { properties: ${body} }
+`,
+          ),
+        ],
+        new Map([["/spec/openapi.json", document]]),
+        ["2024-01-01"],
+      );
+    const messages = async (body: string) =>
+      (await check(body)).map((diagnostic) => diagnostic.message);
+
+    expect(
+      await check(
+        `{ kind: eduQualification, evaluationState: pending, domains: [{ domainNames: [contoso.edu] }] }`,
+      ),
+    ).toEqual([]);
+    expect(await check(`{ kind: businessVerification, externalId: "123" }`)).toEqual([]);
+
+    const misplaced = await messages(`{ kind: businessVerification, domains: [] }`);
+    expect(misplaced).toHaveLength(1);
+    expect(misplaced[0]).toContain("responses.200.body.properties.domains");
+    expect(misplaced[0]).toContain("unevaluated");
+
+    const missing = await messages(`{ kind: eduQualification }`);
+    expect(missing).toHaveLength(1);
+    expect(missing[0]).toContain("responses.200.body.properties.domains");
+
+    const invalid = await messages(`{ kind: eduQualification, domains: [{ domainNames: nope }] }`);
+    expect(invalid).toHaveLength(1);
+    expect(invalid[0]).toContain("domains.0.domainNames: must be array");
+
+    const unknown = await messages(`{ kind: other, domains: [] }`);
+    expect(unknown).toHaveLength(1);
+    expect(unknown[0]).toContain("responses.200.body.properties.domains");
+  });
+
   it("validates the selected since variant against each version's contract", async () => {
     const later = {
       ...contract,

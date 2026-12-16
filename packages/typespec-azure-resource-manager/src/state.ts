@@ -45,6 +45,7 @@ export const ArmStateKeys = {
   armExternalType: azureResourceManagerCreateStateSymbol("armExternalType"),
   inlineAzureType: azureResourceManagerCreateStateSymbol("inlineAzureType"),
   genericResource: azureResourceManagerCreateStateSymbol("genericResource"),
+  nonStandardResource: azureResourceManagerCreateStateSymbol("nonStandardResource"),
 
   // base-types.ts
   azureBaseTypes: azureResourceManagerCreateStateSymbol("azureBaseTypes"),
