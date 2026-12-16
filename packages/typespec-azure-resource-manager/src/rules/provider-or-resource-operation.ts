@@ -3,7 +3,6 @@ import {
   fileRef,
   getKeyName,
   getNamespaceFullName,
-  isTemplateDeclaration,
   listServices,
   paramMessage,
   walkPropertiesInherited,
@@ -27,6 +26,12 @@ import {
   ResourceBaseType,
 } from "../resource.js";
 import { ArmStateKeys } from "../state.js";
+import {
+  inferResourceOperationKind,
+  isTemplateOperation,
+  parseArmRoute,
+  type ArmRoutePair,
+} from "./utils/arm-routes.js";
 
 interface ResourceNode {
   children: Map<string, ResourceNode>;
@@ -91,13 +96,12 @@ export const providerOrResourceOperationRule = createRule({
         const container = operation.interface ?? operation.namespace;
         if (
           Realm.realmForType.has(operation) ||
-          isTemplateDeclaration(operation) ||
+          isTemplateOperation(operation) ||
           !container ||
           container.operations.get(operation.name) !== operation ||
           (operation.interface &&
-            (isTemplateDeclaration(operation.interface) ||
-              operation.interface.namespace?.interfaces.get(operation.interface.name) !==
-                operation.interface))
+            operation.interface.namespace?.interfaces.get(operation.interface.name) !==
+              operation.interface)
         )
           return;
         const service = getOwner(operation.namespace);
@@ -269,54 +273,27 @@ function classifyOperation(
   http: HttpOperation,
   roots: Map<string, ResourceNode> | undefined,
 ): ArmOperationKind | undefined {
-  const parameters = new Set(
-    http.parameters.parameters
-      .filter((parameter) => parameter.type === "path")
-      .map((parameter) => parameter.name),
-  );
-  const segments = http.path.split("/").filter(Boolean);
-  const variable = (segment: string) =>
-    /^\{[^{}]+\}$/.test(segment) && parameters.has(segment.slice(1, -1));
-  const literal = (segment: string) => !/[{}]/.test(segment);
-  const providerIndex = segments.findLastIndex((segment) => segment.toLowerCase() === "providers");
-  const provider = segments[providerIndex + 1];
-  if (providerIndex < 0 || provider === undefined || !literal(provider)) return undefined;
-  const suffix = segments.slice(providerIndex + 2);
-  if (suffix.length === 0) return undefined;
-  const scope = segments
-    .slice(0, providerIndex)
-    .map((segment) => (variable(segment) ? "{}" : segment.toLowerCase()))
-    .join("/");
-  let node =
-    roots?.get(`${provider.toLowerCase()}|${scope}`) ?? roots?.get(`${provider.toLowerCase()}|*`);
-  const pairs = Math.floor(suffix.length / 2);
-  for (let i = 0; i < pairs * 2; i += 2) {
-    if (!literal(suffix[i])) return undefined;
-    node = node?.children.get(suffix[i].toLowerCase());
-    const name = suffix[i + 1];
-    if (!variable(name) && (!literal(name) || !node?.singletonKeys.has(name.toLowerCase())))
-      return undefined;
-  }
-  if (suffix.length % 2 !== 0) {
-    const terminal = suffix.at(-1)!;
-    if (!literal(terminal)) return undefined;
-    const isType = node?.children.has(terminal.toLowerCase()) ?? false;
-    if (http.verb === "get" && isType) return "list";
-    if (http.verb === "post" && pairs > 0 && !isType) return "action";
-    return undefined;
-  }
-  switch (http.verb) {
-    case "get":
-      return "read";
-    case "put":
-      return "createOrUpdate";
-    case "patch":
-      return "update";
-    case "delete":
-      return "delete";
-    case "head":
-      return "checkExistence";
-    default:
-      return undefined;
-  }
+  const findNode = (provider: string, scope: string, pairs: readonly ArmRoutePair[]) => {
+    let node =
+      roots?.get(`${provider.toLowerCase()}|${scope}`) ?? roots?.get(`${provider.toLowerCase()}|*`);
+    for (const pair of pairs) node = node?.children.get(pair.type.toLowerCase());
+    return node;
+  };
+  const route = parseArmRoute(http, {
+    requireDeclaredPathParameters: true,
+    isAllowedLiteralName: (type, name, prefix) =>
+      findNode(prefix.provider, prefix.scope, [...prefix.pairs, { type, name }])?.singletonKeys.has(
+        name.toLowerCase(),
+      ) ?? false,
+  });
+  if (route?.shape === undefined) return undefined;
+  const node = findNode(route.provider, route.scope, route.pairs);
+  const kind = inferResourceOperationKind(http.verb, route.shape, {
+    collectionIsKnownType:
+      route.trailingType === undefined
+        ? undefined
+        : (node?.children.has(route.trailingType.toLowerCase()) ?? false),
+  });
+  // An action needs a parent resource segment.
+  return kind === "action" && route.pairs.length === 0 ? undefined : kind;
 }
