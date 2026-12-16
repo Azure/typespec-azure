@@ -1,0 +1,1956 @@
+{
+  "schemaVersion": 1,
+  "id": "17a60f9a-a609-4ea7-8810-f572c8663a6e",
+  "observedAt": "2026-12-16T17:41:37.703Z",
+  "identity": "dotnet:azure.resourcemanager.network:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Network",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/network/Azure.ResourceManager.Network"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "9edd45663b9dbd6639161d84e21a8cd7b3f65f67"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 4033,
+    "eligibleFiles": 3663,
+    "capturedFiles": 4,
+    "skipped": [
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ArmNetworkModelFactory.cs",
+        "reason": "Review budget; only lines 1-241 sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/AzureResourceManagerNetworkContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BackendAddressPoolResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BaseAdminRuleData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BastionHostResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BgpConnectionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/CloudServiceSwapResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ConnectionMonitorData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ConnectionMonitorResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/CustomIPPrefixData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/DdosCustomPolicyData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/EffectiveConnectivityConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/EffectiveSecurityAdminRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRouteGatewayData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRouteLagData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRoutePortsLocationResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkArmClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkResourceGroupResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkSubscriptionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/NetworkExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyDraftResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirstPartyServiceTagData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/IpamPoolCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/IpamPoolResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancerCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancerResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancingRuleData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LocalNetworkGatewayData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ActiveBaseSecurityAdminRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ActiveSecurityAdminRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAuthenticationCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAvailableSslOptionsInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAvailableSslOptionsInfo.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendAddressPool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendHttpSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayCustomErrorStatusCode.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayEntraJwtValidationConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayFrontendIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayFrontendPort.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayHttpListener.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayListener.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayLoadDistributionPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayLoadDistributionTarget.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPathRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayProbe.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRedirectConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRequestRoutingRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRewriteRuleSet.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRoutingRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslPredefinedPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslProfile.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslProtocol.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayTrustedClientCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayTrustedRootCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayUrlPathMap.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayWafRuleSensitivityType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallApplicationRuleCollectionData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallNatRuleCollectionData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallNetworkRuleCollectionData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/BastionHostIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorCreateOrUpdateContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorQueryResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorQueryResult.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorSourceStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionStateSnapshot.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionStateSnapshot.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectivityContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ContainerNetworkInterface.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ContainerNetworkInterfaceConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosCustomPolicyProtocol.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosCustomPolicyTriggerSensitivityOverride.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosDetectionRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosSettingsProtectionCoverage.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EffectiveBaseSecurityAdminRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EffectiveNetworkSecurityGroup.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EvaluationState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPacketCaptureContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPacketCaptureContent.serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyIntrusionDetectionProfileType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyRuleCollectionInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/InboundSecurityRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/IpamPoolProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerBackendAddressAdminState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerHealthPerRulePerBackendAddress.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerInboundNatPool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ManagedRuleSensitivityType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ManagedRuleSetRuleGroup.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkConnectionState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkIPConfigurationProfile.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkPrivateLinkServiceConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkSecurityPerimeterAssociableResourceType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkVerifierWorkspaceProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/OutboundRulePropertiesFormat.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/P2SConnectionConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PacketCaptureCreateOrUpdateContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PeerRouteList.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PolicySettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PrivateLinkServiceIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PropagatedRouteTableNfv.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PropagatedRouteTableNfv.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ProtocolCustomSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ReachabilityAnalysisIntentProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ReachabilityAnalysisRunProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ResourceNavigationLink.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfv.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfv.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfvSubResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfvSubResource.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ServiceAssociationLink.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/StaticCidrProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/TroubleshootingContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/UnknownFirewallPolicyRuleCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualHubProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkAddressSpace.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkApplianceIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayConnectionListEntity.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayIPConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayPolicyGroup.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VngClientConnectionConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnAuthenticationType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientRevokedCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientRootCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnPacketCaptureStartParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnPacketCaptureStopParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkGroupCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkGroupResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkSecurityPerimeterLinkReferenceData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVerifierWorkspaceCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVerifierWorkspaceResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceConnectionData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceSkuResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/OverloadResolutionPriorityAttribute.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/PacketCaptureData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/RouteData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ServiceGatewayResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualHubData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualHubResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualMachineScaleSetNetworkResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualMachineScaleSetVmNetworkResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkApplianceData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayConnectionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkPeeringData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualWanResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnGatewayResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnServerConfigurationData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnSiteData.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Runtime.CompilerServices;\nusing System.Text.Json;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.ResourceManager.Network\n{\n    // Preserve the released regional collection because native generation exposes only a singleton.\n    // Listing must use the real paginated endpoint, not a page synthesized from the singleton GET.\n    /// <summary> A collection of regional application gateway WAF manifests. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This collection facade is deprecated and retained for backward compatibility. There is no equivalent native public listing API.\")]\n    public partial class ApplicationGatewayWafDynamicManifestCollection : ArmCollection, IEnumerable<ApplicationGatewayWafDynamicManifestResource>, IAsyncEnumerable<ApplicationGatewayWafDynamicManifestResource>\n    {\n        private const string ListMessage = \"This collection facade is deprecated and retained for backward compatibility. There is no equivalent native public listing API.\";\n        private const string GetMessage = \"For singleton access, use ArmClient.GetApplicationGatewayWafDynamicManifestResource(ApplicationGatewayWafDynamicManifestResource.CreateResourceIdentifier(subscriptionId, location)).Get(cancellationToken). Handle 404 when checking for existence.\";\n        private const string GetAsyncMessage = \"For singleton access, use ArmClient.GetApplicationGatewayWafDynamicManifestResource(ApplicationGatewayWafDynamicManifestResource.CreateResourceIdentifier(subscriptionId, location)).GetAsync(cancellationToken). Handle 404 when checking for existence.\";\n\n        private readonly AzureLocation _location;\n        private readonly ClientDiagnostics _clientDiagnostics;\n        private readonly ApplicationGatewayWafDynamicManifests _listRestClient;\n        private readonly ApplicationGatewayWafDynamicManifestsDefault _singletonRestClient;\n\n        /// <summary> Initializes a new instance for mocking. </summary>\n        protected ApplicationGatewayWafDynamicManifestCollection()\n        {\n        }\n\n        internal ApplicationGatewayWafDynamicManifestCollection(ArmClient client, ResourceIdentifier id, AzureLocation location) : base(client, id)\n        {\n            _location = location;\n            Argument.AssertNotNullOrEmpty(_location.ToString(), nameof(location));\n            TryGetApiVersion(ApplicationGatewayWafDynamicManifestResource.ResourceType, out string apiVersion);\n            _clientDiagnostics = new ClientDiagnostics(\"Azure.ResourceManager.Network\", ApplicationGatewayWafDynamicManifestResource.ResourceType.Namespace, Diagnostics);\n            _listRestClient = new ApplicationGatewayWafDynamicManifests(_clientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiVersion ?? \"2026-01-01\");\n            _singletonRestClient = new ApplicationGatewayWafDynamicManifestsDefault(_clientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, apiVersion ?? \"2026-01-01\");\n        }\n\n        /// <summary> Lists manifests in the collection's location. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(ListMessage)]\n        public virtual Pageable<ApplicationGatewayWafDynamicManifestResource> GetAll(CancellationToken cancellationToken = default)\n            => new ManifestPageable(this, cancellationToken);\n\n        /// <summary> Lists manifests in the collection's location. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(ListMessage)]\n        public virtual AsyncPageable<ApplicationGatewayWafDynamicManifestResource> GetAllAsync(CancellationToken cancellationToken = default)\n            => new ManifestAsyncPageable(this, cancellationToken);\n\n        /// <summary> Gets the singleton manifest in the collection's location. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetMessage)]\n        [ForwardsClientCalls]\n        public virtual Response<ApplicationGatewayWafDynamicManifestResource> Get(CancellationToken cancellationToken = default)\n            => GetResource().Get(cancellationToken);\n\n        /// <summary> Gets the singleton manifest in the collection's location. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetAsyncMessage)]\n        [ForwardsClientCalls]\n        public virtual Task<Response<ApplicationGatewayWafDynamicManifestResource>> GetAsync(CancellationToken cancellationToken = default)\n            => GetResource().GetAsync(cancellationToken);\n\n        /// <summary> Gets the singleton manifest if it exists. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetMessage)]\n        public virtual NullableResponse<ApplicationGatewayWafDynamicManifestResource> GetIfExists(CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _clientDiagnostics.CreateScope(\"ApplicationGatewayWafDynamicManifestCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _singletonRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _location, context);\n                Pipeline.Send(message, cancellationToken);\n                return CreateNullableResponse(message.Response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary> Gets the singleton manifest if it exists. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetAsyncMessage)]\n        public virtual async Task<NullableResponse<ApplicationGatewayWafDynamicManifestResource>> GetIfExistsAsync(CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _clientDiagnostics.CreateScope(\"ApplicationGatewayWafDynamicManifestCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _singletonRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _location, context);\n                await Pipeline.SendAsync(message, cancellationToken).ConfigureAwait(false);\n                return CreateNullableResponse(message.Response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary> Checks whether the singleton manifest exists. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetMessage)]\n        [ForwardsClientCalls]\n        public virtual Response<bool> Exists(CancellationToken cancellationToken = default)\n        {\n            NullableResponse<ApplicationGatewayWafDynamicManifestResource> response = GetIfExists(cancellationToken);\n            return Response.FromValue(response.HasValue, response.GetRawResponse());\n        }\n\n        /// <summary> Checks whether the singleton manifest exists. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(GetAsyncMessage)]\n        [ForwardsClientCalls]\n        public virtual async Task<Response<bool>> ExistsAsync(CancellationToken cancellationToken = default)\n        {\n            NullableResponse<ApplicationGatewayWafDynamicManifestResource> response = await GetIfExistsAsync(cancellationToken).ConfigureAwait(false);\n            return Response.FromValue(response.HasValue, response.GetRawResponse());\n        }\n\n        IEnumerator<ApplicationGatewayWafDynamicManifestResource> IEnumerable<ApplicationGatewayWafDynamicManifestResource>.GetEnumerator()\n            => GetAll().GetEnumerator();\n\n        IEnumerator IEnumerable.GetEnumerator() => GetAll().GetEnumerator();\n\n        IAsyncEnumerator<ApplicationGatewayWafDynamicManifestResource> IAsyncEnumerable<ApplicationGatewayWafDynamicManifestResource>.GetAsyncEnumerator(CancellationToken cancellationToken)\n            => GetAllAsync(cancellationToken).GetAsyncEnumerator(cancellationToken);\n\n        private ApplicationGatewayWafDynamicManifestResource GetResource()\n            => Client.GetApplicationGatewayWafDynamicManifestResource(ApplicationGatewayWafDynamicManifestResource.CreateResourceIdentifier(Id.SubscriptionId, _location));\n\n        private NullableResponse<ApplicationGatewayWafDynamicManifestResource> CreateNullableResponse(Response response)\n        {\n            if (response.Status == 404)\n            {\n                return new NoValueResponse<ApplicationGatewayWafDynamicManifestResource>(response);\n            }\n            if (response.Status != 200)\n            {\n                throw new RequestFailedException(response);\n            }\n            ApplicationGatewayWafDynamicManifestData data = ApplicationGatewayWafDynamicManifestData.FromResponse(response);\n            return data is null\n                ? new NoValueResponse<ApplicationGatewayWafDynamicManifestResource>(response)\n                : Response.FromValue(new ApplicationGatewayWafDynamicManifestResource(Client, data), response);\n        }\n\n        private HttpMessage CreateListRequest(string continuationToken, RequestContext context)\n            => string.IsNullOrEmpty(continuationToken)\n                ? _listRestClient.CreateGetRequest(Guid.Parse(Id.SubscriptionId), _location, context)\n                : _listRestClient.CreateNextGetRequest(new Uri(continuationToken, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), _location, context);\n\n        private Page<ApplicationGatewayWafDynamicManifestResource> CreatePage(Response response)\n        {\n            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);\n            var values = new List<ApplicationGatewayWafDynamicManifestResource>();\n            foreach (JsonElement item in document.RootElement.GetProperty(\"value\").EnumerateArray())\n            {\n                ApplicationGatewayWafDynamicManifestData data = ApplicationGatewayWafDynamicManifestData.DeserializeApplicationGatewayWafDynamicManifestData(item, ModelSerializationExtensions.WireOptions);\n                values.Add(new ApplicationGatewayWafDynamicManifestResource(Client, data));\n            }\n            string nextLink = document.RootElement.TryGetProperty(\"nextLink\", out JsonElement next) ? next.GetString() : null;\n            return Page<ApplicationGatewayWafDynamicManifestResource>.FromValues(values, nextLink, response);\n        }\n\n        private IEnumerable<Page<ApplicationGatewayWafDynamicManifestResource>> GetPages(string continuationToken, CancellationToken cancellationToken)\n        {\n            do\n            {\n                cancellationToken.ThrowIfCancellationRequested();\n                Page<ApplicationGatewayWafDynamicManifestResource> page;\n                using (DiagnosticScope scope = _clientDiagnostics.CreateScope(\"ApplicationGatewayWafDynamicManifestCollection.GetAll\"))\n                {\n                    scope.Start();\n                    try\n                    {\n                        RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                        HttpMessage message = CreateListRequest(continuationToken, context);\n                        page = CreatePage(Pipeline.ProcessMessage(message, context));\n                    }\n                    catch (Exception e)\n                    {\n                        scope.Failed(e);\n                        throw;\n                    }\n                }\n                yield return page;\n                continuationToken = page.ContinuationToken;\n            }\n            while (!string.IsNullOrEmpty(continuationToken));\n        }\n\n        private async IAsyncEnumerable<Page<ApplicationGatewayWafDynamicManifestResource>> GetPagesAsync(string continuationToken, [EnumeratorCancellation] CancellationToken cancellationToken)\n        {\n            do\n            {\n                cancellationToken.ThrowIfCancellationRequested();\n                Page<ApplicationGatewayWafDynamicManifestResource> page;\n                using (DiagnosticScope scope = _clientDiagnostics.CreateScope(\"ApplicationGatewayWafDynamicManifestCollection.GetAll\"))\n                {\n                    scope.Start();\n                    try\n                    {\n                        RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                        HttpMessage message = CreateListRequest(continuationToken, context);\n                        Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                        page = CreatePage(response);\n                    }\n                    catch (Exception e)\n                    {\n                        scope.Failed(e);\n                        throw;\n                    }\n                }\n                yield return page;\n                continuationToken = page.ContinuationToken;\n            }\n            while (!string.IsNullOrEmpty(continuationToken));\n        }\n\n        private sealed class ManifestPageable : Pageable<ApplicationGatewayWafDynamicManifestResource>\n        {\n            private readonly ApplicationGatewayWafDynamicManifestCollection _collection;\n\n            internal ManifestPageable(ApplicationGatewayWafDynamicManifestCollection collection, CancellationToken cancellationToken) : base(cancellationToken)\n                => _collection = collection;\n\n            public override IEnumerable<Page<ApplicationGatewayWafDynamicManifestResource>> AsPages(string continuationToken = default, int? pageSizeHint = default)\n                => _collection.GetPages(continuationToken, CancellationToken);\n        }\n\n        private sealed class ManifestAsyncPageable : AsyncPageable<ApplicationGatewayWafDynamicManifestResource>\n        {\n            private readonly ApplicationGatewayWafDynamicManifestCollection _collection;\n\n            internal ManifestAsyncPageable(ApplicationGatewayWafDynamicManifestCollection collection, CancellationToken cancellationToken) : base(cancellationToken)\n                => _collection = collection;\n\n            public override IAsyncEnumerable<Page<ApplicationGatewayWafDynamicManifestResource>> AsPages(string continuationToken = default, int? pageSizeHint = default)\n                => _collection.GetPagesAsync(continuationToken, CancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "03908c666598e86be498a4fa5d7aa53b2250dd69282da4d548a226198df68fb7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestCollection.cs",
+      "startLine": 1,
+      "endLine": 260,
+      "kind": "handwritten-marker",
+      "id": "8c2e184d7d1468d38e290b5bec891a9386876f06c17d3587a76fdc510d45e4a0"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\nusing System.Collections.ObjectModel;\nusing Azure.ResourceManager.Network.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Network\n{\n    public partial class ApplicationGatewayWafDynamicManifestData\n    {\n        // Native flattening exposes IList<T>; 1.15 requires a read-only view of the same deserialized rule sets.\n        /// <summary> The available rulesets. </summary>\n        [CodeGenMember(\"AvailableRuleSets\")]\n        [WirePath(\"properties.availableRuleSets\")]\n        public IReadOnlyList<ApplicationGatewayFirewallManifestRuleSet> AvailableRuleSets\n        {\n            get\n            {\n                IList<ApplicationGatewayFirewallManifestRuleSet> ruleSets = Properties?.AvailableRuleSets;\n                return ruleSets is null ? null : new ReadOnlyCollection<ApplicationGatewayFirewallManifestRuleSet>(ruleSets);\n            }\n        }\n    }\n}\n",
+      "contentHash": "8b809539b7a26d75b30c4366eb4f95e30bbb775d21e99c80e1ed680d36305e93",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestData.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "kind": "handwritten-marker",
+      "id": "e78b49129f0350dbc409be5836de97ddba8f627b25d1c4ea48ae8c8eb06d3dbc"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ArmNetworkModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Azure.ResourceManager.Network;\nusing Azure.ResourceManager.Resources.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Network.Models\n{\n    // The generated 1.15.0 object-valued health factory adapter otherwise discards the supplied configuration ID.\n    [CodeGenSuppress(\"LoadBalancerHealthPerRulePerBackendAddress\", typeof(string), typeof(NetworkInterfaceIPConfigurationData), typeof(string), typeof(string))]\n    // The renamed numeric wire property must not consume or discard the legacy string input.\n    [CodeGenSuppress(\"VirtualNetworkApplianceData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ETag?), typeof(string), typeof(IEnumerable<VirtualNetworkApplianceIPConfiguration>), typeof(NetworkProvisioningState?), typeof(Guid?), typeof(SubnetData))]\n    // Preserve this overload and store its values only in the independent Rules collection.\n    [CodeGenSuppress(\"ManagedRuleSetRuleGroup\", typeof(string), typeof(IEnumerable<string>))]\n    // The generated factory drops the packet-rate argument when reconstructing the two nested UDP wrappers.\n    [CodeGenSuppress(\"DdosMitigationRulePropertiesFormat\", typeof(NetworkProvisioningState?), typeof(DdosMitigationTrafficScope), typeof(DdosTcpDefaultMitigations), typeof(int?), typeof(IEnumerable<DdosSourcePolicyOverride>))]\n    // Historical adapters pass null for collections added after their signatures; use the primary factory's normalization.\n    [CodeGenSuppress(\"DdosCustomPolicyData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ETag?), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(IEnumerable<DdosDetectionRule>), typeof(IEnumerable<WritableSubResource>))]\n    [CodeGenSuppress(\"DdosCustomPolicyData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ETag?), typeof(Guid?), typeof(NetworkProvisioningState?))]\n    // Custom historical overloads otherwise make generation strip optional defaults from the primary factory.\n    [CodeGenSuppress(\"DdosCustomPolicyData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(IEnumerable<DdosDetectionRule>), typeof(IEnumerable<DdosMitigationRule>), typeof(IEnumerable<WritableSubResource>), typeof(IEnumerable<WritableSubResource>), typeof(ETag?))]\n    // The compatibility generator otherwise drops the released active argument after the IsActive rename.\n    [CodeGenSuppress(\"VirtualNetworkGatewayData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(IEnumerable<string>), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?))]\n    [CodeGenSuppress(\"VirtualNetworkGatewayData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(ManagedServiceIdentity), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(IEnumerable<string>), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?), typeof(ExpressRouteGatewayResiliencyModel?))]\n    [CodeGenSuppress(\"VirtualNetworkGatewayData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(IEnumerable<string>), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?))]\n    [CodeGenSuppress(\"VirtualNetworkGatewayData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(ManagedServiceIdentity), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(VirtualNetworkGatewayMigrationStatus), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(VirtualNetworkAddressSpace), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?), typeof(ExpressRouteGatewayResiliencyModel?))]\n    [CodeGenSuppress(\"VirtualNetworkGatewayData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType?), typeof(AzureLocation?), typeof(IDictionary<string, string>), typeof(ExtendedLocation), typeof(ETag?), typeof(ManagedServiceIdentity), typeof(VirtualNetworkGatewayAutoScaleBounds), typeof(IEnumerable<VirtualNetworkGatewayIPConfiguration>), typeof(VirtualNetworkGatewayType?), typeof(VpnType?), typeof(VpnGatewayGeneration?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ResourceIdentifier), typeof(VirtualNetworkGatewaySku), typeof(VpnClientConfiguration), typeof(IEnumerable<VirtualNetworkGatewayPolicyGroup>), typeof(BgpSettings), typeof(VirtualNetworkAddressSpace), typeof(Guid?), typeof(NetworkProvisioningState?), typeof(bool?), typeof(string), typeof(ResourceIdentifier), typeof(IEnumerable<VirtualNetworkGatewayNatRuleData>), typeof(bool?), typeof(bool?), typeof(bool?), typeof(ExpressRouteGatewayAdminState?), typeof(ExpressRouteGatewayResiliencyModel?))]\n    public static partial class ArmNetworkModelFactory\n    {\n        /// <summary> Initializes DDoS mitigation rule properties for mocking. </summary>\n        /// <param name=\"provisioningState\"> The provisioning state of the DDoS mitigation rule. </param>\n        /// <param name=\"trafficScope\"> The traffic scope of the mitigation rule. </param>\n        /// <param name=\"tcpDefaultMitigations\"> The default TCP mitigations. </param>\n        /// <param name=\"udpDefaultMitigationsPacketsPerSecond\"> The maximum number of UDP packets allowed per second from a source IP. </param>\n        /// <param name=\"sourcePolicyOverrides\"> Source-specific actions that override the default mitigations. </param>\n        /// <returns> A new <see cref=\"Models.DdosMitigationRulePropertiesFormat\"/> instance for mocking. </returns>\n        public static DdosMitigationRulePropertiesFormat DdosMitigationRulePropertiesFormat(NetworkProvisioningState? provisioningState = default, DdosMitigationTrafficScope trafficScope = default, DdosTcpDefaultMitigations tcpDefaultMitigations = default, int? udpDefaultMitigationsPacketsPerSecond = default, IEnumerable<DdosSourcePolicyOverride> sourcePolicyOverrides = default)\n        {\n            return new DdosMitigationRulePropertiesFormat(\n                provisioningState,\n                trafficScope,\n                tcpDefaultMitigations,\n                udpDefaultMitigationsPacketsPerSecond.HasValue\n                    ? new DdosUdpDefaultMitigations(new DdosUdpPerSourceRateLimitPolicy(udpDefaultMitigationsPacketsPerSecond.Value), default)\n                    : default,\n                (sourcePolicyOverrides ?? new ChangeTrackingList<DdosSourcePolicyOverride>()).ToList(),\n                default);\n        }\n\n        /// <summary> Initializes a DDoS custom policy for mocking. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Resource name. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"location\"> Resource location. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"resourceGuid\"> The resource GUID of the DDoS custom policy. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the DDoS custom policy. </param>\n        /// <param name=\"detectionRules\"> The DDoS detection rules associated with the custom policy. </param>\n        /// <param name=\"mitigationRules\"> The DDoS mitigation rules associated with the custom policy. </param>\n        /// <param name=\"frontEndIPConfiguration\"> The frontend IP configurations associated with the custom policy. </param>\n        /// <param name=\"publicIPAddresses\"> The public IP addresses associated with the custom policy. </param>\n        /// <param name=\"eTag\"> A unique read-only string that changes whenever the resource is updated. </param>\n        /// <returns> A new <see cref=\"Network.DdosCustomPolicyData\"/> instance for mocking. </returns>\n        public static DdosCustomPolicyData DdosCustomPolicyData(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, AzureLocation? location = default, IDictionary<string, string> tags = default, Guid? resourceGuid = default, NetworkProvisioningState? provisioningState = default, IEnumerable<DdosDetectionRule> detectionRules = default, IEnumerable<DdosMitigationRule> mitigationRules = default, IEnumerable<WritableSubResource> frontEndIPConfiguration = default, IEnumerable<WritableSubResource> publicIPAddresses = default, ETag? eTag = default)\n        {\n            return new DdosCustomPolicyData(\n                id,\n                name,\n                resourceType,\n                location,\n                tags ?? new ChangeTrackingDictionary<string, string>(),\n                default,\n                resourceGuid is null && provisioningState is null && detectionRules is null && mitigationRules is null && frontEndIPConfiguration is null && publicIPAddresses is null ? default : new DdosCustomPolicyPropertiesFormat(\n                    resourceGuid,\n                    provisioningState,\n                    (detectionRules ?? new ChangeTrackingList<DdosDetectionRule>()).ToList(),\n                    (mitigationRules ?? new ChangeTrackingList<DdosMitigationRule>()).ToList(),\n                    (frontEndIPConfiguration ?? new ChangeTrackingList<WritableSubResource>()).ToList(),\n                    (publicIPAddresses ?? new ChangeTrackingList<WritableSubResource>()).ToList(),\n                    default),\n                eTag);\n        }\n\n        /// <summary> Initializes a DDoS custom policy using the released collection factory signature. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Resource name. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"location\"> Resource location. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"etag\"> A unique read-only string that changes whenever the resource is updated. </param>\n        /// <param name=\"resourceGuid\"> The resource GUID of the DDoS custom policy. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the DDoS custom policy. </param>\n        /// <param name=\"detectionRules\"> The DDoS detection rules associated with the custom policy. </param>\n        /// <param name=\"frontEndIPConfiguration\"> The frontend IP configurations associated with the custom policy. </param>\n        /// <returns> A new <see cref=\"Network.DdosCustomPolicyData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static DdosCustomPolicyData DdosCustomPolicyData(ResourceIdentifier id, string name, ResourceType? resourceType, AzureLocation? location, IDictionary<string, string> tags, ETag? etag, Guid? resourceGuid, NetworkProvisioningState? provisioningState, IEnumerable<DdosDetectionRule> detectionRules, IEnumerable<WritableSubResource> frontEndIPConfiguration)\n            => DdosCustomPolicyData(\n                id: id,\n                name: name,\n                resourceType: resourceType,\n                location: location,\n                tags: tags,\n                resourceGuid: resourceGuid,\n                provisioningState: provisioningState,\n                detectionRules: detectionRules,\n                frontEndIPConfiguration: frontEndIPConfiguration,\n                eTag: etag);\n\n        /// <summary> Initializes a DDoS custom policy using the released factory signature. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Resource name. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"location\"> Resource location. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"etag\"> A unique read-only string that changes whenever the resource is updated. </param>\n        /// <param name=\"resourceGuid\"> The resource GUID of the DDoS custom policy. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the DDoS custom policy. </param>\n        /// <returns> A new <see cref=\"Network.DdosCustomPolicyData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static DdosCustomPolicyData DdosCustomPolicyData(ResourceIdentifier id, string name, ResourceType? resourceType, AzureLocation? location, IDictionary<string, string> tags, ETag? etag, Guid? resourceGuid, NetworkProvisioningState? provisioningState)\n            => DdosCustomPolicyData(\n                id: id,\n                name: name,\n                resourceType: resourceType,\n                location: location,\n                tags: tags,\n                resourceGuid: resourceGuid,\n                provisioningState: provisioningState,\n                eTag: etag);\n\n        /// <summary> Initializes a new instance of <see cref=\"Network.NetworkPrivateEndpointConnectionData\"/>. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Resource name. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"etag\"> A unique read-only string that changes whenever the resource is updated. </param>\n        /// <param name=\"privateEndpoint\"> The resource of private end point. </param>\n        /// <param name=\"connectionState\"> A collection of information about the state of the connection between service consumer and provider. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the private endpoint connection resource. </param>\n        /// <param name=\"linkIdentifier\"> The consumer link id. </param>\n        /// <param name=\"privateEndpointLocation\"> The location of the private endpoint. </param>\n        /// <returns> A new <see cref=\"Network.NetworkPrivateEndpointConnectionData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]\n        public static NetworkPrivateEndpointConnectionData NetworkPrivateEndpointConnectionData(ResourceIdentifier id = null, string name = null, ResourceType? resourceType = null, ETag? etag = null, PrivateEndpointData privateEndpoint = null, NetworkPrivateLinkServiceConnectionState connectionState = null, NetworkProvisioningState? provisioningState = null, string linkIdentifier = null, string privateEndpointLocation = null)\n            => NetworkPrivateEndpointConnectionData(\n                id: id,\n                name: name,\n                resourceType: resourceType,\n                privateEndpoint: privateEndpoint,\n                connectionState: connectionState,\n                provisioningState: provisioningState,\n                linkIdentifier: linkIdentifier,\n                privateEndpointLocation: privateEndpointLocation,\n                eTag: etag);\n\n        /// <summary> Initializes a new <see cref=\"Network.OutboundRuleData\"/> instance for mocking. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Name of the resource. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"allocatedOutboundPorts\"> The number of outbound ports to be used for NAT. </param>\n        /// <param name=\"frontendIPConfigurations\"> The Frontend IP addresses of the load balancer. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the outbound rule resource. </param>\n        /// <param name=\"protocol\"> The protocol for the outbound rule in load balancer. </param>\n        /// <param name=\"enableTcpReset\"> Receive bidirectional TCP Reset on TCP flow idle timeout or unexpected connection termination. This element is only used when the protocol is set to TCP. </param>\n        /// <param name=\"idleTimeoutInMinutes\"> The timeout for the TCP idle connection. </param>\n        /// <param name=\"backendAddressPoolId\"> Resource ID. </param>\n        /// <param name=\"eTag\"> A unique read-only string that changes whenever the resource is updated. </param>\n        /// <returns> A new <see cref=\"Network.OutboundRuleData\"/> instance for mocking. </returns>\n        public static OutboundRuleData OutboundRuleData(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, int? allocatedOutboundPorts = default, IEnumerable<WritableSubResource> frontendIPConfigurations = default, NetworkProvisioningState? provisioningState = default, LoadBalancerOutboundRuleProtocol? protocol = default, bool? enableTcpReset = default, int? idleTimeoutInMinutes = default, ResourceIdentifier backendAddressPoolId = default, ETag? eTag = default)\n        {\n            return new OutboundRuleData(\n                id,\n                default,\n                name,\n                resourceType,\n                allocatedOutboundPorts is null && frontendIPConfigurations is null && backendAddressPoolId is null && provisioningState is null && protocol is null && enableTcpReset is null && idleTimeoutInMinutes is null ? default : new OutboundRulePropertiesFormat(\n                    allocatedOutboundPorts,\n                    (frontendIPConfigurations ?? new ChangeTrackingList<WritableSubResource>()).ToList(),\n                    new NetworkSubResource(backendAddressPoolId, default),\n                    provisioningState,\n                    protocol.GetValueOrDefault(),\n                    enableTcpReset,\n                    idleTimeoutInMinutes,\n                    default),\n                eTag);\n        }\n\n        /// <summary> Initializes a virtual network appliance using the released string bandwidth factory signature. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static VirtualNetworkApplianceData VirtualNetworkApplianceData(ResourceIdentifier id = default, string name = default, ResourceType? resourceType = default, AzureLocation? location = default, IDictionary<string, string> tags = default, ETag? etag = default, string bandwidthInGbps = default, IEnumerable<VirtualNetworkApplianceIPConfiguration> ipConfigurations = default, NetworkProvisioningState? provisioningState = default, Guid? resourceGuid = default, SubnetData subnet = default)\n        {\n            VirtualNetworkApplianceData model = VirtualNetworkApplianceData(\n                id,\n                name,\n                resourceType,\n                location,\n                tags,\n                bandwidthGbps: default,\n                ipConfigurations: ipConfigurations,\n                privateIPAddressVersion: default,\n                provisioningState: provisioningState,\n                resourceGuid: resourceGuid,\n                subnet: subnet,\n                capacityProviderId: default,\n                eTag: etag);\n            model.BandwidthInGbps = bandwidthInGbps;\n            return model;\n        }\n\n        /// <summary> NetworkVirtualApplianceConnection resource. </summary>\n        /// <param name=\"id\"> Resource ID. </param>\n        /// <param name=\"name\"> Name of the resource. </param>\n        /// <param name=\"resourceType\"> Resource type. </param>\n        /// <param name=\"namePropertiesName\"> The name of the resource. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the NetworkVirtualApplianceConnection resource. </param>\n        /// <param name=\"asn\"> Network Virtual Appliance ASN. </param>\n        /// <param name=\"tunnelIdentifier\"> Unique identifier for the connection. </param>\n        /// <param name=\"bgpPeerAddress\"> List of bgpPeerAddresses for the NVA instances. </param>\n        /// <param name=\"enableInternetSecurity\"> Enable internet security. </param>\n        /// <param name=\"routingConfiguration\"></param>\n        /// <returns> A new <see cref=\"Network.NetworkVirtualApplianceConnectionData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete. Please use the overload accepting RoutingConfiguration instead.\")]\n        public static NetworkVirtualApplianceConnectionData NetworkVirtualApplianceConnectionData(ResourceIdentifier id, string name, ResourceType? resourceType, string namePropertiesName, NetworkProvisioningState? provisioningState, long? asn, long? tunnelIdentifier, IEnumerable<string> bgpPeerAddress, bool? enableInternetSecurity, RoutingConfigurationNfv routingConfiguration)\n        {\n            return new NetworkVirtualApplianceConnectionData(id, default, name, resourceType, namePropertiesName is null && provisioningState is null && asn is null && tunnelIdentifier is null && bgpPeerAddress is null && enableInternetSecurity is null ? default : new NetworkVirtualApplianceConnectionProperties(\n                namePropertiesName,\n                provisioningState,\n                asn,\n                tunnelIdentifier,\n                (bgpPeerAddress ?? new ChangeTrackingList<string>()).ToList(),\n                enableInternetSecurity,",
+      "contentHash": "3a2db6564344f4d51d5799688b002645400b3a80de18f4b80ea355cd5f2eb846",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/src/Customization/ArmNetworkModelFactory.cs",
+      "startLine": 1,
+      "endLine": 241,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "f7a7eccff0447edd69437aa09390f4a5cc6cad04b349ba96421bd5cb59203e44"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/AzureFirewallResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.ResourceManager.Network.Models;\n\nnamespace Azure.ResourceManager.Network\n{\n    public partial class AzureFirewallResource\n    {\n        /// <summary> Runs a packet capture on AzureFirewall. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait for completion; <see cref=\"WaitUntil.Started\"/> to return after starting the operation. </param>\n        /// <param name=\"content\"> Parameters supplied to run packet capture on azure firewall. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation> PacketCaptureAsync(WaitUntil waitUntil, FirewallPacketCaptureContent content, CancellationToken cancellationToken = default)\n        {\n            return await PacketCaptureAsync(waitUntil, content.ToNewRequestContent(), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Runs a packet capture on AzureFirewall. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait for completion; <see cref=\"WaitUntil.Started\"/> to return after starting the operation. </param>\n        /// <param name=\"content\"> Parameters supplied to run packet capture on azure firewall. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation PacketCapture(WaitUntil waitUntil, FirewallPacketCaptureContent content, CancellationToken cancellationToken = default)\n        {\n            return PacketCapture(waitUntil, content.ToNewRequestContent(), cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "6c3a04882e6dabef07caec1d1502e177673996350f0b5ce35ea59c48b474cb0e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/src/Customization/AzureFirewallResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "handwritten-marker",
+      "id": "ecc53b7ab308e1fe9913012e4230306100fcf79379e4db62ccac440901677a8e"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/README.md",
+      "text": "# Microsoft Azure Networking management client library for .NET\n\nThe networking services in Microsoft Azure provide a variety of networking capabilities that can be used together or separately. Key capabilities are:\n\n- Connectivity services: Connect Azure resources and on-premises resources using any or a combination of these networking services in Azure - Virtual Network (VNet), Virtual WAN, ExpressRoute, VPN Gateway, Virtual network NAT Gateway, Azure DNS, Peering service, and Azure Bastion.\n- Application protection services: Protect your applications using any or a combination of these networking services in Azure - Load Balancer, Private Link, Network Security Perimeter, DDoS protection, Firewall, - Network Security Groups, Web Application Firewall, and Virtual Network Endpoints.\n- Application delivery services: Deliver applications in the Azure network using any or a combination of these networking services in Azure - Content Delivery Network (CDN), Azure Front Door Service, Traffic Manager, Application Gateway, Internet Analyzer, and Load Balancer.\n- Network monitoring: Monitor your network resources using any or a combination of these networking services in Azure - Network Watcher, ExpressRoute Monitor, Azure Monitor, or VNet Terminal Access Point (TAP).\n\nThis library supports managing Microsoft Azure Networking resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Microsoft Azure Network management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Network\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "2b847980fa54da420cf67969504305e827744bb174498a375c0656fe380596cd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/README.md"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Azure.ResourceManager.Network.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.19.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.18.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Network</PackageId>\n    <Description>Microsoft Azure management client SDK for Azure resource provider Microsoft.Network.</Description>\n    <PackageTags>azure;management;network</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "8a70c6c2382429f86ab5d0befeabb6d38064f007f25578dfb5a3695d75b19878",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/src/Azure.ResourceManager.Network.csproj"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/tsp-location.yaml",
+      "text": "directory: specification/network/resource-manager/Microsoft.Network/Network/Network\ncommit: a2f2af70150be718eb73ddeb82e6ca181acd6722\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "4af3ae1cf696641a62b9c9a096696f40229c56d01527b6b919241958ed490054",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/network/Azure.ResourceManager.Network/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestCollection.cs",
+      "startLine": 1,
+      "endLine": 260,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "03908c666598e86be498a4fa5d7aa53b2250dd69282da4d548a226198df68fb7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ApplicationGatewayWafDynamicManifestData.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8b809539b7a26d75b30c4366eb4f95e30bbb775d21e99c80e1ed680d36305e93"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ArmNetworkModelFactory.cs",
+      "startLine": 1,
+      "endLine": 391,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "68dcde691449065e0c8c0f9f0c2734f1b07b7fff8c5e2ba144340a1c26e1649f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/AzureFirewallResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6c3a04882e6dabef07caec1d1502e177673996350f0b5ce35ea59c48b474cb0e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/AzureResourceManagerNetworkContext.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ecaa34a2de578e066a9e999404e7a6b01035413a6edab4f67d5e9fce3a71bcd6"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BackendAddressPoolResource.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0d6c5fa664f6a915cfaf71a60c3eed3fb68b1f0e0abc3b82a985c8faaca02bbe"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BaseAdminRuleData.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "04621cd4743fd4362a42f5fddb64f50d466e21300dc9ea8fb27d0634e13e6f66"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BastionHostResource.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d30f0edb7c3843c011bba27f53706037d06762d72c136100ce3acb628d508266"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/BgpConnectionResource.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "10d9d77477c30d49f6dad03f7cbc62d8c7d2b7f58957e6752bfca47569053339"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/CloudServiceSwapResource.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9971a6af8204e89c1708db4fef696c8bf67441495b5a9b40277ad7c6959066f6"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ConnectionMonitorData.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "12a50c8268e6c97722c0b8dc33a5a4ddab4574c62e222083a447f4f91dc9120b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ConnectionMonitorResource.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "85c98eac79faa829732d273b5ab2238e1b32432332be4bd0a34a07f69f8930b7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/CustomIPPrefixData.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0dd8c865146d4404111f11e788af3cd79abfd19cfd2df40ce5e518aecd861a38"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/DdosCustomPolicyData.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f1fbb051edfbf6a446da9660206bd1faa43f5722209a79ae8900b2b9cf78dbf2"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/EffectiveConnectivityConfiguration.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "39b015fb15dc948057368def124d59fdd013c1fe560a998dd0d1071c8927694e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/EffectiveSecurityAdminRule.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cf47ebdd80fedc12d7647ccf7aa7fbafc42e0c83fb21492fa6edbae6a44476da"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRouteGatewayData.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9a84d7b5e02230f9de33f33d6820ac83be57347c051929121420f2ddb07b6e06"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRouteLagData.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "67ea0dce95abe0519961b39da5b9d42234df2d4fd421cc6244d001f509da0d7d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ExpressRoutePortsLocationResource.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a58844317c843abf81826aa718f8273677b54c2b7031878d3f4bd3a86bbf346c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkArmClient.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3d3ce9b3fa9e635b278f2ef5ceed0183597d14fa6c2b17c71e74009924bec085"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45187406681fc4ba90681203d181b22708321854390bae2f9ce0348f8968acdf"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/MockableNetworkSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 198,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a8d61c50bdf362f809e0e4fe0f94135a328c4149647b9c8c9db3560776cae13b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Extensions/NetworkExtensions.cs",
+      "startLine": 1,
+      "endLine": 256,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7d83a421424279d78d3b507447dabb4b2d68ae39279dcb851442bd4ef7d1c498"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyCollection.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e8cf1f9f872fa9e7682911cdc1a91dd29031cb2cf4ec2db379fc9d1e1073602e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyData.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "74818a20d2cc1fecd2e0536b1f3142049714c9a1a745cdb38866da7333d4fbe8"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyDraftResource.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "857cde9859f232762c10e550123d2a4f0f6f7bc5c83d0be74313e8c2d1ba5513"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirewallPolicyResource.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "789281f436651cc5b66ffa5f9b8c424bdc665414de8633d250e543796d4dcc83"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/FirstPartyServiceTagData.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8308efefb21084f4e0f94f75d990eaec161efeab73b8ab240e844d70d552fabd"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/IpamPoolCollection.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f077cc8926900a23832fe2e48a3f0b33e4c8fef77df064f45426547642c96e82"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/IpamPoolResource.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b21457480d74033d44dab12025d54231756be1f315ea7b5d21700fa8357dc337"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancerCollection.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e1538bb37b6888005baad430f3d6c74a56021395d2d30115c8a058af486d2309"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancerResource.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f451ab82d9205b6153d38b4e6ae69312a66d682e0365c085b149cd4d2e3fafce"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LoadBalancingRuleData.cs",
+      "startLine": 1,
+      "endLine": 202,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7279d70f8716418ece18856725331f658ff464f36625536687e3433b81d5f5f4"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/LocalNetworkGatewayData.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0ede8513486ee1334cf782ce76a2f0abb01d5e35d23488b45e9ea429abb8d465"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ActiveBaseSecurityAdminRule.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "919b7d55f491e36bd8796711bcd31555e66550009e3d8b0c47bb14ab8a937f11"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ActiveSecurityAdminRule.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e21427764c160b8c1a1269de4bc734d29f9e238fc55d4a5ba330d64dd007abba"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAuthenticationCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7bac80a8dd9e73a06ad1d333d8a75d94e0ed94398f6dde61061abb21f2dffc13"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAvailableSslOptionsInfo.Serialization.cs",
+      "startLine": 1,
+      "endLine": 225,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1e495fd81486a3823f5de7bbbe17cf061eb2c2767bf7a2f5c70324a9f7c09082"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayAvailableSslOptionsInfo.cs",
+      "startLine": 1,
+      "endLine": 98,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4961479e5685fefdfdaf9b09cf613a4c15d6c39751d0d85c263350974f413717"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendAddressPool.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5326be42aa7bd88ce10f0c99ff14209e470d856bb03defba6aa597fe0f301553"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendHttpSettings.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d1ed78549ec8d0d1a5befd10f0d971f2c09550d38206eafeb86bd79b6abf69d3"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayBackendSettings.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b1e8489bc751a7fce33665a6a3ee666add58510325ba94714c7dd3961e8094e8"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayCustomErrorStatusCode.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8fd19c908bded938cc7d1e33237fd2e0462f3c197ea2b6ef5d9e7d0d278da32"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayEntraJwtValidationConfig.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "98a0fa5832f72637754e68ac1a0b75361893830f766d65417c8510e444754080"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayFrontendIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d5c616172a0e860885cf8f8fa00aa37cfbc6d825ec27e199e4e19cdca38879d2"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayFrontendPort.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e4ad120738be26a2ecceb3fb439668f330267e17ccb70bb962be563600e3cd10"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayHttpListener.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "209d3b22830e7287ff44662e1abcb68626bc862a4f2a3028c1a68f153fd33d0f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6f978da89d8c76c84acf673f364fecaec56ec7c5fbe62d978dba6d6b4e611931"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayListener.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7057770ddce6d89abc37bb27ba98877709c45073c6f700a6834b4f56dae8313d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayLoadDistributionPolicy.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "28dd946e4513f0095e4a2f6f1bb1c722905f5668b35338ceb97af27ad82811fa"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayLoadDistributionTarget.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2e02029dfc9b51c3541b5f748cc9c52c44b139b4455a75bc3abab957d6b6642c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPathRule.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "574568d644c2a79c5ca2d37454221338eef1fa3b77e03c4e684bff1f90377d21"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkConfiguration.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b7b913f228fb3fcc28fcb0039ce35a5f3657fe1f69fa8e33ae87cbd81530b6ef"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4bf4f0be8d7d2999b74445214cfcdc3946a3cab003ce63ea4a62297f8b3fe559"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayPrivateLinkResource.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "32862e011e7e1460d79f1e455991dd4a032acfe1afd36b7f3056cfefbd28b10f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayProbe.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "54b77d773616e93a5ca5fa73dc90886fc43cb8a92e7197d6bc5c5faecae423f7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRedirectConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7723022113accceb4a81a030fc7892288e139352bef09e11512f0a91f0ec77ef"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRequestRoutingRule.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1e5816e6ff312e093e1c8c5dafc320a212923f4df689967d972f42384299789f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRewriteRuleSet.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5e7ed1b3fb27a71dc7d73e4828d05712e17dbbed1c0a0278a8b862964f2edb2c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayRoutingRule.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "170c74cff09cf047166ff7d31497264f1e0da4fd31399553f80d22a51c24298a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9fdc87c12a851b513f85f941a78d6146153d1b1f234d49bc38fd6a5731000e33"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslPredefinedPolicy.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "16557d2569e76699295a434859070e7961b88004d2b7ffa19b0f9bc8d938cc77"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslProfile.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c6ce229be0d643c140783dc6b33fd68a806c4fcd6aae5e743069705139c62435"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewaySslProtocol.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c72d30a61253d5e8a4abda5eed4fbcd490ec27d3bbeffb03a63a5b54bb4e8d91"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayTrustedClientCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f0673609b3d1fcc0333c9f42fc9d0fec1a83742551bddfc7d297c7ebf5e1dc8e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayTrustedRootCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "abe50571caea4255326a860f8453cd24f3b8e9e9a4f801f429c6f6d23ddd6e20"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayUrlPathMap.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "83fe98b6f02b82ec3d7ca7f099ad95e2c3f18a6fc5d04bb6105fd1864e47a9b9"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ApplicationGatewayWafRuleSensitivityType.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5ccf3844b389d1d40d5a8c2078db33a3a23fffcca1758eba2dd235d1800face"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallApplicationRuleCollectionData.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b7db65b8720a0e32a8ba8a6af0c5903f8e5218530f0b56f4d015087fb01a0b5"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3a3233009b70de1e54f0407290546e31af9805106b72aa417c312be3adef82c7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallNatRuleCollectionData.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b163e2e6a7f3f54b3ff6cb2a68c6bdd825553a0ff1d4485c781e01a12a4df869"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/AzureFirewallNetworkRuleCollectionData.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ccbaaab793beb63ccd8a58a5c46a1fb8babc875a3a0fd515fc41f49fa51f93c7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/BastionHostIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b571555caf764371759ee1bfb93692ab00e49068da24989ce713f2db0c306e8"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorCreateOrUpdateContent.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ff26b5cdbbb135932173026346abc8804f368fada1ad402e8aa3a9e92f12b13f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorQueryResult.Serialization.cs",
+      "startLine": 1,
+      "endLine": 145,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c1063a50769e982b3e9d423db8f8bfc9dc806d47aaa992b5ae4d81fed45f628c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorQueryResult.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "04d4c0b98b603fea78bab685018ac62ccbcc04c0ade5fc351c3a46ef9d3e0dc4"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionMonitorSourceStatus.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "93970551d4d7550f866e5a446a690913315980c436f0088f217f80418d376a41"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionStateSnapshot.Serialization.cs",
+      "startLine": 1,
+      "endLine": 257,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3c6cdffe6d597577d46b43f34afcfcd1de82edb0b180457c12b8a83877d83d28"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectionStateSnapshot.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e64f192df289dced0ff246b66cceff5efb7d7eacef606a46b3fedb344f782c56"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ConnectivityContent.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a72acde47ad50977eb83382669d80dbfbbdff9e9ea631e4a7af6ad0b960bd786"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ContainerNetworkInterface.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ab5a8b19ee910b9a7fa384d889f31543994bc32488c71f8e118365438c38cd11"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ContainerNetworkInterfaceConfiguration.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "680a84b4bd56db448e16983b4d24156dda5cc483054f1374c2781f2ad1c5f278"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosCustomPolicyProtocol.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "07fc8770c98e28675389f745edcdb13ea2a26fe31c28488eb562ba1c7d0533de"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosCustomPolicyTriggerSensitivityOverride.cs",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c9d6c7e69d62aa160636e454e84a022407771257f02ac5acf9367725d869e184"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosDetectionRule.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aba87052e75a4638f175b71d08bc1008f588616423c1dd5a926b4763deecb561"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosSettings.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "875423a1ee1a716fce3407fe738cb218031bb24de17f8f1366117b4c230465ee"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/DdosSettingsProtectionCoverage.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ea0de381a0e8f3c269cd43985197e8370e41b6ebfbfdf3f1a9780ab129308bac"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EffectiveBaseSecurityAdminRule.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "48234e73188305e7f602c2d2e223aaf2432968afb42e14c402c7b9e4a3f7028a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EffectiveNetworkSecurityGroup.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "32452b5bfb9e4c0cdee8c1bf27f488215ced4e3ab1ef91fe037c350a49123588"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/EvaluationState.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f589d986fb4c0050f10216f138daab68fafebb7f815d50c5ebb9b5f39b9a2d07"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPacketCaptureContent.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f72cd53ad090509fc81ddfadd249d026462546898e1c32c4c6af529b5615eb12"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPacketCaptureContent.serialization.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cab8723a64cb1abc71ac61f963bbf68b5057e321a2a55c35a44b071bebc87e56"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyIntrusionDetectionProfileType.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "43d34e7a3eb9509f1668cfdfa5242d8654ee375b66ebae4b5519986c282dd5fb"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyRule.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97d51514067129249c4ae18ed5282eaec7bdc2cfdbcd19fd276070a8bb302f5f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/FirewallPolicyRuleCollectionInfo.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6cba5fcf7132b0b862fdfab722a5598b568507bea15c08a7254a9e6356187270"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/InboundSecurityRule.cs",
+      "startLine": 1,
+      "endLine": 138,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7c922274c579c48ad9dfd71a7c764305004adce0f7d29a0a3518beeb7eacf559"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/IpamPoolProperties.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "43e32800b0bdf542507163c4979b197383d3156c28530c048122cbf2e30e7cec"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerBackendAddressAdminState.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "007dd5591fa9b54c9f0cc7fdde0d32d21e505148bb3d4a72eec6ec4a9652290b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerHealthPerRulePerBackendAddress.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "670cb3942cf3a190f62b4ab706bf7a50786e5a5a18f75858ccd5de67f2cba65d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/LoadBalancerInboundNatPool.cs",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2ae2db4c563997d5c1b9e57724bea438b8b703f71a1aad45927040bf22ba92fe"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ManagedRuleSensitivityType.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97d7a8f8d22a467132f3dba85e74a8930bc8eeea7f4fcc96acb154984d3989ce"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ManagedRuleSetRuleGroup.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "64e6b33f942f4e50f8b6ad712e38b30a4132a98497c88a0e53949f3976256692"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkConnectionState.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9eb815ef055024e4ac3f9b780c686024e943a072125692b0380ec38b6a286473"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "79aaba850ac7bb7e03b0f2b50ed1aa31555b7e6c8718e2c21eabe994a7ea1a93"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkIPConfigurationProfile.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "836fcdf779ef9586a380cdb6662464ff275b4ab20e402396efd83ba192866d08"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkPrivateLinkServiceConnection.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e27129b129295af915d6fb410a70e2694b8790660a4c1fcd1a0c3af7ebab24ab"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkSecurityPerimeterAssociableResourceType.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3d226cdf5013f0d4e0d7b987e14478c43e356afe19888d403e372eb1b2871534"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/NetworkVerifierWorkspaceProperties.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c353b4131a250921616379be3713f2f73294286ae4feb04cdb41f8e333b6dee7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/OutboundRulePropertiesFormat.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7ce3d831e3a1b10acb2a63b9263d164e95d1c2dc40f331266150e57985e9b1f0"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/P2SConnectionConfiguration.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45329f20cd69ddf62d704339cf4136fb299b344351c95a4b00e910a38e9ee53a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PacketCaptureCreateOrUpdateContent.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "112d54a1a428525c6af1e26fb79b84b9ef0e4ac49e7e91a8ec52707533475908"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PeerRouteList.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d8285f2bbfd812f3ed2e7af12bced8c4ea74317db2c8da577c125c30e62d9a71"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PolicySettings.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8312bfb71c413dc8056971a344d55c2a7ca110d62e7e68cd0b7f8d5cc7e84c4c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PrivateLinkServiceIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a35f5f928d8192ca97e2bb67e2dc36d0018fbfb061afbc6cf405706ec566c6f3"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PropagatedRouteTableNfv.Serialization.cs",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61ff811c0b349bc58c80b37916bd3fd97c7ea9707126a15c17133fcc79a18a6f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/PropagatedRouteTableNfv.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "da0d24b3c92ad1b9fc6e4e8afe27f8187f488e726c29b2dc97d5103b5881e8af"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ProtocolCustomSettings.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4cef801127fd3b809e710b79808267ee7cb631535c95bea014d29293d52bc34d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ReachabilityAnalysisIntentProperties.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7887e7b7ed35c32c49d8ed016dd9efcd0d4a47ee5168ff3f59d0a2ba5a26f56d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ReachabilityAnalysisRunProperties.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0fee997eadf8d268a0b4aa4ee5543d492bb6a927ddec0617074657ca3b2957f7"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ResourceNavigationLink.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d417ae8423eedea7b2213200c1fa621866a75e9a18f099a5e88a75bdffbdc82e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfiguration.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cb51ae82de26ef6c363f8f8e1fa778877c25973427ddaea8094eda89e4b2bdea"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfv.Serialization.cs",
+      "startLine": 1,
+      "endLine": 110,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b9d9c0f348063d58035e54693d7c2381af32815a6815e50d74e165d179163582"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfv.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3c118015b3db58ea7aed0aa47823727f0baabfb18664cc287b51bbd091844d11"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfvSubResource.Serialization.cs",
+      "startLine": 1,
+      "endLine": 79,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d49b8dae8d4d841286651940a44fcaa793de57c1eb0f095ca555c2dff44c60cb"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/RoutingConfigurationNfvSubResource.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cbba0a4828c96dcdee86090812c545870a20fd3ebbdd698a60ea1979941c8894"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/ServiceAssociationLink.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ead83232b6450da857711127cac380d8f0b051f381c966ab6d0ec0df4a964c37"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/StaticCidrProperties.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "602a5cdb14038c95ed53e1b7130cbb820773ea68556c5085a1306c7b5641282a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/TroubleshootingContent.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cc8e3933d4d2ab8cccc3850a43ddc3a2ad98445ba2ed953d5fb374ab60f0cc59"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/UnknownFirewallPolicyRuleCollection.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7fec565eacd0303587fd2602e31c429252ef74ff4dd4eb196ba17b0b58a53994"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualHubProperties.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "69cba213298a78404289141eabea62f6de245743de3f7863e20f029acafceb40"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkAddressSpace.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2dece699175b252c5181029a664cb8d720d21408fdeb9882a00d2d00a382b11f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkApplianceIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6675a9bdc4e0b95f41cd51dfeee892efa96614af951f724ff295ca7626d17662"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayConnectionListEntity.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45426de638e3552386411d446d71bea4e431bb326008e0b0b9801a835e169a19"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayIPConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0fc03057cf03f94ea4a207f55c8a209bfc747f8a2c132e71e6c211211c5e349a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VirtualNetworkGatewayPolicyGroup.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "abb8d88af5e4f1be075075795fcf4b032b27ffac16a964d5418f898388a48d4a"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VngClientConnectionConfiguration.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "134a2c3274f3006340e3412f6d7f44c611f71d66375090ed046b488fe9fc9cf0"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnAuthenticationType.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "66120f592e15dad3be35cf7ef1c7efe29a143683ac86c6754c66a9215183004e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientConfiguration.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8f53c04066d66423110caf580ffbf6113b156d3ae8f96f2d51b20a45d8c7ac15"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientParameters.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "082d97156f7aeccb44372ffdb022a8ddbcc5f89857fb5d6ef68e79ff9d014f1d"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientRevokedCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6a8f918e65627508098e0cd3f27edd98efc0902509a0912b4955428e9e28a361"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnClientRootCertificate.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0eedbf12d14d9561b9fd21b2db597c25e3415f595c44c338456632c7f593376b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnPacketCaptureStartParameters.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "77af4d31e103a40edc3f55b2c6fe0fb1f05be852ce5616d15df69cb5f4efcc8c"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/Models/VpnPacketCaptureStopParameters.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a1a7ef0c0faacb6423c5a0c747743b6091dcf8523e025f28e64cfd63bc0ba5fb"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkGroupCollection.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d81a2581ad3b000d7f914e8589d5ab91ab4d290d91927669690fd700317f526e"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkGroupResource.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3b1293e32426a7ea9022d82339dbe396328dc9ebdeb496134ce84c37437240bb"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkSecurityPerimeterLinkReferenceData.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d56615c1a1e7965757f8a875baa578991a8b5f54f72ed38e6a4cbffefce86841"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVerifierWorkspaceCollection.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aa2bb35bb1f0125b905bb46f012966a1d0bb76ac5e835871254bf0fc92ac83c0"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVerifierWorkspaceResource.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f89faffb4870fc79560d78c2525f90963912bd136d63c362041fa59b93286777"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceConnectionData.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "10558358f0206e69bf148083a1e18771793fddf5e8884f3f1fa1837db7175dfc"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceResource.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f39ad397d5b72a735aabcd81b19146b7d187714c4a2324c725f6a6e247f29b11"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/NetworkVirtualApplianceSkuResource.cs",
+      "startLine": 1,
+      "endLine": 117,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6512c36d8da7857e572e4e462a9a3c6dec02f41818a9d81041667c467e16fde4"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/OverloadResolutionPriorityAttribute.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ad3c045c685c0f666d87b2416b03ff9168293a2341f39d9909d74d82239c84ee"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/PacketCaptureData.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4826af3f80614effea63f5739480c8506e078a0c97293b958caa9c09a0ad5f8b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/RouteData.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c2b4c606109e18d5ed4fec7884761a6d4d88c4febe179f7bbb4dd670941539da"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/ServiceGatewayResource.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a88b383f2d4cfad55d1b57d58ce1d47e43908fc3810cac96b1b565c8e2f048a3"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualHubData.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7f2704bda539970516648a0a8c4cafe40a0e9cb5836bb6d0b1e9d505966ea1bb"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualHubResource.cs",
+      "startLine": 1,
+      "endLine": 88,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "af324d04d0417a72ff12f27527b5f38152c1a9706263a897bed98768f39055cf"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualMachineScaleSetNetworkResource.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61f80999f4657b30fd59c52257a67d0a2eabfc1f7d25eeb7f1d5e05c78524cc5"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualMachineScaleSetVmNetworkResource.cs",
+      "startLine": 1,
+      "endLine": 249,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4f2649308c5ce4923ce231332bae9cc230fcde7db2f6f0ade22cb63eafbab851"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkApplianceData.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5c4b06ca8df164c8a6374762c6f2a8acdbbbff1146791087a8b5ac344b1497dc"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkData.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3c01a5d54e0448542342a25c0a2fc5d7dc0caabf36e1aad8bd3398a666fbe22f"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayConnectionResource.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7c11eb5571a734fb8d136c0ad81b61814c8ad0269130f796de07c9e160ced81b"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayData.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "31cf9fb1bd10798c05b89bc71cb4cd471ac082dd80a5e210ce64c4103868c4a2"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkGatewayResource.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "42ddd04a8eb3005b9c38a76e2d42b4aab173821f26660dd507a035bdf4927473"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualNetworkPeeringData.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c7d0ebeace7fbe73a38eb01de27909e4b50439c579ffaa0533f79e1a7c969935"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VirtualWanResource.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "53aac2df033a959b4745716513efe229dda994b10f7557ad515b00c029481636"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnGatewayResource.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7f79f0fdf406a2de677d4ae2c44f78f110cf3fc5e2435830bd30fb09375bc838"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnServerConfigurationData.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0dd32f79e934f6c8626159689ba6be8643e474d80b8f038f43c422e6987609c5"
+    },
+    {
+      "path": "sdk/network/Azure.ResourceManager.Network/src/Customization/VpnSiteData.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6eec316fc2c7bec20e08fec53bb7bdc1c20f29cf0fa41f156da9f1d2576db40a"
+    }
+  ]
+}
