@@ -79,7 +79,7 @@ Or using `@@clientName` in `client.tsp` to override just the C# name:
 
 Choose a meaningful, collision-free name for `Operation` and `Data` findings; no automatic rename is offered for them. Do not change inheritance or the wire contract to satisfy a naming warning. The existing Options/Request/Response checks and code fixes are unchanged.
 
-Preset registrations are unchanged: `best-practices:csharp` and `client-sdk` enable this rule, including the new checks; the general `data-plane` and `resource-manager` presets do not enable it. There are no suffix-specific configuration options.
+`best-practices:csharp` enables this rule. The general `client-sdk`, `data-plane`, and `resource-manager` presets do not enable it. There are no suffix-specific configuration options.
 
 ## Impact
 
