@@ -22,6 +22,16 @@ model CreateWidgetRequest {
 model CreateWidgetResponse {
   id: string;
 }
+
+model WidgetDeploymentOperation {
+  progress: int32;
+}
+
+// In an ARM service:
+model WidgetSettingsData {
+  size: int32;
+}
+@get @route("/settings") op readSettings(): WidgetSettingsData;
 ```
 
 #### ✅ Correct
@@ -38,6 +48,16 @@ model CreateWidgetContent {
 model CreateWidgetResult {
   id: string;
 }
+
+model WidgetDeploymentStatus {
+  progress: int32;
+}
+
+// In an ARM service:
+model WidgetSettings {
+  size: int32;
+}
+@get @route("/settings") op readSettings(): WidgetSettings;
 ```
 
 Or using `@@clientName` in `client.tsp` to override just the C# name:
@@ -47,6 +67,8 @@ Or using `@@clientName` in `client.tsp` to override just the C# name:
 @@clientName(SearchOptions, "SearchConfig", "csharp");
 @@clientName(CreateWidgetRequest, "CreateWidgetContent", "csharp");
 @@clientName(CreateWidgetResponse, "CreateWidgetResult", "csharp");
+@@clientName(WidgetDeploymentOperation, "WidgetDeploymentStatus", "csharp");
+@@clientName(WidgetSettingsData, "WidgetSettings", "csharp");
 ```
 
 ## Operation and Data
@@ -54,27 +76,6 @@ Or using `@@clientName` in `client.tsp` to override just the C# name:
 `Operation` checks public project model declarations, including unused and inherited DTOs and LRO payloads. Internal models, imported declarations, templates, and C# alternate types are excluded. A TypeSpec base named `Operation` does not make a DTO an SDK operation object. Exact C# names are respected; no SDK is built to run this check.
 
 `Data` checks project models reachable through public ARM operation parameters and responses. Registered ARM resources and their transitive subtypes are exempt, as are custom and virtual resources. Data-plane services, unused models, and internal paths are excluded. Resource roles are not inferred from model names or property shapes, and resources are not required to end in `Data`.
-
-#### ❌ Incorrect
-
-```tsp
-model WidgetDeploymentOperation {
-  progress: int32;
-}
-
-// In an ARM service:
-model WidgetSettingsData {
-  size: int32;
-}
-@get @route("/settings") op readSettings(): WidgetSettingsData;
-```
-
-#### ✅ Correct
-
-```tsp
-@@clientName(WidgetDeploymentOperation, "WidgetDeploymentStatus", "csharp");
-@@clientName(WidgetSettingsData, "WidgetSettings", "csharp");
-```
 
 Choose a meaningful, collision-free name for `Operation` and `Data` findings; no automatic rename is offered for them. Do not change inheritance or the wire contract to satisfy a naming warning. The existing Options/Request/Response checks and code fixes are unchanged.
 
