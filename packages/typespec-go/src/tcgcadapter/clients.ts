@@ -1813,7 +1813,7 @@ export class ClientAdapter {
         return opParam.correspondingMethodParams.find(
           (methodParam: tcgc.SdkModelPropertyType | tcgc.SdkMethodParameter) => {
             if (param.type.kind === "model") {
-              for (const property of param.type.properties) {
+              for (const property of getPropertiesWithInherited(param.type)) {
                 if (property === methodParam) {
                   return true;
                 }
@@ -1966,7 +1966,7 @@ export class ClientAdapter {
       } else if (param.type.kind === "model" && opParam.kind !== "body") {
         // Attempt to handle as a parameter group for non-body parameter
         // TODO: Leverage body parameter as a part of parameter group
-        const modelProperties = param.type.properties;
+        const modelProperties = getPropertiesWithInherited(param.type);
         const correspondingOpParams = new Array<OperationParamType>();
 
         // Validate all properties map to HTTP params
@@ -4053,6 +4053,23 @@ function areCloudEndpointBindingsEqual(
       ),
     )
   );
+}
+
+/**
+ * returns the model's properties including those inherited from its base models, base-most first.
+ * a property overridden by a derived model is only included once, from the most derived model.
+ *
+ * @param model the model whose properties to return
+ * @returns the properties
+ */
+function getPropertiesWithInherited(model: tcgc.SdkModelType): Array<tcgc.SdkModelPropertyType> {
+  const seen = new Set<string>();
+  const levels = new Array<Array<tcgc.SdkModelPropertyType>>();
+  for (let current: tcgc.SdkModelType | undefined = model; current; current = current.baseModel) {
+    levels.unshift(current.properties.filter((prop) => !seen.has(prop.name)));
+    current.properties.forEach((prop) => seen.add(prop.name));
+  }
+  return levels.flat();
 }
 
 /**

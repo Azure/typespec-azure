@@ -1,6 +1,6 @@
 # A `@bodyRoot` model mixing HTTP metadata with body properties promotes the metadata to parameters
 
-Required metadata is positional and optional metadata goes in the options, while the remaining properties are sent as the model. When none of the body properties are visible in the request (e.g. a GET), no body is sent unless the model has additional properties.
+Required metadata is positional and optional metadata goes in the options, while the remaining properties are sent as the model. Metadata inherited from a base model is included. When none of the body properties are visible in the request (e.g. a GET), no body is sent unless the model has additional properties.
 
 ## TypeSpec
 
@@ -43,6 +43,19 @@ model DictOptions extends Record<string> {
 @post
 @route("/dict")
 op dict(@bodyRoot body: DictOptions): void;
+
+model TaggedBase {
+  @header("x-tag") tag: string;
+}
+
+model InheritedOptions extends TaggedBase {
+  @path id: string;
+  name?: string;
+}
+
+@post
+@route("/inherited/{id}")
+op inherited(@bodyRoot body: InheritedOptions): void;
 ```
 
 ## The metadata is promoted and the remaining properties are the body
@@ -163,6 +176,45 @@ func (client *BodyRootMetadataClient) getCreateRequest(ctx context.Context, filt
 	return req, nil
 }
 
+// Inherited -
+// If the operation fails it returns an *azcore.ResponseError type.
+//   - options - BodyRootMetadataClientInheritedOptions contains the optional parameters for the BodyRootMetadataClient.Inherited
+//     method.
+func (client *BodyRootMetadataClient) Inherited(ctx context.Context, id string, tag string, body InheritedOptions, options *BodyRootMetadataClientInheritedOptions) (BodyRootMetadataClientInheritedResponse, error) {
+	var err error
+	req, err := client.inheritedCreateRequest(ctx, id, tag, body, options)
+	if err != nil {
+		return BodyRootMetadataClientInheritedResponse{}, err
+	}
+	httpResp, err := client.internal.Pipeline().Do(req)
+	if err != nil {
+		return BodyRootMetadataClientInheritedResponse{}, err
+	}
+	if !runtime.HasStatusCode(httpResp, http.StatusNoContent) {
+		return BodyRootMetadataClientInheritedResponse{}, runtime.NewResponseError(httpResp)
+	}
+	return BodyRootMetadataClientInheritedResponse{}, nil
+}
+
+// inheritedCreateRequest creates the Inherited request.
+func (client *BodyRootMetadataClient) inheritedCreateRequest(ctx context.Context, id string, tag string, body InheritedOptions, _ *BodyRootMetadataClientInheritedOptions) (*policy.Request, error) {
+	urlPath := "/inherited/{id}"
+	if id == "" {
+		return nil, errors.New("parameter id cannot be empty")
+	}
+	urlPath = strings.ReplaceAll(urlPath, "{id}", url.PathEscape(id))
+	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.endpoint, urlPath))
+	if err != nil {
+		return nil, err
+	}
+	req.Raw().Header["x-tag"] = []string{tag}
+	req.Raw().Header["Content-Type"] = []string{"application/json"}
+	if err := runtime.MarshalAsJSON(req, body); err != nil {
+		return nil, err
+	}
+	return req, nil
+}
+
 // Update -
 // If the operation fails it returns an *azcore.ResponseError type.
 //   - options - BodyRootMetadataClientUpdateOptions contains the optional parameters for the BodyRootMetadataClient.Update method.
@@ -228,6 +280,10 @@ type GetOptions struct {
 
 	// READ-ONLY
 	ReadProp *string
+}
+
+type InheritedOptions struct {
+	Name *string
 }
 
 type UpdateOptions struct {

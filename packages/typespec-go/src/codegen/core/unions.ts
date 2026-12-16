@@ -1164,10 +1164,11 @@ function groupJsonObjects(
   // returns the count of literal values and fields used to match an object
   const getMatchWeight = (type: go.WireType): [number, number] | undefined => {
     if (type.kind === "interface") {
-      // matched by its discriminator value, then ranked by its base model's fields
+      // matched by its discriminator value, then ranked by its base model's fields.
+      // a hierarchy without subtypes has no values so tagged variants are tried first.
       const rootFields = type.rootType?.fields ?? [];
       return [
-        1,
+        type.possibleTypes.length > 0 ? 1 : 0,
         requiredOnly
           ? rootFields.filter((field) => field.annotations.required).length
           : rootFields.length,
