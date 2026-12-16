@@ -1408,6 +1408,47 @@ describe("orchestrator", () => {
       );
     });
 
+    it("keeps merged findings in request order followed by unmatched findings in input order", async () => {
+      const { program } = await Tester.compile(`
+        @versioned(Versions)
+        @service
+        namespace TestService;
+
+        enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
+
+        model Shared {
+          name: string;
+          @removed(Versions.v2) shared?: string;
+        }
+        model RequestOnly {
+          name: string;
+          @removed(Versions.v2) requestOnly?: string;
+        }
+        model ResponseOnly {
+          name: string;
+          @removed(Versions.v2) responseOnly?: string;
+        }
+        model Both {
+          name: string;
+          @removed(Versions.v2) both?: string;
+        }
+
+        @route("/shared") @get op readShared(): Shared;
+        @route("/request") @post op send(@body body: RequestOnly): void;
+        @route("/response") @get op receive(): ResponseOnly;
+        @route("/both") @put op updateBoth(@body body: Both): Both;
+        @route("/shared") @put op updateShared(@body body: Shared): void;
+      `);
+
+      const { findings } = analyzeProgram(program);
+      expect(findings.map(({ diff }) => [diff.kind, diff.identity.element])).toEqual([
+        ["ResourcePropertyRemoved", "body.properties.both"],
+        ["ResourcePropertyRemoved", "body.properties.shared"],
+        ["RequestPropertyRemoved", "body.properties.requestOnly"],
+        ["ResponsePropertyRemoved", "body.properties.responseOnly"],
+      ]);
+    });
+
     it("merges GET, PUT, and PATCH findings into a single ResourcePropertyRemoved", async () => {
       const { program } = await Tester.compile(`
         @versioned(Versions)
