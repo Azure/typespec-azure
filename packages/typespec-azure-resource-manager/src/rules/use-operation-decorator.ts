@@ -85,6 +85,8 @@ const genericArmResourceDecorators = [
   "$legacyExtensionResourceOperation",
 ] as const;
 
+const nonStandardResourceOperationDecorator = "$nonStandardResourceOperation";
+
 type GenericArmResourceDecorator = (typeof genericArmResourceDecorators)[number];
 
 // operationType argument position per decorator signature:
@@ -100,17 +102,39 @@ const operationTypeArgIndexByDecorator: Record<GenericArmResourceDecorator, numb
 };
 
 const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
-  put: ["$armResourceCreateOrUpdate", ...genericArmResourceDecorators],
+  put: [
+    "$armResourceCreateOrUpdate",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
   get: [
     "$armResourceRead",
     "$armResourceList",
     "$armResourceAction",
+    nonStandardResourceOperationDecorator,
     ...genericArmResourceDecorators,
   ],
-  patch: ["$armResourceUpdate", ...genericArmResourceDecorators],
-  delete: ["$armResourceDelete", ...genericArmResourceDecorators],
-  post: ["$armResourceAction", "$armResourceCollectionAction", ...genericArmResourceDecorators],
-  head: [],
+  patch: [
+    "$armResourceUpdate",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  delete: [
+    "$armResourceDelete",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  post: [
+    "$armResourceAction",
+    "$armResourceCollectionAction",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
+  head: [
+    "$armResourceCheckExistence",
+    nonStandardResourceOperationDecorator,
+    ...genericArmResourceDecorators,
+  ],
 };
 
 // ARM operationType conventions:
@@ -119,6 +143,7 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
 // - PATCH => update
 // - DELETE => delete
 // - POST => action
+// - HEAD => checkExistence
 // This map is used only for generic private decorators that encode operation type as an argument.
 const operationTypesByVerb: Record<HttpVerb, readonly string[]> = {
   put: ["createOrUpdate"],
@@ -126,7 +151,7 @@ const operationTypesByVerb: Record<HttpVerb, readonly string[]> = {
   patch: ["update"],
   delete: ["delete"],
   post: ["action"],
-  head: [],
+  head: ["checkExistence"],
 };
 
 function isGenericArmResourceDecorator(name: string): name is GenericArmResourceDecorator {

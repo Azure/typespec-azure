@@ -812,6 +812,26 @@ model Widget {
 }
 ```
 
+### `@nonStandardResourceOperation` {#@Azure.ResourceManager.Legacy.nonStandardResourceOperation}
+
+Overrides the ARM resource metadata associated with an operation.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(resourceType: Model, options: valueof Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions)
+```
+
+#### Target
+
+The operation to associate with the resource.
+`Operation`
+
+#### Parameters
+
+| Name         | Type                                                                                                                              | Description                      |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| resourceType | `Model`                                                                                                                           | The associated resource model.   |
+| options      | [valueof `NonStandardResourceOperationOptions`](./data-types.md#Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions) | ARM resource operation metadata. |
+
 ### `@renamePathParameter` {#@Azure.ResourceManager.Legacy.renamePathParameter}
 
 Renames a path parameter in an Azure Resource Manager operation.

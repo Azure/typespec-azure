@@ -4810,6 +4810,22 @@ model Widget is Azure.ResourceManager.Legacy.NonStandardResource<true> {
 
 None
 
+### `NonStandardResourceOperationOptions` {#Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions}
+
+Options for overriding ARM resource operation metadata.
+
+```typespec
+model Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions
+```
+
+#### Properties
+
+| Name                 | Type                                                                                           | Description                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| operationType        | `"read" \| "createOrUpdate" \| "update" \| "delete" \| "list" \| "action" \| "checkExistence"` | The ARM operation type.                                                                                          |
+| resourceName?        | `string`                                                                                       | Optional resource name override.                                                                                 |
+| appendActionSegment? | `boolean`                                                                                      | Whether to append the operation name as the action segment when no segment is defined.<br />Defaults to `false`. |
+
 ### `NonStandardResourceOptions` {#Azure.ResourceManager.Legacy.NonStandardResourceOptions}
 
 Options for customizing the behavior of a non-standard resource
