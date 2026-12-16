@@ -26,6 +26,25 @@ it("emits no error when template param extends from Resource", async () => {
   expectDiagnosticEmpty(diagnostics);
 });
 
+it.each([
+  "@Azure.ResourceManager.Legacy.nonStandardResource model Widget",
+  "model Widget is Azure.ResourceManager.Legacy.NonStandardResource",
+])("accepts a non-standard resource in an ARM operation template: %s", async (declaration) => {
+  const diagnostics = await Tester.diagnose(`
+    @armProviderNamespace
+    namespace Microsoft.Contoso;
+
+    ${declaration} {
+      @key("widgetName") @segment("widgets") @path name: string;
+    }
+
+    interface Widgets {
+      create is ArmResourceCreateOrReplaceSync<Widget>;
+    }
+  `);
+  expectDiagnosticEmpty(diagnostics);
+});
+
 it("emits error if template param is not extended from Resource", async () => {
   const diagnostics = await Tester.diagnose(`
       @armProviderNamespace
