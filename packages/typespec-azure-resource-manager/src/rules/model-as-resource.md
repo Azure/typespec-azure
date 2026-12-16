@@ -46,18 +46,4 @@ For custom wire contracts, use the corresponding resource operation decorator an
 
 ## Suppression
 
-Prefer registering the resource and using the correct resource operation template or decorator. Suppress only for an intentional resource-shaped RPC contract that cannot be changed for compatibility, with an ARM review justification:
-
-```typespec
-interface Widgets {
-  #suppress "@azure-tools/typespec-azure-resource-manager/model-as-resource" "Existing RPC contract retained for compatibility after ARM review."
-  @get
-  @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}")
-  @armResourceAction(Widget)
-  inspect(
-    @path subscriptionId: string,
-    @path resourceGroupName: string,
-    @path widgetName: string,
-  ): Widget;
-}
-```
+Prefer registering the resource and using the correct resource operation template or decorator. Suppress only for an intentional resource-shaped RPC contract that cannot be changed for compatibility. The reviewer should understand that Bicep and other resource-aware consumers of the spec may mistake rpc operations with a resource operation shape as resource operations.
