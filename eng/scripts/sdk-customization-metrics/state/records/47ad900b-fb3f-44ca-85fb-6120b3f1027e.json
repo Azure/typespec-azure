@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "47ad900b-fb3f-44ca-85fb-6120b3f1027e",
+  "observedAt": "2026-12-16T17:18:16.109Z",
+  "identity": "dotnet:azure.resourcemanager.monitor.workspaces:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Monitor.Workspaces",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "e75ae25f24205d44caaa074d764f5107b521d782"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 209,
+    "eligibleFiles": 199,
+    "capturedFiles": 1,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/src/Customization/ArmMonitorWorkspacesModelFactory.ParameterCompatibility.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Monitor.Workspaces.Models\n{\n    [CodeGenSuppress(\n        \"MonitorWorkspaceProperties\",\n        typeof(string),\n        typeof(MonitorWorkspaceMetrics),\n        typeof(MonitorWorkspaceProvisioningState?),\n        typeof(MonitorWorkspaceDefaultIngestionSettings),\n        typeof(Uri),\n        typeof(IEnumerable<MonitorWorkspacePrivateEndpointConnection>),\n        typeof(MonitorWorkspacePublicNetworkAccess?),\n        typeof(IEnumerable<DefaultActionGroupReference>))]\n    public static partial class ArmMonitorWorkspacesModelFactory\n    {\n        /// <summary> Properties of an Azure Monitor Workspace. </summary>\n        /// <param name=\"accountId\"> The immutable Id of the Azure Monitor Workspace. This property is read-only. </param>\n        /// <param name=\"metrics\"> Properties related to the metrics container in the Azure Monitor Workspace. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the Azure Monitor Workspace. Set to Succeeded if everything is healthy. </param>\n        /// <param name=\"defaultIngestionSettings\"> The Data Collection Rule and Endpoint used for ingestion by default. </param>\n        /// <param name=\"queryEndpoint\"> The query endpoint for the Azure Monitor Workspace. </param>\n        /// <param name=\"privateEndpointConnections\"> List of private endpoint connections. </param>\n        /// <param name=\"publicNetworkAccess\"> Gets or sets allow or disallow public network access to Azure Monitor Workspace. </param>\n        /// <param name=\"actionsDefaultActionGroups\"> The default action groups associated with the Azure Monitor Workspace. </param>\n        /// <returns> A new <see cref=\"global::Azure.ResourceManager.Monitor.Workspaces.Models.MonitorWorkspaceProperties\"/> instance for mocking. </returns>\n        public static MonitorWorkspaceProperties MonitorWorkspaceProperties(\n            string accountId = default,\n            MonitorWorkspaceMetrics metrics = default,\n            MonitorWorkspaceProvisioningState? provisioningState = default,\n            MonitorWorkspaceDefaultIngestionSettings defaultIngestionSettings = default,\n            Uri queryEndpoint = default,\n            IEnumerable<MonitorWorkspacePrivateEndpointConnection> privateEndpointConnections = default,\n            MonitorWorkspacePublicNetworkAccess? publicNetworkAccess = default,\n            IEnumerable<DefaultActionGroupReference> actionsDefaultActionGroups = default)\n        {\n            privateEndpointConnections ??= new ChangeTrackingList<MonitorWorkspacePrivateEndpointConnection>();\n\n            return new MonitorWorkspaceProperties(\n                accountId,\n                metrics,\n                provisioningState,\n                defaultIngestionSettings,\n                queryEndpoint is null ? default : new AzureMonitorWorkspaceEndpoints(queryEndpoint, default),\n                privateEndpointConnections.ToList(),\n                publicNetworkAccess,\n                actionsDefaultActionGroups is null\n                    ? default\n                    : new AzureMonitorWorkspaceActions(\n                        (actionsDefaultActionGroups ?? new ChangeTrackingList<DefaultActionGroupReference>()).ToList(),\n                        default),\n                default);\n        }\n\n        /// <summary> Properties of an Azure Monitor Workspace. </summary>\n        /// <param name=\"accountId\"> The immutable Id of the Azure Monitor Workspace. This property is read-only. </param>\n        /// <param name=\"metrics\"> Properties related to the metrics container in the Azure Monitor Workspace. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the Azure Monitor Workspace. Set to Succeeded if everything is healthy. </param>\n        /// <param name=\"defaultIngestionSettings\"> The Data Collection Rule and Endpoint used for ingestion by default. </param>\n        /// <param name=\"privateEndpointConnections\"> List of private endpoint connections. </param>\n        /// <returns> A new <see cref=\"global::Azure.ResourceManager.Monitor.Workspaces.Models.MonitorWorkspaceProperties\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static MonitorWorkspaceProperties MonitorWorkspaceProperties<TPrivateEndpointConnections>(\n            string accountId,\n            MonitorWorkspaceMetrics metrics,\n            MonitorWorkspaceProvisioningState? provisioningState,\n            MonitorWorkspaceDefaultIngestionSettings defaultIngestionSettings,\n            TPrivateEndpointConnections privateEndpointConnections)\n            where TPrivateEndpointConnections : IEnumerable<MonitorWorkspacePrivateEndpointConnection>\n        {\n            return MonitorWorkspaceProperties(\n                accountId,\n                metrics,\n                provisioningState,\n                defaultIngestionSettings,\n                privateEndpointConnections,\n                default);\n        }\n    }\n}\n",
+      "contentHash": "a1ff916fd7cf00b99f22e9270207891297e070cf7b6e33a475b3499ee4be4150",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/src/Customization/ArmMonitorWorkspacesModelFactory.ParameterCompatibility.cs",
+      "startLine": 1,
+      "endLine": 90,
+      "kind": "handwritten-marker",
+      "id": "efdfaa26132363556f7db86936e8b7926c973f5d8a9d0212e00888820609de6e"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/README.md",
+      "text": "# Microsoft Azure Monitor Workspaces management client library for .NET\n\nThis client library enables management of Azure Monitor Workspaces resources through Azure Resource Manager.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Azure Monitor Workspaces management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Monitor.Workspaces\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "03dd310889ad3a1e3f187c16ed26a27eeb37e3cb1445bdbccc3fe0e5f0d7cc16",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/README.md"
+    },
+    {
+      "path": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/src/Azure.ResourceManager.Monitor.Workspaces.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.1.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Monitor.Workspaces</PackageId>\n    <Description>This is the Azure.ResourceManager.Monitor.Workspaces client library for developing .NET applications with rich experience.</Description>\n    <PackageTags>azure;management;arm;resource manager;monitor;workspaces</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "282a769352d1bb3b28ef8a8b035bd18c07875c78eb0ec5fc56c97799ea9a2111",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/src/Azure.ResourceManager.Monitor.Workspaces.csproj"
+    },
+    {
+      "path": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/tsp-location.yaml",
+      "text": "directory: specification/monitoringservice/resource-manager/Microsoft.Monitor/Accounts\ncommit: a3a788240741df4b4df52fc784b517adbcfe3c86\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "45ca1598957c19df82365c7ce91bcaff7a1e036257cd7e66af401ef7af82e3e9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/monitor/Azure.ResourceManager.Monitor.Workspaces/src/Customization/ArmMonitorWorkspacesModelFactory.ParameterCompatibility.cs",
+      "startLine": 1,
+      "endLine": 90,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a1ff916fd7cf00b99f22e9270207891297e070cf7b6e33a475b3499ee4be4150"
+    }
+  ]
+}

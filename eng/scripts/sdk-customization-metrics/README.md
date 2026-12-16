@@ -237,6 +237,9 @@ mise exec -- node eng/scripts/sdk-customization-metrics/cli.ts collect \
   default `github-api` reader is kept for compatibility.
 - `--skip-unchanged` skips a library when its folder's git tree hash and the collector
   version match its latest successful scan, so weekly runs rescan only what changed.
+- A rescan whose review evidence is identical to its library's last reviewed scan (same files,
+  line ranges and text) keeps that review on the dashboard (`carriedAnalysis` in `store.ts`);
+  the package shows `analysisCarriedFrom`. Any difference leaves it awaiting review.
 - `--limit N` scans the first N targets (for trials).
 
 Scans record `provenance.packageTree` and `provenance.reader`. When two folders publish the

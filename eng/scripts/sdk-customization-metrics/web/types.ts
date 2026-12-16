@@ -222,6 +222,9 @@ export interface PackageRecord extends Target {
   coverage: Coverage;
   sourceFiles?: { id?: string; path: string; kind: string; startLine: number; endLine: number }[];
   navigationRecorded?: boolean;
+  // The scan id whose review this package reuses: its evidence is identical (store.ts
+  // carriedAnalysis), so the review was not rerun.
+  analysisCarriedFrom?: string;
   // JavaScript scans that follow the layout rule (guidelines/javascript.md).
   jsLayout?: "none" | "wrapper" | "merge";
   jsMergeGaps?: string[];

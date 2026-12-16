@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "c6ba0791-5866-4fbd-afb8-e6a85f36cbc7",
+  "observedAt": "2026-12-16T17:19:15.208Z",
+  "identity": "dotnet:azure.provisioning.secretsstoreextension:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.SecretsStoreExtension",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "4e6c802d06b251098a05efe4c748af5f24cddfe3"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 29,
+    "eligibleFiles": 19,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/README.md",
+      "text": "# Azure Provisioning Secrets Store Extension client library for .NET\n\nAzure.Provisioning.SecretsStoreExtension simplifies declarative resource provisioning for Azure Secrets Store Extension in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.SecretsStoreExtension --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\nDeploying these resources requires a Kubernetes cluster with the Secrets Store Extension and an Azure Arc custom location.\n\n### Authenticate the Client\n\n## Key concepts\n\nThis library allows you to define Secrets Store Extension resources declaratively in .NET and compile them into Bicep templates.\nKey Vault secret provider classes describe how to access secrets in Azure Key Vault, and secret sync resources map those secrets to Kubernetes secrets.\n\n## Examples\n\n### Create a Key Vault secret provider class and secret sync\n\nThe following example defines a secret provider class and secret sync for an existing Azure Key Vault and custom location.\nSupply the client ID of a managed identity with access to the vault and its Microsoft Entra tenant ID when deploying the template.\n\n```C# Snippet:SecretsStoreExtensionBasic\nInfrastructure infra = new();\n\nProvisioningParameter keyVaultName = new(nameof(keyVaultName), typeof(string));\nProvisioningParameter clientId = new(nameof(clientId), typeof(Guid));\nProvisioningParameter tenantId = new(nameof(tenantId), typeof(Guid));\nProvisioningParameter customLocationId = new(nameof(customLocationId), typeof(string));\ninfra.Add(keyVaultName);\ninfra.Add(clientId);\ninfra.Add(tenantId);\ninfra.Add(customLocationId);\n\nKeyVaultSecretProviderClass provider = new(nameof(provider))\n{\n    Name = \"key-vault-provider\",\n    ExtendedLocation = new ExtendedAzureLocation\n    {\n        Name = customLocationId,\n        // The shared enum does not yet include CustomLocation.\n        ExtendedLocationType = new StringLiteralExpression(\"CustomLocation\"),\n    },\n    Properties = new KeyVaultSecretProviderClassProperties\n    {\n        KeyvaultName = keyVaultName,\n        ClientId = clientId,\n        TenantId = tenantId,\n        CloudName = AzureCloudName.AzurePublicCloud,\n        Objects = \"array:\\n  - |\\n    objectName: application-secret\\n    objectType: secret\",\n    },\n};\ninfra.Add(provider);\n\nSecretSync sync = new(nameof(sync))\n{\n    Name = \"secret-sync\",\n    ExtendedLocation = new ExtendedAzureLocation\n    {\n        Name = customLocationId,\n        ExtendedLocationType = new StringLiteralExpression(\"CustomLocation\"),\n    },\n    Properties = new SecretSyncProperties\n    {\n        SecretProviderClassName = provider.Name,\n        ServiceAccountName = \"secret-sync-account\",\n        KubernetesSecretType = KubernetesSecretType.Opaque,\n        ObjectSecretMapping =\n        {\n            new KubernetesSecretObjectMapping\n            {\n                SourcePath = \"application-secret\",\n                TargetKey = \"password\",\n            },\n        },\n    },\n};\nsync.DependsOn.Add(provider);\ninfra.Add(sync);\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nLearn more about [Azure Arc-enabled Kubernetes](https://learn.microsoft.com/azure/azure-arc/kubernetes/overview).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a\nContributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us\nthe rights to use your contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA bot will automatically determine whether you need to provide\na CLA and decorate the PR appropriately. Follow the instructions provided by the bot.\nYou'll only need to do this once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any additional questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "1b03032c1d486ff43935bad124c7032486ff8f69ca89d53a2d0942abd6fd975a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/README.md"
+    },
+    {
+      "path": "sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/src/Azure.Provisioning.SecretsStoreExtension.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.SecretsStoreExtension simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "ecf1e3f025e0d1dc3372b57d6c8704c20b4e50dcf7fa9b61db2d25a53b0e12e3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/src/Azure.Provisioning.SecretsStoreExtension.csproj"
+    },
+    {
+      "path": "sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/tsp-location.yaml",
+      "text": "directory: specification/ews/resource-manager/Microsoft.SecretSyncController/SecretSyncController\ncommit: 72d1e7d0a7597b268be99c005156d2410407c310\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\n",
+      "contentHash": "b33149cf1413ef7ad841e3bf596ae04904265cc51f0d92c93a4b0abb2ec0389f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/secretsstoreextension/Azure.Provisioning.SecretsStoreExtension/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

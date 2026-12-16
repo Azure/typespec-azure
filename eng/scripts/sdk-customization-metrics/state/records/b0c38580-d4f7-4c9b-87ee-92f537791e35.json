@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "b0c38580-d4f7-4c9b-87ee-92f537791e35",
+  "observedAt": "2026-12-16T17:19:46.382Z",
+  "identity": "dotnet:azure.provisioning.storageactions:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.StorageActions",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/storageactions/Azure.Provisioning.StorageActions"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "9c1297d10cfc2177815632649377af3d9105032a"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 28,
+    "eligibleFiles": 18,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/storageactions/Azure.Provisioning.StorageActions/README.md",
+      "text": "# Azure Provisioning Storage Actions client library for .NET\n\nAzure.Provisioning.StorageActions simplifies declarative resource provisioning for Azure Storage Actions in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.StorageActions --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the client\n\n## Key concepts\n\nThis library allows you to specify your infrastructure in a declarative style using .NET. You can then use Azure Developer CLI (`azd`) to deploy your infrastructure to Azure without writing or maintaining Bicep or ARM templates.\n\nAzure Storage Actions storage tasks define conditions and operations to manage blobs across Azure Storage accounts. Assign a task to a storage account to run its operations against matching blobs.\n\n## Examples\n\n### Create a storage task\n\nThe following example creates a storage task that moves cool-tier blobs to the hot tier.\n\n```C# Snippet:StorageActionsBasic\nInfrastructure infra = new();\n\nStorageTask task =\n    new(nameof(task), StorageTask.ResourceVersions.V2023_01_01)\n    {\n        Identity = new ManagedServiceIdentity\n        {\n            ManagedServiceIdentityType = ManagedServiceIdentityType.SystemAssigned,\n        },\n        Properties = new StorageTaskProperties\n        {\n            Description = \"Move cool-tier blobs to the hot tier\",\n            IsEnabled = true,\n            Action = new StorageTaskAction\n            {\n                If = new StorageTaskIfCondition\n                {\n                    Condition = \"[[equals(AccessTier, 'Cool')]]\",\n                    Operations =\n                    {\n                        new StorageTaskOperationInfo\n                        {\n                            Name = StorageTaskOperationName.SetBlobTier,\n                            Parameters = { [\"tier\"] = \"Hot\" },\n                            OnSuccess = OnSuccessAction.Continue,\n                            OnFailure = OnFailureAction.Break,\n                        },\n                    },\n                },\n            },\n        },\n    };\ninfra.Add(task);\n\ninfra.Add(new ProvisioningOutput(\"taskId\", typeof(string)) { Value = task.Id });\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using the Azure and .NET tags.\n\n## Next steps\n\nLearn more about [Azure Storage Actions](https://learn.microsoft.com/azure/storage-actions/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have the\nright to, and actually do, grant us the rights to use your contribution. For\ndetails, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately. Follow the\ninstructions provided by the bot. You only need to do this once across all\nrepositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any additional questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "5de875c9395f35a85bb940d46d44f2b343d67fa2962bdd527840976e299dee77",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storageactions/Azure.Provisioning.StorageActions/README.md"
+    },
+    {
+      "path": "sdk/storageactions/Azure.Provisioning.StorageActions/src/Azure.Provisioning.StorageActions.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.StorageActions simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "b1d5f66329148ddab97e9c31ae51564fb28bd3ced6f0b15bca149c048efb9932",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storageactions/Azure.Provisioning.StorageActions/src/Azure.Provisioning.StorageActions.csproj"
+    },
+    {
+      "path": "sdk/storageactions/Azure.Provisioning.StorageActions/tsp-location.yaml",
+      "text": "directory: specification/storageactions/resource-manager/Microsoft.StorageActions/StorageActions\ncommit: 2455f14a8f2b69b2b5dcfb40c4ef8d8a3aa1aa30\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\"\n",
+      "contentHash": "d09d95bd3d72c6ae801d3de78be661b995410650a7dc4356417abb6a862a1cbc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storageactions/Azure.Provisioning.StorageActions/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

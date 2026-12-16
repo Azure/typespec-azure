@@ -361,7 +361,12 @@ test("history exposes coverage expansion, fixed cohorts, unknown assessments and
   other.analysis.decisions = [
     { key: other.analysis.proposals[0].key, status: "accepted", reason: "Synthetic" },
   ];
-  const missing = fixture({ origin: "public-github", date: "2026-10-04T00:00:00.000Z" });
+  // Edited code, so the earlier review doesn't carry over and the assessment is unknown.
+  const missing = fixture({
+    origin: "public-github",
+    date: "2026-10-04T00:00:00.000Z",
+    text: sourceText.replace("waitForFixture()", "waitForFixture(); retry()"),
+  });
   const observations = effectiveObservations([first, other, second, missing], []);
   const fixed = historyRows(observations, {}, true);
   assert.deepEqual(
@@ -2556,4 +2561,24 @@ test(".NET evidence: a copied generated header outside Generated/ is not generat
     classify("sdk/x/Azure.X/src/Generated/Widget.cs", header, { dotnetFolder: true }),
     "generated",
   );
+});
+
+test("a rescan with identical evidence keeps the last review; changed evidence awaits review", () => {
+  const first = reviewed(fixture({ origin: "public-github" }));
+  const same = fixture({ origin: "public-github", date: "2026-12-01T00:00:00.000Z" });
+  same.commit = "b".repeat(40);
+  const kept = effectiveDataset([first, same], []);
+  assert.equal(kept.packages[0].analysisStatus, "complete");
+  assert.equal(kept.packages[0].analysisCarriedFrom, first.id);
+  assert.equal(kept.findings.filter((item) => item.counted).length, 1);
+  assert.equal(kept.findings[0].commit ?? same.commit, same.commit);
+  const edited = fixture({
+    origin: "public-github",
+    date: "2026-12-01T00:00:00.000Z",
+    text: sourceText.replace("waitForFixture()", "waitForFixture(); retry()"),
+  });
+  const awaiting = effectiveDataset([first, edited], []);
+  assert.equal(awaiting.packages[0].analysisStatus, "missing");
+  assert.equal(awaiting.packages[0].analysisCarriedFrom, undefined);
+  assert.equal(awaiting.findings.filter((item) => item.counted).length, 0);
 });
