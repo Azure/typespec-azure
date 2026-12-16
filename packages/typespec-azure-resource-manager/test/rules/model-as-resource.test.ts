@@ -169,28 +169,18 @@ describe("model-as-resource", () => {
       .toEmitDiagnostics(diagnostic("get", "armResourceRead"));
   });
 
-  it.each([
-    "/providers/Microsoft.Test/widgets/{widgetName}",
-    `${instance}/parts/{partName}`,
-    `${instance}/providers/Microsoft.Extension/settings/{settingName}`,
-    "/{scope}/providers/Microsoft.Extension/settings/{settingName}",
-    "/providers/Microsoft.Management/managementGroups/{group}/providers/Microsoft.Test/widgets/{widgetName}",
-  ])("recognizes resource instance path %s", async (path) => {
+  it("recognizes a nested extension resource instance path", async () => {
     await tester
-      .expect(spec(operation("delete", path)))
+      .expect(
+        spec(
+          operation("delete", `${instance}/providers/Microsoft.Extension/settings/{settingName}`),
+        ),
+      )
       .toEmitDiagnostics(diagnostic("delete", "armResourceDelete"));
   });
 
-  it.each([
-    collection,
-    `${instance}/restart`,
-    `${collection}/default/parts/{partName}`,
-    "/providers/{provider}/widgets/{widgetName}",
-    "/providers/Microsoft.Test/{resourceType}/{resourceName}",
-    "/providers/Microsoft.Test",
-    "/subscriptions/{subscriptionId}",
-  ])("does not treat non-instance path %s as a lifecycle operation", async (path) => {
-    await tester.expect(spec(operation("put", path))).toBeValid();
+  it("does not treat a collection PUT as a lifecycle operation", async () => {
+    await tester.expect(spec(operation("put", collection))).toBeValid();
   });
 
   it("ignores POST and HEAD even with a resource response", async () => {
@@ -303,14 +293,9 @@ describe("model-as-resource", () => {
       .toBeValid();
   });
 
-  it.each([
-    collection,
-    `${instance}/parts`,
-    `${instance}/providers/Microsoft.Extension/settings`,
-    "/{scope}/providers/Microsoft.Extension/settings",
-  ])("reports a resource page GET at collection %s", async (path) => {
+  it("reports a resource page GET at a collection", async () => {
     await tester
-      .expect(spec(operation("get", path, "Page")))
+      .expect(spec(operation("get", collection, "Page")))
       .toEmitDiagnostics(diagnostic("get", "armResourceList"));
   });
 

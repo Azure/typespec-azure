@@ -4,7 +4,6 @@ import {
   getLocationContext,
   isArrayModelType,
   isNeverType,
-  isTemplateDeclarationOrInstance,
   paramMessage,
   resolveEncodedName,
   type Model,
@@ -30,6 +29,12 @@ import { resolveArmResources } from "../resource.js";
 import { containsStatusCode } from "./http-response-utils.js";
 import { getSingleNonNullMember } from "./model-utils.js";
 import { isInternalTypeSpec } from "./utils.js";
+import {
+  inferResourceOperationKind,
+  isTemplateOperation,
+  normalizeArmRoute,
+  parseArmRoute,
+} from "./utils/arm-routes.js";
 
 export const modelAsResourceRule = createRule({
   name: "model-as-resource",
@@ -48,8 +53,7 @@ export const modelAsResourceRule = createRule({
     return {
       operation(operation) {
         if (
-          !isTemplateDeclarationOrInstance(operation) &&
-          !(operation.interface && isTemplateDeclarationOrInstance(operation.interface)) &&
+          !isTemplateOperation(operation) &&
           !isInternalTypeSpec(program, operation) &&
           getLocationContext(program, operation).type === "project" &&
           operation.namespace !== undefined &&
@@ -87,16 +91,16 @@ export const modelAsResourceRule = createRule({
         const putPaths = new Set(
           [...operations.values()]
             .filter(({ httpOperation }) => httpOperation.verb === "put")
-            .map(({ httpOperation }) => normalizePath(httpOperation.path)),
+            .map(({ httpOperation }) => normalizeArmRoute(httpOperation.path)),
         );
         const instancePaths = new Set(
           [...operations.values()]
             .filter(
               ({ httpOperation }) =>
                 (httpOperation.verb === "get" || httpOperation.verb === "put") &&
-                classifyPath(httpOperation.path) === "instance",
+                parseArmRoute(httpOperation)?.shape === "instance",
             )
-            .map(({ httpOperation }) => normalizePath(httpOperation.path)),
+            .map(({ httpOperation }) => normalizeArmRoute(httpOperation.path)),
         );
         for (const [operation, { kind, httpOperation }] of operations) {
           if (
@@ -106,22 +110,22 @@ export const modelAsResourceRule = createRule({
           ) {
             continue;
           }
-          const pathKind = classifyPath(httpOperation.path);
-          if (pathKind === undefined) continue;
+          const route = parseArmRoute(httpOperation);
+          if (route?.shape === undefined) continue;
+          const pathKind = route.shape;
           let decorator: string;
-          switch (httpOperation.verb) {
-            case "put":
-            case "patch":
-            case "delete":
-              if (pathKind !== "instance") continue;
-              decorator =
-                httpOperation.verb === "put"
-                  ? "armResourceCreateOrUpdate"
-                  : httpOperation.verb === "patch"
-                    ? "armResourceUpdate"
-                    : "armResourceDelete";
+          switch (inferResourceOperationKind(httpOperation.verb, route)) {
+            case "createOrUpdate":
+              decorator = "armResourceCreateOrUpdate";
               break;
-            case "get": {
+            case "update":
+              decorator = "armResourceUpdate";
+              break;
+            case "delete":
+              decorator = "armResourceDelete";
+              break;
+            case "read":
+            case "list": {
               const responses = httpOperation.responses.filter((response) =>
                 containsStatusCode(response.statusCodes, 200),
               );
@@ -131,7 +135,7 @@ export const modelAsResourceRule = createRule({
                   body === undefined ? undefined : getResponseShape(body, pathKind),
                 ),
               );
-              const path = normalizePath(httpOperation.path);
+              const path = normalizeArmRoute(httpOperation.path);
               if (
                 !shapes.includes("resource") &&
                 !(pathKind === "instance" && putPaths.has(path)) &&
@@ -215,30 +219,4 @@ export const modelAsResourceRule = createRule({
 
 function isRegisteredResourceKind(kind: ArmOperationKind | undefined): boolean {
   return kind !== undefined && kind !== "action" && kind !== "other";
-}
-
-function classifyPath(path: string): "instance" | "collection" | undefined {
-  const segments = path.split("?")[0].split("/").filter(Boolean);
-  const providerIndex = segments.findLastIndex((segment) => segment.toLowerCase() === "providers");
-  if (providerIndex < 0 || !segments[providerIndex + 1]) return undefined;
-  if (/[{}]/.test(segments[providerIndex + 1])) return undefined;
-  const resourceSegments = segments.slice(providerIndex + 2);
-  if (
-    resourceSegments.length === 0 ||
-    !resourceSegments.every((segment, index) =>
-      index % 2 === 0 ? !/[{}]/.test(segment) : /^\{[^{}]+\}$/.test(segment),
-    )
-  ) {
-    return undefined;
-  }
-  return resourceSegments.length % 2 === 0 ? "instance" : "collection";
-}
-
-function normalizePath(path: string): string {
-  return path
-    .split("?")[0]
-    .split("/")
-    .filter(Boolean)
-    .map((segment) => (/^\{[^{}]+\}$/.test(segment) ? "{}" : segment.toLowerCase()))
-    .join("/");
 }

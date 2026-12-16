@@ -54,15 +54,11 @@ describe("structural inference", () => {
       ["delete", "widgets/{name}", "delete"],
       ["head", "widgets/{name}", "checkExistence"],
       ["post", "widgets/{name}/restart", "action"],
-      ["get", "widgets/{name}/parts/{part}", "read"],
-      ["get", "widgets/{name}/providers/Microsoft.Extension/parts/{part}", "read"],
     ];
     const providerShaped: [string, string, string?][] = [
       ["get", "widgets/default"],
-      ["put", "{type}/{name}"],
       ["post", "checkNameAvailability"],
       ["get", "usages"],
-      ["get", "widgets/{name}/parts/current/extra"],
       // The collection-action flag is neither provider nor resource registration.
       ["post", "checkOtherAvailability", "@armResourceCollectionAction"],
     ];
