@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "id": "6b8ba509-ba59-4297-82c1-bc55af3e9692",
+  "observedAt": "2026-12-16T20:08:43.137Z",
+  "identity": "dotnet:azure.resourcemanager.resourcegraph:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.ResourceGraph",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "52f9d92b897194bbb7a0120aa87018812c133d77"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 266,
+    "eligibleFiles": 247,
+    "capturedFiles": 7,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/MockableResourceGraphTenantResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Text.Json;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.ResourceGraph.Models;\n\nnamespace Azure.ResourceManager.ResourceGraph.Mocking\n{\n    /// <summary> A class to add extension methods to TenantResource. </summary>\n    public partial class MockableResourceGraphTenantResource : ArmResource\n    {\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.ResourceGraph/resourcesHistory. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> ResourceHistory_ResourcesHistory. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2021-06-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"content\"> The request body. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use GetResourcesHistoryAsync with ResourcesHistoryContent instead. The replacement returns the response body as BinaryData.\")]\n        public virtual async Task<Response<IDictionary<string, BinaryData>>> GetResourcesHistoryAsync(ResourcesHistoryRequest content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            using DiagnosticScope scope = ResourceHistoryOperationsClientDiagnostics.CreateScope(\"MockableResourceGraphTenantResource.GetResourcesHistory\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = ResourceHistoryOperationsRestClient.CreateGetResourcesHistoryRequest(ResourcesHistoryRequest.ToRequestContent(content), context);\n                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                // TODO: Fix the AOT incompatibility build error with custom code now. Tracked issue: https://github.com/Azure/azure-sdk-for-net/issues/59433\n                Response<IDictionary<string, BinaryData>> response = Response.FromValue(DeserializeResourcesHistory(result.Content), result);\n                if (response.Value == null)\n                {\n                    throw new RequestFailedException(response.GetRawResponse());\n                }\n                return response;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.ResourceGraph/resourcesHistory. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> ResourceHistory_ResourcesHistory. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2021-06-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"content\"> The request body. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use GetResourcesHistory with ResourcesHistoryContent instead. The replacement returns the response body as BinaryData.\")]\n        public virtual Response<IDictionary<string, BinaryData>> GetResourcesHistory(ResourcesHistoryRequest content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            using DiagnosticScope scope = ResourceHistoryOperationsClientDiagnostics.CreateScope(\"MockableResourceGraphTenantResource.GetResourcesHistory\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = ResourceHistoryOperationsRestClient.CreateGetResourcesHistoryRequest(ResourcesHistoryRequest.ToRequestContent(content), context);\n                Response result = Pipeline.ProcessMessage(message, context);\n                // TODO: Fix the AOT incompatibility build error with custom code now. Tracked issue: https://github.com/Azure/azure-sdk-for-net/issues/59433\n                Response<IDictionary<string, BinaryData>> response = Response.FromValue(DeserializeResourcesHistory(result.Content), result);\n                if (response.Value == null)\n                {\n                    throw new RequestFailedException(response.GetRawResponse());\n                }\n                return response;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        private static IDictionary<string, BinaryData> DeserializeResourcesHistory(BinaryData content)\n        {\n            using JsonDocument document = JsonDocument.Parse(content, ModelSerializationExtensions.JsonDocumentOptions);\n            if (document.RootElement.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n\n            Dictionary<string, BinaryData> result = new Dictionary<string, BinaryData>();\n            foreach (JsonProperty property in document.RootElement.EnumerateObject())\n            {\n                result.Add(property.Name, BinaryData.FromString(property.Value.GetRawText()));\n            }\n\n            return result;\n        }\n\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/providers/Microsoft.ResourceGraph/resourcesHistory</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>ResourcesHistory</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"content\"> Request specifying the query and its options. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [Obsolete(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\", true)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Task<Response<BinaryData>> GetResourceHistoryAsync(ResourcesHistoryContent content, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\");\n        }\n\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/providers/Microsoft.ResourceGraph/resourcesHistory</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>ResourcesHistory</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"content\"> Request specifying the query and its options. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        [Obsolete(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\", true)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<BinaryData> GetResourceHistory(ResourcesHistoryContent content, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\");\n        }\n    }\n}\n",
+      "contentHash": "f9b70217ddf4f604f4907c118db6d1eae0e48b8bceb99b3291e48782d2bf5309",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/MockableResourceGraphTenantResource.cs",
+      "startLine": 1,
+      "endLine": 185,
+      "kind": "handwritten-marker",
+      "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/ResourceGraphExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager.ResourceGraph.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.ResourceGraph\n{\n    /// <summary> A class to add extension methods to Azure.ResourceManager.ResourceGraph. </summary>\n    public static partial class ResourceGraphExtensions\n    {\n        /// <summary> Lists all snapshots of a resource for a given time interval. </summary>\n        /// <param name=\"tenantResource\"> The tenant resource on which to execute the request. </param>\n        /// <param name=\"content\"> The request body. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use GetResourcesHistoryAsync with ResourcesHistoryContent instead. The replacement returns the response body as BinaryData.\")]\n        public static async Task<Response<IDictionary<string, BinaryData>>> GetResourcesHistoryAsync(this TenantResource tenantResource, ResourcesHistoryRequest content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return await GetMockableResourceGraphTenantResource(tenantResource).GetResourcesHistoryAsync(content, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Lists all snapshots of a resource for a given time interval. </summary>\n        /// <param name=\"tenantResource\"> The tenant resource on which to execute the request. </param>\n        /// <param name=\"content\"> The request body. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use GetResourcesHistory with ResourcesHistoryContent instead. The replacement returns the response body as BinaryData.\")]\n        public static Response<IDictionary<string, BinaryData>> GetResourcesHistory(this TenantResource tenantResource, ResourcesHistoryRequest content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return GetMockableResourceGraphTenantResource(tenantResource).GetResourcesHistory(content, cancellationToken);\n        }\n\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/providers/Microsoft.ResourceGraph/resourcesHistory</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>ResourcesHistory</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"tenantResource\"> The <see cref=\"TenantResource\" /> instance the method will execute against. </param>\n        /// <param name=\"content\"> Request specifying the query and its options. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [Obsolete(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\", true)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Task<Response<BinaryData>> GetResourceHistoryAsync(this TenantResource tenantResource, ResourcesHistoryContent content, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\");\n        }\n\n        /// <summary>\n        /// List all snapshots of a resource for a given time interval.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/providers/Microsoft.ResourceGraph/resourcesHistory</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>ResourcesHistory</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"tenantResource\"> The <see cref=\"TenantResource\" /> instance the method will execute against. </param>\n        /// <param name=\"content\"> Request specifying the query and its options. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"tenantResource\"/> or <paramref name=\"content\"/> is null. </exception>\n        [Obsolete(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\", true)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Response<BinaryData> GetResourceHistory(this TenantResource tenantResource, ResourcesHistoryContent content, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method isn't available in the stable SDK version. To use it, please install https://www.nuget.org/packages/Azure.ResourceManager.ResourceGraph/1.1.0-beta.4.\");\n        }\n    }\n}\n",
+      "contentHash": "639b7637a89d57291e38958dc2380f270782c3d8470cf7a28b65a2eceefb2b5b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/ResourceGraphExtensions.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "kind": "handwritten-marker",
+      "id": "baea5583148f51c5f2c62367da5c45a5a37592dd7d4c43e2ee95f9fa382ef485"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ArmResourceGraphModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\n\nnamespace Azure.ResourceManager.ResourceGraph.Models\n{\n    /// <summary> Factory for models in Azure.ResourceManager.ResourceGraph. </summary>\n    public static partial class ArmResourceGraphModelFactory\n    {\n        /// <param name=\"subscriptions\"> Azure subscriptions against which to execute the query. </param>\n        /// <param name=\"query\"> The resources query. </param>\n        /// <param name=\"options\"> The history request evaluation options. </param>\n        /// <param name=\"managementGroups\"> Azure management groups against which to execute the query. </param>\n        /// <returns> A new <see cref=\"Models.ResourcesHistoryRequest\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use ArmResourceGraphModelFactory.ResourcesHistoryContent instead.\")]\n        public static ResourcesHistoryRequest ResourcesHistoryRequest(IEnumerable<string> subscriptions = default, string query = default, ResourcesHistoryRequestOptions options = default, IEnumerable<string> managementGroups = default)\n        {\n            subscriptions ??= new ChangeTrackingList<string>();\n            managementGroups ??= new ChangeTrackingList<string>();\n\n            return new ResourcesHistoryRequest(subscriptions.ToList(), query, options, managementGroups.ToList(), default);\n        }\n    }\n}\n",
+      "contentHash": "7dd3f97ea07f15e0ee1589341a47e845511c8af56bac007bc1a8f9d7dd32a879",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ArmResourceGraphModelFactory.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "kind": "handwritten-marker",
+      "id": "583747b3b502f91feef7ff162e62ec1f8441b340c13363a23b29f4d2dce49b9c"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/AzureResourceManagerResourceGraphContext.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\nusing Azure.ResourceManager.ResourceGraph.Models;\n\nnamespace Azure.ResourceManager.ResourceGraph\n{\n    // Keep the released context able to deserialize the legacy request.\n#pragma warning disable CS0618\n    [ModelReaderWriterBuildable(typeof(ResourcesHistoryRequest))]\n#pragma warning restore CS0618\n    public partial class AzureResourceManagerResourceGraphContext\n    {\n    }\n}\n",
+      "contentHash": "562a7e4614c27766e7ddb9b6f830ab0dac31c61457e5baac165c6aa1fdc670c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/AzureResourceManagerResourceGraphContext.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "kind": "handwritten-marker",
+      "id": "c053b39d4b229e5c54bab303858b52812f9e8166fc25cc704c9bd3c5eee23ed6"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/Facet.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.ResourceGraph.Models\n{\n    // GA SDK (1.1.0) exposed a protected ctor Facet(string expression).\n    // The new TypeSpec-based generator only produces a two-parameter ctor Facet(string, string).\n    // This single-parameter overload is retained so that existing derived classes compiled against\n    // the GA package continue to work without recompilation.\n    public abstract partial class Facet\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Facet\"/>. </summary>\n        /// <param name=\"expression\"> Facet expression, same as in the corresponding facet request. </param>\n        protected Facet(string expression) : this(expression, null)\n        {\n        }\n    }\n}\n",
+      "contentHash": "bb840afca9d46efa7e3ae88db1b7f330caf51a5bbbaaee5048c245b6c0d66c5e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/Facet.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "kind": "handwritten-marker",
+      "id": "8cb80712e994e83b406c6cc85bba9773c47a6aa1589e40d63e4e371a880122ee"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing Azure.ResourceManager.ResourceGraph;\n\nnamespace Azure.ResourceManager.ResourceGraph.Models\n{\n    /// <summary> Describes a history request to be executed. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"Use ResourcesHistoryContent instead.\")]\n    public partial class ResourcesHistoryRequest\n    {\n        /// <summary> Keeps track of any properties unknown to the library. </summary>\n        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;\n\n        /// <summary> Initializes a new instance of <see cref=\"ResourcesHistoryRequest\"/>. </summary>\n        public ResourcesHistoryRequest()\n        {\n            Subscriptions = new ChangeTrackingList<string>();\n            ManagementGroups = new ChangeTrackingList<string>();\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"ResourcesHistoryRequest\"/>. </summary>\n        /// <param name=\"subscriptions\"> Azure subscriptions against which to execute the query. </param>\n        /// <param name=\"query\"> The resources query. </param>\n        /// <param name=\"options\"> The history request evaluation options. </param>\n        /// <param name=\"managementGroups\"> Azure management groups against which to execute the query. Example: [ 'mg1', 'mg2' ]. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal ResourcesHistoryRequest(IList<string> subscriptions, string query, ResourcesHistoryRequestOptions options, IList<string> managementGroups, IDictionary<string, BinaryData> additionalBinaryDataProperties)\n        {\n            Subscriptions = subscriptions;\n            Query = query;\n            Options = options;\n            ManagementGroups = managementGroups;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n\n        /// <summary> Azure subscriptions against which to execute the query. </summary>\n        public IList<string> Subscriptions { get; }\n\n        /// <summary> The resources query. </summary>\n        public string Query { get; set; }\n\n        /// <summary> The history request evaluation options. </summary>\n        public ResourcesHistoryRequestOptions Options { get; set; }\n\n        /// <summary> Azure management groups against which to execute the query. Example: [ 'mg1', 'mg2' ]. </summary>\n        public IList<string> ManagementGroups { get; }\n    }\n}\n",
+      "contentHash": "d605c01d9c34864ab97cf12e440bfc1f7a7b2045bc0e2536bdb880cba0c65306",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "kind": "handwritten-marker",
+      "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure.Core;\nusing Azure.ResourceManager.ResourceGraph;\n\nnamespace Azure.ResourceManager.ResourceGraph.Models\n{\n    /// <summary> Describes a history request to be executed. </summary>\n    public partial class ResourcesHistoryRequest : IJsonModel<ResourcesHistoryRequest>\n    {\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourcesHistoryRequest PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<ResourcesHistoryRequest>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeResourcesHistoryRequest(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(ResourcesHistoryRequest)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<ResourcesHistoryRequest>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    return ModelReaderWriter.Write(this, options, AzureResourceManagerResourceGraphContext.Default);\n                default:\n                    throw new FormatException($\"The model {nameof(ResourcesHistoryRequest)} does not support writing '{options.Format}' format.\");\n            }\n        }\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        BinaryData IPersistableModel<ResourcesHistoryRequest>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        ResourcesHistoryRequest IPersistableModel<ResourcesHistoryRequest>.Create(BinaryData data, ModelReaderWriterOptions options) => PersistableModelCreateCore(data, options);\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        string IPersistableModel<ResourcesHistoryRequest>.GetFormatFromOptions(ModelReaderWriterOptions options) => \"J\";\n\n        /// <param name=\"resourcesHistoryRequest\"> The <see cref=\"ResourcesHistoryRequest\"/> to serialize into <see cref=\"RequestContent\"/>. </param>\n        internal static RequestContent ToRequestContent(ResourcesHistoryRequest resourcesHistoryRequest)\n        {\n            if (resourcesHistoryRequest == null)\n            {\n                return null;\n            }\n            return RequestContent.Create(resourcesHistoryRequest, ModelSerializationExtensions.WireOptions);\n        }\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        void IJsonModel<ResourcesHistoryRequest>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            writer.WriteStartObject();\n            JsonModelWriteCore(writer, options);\n            writer.WriteEndObject();\n        }\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<ResourcesHistoryRequest>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(ResourcesHistoryRequest)} does not support writing '{format}' format.\");\n            }\n            if (Optional.IsCollectionDefined(Subscriptions))\n            {\n                writer.WritePropertyName(\"subscriptions\"u8);\n                writer.WriteStartArray();\n                foreach (string item in Subscriptions)\n                {\n                    if (item == null)\n                    {\n                        writer.WriteNullValue();\n                        continue;\n                    }\n                    writer.WriteStringValue(item);\n                }\n                writer.WriteEndArray();\n            }\n            if (Optional.IsDefined(Query))\n            {\n                writer.WritePropertyName(\"query\"u8);\n                writer.WriteStringValue(Query);\n            }\n            if (Optional.IsDefined(Options))\n            {\n                writer.WritePropertyName(\"options\"u8);\n                writer.WriteObjectValue(Options, options);\n            }\n            if (Optional.IsCollectionDefined(ManagementGroups))\n            {\n                writer.WritePropertyName(\"managementGroups\"u8);\n                writer.WriteStartArray();\n                foreach (string item in ManagementGroups)\n                {\n                    if (item == null)\n                    {\n                        writer.WriteNullValue();\n                        continue;\n                    }\n                    writer.WriteStringValue(item);\n                }\n                writer.WriteEndArray();\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        ResourcesHistoryRequest IJsonModel<ResourcesHistoryRequest>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => JsonModelCreateCore(ref reader, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourcesHistoryRequest JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<ResourcesHistoryRequest>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(ResourcesHistoryRequest)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeResourcesHistoryRequest(document.RootElement, options);\n        }\n\n        /// <param name=\"element\"> The JSON element to deserialize. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        internal static ResourcesHistoryRequest DeserializeResourcesHistoryRequest(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            IList<string> subscriptions = default;\n            string query = default;\n            ResourcesHistoryRequestOptions options0 = default;\n            IList<string> managementGroups = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (prop.NameEquals(\"subscriptions\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    List<string> array = new List<string>();\n                    foreach (var item in prop.Value.EnumerateArray())\n                    {\n                        if (item.ValueKind == JsonValueKind.Null)\n                        {\n                            array.Add(null);\n                        }\n                        else\n                        {\n                            array.Add(item.GetString());\n                        }\n                    }\n                    subscriptions = array;\n                    continue;\n                }\n                if (prop.NameEquals(\"query\"u8))\n                {\n                    query = prop.Value.GetString();\n                    continue;\n                }\n                if (prop.NameEquals(\"options\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    options0 = ResourcesHistoryRequestOptions.DeserializeResourcesHistoryRequestOptions(prop.Value, options);\n                    continue;\n                }\n                if (prop.NameEquals(\"managementGroups\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    List<string> array = new List<string>();\n                    foreach (var item in prop.Value.EnumerateArray())\n                    {\n                        if (item.ValueKind == JsonValueKind.Null)\n                        {\n                            array.Add(null);\n                        }\n                        else\n                        {\n                            array.Add(item.GetString());\n                        }\n                    }\n                    managementGroups = array;\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new ResourcesHistoryRequest(subscriptions ?? new ChangeTrackingList<string>(), query, options0, managementGroups ?? new ChangeTrackingList<string>(), additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "1168bfa836f37b104185918beefa30bbeb051891d8d90e6d33a89d8022c58fd7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.Serialization.cs",
+      "startLine": 1,
+      "endLine": 239,
+      "kind": "handwritten-marker",
+      "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/README.md",
+      "text": "# Microsoft Azure Resource Graph management client library for .NET\n\nThe Microsoft Azure Resource Graph is an Azure service designed to extend Azure Resource Management by providing efficient and performant resource exploration with the ability to query at scale across a given set of subscriptions so that you can effectively govern your environment.\n\nThis library supports managing Microsoft Azure Resource Graph resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Resource Graph management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.ResourceGraph\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "94a3cee3f310428ab814ea31e706841c3cf53a17ac2bee2924822b5495b83b4c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/README.md"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Azure.ResourceManager.ResourceGraph.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.2.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.1.1</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.ResourceGraph</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.ResourceGraph.</Description>\n    <PackageTags>azure;management;arm;resource manager;resourcegraph</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "4fabc2612021e5f9d8b9f3fa6032cc33725a916977945a0a1604630c5bc5a804",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Azure.ResourceManager.ResourceGraph.csproj"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/tsp-location.yaml",
+      "text": "directory: specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph\ncommit: d27dd8393238a2bdf4c71a7b824aa3dcd4e97295\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\n",
+      "contentHash": "2a4924b9a65cab72af11503b367556f920359ab649d52c6d25b22ce161a24848",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f1363db05aa150cc088682a94801af6828135073c75d34fa21f9445b8e605dca",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "f27aabaa822c1dc09ebd79e64569fc37958b9281722e9b2b0ce96fa8ca8ab069",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Retains obsolete ResourcesHistoryRequest overloads on the tenant extension and mockable resource, sending the legacy request and returning IDictionary<string, BinaryData> rather than the replacement BinaryData response. A JSON-null result causes RequestFailedException.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The obsolete overload implementations and forwarding extensions live in src/Custom outside Generated.",
+        "symbols": [
+          "MockableResourceGraphTenantResource.GetResourcesHistory",
+          "MockableResourceGraphTenantResource.GetResourcesHistoryAsync",
+          "ResourceGraphExtensions.GetResourcesHistory",
+          "ResourceGraphExtensions.GetResourcesHistoryAsync"
+        ],
+        "evidence": [
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 41,
+            "endLine": 45
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 51,
+            "endLine": 63
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 92,
+            "endLine": 96
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 102,
+            "endLine": 114
+          },
+          {
+            "id": "baea5583148f51c5f2c62367da5c45a5a37592dd7d4c43e2ee95f9fa382ef485",
+            "startLine": 24,
+            "endLine": 30
+          },
+          {
+            "id": "baea5583148f51c5f2c62367da5c45a5a37592dd7d4c43e2ee95f9fa382ef485",
+            "startLine": 36,
+            "endLine": 42
+          }
+        ]
+      },
+      {
+        "key": "d2950e1d1d8958aeabe4121510b351b1c38a621ef44c9df40f345048f2a45172",
+        "category": "Serialization",
+        "subtype": "Backcompat",
+        "explanation": "The retained history operation's decoder constructs a dictionary whose values preserve each JSON property's raw text as BinaryData, returning null for a JSON-null body.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit decoder is in the obsolete-overload implementation outside Generated.",
+        "symbols": [
+          "MockableResourceGraphTenantResource.DeserializeResourcesHistory"
+        ],
+        "evidence": [
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 123,
+            "endLine": 129
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 131,
+            "endLine": 135
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 42,
+            "endLine": 43
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 58,
+            "endLine": 58
+          }
+        ]
+      },
+      {
+        "key": "6d7eb4b84aa11a09114986ce714eb07bd6cdf785d52f73fe03f7cbe7529bda47",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Keeps singular GetResourceHistory sync/async members on both extension and mockable resource as error-level obsolete APIs that throw NotSupportedException naming the preview package.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit throwing stubs are in src/Custom, not Generated.",
+        "symbols": [
+          "MockableResourceGraphTenantResource.GetResourceHistory",
+          "MockableResourceGraphTenantResource.GetResourceHistoryAsync",
+          "ResourceGraphExtensions.GetResourceHistory",
+          "ResourceGraphExtensions.GetResourceHistoryAsync"
+        ],
+        "evidence": [
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 155,
+            "endLine": 160
+          },
+          {
+            "id": "a5f6767952b6cb6dd091b38a66359a923e37d2c16afc9d210a8ce79bff6de16b",
+            "startLine": 178,
+            "endLine": 183
+          },
+          {
+            "id": "baea5583148f51c5f2c62367da5c45a5a37592dd7d4c43e2ee95f9fa382ef485",
+            "startLine": 60,
+            "endLine": 65
+          },
+          {
+            "id": "baea5583148f51c5f2c62367da5c45a5a37592dd7d4c43e2ee95f9fa382ef485",
+            "startLine": 84,
+            "endLine": 89
+          }
+        ]
+      },
+      {
+        "key": "2af6614a58e8d0e9b26dcefed3d04373628dfe723e2fe22d01f975bd376b9ac6",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the obsolete ResourcesHistoryRequest mocking factory, substituting empty tracking collections for missing sequences and materializing lists.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The obsolete factory is implemented in src/Custom/Models outside Generated.",
+        "symbols": [
+          "ArmResourceGraphModelFactory.ResourcesHistoryRequest"
+        ],
+        "evidence": [
+          {
+            "id": "583747b3b502f91feef7ff162e62ec1f8441b340c13363a23b29f4d2dce49b9c",
+            "startLine": 21,
+            "endLine": 26
+          },
+          {
+            "id": "583747b3b502f91feef7ff162e62ec1f8441b340c13363a23b29f4d2dce49b9c",
+            "startLine": 28,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "7b257eb1b2c926e624b37fdbdb132800f9f505633fc69e652aa2fc9ea5e0cd0d",
+        "category": "Serialization",
+        "subtype": "Backcompat",
+        "explanation": "Registers the obsolete ResourcesHistoryRequest with the package ModelReaderWriter context.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The non-generated partial context adds an explicit ModelReaderWriterBuildable registration for the retained obsolete type.",
+        "symbols": [
+          "AzureResourceManagerResourceGraphContext"
+        ],
+        "evidence": [
+          {
+            "id": "c053b39d4b229e5c54bab303858b52812f9e8166fc25cc704c9bd3c5eee23ed6",
+            "startLine": 9,
+            "endLine": 15
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 14,
+            "endLine": 16
+          }
+        ]
+      },
+      {
+        "key": "6b74a7d3daff455e15ee60f678eae92764ab4091691e9cbae73ff024f578ab45",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the protected single-expression Facet constructor by forwarding to the two-argument constructor with null as the second argument.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The overload is outside Generated and is accompanied by an explicit description of the earlier GA constructor contract.",
+        "symbols": [
+          "Facet.Facet(string)"
+        ],
+        "evidence": [
+          {
+            "id": "8cb80712e994e83b406c6cc85bba9773c47a6aa1589e40d63e4e371a880122ee",
+            "startLine": 8,
+            "endLine": 18
+          }
+        ]
+      },
+      {
+        "key": "10fa4356fa838f76e32f1d8eee9b337674be1bce5015f957ba5e6608c050a568",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the hidden obsolete ResourcesHistoryRequest type with its default constructor, mutable query/options and get-only subscription and management-group collections.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The complete legacy public model is defined in src/Custom outside Generated and marked obsolete in favor of ResourcesHistoryContent.",
+        "symbols": [
+          "ResourcesHistoryRequest",
+          "ResourcesHistoryRequest.ResourcesHistoryRequest()",
+          "ResourcesHistoryRequest.Subscriptions",
+          "ResourcesHistoryRequest.Query",
+          "ResourcesHistoryRequest.Options",
+          "ResourcesHistoryRequest.ManagementGroups"
+        ],
+        "evidence": [
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 14,
+            "endLine": 19
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 21,
+            "endLine": 26
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 43,
+            "endLine": 44
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 46,
+            "endLine": 47
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 49,
+            "endLine": 50
+          },
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 52,
+            "endLine": 53
+          }
+        ]
+      },
+      {
+        "key": "ff04f5e55a1d7109362fb51568f7c365616aed0758cfce641f454093469fabf4",
+        "category": "Serialization",
+        "subtype": "Backcompat",
+        "explanation": "Maintains JSON reading, writing and RequestContent conversion for the obsolete request type, with presence-aware fields, null collection items, tracking-list defaults and unknown-property round-tripping only outside wire mode.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The full serializer is supplied under src/Custom, outside Generated, for the explicitly obsolete request model.",
+        "symbols": [
+          "ResourcesHistoryRequest.PersistableModelCreateCore",
+          "ResourcesHistoryRequest.PersistableModelWriteCore",
+          "ResourcesHistoryRequest.ToRequestContent",
+          "ResourcesHistoryRequest.JsonModelWriteCore",
+          "ResourcesHistoryRequest.JsonModelCreateCore",
+          "ResourcesHistoryRequest.DeserializeResourcesHistoryRequest"
+        ],
+        "evidence": [
+          {
+            "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+            "startLine": 14,
+            "endLine": 16
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 20,
+            "endLine": 33
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 36,
+            "endLine": 46
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 59,
+            "endLine": 66
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 86,
+            "endLine": 110
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 126,
+            "endLine": 140
+          },
+          {
+            "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+            "startLine": 231,
+            "endLine": 236
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "f27aabaa822c1dc09ebd79e64569fc37958b9281722e9b2b0ce96fa8ca8ab069",
+        "status": "accepted",
+        "reason": "Both mockable-resource overloads in src/Custom explicitly accept the obsolete ResourcesHistoryRequest and return IDictionary<string, BinaryData>; the tenant extensions forward to them. The cited implementations construct requests, process responses, and reject a null decoded result. The reusable backward-compatibility-shim pattern and non-generator-addressable judgment fit retention of this earlier public API."
+      },
+      {
+        "key": "d2950e1d1d8958aeabe4121510b351b1c38a621ef44c9df40f345048f2a45172",
+        "status": "accepted",
+        "reason": "The separate private decoder in src/Custom parses a JSON object into a dictionary of property names and raw JSON BinaryData values, returning null for a JSON null; the cited overload invokes it. This is the legacy response conversion rather than an independently generated poller, and its backward-compatibility purpose follows from the obsolete overload's changed response type."
+      },
+      {
+        "key": "6d7eb4b84aa11a09114986ce714eb07bd6cdf785d52f73fe03f7cbe7529bda47",
+        "status": "accepted",
+        "reason": "The cited singular methods on the mockable resource and tenant extension are marked error-level obsolete and throw NotSupportedException with a preview-version explanation. They preserve named public entry points, not functioning history calls; the backward-compatibility-shim pattern explicitly includes retired stubs."
+      },
+      {
+        "key": "2af6614a58e8d0e9b26dcefed3d04373628dfe723e2fe22d01f975bd376b9ac6",
+        "status": "accepted",
+        "reason": "The src/Custom factory method is obsolete in favor of ResourcesHistoryContent, substitutes tracking lists for null inputs, and passes materialized lists to the retained ResourcesHistoryRequest constructor. The cited lines identify this distinct legacy model-factory surface."
+      },
+      {
+        "key": "7b257eb1b2c926e624b37fdbdb132800f9f505633fc69e652aa2fc9ea5e0cd0d",
+        "status": "accepted",
+        "reason": "The non-generated partial context carries ModelReaderWriterBuildable(typeof(ResourcesHistoryRequest)); the supplied model declaration marks that type obsolete. This explicitly registers the retained request type and is a distinct serialization-context customization."
+      },
+      {
+        "key": "6b74a7d3daff455e15ee60f678eae92764ab4091691e9cbae73ff024f578ab45",
+        "status": "accepted",
+        "reason": "The src/Custom Facet partial class defines the protected single-string constructor and delegates to the two-argument constructor with null. Its accompanying comment identifies the earlier GA signature; the factual forwarding and location are directly supported, although binary-compatibility consequences cannot be verified without the previous assembly."
+      },
+      {
+        "key": "10fa4356fa838f76e32f1d8eee9b337674be1bce5015f957ba5e6608c050a568",
+        "status": "accepted",
+        "reason": "The src/Custom model is marked obsolete and declares the public default constructor with initialized collections, the get-only list properties, and the settable Query and Options properties at the cited lines. This is the retained legacy model API, distinct from its factory and serializer."
+      },
+      {
+        "key": "ff04f5e55a1d7109362fb51568f7c365616aed0758cfce641f454093469fabf4",
+        "status": "revised",
+        "reason": "The source supports the proposed legacy serializer behavior, but the original citations do not cover the managementGroups writer, the JSON read logic, or null collection items during deserialization. The revised citations cover both reading and writing while retaining the same symbols, evidence paths, and finding key.",
+        "finding": {
+          "key": "ff04f5e55a1d7109362fb51568f7c365616aed0758cfce641f454093469fabf4",
+          "category": "Serialization",
+          "subtype": "Backcompat",
+          "explanation": "Maintains JSON reading, writing and RequestContent conversion for the obsolete request type: conditionally emits fields, preserves null list entries, defaults absent collections to tracking lists, and retains unknown properties only outside wire mode.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The serializer for the explicitly obsolete request model is implemented in src/Custom outside Generated.",
+          "symbols": [
+            "ResourcesHistoryRequest.PersistableModelCreateCore",
+            "ResourcesHistoryRequest.PersistableModelWriteCore",
+            "ResourcesHistoryRequest.ToRequestContent",
+            "ResourcesHistoryRequest.JsonModelWriteCore",
+            "ResourcesHistoryRequest.JsonModelCreateCore",
+            "ResourcesHistoryRequest.DeserializeResourcesHistoryRequest"
+          ],
+          "evidence": [
+            {
+              "id": "e1fcc4a99936c184731d43ac9e7ac380217d2ffaf5e263cb62af82ff9ea8a0f1",
+              "startLine": 14,
+              "endLine": 16
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 20,
+              "endLine": 33
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 36,
+              "endLine": 46
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 59,
+              "endLine": 66
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 86,
+              "endLine": 110
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 111,
+              "endLine": 140
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 149,
+              "endLine": 157
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 162,
+              "endLine": 195
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 196,
+              "endLine": 230
+            },
+            {
+              "id": "c365dc926f7cc2d7d31571f9fd106a845fee96cb901e3ae20911eaee3cacb7e7",
+              "startLine": 231,
+              "endLine": 236
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only seven of 247 eligible files are captured from 266 discovered files; this is not exhaustive customization discovery.",
+      "Generated replacement methods, model definitions and REST client implementation are not supplied, so their full behavior cannot be compared.",
+      "The singular retired methods throw even though similarly named plural obsolete methods still execute requests; these are distinct retained API behaviors, not evidence that every history API is unsupported.",
+      "Only 7 of 247 eligible files were captured; this is a partial evidence-bound review, not an assessment of all customizations in the package.",
+      "No generated counterpart or prior-release assembly is supplied, so previous signatures and binary compatibility beyond the cited source comments and obsolete annotations cannot be independently established.",
+      "The legacy serializer, model, factory, context registration, decoder and overloads serve the same retained history API but have distinct cited symbols and behaviors; their individual attribution should not imply separate root causes."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/MockableResourceGraphTenantResource.cs",
+      "startLine": 1,
+      "endLine": 185,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f9b70217ddf4f604f4907c118db6d1eae0e48b8bceb99b3291e48782d2bf5309"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Extensions/ResourceGraphExtensions.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "639b7637a89d57291e38958dc2380f270782c3d8470cf7a28b65a2eceefb2b5b"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ArmResourceGraphModelFactory.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7dd3f97ea07f15e0ee1589341a47e845511c8af56bac007bc1a8f9d7dd32a879"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/AzureResourceManagerResourceGraphContext.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "562a7e4614c27766e7ddb9b6f830ab0dac31c61457e5baac165c6aa1fdc670c0"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/Facet.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bb840afca9d46efa7e3ae88db1b7f330caf51a5bbbaaee5048c245b6c0d66c5e"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.Serialization.cs",
+      "startLine": 1,
+      "endLine": 239,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1168bfa836f37b104185918beefa30bbeb051891d8d90e6d33a89d8022c58fd7"
+    },
+    {
+      "path": "sdk/resourcegraph/Azure.ResourceManager.ResourceGraph/src/Custom/Models/ResourcesHistoryRequest.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d605c01d9c34864ab97cf12e440bfc1f7a7b2045bc0e2536bdb880cba0c65306"
+    }
+  ]
+}
