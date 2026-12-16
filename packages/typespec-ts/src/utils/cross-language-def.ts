@@ -5,7 +5,7 @@ import { UsageFlags } from "@azure-tools/typespec-client-generator-core";
 import { transformModularEmitterOptions } from "../modular/build-modular-options.js";
 import type { SdkContext } from "./interfaces.js";
 import { NameType, normalizeName } from "./name-utils.js";
-import { getMethodHierarchiesMap } from "./operation-util.js";
+import { getPublicMethodHierarchiesMap } from "./operation-util.js";
 
 export function generateCrossLanguageDefinitionFile(dpgContext: SdkContext): {
   CrossLanguagePackageId: string;
@@ -19,6 +19,9 @@ export function generateCrossLanguageDefinitionFile(dpgContext: SdkContext): {
   const CrossLanguageDefinitionId: Record<string, string> = {};
 
   for (const model of dpgContext.sdkPackage.models) {
+    if (model.access === "internal") {
+      continue;
+    }
     CrossLanguageDefinitionId[`${packageName}!${model.name}:interface`] =
       model.crossLanguageDefinitionId;
   }
@@ -27,17 +30,23 @@ export function generateCrossLanguageDefinitionFile(dpgContext: SdkContext): {
     if (dpgContext.emitterOptions?.isMultiService && enm.usage === UsageFlags.ApiVersionEnum) {
       continue;
     }
+    if (enm.access === "internal" && enm.usage !== UsageFlags.ApiVersionEnum) {
+      continue;
+    }
     CrossLanguageDefinitionId[`${packageName}!Known${enm.name}:enum`] =
       enm.crossLanguageDefinitionId;
   }
   for (const union of dpgContext.sdkPackage.unions) {
+    if (union.access === "internal") {
+      continue;
+    }
     CrossLanguageDefinitionId[`${packageName}!${union.name}:type`] =
       union.crossLanguageDefinitionId;
   }
 
   for (const subClient of dpgContext.sdkPackage.clients) {
     const clientName = emitterOptions.options?.typespecTitleMap?.[subClient.name] ?? subClient.name;
-    const methodMap = getMethodHierarchiesMap(dpgContext, subClient);
+    const methodMap = getPublicMethodHierarchiesMap(dpgContext, subClient);
     for (const [prefixKey, operations] of methodMap) {
       const prefixes = prefixKey.split("/");
       if (prefixKey === "") {

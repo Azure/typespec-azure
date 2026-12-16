@@ -200,7 +200,9 @@ export function emitNonModelResponseTypes(
         }
         const method: [string[], typeof op] = [prefixes, op];
         const typeAlias = buildNonModelResponseTypeDeclaration(context, method, isBinary);
-        addDeclaration(modelsFile, typeAlias, refkey(op, "response"));
+        addDeclaration(modelsFile, typeAlias, refkey(op, "response"), {
+          isInternal: op.access === "internal",
+        });
       }
     }
   }
@@ -228,6 +230,7 @@ function emitType(context: SdkContext, type: SdkType, sourceFile: SourceFile) {
       // throw new Error(`Generation of anonymous types`);
       return;
     }
+    const isInternal = type.access === "internal";
     const modelInterface = buildModelInterface(context, type);
     if (type.discriminatorProperty) {
       modelInterface.properties
@@ -241,11 +244,13 @@ function emitType(context: SdkContext, type: SdkType, sourceFile: SourceFile) {
           return p;
         });
     }
-    addDeclaration(sourceFile, modelInterface, type);
+    addDeclaration(sourceFile, modelInterface, type, { isInternal });
     const modelPolymorphicType = buildModelPolymorphicType(context, type);
     if (modelPolymorphicType) {
       addSerializationFunctions(context, type, sourceFile, true);
-      addDeclaration(sourceFile, modelPolymorphicType, refkey(type, "polymorphicType"));
+      addDeclaration(sourceFile, modelPolymorphicType, refkey(type, "polymorphicType"), {
+        isInternal,
+      });
     }
     addSerializationFunctions(context, type, sourceFile);
   } else if (type.kind === "enum") {
@@ -276,14 +281,15 @@ function emitType(context: SdkContext, type: SdkType, sourceFile: SourceFile) {
       // generate known values enum only for api version enums
       addDeclaration(sourceFile, knownValuesEnum, refkey(knownValuesEnum.name, "knownValues"));
     } else {
+      const isInternal = type.access === "internal";
       if (isExtensibleEnum(context, type)) {
-        addDeclaration(sourceFile, knownValuesEnum, refkey(type, "knownValues"));
+        addDeclaration(sourceFile, knownValuesEnum, refkey(type, "knownValues"), { isInternal });
       }
-      addDeclaration(sourceFile, enumType, type);
+      addDeclaration(sourceFile, enumType, type, { isInternal });
     }
   } else if (type.kind === "union") {
     const unionType = buildUnionType(context, type);
-    addDeclaration(sourceFile, unionType, type);
+    addDeclaration(sourceFile, unionType, type, { isInternal: type.access === "internal" });
     addSerializationFunctions(context, type, sourceFile);
   } else if (type.kind === "dict") {
     addDeclaration(sourceFile, normalizeModelName(context, type), type);
@@ -293,7 +299,7 @@ function emitType(context: SdkContext, type: SdkType, sourceFile: SourceFile) {
     addSerializationFunctions(context, type, sourceFile);
   } else if (type.kind === "nullable") {
     const nullableType = buildNullableType(context, type);
-    addDeclaration(sourceFile, nullableType, type);
+    addDeclaration(sourceFile, nullableType, type, { isInternal: type.access === "internal" });
   }
 }
 

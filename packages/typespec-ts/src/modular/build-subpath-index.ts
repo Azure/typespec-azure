@@ -6,7 +6,7 @@ import { joinPaths } from "@typespec/compiler";
 import type { ModularEmitterOptions } from "./interfaces.js";
 
 import { Node, SourceFile, StructureKind } from "ts-morph";
-import { useContext } from "../context-manager.js";
+import { contextManager, useContext } from "../context-manager.js";
 import {
   beginSourceFileBatch,
   enqueueStatement,
@@ -78,7 +78,9 @@ function buildSubpathIndexFileImpl(
     if (apiFiles.length === 0) {
       continue;
     }
-    const indexFile = project.createSourceFile(`${folder}/index.ts`);
+    const binder = contextManager.getContext("binder");
+    const indexFilePath = `${folder}/index.ts`;
+    let indexFile: SourceFile | undefined;
     for (const file of apiFiles) {
       const filePath = file.getFilePath();
       const serializerOrDeserializerRegex = /.*(Serializer|Deserializer)(_\d+)?$/;
@@ -89,13 +91,16 @@ function buildSubpathIndexFileImpl(
       if (skipFiles.some((skipFile) => filePath.endsWith(skipFile))) {
         continue;
       }
-      if (filePath === indexFile.getFilePath()) {
+      if (filePath === indexFilePath) {
         continue;
       }
 
       let filteredDeclarations = [...file.getExportedDeclarations().entries()].filter(
         (exDeclaration) => {
           if (exDeclaration[0].startsWith("_")) {
+            return false;
+          }
+          if (binder?.isInternalDeclaration(file, exDeclaration[0])) {
             return false;
           }
           return exDeclaration[1].some((ex) => {
@@ -123,6 +128,9 @@ function buildSubpathIndexFileImpl(
         );
       }
       if (filteredDeclarations.length > 0) {
+        if (!indexFile) {
+          indexFile = project.createSourceFile(indexFilePath);
+        }
         const moduleSpecifier = `.${filePath
           .replace(indexFile.getDirectoryPath(), "")
           .replace(/\\/g, "/")

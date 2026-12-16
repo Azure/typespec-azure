@@ -3,7 +3,7 @@ import { useContext } from "../context-manager.js";
 import { getClientHierarchyMap, getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap } from "../utils/operation-util.js";
 import { getClassicalLayerPrefix } from "./helpers/naming-helpers.js";
 import type { ModularEmitterOptions } from "./interfaces.js";
 
@@ -37,7 +37,7 @@ function buildExportsForMultiClient(
   const clientMap = getClientHierarchyMap(context);
   let hasTopLevelClient = false;
   for (const [hierarchy, client] of clientMap) {
-    const methodMap = getMethodHierarchiesMap(context, client);
+    const methodMap = getPublicMethodHierarchiesMap(context, client);
     if (hierarchy.length === 0) {
       hasTopLevelClient = true;
     }
@@ -55,7 +55,7 @@ function buildExportsForMultiClient(
     for (const flattenedClient of clientMap) {
       const { subfolder } = getClientModuleInfo(flattenedClient);
       const client = flattenedClient[1];
-      const methodMap = getMethodHierarchiesMap(context, client);
+      const methodMap = getPublicMethodHierarchiesMap(context, client);
       for (const [prefixKey, _] of methodMap) {
         const prefixes = prefixKey.split("/");
         if (prefixKey === "") {
