@@ -12,8 +12,9 @@ import {
   unsafe_mutateSubgraph as mutateSubgraph,
   type unsafe_Mutator as Mutator,
   unsafe_MutatorFlow as MutatorFlow,
+  unsafe_Realm as Realm,
 } from "@typespec/compiler/experimental";
-import { useStateMap } from "@typespec/compiler/utils";
+import { useStateMap, useStateSet } from "@typespec/compiler/utils";
 import { $route, getHttpOperation, type HttpOperation, isPathParam } from "@typespec/http";
 import {
   $actionSegment,
@@ -35,6 +36,7 @@ import type {
   ArmResourceListDecorator,
   ArmResourceReadDecorator,
   ArmResourceUpdateDecorator,
+  ProviderOperationDecorator,
 } from "../generated-defs/Azure.ResourceManager.js";
 import type {
   ArmOperationOptions,
@@ -43,6 +45,7 @@ import type {
 } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import { reportDiagnostic } from "./lib.js";
 import { isArmLibraryNamespace } from "./namespace.js";
+import { getArmResource } from "./private.decorators.js";
 import {
   evaluateResourceNameExpression,
   getDefaultLegacyExtensionResourceName,
@@ -63,6 +66,54 @@ import { ArmStateKeys } from "./state.js";
 export type ArmLifecycleOperationKind =
   "read" | "createOrUpdate" | "update" | "delete" | "checkExistence";
 export type ArmOperationKind = ArmLifecycleOperationKind | "list" | "action" | "other";
+
+const [hasProviderOperation, addProviderOperation] = useStateSet<Operation>(
+  ArmStateKeys.providerOperation,
+);
+
+/** Mark an operation as a provider operation rather than a resource operation. */
+export const $providerOperation: ProviderOperationDecorator = (context, target) => {
+  addProviderOperation(context.program, target);
+};
+
+/** Return the operation registered with `@providerOperation`, if any. */
+export function getProviderOperation(
+  program: Program,
+  operation: Operation,
+): Operation | undefined {
+  return hasProviderOperation(program, operation) ? operation : undefined;
+}
+
+/** Whether the operation is registered with `@providerOperation`. */
+export function isProviderOperation(program: Program, operation: Operation): boolean {
+  return getProviderOperation(program, operation) !== undefined;
+}
+
+/** Whether the operation is associated with a registered ARM resource model. */
+export function isResourceOperation(program: Program, operation: Operation): boolean {
+  for (const [model, identifiers] of getArmOperationLists(program)) {
+    if (getArmResource(program, model) === undefined) continue;
+    for (const identifier of identifiers) {
+      if (identifier.operation === operation) return true;
+    }
+  }
+  return false;
+}
+
+/** @internal */
+export function getOriginalResourceOperationModels(program: Program): Map<Operation, Set<Model>> {
+  const result = new Map<Operation, Set<Model>>();
+  for (const [model, identifiers] of getArmOperationLists(program)) {
+    if (Realm.realmForType.has(model)) continue;
+    for (const { operation } of identifiers) {
+      if (Realm.realmForType.has(operation)) continue;
+      let models = result.get(operation);
+      if (models === undefined) result.set(operation, (models = new Set()));
+      models.add(model);
+    }
+  }
+  return result;
+}
 
 export interface ArmResourceOperation extends ArmResourceOperationData {
   path: string;
@@ -232,10 +283,11 @@ function setResourceLifecycleOperation(
   setResourceNameExpression(context.program, target, resourceNameExpression);
 }
 
-export const [getArmOperationList, setArmOperationList] = useStateMap<
+const [getArmOperationList, setArmOperationList, getArmOperationLists] = useStateMap<
   Model,
   Set<ArmOperationIdentifier>
 >(ArmStateKeys.resourceOperationList);
+export { getArmOperationList, setArmOperationList };
 
 export function getArmResourceOperationList(
   program: Program,
