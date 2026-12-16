@@ -71,6 +71,23 @@ it("emits warning for service-defined ErrorResponse", async () => {
   });
 });
 
+it("keeps existing suffix checks on unused, internal, and alternate-type declarations", async () => {
+  await tester
+    .expect(
+      `
+      model UnusedOptions { id: string; }
+      @access(Access.internal, "csharp") model HiddenRequest { id: string; }
+      @alternateType({identity: "External.Payload"}, "csharp")
+      model ExternalResponse { id: string; }
+    `,
+    )
+    .toEmitDiagnostics([
+      { code: ruleCode, message: /Model 'UnusedOptions'/ },
+      { code: ruleCode, message: /Model 'HiddenRequest'/ },
+      { code: ruleCode, message: /Model 'ExternalResponse'/ },
+    ]);
+});
+
 it("does not flag Azure.Core library request models", async () => {
   const runner = await AzureCoreTester.createInstance();
   const azureCoreTester = createLinterRuleTester(runner, csharpModelSuffixRule, libraryName);

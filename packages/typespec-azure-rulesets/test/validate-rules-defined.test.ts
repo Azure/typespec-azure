@@ -77,6 +77,27 @@ describe("expect all rules to be defined", () => {
     );
   });
 
+  it("preserves unified C# suffix preset registrations", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/csharp-model-suffix";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], true);
+    for (const name of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[name].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[name].disable?.[ruleName], undefined);
+    }
+    for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+      for (const name of ["csharp-no-operation-suffix", "csharp-resource-data-suffix"]) {
+        strictEqual(
+          ruleset.enable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+        strictEqual(
+          ruleset.disable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+      }
+    }
+  });
+
   it("enables TCGC scope validation only in the client-sdk ruleset", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/unsupported-scope";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], true);
