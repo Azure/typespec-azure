@@ -74,7 +74,20 @@ the legacy worker grammar is unchanged.
 ```text
 /do-linter-development-task-one-by-one EnumInsteadOfBoolean
 /do-linter-development-task-one-by-one --task-file C:\dev\migration-tasks.json
+/do-linter-development-task-one-by-one --mode evidence-only --task-file C:\dev\evidence-tasks.json
 ```
+
+When `--mode evidence-only` is supplied in native-first mode (for rules that are
+already implemented on canonical `main` and already enabled in
+`azure-rest-api-specs`), skip native code-PR creation, Checkpoint A/B GitHub
+review loops, and companion suppression PRs. Multiple evidence-only tasks
+sharing the same canonical `main` candidate and pinned shared Swagger baseline
+may share one single-pass `--batch-manifest` corpus run with
+`--capture-suppressed true`, while still producing independent gap analyses and
+publishing separate per-rule `migration.md` / `evidence-details.md` evidence
+branches (or refreshing an existing shared `M:1` evidence branch when an
+existing sibling report already covers the same TypeSpec rule). See
+[Evidence-only backfill mode](native-first.md#evidence-only-backfill-mode).
 
 These are alternative invocations, not instructions to remigrate the merged
 example. Native-first runs must read [native-first.md](native-first.md), the

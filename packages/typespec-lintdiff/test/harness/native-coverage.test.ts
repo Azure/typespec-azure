@@ -11,10 +11,12 @@ import {
   command,
   inventoryDataset,
   packedFileInventory,
+  parseBatchManifest,
   parseNativeCoverageArgs,
   prepareCoverageBaseline,
   readCoverageDataset,
   reuseBaseline,
+  sliceNativeProjectResult,
   snapshot,
   validateBaselineCompatibility,
   type BaselineContext,
@@ -215,6 +217,134 @@ describe("native coverage arguments", () => {
     expect(() =>
       parseNativeCoverageArgs([...args.slice(0, -2), "--native-package", "unrelated"]),
     ).toThrow();
+  });
+
+  it("parses --capture-suppressed and rejects invalid values", () => {
+    expect(parseNativeCoverageArgs([...args, "--capture-suppressed", "true"])).toMatchObject({
+      captureSuppressed: true,
+    });
+    expect(() => parseNativeCoverageArgs([...args, "--capture-suppressed", "yes"])).toThrow(
+      /--capture-suppressed/,
+    );
+  });
+
+  it("parses --batch-manifest and validates per-entry mapping rules", () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "native-batch-manifest-"));
+    try {
+      const manifestFile = path.join(tmp, "batch.json");
+      fs.writeFileSync(
+        manifestFile,
+        JSON.stringify({
+          schemaVersion: 1,
+          entries: [
+            {
+              id: "rule-a",
+              validatorRules: ["AvoidAdditionalProperties"],
+              tspRules: ["@azure-tools/typespec-azure-resource-manager/arm-no-record"],
+            },
+            {
+              id: "rule-b",
+              validatorRules: ["ApiVersionParameterRequired"],
+              tspRules: [
+                "@azure-tools/typespec-azure-core/operation-missing-api-version",
+                "@azure-tools/typespec-azure-resource-manager/arm-resource-operation",
+              ],
+            },
+          ],
+        }),
+      );
+      const parsed = parseNativeCoverageArgs([
+        "--candidate-repo",
+        "C:\\candidate",
+        "--specs-repo",
+        "C:\\specs",
+        "--tgz-dir",
+        "C:\\packages",
+        "--output",
+        "C:\\run",
+        "--batch-manifest",
+        manifestFile,
+        "--capture-suppressed",
+        "true",
+      ]);
+      expect(parsed.batchEntries).toHaveLength(2);
+      expect(parsed.validatorRules).toEqual([
+        "AvoidAdditionalProperties",
+        "ApiVersionParameterRequired",
+      ]);
+      expect(parsed.tspRules).toEqual([
+        "@azure-tools/typespec-azure-resource-manager/arm-no-record",
+        "@azure-tools/typespec-azure-core/operation-missing-api-version",
+        "@azure-tools/typespec-azure-resource-manager/arm-resource-operation",
+      ]);
+      expect(() => parseNativeCoverageArgs([...args, "--batch-manifest", manifestFile])).toThrow(
+        /cannot be combined/,
+      );
+
+      const badManifest = path.join(tmp, "bad-mn.json");
+      fs.writeFileSync(
+        badManifest,
+        JSON.stringify({
+          schemaVersion: 1,
+          entries: [
+            {
+              id: "bad-mn",
+              validatorRules: ["RuleA", "RuleB"],
+              tspRules: [
+                "@azure-tools/typespec-azure-core/one",
+                "@azure-tools/typespec-azure-core/two",
+              ],
+            },
+          ],
+        }),
+      );
+      expect(() => parseBatchManifest(badManifest)).toThrow(/many-to-many/);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("slices batch project receipts and reports suppression-inclusive coverage", () => {
+    const ruleA = "@azure-tools/typespec-azure-resource-manager/arm-no-record";
+    const ruleB = "@azure-tools/typespec-azure-core/casing-style";
+    const combined: NativeProjectResult = {
+      project,
+      status: "success",
+      rawDiagnostics: [{ rule: ruleB, message: "casing", sourceFile: "m.tsp", line: 1, column: 1 }],
+      diagnostics: [{ rule: ruleB, message: "casing", sourceFile: "m.tsp", line: 1, column: 1 }],
+      suppressedDiagnostics: [
+        { rule: ruleA, message: "no record", sourceFile: "m.tsp", line: 5, column: 3 },
+      ],
+      suppressionReconciliation: {
+        configuredCount: 1,
+        preSuppressionCount: 2,
+        capturedSuppressedCount: 1,
+        unmatchedConfiguredCount: 0,
+      },
+      targetKinds: { [ruleA]: "linter-rule", [ruleB]: "linter-rule" },
+      packages: [],
+    };
+    const slicedA = sliceNativeProjectResult(combined, [ruleA]);
+    expect(slicedA.rawDiagnostics).toEqual([]);
+    expect(slicedA.suppressedDiagnostics).toHaveLength(1);
+    expect(slicedA.suppressionReconciliation).toEqual({
+      configuredCount: 0,
+      preSuppressionCount: 1,
+      capturedSuppressedCount: 1,
+      unmatchedConfiguredCount: 0,
+    });
+    const report = buildNativeCoverageReport(
+      [datasetProject()],
+      [{ rule: "AvoidAdditionalProperties", ...validatorResult() }],
+      [slicedA],
+      ["AvoidAdditionalProperties"],
+    );
+    expect(report.nativeAlignedCount).toBe(0);
+    expect(report.nativeSuppressedCount).toBe(1);
+    expect(report.nativeTotalWithSuppressedCount).toBe(1);
+    expect(report.overlapProjects).toEqual([]);
+    expect(report.inclusiveOverlapProjects).toEqual([project]);
+    expect(report.observedInclusiveProjectCoveragePercent).toBe(100);
   });
 });
 

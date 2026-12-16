@@ -259,6 +259,37 @@ to A on the new content, then B. Documentation-only fixes repeat affected
 examples/generated-doc checks and B; reuse A only with unchanged applicable
 content/inputs. No prior clean review covers changed production semantics.
 
+## Evidence-only backfill mode
+
+Use `--mode evidence-only` when generating or refreshing `migration.md` coverage
+reports for rules that are **already merged on canonical `main`** and **already
+enabled in `azure-rest-api-specs`** (no native implementation edits required):
+
+- **Shared single-pass corpus capture:** Tasks sharing the same canonical `main`
+  candidate commit, packed official-package closure, and pinned shared Swagger
+  baseline may run one `--batch-manifest` pass with `--scope source` and
+  `--capture-suppressed true` (and `--native-mode target-only` when default
+  activation is verified separately via rulesets/controls) rather than compiling
+  all frozen projects once per rule.
+- **Pre-suppression & library-diagnostic capture:** Retain both configured
+  (`rawDiagnostics`) and captured pre-suppression (`suppressedDiagnostics`)
+  counts with verified multiset reconciliation. Official `$lib.diagnostics`
+  targets (for example `no-operation-at-original-uri` and
+  `duplicate-client-name`) record their target kind and probe provenance
+  explicitly.
+- **Skip code-PR phases:** Do not create a canonical native implementation PR,
+  run Checkpoint A/B GitHub PR review loops, or create companion suppression PRs.
+  Document any discovered semantic gaps as evidence-backed recommendations in
+  `migration.md` without modifying production rule code in the same pass.
+- **Per-rule evidence publication:** Publish each standalone rule (or `1:M`
+  rule) to its own dedicated personal-fork evidence branch in
+  `<user>/typespec-azure` under `migration-evidence/tasks/<task-id>/`. For `M:1`
+  rules whose TypeSpec target already has a published shared evidence branch for
+  sibling Swagger rules, refresh and expand that existing shared `migration.md`
+  and per-member notes coherently as a whole under the four-section report
+  contract. Keep dashboard updates (such as `swagger-linter-status`) strictly
+  out of scope unless explicitly requested.
+
 ## Counts, completeness and correspondence
 
 Comparable diagnostic counts are the primary quantitative measure.

@@ -10,12 +10,14 @@ const input = JSON.parse(fs.readFileSync(inputFile, "utf8"));
 const { specsRepo, project, tspRules, scope, nativePackage } = input;
 const assessment = nativePackage ? { assessmentMode: "package-evidence", nativePackage } : {};
 const targetOnly = input.nativeMode === "target-only";
+const captureSuppressed = input.captureSuppressed === true;
 const requireFromSpecs = createRequire(path.join(specsRepo, "package.json"));
 const packages = [];
 let rawDiagnostics = [];
 let ambientDiagnostics = [];
 let compiler;
 const libraries = new Map();
+const loadedModules = new Map();
 
 async function identify(name, baseFile = path.join(specsRepo, "package.json")) {
   const resolved =
@@ -58,8 +60,10 @@ async function identify(name, baseFile = path.join(specsRepo, "package.json")) {
 }
 
 async function load(name, baseFile) {
+  if (!baseFile && loadedModules.has(name)) return loadedModules.get(name);
   const library = await import(pathToFileURL(await identify(name, baseFile)).href);
   if (library.$lib) libraries.set(name, library.$lib);
+  if (!baseFile) loadedModules.set(name, library);
   return library;
 }
 
@@ -105,16 +109,26 @@ async function run() {
     await load(nativePackage);
     verifyCompiler(nativePackage);
   }
+  const targetKinds = {};
+  const linterRules = [];
+  const libraryDiagnostics = [];
   for (const rule of tspRules) {
     const separator = rule.lastIndexOf("/");
-    const library = await load(rule.slice(0, separator));
-    if (
-      !library.$linter?.rules.some((definition) => definition.name === rule.slice(separator + 1))
-    ) {
+    const pkgName = rule.slice(0, separator);
+    const shortName = rule.slice(separator + 1);
+    const library = await load(pkgName);
+    if (library.$linter?.rules.some((definition) => definition.name === shortName)) {
+      targetKinds[rule] = "linter-rule";
+      linterRules.push(rule);
+    } else if (library.$lib?.diagnostics && Object.hasOwn(library.$lib.diagnostics, shortName)) {
+      targetKinds[rule] = "library-diagnostic";
+      libraryDiagnostics.push(rule);
+    } else {
       throw new Error(`The injected library does not register ${rule}.`);
     }
-    verifyCompiler(rule.slice(0, separator));
+    verifyCompiler(pkgName);
   }
+  const libraryDiagnosticSet = new Set(libraryDiagnostics);
   const autorest = await load("@azure-tools/typespec-autorest");
   const arm = await load("@azure-tools/typespec-azure-resource-manager");
   await identify("autorest");
@@ -166,7 +180,7 @@ async function run() {
     if (matches.length > 1) throw new Error(`Ambiguous short lint identifier: ${name}`);
     return matches.length === 1 ? `${matches[0][0]}/${name.slice(name.indexOf("/") + 1)}` : name;
   };
-  const targetOptions = Object.fromEntries(tspRules.map((rule) => [rule, true]));
+  const targetOptions = Object.fromEntries(linterRules.map((rule) => [rule, true]));
   // Opt-in changes activation, not the last configured options of a disabled rule.
   async function collectTargetOptions(ruleSet, baseDir, stack = []) {
     for (const reference of ruleSet.extends ?? []) {
@@ -196,7 +210,7 @@ async function run() {
     }
     for (const [name, value] of Object.entries(ruleSet.enable ?? {})) {
       const rule = canonical(name);
-      if (tspRules.includes(rule) && value !== false) targetOptions[rule] = value;
+      if (linterRules.includes(rule) && value !== false) targetOptions[rule] = value;
     }
   }
   await collectTargetOptions(options.linterRuleSet ?? {}, projectDir);
@@ -204,7 +218,7 @@ async function run() {
   const disable = { ...options.linterRuleSet?.disable };
   for (const map of [enable, disable]) {
     for (const name of Object.keys(map)) {
-      if (tspRules.includes(canonical(name))) delete map[name];
+      if (linterRules.includes(canonical(name))) delete map[name];
     }
   }
   const program = await compile(NodeHost, mainPath, {
@@ -230,12 +244,29 @@ async function run() {
       column: position.character + 1,
     };
   };
+  const formatDiagnostic = (diagnostic) => ({
+    rule: diagnostic.code,
+    message: diagnostic.message,
+    ...location(diagnostic.target),
+  });
+  const diagKey = (diagnostic) =>
+    JSON.stringify([
+      diagnostic.rule,
+      diagnostic.message,
+      diagnostic.sourceFile ?? null,
+      diagnostic.line ?? null,
+      diagnostic.column ?? null,
+    ]);
   const diagnostics = [
     ...configDiagnostics,
-    ...(defaultProgram?.diagnostics ?? []).filter((diagnostic) => diagnostic.severity === "error"),
+    ...(defaultProgram?.diagnostics ?? []).filter(
+      (diagnostic) => diagnostic.severity === "error" && !libraryDiagnosticSet.has(diagnostic.code),
+    ),
     ...program.diagnostics,
   ];
-  const errors = diagnostics.filter((diagnostic) => diagnostic.severity === "error");
+  const errors = diagnostics.filter(
+    (diagnostic) => diagnostic.severity === "error" && !libraryDiagnosticSet.has(diagnostic.code),
+  );
   ambientDiagnostics = diagnostics
     .filter((diagnostic) => !tspRules.includes(diagnostic.code))
     .map((diagnostic) => ({
@@ -244,13 +275,163 @@ async function run() {
       message: diagnostic.message,
       ...location(diagnostic.target),
     }));
-  rawDiagnostics = diagnostics
-    .filter((diagnostic) => tspRules.includes(diagnostic.code))
-    .map((diagnostic) => ({
-      rule: diagnostic.code,
-      message: diagnostic.message,
-      ...location(diagnostic.target),
-    }));
+  const rawLinterDiagnostics = diagnostics
+    .filter((diagnostic) => linterRules.includes(diagnostic.code))
+    .map(formatDiagnostic);
+  const probedLibraryConfigured = [];
+  const probedLibrarySuppressed = [];
+  const libraryDiagnosticProvenance = {};
+  if (errors.length === 0 && libraryDiagnostics.length > 0) {
+    const probeLibrary = (targetCode, invokeFn) => {
+      const configured = [];
+      const suppressed = [];
+      const origReport = program.reportDiagnostic;
+      const origReports = program.reportDiagnostics;
+      const origLength = program.diagnostics.length;
+      program.reportDiagnostic = (diag) => {
+        if (diag.code !== targetCode) return;
+        if (diag.severity === "error") {
+          configured.push(formatDiagnostic(diag));
+          return;
+        }
+        const before = program.diagnostics.length;
+        origReport(diag);
+        if (program.diagnostics.length > before) {
+          configured.push(formatDiagnostic(program.diagnostics[program.diagnostics.length - 1]));
+          program.diagnostics.length = before;
+        } else {
+          suppressed.push(formatDiagnostic(diag));
+        }
+      };
+      program.reportDiagnostics = (diags) => {
+        for (const diag of diags) program.reportDiagnostic(diag);
+      };
+      try {
+        invokeFn();
+      } finally {
+        program.reportDiagnostic = origReport;
+        program.reportDiagnostics = origReports;
+        program.diagnostics.length = origLength;
+      }
+      return { configured, suppressed };
+    };
+    for (const targetCode of libraryDiagnostics) {
+      if (targetCode === "@azure-tools/typespec-azure-core/no-operation-at-original-uri") {
+        const azureCore = await load("@azure-tools/typespec-azure-core");
+        const { configured, suppressed } = probeLibrary(targetCode, () => {
+          compiler.navigateProgram(program, {
+            operation(op) {
+              if (
+                !isTemplateDeclaration(op) &&
+                (!op.interface || !isTemplateDeclaration(op.interface))
+              ) {
+                azureCore.getLroMetadata(program, op);
+              }
+            },
+          });
+        });
+        probedLibraryConfigured.push(...configured);
+        probedLibrarySuppressed.push(...suppressed);
+        libraryDiagnosticProvenance[targetCode] = "explicit-getLroMetadata";
+      } else if (
+        targetCode === "@azure-tools/typespec-client-generator-core/duplicate-client-name"
+      ) {
+        const tcgcLoadedByCompile = [...(program.jsSourceFiles?.keys() ?? [])].some((file) =>
+          file.replaceAll("\\", "/").includes("typespec-client-generator-core"),
+        );
+        if (tcgcLoadedByCompile) {
+          probedLibraryConfigured.push(
+            ...diagnostics
+              .filter((diagnostic) => diagnostic.code === targetCode)
+              .map(formatDiagnostic),
+          );
+          libraryDiagnosticProvenance[targetCode] = "compile";
+        } else {
+          await load("@azure-tools/typespec-client-generator-core");
+          const tcgcPkg = packages.find(
+            (item) => item.name === "@azure-tools/typespec-client-generator-core",
+          );
+          const tcgcValidate = await import(
+            pathToFileURL(path.resolve(path.dirname(tcgcPkg.entrypoint), "validate.js")).href
+          );
+          const { configured, suppressed } = probeLibrary(targetCode, () => {
+            tcgcValidate.$onValidate(program);
+          });
+          probedLibraryConfigured.push(...configured);
+          probedLibrarySuppressed.push(...suppressed);
+          libraryDiagnosticProvenance[targetCode] = "explicit-onValidate";
+        }
+      } else {
+        probedLibraryConfigured.push(
+          ...diagnostics
+            .filter((diagnostic) => diagnostic.code === targetCode)
+            .map(formatDiagnostic),
+        );
+        libraryDiagnosticProvenance[targetCode] = "compile";
+      }
+    }
+  }
+  let suppressedDiagnostics;
+  let suppressionReconciliation;
+  if (errors.length === 0 && captureSuppressed) {
+    const linterSuppressed = [];
+    let preSuppressionLinterCount = 0;
+    let unmatchedConfiguredCount = 0;
+    if (linterRules.length > 0) {
+      const linterModule = await import(
+        pathToFileURL(path.resolve(path.dirname(packages[0].entrypoint), "core", "linter.js")).href
+      );
+      const preSuppressionLinter = linterModule.createLinter(program, async (name) => {
+        const lib = await load(name);
+        return lib?.$linter
+          ? { linter: compiler.resolveLinterDefinition(name, lib.$linter) }
+          : undefined;
+      });
+      const ruleSetDiagnostics = await preSuppressionLinter.extendRuleSet({
+        enable: targetOptions,
+      });
+      const ruleSetErrors = ruleSetDiagnostics.filter((d) => d.severity === "error");
+      if (ruleSetErrors.length > 0) {
+        throw new Error(
+          `Pre-suppression linter ruleset failed: ${ruleSetErrors.map((d) => d.message).join("; ")}`,
+        );
+      }
+      const lintResult = await preSuppressionLinter.lint();
+      const preSuppressionLinterDiagnostics = lintResult.diagnostics
+        .filter((diagnostic) => linterRules.includes(diagnostic.code))
+        .map(formatDiagnostic);
+      preSuppressionLinterCount = preSuppressionLinterDiagnostics.length;
+      const remainingConfigured = new Map();
+      for (const diag of rawLinterDiagnostics) {
+        const k = diagKey(diag);
+        remainingConfigured.set(k, (remainingConfigured.get(k) ?? 0) + 1);
+      }
+      for (const diag of preSuppressionLinterDiagnostics) {
+        const k = diagKey(diag);
+        const count = remainingConfigured.get(k) ?? 0;
+        if (count > 0) {
+          remainingConfigured.set(k, count - 1);
+        } else {
+          linterSuppressed.push(diag);
+        }
+      }
+      for (const count of remainingConfigured.values()) unmatchedConfiguredCount += count;
+      if (unmatchedConfiguredCount > 0) {
+        throw new Error(
+          `Pre-suppression reconciliation mismatch: ${unmatchedConfiguredCount} configured diagnostic(s) missing from pre-suppression linter output.`,
+        );
+      }
+    }
+    suppressedDiagnostics = [...linterSuppressed, ...probedLibrarySuppressed];
+    suppressionReconciliation = {
+      configuredCount: rawLinterDiagnostics.length + probedLibraryConfigured.length,
+      preSuppressionCount:
+        preSuppressionLinterCount + probedLibraryConfigured.length + probedLibrarySuppressed.length,
+      capturedSuppressedCount: suppressedDiagnostics.length,
+      unmatchedConfiguredCount,
+    };
+  }
+  rawDiagnostics = [...rawLinterDiagnostics, ...probedLibraryConfigured];
   if (errors.length > 0) {
     return {
       project: project.sourcePath,
@@ -261,9 +442,16 @@ async function run() {
       ambientDiagnostics,
       packages,
       defaultTargetDiagnostics,
+      ...(Object.keys(targetKinds).length > 0 ? { targetKinds } : {}),
       ...(targetOnly ? { defaultActivation: "not-assessed" } : {}),
     };
   }
+  const extraFields = {
+    ...(captureSuppressed ? { suppressedDiagnostics, suppressionReconciliation } : {}),
+    ...(Object.keys(targetKinds).length > 0 ? { targetKinds } : {}),
+    ...(Object.keys(libraryDiagnosticProvenance).length > 0 ? { libraryDiagnosticProvenance } : {}),
+    ...(targetOnly ? { defaultActivation: "not-assessed" } : {}),
+  };
   if (scope === "source") {
     return {
       project: project.sourcePath,
@@ -273,7 +461,7 @@ async function run() {
       ambientDiagnostics,
       packages,
       defaultTargetDiagnostics,
-      ...(targetOnly ? { defaultActivation: "not-assessed" } : {}),
+      ...extraFields,
     };
   }
   if (!project.apiVersion) throw new Error("Selected Swagger API version is missing.");
@@ -529,7 +717,7 @@ async function run() {
     ambientDiagnostics,
     packages,
     defaultTargetDiagnostics,
-    ...(targetOnly ? { defaultActivation: "not-assessed" } : {}),
+    ...extraFields,
   };
 }
 

@@ -39,11 +39,14 @@ describe.skipIf(!specsRepo)(
     function evaluate(
       source: string,
       overrides: Record<string, unknown> = {},
-      configuration?: { config: string; ruleset?: string },
+      configuration?: { config: string; ruleset?: string; extraImports?: string },
     ) {
       const directory = path.join(root, String(next++));
       fs.mkdirSync(directory);
-      fs.writeFileSync(path.join(directory, "main.tsp"), prelude + source);
+      fs.writeFileSync(
+        path.join(directory, "main.tsp"),
+        (configuration?.extraImports ? `${configuration.extraImports}\n` : "") + prelude + source,
+      );
       fs.writeFileSync(
         path.join(directory, "tspconfig.yaml"),
         configuration?.config ??
@@ -183,6 +186,127 @@ linter:
         expect(result.rawDiagnostics).toEqual([]);
       },
     );
+
+    it("captures suppressed linter diagnostics with multiset reconciliation when captureSuppressed is true", () => {
+      const result = evaluate(
+        `model Widget {
+          #suppress "${rule}" "Control: suppressed boolean."
+          enabled: boolean;
+          active: boolean;
+        }`,
+        { nativeMode: "target-only", captureSuppressed: true },
+      );
+      expect(result.status).toBe("success");
+      expect(result.rawDiagnostics).toHaveLength(1);
+      expect(result.suppressedDiagnostics).toHaveLength(1);
+      expect(result.suppressionReconciliation).toEqual({
+        configuredCount: 1,
+        preSuppressionCount: 2,
+        capturedSuppressedCount: 1,
+        unmatchedConfiguredCount: 0,
+      });
+    });
+
+    it("captures library diagnostics (no-operation-at-original-uri) including suppression", () => {
+      const diag = "@azure-tools/typespec-azure-core/no-operation-at-original-uri";
+      const result = evaluate(
+        `
+        using Azure.Core;
+        @service namespace Contoso;
+        model TestModel { name: string; }
+        model PollingStatus {
+          @lroStatus
+          statusValue: "Succeeded" | "Canceled" | "Failed" | "Running";
+        }
+        @route("/widgets/{id}/operations/{operationId}")
+        @get
+        op getStatus(@path id: string, @path operationId: string): PollingStatus;
+
+        @pollingOperation(getStatus, { operationId: ResponseProperty<"opId"> })
+        @useFinalStateVia("original-uri")
+        @route("/widgets/{id}")
+        @put
+        op createWidget(@path id: string, @body body: TestModel): TestModel | {
+          @statusCode statusCode: 201;
+          @header opId: string;
+          @pollingLocation @header("Operation-Location") opLink: string;
+        };
+
+        #suppress "${diag}" "Control: suppressed original-uri warning."
+        @pollingOperation(getStatus, { operationId: ResponseProperty<"opId"> })
+        @useFinalStateVia("original-uri")
+        @route("/widgets2/{id}")
+        @put
+        op createWidgetSuppressed(@path id: string, @body body: TestModel): TestModel | {
+          @statusCode statusCode: 201;
+          @header opId: string;
+          @pollingLocation @header("Operation-Location") opLink: string;
+        };
+        `,
+        {
+          nativeMode: "target-only",
+          captureSuppressed: true,
+          validatorRule: "LroWithOriginalUriAsFinalState",
+          tspRules: [diag],
+        },
+        { config: "" },
+      );
+      expect(result.status).toBe("success");
+      expect(result.targetKinds?.[diag]).toBe("library-diagnostic");
+      expect(result.libraryDiagnosticProvenance?.[diag]).toBe("explicit-getLroMetadata");
+      expect(result.rawDiagnostics.filter((d) => d.rule === diag)).toHaveLength(1);
+      expect(result.suppressedDiagnostics?.filter((d) => d.rule === diag)).toHaveLength(1);
+    });
+
+    it("captures TCGC library diagnostics (duplicate-client-name)", () => {
+      const diag = "@azure-tools/typespec-client-generator-core/duplicate-client-name";
+      const result = evaluate(
+        `
+        using Azure.ClientGenerator.Core;
+        @service namespace Contoso;
+        model First {
+          @clientName("dup")
+          a: string;
+          @clientName("dup")
+          b: string;
+        }
+        `,
+        {
+          nativeMode: "target-only",
+          captureSuppressed: true,
+          validatorRule: "UniqueXmsEnumName",
+          tspRules: [diag],
+        },
+        {
+          config: "",
+          extraImports: 'import "@azure-tools/typespec-client-generator-core";',
+        },
+      );
+      expect(result.status).toBe("success");
+      expect(result.targetKinds?.[diag]).toBe("library-diagnostic");
+      expect(result.rawDiagnostics.some((d) => d.rule === diag)).toBe(true);
+    });
+
+    it("evaluates TCGC duplicate-client-name cleanly via validate.js when main.tsp does not import TCGC", () => {
+      const diag = "@azure-tools/typespec-client-generator-core/duplicate-client-name";
+      const result = evaluate(
+        `
+        @service namespace Contoso;
+        model Widget { id: string; }
+        `,
+        {
+          nativeMode: "target-only",
+          captureSuppressed: true,
+          validatorRule: "UniqueXmsEnumName",
+          tspRules: [diag],
+        },
+        { config: "" },
+      );
+      expect(result.status).toBe("success");
+      expect(result.targetKinds?.[diag]).toBe("library-diagnostic");
+      expect(result.libraryDiagnosticProvenance?.[diag]).toBe("explicit-onValidate");
+      expect(result.rawDiagnostics).toEqual([]);
+    });
 
     it.each([
       ["configured", "get", "fixedGroup", false, 1],

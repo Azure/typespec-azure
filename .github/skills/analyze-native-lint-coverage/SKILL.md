@@ -59,9 +59,30 @@ even when this skill runs independently.
 | General many-to-many                       | Defer group-level analysis and equivalence. Record the mapping and limitation; do not infer a cross-product of rule pairs or collapse the group into one coverage result. |
 
 Repeated distinct `--validator-rule` values are supported; duplicate IDs and
-multiple validators combined with multiple native rules are rejected. Do not
-invent a mapping-file CLI option. Separate historical member comparisons remain
-scoped evidence; do not add their shared native counts together.
+multiple validators combined with multiple native rules are rejected. Separate
+historical member comparisons remain scoped evidence; do not add their shared
+native counts together.
+
+For already-merged rules that share the exact same candidate, frozen specs
+commit, and pinned shared Swagger baseline, pass `--batch-manifest <json-path>`
+with `--scope source` to compile each project once and emit independent
+per-entry `coverage.json` / `coverage.md` reports under `entries/<id>/`. Each
+entry still obeys the strict `1:1`, `1:M`, or `M:1` rule (general many-to-many
+entries remain rejected).
+
+For already-enabled rules whose violations in `azure-rest-api-specs` are hidden
+behind authored `#suppress` directives, pass `--capture-suppressed true`. The
+worker evaluates pre-suppression linter diagnostics on the same compiled
+`program` via the installed compiler's `createLinter`, verifies exact multiset
+reconciliation against post-suppression configured diagnostics, and records
+`suppressedDiagnostics` alongside `rawDiagnostics` without a second compilation.
+
+Targets registered in `$lib.diagnostics` (not `$linter.rules`)—such as
+`@azure-tools/typespec-azure-core/no-operation-at-original-uri` (evaluated via
+`getLroMetadata`) and `@azure-tools/typespec-client-generator-core/duplicate-client-name`
+(evaluated via `$onValidate` when a project does not directly import TCGC)—are
+supported alongside linter rules, with `targetKinds` and
+`libraryDiagnosticProvenance` recorded in every project receipt.
 
 For an evidenced template/library outcome without a registered native lint,
 use the [native-package evidence lane](package-evidence.md) instead of inventing
