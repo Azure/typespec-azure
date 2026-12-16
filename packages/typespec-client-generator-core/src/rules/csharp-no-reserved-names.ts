@@ -22,12 +22,12 @@ import { createTCGCContext } from "../context.js";
 import { getAccessOverride } from "../decorators.js";
 import { getLibraryName, isExactClientName } from "../public-utils.js";
 
-export const csharpNoTypeNameConflictRule = createRule({
-  name: "csharp-no-type-name-conflict",
+export const csharpNoReservedNamesRule = createRule({
+  name: "csharp-no-reserved-names",
   description: "Avoid reserved public C# type names.",
   severity: "warning",
-  url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-no-type-name-conflict",
-  docs: fileRef.fromPackageRoot("src/rules/csharp-no-type-name-conflict.md"),
+  url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-no-reserved-names",
+  docs: fileRef.fromPackageRoot("src/rules/csharp-no-reserved-names.md"),
   messages: {
     default: paramMessage`Public C# type '${"typeName"}' conflicts with reserved type '${"qualifiedName"}' from package '${"packageName"}'. Choose a descriptive name that explains the service/domain concept and use a C#-scoped @clientName override; review the name in context rather than adding a generic prefix or suffix.`,
   },
@@ -39,7 +39,10 @@ export const csharpNoTypeNameConflictRule = createRule({
     return {
       async exit() {
         // This opt-in rule must not load the large catalog during library initialization.
-        const { reservedTypeNames } = await import("./azc0034-reserved-type-names.generated.js");
+        const { default: catalog } = await import("./azc0034-reserved-type-names.generated.json", {
+          with: { type: "json" },
+        });
+        const reservedTypeNames = new Map(Object.entries(catalog.reservedTypeNames));
         const reachable = new Set<Model | Enum | Union>();
         function visit(type: Model | Enum | Union) {
           if (getAccessOverride(tcgcContext, type) === "internal" || reachable.has(type)) {
@@ -116,7 +119,7 @@ export const csharpNoTypeNameConflictRule = createRule({
           // keys (including backticks) intact rather than matching a stripped generic name.
           const conflict = reservedTypeNames.get(typeName);
           if (!conflict) continue;
-          const [qualifiedName, packageName] = conflict;
+          const { qualifiedName, packageName } = conflict;
           context.reportDiagnostic({
             target: type,
             format: { typeName, qualifiedName, packageName },

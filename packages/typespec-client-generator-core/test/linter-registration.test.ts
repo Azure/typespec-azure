@@ -30,7 +30,7 @@ it("registers repeated client-name guidance without enabling it for C#", () => {
 });
 
 it("registers reserved C# type-name guidance only in C# best practices", () => {
-  const name = "csharp-no-type-name-conflict";
+  const name = "csharp-no-reserved-names";
   const ruleName = `@azure-tools/typespec-client-generator-core/${name}` as const;
   expect($linter.rules.filter((rule) => rule.name === name)).toHaveLength(1);
   expect($linter.ruleSets?.["best-practices:csharp"].enable?.[ruleName]).toBe(true);

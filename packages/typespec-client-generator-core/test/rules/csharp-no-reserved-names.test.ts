@@ -1,17 +1,17 @@
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, expect, it } from "vitest";
-import { csharpNoTypeNameConflictRule } from "../../src/rules/csharp-no-type-name-conflict.js";
+import { csharpNoReservedNamesRule } from "../../src/rules/csharp-no-reserved-names.js";
 import { ArmTester, AzureCoreTester, SimpleTester } from "../tester.js";
 
 const libraryName = "@azure-tools/typespec-client-generator-core";
-const ruleCode = `${libraryName}/csharp-no-type-name-conflict`;
+const ruleCode = `${libraryName}/csharp-no-reserved-names`;
 let tester: LinterRuleTester;
 
 beforeEach(async () => {
   tester = createLinterRuleTester(
     await SimpleTester.createInstance(),
-    csharpNoTypeNameConflictRule,
+    csharpNoReservedNamesRule,
     libraryName,
   );
 });
@@ -236,7 +236,7 @@ it("excludes imported models, enums, and unions", async () => {
     })
       .import("reserved-library")
       .createInstance(),
-    csharpNoTypeNameConflictRule,
+    csharpNoReservedNamesRule,
     libraryName,
   );
   await libraryTester
@@ -264,7 +264,7 @@ it("still checks a specialized template's effective non-generic name", async () 
 it("excludes imported Azure.Core types and framework containers but traverses their arguments", async () => {
   const coreTester = createLinterRuleTester(
     await AzureCoreTester.createInstance(),
-    csharpNoTypeNameConflictRule,
+    csharpNoReservedNamesRule,
     libraryName,
   );
   await coreTester
@@ -282,7 +282,7 @@ it("excludes imported Azure.Core types and framework containers but traverses th
 it("checks management-plane project types but excludes imported ARM models", async () => {
   const armTester = createLinterRuleTester(
     await ArmTester.createInstance(),
-    csharpNoTypeNameConflictRule,
+    csharpNoReservedNamesRule,
     libraryName,
   );
   await armTester
@@ -299,10 +299,10 @@ it("checks management-plane project types but excludes imported ARM models", asy
 it("reports at the declaration and never supplies an automatic semantic rename", async () => {
   const runner = await SimpleTester.createInstance();
   const rule = {
-    ...csharpNoTypeNameConflictRule,
+    ...csharpNoReservedNamesRule,
     async: true as const,
-    create(context: Parameters<typeof csharpNoTypeNameConflictRule.create>[0]) {
-      const listener = csharpNoTypeNameConflictRule.create({
+    create(context: Parameters<typeof csharpNoReservedNamesRule.create>[0]) {
+      const listener = csharpNoReservedNamesRule.create({
         ...context,
         reportDiagnostic(diagnostic) {
           expect(diagnostic.codefixes ?? []).toEqual([]);

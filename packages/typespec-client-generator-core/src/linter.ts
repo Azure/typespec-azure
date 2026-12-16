@@ -1,6 +1,6 @@
 import { defineLinter } from "@typespec/compiler";
 import { csharpModelSuffixRule } from "./rules/csharp-model-suffix.js";
-import { csharpNoTypeNameConflictRule } from "./rules/csharp-no-type-name-conflict.js";
+import { csharpNoReservedNamesRule } from "./rules/csharp-no-reserved-names.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";
 import { csharpUseBoolPrefixRule } from "./rules/csharp-use-bool-prefix.js";
 import { csharpUseStandardAcronymsRule } from "./rules/csharp-use-standard-acronyms.js";
@@ -20,7 +20,7 @@ const rules = [
   requireClientSuffixRule,
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
-  csharpNoTypeNameConflictRule,
+  csharpNoReservedNamesRule,
   csharpModelSuffixRule,
   csharpUseStandardAcronymsRule,
   getOperationNameRule,
@@ -36,7 +36,7 @@ const rules = [
 const csharpRules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
-  csharpNoTypeNameConflictRule,
+  csharpNoReservedNamesRule,
   csharpModelSuffixRule,
   csharpUseBoolPrefixRule,
   csharpUseStandardAcronymsRule,
@@ -49,7 +49,7 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-client-generator-core/${rule.name}`,
-          rule !== csharpNoTypeNameConflictRule,
+          rule !== csharpNoReservedNamesRule,
         ]),
       ),
     },
