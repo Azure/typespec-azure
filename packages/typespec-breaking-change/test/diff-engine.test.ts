@@ -1678,7 +1678,10 @@ describe("computeDiffs", () => {
       );
 
       const { diffs } = computeDiffs(baseView, headView);
-      expect(findDiff(diffs, "ResponseHeaderAdded", "headers.x-request-id")).toBeDefined();
+      const added = findDiff(diffs, "ResponseHeaderAdded", "headers.x-request-id");
+      expect(added?.headType).toMatchObject({ kind: "ModelProperty", name: "requestId" });
+      const location = added?.headSourceLocation;
+      expect(location?.file.text.slice(location.pos, location.end)).toBe("requestId");
     });
 
     it("detects response header added", async () => {
