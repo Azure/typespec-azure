@@ -69,6 +69,16 @@ discovery rather than silently choosing different semantics.
   `httpOperation.parameters.properties`): distinguish `kind`, use the serialized
   `options.name` for wire-name policies, and target the authored `property`.
   Verify the repository's installed API rather than copying an obsolete shape.
+- In `operation` listeners, guard against non-exposed template declarations and
+  instantiated template-source objects with
+  `isTemplateDeclarationOrInstance(operation)` — not blanket
+  `isTemplateInstance(operation)`. Omitting a template guard causes duplicate
+  diagnostics when targeting project-owned nodes (such as `parameter.property`
+  on concrete aliases of templates), whereas blanket
+  `isTemplateInstance(operation)` drops valid diagnostics on exposed operations
+  inherited from templated interfaces (`interface Widgets extends Reads<Extra>`).
+  Include unit tests for both a concrete alias of an operation template and an
+  exposed operation inherited from a templated interface.
 - Require a supported-input regression case for added complexity. Keep a scope
   guard or SDK-name resolver when an independently justified native requirement
   needs it, not merely because the current implementation and tests use it.

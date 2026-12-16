@@ -137,6 +137,18 @@ change line endings. Preserve exact evidence bytes with task-scoped
 `.gitattributes`, or explicitly record intentional normalization, retain original
 hashes and recompute published hashes. Verify the declared hashes again from a
 fresh checkout. Do not waive mismatches as harmless formatting differences.
+Also run
+`python -X utf8 .github\skills\analyze-swagger-typespec-lint-gap\validate_migration_report.py <migration.md> --check-members --git-repo <evidence-worktree> --git-ref HEAD`
+before pushing so missing or uncommitted relative links (such as
+`runs/<run-id>/manifest.json` or member notes) and report-contract drift are
+blocked prior to publication.
+
+When updating multiple `evidence/*` branches sequentially from a shared publish
+worktree on Windows, pass `--no-recurse-submodules` to both `git fetch` and
+`git checkout --no-recurse-submodules --force --detach FETCH_HEAD`, then push
+via `git push <fork-remote> HEAD:refs/heads/<branch>`. Detaching avoids local
+branch-in-use collisions with existing worktrees and avoids `core` submodule
+reset errors on sparse/orphan evidence branches.
 
 When appending review/status metadata, read existing text explicitly as UTF-8
 and serialize new text with explicit UTF-8/LF, including on Windows. Byte-preserving

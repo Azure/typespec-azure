@@ -289,10 +289,15 @@ original complete-set guard.
 Run the analyzer's Node entrypoint with the **specs** package-manager version on
 `PATH`. Running it through the tooling checkout's pnpm script can select the
 tooling version instead. With mise, select the version read from the specs'
-`package.json` for this invocation; do not encode it as a permanent skill default.
+`package.json` for this invocation (for example `mise exec pnpm@12.6.0 -- ...`);
+do not encode it as a permanent skill default.
 Verify its registry configuration too. pnpm 12 uses `PNPM_CONFIG_*` environment
 variables, not `npm_config_*`; preserve the machine's approved registry without
-changing shared global settings.
+changing shared global settings. In proxy environments where `~/.npmrc` routes
+through a corporate npm feed, set `PNPM_CONFIG_REGISTRY` to that approved feed
+and `PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS=false` alongside the exact
+`mise` pnpm version so `tsp-integration --stage install` does not fail registry
+signature verification or direct `registry.npmjs.org` TLS handshakes.
 
 The analyzer invokes the candidate checkout's existing `tsp-integration`
 **patch/install stages only**, with `--repo` and `--tgz-dir`. It deliberately
@@ -386,6 +391,21 @@ Production ruleset enablement is not changed: the worker explicitly enables the
 mapped rules only for the comparison, removes conflicting configuration-level
 disable entries, preserves directly configured and inherited rule options, and
 retains authored source suppressions.
+
+When refreshing `--mode evidence-only` reports against an already-installed
+specs checkout and an already-verified read-only shared baseline directory,
+copying and double-hashing tens of thousands of dataset files on Windows can add
+~45-50 minutes before compilation starts. In that verified evidence-only refresh
+scenario, invoking `test\harness\native-coverage-worker.mjs` directly across the
+baseline's `_meta.json` project inventory with `"captureSuppressed": true`
+(checking each worker output for `"status": "success"` and
+`suppressionReconciliation.unmatchedConfiguredCount === 0`) preserves exact
+compiled pre-suppression parity without copying the baseline dataset. For mixed
+TypeSpec rules that emit checks outside the mapped Swagger rule's scope (such as
+non-property `casing-style` diagnostics or unrelated `PATCH` policy messages),
+derive and retain both the unfiltered total and the exact message/target-scoped
+breakdown in `evidence-details.md` so reader-facing tables never display
+unfiltered totals as scoped counts.
 
 ### Alignment profiles
 
