@@ -382,13 +382,37 @@ it("rejects unrelated unregistered success bodies", async () => {
     );
 });
 
-it.each([
-  "list is ArmListBySubscription<Widget, Response = ArmResponse<ResourceListResult<Other>>>;",
-  "@patch @armResourceUpdate(Widget) update(...ResourceInstanceParameters<Widget>, @bodyRoot body: Widget): ArmResponse<Other>;",
-])("does not infer a resource occurrence from LIST/PATCH alone: %s", async (operation) => {
+it("does not infer a resource occurrence from a list alone", async () => {
   await tester
-    .expect(`${models} @armResourceOperations interface Widgets { ${operation} }`)
+    .expect(
+      `
+      ${models}
+      @armResourceOperations interface Widgets {
+        list is ArmListBySubscription<Widget, Response = ArmResponse<ResourceListResult<Other>>>;
+      }
+    `,
+    )
     .toBeValid();
+});
+
+it("checks the response schema of a PATCH-only resource", async () => {
+  await tester
+    .expect(
+      (t) => `
+      ${models}
+      @armResourceOperations interface Widgets {
+        @patch @armResourceUpdate(Widget)
+        ${t.op("update")}(...ResourceInstanceParameters<Widget>, @bodyRoot body: Widget): ArmResponse<Other>;
+      }
+    `,
+    )
+    .toEmitDiagnostics(({ update }) => [
+      {
+        ...responseDiagnostic,
+        pos: getSourceLocation(update).pos,
+        end: getSourceLocation(update).end,
+      },
+    ]);
 });
 
 it.each([true, false])(

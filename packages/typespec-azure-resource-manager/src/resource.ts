@@ -165,7 +165,7 @@ export interface ResourceModel {
 export interface Provider {
   /** The set of resources in this provider */
   resources?: ResolvedResource[];
-  /** non-resource operations in this provider */
+  /** Provider operations and registered lists or actions not attached to a resolved resource. */
   providerOperations?: ArmResourceOperation[];
 }
 
@@ -930,7 +930,7 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
 
   // We haven't generated the full resource details yet
   const resources: StructuralResolvedResource[] = [];
-  const unmatchedLists = new Map<Operation, ArmResourceOperation>();
+  const fallbackOperations = new Map<Operation, ArmResourceOperation>();
   for (const resource of listArmResources(program, realm)) {
     if (
       realm !== undefined &&
@@ -938,10 +938,14 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
     ) {
       continue;
     }
-    const { resources: operations, unmatchedLists: resourceLists } =
-      resolveResourceOperationsWithLists(program, resource.typespecType);
-    for (const list of resourceLists) {
-      unmatchedLists.set(list.operation, list);
+    const { resources: operations, unmatchedOperations } = resolveResourceOperationCandidates(
+      program,
+      resource.typespecType,
+    );
+    for (const operation of unmatchedOperations) {
+      if (isTypeDeclaredInNamespace(operation.operation, providerNamespace)) {
+        fallbackOperations.set(operation.operation, operation);
+      }
     }
     const singletonKeyValues = getSingletonKeyValues(program, resource.typespecType);
     for (const op of operations) {
@@ -968,21 +972,17 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
     resource.scope = getResourceScope(resources, resource, toProcess);
   }
 
-  // Add the unmarked operations
+  const attachedOperations = getAttachedOperations(resources);
   const resolved: StructuralProvider = {
     resources: resources,
     providerOperations: dedupeProviderOperations([
       ...getUnassociatedOperationsForContainer(
         program,
         providerNamespace,
-        getAttachedOperations(resources),
-      ),
-      ...[...unmatchedLists.values()].filter(
-        (list) =>
-          isTypeDeclaredInNamespace(list.operation, providerNamespace) &&
-          !resources.some((resource) =>
-            resource.operations.lists.some((operation) => operation.operation === list.operation),
-          ),
+        attachedOperations,
+      ).filter((operation) => !fallbackOperations.has(operation.operation)),
+      ...[...fallbackOperations.values()].filter(
+        (operation) => !attachedOperations.has(operation.operation),
       ),
     ]),
   };
@@ -1364,8 +1364,12 @@ function getScopePrefix(resourceInstancePath: string): string {
   return resourceInstancePath.slice(0, lastProviders);
 }
 
-function isResourceIdentityOperation(kind: ArmOperationKind): boolean {
+function isPrimaryResourceIdentityOperation(kind: ArmOperationKind): boolean {
   return kind === "read" || kind === "createOrUpdate";
+}
+
+function isResourceIdentityOperation(kind: ArmOperationKind): boolean {
+  return isPrimaryResourceIdentityOperation(kind) || kind === "update" || kind === "delete";
 }
 
 function isInstanceLifecycleOperation(kind: ArmOperationKind): boolean {
@@ -1527,11 +1531,6 @@ function tryAddOperationToResolvedResource(
     if (resourceInfo !== undefined && isResourceIdentityMatch(resourceInfo, target)) {
       tryAddLifecycleOperation(target.resourceType, armOperation, target);
     }
-    return;
-  }
-
-  if (armOperation.kind === "action" && isActionOperationMatch(armOperation, target)) {
-    tryAddLifecycleOperation(target.resourceType, armOperation, target);
     return;
   }
 
@@ -1800,34 +1799,46 @@ export function resolveArmResourceOperations(
   program: Program,
   resourceType: Model,
 ): ResolvedResourceOperations[] {
-  return resolveResourceOperationsWithLists(program, resourceType).resources;
+  return resolveResourceOperationCandidates(program, resourceType).resources;
 }
 
-function resolveResourceOperationsWithLists(
+function resolveResourceOperationCandidates(
   program: Program,
   resourceType: Model,
-): { resources: ResolvedResourceOperations[]; unmatchedLists: ArmResourceOperation[] } {
+): { resources: ResolvedResourceOperations[]; unmatchedOperations: ArmResourceOperation[] } {
   const resolvedOperations: Set<ResolvedResourceOperations> = new Set<ResolvedResourceOperations>();
-  const unmatchedLists: ArmResourceOperation[] = [];
+  const unmatchedOperations: ArmResourceOperation[] = [];
   const isTracked = getArmResource(program, resourceType)?.kind === "Tracked";
   const candidates = [...getArmResourceOperationList(program, resourceType)]
     .map((operation) => resolveArmResourceOperationCandidate(program, resourceType, operation))
     .filter((operation) => operation !== undefined);
 
+  // Keep the canonical path and naming metadata of existing READ/PUT identities.
+  const identityCandidates = candidates
+    .filter(({ armOperation }) => isResourceIdentityOperation(armOperation.kind))
+    .toSorted(
+      (a, b) =>
+        Number(isPrimaryResourceIdentityOperation(b.armOperation.kind)) -
+        Number(isPrimaryResourceIdentityOperation(a.armOperation.kind)),
+    );
   for (const {
     armOperation,
     resourceInfo,
     resourceNameExpression,
     resourceNameIsExplicit,
-  } of candidates) {
-    if (!isResourceIdentityOperation(armOperation.kind)) continue;
+  } of identityCandidates) {
     if (resourceInfo === undefined) continue;
     let matched = false;
     for (const resolvedOp of resolvedOperations) {
       if (isResourceIdentityMatch(resourceInfo, resolvedOp)) {
         matched = true;
-        resolvedOp.resourceNameIsExplicit ||= resourceNameIsExplicit;
-        if (resourceNameIsExplicit) {
+        const { read, createOrUpdate } = resolvedOp.operations.lifecycle;
+        if (
+          resourceNameIsExplicit &&
+          (isPrimaryResourceIdentityOperation(armOperation.kind) ||
+            (read === undefined && createOrUpdate === undefined))
+        ) {
+          resolvedOp.resourceNameIsExplicit = true;
           resolvedOp.resourceNameExpression = resourceNameExpression;
         }
         tryAddLifecycleOperation(resourceInfo.resourceType, armOperation, resolvedOp);
@@ -1846,18 +1857,21 @@ function resolveResourceOperationsWithLists(
   }
 
   for (const candidate of candidates) {
-    if (isResourceIdentityOperation(candidate.armOperation.kind)) continue;
-    if (candidate.armOperation.kind === "list") {
+    const { armOperation } = candidate;
+    if (isResourceIdentityOperation(armOperation.kind)) continue;
+    if (armOperation.kind === "list" || armOperation.kind === "action") {
       let matched = false;
       for (const target of resolvedOperations) {
-        if (isListOperationMatch(candidate, target, isTracked)) {
-          tryAddLifecycleOperation(target.resourceType, candidate.armOperation, target);
+        const matches =
+          armOperation.kind === "list"
+            ? isListOperationMatch(candidate, target, isTracked)
+            : isActionOperationMatch(armOperation, target);
+        if (matches) {
+          tryAddLifecycleOperation(target.resourceType, armOperation, target);
           matched = true;
         }
       }
-      if (!matched) {
-        unmatchedLists.push(candidate.armOperation);
-      }
+      if (!matched) unmatchedOperations.push(armOperation);
       continue;
     }
     for (const resolvedOp of resolvedOperations) {
@@ -1877,7 +1891,7 @@ function resolveResourceOperationsWithLists(
     if (a.resourceInstancePath.toLowerCase() > b.resourceInstancePath.toLowerCase()) return 1;
     return 0;
   });
-  return { resources, unmatchedLists };
+  return { resources, unmatchedOperations };
 }
 
 interface ArmResourceOperationCandidate {
