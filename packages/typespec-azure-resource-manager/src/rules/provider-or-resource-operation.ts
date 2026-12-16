@@ -281,7 +281,6 @@ function classifyOperation(
   };
   const route = parseArmRoute(http, {
     requireDeclaredPathParameters: true,
-    ignoreQuery: false,
     isAllowedLiteralName: (type, name, prefix) =>
       findNode(prefix.provider, prefix.scope, [...prefix.pairs, { type, name }])?.singletonKeys.has(
         name.toLowerCase(),
@@ -289,10 +288,12 @@ function classifyOperation(
   });
   if (route?.shape === undefined) return undefined;
   const node = findNode(route.provider, route.scope, route.pairs);
-  return inferResourceOperationKind(http.verb, route, {
+  const kind = inferResourceOperationKind(http.verb, route.shape, {
     collectionIsKnownType:
       route.trailingType === undefined
         ? undefined
         : (node?.children.has(route.trailingType.toLowerCase()) ?? false),
   });
+  // An action needs a parent resource segment.
+  return kind === "action" && route.pairs.length === 0 ? undefined : kind;
 }

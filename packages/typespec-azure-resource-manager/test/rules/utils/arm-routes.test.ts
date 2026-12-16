@@ -57,14 +57,14 @@ describe("parseArmRoute", () => {
     });
   });
 
-  it("ignores a literal query string unless asked to keep it", () => {
-    const path = `${rg}/providers/Microsoft.Test/widgets/{widgetName}?api-version=1`;
-    expect(parse(path, {}, ["subscriptionId", "resourceGroupName", "widgetName"])?.shape).toBe(
-      "instance",
-    );
+  it("ignores a literal query string", () => {
     expect(
-      parse(path, { ignoreQuery: false }, ["subscriptionId", "resourceGroupName", "widgetName"]),
-    ).toBeUndefined();
+      parse(`${rg}/providers/Microsoft.Test/widgets/{widgetName}?api-version=1`, {}, [
+        "subscriptionId",
+        "resourceGroupName",
+        "widgetName",
+      ]),
+    ).toMatchObject({ pairs: [{ type: "widgets", name: "{widgetName}" }], shape: "instance" });
   });
 
   it("accepts literal names only when allowed, passing the preceding pairs", () => {
@@ -110,9 +110,6 @@ it("normalizes case, parameters and query strings", () => {
 });
 
 describe("inferResourceOperationKind", () => {
-  const instance = parse(`${rg}/providers/Microsoft.Test/widgets/{widgetName}`)!;
-  const collection = parse(`${rg}/providers/Microsoft.Test/widgets/{widgetName}/parts`)!;
-
   it.each([
     ["get", "read"],
     ["put", "createOrUpdate"],
@@ -121,21 +118,18 @@ describe("inferResourceOperationKind", () => {
     ["head", "checkExistence"],
     ["post", undefined],
   ] as const)("maps instance %s to %s", (verb, kind) => {
-    expect(inferResourceOperationKind(verb, instance)).toBe(kind);
+    expect(inferResourceOperationKind(verb, "instance")).toBe(kind);
   });
 
   it("maps collection verbs using whether the trailing segment is a known type", () => {
-    expect(inferResourceOperationKind("get", collection)).toBe("list");
-    expect(inferResourceOperationKind("post", collection)).toBeUndefined();
-    expect(inferResourceOperationKind("get", collection, { collectionIsKnownType: false })).toBe(
-      undefined,
-    );
-    expect(inferResourceOperationKind("post", collection, { collectionIsKnownType: false })).toBe(
+    expect(inferResourceOperationKind("get", "collection")).toBe("list");
+    expect(inferResourceOperationKind("post", "collection")).toBeUndefined();
+    expect(
+      inferResourceOperationKind("get", "collection", { collectionIsKnownType: false }),
+    ).toBeUndefined();
+    expect(inferResourceOperationKind("post", "collection", { collectionIsKnownType: false })).toBe(
       "action",
     );
-    const topLevel = parse(`${rg}/providers/Microsoft.Test/widgets`)!;
-    expect(
-      inferResourceOperationKind("post", topLevel, { collectionIsKnownType: false }),
-    ).toBeUndefined();
+    expect(inferResourceOperationKind("get", undefined)).toBeUndefined();
   });
 });

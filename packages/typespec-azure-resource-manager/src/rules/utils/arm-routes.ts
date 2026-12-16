@@ -27,8 +27,6 @@ export interface ParseArmRouteOptions {
     name: string,
     route: Pick<ArmRoute, "provider" | "scope" | "pairs">,
   ) => boolean;
-  /** Drop a literal query string from the route; defaults to `true`. */
-  ignoreQuery?: boolean;
 }
 
 const parameterSegment = /^\{[^{}]+\}$/;
@@ -37,8 +35,8 @@ function isLiteral(segment: string): boolean {
   return !/[{}]/.test(segment);
 }
 
-function splitRoute(path: string, ignoreQuery = true): string[] {
-  return (ignoreQuery ? path.split("?")[0] : path).split("/").filter(Boolean);
+function splitRoute(path: string): string[] {
+  return path.split("?")[0].split("/").filter(Boolean);
 }
 
 function normalizeSegments(segments: string[], isParameter: (segment: string) => boolean): string {
@@ -67,7 +65,7 @@ export function parseArmRoute(
     : undefined;
   const isParameter = (segment: string) =>
     parameterSegment.test(segment) && (declared?.has(segment.slice(1, -1)) ?? true);
-  const segments = splitRoute(httpOperation.path, options.ignoreQuery);
+  const segments = splitRoute(httpOperation.path);
   const providerIndex = segments.findLastIndex((segment) => segment.toLowerCase() === "providers");
   const provider = segments[providerIndex + 1];
   if (providerIndex < 0 || provider === undefined || !isLiteral(provider)) return undefined;
@@ -97,20 +95,20 @@ export function parseArmRoute(
 }
 
 /**
- * Infer the resource operation kind implied by an HTTP verb on a parsed route.
- * A collection GET is a list and a collection POST below a resource is an action, unless
- * `collectionIsKnownType` says whether the trailing segment is a known resource type.
+ * Infer the resource operation kind implied by an HTTP verb on a route shape. On a collection,
+ * `collectionIsKnownType` (default `true`) says whether the trailing segment is a resource type:
+ * a GET on a known type is a list and a POST on an unknown segment is an action.
  */
 export function inferResourceOperationKind(
   verb: HttpVerb,
-  route: ArmRoute,
+  shape: ArmRoute["shape"],
   options: { collectionIsKnownType?: boolean } = {},
 ): ArmOperationKind | undefined {
-  switch (route.shape) {
+  switch (shape) {
     case "collection": {
       const isType = options.collectionIsKnownType ?? true;
       if (verb === "get" && isType) return "list";
-      if (verb === "post" && route.pairs.length > 0 && !isType) return "action";
+      if (verb === "post" && !isType) return "action";
       return undefined;
     }
     case "instance":

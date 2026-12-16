@@ -114,7 +114,7 @@ export const modelAsResourceRule = createRule({
           if (route?.shape === undefined) continue;
           const pathKind = route.shape;
           let decorator: string;
-          switch (inferResourceOperationKind(httpOperation.verb, route)) {
+          switch (inferResourceOperationKind(httpOperation.verb, pathKind)) {
             case "createOrUpdate":
               decorator = "armResourceCreateOrUpdate";
               break;
