@@ -68,6 +68,7 @@ import { useApplicationJsonContentTypeRule } from "./rules/use-application-json-
 import { useInterfaceRule } from "./rules/use-interface.js";
 import { useModelRequestBodyRule } from "./rules/use-model-request-body.js";
 import { useOperationDecoratorRule } from "./rules/use-operation-decorator.js";
+import { useProviderOperationVerbRule } from "./rules/use-provider-operation-verb.js";
 import { useRelationshipRequiredPropertiesRule } from "./rules/use-relationship-required-properties.js";
 import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js";
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
@@ -105,6 +106,7 @@ const rules = [
   useApiVersionRule,
   useApplicationJsonContentTypeRule,
   useOperationDecoratorRule,
+  useProviderOperationVerbRule,
   armResourcePathInvalidCharsRule,
   armResourceProvisioningStateRule,
   versionProgressionRule,
@@ -170,7 +172,8 @@ export const $linter = defineLinter({
             rule !== useStandardResourcePathRule &&
             rule !== trackedResourceRequiredOperationsRule &&
             rule !== resourceMissingListRule &&
-            rule !== modelAsResourceRule,
+            rule !== modelAsResourceRule &&
+            rule !== useProviderOperationVerbRule,
         ]),
       ),
     },

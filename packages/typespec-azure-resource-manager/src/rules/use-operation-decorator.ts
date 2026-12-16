@@ -4,7 +4,7 @@ import type {
   Operation,
   Program,
 } from "@typespec/compiler";
-import { createRule, isTemplateInstance, paramMessage } from "@typespec/compiler";
+import { createRule, fileRef, isTemplateInstance, paramMessage } from "@typespec/compiler";
 import type { HttpVerb } from "@typespec/http";
 import { getOperationVerb } from "@typespec/http";
 import { getSegment } from "@typespec/rest";
@@ -19,8 +19,9 @@ export const useOperationDecoratorRule = createRule({
   severity: "warning",
   description: "Validate ARM Resource operations use the correct decorator for the HTTP verb.",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-operation-decorator",
+  docs: fileRef.fromPackageRoot("src/rules/use-operation-decorator.md"),
   messages: {
-    default: paramMessage`Resource ${"verb"} operation must be decorated with ${"decorator"}.`,
+    default: paramMessage`Resource ${"verb"} operation must use operation templates or be decorated with ${"decorator"}. Generic ARM resource operation decorators must use operationType ${"operationType"}.`,
     invalidOperationType: paramMessage`Resource ${"verb"} operation decorator ${"decorator"} must use operationType ${"operationType"}.`,
   },
   create(context) {
@@ -33,6 +34,7 @@ export const useOperationDecoratorRule = createRule({
           const verb = getOperationVerb(context.program, operation);
           if (verb && isTemplatedInterfaceOperation(operation) === false) {
             const requiredDecorators = resourceOperationDecorators[verb];
+            const allowedOperationTypes = operationTypesByVerb[verb];
             if (requiredDecorators?.length > 0) {
               const decorator = operation.decorators.find(
                 (d) => requiredDecorators.indexOf(d.decorator.name) >= 0,
@@ -48,17 +50,13 @@ export const useOperationDecoratorRule = createRule({
                   format: {
                     verb: verb.toUpperCase(),
                     decorator: requiredDecorators.map((d) => `@${d.substring(1)}`).join(" or "),
+                    operationType: allowedOperationTypes.map((x) => `"${x}"`).join(" or "),
                   },
                 });
               } else if (decorator) {
-                const allowedOperationTypes = operationTypesByVerb[verb];
                 const operationType = getGenericDecoratorOperationType(decorator);
 
-                if (
-                  allowedOperationTypes !== undefined &&
-                  operationType !== undefined &&
-                  !allowedOperationTypes.includes(operationType)
-                ) {
+                if (operationType !== undefined && !allowedOperationTypes.includes(operationType)) {
                   context.reportDiagnostic({
                     messageId: "invalidOperationType",
                     target: operation,
@@ -122,12 +120,13 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
 // - DELETE => delete
 // - POST => action
 // This map is used only for generic private decorators that encode operation type as an argument.
-const operationTypesByVerb: Partial<Record<HttpVerb, readonly string[]>> = {
+const operationTypesByVerb: Record<HttpVerb, readonly string[]> = {
   put: ["createOrUpdate"],
   get: ["read", "list", "action"],
   patch: ["update"],
   delete: ["delete"],
   post: ["action"],
+  head: [],
 };
 
 function isGenericArmResourceDecorator(name: string): name is GenericArmResourceDecorator {
