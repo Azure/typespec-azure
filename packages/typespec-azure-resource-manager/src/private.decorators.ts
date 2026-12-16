@@ -149,6 +149,9 @@ const $builtInResourceGroupResource: BuiltInResourceGroupResourceDecorator = (
 const [getGenericResourceInternal, setGenericResourceInternal] = useStateMap<Model, boolean>(
   ArmStateKeys.genericResource,
 );
+const [getNonStandardResource, setNonStandardResource] = useStateMap<Model, boolean>(
+  ArmStateKeys.nonStandardResource,
+);
 
 const $genericResourceInternal: GenericResourceInternalDecorator = (
   context: DecoratorContext,
@@ -214,6 +217,7 @@ export function registerNonStandardResource(
 ): void {
   const { program } = context;
   if (isTemplateDeclaration(target)) return;
+  setNonStandardResource(program, target, true);
   if (options?.isAzureResource) {
     program.stateMap(ArmStateKeys.azureResourceBase).set(target, true);
   }
@@ -329,6 +333,7 @@ const $enforceConstraint: EnforceConstraintDecorator = (
         baseType === constraintType ||
         isCustomAzureResource(context.program, baseType) ||
         isGenericResource(context.program, baseType) ||
+        getNonStandardResource(context.program, baseType) ||
         isBuiltIn(getResourceBaseType(context.program, baseType)) ||
         checkAllowedVirtualResource(context.program, entity, baseType)
       )

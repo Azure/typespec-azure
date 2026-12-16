@@ -890,6 +890,9 @@ Registers a model as an Azure Resource Manager resource without requiring the mo
 the standard resource shape. The model's properties, the visibility of its `name` property
 and its emitted schema are left unchanged.
 
+ARM operation templates can use a decorated model without requiring it to extend a
+standard resource model. Other template requirements still apply.
+
 This decorator should only be used to describe existing stable APIs whose resource models
 cannot be expressed using the standard resource templates without a breaking change.
 New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
