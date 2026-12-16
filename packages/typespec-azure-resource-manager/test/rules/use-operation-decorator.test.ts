@@ -1,7 +1,7 @@
 import { Tester } from "#test/tester.js";
 import {
-  LinterRuleTester,
-  TesterInstance,
+  type LinterRuleTester,
+  type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
@@ -52,7 +52,7 @@ it("emits diagnostics if missing armResourceOperation decorators.", async () => 
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
         message:
-          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
+          "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @armResourceAction or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
       },
       {
         code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
@@ -164,6 +164,19 @@ describe("Private ARM resource decorators", () => {
       }
     `;
   }
+
+  it("accepts explicitly registered GET actions", async () => {
+    await tester
+      .expect(
+        buildPrivateDecoratorTestSpec(`
+          @armResourceAction(FooResource)
+          @get
+          @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Foo/fooResources/{fooResourceName}/status")
+          status(...ResourceInstanceParameters<FooResource>): ArmResponse<string> | ErrorResponse;
+        `),
+      )
+      .toBeValid();
+  });
 
   it("doesn't emit a diagnostic for operations with @extensionResourceOperation", async () => {
     const content = buildPrivateDecoratorTestSpec(`
@@ -335,7 +348,7 @@ describe("Provider operations", () => {
     await tester.expect(content).toBeValid();
   });
 
-  it("emit diagnostic for provider operations if it has dynamic segments", async () => {
+  it("accepts explicitly registered provider templates with dynamic segments", async () => {
     const content = providerOperationSetup(
       `
         @autoRoute
@@ -356,10 +369,6 @@ describe("Provider operations", () => {
         `,
     );
 
-    await tester.expect(content).toEmitDiagnostics({
-      code: "@azure-tools/typespec-azure-resource-manager/use-operation-decorator",
-      message:
-        "Resource GET operation must be decorated with @armResourceRead or @armResourceList or @nonStandardResourceOperation or @extensionResourceOperation or @legacyResourceOperation or @builtInResourceOperation or @legacyExtensionResourceOperation.",
-    });
+    await tester.expect(content).toBeValid();
   });
 });

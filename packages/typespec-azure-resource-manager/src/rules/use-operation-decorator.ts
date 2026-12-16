@@ -8,6 +8,7 @@ import { createRule, isTemplateInstance, paramMessage } from "@typespec/compiler
 import type { HttpVerb } from "@typespec/http";
 import { getOperationVerb } from "@typespec/http";
 import { getSegment } from "@typespec/rest";
+import { isProviderOperation } from "../operations.js";
 import {
   isSourceOperationResourceManagerInternal,
   isTemplatedInterfaceOperation,
@@ -36,7 +37,11 @@ export const useOperationDecoratorRule = createRule({
               const decorator = operation.decorators.find(
                 (d) => requiredDecorators.indexOf(d.decorator.name) >= 0,
               );
-              if (!decorator && !isArmProviderOperation(context.program, operation)) {
+              if (
+                !decorator &&
+                !isProviderOperation(context.program, operation) &&
+                !isArmProviderOperation(context.program, operation)
+              ) {
                 context.reportDiagnostic({
                   messageId: "default",
                   target: operation,
@@ -107,6 +112,7 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
   get: [
     "$armResourceRead",
     "$armResourceList",
+    "$armResourceAction",
     nonStandardResourceOperationDecorator,
     ...genericArmResourceDecorators,
   ],
@@ -135,7 +141,7 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
 
 // ARM operationType conventions:
 // - PUT => createOrUpdate
-// - GET => read or list
+// - GET => read, list, or an explicitly registered action
 // - PATCH => update
 // - DELETE => delete
 // - POST => action
@@ -143,7 +149,7 @@ const resourceOperationDecorators: { [verb in HttpVerb]: string[] } = {
 // This map is used only for generic private decorators that encode operation type as an argument.
 const operationTypesByVerb: Partial<Record<HttpVerb, readonly string[]>> = {
   put: ["createOrUpdate"],
-  get: ["read", "list"],
+  get: ["read", "list", "action"],
   patch: ["update"],
   delete: ["delete"],
   post: ["action"],
