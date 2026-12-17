@@ -499,6 +499,44 @@ describe("Recursive type adaptation", () => {
     );
   });
 
+  it("rejects @clientServiceAudience member overrides when TCGC does not synthesize the audience", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        model PublicAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/public/token";
+          scopes: ["https://public.example.com/user_impersonation"];
+        }]>;
+        model SovereignAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/sovereign/token";
+          scopes: ["https://sovereign.example.org/user_impersonation"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "https://public.example.com",
+            authentication: typeref(PublicAuth),
+          },
+          sovereign_cloud: #{
+            endpoint: "https://sovereign.example.org",
+            authentication: typeref(SovereignAuth),
+          },
+        };
+
+        @@clientServiceAudience(Test, #{ members: #{ sovereign_cloud: exact("MySovereign") } }, "go");
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /@clientServiceAudience member override for service configuration "sovereign_cloud" requires every service configuration's OAuth2 scope to have the form "<audience>\/\.default"/,
+    );
+  });
+
   it("rejects service configurations that share an endpoint and audience but bind placeholders differently", async () => {
     await expect(
       emitGoFor(`

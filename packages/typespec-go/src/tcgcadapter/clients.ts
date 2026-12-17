@@ -652,6 +652,10 @@ export class ClientAdapter {
       { config: tcgc.SdkServiceConfiguration; entry: go.ServiceConfiguration }
     >();
     let sharedScopeSuffix: string | undefined;
+    // TCGC only synthesizes the audience enum when every OAuth2 scope is "<audience>/.default"
+    const unappliedAudienceMembers = catalog.audience
+      ? undefined
+      : tcgc.getClientServiceAudienceOptions(this.ta.ctx, sdkClient.__raw.services[0])?.members;
 
     for (const config of catalog.configurations) {
       const oauth2Schemes = new Array<http.Oauth2Auth<http.OAuth2Flow[]>>();
@@ -723,6 +727,17 @@ export class ClientAdapter {
       }
 
       const target = this.resolveServiceConfigurationTarget(config.name, catalog.audience);
+      if (
+        target.kind === "custom" &&
+        unappliedAudienceMembers &&
+        Object.hasOwn(unappliedAudienceMembers, config.name)
+      ) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `@clientServiceAudience member override for service configuration "${config.name}" requires every service configuration's OAuth2 scope to have the form "<audience>/.default"`,
+          sdkClient.__raw.type,
+        );
+      }
       const targetKey = getServiceConfigurationTargetKey(target);
       const entry = new go.ServiceConfiguration(
         config.name,
