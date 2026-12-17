@@ -1,0 +1,1269 @@
+{
+  "schemaVersion": 1,
+  "id": "06421b16-35ad-428a-8437-be966945e42b",
+  "observedAt": "2026-12-17T00:53:35.286Z",
+  "identity": "dotnet:azure.resourcemanager.dataprotectionbackup:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.DataProtectionBackup",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "3b5383125cd3627413122b44226dbaf10924e9a5"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 646,
+    "eligibleFiles": 628,
+    "capturedFiles": 4,
+    "skipped": [
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupJobResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupRecoveryPointCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupRecoveryPointResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupInstanceCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupInstanceResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupVaultCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupVaultResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Extensions/DataProtectionBackupExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Extensions/MockableDataProtectionBackupResourceGroupResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/AdhocBackupRules.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/AdhocBasedBackupTriggerContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupDataSourceSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupFeatureValidationContentBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupFeatureValidationResultBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstanceDeletionInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstancePolicyInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstanceProtectionStatusDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupJobExtendedInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupJobSubTask.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupRestoreContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupVaultSecuritySettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BaseResourceProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupAuthCredentials.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupCopySetting.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupCriteria.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupDeleteSetting.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupInstanceProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupJobProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupPatch.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupPolicyPropertiesBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupRecoveryPointProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupSettingsBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupTriggerContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupUserFacingError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupVaultPatchProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupVaultProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBasePolicyRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionIdentityDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionOperationExtendedInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionOperationJobExtendedInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataSourceInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataSourceSetInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataStoreSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/ItemLevelRestoreCriteria.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/RestoreJobRecoveryPointDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/RestoreTargetInfoBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/StorageSettingStoreType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAuthCredentials.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAzureBackupRecoveryPoint.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAzureBackupRestoreRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupCriteria.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupDatasourceParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBaseBackupPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBasePolicyRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownCopyOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownDataStoreParameters.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownDeleteOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownFeatureValidationRequestBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownFeatureValidationResponseBase.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownOperationExtendedInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownTriggerContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UserFacingWarningDetail.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardProxyBaseResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardResource.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ArmDataProtectionBackupModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Core;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.DataProtectionBackup.Models\n{\n    /// <summary> Model factory for models. </summary>\n    public static partial class ArmDataProtectionBackupModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Models.BackupInstanceProtectionStatusDetails\"/>. </summary>\n        /// <param name=\"errorDetails\"> Specifies the protection status error of the resource. </param>\n        /// <param name=\"status\"> Specifies the protection status of the resource. </param>\n        /// <returns> A new <see cref=\"Models.BackupInstanceProtectionStatusDetails\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static BackupInstanceProtectionStatusDetails BackupInstanceProtectionStatusDetails(ResponseError errorDetails, BackupInstanceProtectionStatus? status)\n        {\n            return new BackupInstanceProtectionStatusDetails(\n                Models.DataProtectionBackupUserFacingError.ToUserFacingError(errorDetails),\n                status,\n                additionalBinaryDataProperties: null);\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.BackupRestoreContent\" />. </summary>\n        /// <param name=\"objectType\"></param>\n        /// <param name=\"restoreTargetInfo\">\n        /// Gets or sets the restore target information.\n        /// Please note <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.RestoreTargetInfoBase\" /> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.\n        /// The available derived classes include <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.ItemLevelRestoreTargetInfo\" />, <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.RestoreFilesTargetInfo\" /> and <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.RestoreTargetInfo\" />.\n        /// </param>\n        /// <param name=\"sourceDataStoreType\"> Gets or sets the type of the source data store. </param>\n        /// <param name=\"sourceResourceId\"> Fully qualified Azure Resource Manager ID of the datasource which is being recovered. </param>\n        /// <param name=\"identityDetails\">\n        /// Contains information of the Identity Details for the BI.\n        /// If it is null, default will be considered as System Assigned.\n        /// </param>\n        /// <returns> A new <see cref=\"T:Azure.ResourceManager.DataProtectionBackup.Models.BackupRestoreContent\" /> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static BackupRestoreContent BackupRestoreContent(string objectType, RestoreTargetInfoBase restoreTargetInfo, SourceDataStoreType sourceDataStoreType, ResourceIdentifier sourceResourceId, DataProtectionIdentityDetails identityDetails)\n            => BackupRestoreContent(objectType, restoreTargetInfo, sourceDataStoreType, sourceResourceId, null, identityDetails);\n    }\n}\n",
+      "contentHash": "8c6973ef1078e89194c8ffc36053e00805bd83f7a6b3604c4716570f13df5d46",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ArmDataProtectionBackupModelFactory.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "kind": "unknown",
+      "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.ResourceManager.DataProtectionBackup\n{\n    public partial class CrossTenantBackupInstanceCollection\n    {\n        // Keep the requested proxy path separate from the source-vault identity in each response.\n\n        /// <summary>\n        /// Gets a backup instance through this cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"backupInstanceName\"> The name of the backup instance. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"backupInstanceName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"backupInstanceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/>. </returns>\n        public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetAsync(string backupInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceCollection.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", backupInstanceName), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Gets a backup instance through this cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"backupInstanceName\"> The name of the backup instance. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"backupInstanceName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"backupInstanceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/>. </returns>\n        public virtual Response<CrossTenantBackupInstanceResource> Get(string backupInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceCollection.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", backupInstanceName), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Lists the backup instances of the mapped source vault.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstancesFromDppCrossTenantVault_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"CrossTenantBackupInstanceResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<CrossTenantBackupInstanceResource> GetAllAsync(CancellationToken cancellationToken = default)\n        {\n            var context = new RequestContext { CancellationToken = cancellationToken };\n            return new AsyncPageableWrapper<CrossTenantBackupInstanceData, CrossTenantBackupInstanceResource>(\n                PageableHelpers.CreateAsyncPageable(\n                    _ => _backupInstancesFromDppCrossTenantVaultRestClient.CreateGetAllRequest(\n                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    (_, nextLink) => _backupInstancesFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(\n                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    element => CrossTenantBackupInstanceData.DeserializeCrossTenantBackupInstanceData(element, ModelSerializationExtensions.WireOptions),\n                    _backupInstancesFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,\n                    \"CrossTenantBackupInstanceCollection.GetAll\", \"value\", \"nextLink\", context),\n                data => new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", data.Name), data));\n        }\n\n        /// <summary>\n        /// Lists the backup instances of the mapped source vault.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstancesFromDppCrossTenantVault_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"CrossTenantBackupInstanceResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<CrossTenantBackupInstanceResource> GetAll(CancellationToken cancellationToken = default)\n        {\n            var context = new RequestContext { CancellationToken = cancellationToken };\n            return new PageableWrapper<CrossTenantBackupInstanceData, CrossTenantBackupInstanceResource>(\n                PageableHelpers.CreatePageable(\n                    _ => _backupInstancesFromDppCrossTenantVaultRestClient.CreateGetAllRequest(\n                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    (_, nextLink) => _backupInstancesFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(\n                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    element => CrossTenantBackupInstanceData.DeserializeCrossTenantBackupInstanceData(element, ModelSerializationExtensions.WireOptions),\n                    _backupInstancesFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,\n                    \"CrossTenantBackupInstanceCollection.GetAll\", \"value\", \"nextLink\", context),\n                data => new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", data.Name), data));\n        }\n\n        /// <summary>\n        /// Tries to get details for this resource from the service.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"backupInstanceName\"> The name of the backup instance. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"backupInstanceName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"backupInstanceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"NullableResponse{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/> if it exists, or a response with no value if it does not. </returns>\n        public virtual async Task<NullableResponse<CrossTenantBackupInstanceResource>> GetIfExistsAsync(string backupInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);\n                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);\n                Response response = message.Response;\n                if (response.Status == 404)\n                {\n                    return new NoValueResponse<CrossTenantBackupInstanceResource>(response);\n                }\n                if (response.Status != 200)\n                {\n                    throw new RequestFailedException(response);\n                }\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                return data == null\n                    ? new NoValueResponse<CrossTenantBackupInstanceResource>(response)\n                    : Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", backupInstanceName), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Tries to get details for this resource from the service.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"backupInstanceName\"> The name of the backup instance. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"backupInstanceName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"backupInstanceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"NullableResponse{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/> if it exists, or a response with no value if it does not. </returns>\n        public virtual NullableResponse<CrossTenantBackupInstanceResource> GetIfExists(string backupInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(backupInstanceName, nameof(backupInstanceName));\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, backupInstanceName, context);\n                Pipeline.Send(message, context.CancellationToken);\n                Response response = message.Response;\n                if (response.Status == 404)\n                {\n                    return new NoValueResponse<CrossTenantBackupInstanceResource>(response);\n                }\n                if (response.Status != 200)\n                {\n                    throw new RequestFailedException(response);\n                }\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                return data == null\n                    ? new NoValueResponse<CrossTenantBackupInstanceResource>(response)\n                    : Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id.AppendChildResource(\"backupInstances\", backupInstanceName), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "14a03ed8afb1ad034d72525bd7046b7fc2dd9a89df04bc813eb8fe82ab2c085e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceCollection.cs",
+      "startLine": 1,
+      "endLine": 286,
+      "kind": "unknown",
+      "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.ResourceManager.DataProtectionBackup\n{\n    public partial class CrossTenantBackupInstanceResource\n    {\n        // The response identifies the source resource, not the cross-tenant proxy used for requests.\n        internal CrossTenantBackupInstanceResource(ArmClient client, ResourceIdentifier proxyId, CrossTenantBackupInstanceData data)\n            : this(client, proxyId)\n        {\n            HasData = true;\n            _data = data;\n        }\n\n        /// <summary>\n        /// Gets the backup instance through its cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"CrossTenantBackupInstanceResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/>. </returns>\n        public virtual async Task<Response<CrossTenantBackupInstanceResource>> GetAsync(CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceResource.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id, data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Gets the backup instance through its cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupInstances/{backupInstanceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupInstanceFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"CrossTenantBackupInstanceResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupInstanceResource\"/>. </returns>\n        public virtual Response<CrossTenantBackupInstanceResource> Get(CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _backupInstanceFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupInstanceResource.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _backupInstanceFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Parent.Name, Id.Parent.Name, Id.Name, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                CrossTenantBackupInstanceData data = CrossTenantBackupInstanceData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupInstanceResource(Client, Id, data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "0b767626a2d7348748c0e634296a01686f4f8c5958b9cf38b5172467abcbd275",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceResource.cs",
+      "startLine": 1,
+      "endLine": 116,
+      "kind": "unknown",
+      "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupJobCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.ResourceManager.DataProtectionBackup\n{\n    public partial class CrossTenantBackupJobCollection\n    {\n        // Keep the requested proxy path separate from the source-vault identity in each response.\n\n        /// <summary>\n        /// Gets a backup job through this cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs/{jobId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> JobFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The name of the backup job. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupJobResource\"/>. </returns>\n        public virtual async Task<Response<CrossTenantBackupJobResource>> GetAsync(string jobId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));\n            using DiagnosticScope scope = _jobFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupJobCollection.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _jobFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, jobId, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                DataProtectionBackupJobData data = DataProtectionBackupJobData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", jobId), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Gets a backup job through this cross-tenant vault mapping.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs/{jobId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> JobFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The name of the backup job. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"Response{T}\"/> containing the <see cref=\"CrossTenantBackupJobResource\"/>. </returns>\n        public virtual Response<CrossTenantBackupJobResource> Get(string jobId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));\n            using DiagnosticScope scope = _jobFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupJobCollection.Get\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _jobFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, jobId, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                DataProtectionBackupJobData data = DataProtectionBackupJobData.FromResponse(response);\n                if (data == null)\n                {\n                    throw new RequestFailedException(response);\n                }\n                return Response.FromValue(new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", jobId), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Lists the backup jobs of the mapped source vault.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupJobsFromDppCrossTenantVault_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"CrossTenantBackupJobResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<CrossTenantBackupJobResource> GetAllAsync(CancellationToken cancellationToken = default)\n        {\n            var context = new RequestContext { CancellationToken = cancellationToken };\n            return new AsyncPageableWrapper<DataProtectionBackupJobData, CrossTenantBackupJobResource>(\n                PageableHelpers.CreateAsyncPageable(\n                    _ => _backupJobsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(\n                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    (_, nextLink) => _backupJobsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(\n                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),\n                    _backupJobsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,\n                    \"CrossTenantBackupJobCollection.GetAll\", \"value\", \"nextLink\", context),\n                data => new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", data.Name), data));\n        }\n\n        /// <summary>\n        /// Lists the backup jobs of the mapped source vault.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> BackupJobsFromDppCrossTenantVault_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"CrossTenantBackupJobResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<CrossTenantBackupJobResource> GetAll(CancellationToken cancellationToken = default)\n        {\n            var context = new RequestContext { CancellationToken = cancellationToken };\n            return new PageableWrapper<DataProtectionBackupJobData, CrossTenantBackupJobResource>(\n                PageableHelpers.CreatePageable(\n                    _ => _backupJobsFromDppCrossTenantVaultRestClient.CreateGetAllRequest(\n                        Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    (_, nextLink) => _backupJobsFromDppCrossTenantVaultRestClient.CreateNextGetAllRequest(\n                        new Uri(nextLink, UriKind.RelativeOrAbsolute), Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, context),\n                    element => DataProtectionBackupJobData.DeserializeDataProtectionBackupJobData(element, ModelSerializationExtensions.WireOptions),\n                    _backupJobsFromDppCrossTenantVaultRestClient.ClientDiagnostics, Pipeline,\n                    \"CrossTenantBackupJobCollection.GetAll\", \"value\", \"nextLink\", context),\n                data => new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", data.Name), data));\n        }\n\n        /// <summary>\n        /// Tries to get details for this resource from the service.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs/{jobId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> JobFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The name of the backup job. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"NullableResponse{T}\"/> containing the <see cref=\"CrossTenantBackupJobResource\"/> if it exists, or a response with no value if it does not. </returns>\n        public virtual async Task<NullableResponse<CrossTenantBackupJobResource>> GetIfExistsAsync(string jobId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));\n            using DiagnosticScope scope = _jobFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupJobCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _jobFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, jobId, context);\n                await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);\n                Response response = message.Response;\n                if (response.Status == 404)\n                {\n                    return new NoValueResponse<CrossTenantBackupJobResource>(response);\n                }\n                if (response.Status != 200)\n                {\n                    throw new RequestFailedException(response);\n                }\n                DataProtectionBackupJobData data = DataProtectionBackupJobData.FromResponse(response);\n                return data == null\n                    ? new NoValueResponse<CrossTenantBackupJobResource>(response)\n                    : Response.FromValue(new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", jobId), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Tries to get details for this resource from the service.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataProtection/backupVaults/{vaultName}/crossTenantVaultMappings/{mappingName}/backupJobs/{jobId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> JobFromDppCrossTenantVault_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-08-31-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The name of the backup job. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A <see cref=\"NullableResponse{T}\"/> containing the <see cref=\"CrossTenantBackupJobResource\"/> if it exists, or a response with no value if it does not. </returns>\n        public virtual NullableResponse<CrossTenantBackupJobResource> GetIfExists(string jobId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(jobId, nameof(jobId));\n            using DiagnosticScope scope = _jobFromDppCrossTenantVaultClientDiagnostics.CreateScope(\"CrossTenantBackupJobCollection.GetIfExists\");\n            scope.Start();\n            try\n            {\n                var context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = _jobFromDppCrossTenantVaultRestClient.CreateGetRequest(\n                    Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Parent.Name, Id.Name, jobId, context);\n                Pipeline.Send(message, context.CancellationToken);\n                Response response = message.Response;\n                if (response.Status == 404)\n                {\n                    return new NoValueResponse<CrossTenantBackupJobResource>(response);\n                }\n                if (response.Status != 200)\n                {\n                    throw new RequestFailedException(response);\n                }\n                DataProtectionBackupJobData data = DataProtectionBackupJobData.FromResponse(response);\n                return data == null\n                    ? new NoValueResponse<CrossTenantBackupJobResource>(response)\n                    : Response.FromValue(new CrossTenantBackupJobResource(Client, Id.AppendChildResource(\"backupJobs\", jobId), data), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "108c8b08b5d89aae6c6cd432658ac7b99fd421affc1fb138b3be710e107744c4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupJobCollection.cs",
+      "startLine": 1,
+      "endLine": 286,
+      "kind": "unknown",
+      "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/README.md",
+      "text": "# Microsoft Azure Data Protection Backup management client library for .NET\n\nMicrosoft Azure Storage provides data protection, helps you to prepare for scenarios where you need to recover data that has been deleted or overwritten.\n\nThis library supports managing Microsoft Azure Data Protection resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Data Protection Backup management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.DataProtectionBackup\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "a8f8bf28b11a4fd826ea1079d75add21dd0a565de8b7e57125fadf0d5d964309",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/README.md"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Azure.ResourceManager.DataProtectionBackup.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.11.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.10.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.DataProtectionBackup</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.DataProtectionBackup.</Description>\n    <PackageTags>azure;management;arm;resource manager;dataprotectionbackup</PackageTags>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "81c7cb01481bb7a7f0baaf0f1bf6304f7972721e19ca1a3387c5a61c6cc35778",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Azure.ResourceManager.DataProtectionBackup.csproj"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/tsp-location.yaml",
+      "text": "directory: specification/dataprotection/resource-manager/Microsoft.DataProtection/DataProtection\ncommit: 02ca2edef6ba05b62d2c8c07dbf1ead9d2f1ae76\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "7039abc68770985437f8ee5242e57323a99cb9e4f59d4483e6e58d0e760e9516",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "35e122a746a6c43285880012daaab978f1b5686f34273a83f0d62cc01f483826",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "9947fca4738810c36183d37c29d760933164220e3e343367888d4ade71d9977c",
+        "category": "Model overrides",
+        "subtype": "Earlier model-factory error parameter",
+        "explanation": "Retains the hidden factory overload accepting ResponseError, converts that argument to DataProtectionBackupUserFacingError, and constructs the current protection-status model with null additional binary properties.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The implemented factory is in src/Customized outside Generated; the file identifies compatibility retention, and the hidden overload bridges the older parameter type rather than simply declaring a generated factory.",
+        "symbols": [
+          "ArmDataProtectionBackupModelFactory.BackupInstanceProtectionStatusDetails"
+        ],
+        "evidence": [
+          {
+            "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+            "startLine": 10,
+            "endLine": 27
+          }
+        ]
+      },
+      {
+        "key": "aa8414aff341ddedc76a35d8c2d167532c4bb228b39447e188ef58a0ca6bf8ba",
+        "category": "Model overrides",
+        "subtype": "Earlier model-factory arity",
+        "explanation": "Keeps the hidden five-argument BackupRestoreContent factory signature and forwards it to the six-argument overload with an inserted null before identityDetails.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This executable forwarding overload lives in src/Customized, with EditorBrowsable(Never), in the file explicitly retaining compatibility APIs.",
+        "symbols": [
+          "ArmDataProtectionBackupModelFactory.BackupRestoreContent"
+        ],
+        "evidence": [
+          {
+            "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+            "startLine": 43,
+            "endLine": 45
+          },
+          {
+            "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+            "startLine": 10,
+            "endLine": 14
+          }
+        ]
+      },
+      {
+        "key": "2b7e447430fb929ada22e07b85ec3cf96c7a19fb0731c401dc721a1bdc6af2c6",
+        "category": "Serialization",
+        "subtype": "Response resource identity independent of body",
+        "explanation": "Get and GetAsync send requests using the mapping's scope, deserialize instance data, reject null data, and construct the returned resource with the requested proxy child ID rather than deriving its request identity from the response data.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both method bodies are in src/Customized outside Generated. Explicit request-scope versus response-data identity mapping is a generalizable resource projection.",
+        "symbols": [
+          "CrossTenantBackupInstanceCollection.Get",
+          "CrossTenantBackupInstanceCollection.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 38,
+            "endLine": 54
+          },
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 85,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "6b4fb511e1d637d15680c7ad496c0115af3fcc71c9f685a7dbf356e1afbaeb65",
+        "category": "Pagination",
+        "subtype": "Paged resources retain the mapping scope",
+        "explanation": "GetAll and GetAllAsync provide first/next request factories using the mapping scope, consume value and nextLink, deserialize each instance, and project each item to a resource whose proxy ID appends the item's name to the collection ID.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The pageable composition and item-to-resource mapping are implemented outside Generated in src/Customized; a configurable page-item resource projection could produce this shape.",
+        "symbols": [
+          "CrossTenantBackupInstanceCollection.GetAll",
+          "CrossTenantBackupInstanceCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 128,
+            "endLine": 141
+          },
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 162,
+            "endLine": 175
+          }
+        ]
+      },
+      {
+        "key": "5b94b1b62a7484091e987460943bd7eea79d1f4b59eae66453d1b968e1c366af",
+        "category": "Convenience methods",
+        "subtype": "Nullable lookup with explicit status handling",
+        "explanation": "GetIfExists and GetIfExistsAsync send the scoped request directly, return NoValueResponse for HTTP 404 or null deserialized data, throw for other non-200 statuses, and otherwise return a resource with the requested proxy child ID.",
+        "pattern": "http-status-to-exists-boolean",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The lookup bodies live in src/Customized rather than Generated and implement status-to-nullable-result semantics, a reusable get-if-exists API shape.",
+        "symbols": [
+          "CrossTenantBackupInstanceCollection.GetIfExists",
+          "CrossTenantBackupInstanceCollection.GetIfExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 200,
+            "endLine": 223
+          },
+          {
+            "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+            "startLine": 254,
+            "endLine": 277
+          }
+        ]
+      },
+      {
+        "key": "d3e52631aa33f8a046c9367d0b5392031e8eeecd2fb776297a6e20e9ded6021b",
+        "category": "Serialization",
+        "subtype": "Separate request identity and loaded resource data",
+        "explanation": "An internal constructor binds the resource to an explicit proxyId while storing the supplied data and setting HasData. Get and GetAsync extract the mapping path from that ID and materialize refreshed data into a resource retaining the same ID, rejecting null data.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The constructor and refresh operations are implemented in src/Customized outside Generated; explicit identity/data separation can be represented as resource materialization metadata.",
+        "symbols": [
+          "CrossTenantBackupInstanceResource.CrossTenantBackupInstanceResource",
+          "CrossTenantBackupInstanceResource.Get",
+          "CrossTenantBackupInstanceResource.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+            "startLine": 45,
+            "endLine": 60
+          },
+          {
+            "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+            "startLine": 98,
+            "endLine": 107
+          }
+        ]
+      },
+      {
+        "key": "aabc880de6c236f6963b5e6b3eed369da9d81bd3dd97191517b2bddf91ac2d61",
+        "category": "Serialization",
+        "subtype": "Response resource identity independent of body",
+        "explanation": "Get and GetAsync use the cross-tenant mapping scope for the request, deserialize DataProtectionBackupJobData, reject null data, and return a job resource identified by the requested backupJobs child path.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The implemented retrieval methods live outside Generated in src/Customized. Mapping a response model onto an explicitly scoped resource is a generalizable projection.",
+        "symbols": [
+          "CrossTenantBackupJobCollection.Get",
+          "CrossTenantBackupJobCollection.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 38,
+            "endLine": 54
+          },
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 85,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "e6a7b9cdf67b3e8d7c221215885c6e0872ee683c3d4f051208cc3a4553370fa3",
+        "category": "Pagination",
+        "subtype": "Paged resources retain the mapping scope",
+        "explanation": "GetAll and GetAllAsync supply scoped first/next-link request factories and a wire deserializer, then wrap each job data item as a resource using the collection's backupJobs child path and the item's name.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The pageable and item-projection bodies are in src/Customized outside Generated; this page-item-to-resource mapping is plausibly generatable.",
+        "symbols": [
+          "CrossTenantBackupJobCollection.GetAll",
+          "CrossTenantBackupJobCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 128,
+            "endLine": 141
+          },
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 162,
+            "endLine": 175
+          }
+        ]
+      },
+      {
+        "key": "e21464eec02f8842dc0721969b5026d55165169fba177ec4f26e45cfade7d400",
+        "category": "Convenience methods",
+        "subtype": "Nullable lookup with explicit status handling",
+        "explanation": "GetIfExists and GetIfExistsAsync return a no-value response for HTTP 404 or null job data, throw for other non-200 responses, and otherwise produce the job resource using the requested proxy child ID.",
+        "pattern": "http-status-to-exists-boolean",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The status handling and nullable projection are executable code in src/Customized rather than Generated. A generator could offer this general get-if-exists shape.",
+        "symbols": [
+          "CrossTenantBackupJobCollection.GetIfExists",
+          "CrossTenantBackupJobCollection.GetIfExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 200,
+            "endLine": 223
+          },
+          {
+            "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+            "startLine": 254,
+            "endLine": 277
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "9947fca4738810c36183d37c29d760933164220e3e343367888d4ade71d9977c",
+        "status": "revised",
+        "reason": "The outside-Generated overload and conversion are visible, but an in-file compatibility comment alone does not independently establish the historical release signature. Retain the compatibility shape without asserting unprovided release history.",
+        "finding": {
+          "key": "9947fca4738810c36183d37c29d760933164220e3e343367888d4ade71d9977c",
+          "category": "Model overrides",
+          "subtype": "Hidden model-factory error-type overload",
+          "explanation": "A hidden BackupInstanceProtectionStatusDetails factory overload accepts ResponseError, converts it to DataProtectionBackupUserFacingError, and constructs the model with null additional binary properties.",
+          "rootCauseHypothesis": "The file labels this overload as backward compatibility; whether and when this exact signature shipped in an earlier release is not established by the supplied source.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The executable overload is in src/Customized, outside the .NET Generated directory; the compatibility comment describes intent but is not independent release-history evidence.",
+          "symbols": [
+            "ArmDataProtectionBackupModelFactory.BackupInstanceProtectionStatusDetails"
+          ],
+          "evidence": [
+            {
+              "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+              "startLine": 10,
+              "endLine": 27
+            }
+          ]
+        }
+      },
+      {
+        "key": "aa8414aff341ddedc76a35d8c2d167532c4bb228b39447e188ef58a0ca6bf8ba",
+        "status": "revised",
+        "reason": "The five-argument forwarding overload is present outside Generated, but its previous-release status is suggested only by the file comment, not by an earlier release or API listing in the request.",
+        "finding": {
+          "key": "aa8414aff341ddedc76a35d8c2d167532c4bb228b39447e188ef58a0ca6bf8ba",
+          "category": "Model overrides",
+          "subtype": "Hidden model-factory arity overload",
+          "explanation": "A hidden five-argument BackupRestoreContent factory overload forwards to a six-argument overload, supplying null as the fifth argument.",
+          "rootCauseHypothesis": "The file's compatibility comment suggests retention of an earlier public signature, but earlier release source is not supplied.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The forwarding overload is executable code in src/Customized outside Generated; the file-level compatibility comment supplies stated intent, not independent historical proof.",
+          "symbols": [
+            "ArmDataProtectionBackupModelFactory.BackupRestoreContent"
+          ],
+          "evidence": [
+            {
+              "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+              "startLine": 43,
+              "endLine": 45
+            },
+            {
+              "id": "96b074fe80da6dbec9750f71867d86877b4230e08a7852a503dbc9bc9b018be9",
+              "startLine": 10,
+              "endLine": 14
+            }
+          ]
+        }
+      },
+      {
+        "key": "2b7e447430fb929ada22e07b85ec3cf96c7a19fb0731c401dc721a1bdc6af2c6",
+        "status": "revised",
+        "reason": "The methods supply a request-derived child ID when constructing the resource; calling FromResponse does not itself establish custom serialization or the callee's provenance. The collection's response-to-resource projection is evidenced, while the actual behavior of the resource constructor is separately supplied in the resource file.",
+        "finding": {
+          "key": "2b7e447430fb929ada22e07b85ec3cf96c7a19fb0731c401dc721a1bdc6af2c6",
+          "category": "Other",
+          "subtype": "Proxy-scoped resource materialization",
+          "explanation": "Get and GetAsync request by the mapping's scope, deserialize the response using FromResponse, reject missing data, and pass an ID built from the requested backup instance name to the returned resource's constructor.",
+          "pattern": "response-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The explicit resource construction and request-derived child ID occur in src/Customized outside Generated; FromResponse itself is not claimed as a handwritten serializer.",
+          "symbols": [
+            "CrossTenantBackupInstanceCollection.Get",
+            "CrossTenantBackupInstanceCollection.GetAsync"
+          ],
+          "evidence": [
+            {
+              "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+              "startLine": 38,
+              "endLine": 54
+            },
+            {
+              "id": "ef9143d29a91aaf63330f29593653828afe5afb035393b66e3bc9fcb20e812a0",
+              "startLine": 85,
+              "endLine": 101
+            }
+          ]
+        }
+      },
+      {
+        "key": "6b4fb511e1d637d15680c7ad496c0115af3fcc71c9f685a7dbf356e1afbaeb65",
+        "status": "accepted",
+        "reason": "Both handwritten pageable compositions use the mapping-scoped first/next request factories and project each item to a resource with an ID based on its name. The catalog's paged-item-model-projection matches; the implementation of PageableHelpers is not supplied, so no separate custom next-link loop is inferred."
+      },
+      {
+        "key": "5b94b1b62a7484091e987460943bd7eea79d1f4b59eae66453d1b968e1c366af",
+        "status": "accepted",
+        "reason": "The outside-Generated sync/async methods explicitly map 404 and null data to NoValueResponse, reject other non-200 statuses, and return a resource otherwise. The existing http-status-to-exists-boolean catalog entry explicitly covers get-if-exists methods despite this API returning a nullable response rather than bool."
+      },
+      {
+        "key": "d3e52631aa33f8a046c9367d0b5392031e8eeecd2fb776297a6e20e9ded6021b",
+        "status": "revised",
+        "reason": "The constructor explicitly binds a proxy ID and stores response data; Get/GetAsync use the resource's Id in requests and re-create it with that Id. This is resource identity/materialization, not custom wire serialization; the source-vault distinction is suggested by comments, not demonstrated by a contrasting response body.",
+        "finding": {
+          "key": "d3e52631aa33f8a046c9367d0b5392031e8eeecd2fb776297a6e20e9ded6021b",
+          "category": "Other",
+          "subtype": "Resource identity retained across refresh",
+          "explanation": "The resource constructor binds a supplied proxy ID and stores data; Get and GetAsync construct requests from Id and return new resource instances supplied with the same Id and refreshed data.",
+          "pattern": "response-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The constructor and retrieval methods are executable src/Customized code outside Generated; the request-ID/data separation is explicit without relying on the comment about source-vault identity.",
+          "symbols": [
+            "CrossTenantBackupInstanceResource.CrossTenantBackupInstanceResource",
+            "CrossTenantBackupInstanceResource.Get",
+            "CrossTenantBackupInstanceResource.GetAsync"
+          ],
+          "evidence": [
+            {
+              "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+              "startLine": 15,
+              "endLine": 20
+            },
+            {
+              "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+              "startLine": 45,
+              "endLine": 60
+            },
+            {
+              "id": "f7b79361960193380be46835f23f6b2c05f510c311f963516cc0cc425a76a078",
+              "startLine": 92,
+              "endLine": 107
+            }
+          ]
+        }
+      },
+      {
+        "key": "aabc880de6c236f6963b5e6b3eed369da9d81bd3dd97191517b2bddf91ac2d61",
+        "status": "revised",
+        "reason": "The collection explicitly passes a request-derived backupJobs ID when constructing the job resource, but calling FromResponse does not itself establish custom serialization or the callee's provenance. The job resource constructor is not among the four captured files, so its eventual handling of that ID cannot be independently checked.",
+        "finding": {
+          "key": "aabc880de6c236f6963b5e6b3eed369da9d81bd3dd97191517b2bddf91ac2d61",
+          "category": "Other",
+          "subtype": "Proxy-scoped job resource materialization",
+          "explanation": "Get and GetAsync request within the mapping's scope, deserialize job data using FromResponse, reject missing data, and pass an ID built from the requested job ID to the resource constructor.",
+          "pattern": "response-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The explicit request-derived child ID and resource construction occur in src/Customized outside Generated; no custom JSON reader is asserted.",
+          "symbols": [
+            "CrossTenantBackupJobCollection.Get",
+            "CrossTenantBackupJobCollection.GetAsync"
+          ],
+          "evidence": [
+            {
+              "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+              "startLine": 38,
+              "endLine": 54
+            },
+            {
+              "id": "81219117903d1205b108edac938f007c3cc20a11d07bd13568710da08e822fb9",
+              "startLine": 85,
+              "endLine": 101
+            }
+          ]
+        }
+      },
+      {
+        "key": "e6a7b9cdf67b3e8d7c221215885c6e0872ee683c3d4f051208cc3a4553370fa3",
+        "status": "accepted",
+        "reason": "Both outside-Generated paging methods supply first/next request factories and project each job data item to a scoped resource using its name. The existing paged-item-model-projection catalog shape fits; the helper's implementation is not supplied, so this is not evidence of a separate customized page loop."
+      },
+      {
+        "key": "e21464eec02f8842dc0721969b5026d55165169fba177ec4f26e45cfade7d400",
+        "status": "accepted",
+        "reason": "The outside-Generated methods explicitly map 404 or null job data to NoValueResponse and other non-200 statuses to exceptions; the existing get-if-exists pattern covers nullable lookup methods without implying a literal boolean return."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 4 captured files out of 628 eligible files and 646 discovered files. The explicitly budget-skipped sources were not supplied for assessment; no package-wide absence claims are possible.",
+      "All four evidence records have kind unknown. Handwritten attribution here relies on the supplied .NET folder rule and their src/Customized paths, not on unknown provenance establishing authorship.",
+      "No generated counterpart or implementation of the delegated error conversion and paging helpers is supplied. Findings describe only visible bodies and calls, not the unseen helpers' internal behavior.",
+      "The generation context identifies TypeSpec input, but does not establish which current generator capabilities could remove these implementations. Generator-addressable yes judgments are plausible generalizations, not measured capability claims.",
+      "Only four of 628 eligible files are captured; 646 were discovered, and many customized files were skipped for review budget. No inference about unprovided source or package-wide absence is possible.",
+      "The captured evidence labels provenance as unknown, but all four C# paths are under src/Customized outside Generated, which the supplied .NET guideline identifies as handwritten. The supplied generation context identifies a TypeSpec-backed package but does not show generated counterparts or establish which feature the generator supports.",
+      "The model-factory file comments on backward compatibility and contains hidden overloads, but no earlier release's source/API signature is supplied to verify when those signatures existed; Backcompat is a pattern's display name, not a category.",
+      "The supplied job collection passes request-derived IDs into a CrossTenantBackupJobResource constructor whose implementation is in a skipped file; the response body's source-vault identity is described in comments but not independently contrasted with an actual payload.",
+      "No distinct unaccounted behavior is established within the four supplied source excerpts: factory overloads, collection retrieval/page projection/nullable lookup, and instance resource identity/refresh are represented; standard diagnostic scopes, request contexts, and calls to FromResponse of unestablished provenance do not independently establish additional customizations."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ArmDataProtectionBackupModelFactory.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8c6973ef1078e89194c8ffc36053e00805bd83f7a6b3604c4716570f13df5d46"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceCollection.cs",
+      "startLine": 1,
+      "endLine": 286,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "14a03ed8afb1ad034d72525bd7046b7fc2dd9a89df04bc813eb8fe82ab2c085e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupInstanceResource.cs",
+      "startLine": 1,
+      "endLine": 116,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0b767626a2d7348748c0e634296a01686f4f8c5958b9cf38b5172467abcbd275"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupJobCollection.cs",
+      "startLine": 1,
+      "endLine": 286,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "108c8b08b5d89aae6c6cd432658ac7b99fd421affc1fb138b3be710e107744c4"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupJobResource.cs",
+      "startLine": 1,
+      "endLine": 116,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9142883a0f45e8acae9756ab139d29f6e9551d389a9a403d2990b99cc474cce5"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupRecoveryPointCollection.cs",
+      "startLine": 1,
+      "endLine": 288,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8754dfb4a1f59775a7400438918ebf1163b7ceaaa154c84559453934dd33275"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/CrossTenantBackupRecoveryPointResource.cs",
+      "startLine": 1,
+      "endLine": 116,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a57ad65c6d0066b3444777c3c917a1b159645d7b7ce23e0567e3f26127ab5275"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupInstanceCollection.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "26a9e4aef76ca220854ef45ecb2856a7f3164f41844d45745a8c07e819a3b176"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupInstanceResource.cs",
+      "startLine": 1,
+      "endLine": 297,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "df52d48465b36f6e7a4c90e40d6ad6cd07d02596bc32839caf275ff083497e7c"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupVaultCollection.cs",
+      "startLine": 1,
+      "endLine": 93,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6fd39ba3420e928c3eb8525e5ba42a94e4bc8aec3d669becfd956238309d3339"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/DataProtectionBackupVaultResource.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fc17f9857592d2c751f7f4439ac28f068275e7a449f6e37abc7a2dc9d455f836"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Extensions/DataProtectionBackupExtensions.cs",
+      "startLine": 1,
+      "endLine": 138,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "487c0aed1e6f8aeaab4c05a9c57b0bb1c75d38e868a8ef1762c9732f7fbb5630"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Extensions/MockableDataProtectionBackupResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 274,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b6b2c8447554cf92b6eb8d9e31b3e1f1bc8dca1f3e6113482b22c865a9305a04"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/AdhocBackupRules.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61ec48e41f16ee753ff6da337d6b04e6e13bd991b8954b8a90294c8133b020b3"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/AdhocBasedBackupTriggerContext.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ea80d0acf956d27e74a46702c32e2da3085c1e03fb059f5b8579feb078ae568f"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupDataSourceSettings.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7c48fbf7fbc1e1bdf41dcc84d30820d94844241b3c905b385b196efe1feeddc9"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupFeatureValidationContentBase.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4f9eb3a2741b5e04f98fb38364ddc427d29fbdccfbb808ac1024d78971fecb82"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupFeatureValidationResultBase.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ea86aa698adc40056b09211dc3058f3eeaa362b7e2e1119141b57f26123fe8b9"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstanceDeletionInfo.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c8ab348bf71b49d9e7de7b22250aeca0ce165e81893418927fec71df802a80a6"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstancePolicyInfo.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e62f95778fe78d9f169e452fa98e8b848e23e1be82621e2f42fee2ba498fc923"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupInstanceProtectionStatusDetails.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c61c832096c6660ae63ec5b5d4c9a696b97a9825c9798d00e1ea39814cc9f4b7"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupJobExtendedInfo.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "821447c88cf052e622bd45cdabcc1b9184bd8eeda18a92fe07d696950186c65b"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupJobSubTask.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9592cbcfd20542c5a09de4975185ef2078d3dd6a971ece786ac2e9c8616ea690"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupRestoreContent.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "20b9ca551fca9924cb42e1e3a83c2f6d080b25f27ab61115e7427cdba9f81670"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BackupVaultSecuritySettings.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f40144385e3ba4da4c1e7365b8edf54e6ef27216670b8bc442a5c296cceefd9e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/BaseResourceProperties.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b0ac70fe5f2948c96b59633fd6bcf97c2758ab366e8a4c57589098d21ea24175"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupAuthCredentials.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "138a5dc94c5197ea9f243ca38c6b8d40a338e3fbd89a9aca94b0708cf7710bf4"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupCopySetting.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1f100bb850003cd7c99339370b3ff60f116dc55f64667b156f5f0df706e5010a"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupCriteria.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "21963c39ca3e3612820661e5983f4a23bfc75692de948cfc63567309a6135604"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupDeleteSetting.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1be08e4304e806492fd3fd0ef334cfc69804c228931e11469614f59387063fd2"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupInstanceProperties.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fc4396070ed8560f970f2e93154373c181828c4efda07ae4931ad6d85710801a"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupJobProperties.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b3e4aa1dc772ffa987eaf9da55464d65a3d74ff05161a2717aa418062213e9fc"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupPatch.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d5ba728a73c55f5a2c2116d9c80b2eec3344c775271bf56a607e653ae640ac32"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupPolicyPropertiesBase.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c670278fd9fffb415b872fbb305e4ca85a0d9260953be12ed7c20a408ff2e726"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupRecoveryPointProperties.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "749d8f2c27940b5709d341f1218908a7797cc82f8be289ff3992513355348c5e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupSettingsBase.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c53ce6c5c53822ea90a526b1e537e96cf2725c61bd2cbbe79e56a68f2ef97859"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupTriggerContext.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a9ccb37f69585d963b2454e6e7de25289eaeab80d05da9e9e7ce8d37b1ecce7b"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupUserFacingError.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f576d3a6e06894d861c0ce815618440a429c5c8ea79712972f9e780c45aac3f2"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupVaultPatchProperties.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "74963575380fd51b11564f21c7e65fa31cc4b6f4bc25647a22eb6862e0ea63b2"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBackupVaultProperties.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2bda244cda6d0ad23634e85316d78be2dc24f1c8fc76d3ae034a9218fcdcfa8e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionBasePolicyRule.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "17241bf1e8defc30521d66983ba924dc61fdac0e350119f9fb6642eb3b59154a"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionIdentityDetails.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8ebc52fa2e199a04932c7546d839c166057073850d05f2cc46a35ed11c0fb78d"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionOperationExtendedInfo.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa0d918e03bc165e2a1da409d45d2aba77db09d800980347d65fc873d7fdeb8d"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataProtectionOperationJobExtendedInfo.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c02a6cf90b030baadb441c373a42e9fbd665e61514a83e0454d66fb95ea14bf3"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataSourceInfo.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd6f1c7b5491a11e21296699daa0709f8783ae18881f7e3957a332024d250364"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataSourceSetInfo.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cb5567f5e8ceec986b6d4ebe2248ad554f91ddf0cfeb618c6260915c21bd90f4"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/DataStoreSettings.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0944f9d3b9209417069e223810b13f05d652ade323c079d5b1f8382b6f60954d"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/ItemLevelRestoreCriteria.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "59c85281d83e828ee14a15d6d5e5c804e9576b4c3e309bbc0614fbc105826b2e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/RestoreJobRecoveryPointDetails.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b533eb3d5b24767fc4e58d99249ef0a1d3beaaa50a2f91d0664712d51fad619f"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/RestoreTargetInfoBase.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c555b18e7a0724f8c54101b171686aff1fe8c6fb08c22705a27d8e0508041907"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/StorageSettingStoreType.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8ed6503aed1d709332f329daf276c1872d3c90485f76ab961663157a458bccd"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAuthCredentials.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9b7e64337f7260ed212fce32c69c2d7defa9819b964ab0b91d09ea1cedb7719f"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAzureBackupRecoveryPoint.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3891e71aa71fb89bf1d8c14b7b663ae78d88658b3c4891229e9fd047828681f7"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownAzureBackupRestoreRequest.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "320f91e6db5982a94e678112674daed2fbe398081ed244c711c937a7373f0019"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupCriteria.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a6a00f67419191a12c6d0ee1b7e82024c8b4ddb92fc0e1df37807babe1c22193"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupDatasourceParameters.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0855da30c74cffe081aff4d1e9764329467701487de0e5f9dad236acce484ebd"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBackupParameters.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1a71d66764e9b8c70cb366ba4adf19ddb9f23248657aba87f4d3a07b8eea1233"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBaseBackupPolicy.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "444a6cdb76a582fd79657acd129691a6c04eb961613c197180f03556baa0ff8f"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownBasePolicyRule.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "32f12451598346fdab541a5be30eedab16efd5b31fc19e6de16b5d12b138f250"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownCopyOption.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a499c503528acecd0c6d6683b296827af54c09a2b6dbd424914510143cb00870"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownDataStoreParameters.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7c03e200739e7e87532721b941e0c518ca563e28e6db435ade2d68b5e4b267a9"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownDeleteOption.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ee9333c3acb723ca6a8f76d32fb24507628d15f6838be79729992a662b2d14ff"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownFeatureValidationRequestBase.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8cd0307d054bae2cf6ecf0f4be1c3fa510b001a43e26b9c78e7f90b4199d845e"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownFeatureValidationResponseBase.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "65135eea6df3480b99ba2d30dcadfcf7307b550377e935e3f38b6c0a6da4ab06"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownOperationExtendedInfo.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7d680e5d01291abd8be19d198e2b1814324aa015276f2bde85f53ccb2183f5b2"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UnknownTriggerContext.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "75266656eefccae52ab60bcd9db62ebe73a542becb234ebd3e48eb14eefb2a4f"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/Models/UserFacingWarningDetail.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ca8aedfd02bc7c47dde2d9acc1e67e0d50ee53bb44e9330c8e07b76333a9f5da"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardData.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1e03f472f3d1456f9dcaef55eea0892af82507353a1477c4505ec7ddcb5ae027"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardProxyBaseResource.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cdd52b1b7f35acc28768d3a5ac632a021f3a20d7762101af2a461e775be0e6d5"
+    },
+    {
+      "path": "sdk/dataprotection/Azure.ResourceManager.DataProtectionBackup/src/Customized/ResourceGuardResource.cs",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8ae93bc2c30ea6438780343d8947fcb8407f693bcdfdcf2dc715bb2e67f04d2b"
+    }
+  ]
+}
