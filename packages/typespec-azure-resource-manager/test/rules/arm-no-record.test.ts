@@ -209,3 +209,108 @@ it("emits a diagnostic if a deeply aliased model use Record type", async () => {
         "Models should not equate to type Record. ARM requires Resource provider teams to define types explicitly.",
     });
 });
+
+it("emits diagnostic when a model spreads Record", async () => {
+  await tester
+    .expect(
+      `
+    ${nsDef}
+    ${resource}
+    model WidgetProperties {
+      ...Record<string>;
+      name?: string;
+    }
+    `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/arm-no-record",
+        message:
+          "Models should not spread type Record. ARM requires Resource provider teams to define types explicitly.",
+      },
+    ]);
+});
+
+it("emits diagnostic for inline nullable Record union property", async () => {
+  await tester
+    .expect(
+      `
+    ${nsDef}
+    ${resource}
+    model WidgetProperties {
+      attrs?: Record<string> | null;
+    }
+    `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/arm-no-record",
+        message:
+          "Model properties or operation parameters should not be of type Record. ARM requires Resource provider teams to define types explicitly.",
+      },
+    ]);
+});
+
+it("emits diagnostic for array of Record property", async () => {
+  await tester
+    .expect(
+      `
+    ${nsDef}
+    ${resource}
+    model WidgetProperties {
+      attrs?: Record<string>[];
+    }
+    `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/arm-no-record",
+        message:
+          "Model properties or operation parameters should not be of type Record. ARM requires Resource provider teams to define types explicitly.",
+      },
+    ]);
+});
+
+it("emits one diagnostic for a named union containing Record without duplicating on property use", async () => {
+  await tester
+    .expect(
+      `
+    ${nsDef}
+    ${resource}
+    union AttrsUnion {
+      map: Record<string>,
+      text: string,
+    }
+    model WidgetProperties {
+      attrs?: AttrsUnion;
+    }
+    `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/arm-no-record",
+        message:
+          "Model properties or operation parameters should not be of type Record. ARM requires Resource provider teams to define types explicitly.",
+      },
+    ]);
+});
+
+it("does not emit diagnostic for ordinary user-defined models named Record", async () => {
+  await tester
+    .expect(
+      `
+    ${nsDef}
+    namespace Custom {
+      model Record {
+        value: string;
+      }
+    }
+
+    ${resource}
+    model WidgetProperties {
+      attrs?: Custom.Record;
+    }
+    `,
+    )
+    .toBeValid();
+});
