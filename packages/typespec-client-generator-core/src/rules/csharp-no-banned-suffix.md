@@ -6,12 +6,6 @@ C# SDK model names should avoid banned suffixes:
 - Reserve `Operation` for SDK operation objects, not DTOs, on both data and management planes.
 - On the management plane only, reserve `Data` for established ARM resource-data roles.
 
-The rule checks the C#-resolved model name and respects `@clientName` overrides.
-
-The `Operation` and management-plane `Data` checks apply to public project model declarations, including models that no operation uses. Internal models, alternate types, and template declarations or instances are excluded. The `Data` check uses the model's nearest service to determine whether it belongs to the management plane.
-
-This rule was renamed from `csharp-model-suffix` to `csharp-no-banned-suffix` without a compatibility alias. Update explicit linter `enable` and `disable` entries and diagnostic suppressions to use the new rule name. The `best-practices:csharp` preset enables it; the general `client-sdk`, `data-plane`, and `resource-manager` presets do not.
-
 #### ❌ Incorrect
 
 ```tsp
