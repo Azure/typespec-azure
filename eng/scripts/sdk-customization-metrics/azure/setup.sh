@@ -92,7 +92,11 @@ PARAMS=(reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" authTenantId="$AUT
 # already consumed") and leaves the previous deployment's errors in place.
 if ! az deployment group validate --resource-group "$RG" --template-file "$HERE/main.bicep" \
   --parameters "${PARAMS[@]}" --query properties.provisioningState -o tsv; then
-  echo "The template was rejected (see the error above); nothing was deployed." >&2
+  echo "The template was rejected; nothing was deployed. Azure's reason:" >&2
+  sleep 15 # the activity log lags a few seconds
+  az monitor activity-log list --resource-group "$RG" --offset 15m \
+    --query "[?status.value=='Failed' && operationName.localizedValue=='Validate Deployment'] | [0].properties.statusMessage" \
+    -o tsv >&2
   exit 1
 fi
 if ! az deployment group create --resource-group "$RG" --name sdk-customization-metrics \
