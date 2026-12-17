@@ -1,5 +1,12 @@
 # Change Log - @azure-tools/typespec-azure-core
 
+## 0.75.1
+
+### Features
+
+- [#6454](https://github.com/Azure/typespec-azure/pull/6454) Add the `AzureServiceConfigurations` model with typed standard Azure cloud properties (`public`, `government`, and `china`), and update `@azureServiceConfigurations` to accept `AzureServiceConfigurations | Record<AzureServiceConfiguration>` while keeping existing `Record<AzureServiceConfiguration>` catalogs backwards-compatible.
+
+
 ## 0.75.0
 
 ### Breaking Changes
