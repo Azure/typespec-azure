@@ -102,7 +102,7 @@ namespace Azure.ResourceManager.CommonTypes;
   "networksecurityperimeter.json"
 );
 
-/** Properties of Access Rule */
+/** Direction of an access rule. */
 @@armCommonDefinition(
   AccessRuleDirection,
   "AccessRuleDirection",

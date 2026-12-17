@@ -7,9 +7,9 @@ using Azure.ResourceManager.Private;
 namespace Azure.ResourceManager;
 
 /**
- * Spread this model into ARM resource models to specify resource name parameter for its operations. If `Resource` parameter
- * is specified, the resource name will be properly camel cased and pluralized for `@key` and `@segment`
- * automatically. You can also apply explicit override with `KeyName` and `SegmentName` template parameters.
+ * Spread this model into ARM resource models to specify the resource name parameter for their operations.
+ * The required `Resource` parameter determines the default `@key` name (the camel-cased resource name followed by `Name`)
+ * and `@segment` (the pluralized camel-cased resource name). Override these defaults with `KeyName` and `SegmentName`.
  *
  * For additional decorators such as `@minLength`, you can use either augment decorator on `[Resource].name` or passing in a scalar string type with decorators.
  *
@@ -24,8 +24,6 @@ namespace Azure.ResourceManager;
  * model Employee is TrackedResource<EmployeeProperties> {
  *  ...ResourceNameParameter<
  *    Resource = Employee,
- *    KeyName = "employeeName",
- *    SegmentName = "employees",
  *    NamePattern = "^[^<>%&:?#/\\\\]+$"
  *  >;
  * }
@@ -204,7 +202,7 @@ union ResourceProvisioningState {
  *
  * ```typespec
  * model FooProperties {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   // Includes the standard Succeeded, Failed, Canceled states
  *   ...DefaultProvisioningStateProperty,
  * }
  * ```
@@ -287,7 +285,7 @@ alias EntityTag = EntityTagProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...EntityTagProperty;
  * }
  * ```
@@ -310,7 +308,7 @@ alias ResourceKind = ResourceKindProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceKindProperty;
  * }
  * ```
@@ -329,11 +327,7 @@ model ResourceKindProperty<Type extends string = string> {
  *
  * @example
  * ```typespec
- * op list is ArmResourceActionSync<
- *  Resource = Employee,
- *  Request = void,
- *  Response = ResourceListResult<Employee>
- * >;
+ * op list is ArmResourceListByParent<Employee>;
  * ```
  */
 @doc("The response of a {name} list operation.", Resource)
@@ -366,7 +360,7 @@ alias ResourcePlan = ResourcePlanProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourcePlanProperty;
  * }
  * ```
@@ -387,7 +381,7 @@ alias ResourceSku = ResourceSkuProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ResourceSkuProperty;
  * }
  * ```
@@ -408,7 +402,7 @@ alias ManagedBy = ManagedByProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
+ *   ...ResourceNameParameter<Foo>;
  *   ...ManagedByProperty;
  * }
  * ```
@@ -422,12 +416,12 @@ model ManagedByProperty {
 /** Please use the spread model EncryptionProperty */
 alias Encryption = EncryptionProperty;
 /**
- * Model used only to spread in the `encryption` envelope property for a resource.
+ * Spread this model into a resource properties model to include encryption configuration.
  * @example
  *
  * ```typespec
- * model Foo is TrackedResource<FooProperties> {
- *   ...Encryption;
+ * model FooProperties {
+ *   ...EncryptionProperty;
  * }
  * ```
  */
@@ -444,7 +438,8 @@ model EncryptionProperty {
  * @example
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *  ...AvailabilityZonesProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...AvailabilityZonesProperty;
  * }
  * ```
  */

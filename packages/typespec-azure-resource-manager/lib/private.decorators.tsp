@@ -10,12 +10,14 @@ using Reflection;
 extern dec armUpdateProviderNamespace(target: Reflection.Operation);
 
 /**
- * @param resource Resource model
+ * Replaces the default provider placeholder with the resource provider namespace.
+ * @param resource Resource model whose provider namespace is used
  */
 extern dec assignProviderNameValue(target: ModelProperty, resource: Model);
 
 /**
- * @param resource Resource model
+ * Sets a provider path parameter to the resource provider namespace, including paths with multiple providers.
+ * @param resource Resource model whose provider namespace is used
  */
 extern dec assignUniqueProviderNameValue(target: ModelProperty, resource: Model);
 
@@ -27,7 +29,7 @@ extern dec assignUniqueProviderNameValue(target: ModelProperty, resource: Model)
  *   `model Server is TrackedResource<ServerProperties>;`
  *
  * The `TrackedResource<Resource>` type (and other associated base types) use the
- * `@armResource` decorator, so it also gets applied to the type which absorbs the
+ * `@armResourceInternal` decorator, so it also gets applied to the type which absorbs the
  * `TrackedResource<Resource>` definition by using the `is` keyword.
  *
  * @param properties Azure Resource Manager resource properties
@@ -57,17 +59,19 @@ extern dec armResourceWithParameter(
 extern dec omitIfEmpty(target: Model, propertyName: valueof string);
 
 /**
- * @param propertyName Name of the property to omit
+ * Removes base parameters that do not apply to the given resource scope.
+ * @param propertyName The resource model whose base scope determines which parameters are retained
  */
 extern dec resourceBaseParametersOf(target: Model, propertyName: Model);
 /**
- * @param values Values
+ * Identifies the resource base scopes in which a parameter is applicable.
+ * @param values The resource home values for which the parameter is retained
  */
 extern dec resourceParameterBaseFor(target: ModelProperty, values: unknown[]);
 
 /**
- * Provides default name decoration on resource name property with
- * camelcased and pluralized key and segment name
+ * Decorates a resource name property with a default key and path segment.
+ * The key is the camel-cased resource name followed by `Name`; the segment is the pluralized camel-cased resource name.
  */
 extern dec defaultResourceKeySegmentName(
   target: ModelProperty,
@@ -77,11 +81,11 @@ extern dec defaultResourceKeySegmentName(
 );
 
 /**
- * Provides strict contraint type check.
+ * Provides strict constraint type checking.
  *
  * Due to TypeSpec language and all optional properties of `Foundations.Resource`,
  * the `Resource extends Foundations.SimpleResource` on many of the standard ARM templates is
- * essentially equal to `Resource extends {}` and does not enforce the containt.
+ * essentially equal to `Resource extends {}` and does not enforce the constraint.
  *
  * Note, this is intended for internal use only for now.
  */
@@ -96,9 +100,9 @@ extern dec enforceConstraint(target: Operation | Model, sourceType: Model, const
 extern dec azureResourceBase(target: Model);
 
 /**
- * Marks the operation as being a collection action
- * @param resourceType Resource
- * @param parentTypeName: Parent type name.
+ * Updates a list operation description and, optionally, its name based on the parent scope.
+ * @param resourceType The resource being listed
+ * @param parentTypeName Parent type name.
  * @param parentFriendlyTypeName Friendly name for parent.
  * @param applyOperationRename If true, apply both doc and operation name update
  */
@@ -191,12 +195,12 @@ extern dec extensionResourceOperation(
 );
 
 /**
- * Marks an extension resource operation with the associated resource, operation type, and name. If no name is provided, the name is calculated by resource type.
+ * Associates an operation on a built-in child resource with its parent, resource type, and operation kind.
  * @param target The operation to associate the resourceType with
- * @param targetResourceType The resource model for the target resource
- * @param extensionResourceType The resource model for the extension resource
+ * @param parentResourceType The parent resource model
+ * @param builtInResourceType The built-in child resource model
  * @param operationType The type of operation being performed
- * @param resourceName Optional. The name of the resource. If not provided, the scope and resource name will be used
+ * @param resourceName Optional. The name of the resource. If not provided, the parent and built-in resource model names will be combined
  */
 extern dec builtInResourceOperation(
   target: Operation,
@@ -254,6 +258,6 @@ extern dec validateCommonTypesVersionForResource(
  * It is *not* meant to be used directly by a spec author, it instead
  * gets implicitly applied when the spec author defines a model type in this form:
  *
- *   `model MyResource is GenericResource;`
+ *   `model MyResource is GenericResource<{}>;`
  */
 extern dec genericResourceInternal(target: Model);

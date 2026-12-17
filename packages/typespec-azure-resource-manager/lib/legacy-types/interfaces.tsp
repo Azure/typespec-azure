@@ -25,6 +25,7 @@ interface Operations<
   Parameters extends {} = {},
   Tag extends valueof string = "Operations"
 > {
+  /** List the operations for the provider */
   @tag(Tag)
   @autoRoute
   @armUpdateProviderNamespace

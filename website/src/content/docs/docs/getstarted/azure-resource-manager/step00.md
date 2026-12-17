@@ -10,6 +10,15 @@ If you use Visual Studio or Visual Studio code, the TypeSpec extensions are an i
 
 ## Creating a Service
 
+First, [create a TypeSpec project](../createproject.md), select the **Azure Resource Manager Service Project** template for your repository, and install its dependencies. For a standalone project, run:
+
+```bash
+tsp init https://aka.ms/typespec/azure-init
+tsp install
+```
+
+The generated `tspconfig.yaml` selects the Autorest emitter and the Azure Resource Manager linting ruleset. Keep this configuration as you follow the tutorial.
+
 The Azure Resource Manager Service Project will create a very basic TypeSpec file in `main.tsp`:
 
 ```typespec

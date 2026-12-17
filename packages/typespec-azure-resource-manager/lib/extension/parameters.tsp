@@ -13,7 +13,7 @@ using Azure.ResourceManager.CommonTypes;
  * @example
  * ```typespec
  * model Employee {
- *  ...ResourceUriParameter;
+ *  ...Extension.ScopeParameter;
  * }
  * ```
  */

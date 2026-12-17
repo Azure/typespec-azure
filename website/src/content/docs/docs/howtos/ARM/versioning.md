@@ -21,11 +21,15 @@ Define your API versions in an enum. For each version, specify dependencies and 
 enum Versions {
   /** 2021-10-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v1,
+  v1: "2021-10-01-preview",
 
   /** 2022-11-01-preview version */
   @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
-  v2,
+  v2: "2022-11-01-preview",
+
+  /** 2023-01-01-preview version */
+  @armCommonTypesVersion(Azure.ResourceManager.CommonTypes.Versions.v5)
+  v3: "2023-01-01-preview",
 }
 ```
 
@@ -83,9 +87,11 @@ interface Employees {
   get is ArmResourceRead<
     Employee,
     Parameters = {
+      @header
       name: string;
 
       @added(Versions.v2)
+      @header
       department?: string;
     }
   >;
@@ -165,27 +171,26 @@ In version `v2`, you want to:
 You can achieve this using the `@madeOptional` and `@added` decorators:
 
 ```tsp
+model EmployeeListParameters {
+  @madeOptional(Versions.v2)
+  @header
+  location?: string;
+
+  ...ArmFilterParameter;
+}
+
+@@added(EmployeeListParameters.filter, Versions.v2);
+
 @armResourceOperations
 interface Employees {
-  listBySubscription is ArmListBySubscription<
-    Employee,
-    Parameters = {
-      @madeOptional(Versions.v2)
-      @header
-      location?: string;
-
-      @added(Versions.v2)
-      @query("$filter")
-      filter?: string;
-    }
-  >;
+  listBySubscription is ArmListBySubscription<Employee, Parameters = EmployeeListParameters>;
 }
 ```
 
 **Explanation:**
 
 - `@madeOptional(Versions.v2)` makes `location` optional starting in v2.
-- `@added(Versions.v2)` adds the `$filter` query parameter in v2 and later. ARM collection GET
+- `ArmFilterParameter` supplies the standard optional `$filter` query parameter; `@@added` makes it available in v2 and later. ARM collection GET
   operations do not allow other query parameters besides `api-version`.
 
 ### Converting an Operation from Synchronous to Asynchronous

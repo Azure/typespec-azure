@@ -38,13 +38,15 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 Rule documentation is authored beside each rule in `packages/typespec-azure-resource-manager/src/rules/*.md` and associated with the rule through its `docs` field. `pnpm regen-docs` passes `--rules-dir ../rules` and generates the website rule pages under `website/src/content/docs/docs/libraries/azure-resource-manager/rules/`. That website directory is ignored by Git and must not be edited manually.
 
-The `use-relationship-required-properties`, `use-api-version`, `use-operation-decorator`, and `use-interface` rules currently have adjacent Markdown source but no `docs` field in their TypeScript rule definitions. `regen-docs` therefore warns that their documentation is missing and emits description-only rule pages. Fixing those associations requires an edit under `src/`.
+Only rule definitions with a `docs` association include their authored Markdown during extraction. `use-relationship-required-properties`, `use-api-version`, `use-operation-decorator`, `use-interface`, and `lro-response-mismatch` have adjacent Markdown but no association, so their generated pages contain only descriptions. Rule source and association changes are outside this documentation workflow's allowed paths.
 
 ## Reference Documentation Generation
 
 - `pnpm regen-docs` from `packages/typespec-azure-resource-manager/` generates reference files (data-types.md, decorators.md, interfaces.md, index.mdx, linter.md) and ignored rule pages under `rules/`.
 - Rule content changes must be made in `packages/typespec-azure-resource-manager/src/rules/*.md`, not in the generated website pages.
 - The package must be built before running `pnpm regen-docs`.
+- The `tspd` CLI also rewrites the package `README.md`, which is outside this workflow's allowed paths. For scoped regeneration, use `extractLibraryRefDocs` and `renderToAstroStarlightMarkdown` to write only the approved website reference output.
+- Compile changed examples with in-memory compiler hosts and fixture declarations when snippets omit surrounding service context. This verifies TypeSpec-only pages without installing SDK emitters or creating output projects. Token comparisons can separately verify that comment edits preserve declarations, excluding intentional description and deprecation-message corrections.
 
 ## Sample Paths
 
@@ -79,13 +81,16 @@ Old paths like `dynatrace/`, `tenantResource/`, `arm-scenarios/singleton/`, `ope
 - Node.js >= 22 is required for `pnpm install` and `pnpm build`.
 - Build the ARM package with: `pnpm -r --filter "@azure-tools/typespec-azure-resource-manager..." build`
 - Format with: `pnpm format`
-- If the default Node.js is too old, download Node 22 manually and prepend to PATH.
+- When library declarations change, verify that `pnpm change add` actually creates the required change description; a zero exit status with "No package changed" does not create one.
+- Prefer repository-pinned tools through `mise` when available. The documentation workflow supplies its own toolchain and disposable caches under `/tmp/gh-aw/agent/cache/`; use those provisioned resources rather than inspecting or reusing other caches.
 
 ## Operation Templates (Not Deprecated)
 
 `ArmResourcePatchAsync` and `ArmResourcePatchSync` exist and are not deprecated, though they are noted as "not recommended" in resource-operations.md. `ArmCustomPatchSync` and `ArmCustomPatchAsync` are the preferred alternatives.
 
 `TrackedResourceOperations` interface is current. `ResourceOperations` is deprecated (use `TrackedResourceOperations` instead).
+
+Some compatibility parameters are accepted but unused: `ResourceInstanceOperations.PatchModel`, `ArmResourcePatchSync.Properties`, and `ArmResourcePatchAsync.Properties`. `ResourceOperationOptions.resourceType` likewise has no implementation effect. Do not describe those parameters as controlling emitted schemas or resource association.
 
 ## ArmTagsPatch Suppress Requirement
 
@@ -100,6 +105,8 @@ The `@service` decorator should NOT include a `version` parameter (version comes
 All standard envelope properties (`EntityTagProperty`, `ExtendedLocationProperty`, `ManagedByProperty`, `ManagedServiceIdentityProperty`, `ResourceKindProperty`, `ResourcePlanProperty`, `ResourceSkuProperty`) must be spread on the **resource model** itself — NOT inside the properties bag model. The canonical sample `resource-common-properties/common-properties/main.tsp` demonstrates this pattern with all seven properties on the resource model.
 
 `AvailabilityZonesProperty` is also spread on the resource model and adds the optional `zones` envelope property. `BillingDataProperty` is different: spread it into the resource **properties bag**, as shown by `resource-common-properties/billing-data/main.tsp`.
+
+`EncryptionProperty` likewise belongs in the resource **properties bag**, following `resource-common-properties/encryption/main.tsp`; it adds required `encryption: EncryptionConfiguration`, not an envelope property.
 
 ## ResourceNameParameter NamePattern
 
@@ -118,7 +125,7 @@ All standard envelope properties (`EntityTagProperty`, `ExtendedLocationProperty
 
 The library provides an experimental **Agent** base type in `lib/base-types/agent.tsp` (namespaces `Azure.ResourceManager.BaseTypes` and `Azure.ResourceManager.BaseTypes.Agents`). Key facts:
 
-- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks a properties model as conforming to a base type. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
+- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks the resource model as conforming to a base type, not its properties bag. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
 - `Agent<Properties>` is a `TrackedResource` template that applies `@azureBaseType` automatically. Child templates: `AgentConversation<Properties, AgentResource>` and `AgentResponse<Properties, AgentResource>` (both `ProxyResource`, `@parentResource(AgentResource)`).
 - Two deployment variants differ only by property visibility: **Appliance** (service-owned, read-only) and **Platform** (client-owned, writable; `baseTypes` always read-only). Models: `AgentDefinitionAppliance<HasInstructions>`/`AgentDefinitionPlatform<HasModelDeploymentRef, HasInstructions>` (boolean value params gate the optional properties), `AgentPropertiesAppliance`/`AgentPropertiesPlatform<AgentDefinitionType>`, `AgentToolTypeAppliance`/`AgentToolTypePlatform`. `modelDeploymentRef` exists only in the Platform variant; the Appliance variant has no such property and `AgentPropertiesAppliance.definition` is `@visibility(Lifecycle.Read)`.
 - Child property bases: `ConversationProperties`, `ResponseProperties`; both require `input: InputItem` on create. `InputItem` replaced the former `ConversationItem` name, and its `id`, `role`, and `status` properties are read-only. Mix-ins include `PreviousResponseProperty`, `ResponseOutputProperty`, `ResponseInstructionsProperty`, and `InputTypeProperty`.
@@ -177,11 +184,24 @@ Primitive, union, array, and record request bodies are rejected; bodyless and mu
 
 When these rules are added or promoted, update both the generated linter reference and the manually maintained rule evaluation and RPC coverage guides.
 
-The `lro-response-mismatch` implementation has a detailed adjacent Markdown file but no `docs` association in its TypeScript rule definition. Consequently, `pnpm regen-docs` generates only its short description. Fixing the association requires an edit under `packages/typespec-azure-resource-manager/src/rules/`.
+`use-standard-resource-path` and `use-scope-for-extension-routing` are opt-in even in the ARM library's `all` ruleset. Distinguish that ruleset from the shared Azure `resource-manager` ruleset when explaining which warnings are enabled.
+
+`use-correct-verb` and `no-get-lro` are TCGC rules, not ARM library rules. `version-progression` already validates API-version progression; do not describe that check as an unenforced gap.
 
 ## Long-Running Operation Results
 
 LRO final-result metadata must match operation semantics: PUT and PATCH return the resource, DELETE returns `void`, and POST actions use their response type (or `void` for no-content actions). Standard async templates configure these defaults. When overriding `LroHeaders`, preserve the matching `FinalResult`.
+
+The `lro-location-header` rule requires `Location` on every `202` response. Use `ArmCombinedLroHeaders` when demonstrating both `Location` and `Azure-AsyncOperation`; an Azure-AsyncOperation-only `201` PUT response is a different case. `ArmCombinedLroHeaders` defaults `FinalResult` to `void`, but `ArmAsyncOperationHeader` defaults it to `never`, so an explicit `FinalResult = void` is not redundant for the latter.
+
+## Getting-Started Completeness
+
+- Start with the ARM project template and dependency installation, then declare service versions with `@versioned` and date-valued enum members.
+- `DefaultProvisioningStateProperty` supplies the optional, read-only provisioning state. `ResourceProvisioningState` is a union and cannot be spread into a model. Preserve custom states when correcting an existing explicit property.
+- Use `ArmResourceActionNoResponseContentAsync` rather than the documentation-deprecated `ArmResourceActionNoContentAsync`.
+- `ArmResourceActionSync` and `ArmResourceActionAsync` already support bodyless requests through `void`; paged actions can reuse them with `@list` and the standard response envelope.
+- ARM common-types v5 remains supported. Select v6 when a documented feature, such as billing data, requires it rather than upgrading every example unnecessarily.
+- Common-type reference decorators default to `types.json`; registrations for delegated managed identity must explicitly select `managedidentitywithdelegation.json`. The version enum is `CommonTypes.Versions`, not `CommonTypes.Version`.
 
 ## Feature Files
 
@@ -192,3 +212,5 @@ The internal `getFeatureFileSet` accessor returns the enum configured by `@featu
 ## Documentation Feedback
 
 Use rendered documentation URLs for canonical sample links and link to canonical samples through the published samples site (`https://azure.github.io/typespec-azure/docs/samples/...`) rather than the repository source tree. In examples, omit every template argument that is equal to its declared default, including inferred `ResourceNameParameter` key, segment, and name-pattern values.
+
+Keep public rule summaries concise and user-facing. Human corrections shortened implementation-specific edge cases in the list-envelope, missing-read, and scope-casing descriptions. Feedback can include large merge diffs; distinguish actual documentation corrections from unrelated merged changes.
