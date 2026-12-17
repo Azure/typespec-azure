@@ -56,7 +56,11 @@ az identity create --resource-group "$RG" --name "$IDENTITY" --query name -o tsv
 CLIENT_ID=$(az identity show -g "$RG" -n "$IDENTITY" --query clientId -o tsv)
 PRINCIPAL_ID=$(az identity show -g "$RG" -n "$IDENTITY" --query principalId -o tsv)
 SCOPE=$(az group show --name "$RG" --query id -o tsv)
-if [ "$(az role assignment list --assignee "$PRINCIPAL_ID" --scope "$SCOPE" --role Contributor --query 'length(@)' -o tsv)" = "0" ]; then
+# Filter by principal id locally: --assignee needs a Microsoft Graph token, which corporate
+# tenants often refuse to the CLI without an extra interactive sign-in.
+ASSIGNED=$(az role assignment list --scope "$SCOPE" --role Contributor --fill-principal-name false \
+  --query "length([?principalId=='$PRINCIPAL_ID'])" -o tsv)
+if [ "$ASSIGNED" = "0" ]; then
   # A new identity can take a minute to be visible to role assignments.
   for attempt in 1 2 3 4 5 6; do
     if az role assignment create --assignee-object-id "$PRINCIPAL_ID" \
@@ -82,11 +86,18 @@ else
 fi
 
 step "Azure resources (main.bicep) — takes a few minutes"
-az deployment group create --resource-group "$RG" --name sdk-customization-metrics \
+if ! az deployment group create --resource-group "$RG" --name sdk-customization-metrics \
   --template-file "$HERE/main.bicep" \
   --parameters reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" authTenantId="$AUTH_TENANT_ID" \
     planSku="$PLAN_SKU" \
-  --query properties.provisioningState -o tsv
+  --query properties.provisioningState -o tsv; then
+  # Some Azure CLI versions hide the real error ("content ... already consumed"); show it.
+  echo "Deployment failed. Failed operations:" >&2
+  az deployment operation group list --resource-group "$RG" --name sdk-customization-metrics \
+    --query "[?properties.provisioningState=='Failed'].{resource:properties.targetResource.resourceType, error:properties.statusMessage.error.message}" \
+    -o json >&2
+  exit 1
+fi
 output() {
   az deployment group show --resource-group "$RG" --name sdk-customization-metrics \
     --query "properties.outputs.$1.value" -o tsv
