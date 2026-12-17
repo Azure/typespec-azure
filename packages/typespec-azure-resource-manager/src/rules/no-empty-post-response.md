@@ -1,13 +1,13 @@
-Synchronous ARM resource POST operations returning 200 must return a response body.
+Synchronous ARM POST operations returning 200 must return a response body.
 Use a 204 response when the operation completes without a payload. Response headers
 are metadata, not a response body. An explicitly declared empty model payload is
 still a body, but an explicit `@body` of type `void` carries no payload and must
 also use 204.
 
 The rule reports one warning on an operation when any of its 200 response variants
-has no HTTP payload. It checks resource lifecycle and action operations, excluding
-long-running operations. Other rules check allowed status-code combinations and
-bodies forbidden on 202/204 responses.
+has no HTTP payload. It checks synchronous ARM POST operations (including resource
+actions and custom/provider actions), excluding long-running operations. Other rules
+check allowed status-code combinations and bodies forbidden on 202/204 responses.
 
 This rule is available for explicit opt-in and is disabled in the Azure resource
 manager ruleset by default.
@@ -57,8 +57,7 @@ contract requires a bodyless 200 response. For a new API, use 204 instead.
 
 ## LintDiff Equivalent
 
-This rule covers the synchronous resource POST missing-body check from
+This rule covers the synchronous ARM POST missing-body check from
 [`PostResponseCodes`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/post-response-codes.md).
 The mapping is partial: existing official rules retain status-code and async-body
-checks. This rule does not reproduce legacy LRO response representations or
-inspect provider actions outside the ARM resource-operation population.
+checks. This rule does not reproduce legacy LRO response representations.

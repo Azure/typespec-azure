@@ -147,3 +147,62 @@ it("rejects an explicit void body in the synchronous ARM action response", async
     )
     .toEmitDiagnostics(({ hire }) => expected(hire));
 });
+
+it("rejects a bodyless 200 response on a custom provider-level POST operation", async () => {
+  await tester
+    .expect(
+      `${header}
+        @route("/providers/Microsoft.Contoso/validate")
+        @post
+        op /*hire*/validate(...ApiVersionParameter): { @statusCode _: 200; } | ErrorResponse;
+      `,
+    )
+    .toEmitDiagnostics(({ hire }) => expected(hire));
+});
+
+it("does not report on non-ARM POST operations", async () => {
+  await tester
+    .expect(
+      `
+        namespace Contoso;
+        @route("/validate")
+        @post
+        op validate(): { @statusCode _: 200; };
+      `,
+    )
+    .toBeValid();
+});
+
+it("emits one warning for a concrete alias of a project-local POST template", async () => {
+  await tester
+    .expect(
+      `${header}
+        @route("/providers/Microsoft.Contoso/run")
+        @post
+        op RunAction<T>(...ApiVersionParameter): { @statusCode _: 200; } | ErrorResponse;
+
+        op /*hire*/run is RunAction<string>;
+      `,
+    )
+    .toEmitDiagnostics(({ hire }) => expected(hire));
+});
+
+it("preserves diagnostics on exposed POST operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `${header}
+        interface ProviderActions<T> {
+          @post run(...ApiVersionParameter): { @statusCode _: 200; } | ErrorResponse;
+        }
+
+        @route("/providers/Microsoft.Contoso/run")
+        interface Actions extends ProviderActions<string> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-empty-post-response",
+        message: noEmptyPostResponseRule.messages.default,
+      },
+    ]);
+});
