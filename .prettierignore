@@ -60,7 +60,7 @@ packages/website/playground-versions.json
 # Generated openapi files
 packages/samples/common-types/**/*.json
 
-# Generated AZC0034 reserved-name catalog
+# Generated AZC0034 reserved-name catalog; keep one reserved-name entry per line.
 packages/typespec-client-generator-core/src/rules/azc0034-reserved-type-names.generated.json
 
 .gitattributes

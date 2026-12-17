@@ -9,6 +9,7 @@ export default {
     "@azure-tools/typespec-client-generator-core/csharp-no-url-suffix": true,
     "@azure-tools/typespec-client-generator-core/csharp-no-reserved-names": false,
     "@azure-tools/typespec-client-generator-core/csharp-model-suffix": true,
+    "@azure-tools/typespec-client-generator-core/csharp-name-availability": false,
     "@azure-tools/typespec-client-generator-core/csharp-use-bool-prefix": false,
     "@azure-tools/typespec-client-generator-core/use-union-hierarchy": true,
     "@azure-tools/typespec-client-generator-core/get-operation-name": false,

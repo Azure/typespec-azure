@@ -2,24 +2,18 @@ import { getUnionAsEnum } from "@azure-tools/typespec-azure-core";
 import {
   createRule,
   fileRef,
-  getDiscriminatedUnionFromInheritance,
-  getDiscriminator,
   getLocationContext,
   isArrayModelType,
   isRecordModelType,
-  ListenerFlow,
-  listOperationsIn,
-  listServices,
-  navigateType,
+  isTemplateDeclarationOrInstance,
   paramMessage,
   type Enum,
   type Model,
-  type SemanticNodeListener,
   type Union,
 } from "@typespec/compiler";
 import { pascalCase } from "change-case";
 import { createTCGCContext } from "../context.js";
-import { getAccessOverride } from "../decorators.js";
+import { getAccessOverride, getAlternateType } from "../decorators.js";
 import { getLibraryName, isExactClientName } from "../public-utils.js";
 
 export const csharpNoReservedNamesRule = createRule({
@@ -36,64 +30,33 @@ export const csharpNoReservedNamesRule = createRule({
     const tcgcContext = createTCGCContext(context.program, "@azure-tools/typespec-csharp", {
       mutateNamespace: false,
     });
+    const declarations: (Model | Enum | Union)[] = [];
+    function collect(type: Model | Enum | Union) {
+      if (
+        !type.name ||
+        !type.node ||
+        getLocationContext(context.program, type).type !== "project" ||
+        getAccessOverride(tcgcContext, type) === "internal" ||
+        getAlternateType(tcgcContext, type) ||
+        ((type.kind === "Model" || type.kind === "Union") && isTemplateDeclarationOrInstance(type))
+      )
+        return;
+      declarations.push(type);
+    }
     return {
+      model: collect,
+      enum: collect,
+      union: collect,
       async exit() {
+        if (declarations.length === 0) return;
         // This opt-in rule must not load the large catalog during library initialization.
         const { default: catalog } = await import("./azc0034-reserved-type-names.generated.json", {
           with: { type: "json" },
         });
-        const reservedTypeNames = new Map(Object.entries(catalog.reservedTypeNames));
-        const reachable = new Set<Model | Enum | Union>();
-        function visit(type: Model | Enum | Union) {
-          if (getAccessOverride(tcgcContext, type) === "internal" || reachable.has(type)) {
-            return ListenerFlow.NoRecursion;
-          }
-          reachable.add(type);
-          return undefined;
-        }
-        const listeners: SemanticNodeListener = {
-          model(model) {
-            if (visit(model) === ListenerFlow.NoRecursion) return ListenerFlow.NoRecursion;
-            // navigateType follows bases and inherited properties, but not derived types.
-            // Only actual discriminator variants introduce additional reachable models.
-            const discriminator = getDiscriminator(context.program, model);
-            if (discriminator) {
-              const [union] = getDiscriminatedUnionFromInheritance(
-                context.program,
-                model,
-                discriminator,
-              );
-              for (const variant of union.variants.values()) {
-                navigateType(variant, listeners, {});
-              }
-            }
-            return undefined;
-          },
-          enum: visit,
-          union: visit,
-          modelProperty(property) {
-            if (getAccessOverride(tcgcContext, property) === "internal") {
-              return ListenerFlow.NoRecursion;
-            }
-            return undefined;
-          },
-        };
-        for (const service of listServices(context.program)) {
-          for (const operation of listOperationsIn(service.type)) {
-            if (getAccessOverride(tcgcContext, operation) === "internal") continue;
-            navigateType(operation.parameters, listeners, {});
-            navigateType(operation.returnType, listeners, {});
-          }
-        }
-
-        for (const type of reachable) {
-          // Traverse library types to find project types, but never diagnose the library itself.
-          if (
-            !type.name ||
-            !type.node ||
-            getLocationContext(context.program, type).type !== "project"
-          )
-            continue;
+        const reservedTypeNames = new Map<string, { fqn?: string; packageName: string }>(
+          Object.entries(catalog.reservedTypeNames),
+        );
+        for (const type of declarations) {
           if (type.kind === "Model" && (isArrayModelType(type) || isRecordModelType(type))) {
             continue;
           }
@@ -119,7 +82,8 @@ export const csharpNoReservedNamesRule = createRule({
           // keys (including backticks) intact rather than matching a stripped generic name.
           const conflict = reservedTypeNames.get(typeName);
           if (!conflict) continue;
-          const { qualifiedName, packageName } = conflict;
+          const { packageName } = conflict;
+          const qualifiedName = conflict.fqn ?? `${packageName}.${typeName}`;
           context.reportDiagnostic({
             target: type,
             format: { typeName, qualifiedName, packageName },

@@ -22,21 +22,25 @@ it.each([
   'union Operation { first: "first", second: "second" }',
   'union Operation { first: "first", second: "second", string }',
   "union Operation { first: 1, second: 2 }",
-])("reports reachable reserved declarations: %s", async (declaration) => {
-  await tester
-    .expect(
-      `
-    @service namespace Example;
-    ${declaration}
-    op read(): Operation;
-  `,
-    )
-    .toEmitDiagnostics({
+])(
+  "reports unused public reserved declarations without operations or a service: %s",
+  async (declaration) => {
+    await tester.expect(`namespace Example; ${declaration}`).toEmitDiagnostics({
       code: ruleCode,
       severity: "warning",
       message:
         "Public C# type 'Operation' conflicts with reserved type 'Azure.Operation' from package 'Azure.Core'. Choose a descriptive name that explains the service/domain concept and use a C#-scoped @clientName override; review the name in context rather than adding a generic prefix or suffix.",
     });
+  },
+);
+
+it("reconstructs the qualified name when the compressed catalog omits fqn", async () => {
+  await tester.expect("model AbstractiveSummary {}").toEmitDiagnostics({
+    code: ruleCode,
+    severity: "warning",
+    message:
+      "Public C# type 'AbstractiveSummary' conflicts with reserved type 'Azure.AI.TextAnalytics.AbstractiveSummary' from package 'Azure.AI.TextAnalytics'. Choose a descriptive name that explains the service/domain concept and use a C#-scoped @clientName override; review the name in context rather than adding a generic prefix or suffix.",
+  });
 });
 
 it.each([
@@ -77,22 +81,31 @@ it.each([
   '@clientName("Operation", "python") model Widget {} op read(): Widget;',
   '@clientName("Operation") @clientName("WidgetOperation", "csharp") model Widget {} op read(): Widget;',
   '@clientName(exact("operation"), "csharp") model Widget {} op read(): Widget;',
-  "model Operation {}",
   '@access(Access.internal, "csharp") model Operation {} op read(): Operation;',
   '@access(Access.internal, "csharp") enum Operation { a, b } op read(): Operation;',
   '@access(Access.internal, "csharp") union Operation { "a", "b" } op read(): Operation;',
+  "model Operation is Array<string>; op read(): Operation;",
+  "model Operation is Record<string>; op read(): Operation;",
+])("accepts nonreserved names, internal declarations, and containers: %s", async (code) => {
+  await tester.expect(`@service namespace Example; ${code}`).toBeValid();
+});
+
+it.each([
+  "model Operation {}",
   'model Operation {} @access(Access.internal, "csharp") op read(): Operation;',
   'model Operation {} model Widget { @access(Access.internal, "csharp") value: Operation; } op read(): Widget;',
   'model Operation {} @access(Access.internal, "csharp") model Hidden { value: Operation; } op read(): Hidden;',
   "model Widget {} model Operation extends Widget {} op read(): Widget;",
-  "model Operation is Array<string>; op read(): Operation;",
-  "model Operation is Record<string>; op read(): Operation;",
-])("accepts nonreserved names and excludes unused/internal declarations: %s", async (code) => {
-  await tester.expect(`@service namespace Example; ${code}`).toBeValid();
+])("checks public declarations independently of operation reachability: %s", async (code) => {
+  await tester
+    .expect(`@service namespace Example; ${code}`)
+    .toEmitDiagnostics({ code: ruleCode, message: /C# type 'Operation'/ });
 });
 
-it("does not lint declarations without a service", async () => {
-  await tester.expect("namespace Example; model Operation {} op read(): Operation;").toBeValid();
+it("checks declarations used by operations without a service", async () => {
+  await tester
+    .expect("namespace Example; model Operation {} op read(): Operation;")
+    .toEmitDiagnostics({ code: ruleCode });
 });
 
 it("respects namespace access and scoped public overrides", async () => {
@@ -124,6 +137,26 @@ it("ignores non-C# internal access", async () => {
 });
 
 it.each([
+  "model Operation {}",
+  "enum Operation { first, second }",
+  'union Operation { first: "first", second: "second" }',
+])("excludes C# alternate-mapped declarations: %s", async (declaration) => {
+  await tester
+    .expect(
+      `namespace Example; @alternateType({ identity: "External.Operation" }, "csharp") ${declaration}`,
+    )
+    .toBeValid();
+});
+
+it("does not exclude declarations with a non-C# alternate type", async () => {
+  await tester
+    .expect(
+      'namespace Example; @alternateType({ identity: "External.Operation" }, "python") model Operation {}',
+    )
+    .toEmitDiagnostics({ code: ruleCode });
+});
+
+it.each([
   "model Widget {} union Operation { Widget, null }",
   'union Operation { "a", "b", null }',
   'union Choices { "a", "b" } union Operation { Choices, "c" }',
@@ -138,7 +171,7 @@ it.each([
     .toBeValid();
 });
 
-it("reaches models through arbitrary unions without linting the union name", async () => {
+it("checks public models used by arbitrary unions without linting the union name", async () => {
   await tester
     .expect(
       `
@@ -151,7 +184,7 @@ it("reaches models through arbitrary unions without linting the union name", asy
     .toEmitDiagnostics({ code: ruleCode, message: /C# type 'Response'/ });
 });
 
-it("traverses inherited properties, bases, arrays, dictionaries, and cycles once", async () => {
+it("reports each declaration once despite inheritance, arrays, dictionaries, and cycles", async () => {
   await tester
     .expect(
       `
@@ -168,7 +201,7 @@ it("traverses inherited properties, bases, arrays, dictionaries, and cycles once
     ]);
 });
 
-it("reaches types used only in operation parameters", async () => {
+it("checks public enums used only in operation parameters", async () => {
   await tester
     .expect(
       `
@@ -180,7 +213,7 @@ it("reaches types used only in operation parameters", async () => {
     .toEmitDiagnostics({ code: ruleCode });
 });
 
-it("follows actual discriminator variants but not unrelated subclasses", async () => {
+it("checks discriminator variants and unrelated public subclasses", async () => {
   await tester
     .expect(
       `
@@ -192,7 +225,18 @@ it("follows actual discriminator variants but not unrelated subclasses", async (
     op read(): Widget;
   `,
     )
-    .toEmitDiagnostics({ code: ruleCode, message: /C# type 'Operation'/ });
+    .toEmitDiagnostics([
+      { code: ruleCode, message: /C# type 'Operation'/ },
+      { code: ruleCode, message: /C# type 'Response'/ },
+    ]);
+});
+
+it.each([
+  "model Operation<T> { value: T; }",
+  "model Operation<T> { value: T; } op read(): Operation<string>;",
+  '@clientName("Operation", "csharp") model Wrapper<T> { value: T; } op read(): Wrapper<string>;',
+])("excludes template declarations and instances: %s", async (code) => {
+  await tester.expect(`@service namespace Example; ${code}`).toBeValid();
 });
 
 it("does not conflate TypeSpec specialization with CLR generic arity", async () => {
@@ -249,19 +293,22 @@ it("excludes imported models, enums, and unions", async () => {
     .toBeValid();
 });
 
-it("still checks a specialized template's effective non-generic name", async () => {
+it.each([
+  "model Operation is Wrapper<string>;",
+  '@clientName("Operation", "csharp") model Widget is Wrapper<string>;',
+])("checks unused named model-is template copies: %s", async (declaration) => {
   await tester
     .expect(
       `
-    @service namespace Example;
-    @clientName("Operation", "csharp") model Wrapper<T> { value: T; }
-    op read(): Wrapper<string>;
+    namespace Example;
+    model Wrapper<T> { value: T; }
+    ${declaration}
   `,
     )
     .toEmitDiagnostics({ code: ruleCode });
 });
 
-it("excludes imported Azure.Core types and framework containers but traverses their arguments", async () => {
+it("excludes imported Azure.Core types and containers but checks public project types", async () => {
   const coreTester = createLinterRuleTester(
     await AzureCoreTester.createInstance(),
     csharpNoReservedNamesRule,

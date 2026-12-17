@@ -120,7 +120,10 @@ export async function loadUnifiedExamples(
     files.push(loadExampleFile(relativePath, source.text));
   }
 
-  const validation = validateExampleFiles(files, { serviceVersions: order });
+  const validation = validateExampleFiles(files, {
+    serviceVersions: order,
+    allowApiVersionPlaceholder: apiVersion !== undefined,
+  });
   for (const diagnostic of validation) {
     report(diagnostic.file, diagnostic.message, diagnostic);
   }
@@ -139,10 +142,6 @@ export async function loadUnifiedExamples(
         file.path,
         `Example namespace "${namespace}" does not match service "${getNamespaceFullName(service)}".`,
       );
-      return diagnostics.wrap(result);
-    }
-    if (apiVersion === undefined && JSON.stringify(file.data).includes("{api-version}")) {
-      report(file.path, "The {api-version} placeholder requires a versioned service.");
       return diagnostics.wrap(result);
     }
   }
