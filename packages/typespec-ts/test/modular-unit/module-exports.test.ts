@@ -183,4 +183,68 @@ describe("API subpath exports", () => {
       }
     });
   });
+
+  it("omits all-internal operation groups from subpath exports and barrel files", async () => {
+    const { program } = await compileTypeSpecFor(
+      imports +
+        `
+        @service namespace TestService {
+          interface MixedGroup {
+            @get @route("/mixed/public") publicItem(): void;
+            @get @route("/mixed/internal") @access(Access.internal) internalItem(): void;
+          }
+
+          interface AllInternalGroup {
+            @get @route("/internal/only") @access(Access.internal) secretOp(): void;
+          }
+
+          namespace ParentGroup {
+            interface PublicSubGroup {
+              @get @route("/parent/public") list(): void;
+            }
+
+            interface InternalSubGroup {
+              @get @route("/parent/internal") @access(Access.internal) hidden(): void;
+            }
+          }
+        }
+      `,
+    );
+    expect(program.diagnostics).toEqual([]);
+    const context = await createDpgContextTestHelper(program);
+    expect(context.diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
+    context.generationPathDetail = {
+      rootDir: "/package",
+      metadataDir: "/package",
+      sourcesDir: "/package/src",
+    };
+    context.emitterOptions = transformClientOptions({ "hierarchy-client": true }, context);
+    const options = transformModularEmitterOptions(context, "/package/src");
+    for (const client of getClientHierarchyMap(context)) {
+      buildApiOptions(context, client, options);
+      buildOperationFiles(context, client, options);
+      buildClientContext(context, client, options);
+      buildSubpathIndexFile(options, "api", client, { recursive: true });
+    }
+
+    const exports = getModuleExports(context, options);
+    expect(exports).toEqual({
+      ".": "./src/index.ts",
+      "./api": "./src/api/index.ts",
+      "./api/mixedGroup": "./src/api/mixedGroup/index.ts",
+      "./api/parentGroup/publicSubGroup": "./src/api/parentGroup/publicSubGroup/index.ts",
+    });
+
+    const project = useContext("outputProject");
+    const mixedApiIndexText = project
+      .getSourceFile("/package/src/api/mixedGroup/index.ts")!
+      .getFullText();
+    expect(mixedApiIndexText).toContain("publicItem");
+    expect(mixedApiIndexText).not.toContain("internalItem");
+    expect(project.getSourceFile("/package/src/api/allInternalGroup/operations.ts")).toBeDefined();
+    expect(project.getSourceFile("/package/src/api/allInternalGroup/index.ts")).toBeUndefined();
+    expect(
+      project.getSourceFile("/package/src/api/parentGroup/internalSubGroup/index.ts"),
+    ).toBeUndefined();
+  });
 });
