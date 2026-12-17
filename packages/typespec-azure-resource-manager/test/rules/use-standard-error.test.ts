@@ -378,6 +378,48 @@ it("ignores HEAD operations without marked errors", async () => {
     .toBeValid();
 });
 
+it("reports custom errors supplied to inherited library operations on the project interface", async () => {
+  await tester
+    .expect(
+      `
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        @error
+        model CustomOperationsError {
+          code: string;
+          message: string;
+        }
+
+        interface Operations
+          extends Azure.ResourceManager.Legacy.Operations<
+              ArmResponse<CommonTypes.OperationListResult>,
+              CustomOperationsError
+            > {}
+      `,
+    )
+    .toEmitDiagnostics([diagnostic]);
+});
+
+it("accepts standard errors supplied to inherited library operations", async () => {
+  await tester
+    .expect(
+      `
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        interface Operations
+          extends Azure.ResourceManager.Legacy.Operations<
+              ArmResponse<CommonTypes.OperationListResult>,
+              ErrorResponse
+            > {}
+      `,
+    )
+    .toBeValid();
+});
+
 it.each([
   "ArmResourceCheckExistence<Widget>",
   "Extension.CheckExistence<Extension.Subscription, Widget>",

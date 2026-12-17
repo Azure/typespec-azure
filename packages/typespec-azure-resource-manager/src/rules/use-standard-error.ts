@@ -2,9 +2,11 @@ import {
   createRule,
   fileRef,
   getDiscriminatedUnion,
+  getLocationContext,
   getNamespaceFullName,
   isErrorModel,
   isTemplateDeclarationOrInstance,
+  type Interface,
   type Operation,
   type Program,
   type Type,
@@ -27,13 +29,11 @@ export const useStandardErrorRule = createRule({
   },
   create(context) {
     const program = context.program;
-    const reported = new Set<Operation | Operation["node"]>();
+    const reported = new Set<Operation | Operation["node"] | Interface | Interface["node"]>();
 
     return {
       operation(operation) {
-        const source = operation.node ?? operation;
         if (
-          reported.has(source) ||
           isTemplateDeclarationOrInstance(operation) ||
           isTemplatedInterfaceOperation(operation) ||
           getOperationVerb(program, operation) === "head"
@@ -41,11 +41,27 @@ export const useStandardErrorRule = createRule({
           return;
         }
 
+        const target =
+          getLocationContext(program, operation).type === "project"
+            ? operation
+            : (operation.interface ?? operation);
+        if (
+          getLocationContext(program, target).type !== "project" ||
+          (target.kind === "Interface" && isTemplateDeclarationOrInstance(target))
+        ) {
+          return;
+        }
+
+        const source = target.node ?? target;
+        if (reported.has(source)) {
+          return;
+        }
+
         const errorTypes = [...getResponseTypes(program, operation.returnType)].filter((type) =>
           isErrorModel(program, type),
         );
         if (errorTypes.length === 0) {
-          context.reportDiagnostic({ target: operation, messageId: "missingErrorResponse" });
+          context.reportDiagnostic({ target, messageId: "missingErrorResponse" });
           reported.add(source);
           return;
         }
@@ -61,7 +77,7 @@ export const useStandardErrorRule = createRule({
           );
         });
         if (invalidBody) {
-          context.reportDiagnostic({ target: operation });
+          context.reportDiagnostic({ target });
           reported.add(source);
         }
       },
