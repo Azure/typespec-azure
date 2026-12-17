@@ -10,6 +10,8 @@
 # Optional settings (environment variables):
 #   SUB, TENANT       subscription and its tenant (default: the TME test subscription)
 #   RG, LOCATION      resource group and region (default: rg-sdk-customization-metrics, westus2)
+#   PLAN_SKU          App Service plan size (default: B1); use another if the subscription has
+#                     no quota for B1 (e.g. F1, B2, S1, P0v3)
 #   REPO              GitHub repository (default: iscai-msft/typespec-azure)
 #   AUTH_CLIENT_ID    app registration for reviewer sign-in; leave unset on the first run
 #   AUTH_TENANT_ID    tenant reviewers sign in with (default: TENANT)
@@ -27,6 +29,7 @@ SUB=${SUB:-4d042dc6-fe17-4698-a23f-ec6a8d1e98f4}
 TENANT=${TENANT:-70a036f6-8e4d-4615-bad6-149c02e7720d}
 RG=${RG:-rg-sdk-customization-metrics}
 LOCATION=${LOCATION:-westus2}
+PLAN_SKU=${PLAN_SKU:-B1}
 REPO=${REPO:-iscai-msft/typespec-azure}
 BRANCH=sdk-customization-metrics
 REVIEWERS=${REVIEWERS:?Set REVIEWERS to a comma-separated list of sign-in names, or *}
@@ -82,6 +85,7 @@ step "Azure resources (main.bicep) — takes a few minutes"
 az deployment group create --resource-group "$RG" --name sdk-customization-metrics \
   --template-file "$HERE/main.bicep" \
   --parameters reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" authTenantId="$AUTH_TENANT_ID" \
+    planSku="$PLAN_SKU" \
   --query properties.provisioningState -o tsv
 output() {
   az deployment group show --resource-group "$RG" --name sdk-customization-metrics \
@@ -98,6 +102,7 @@ set_var AZURE_TENANT_ID "$TENANT"
 set_var AZURE_SUBSCRIPTION_ID "$SUB"
 set_var SDK_METRICS_AZURE_RESOURCE_GROUP "$RG"
 set_var SDK_METRICS_REVIEWERS "$REVIEWERS"
+set_var SDK_METRICS_AZURE_PLAN_SKU "$PLAN_SKU"
 set_var SDK_METRICS_AZURE_ENABLED true
 if [ -n "$AUTH_CLIENT_ID" ]; then
   set_var SDK_METRICS_AUTH_CLIENT_ID "$AUTH_CLIENT_ID"

@@ -73,11 +73,12 @@ jobs:
           REVIEWERS: ${{ vars.SDK_METRICS_REVIEWERS }}
           AUTH_CLIENT_ID: ${{ vars.SDK_METRICS_AUTH_CLIENT_ID }}
           AUTH_TENANT_ID: ${{ vars.SDK_METRICS_AUTH_TENANT_ID || vars.AZURE_TENANT_ID }}
+          PLAN_SKU: ${{ vars.SDK_METRICS_AZURE_PLAN_SKU || 'B1' }}
         run: |
           az deployment group create --resource-group "$RESOURCE_GROUP" \
             --name sdk-customization-metrics --template-file "$TOOL/azure/main.bicep" \
             --parameters reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" \
-              authTenantId="$AUTH_TENANT_ID" \
+              authTenantId="$AUTH_TENANT_ID" planSku="$PLAN_SKU" \
             --query properties.outputs --output json
       - name: Find the web app
         id: site

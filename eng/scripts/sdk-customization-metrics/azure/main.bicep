@@ -31,7 +31,7 @@ param authTenantId string = tenant().tenantId
 @description('App Service Linux runtime.')
 param linuxFxVersion string = 'NODE|22-lts'
 
-@description('App Service plan size. B1 is the smallest that supports Always On.')
+@description('App Service plan size. B1 is the smallest that supports Always On; F1 (free) works but sleeps when idle.')
 param planSku string = 'B1'
 
 var suffix = uniqueString(resourceGroup().id, namePrefix)
@@ -92,7 +92,7 @@ resource site 'Microsoft.Web/sites@2024-04-01' = {
     siteConfig: {
       linuxFxVersion: linuxFxVersion
       appCommandLine: 'node server.mjs'
-      alwaysOn: true
+      alwaysOn: !startsWith(planSku, 'F') && !startsWith(planSku, 'D') // not available on Free or Shared
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
       http20Enabled: true
