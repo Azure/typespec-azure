@@ -62,6 +62,7 @@ function buildSubpathIndexFileImpl(
   } else {
     folders = [joinPaths(srcPath, subfolder, subpath).replace(/\\/g, "/")];
   }
+  const binder = contextManager.getContext("binder");
   for (const folder of folders) {
     const apiFilePattern = subpath === "models" ? joinPaths(folder, "models.ts") : folder;
     const apiFiles = project.getSourceFiles().filter((file) => {
@@ -78,8 +79,8 @@ function buildSubpathIndexFileImpl(
     if (apiFiles.length === 0) {
       continue;
     }
-    const binder = contextManager.getContext("binder");
     const indexFilePath = `${folder}/index.ts`;
+    const existingIndexFile = project.getSourceFile(indexFilePath);
     let indexFile: SourceFile | undefined;
     for (const file of apiFiles) {
       const filePath = file.getFilePath();
@@ -91,7 +92,7 @@ function buildSubpathIndexFileImpl(
       if (skipFiles.some((skipFile) => filePath.endsWith(skipFile))) {
         continue;
       }
-      if (filePath === indexFilePath) {
+      if (file === existingIndexFile) {
         continue;
       }
 

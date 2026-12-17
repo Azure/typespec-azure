@@ -26,11 +26,12 @@ export function generateCrossLanguageDefinitionFile(dpgContext: SdkContext): {
       model.crossLanguageDefinitionId;
   }
   for (const enm of dpgContext.sdkPackage.enums) {
+    const isApiVersionEnum = enm.usage === UsageFlags.ApiVersionEnum;
     // Skip api version enum for multi-service scenarios since each service may have different versions
-    if (dpgContext.emitterOptions?.isMultiService && enm.usage === UsageFlags.ApiVersionEnum) {
+    if (dpgContext.emitterOptions?.isMultiService && isApiVersionEnum) {
       continue;
     }
-    if (enm.access === "internal" && enm.usage !== UsageFlags.ApiVersionEnum) {
+    if (enm.access === "internal" && !isApiVersionEnum) {
       continue;
     }
     CrossLanguageDefinitionId[`${packageName}!Known${enm.name}:enum`] =
