@@ -285,12 +285,14 @@ export const lroResponseMismatchRule = createRule({
 
     return {
       root: (program: Program) => {
+        const checkedActions = new Set<Operation>();
         for (const resource of getArmResources(program)) {
           const lifecycle = resource.operations.lifecycle;
 
           // Check resource-level POST actions
           for (const op of Object.values(resource.operations.actions)) {
             if (op.httpOperation.verb === "post") {
+              checkedActions.add(op.operation);
               validatePostOperation(op);
             }
           }
@@ -311,9 +313,9 @@ export const lroResponseMismatchRule = createRule({
           }
         }
 
-        // Check provider-level actions
+        // Registered actions without a resolved instance can also appear as provider operations.
         for (const op of resolveArmResources(program).providerOperations ?? []) {
-          if (op.httpOperation.verb === "post") {
+          if (op.httpOperation.verb === "post" && !checkedActions.has(op.operation)) {
             validatePostOperation(op);
           }
         }
