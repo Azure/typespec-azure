@@ -93,6 +93,7 @@ export interface TCGCContext {
   __namingContextPath: ContextNode[]; // Stack tracking the current traversal position for naming anonymous types.
   __orphanTypesCache?: (Model | Enum | Union)[]; // cached result of listOrphanTypes to avoid repeated namespace traversals
   __serviceToVersionsSdkEnum?: Map<Namespace, SdkEnumType>; // the SDK enum type for the versions enum (for each service).
+  __serviceAudienceEnumCache: Map<Namespace, SdkEnumType | undefined>; // cached service-level extensible audience enum per service namespace.
   __mutatedGlobalNamespace?: Namespace; // the root of all tsp namespaces for this instance. Starting point for traversal, so we don't call mutation multiple times
   __mutatedRealm?: unsafe_Realm; // the realm that contains all mutated types for this instance
   __packageVersions?: Map<Namespace, string[]>; // the package versions (for each service) from the service versioning config and api version setting in tspconfig.
@@ -196,6 +197,11 @@ export enum InitializedByFlags {
 export interface ClientInitializationOptions {
   parameters?: Model;
   initializedBy?: InitializedByFlags;
+}
+
+export interface ClientServiceAudienceOptions {
+  name?: string;
+  members?: Record<string, string>;
 }
 
 // Types for TCGC specific type  graph
@@ -631,6 +637,8 @@ export interface SdkClientInitializationType extends SdkTypeBase {
   serviceConfigurations?: {
     defaultConfiguration: string;
     configurations: SdkServiceConfiguration[];
+    /** Shared service-level extensible audience enum synthesized from OAuth2 `<audience>/.default` scopes. */
+    audience?: SdkEnumType;
   };
   /** How to initialize a client. */
   initializedBy: InitializedByFlags;
@@ -1334,13 +1342,21 @@ export interface SdkLroServicePollingStep {
   responseBody?: SdkModelType;
 }
 
-export interface SdkOperationLink {
-  kind: "link";
-  /** Indicates whether the link is in the response header or response body */
-  location: "ResponseHeader" | "ResponseBody" | "Self";
-  /** The property that contains the link */
-  property: SdkModelPropertyType;
-}
+export type SdkOperationLink =
+  | {
+      kind: "link";
+      /** Indicates that the link is in a response header. */
+      location: "ResponseHeader";
+      /** The response header that contains the link. */
+      property: SdkServiceResponseHeader;
+    }
+  | {
+      kind: "link";
+      /** Indicates that the link is in the response body or is the response body itself. */
+      location: "ResponseBody" | "Self";
+      /** The property that contains the link. */
+      property: SdkModelPropertyType;
+    };
 
 interface SdkLogicalOperationStep {
   /** The TypeSpec type that is returned by following a link or calling a lined operation */
@@ -1479,7 +1495,24 @@ export interface SdkPackage<TServiceOperation extends SdkServiceOperation> {
      * If value is a string, the service is versioned with the specified version.
      */
     apiVersions?: Map<string, string>;
+    /**
+     * ARM resource providers and resource types for management-plane packages.
+     * Omitted for non-ARM packages.
+     */
+    resourceProviders?: SdkResourceProviderMetadata[];
   };
+}
+
+/**
+ * ARM resource provider metadata for management-plane packages.
+ */
+export interface SdkResourceProviderMetadata {
+  /** ARM provider namespace, for example `"Microsoft.Storage"`. */
+  providerNamespace: string;
+  /** Resolved API version for these resource types, for example `"2024-01-01"` or `"all"`. Omitted when unversioned. */
+  apiVersion?: string;
+  /** Sorted, deduplicated resource types relative to the provider, for example `["storageAccounts", "storageAccounts/blobServices"]`. */
+  resourceTypes: string[];
 }
 
 /**

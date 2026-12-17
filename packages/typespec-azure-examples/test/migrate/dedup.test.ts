@@ -35,9 +35,9 @@ describe("buildLineages", () => {
       ],
       "Widgets_Get",
     );
-    // Key and file name both follow the default convention => neither title nor id.
     expect(result).toEqual([
       {
+        id: "Widgets_Get",
         request: { path: { id: "1" } },
         responses: { "200": { body: { name: "a" } } },
       },
@@ -58,7 +58,7 @@ describe("buildLineages", () => {
     expect(result[1].responses["200"].body).toEqual({ name: "b" });
   });
 
-  it("omits titles for a single lineage but keeps them for multiple", () => {
+  it("stores titles only to distinguish multiple lineages", () => {
     const single = build([collected("2023-01-01", "Widgets_Get", { name: "a" })], "Widgets_Get");
     expect(single[0].title).toBeUndefined();
 
@@ -98,10 +98,14 @@ describe("buildLineages", () => {
     ]);
   });
 
-  it("omits both title and id when they follow the default convention", () => {
-    const result = build([collected("2023-01-01", "Widgets_Get", { name: "a" })], "Widgets_Get");
+  it("keeps the legacy name when it matches the operationId", () => {
+    // TCGC derives the default name from the TypeSpec operation, whose casing can differ.
+    const result = build(
+      [collected("2023-01-01", "GeoCatalogs_Create", { name: "a" })],
+      "GeoCatalogs_Create",
+    );
     expect(result[0].title).toBeUndefined();
-    expect(result[0].id).toBeUndefined();
+    expect(result[0].id).toBe("GeoCatalogs_Create");
   });
 
   it("stores only id when the key is recoverable from the file name", () => {

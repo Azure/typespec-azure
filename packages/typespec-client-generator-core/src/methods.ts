@@ -31,7 +31,7 @@ import {
   shouldGenerateConvenient,
   shouldGenerateProtocol,
 } from "./decorators.js";
-import { getSdkHttpOperation } from "./http.js";
+import { createSdkServiceResponseHeader, getSdkHttpOperation } from "./http.js";
 import {
   type SdkArrayType,
   type SdkBuiltInType,
@@ -97,6 +97,7 @@ import {
   getSdkModelPropertyType,
   getSdkModelPropertyTypeBase,
   getSdkModelWithDiagnostics,
+  setSerializationOptions,
 } from "./types.js";
 
 function getSdkServiceOperation<TServiceOperation extends SdkServiceOperation>(
@@ -377,10 +378,10 @@ function getSdkLroServiceMethod<TServiceOperation extends SdkServiceOperation>(
   client: SdkClientType<TServiceOperation>,
 ): [SdkLroServiceMethod<TServiceOperation>, readonly Diagnostic[]] {
   const diagnostics = createDiagnosticCollector();
-  const metadata = diagnostics.pipe(getServiceMethodLroMetadata(context, operation, client))!;
   const baseServiceMethod = diagnostics.pipe(
     getSdkBasicServiceMethod<TServiceOperation>(context, operation, client),
   );
+  const metadata = diagnostics.pipe(getServiceMethodLroMetadata(context, operation, client))!;
 
   baseServiceMethod.response.type = metadata.finalResponse?.result;
   baseServiceMethod.response.resultSegments = metadata.finalResponse?.resultSegments;
@@ -440,6 +441,8 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
     if (!pollingResponseBody) continue;
     const property = getEffectiveSdkModelProperty(pollingResponseBody, selection.property);
     if (property) {
+      // Ensure JSON wire metadata exists even when the polling model is not otherwise emitted.
+      setSerializationOptions(context, property, ["application/json"]);
       operationId.push({ kind: "property", property, propertySegments: [property] });
     }
   }
@@ -546,11 +549,31 @@ function getServiceMethodLroMetadata<TServiceOperation extends SdkServiceOperati
   }
 
   function getSdkOperationLink(context: TCGCContext, link: OperationLink): SdkOperationLink {
-    return {
-      kind: "link",
-      location: link.location,
-      property: diagnostics.pipe(getSdkModelPropertyType(context, link.property)),
-    };
+    switch (link.location) {
+      case "ResponseHeader":
+        return {
+          kind: "link",
+          location: link.location,
+          property:
+            context.__responseHeaderCache.get(link.property) ??
+            diagnostics.pipe(createSdkServiceResponseHeader(context, link.property, operation)),
+        };
+      case "ResponseBody": {
+        const property = diagnostics.pipe(getSdkModelPropertyType(context, link.property));
+        setSerializationOptions(context, property, ["application/json"]);
+        return {
+          kind: "link",
+          location: link.location,
+          property,
+        };
+      }
+      case "Self":
+        return {
+          kind: "link",
+          location: link.location,
+          property: diagnostics.pipe(getSdkModelPropertyType(context, link.property)),
+        };
+    }
   }
 
   function getSdkOperationReference<TServiceOperation extends SdkServiceOperation>(
