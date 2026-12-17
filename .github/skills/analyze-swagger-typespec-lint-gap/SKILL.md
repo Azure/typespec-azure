@@ -188,6 +188,16 @@ compliant control. Run the owning native package's tests and injected-package
 controls for official runs. For legacy fixture runs, use the repository's
 validation command and `audit:noise` to find incidental or unmapped diagnostics.
 
+For every behavior row in section 4, verify the claimed predicate, exemption,
+and test coverage directly in the actual Swagger and TypeSpec rule source/test
+files (`file:line`), rather than summarizing from memory or prior reports.
+When genuine Swagger corpus violations are zero (or `< 5`, including baselines
+where all observed hits are external-file false positives), corpus overlap tests
+only false-positive rate and cannot establish recall: require executed synthetic
+violating and compliant controls covering every material Swagger branch. Never
+credit project-level overlap without verifying defect/location-level matching on
+the same check.
+
 `audit:noise` is supporting evidence only. It does not establish target
 identity, prove compliant behavior, or replace real-service analysis.
 
@@ -310,7 +320,11 @@ For each investigated gap, record separately in its grouped supporting evidence:
   comparison/population artifacts, existing responsible TypeSpec policies with
   authored suppressions, genuinely missing behavior, modeling/spec issues and
   unresolved/deferred policy. Check existing owning rules before proposing a
-  duplicate check.
+  duplicate check. Before attributing uncovered Swagger findings to another
+  delegated TypeSpec rule, inspect the delegated rule's actual source traversal
+  (for example, rules iterating `getArmResources(program)` skip custom, legacy,
+  and provider-level routes) and verify observed hits on those delegated
+  endpoints.
 - **Analysis and proposed action:** weigh coverage benefit against
   implementation complexity, diagnostic noise and maintenance. Recommend the
   smallest justified owning-rule fix, spec/model correction, comparison repair,
@@ -401,6 +415,17 @@ and justify applicability; never silently relabel old data as a new-head run.
 This publication check does not fetch moving refs mid-run, rerun on every SHA,
 refresh the immutable Swagger baseline or waive review/checkpoint/replay gates.
 
+Before pushing any new or refreshed `migration.md` (and its `members/*/migration.md`
+notes), run the deterministic contract and link validator from the tooling root:
+
+```powershell
+python -X utf8 .github\skills\analyze-swagger-typespec-lint-gap\validate_migration_report.py `
+  <path-to-migration.md> --check-members --git-repo <evidence-worktree> --git-ref HEAD
+```
+
+Fix every reported heading, table-schema, terminology, boilerplate-stub, or
+missing/uncommitted relative-link error before pushing.
+
 ### Reader-facing report
 
 Keep `migration.md` concise and focused on reviewer-facing analysis. Use
@@ -450,6 +475,13 @@ Use exactly four numbered sections followed by an unnumbered `NOTES` section:
    TypeSpec-only findings and investigate them. Missing attribution is
    **unassessed**, not evidence that a finding is out of scope or compliant.
    Keep unfiltered totals and exclusion reasons in the appendix.
+
+   For a mixed `production` + `stagingOnly` many-to-one group where the latest
+   frozen production baseline has no staging supplement, keep the three-column
+   section 2 scorecard strictly production-scoped on the latest baseline, note
+   the separate immutable staging supplement scope in section 2 prose, and keep
+   staging reconciliation in the `stagingOnly` member report without summing
+   overlapping production and staging counts.
 
    Follow the table with a brief **Analysis:** describing the quantified
    observed coverage, material missing/deferred behavior and limitations,
