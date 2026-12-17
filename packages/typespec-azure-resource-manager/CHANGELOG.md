@@ -1,5 +1,29 @@
 # Change Log - @azure-tools/typespec-azure-resource-manager
 
+## 0.75.1
+
+### Features
+
+- [#6221](https://github.com/Azure/typespec-azure/pull/6221) Add `provider-or-resource-operation` to check ARM resource-shaped operations, exact resource model registration, and explicit provider classification. Add `@providerOperation`, `getProviderOperation`, `isProviderOperation`, and `isResourceOperation`, and automatically classify standard provider templates.
+  
+  `resolveArmResources` now lists every `@providerOperation` operation in `providerOperations` exactly once, including operations declared directly in a namespace. An operation that is also associated with a registered resource stays with that resource.
+  
+  Update `use-operation-decorator` to respect explicit provider classification and GET resource actions.
+- [#6368](https://github.com/Azure/typespec-azure/pull/6368) Add `arm-resource-action-attachment` linter rule that flags resource `POST` actions whose path contains additional `type/{name}` segments beyond the instance path of the resource they are attached to. The rule is included in ARM `all` and disabled in the `resource-manager` ruleset.
+- [#6258](https://github.com/Azure/typespec-azure/pull/6258) Add opt-in validation for declared ARM resource list operations. The `resource-missing-list` rule checks each resource's required collection paths without evaluating individual API versions.
+- [#6314](https://github.com/Azure/typespec-azure/pull/6314) Add `@Azure.ResourceManager.Legacy.nonStandardResource` decorator and `Legacy.NonStandardResource`, `Legacy.NonStandardProxyResource`, `Legacy.NonStandardTrackedResource` and `Legacy.NonStandardExtensionResource` templates to register existing resource models that do not follow the standard resource shape. The decorator does not change the emitted schema; the templates exclude inapplicable metadata such as a `@path` `name` property from the payload by default, which can be changed with the `IncludeInapplicableMetadataInPayload` template parameter. These should only be used to describe existing stable APIs.
+- [#6263](https://github.com/Azure/typespec-azure/pull/6263) Add `Azure.ResourceManager.Legacy.nonStandardResourceOperation` to override a resource operation's associated model, operation type, logical resource name, and action-segment behavior.
+- [#5895](https://github.com/Azure/typespec-azure/pull/5895) Add `use-provider-operation-verb` to report ARM provider operations that use an HTTP method other than GET or POST.
+- [#6370](https://github.com/Azure/typespec-azure/pull/6370) Add the `model-as-resource` linter rule, which reports ARM actions and unregistered operations whose resolved HTTP verb, path, and response describe a resource operation.
+- [#6188](https://github.com/Azure/typespec-azure/pull/6188) Add the opt-in `tracked-resource-required-operations` rule for PUT and PATCH operations.
+- [#6262](https://github.com/Azure/typespec-azure/pull/6262) Add `use-standard-operations-response` to require provider operations endpoints to return `Azure.ResourceManager.CommonTypes.OperationListResult`.
+
+### Bug Fixes
+
+- [#6453](https://github.com/Azure/typespec-azure/pull/6453) Resolve ARM resource instances from registered PATCH and DELETE operations in `resolveArmResources`. Registered actions that do not match a resource are returned in `providerOperations` alongside unmatched lists, retaining their resource metadata.
+- [#5895](https://github.com/Azure/typespec-azure/pull/5895) Clarify the `use-operation-decorator` warning by recommending standard ARM operation templates and listing the matching `operationType` values for generic resource operation decorators.
+
+
 ## 0.75.0
 
 ### Features

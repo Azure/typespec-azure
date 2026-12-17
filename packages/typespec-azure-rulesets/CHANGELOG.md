@@ -1,5 +1,15 @@
 # Changelog - @azure-tools/typespec-azure-rulesets
 
+## 0.75.1
+
+### Features
+
+- [#6368](https://github.com/Azure/typespec-azure/pull/6368) Add `arm-resource-action-attachment` linter rule that flags resource `POST` actions whose path contains additional `type/{name}` segments beyond the instance path of the resource they are attached to. The rule is included in ARM `all` and disabled in the `resource-manager` ruleset.
+- [#6258](https://github.com/Azure/typespec-azure/pull/6258) Add opt-in validation for declared ARM resource list operations. The `resource-missing-list` rule checks each resource's required collection paths without evaluating individual API versions.
+- [#5895](https://github.com/Azure/typespec-azure/pull/5895) Add `use-provider-operation-verb` to report ARM provider operations that use an HTTP method other than GET or POST.
+- [#6188](https://github.com/Azure/typespec-azure/pull/6188) Add the opt-in `tracked-resource-required-operations` rule for PUT and PATCH operations.
+
+
 ## 0.75.0
 
 ### Features
