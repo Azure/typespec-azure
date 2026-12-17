@@ -102,6 +102,15 @@ reason() { # Azure's reason for the last failure (some CLI versions print "conte
   sleep 15 # the activity log lags a few seconds
   az monitor activity-log list --resource-group "$RG" --offset 15m \
     --query "[?status.value=='Failed'] | [0].properties.statusMessage" -o tsv >&2
+  # A policy denial names its policies only here; print each one's name.
+  az monitor activity-log list --resource-group "$RG" --offset 15m \
+    --query "[?operationName.value=='Microsoft.Authorization/policies/deny/action'] | [0].properties.policies" \
+    -o tsv 2>/dev/null | python3 -c '
+import json, sys
+text = sys.stdin.read().strip()
+for p in json.loads(text) if text else []:
+    print("  denied by policy:", p.get("policyDefinitionDisplayName") or p.get("policyDefinitionName"), "|", p.get("policyDefinitionId"))
+' >&2 || true
 }
 if ! az deployment group validate --resource-group "$RG" --template-file "$HERE/main.bicep" \
   --parameters "${PARAMS[@]}" --query properties.provisioningState -o tsv; then

@@ -122,6 +122,8 @@ resource network 'Microsoft.Network/virtualNetworks@2024-05-01' = {
         name: 'container-apps'
         properties: {
           addressPrefix: '10.40.0.0/23'
+          // Required by Microsoft policy; the environment's own load balancer handles outbound.
+          defaultOutboundAccess: false
           networkSecurityGroup: { id: nsg.id }
           delegations: [
             { name: 'container-apps', properties: { serviceName: 'Microsoft.App/environments' } }
