@@ -1,9 +1,11 @@
-// App Service entry point: the published dashboard plus the review API, backed by Cosmos DB.
-// Settings (App Service application settings, written by infra/main.bicep):
+// Container Apps entry point: the published dashboard plus the review API, backed by Cosmos DB.
+// Settings (container environment variables, written by azure/main.bicep):
 //   COSMOS_ENDPOINT, COSMOS_DATABASE, COSMOS_CONTAINER  where reviews are stored
 //   SDK_METRICS_REVIEWERS  comma-separated sign-in names allowed to review, or "*"
 //   SITE_DIR  the published site folder (default: ./site next to this file)
-//   WEBSITE_AUTH_ENABLED  set by App Service when its sign-in is on; required to trust it
+//   SDK_METRICS_TRUST_AUTH_HEADERS  "true" when Container Apps sign-in is on; required to trust
+//     its x-ms-client-principal-* headers (WEBSITE_AUTH_ENABLED does the same on App Service)
+//   AZURE_CLIENT_ID  the managed identity DefaultAzureCredential uses
 import { fileURLToPath } from "node:url";
 import { parseReviewers } from "../reviews.ts";
 import { createReviewServer } from "../server.ts";
@@ -24,7 +26,9 @@ const server = createReviewServer({
   siteDirectory: process.env.SITE_DIR ?? fileURLToPath(new URL("./site", import.meta.url)),
   store,
   reviewers: parseReviewers(process.env.SDK_METRICS_REVIEWERS),
-  trustAuthHeaders: process.env.WEBSITE_AUTH_ENABLED?.toLowerCase() === "true",
+  trustAuthHeaders:
+    process.env.SDK_METRICS_TRUST_AUTH_HEADERS?.toLowerCase() === "true" ||
+    process.env.WEBSITE_AUTH_ENABLED?.toLowerCase() === "true",
 });
 const port = Number(process.env.PORT ?? 8080);
 server.listen(port, () => console.log(`SDK customization metrics listening on ${port}`));

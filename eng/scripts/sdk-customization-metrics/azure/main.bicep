@@ -1,15 +1,18 @@
 // Hosting for the SDK customization metrics dashboard with human review.
 //
-//   App Service (Linux, Node)  serves the published dashboard and /api/reviews
+//   Container App (consumption)  serves the published dashboard and /api/reviews
 //     - built-in sign-in (Microsoft Entra ID) identifies reviewers
-//     - system-assigned managed identity reads and writes Cosmos DB
+//     - a user-assigned managed identity pulls the image and reads and writes Cosmos DB
+//   Container registry (Basic)   holds the site image the deploy workflow builds
 //   Cosmos DB for NoSQL (serverless)  stores submitted reviews; key access disabled
 //
-// Deploy into an existing resource group:
-//   az deployment group create -g <group> -f main.bicep -p reviewers='a@x.com,b@x.com' \
-//     authClientId=<app registration client id> authTenantId=<tenant of the reviewers>
-// The deploying identity needs Contributor on the group (no role-assignment rights are
-// needed: Cosmos DB data access is granted with a Cosmos DB SQL role assignment).
+// Container Apps rather than App Service: internal Microsoft subscriptions start with an App
+// Service quota of zero for every plan size, and Container Apps does not use that quota.
+//
+// azure/setup.sh deploys this once (with a placeholder image) and grants the registry roles;
+// the deploy workflow then redeploys it with each new image. The deploying identity needs
+// Contributor on the group only: no role assignments are made here (Cosmos DB data access
+// uses a Cosmos DB SQL role assignment; registry roles are granted by setup.sh).
 
 @description('Azure region for all resources.')
 param location string = resourceGroup().location
@@ -28,12 +31,11 @@ param authClientId string = ''
 @description('Tenant that reviewers sign in with.')
 param authTenantId string = tenant().tenantId
 
-@description('App Service Linux runtime.')
-param linuxFxVersion string = 'NODE|22-lts'
+@description('Site image. The default is a public placeholder, used until the first deploy.')
+param image string = 'mcr.microsoft.com/k8se/quickstart:latest'
 
-@description('App Service plan size. B1 is the smallest that supports Always On; F1 (free) works but sleeps when idle.')
-param planSku string = 'B1'
-
+var placeholderImage = 'mcr.microsoft.com/k8se/quickstart:latest'
+var usesPlaceholder = image == placeholderImage
 var suffix = uniqueString(resourceGroup().id, namePrefix)
 var databaseName = 'sdkmetrics'
 var containerName = 'reviews'
@@ -73,90 +75,102 @@ resource reviewsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/co
   }
 }
 
-resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
-  name: '${namePrefix}-plan-${suffix}'
+resource appIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: 'id-${namePrefix}-app'
   location: location
-  kind: 'linux'
-  sku: { name: planSku }
-  properties: { reserved: true }
 }
 
-resource site 'Microsoft.Web/sites@2024-04-01' = {
+resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
+  name: '${namePrefix}${suffix}'
+  location: location
+  sku: { name: 'Basic' }
+  properties: { adminUserEnabled: false }
+}
+
+resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+  name: '${namePrefix}-env-${suffix}'
+  location: location
+  properties: {}
+}
+
+resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: '${namePrefix}-${suffix}'
   location: location
-  kind: 'app,linux'
-  identity: { type: 'SystemAssigned' }
+  identity: { type: 'UserAssigned', userAssignedIdentities: { '${appIdentity.id}': {} } }
   properties: {
-    serverFarmId: plan.id
-    httpsOnly: true
-    siteConfig: {
-      linuxFxVersion: linuxFxVersion
-      appCommandLine: 'node server.mjs'
-      alwaysOn: !startsWith(planSku, 'F') && !startsWith(planSku, 'D') // not available on Free or Shared
-      ftpsState: 'Disabled'
-      minTlsVersion: '1.2'
-      http20Enabled: true
-      healthCheckPath: '/healthz'
-      appSettings: [
-        { name: 'COSMOS_ENDPOINT', value: cosmos.properties.documentEndpoint }
-        { name: 'COSMOS_DATABASE', value: databaseName }
-        { name: 'COSMOS_CONTAINER', value: containerName }
-        { name: 'SDK_METRICS_REVIEWERS', value: reviewers }
-        // The deployment is a prebuilt bundle; nothing to install on the server.
-        { name: 'SCM_DO_BUILD_DURING_DEPLOYMENT', value: 'false' }
+    managedEnvironmentId: environment.id
+    configuration: {
+      ingress: {
+        external: true
+        targetPort: usesPlaceholder ? 80 : 8080
+        transport: 'auto'
+        allowInsecure: false
+      }
+      registries: usesPlaceholder ? [] : [{ server: registry.properties.loginServer, identity: appIdentity.id }]
+    }
+    template: {
+      containers: [
+        {
+          name: 'site'
+          image: image
+          resources: { cpu: json('0.25'), memory: '0.5Gi' }
+          env: [
+            { name: 'PORT', value: '8080' }
+            { name: 'COSMOS_ENDPOINT', value: cosmos.properties.documentEndpoint }
+            { name: 'COSMOS_DATABASE', value: databaseName }
+            { name: 'COSMOS_CONTAINER', value: containerName }
+            { name: 'SDK_METRICS_REVIEWERS', value: reviewers }
+            // DefaultAzureCredential picks the user-assigned identity by its client id.
+            { name: 'AZURE_CLIENT_ID', value: appIdentity.properties.clientId }
+            // Trust the sign-in headers only when Container Apps sign-in is in front of the app.
+            { name: 'SDK_METRICS_TRUST_AUTH_HEADERS', value: empty(authClientId) ? 'false' : 'true' }
+          ]
+          probes: usesPlaceholder ? [] : [
+            { type: 'Liveness', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 30 }
+            { type: 'Readiness', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 10 }
+          ]
+        }
       ]
+      // Scales to zero when idle: the first visit after a quiet spell takes a few seconds.
+      scale: { minReplicas: 0, maxReplicas: 1 }
     }
   }
 }
 
-// Deployments use Microsoft Entra tokens (GitHub OIDC), never publishing passwords.
-resource ftpCredentials 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2024-04-01' = {
-  parent: site
-  name: 'ftp'
-  properties: { allow: false }
-}
-
-resource scmCredentials 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2024-04-01' = {
-  parent: site
-  name: 'scm'
-  properties: { allow: false }
-}
-
 // Sign-in is optional for visitors (the dashboard is public); the API requires it to submit.
-resource auth 'Microsoft.Web/sites/config@2024-04-01' = if (!empty(authClientId)) {
-  parent: site
-  name: 'authsettingsV2'
+resource auth 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (!empty(authClientId)) {
+  parent: app
+  name: 'current'
   properties: {
     platform: { enabled: true }
-    globalValidation: {
-      requireAuthentication: false
-      unauthenticatedClientAction: 'AllowAnonymous'
-    }
+    globalValidation: { unauthenticatedClientAction: 'AllowAnonymous' }
     identityProviders: {
       azureActiveDirectory: {
         enabled: true
         registration: {
-          openIdIssuer: '${environment().authentication.loginEndpoint}${authTenantId}/v2.0'
+          openIdIssuer: '${az.environment().authentication.loginEndpoint}${authTenantId}/v2.0'
           clientId: authClientId
         }
         validation: { allowedAudiences: [authClientId, 'api://${authClientId}'] }
       }
     }
-    login: { tokenStore: { enabled: true } }
   }
 }
 
 resource cosmosAccess 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = {
   parent: cosmos
-  name: guid(cosmos.id, site.id, cosmosDataContributor)
+  name: guid(cosmos.id, appIdentity.id, cosmosDataContributor)
   properties: {
     roleDefinitionId: '${cosmos.id}/sqlRoleDefinitions/${cosmosDataContributor}'
-    principalId: site.identity.principalId
+    principalId: appIdentity.properties.principalId
     scope: cosmos.id
   }
 }
 
-output siteName string = site.name
-output siteUrl string = 'https://${site.properties.defaultHostName}'
-output signInRedirectUri string = 'https://${site.properties.defaultHostName}/.auth/login/aad/callback'
+output appName string = app.name
+output siteUrl string = 'https://${app.properties.configuration.ingress.fqdn}'
+output signInRedirectUri string = 'https://${app.properties.configuration.ingress.fqdn}/.auth/login/aad/callback'
+output registryName string = registry.name
+output registryLoginServer string = registry.properties.loginServer
+output appIdentityPrincipalId string = appIdentity.properties.principalId
 output cosmosAccount string = cosmos.name
