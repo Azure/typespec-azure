@@ -56,6 +56,16 @@ jobs:
             --out "$RUNNER_TEMP/sdk-metrics-site" \
             ${REVIEW_SITE:+--review-site "${REVIEW_SITE%/}/sdk-customization-metrics/"} \
             ${TRACKING:+--tracking "$TRACKING"}
+      - name: Build the review site server bundle
+        # The Azure review site downloads and runs this bundle and serves this Pages copy, so
+        # nothing has to be deployed to Azure (azure/main.bicep).
+        working-directory: eng/scripts/sdk-customization-metrics/azure
+        run: |
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          mkdir -p "$RUNNER_TEMP/sdk-metrics-site/review-server"
+          cp dist/server.mjs "$RUNNER_TEMP/sdk-metrics-site/review-server/server.mjs"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/sdk-metrics-site

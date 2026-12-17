@@ -524,58 +524,45 @@ the review site. Without either flag reviewing is hidden.
 
 `azure/main.bicep` creates, in one resource group:
 
-| Resource                          | Purpose                                                              |
-| --------------------------------- | -------------------------------------------------------------------- |
-| Container App (consumption)       | Serves the dashboard and `/api/reviews` (`azure/main.ts`)            |
-| Container Apps sign-in (Entra ID) | Identifies reviewers; visitors can still read without signing in     |
-| Container registry (Basic)        | Holds the site image the deploy workflow builds (`azure/Dockerfile`) |
-| User-assigned managed identity    | The app's only credential, for the registry and the database         |
-| Cosmos DB for NoSQL (serverless)  | The `reviews` container; key access is disabled                      |
+| Resource                          | Purpose                                                             |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Container App (consumption)       | Serves the dashboard and `/api/reviews`, in its own virtual network |
+| Container Apps sign-in (Entra ID) | Identifies reviewers; visitors can still read without signing in    |
+| User-assigned managed identity    | The app's only credential, for the database                         |
+| Cosmos DB for NoSQL (serverless)  | The `reviews` container; key access is disabled                     |
+| Virtual network and NSG           | Required by Microsoft policy for Container Apps; admits web traffic |
 
-Expected cost is about US$5 a month for the registry. The app scales to zero when idle and
-stays inside the Container Apps free monthly grant at this volume (the first visit after a
-quiet spell takes a few seconds); serverless Cosmos DB is cents. The workflow
-`.github/workflows/sdk-customization-metrics-azure.yml` builds the site and server into an
-image, pushes it to the registry and redeploys `main.bicep` with it, signing in with GitHub
-OIDC (no stored passwords or keys). It runs on pushes to the dashboard branch and by hand,
-only when `SDK_METRICS_AZURE_ENABLED` is `true`.
+Nothing is deployed to Azure after setup. The app runs a stock Node.js image that, on start,
+downloads the server bundle the Pages workflow publishes (`review-server/server.mjs`) and
+serves the Pages copy of the site (cached for five minutes), answering `config.json` itself
+so the page sends reviews to this host's `/api`. New data and code therefore reach the review
+site whenever Pages republishes; code changes apply on the next replica start (the app scales
+to zero when idle, so the first visit after a quiet spell takes a few seconds).
 
-Why Container Apps: internal Microsoft subscriptions start with an App Service quota of zero
-for every plan size (`InternalSubscriptionIsOverQuotaForSku`, even where the portal's quota
-page shows room), and Container Apps does not use that quota. The API needs a managed
-identity (Microsoft subscriptions often block database keys), which rules out Static Web
-Apps' built-in functions. One small Node server that also runs locally (`cli.ts serve`)
-keeps both paths the same.
+This shape follows from three limits of Microsoft subscriptions: internal subscriptions have
+an App Service quota of zero for every plan size (`InternalSubscriptionIsOverQuotaForSku`,
+even where the portal's quota page shows room); Container Apps environments must be in a
+virtual network whose subnets set `defaultOutboundAccess: false`; and the Microsoft tenant
+only accepts GitHub OIDC tokens from repositories in Microsoft's GitHub enterprise, so a
+personal fork cannot deploy. Cost is cents a month: the app stays inside the Container Apps
+free monthly grant at this volume, and serverless Cosmos DB is billed per request.
 
 ### One-time setup
 
-Run the script (bash: macOS, Linux, WSL or Git Bash) from the repository root. It needs
-Owner on the subscription (it grants roles) and admin on the GitHub repository, and is safe
-to run again:
+From the repository root, in bash (macOS, Linux, WSL or Git Bash), signed in with
+Contributor or Owner on the subscription. Safe to run again:
 
 ```bash
 az login --tenant <tenant id>
-gh auth login
 SUB=<subscription id> TENANT=<tenant id> \
   REVIEWERS='you@microsoft.com,teammate@microsoft.com' \
   eng/scripts/sdk-customization-metrics/azure/setup.sh
 ```
 
-Optional: `RG` and `LOCATION` (default `rg-sdk-customization-metrics` in `eastus2`). It:
-
-1. Registers the resource providers and creates the resource group.
-2. Creates an identity for GitHub Actions with Contributor on that group only, trusted for
-   this repository's `sdk-metrics-azure` environment.
-3. Deploys `main.bicep` with a placeholder image, then grants the registry roles (the app
-   pulls, GitHub Actions pushes).
-4. Sets the repository variables (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`,
-   `AZURE_SUBSCRIPTION_ID`, `SDK_METRICS_AZURE_RESOURCE_GROUP`, `SDK_METRICS_REVIEWERS`,
-   `SDK_METRICS_AZURE_ENABLED`) and starts the deploy workflow, which builds and ships the
-   real site.
-
-The site comes up read-only. To add sign-in, create an app registration in the tenant your
-reviewers sign in with, using the redirect URI the script prints (for Microsoft employees
-that is the Microsoft tenant, which may need your org's app-registration process):
+Optional: `RG` and `LOCATION` (default `rg-sdk-customization-metrics` in `eastus2`). The site
+comes up read-only. To add sign-in, create an app registration in the tenant your reviewers
+sign in with, using the redirect URI the script prints (for Microsoft employees that is the
+Microsoft tenant, which may need your org's app-registration process):
 
 ```bash
 az ad app create --display-name "SDK customization metrics" \
@@ -584,12 +571,12 @@ az ad app create --display-name "SDK customization metrics" \
 ```
 
 then run the script again with `AUTH_CLIENT_ID=<appId>` (and `AUTH_TENANT_ID` if reviewers
-sign in with another tenant). That also sets `SDK_METRICS_REVIEW_SITE`, so the weekly
-workflow applies reviews from the site and the Pages copy links to it.
+sign in with another tenant), after `gh auth login`. That sets `SDK_METRICS_REVIEW_SITE`, so
+the weekly workflow applies reviews from the site and the Pages copy links to it.
 
-`SDK_METRICS_REVIEWERS` is a comma-separated list of sign-in names (usually email
-addresses) or `*` for anyone who can sign in; empty means nobody can submit. Changes take
-effect on the next deploy.
+`SDK_METRICS_REVIEWERS` (the script's `REVIEWERS`) is a comma-separated list of sign-in names
+(usually email addresses) or `*` for anyone who can sign in; empty means nobody can submit.
+Rerun the script to change it.
 
 If the subscription is deleted, run the script again into a new one; the reviews already
 applied are in git (`state/overrides`), so only reviews still pending are lost.

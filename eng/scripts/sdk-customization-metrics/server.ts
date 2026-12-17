@@ -1,8 +1,9 @@
 // Serves the published dashboard and the review API.
 //
-// In Azure this runs on App Service behind its built-in sign-in (Easy Auth), which removes any
-// client-sent X-MS-CLIENT-PRINCIPAL-* headers and sets them for signed-in users; only then are
-// those headers trusted. Locally, `cli.ts serve --dev-user NAME` signs everyone in as NAME and
+// In Azure this runs on Container Apps behind its built-in sign-in (Easy Auth), which removes
+// any client-sent X-MS-CLIENT-PRINCIPAL-* headers and sets them for signed-in users; only then
+// are those headers trusted. There the site files come from the GitHub Pages copy (`upstream`),
+// so new data reaches the review site without deploying anything to Azure. Locally, `cli.ts serve --dev-user NAME` signs everyone in as NAME and
 // emulates the /.auth endpoints the page uses.
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -10,7 +11,13 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 import { canReview, handleReviews, type Principal, type ReviewStore } from "./reviews.ts";
 
 export interface ServerOptions {
+  // Serve site files from this folder, or (when `upstream` is set) fetch them from that URL.
   siteDirectory: string;
+  // Base URL of a published copy of the site (e.g. the GitHub Pages root). Files are cached
+  // for `upstreamCacheSeconds`; every config.json is answered with `siteConfig` instead.
+  upstream?: string;
+  upstreamCacheSeconds?: number;
+  siteConfig?: Record<string, unknown>;
   store: ReviewStore;
   reviewers: string[];
   // Trust App Service sign-in headers (set only when App Service authentication is on).
@@ -87,8 +94,61 @@ async function serveFile(response: ServerResponse, root: string, pathname: strin
   }
 }
 
+interface Cached {
+  expires: number;
+  type: string;
+  body: Buffer;
+}
+const CACHE_LIMIT = 64 * 1024 * 1024;
+
+function upstreamServer(options: ServerOptions) {
+  const base = new URL(
+    options.upstream!.endsWith("/") ? options.upstream! : `${options.upstream}/`,
+  );
+  const ttl = (options.upstreamCacheSeconds ?? 300) * 1000;
+  const cache = new Map<string, Cached>();
+  let cachedBytes = 0;
+  return async (response: ServerResponse, url: URL) => {
+    const pathname = url.pathname;
+    if (pathname === "/config.json" || pathname.endsWith("/config.json"))
+      return send(response, 200, options.siteConfig ?? {}, "application/json; charset=utf-8");
+    const last = pathname.slice(pathname.lastIndexOf("/") + 1);
+    if (last && !last.includes(".")) {
+      // Folder without its slash: redirect, so the page's relative links resolve.
+      response.writeHead(301, { ...SECURITY_HEADERS, location: `${pathname}/${url.search}` });
+      return response.end();
+    }
+    const target = new URL(pathname.replace(/^\/+/, ""), base);
+    if (!target.href.startsWith(base.href)) return send(response, 404, "Not found", "text/plain");
+    const hit = cache.get(target.href);
+    if (hit && hit.expires > Date.now()) return send(response, 200, hit.body, hit.type);
+    const upstream = await fetch(target, { redirect: "follow" });
+    if (!upstream.ok) {
+      if (hit) return send(response, 200, hit.body, hit.type); // keep serving the last copy
+      return send(
+        response,
+        upstream.status === 404 ? 404 : 502,
+        "Not found",
+        "text/plain; charset=utf-8",
+      );
+    }
+    const body = Buffer.from(await upstream.arrayBuffer());
+    const type =
+      TYPES[extname(target.pathname || "index.html") || ".html"] ??
+      upstream.headers.get("content-type") ??
+      "application/octet-stream";
+    if (hit) cachedBytes -= hit.body.length;
+    if (cachedBytes + body.length <= CACHE_LIMIT) {
+      cache.set(target.href, { expires: Date.now() + ttl, type, body });
+      cachedBytes += body.length;
+    } else cache.delete(target.href);
+    send(response, 200, body, type);
+  };
+}
+
 export function createReviewServer(options: ServerOptions): Server {
   const root = resolve(options.siteDirectory);
+  const fromUpstream = options.upstream ? upstreamServer(options) : null;
   return createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? "/", "http://localhost");
@@ -116,16 +176,17 @@ export function createReviewServer(options: ServerOptions): Server {
           reviewer: canReview(principal, options.reviewers),
         });
       if (options.devUser && url.pathname.startsWith("/.auth/")) {
-        // App Service handles these in Azure; locally, signing in and out just returns.
+        // Container Apps handles these in Azure; locally, signing in and out just returns.
         const next = url.searchParams.get("post_login_redirect_uri") ?? "/";
         response.writeHead(302, { location: next.startsWith("/") ? next : "/" });
         return response.end();
       }
       if (request.method !== "GET" && request.method !== "HEAD")
         return send(response, 405, { error: "Method not allowed" });
+      if (fromUpstream) return await fromUpstream(response, url);
       return serveFile(response, root, url.pathname);
     } catch (error) {
-      // Details go to the log (App Service log stream), not to the browser.
+      // Details go to the log (the container's log stream), not to the browser.
       console.error(error);
       send(response, 500, { error: "Server error; see the service log" });
     }

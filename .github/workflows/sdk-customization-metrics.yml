@@ -144,16 +144,12 @@ jobs:
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
       - name: Republish the dashboard
-        # Pushes made with the workflow token do not trigger workflows, so dispatch Pages.
+        # Pushes made with the workflow token do not trigger workflows, so dispatch Pages. The
+        # hosted review site serves the Pages copy, so this also updates it.
         if: hashFiles('.github/workflows/sdk-customization-metrics-pages.yml') != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run sdk-customization-metrics-pages.yml --ref "$GITHUB_REF_NAME"
-      - name: Redeploy the hosted review site (only when enabled)
-        if: vars.SDK_METRICS_AZURE_ENABLED == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run sdk-customization-metrics-azure.yml --ref "$GITHUB_REF_NAME"
       - name: Report scan or review failures after preserving results
         if: >-
           steps.collect.outcome == 'failure' || steps.review.outcome == 'failure' ||
