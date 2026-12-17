@@ -256,3 +256,31 @@ it("allows multipart request bodies", async () => {
     )
     .toBeValid();
 });
+
+it("emits one warning for a concrete alias of an operation template", async () => {
+  await tester
+    .expect(
+      `
+      @post @route("/upload")
+      op Upload<T>(@body body: T): void;
+
+      op upload is Upload<bytes>;
+      `,
+    )
+    .toEmitDiagnostics([diagnostic]);
+});
+
+it("preserves diagnostics on exposed operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+      interface Uploads<T> {
+        @post upload(@body body: T): void;
+      }
+
+      @route("/upload")
+      interface WidgetUploads extends Uploads<bytes> {}
+      `,
+    )
+    .toEmitDiagnostics([diagnostic]);
+});

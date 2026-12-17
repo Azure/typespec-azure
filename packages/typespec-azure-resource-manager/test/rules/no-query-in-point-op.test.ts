@@ -230,3 +230,56 @@ it("allows query parameters on providerless DELETE operations", async () => {
     )
     .toBeValid();
 });
+
+it("emits one warning for a concrete alias of an operation template", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model Extra {
+          @query expand?: string;
+        }
+
+        @route("/providers/Microsoft.Contoso/widgets/{name}")
+        @get
+        op Read<Params extends {}>(@path name: string, ...Params): void;
+
+        op read is Read<Extra>;
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+      },
+    ]);
+});
+
+it("preserves diagnostics on exposed operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model Extra {
+          @query expand?: string;
+        }
+
+        interface Reads<Params extends {}> {
+          @get read(@path name: string, ...Params): void;
+        }
+
+        @route("/providers/Microsoft.Contoso/widgets/{name}")
+        interface Widgets extends Reads<Extra> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+      },
+    ]);
+});

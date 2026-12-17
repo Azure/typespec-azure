@@ -80,3 +80,59 @@ it("does not emit `operation-missing-api-version` when an unversioned operation 
     )
     .toBeValid();
 });
+
+it("emits one warning for a concrete alias of an operation template", async () => {
+  await tester
+    .expect(
+      `
+        @service
+        @versioned(Versions)
+        namespace Test;
+
+        enum Versions {
+          v1_0: "v1.0";
+        }
+
+        @route("/items")
+        op GetItem<T>(): T;
+
+        op getItem is GetItem<string>;
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-core/operation-missing-api-version",
+        severity: "warning",
+        message: "Operation is missing an api version parameter.",
+      },
+    ]);
+});
+
+it("preserves diagnostics on exposed operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+        @service
+        @versioned(Versions)
+        namespace Test;
+
+        enum Versions {
+          v1_0: "v1.0";
+        }
+
+        interface Items<T> {
+          @route("/items")
+          op getItem(): T;
+        }
+
+        interface ConcreteItems extends Items<string> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-core/operation-missing-api-version",
+        severity: "warning",
+        message: "Operation is missing an api version parameter.",
+      },
+    ]);
+});

@@ -152,3 +152,48 @@ it("validates the standard incorrect standard ARM template example", async () =>
 it("validates the standard correct standard ARM template example", async () => {
   await tester.expect(await readTemplateFixture(1)).toBeValid();
 });
+
+it("emits one warning for a concrete alias and ignores overridden template source routes", async () => {
+  await tester
+    .expect(
+      `
+      @service namespace Microsoft.Contoso;
+
+      @get @route("/Subscriptions/{id}")
+      op Read<T>(@path id: T): void;
+
+      op badRead is Read<string>;
+
+      @route("/subscriptions/{id}")
+      op goodRead is Read<string>;
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing",
+        message: "The path segment Subscriptions should be subscriptions.",
+      },
+    ]);
+});
+
+it("preserves diagnostics on exposed operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+      @service namespace Microsoft.Contoso;
+
+      interface Reads<T> {
+        @get read(@path id: T): void;
+      }
+
+      @route("/Subscriptions/{id}")
+      interface Widgets extends Reads<string> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/scope-path-segment-casing",
+        message: "The path segment Subscriptions should be subscriptions.",
+      },
+    ]);
+});

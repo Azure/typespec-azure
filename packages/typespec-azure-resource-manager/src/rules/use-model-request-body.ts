@@ -1,5 +1,13 @@
-import { createRule, fileRef, getLocationContext, isVoidType, type Type } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  getLocationContext,
+  isTemplateDeclarationOrInstance,
+  isVoidType,
+  type Type,
+} from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+import { isTemplatedInterfaceOperation } from "./utils.js";
 
 export const useModelRequestBodyRule = createRule({
   name: "use-model-request-body",
@@ -14,6 +22,12 @@ export const useModelRequestBodyRule = createRule({
   create(context) {
     return {
       operation: (operation) => {
+        if (
+          isTemplateDeclarationOrInstance(operation) ||
+          isTemplatedInterfaceOperation(operation)
+        ) {
+          return;
+        }
         const [httpOperation] = getHttpOperation(context.program, operation);
         const body = httpOperation.parameters.body;
         if (body === undefined || body.bodyKind === "multipart") {

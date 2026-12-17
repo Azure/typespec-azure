@@ -82,3 +82,45 @@ it("Does not emit a warning for LRO 202 response that contains the Location resp
     )
     .toBeValid();
 });
+
+it("emits one warning for a concrete alias of an operation template", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      @post @route("/providers/Microsoft.Contoso/actions")
+      op Start<T>(): { @statusCode _: 202 };
+
+      op start is Start<string>;
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/lro-location-header",
+      },
+    ]);
+});
+
+it("preserves diagnostics on exposed operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      interface AsyncActions<T> {
+        @post start(): { @statusCode _: 202 };
+      }
+
+      @route("/providers/Microsoft.Contoso/actions")
+      interface WidgetActions extends AsyncActions<string> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/lro-location-header",
+      },
+    ]);
+});

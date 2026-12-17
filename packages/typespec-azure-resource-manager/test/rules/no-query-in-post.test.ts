@@ -189,3 +189,58 @@ it("does not emit a warning for non-ARM POST operations", async () => {
     )
     .toBeValid();
 });
+
+it("emits one warning for a concrete alias of a project-local POST template", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      model Extra {
+        @query mode?: string;
+      }
+
+      @route("/providers/Microsoft.Contoso/actions")
+      @post
+      op RunAction<Params extends {}>(...Params): void;
+
+      op run is RunAction<Extra>;
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-post",
+        message:
+          "Query parameter 'mode' should be moved into the POST request body. POST operations must not contain query parameters other than api-version.",
+      },
+    ]);
+});
+
+it("preserves diagnostics on exposed POST operations inherited from a templated interface", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      model Extra {
+        @query mode?: string;
+      }
+
+      interface Actions<Params extends {}> {
+        @post run(...Params): void;
+      }
+
+      @route("/providers/Microsoft.Contoso/actions")
+      interface WidgetActions extends Actions<Extra> {}
+      `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-post",
+        message:
+          "Query parameter 'mode' should be moved into the POST request body. POST operations must not contain query parameters other than api-version.",
+      },
+    ]);
+});
