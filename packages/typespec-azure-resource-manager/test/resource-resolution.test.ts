@@ -2348,7 +2348,10 @@ interface Employees {
     expect(provider.resources).toHaveLength(0);
   });
 
-  it("does not create resolved resource from action-only operation", async () => {
+  it.each([
+    { identity: "no lifecycle operation", update: "" },
+    { identity: "PATCH", update: "update is ArmCustomPatchSync<Employee>;" },
+  ])("retains a registered action with $identity", async ({ update }) => {
     const { program } = await Tester.compile(`
 using Azure.Core;
 
@@ -2376,15 +2379,36 @@ model MoveResponse {
 
 @armResourceOperations
 interface Employees {
+  ${update}
   move is ArmResourceActionSync<Employee, MoveRequest, MoveResponse>;
 }
 `);
 
     const provider = resolveArmResources(program);
-    expect(provider.resources).toHaveLength(0);
+    const providerActions = provider.providerOperations?.filter((op) => op.name === "move");
+    const action = {
+      name: "move",
+      kind: "action",
+      resourceName: "Employee",
+      resourceModelName: "Employee",
+      path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/employees/{employeeName}/move",
+    };
+    if (update) {
+      expect(provider.resources).toHaveLength(1);
+      expect(provider.resources![0].operations.actions).toMatchObject([action]);
+      expect(providerActions).toEqual([]);
+    } else {
+      expect(provider.resources).toEqual([]);
+      expect(providerActions).toMatchObject([action]);
+    }
   });
 
-  it("creates resolved resource from createOrUpdate-only operation", async () => {
+  it.each([
+    ["createOrUpdate", "ArmResourceCreateOrReplaceAsync", true],
+    ["update", "ArmCustomPatchSync", true],
+    ["delete", "ArmResourceDeleteSync", true],
+    ["checkExistence", "ArmResourceCheckExistence", false],
+  ] as const)("resolves an instance with only %s", async (kind, template, hasIdentity) => {
     const { program } = await Tester.compile(`
 using Azure.Core;
 
@@ -2403,20 +2427,22 @@ model EmployeeProperties {
 
 @armResourceOperations
 interface Employees {
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;
+  ${kind} is ${template}<Employee>;
 }
 `);
 
     const provider = resolveArmResources(program);
+    if (!hasIdentity) {
+      expect(provider.resources).toEqual([]);
+      return;
+    }
     expect(provider.resources).toHaveLength(1);
     const employee = provider.resources![0];
     ok(employee);
     checkResolvedOperations(employee, {
       operations: {
         lifecycle: {
-          createOrUpdate: [
-            { operationGroup: "Employees", name: "createOrUpdate", kind: "createOrUpdate" },
-          ],
+          [kind]: [{ operationGroup: "Employees", name: kind, kind }],
         },
       },
       resourceType: {
@@ -2427,6 +2453,7 @@ interface Employees {
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/employees/{employeeName}",
     });
+    expect(provider.providerOperations?.map((op) => op.name)).not.toContain(kind);
   });
 
   it("collects operation information for extension resources", async () => {
