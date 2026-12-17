@@ -85,14 +85,22 @@ else
   echo "Federated credential already exists ($SUBJECT)"
 fi
 
-step "Azure resources (main.bicep) — takes a few minutes"
+step "Azure resources (main.bicep, plan size $PLAN_SKU) — takes a few minutes"
+PARAMS=(reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" authTenantId="$AUTH_TENANT_ID"
+  planSku="$PLAN_SKU")
+# Validate first: a rejected template is otherwise hidden by an Azure CLI bug ("content ...
+# already consumed") and leaves the previous deployment's errors in place.
+if ! az deployment group validate --resource-group "$RG" --template-file "$HERE/main.bicep" \
+  --parameters "${PARAMS[@]}" --query properties.provisioningState -o tsv; then
+  echo "The template was rejected (see the error above); nothing was deployed." >&2
+  exit 1
+fi
 if ! az deployment group create --resource-group "$RG" --name sdk-customization-metrics \
-  --template-file "$HERE/main.bicep" \
-  --parameters reviewers="$REVIEWERS" authClientId="$AUTH_CLIENT_ID" authTenantId="$AUTH_TENANT_ID" \
-    planSku="$PLAN_SKU" \
+  --template-file "$HERE/main.bicep" --parameters "${PARAMS[@]}" \
   --query properties.provisioningState -o tsv; then
-  # Some Azure CLI versions hide the real error ("content ... already consumed"); show it.
-  echo "Deployment failed. Failed operations:" >&2
+  echo "Deployment failed:" >&2
+  az deployment group show --resource-group "$RG" --name sdk-customization-metrics \
+    --query "{started:properties.timestamp, planSku:properties.parameters.planSku.value}" -o json >&2
   az deployment operation group list --resource-group "$RG" --name sdk-customization-metrics \
     --query "[?properties.provisioningState=='Failed'].{resource:properties.targetResource.resourceType, error:properties.statusMessage.error.message}" \
     -o json >&2
