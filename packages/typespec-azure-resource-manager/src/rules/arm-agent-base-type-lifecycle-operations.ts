@@ -1,17 +1,10 @@
-import {
-  type Model,
-  type Program,
-  createRule,
-  fileRef,
-  getNamespaceFullName,
-  paramMessage,
-} from "@typespec/compiler";
+import { type Model, fileRef, getNamespaceFullName, paramMessage } from "@typespec/compiler";
 import { getParentResource } from "@typespec/rest";
 
 import { type AzureBaseTypeInfo, getAzureBaseTypes } from "../base-types.js";
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
-export const armAgentBaseTypeLifecycleOperationsRule = createRule({
+export const armAgentBaseTypeLifecycleOperationsRule = createArmRule({
   name: "arm-agent-base-type-lifecycle-operations",
   docs: fileRef.fromPackageRoot("src/rules/arm-agent-base-type-lifecycle-operations.md"),
   severity: "warning",
@@ -23,45 +16,42 @@ export const armAgentBaseTypeLifecycleOperationsRule = createRule({
   },
   create(context) {
     return {
-      root: (program: Program) => {
-        const resources = getArmResources(program);
+      armResource: (agentResource, resources) => {
+        if (!hasAgentBaseType(agentResource.typespecType)) {
+          return;
+        }
 
-        // Identify agent resources
-        const agentResources = resources.filter((r) => hasAgentBaseType(r.typespecType));
+        // Find child resources whose @parentResource points to this agent
+        const children = resources.filter((r) => {
+          const parent = getParentResource(context.program, r.typespecType);
+          return parent === agentResource.typespecType;
+        });
 
-        for (const agentResource of agentResources) {
-          // Find child resources whose @parentResource points to this agent
-          const children = resources.filter((r) => {
-            const parent = getParentResource(context.program, r.typespecType);
-            return parent === agentResource.typespecType;
-          });
+        for (const child of children) {
+          const childProps = child.typespecType.properties.get("properties");
+          if (childProps?.type.kind !== "Model") continue;
 
-          for (const child of children) {
-            const childProps = child.typespecType.properties.get("properties");
-            if (childProps?.type.kind !== "Model") continue;
+          const isConversation = isConversationProperties(childProps.type);
+          const isResponse = isResponseProperties(childProps.type);
 
-            const isConversation = isConversationProperties(childProps.type);
-            const isResponse = isResponseProperties(childProps.type);
+          if (!isConversation && !isResponse) continue;
 
-            if (!isConversation && !isResponse) continue;
+          // Check lifecycle operations
+          const lifecycle = child.operations.lifecycle;
+          const missing: string[] = [];
+          if (!lifecycle.createOrUpdate) missing.push("create");
+          if (!lifecycle.read) missing.push("read");
+          if (!lifecycle.update) missing.push("update");
+          if (!lifecycle.delete) missing.push("delete");
 
-            // Check lifecycle operations
-            const lifecycle = child.operations.lifecycle;
-            const missing: string[] = [];
-            if (!lifecycle.createOrUpdate) missing.push("create");
-            if (!lifecycle.read) missing.push("read");
-            if (!lifecycle.update) missing.push("update");
-            if (!lifecycle.delete) missing.push("delete");
-
-            if (missing.length > 0) {
-              context.reportDiagnostic({
-                format: {
-                  resourceName: child.typespecType.name,
-                  missing: missing.join(", "),
-                },
-                target: child.typespecType,
-              });
-            }
+          if (missing.length > 0) {
+            context.reportDiagnostic({
+              format: {
+                resourceName: child.typespecType.name,
+                missing: missing.join(", "),
+              },
+              target: child.typespecType,
+            });
           }
         }
       },

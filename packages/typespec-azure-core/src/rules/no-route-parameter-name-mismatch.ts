@@ -1,13 +1,7 @@
-import {
-  createRule,
-  fileRef,
-  getNamespaceFullName,
-  ignoreDiagnostics,
-  type Operation,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation, type HttpOperationPathParameter } from "@typespec/http";
-import { isExcludedCoreType, isTemplatedInterfaceOperation } from "./utils.js";
+import { fileRef, getNamespaceFullName, type Operation, paramMessage } from "@typespec/compiler";
+import type { HttpOperationPathParameter } from "@typespec/http";
+import { createHttpRule } from "./http-rule.js";
+import { isExcludedCoreType } from "./utils.js";
 
 interface PathParamInfo {
   name: string;
@@ -32,7 +26,7 @@ function getFullyQualifiedOperationName(operation: Operation): string {
   return parts.join(".");
 }
 
-export const noRouteParameterNameMismatchRule = createRule({
+export const noRouteParameterNameMismatchRule = createHttpRule({
   name: "no-route-parameter-name-mismatch",
   docs: fileRef.fromPackageRoot("src/rules/no-route-parameter-name-mismatch.md"),
   description: "Ensure that operations with the same path use consistent path parameter names.",
@@ -46,11 +40,9 @@ export const noRouteParameterNameMismatchRule = createRule({
     const pathMap = new Map<string, OperationPathInfo>();
 
     return {
-      operation: (operation: Operation) => {
+      httpOperation: (httpOp) => {
+        const operation = httpOp.operation;
         if (isExcludedCoreType(context.program, operation)) return;
-        if (isTemplatedInterfaceOperation(operation)) return;
-
-        const httpOp = ignoreDiagnostics(getHttpOperation(context.program, operation));
 
         // Get path parameters
         const pathParams = httpOp.parameters.parameters.filter(

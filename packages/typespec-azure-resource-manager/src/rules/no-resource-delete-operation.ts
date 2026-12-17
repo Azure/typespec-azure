@@ -1,11 +1,11 @@
-import { type Model, createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getArmResources } from "../resource.js";
+import { fileRef, paramMessage } from "@typespec/compiler";
+import { createArmRule } from "./arm-rule.js";
 import { getInterface } from "./utils.js";
 
 /**
  * verify an resource should have delete operation
  */
-export const deleteOperationMissingRule = createRule({
+export const deleteOperationMissingRule = createArmRule({
   name: "no-resource-delete-operation",
   docs: fileRef.fromPackageRoot("src/rules/no-resource-delete-operation.md"),
   severity: "warning",
@@ -16,17 +16,14 @@ export const deleteOperationMissingRule = createRule({
   },
   create(context) {
     return {
-      model: (model: Model) => {
-        const resources = getArmResources(context.program);
-        const armResource = resources.find((re) => re.typespecType === model);
+      armResource: (armResource) => {
         if (
-          armResource &&
           armResource.operations.lifecycle.createOrUpdate &&
           !armResource.operations.lifecycle.delete
         ) {
           const resourceInterface = getInterface(armResource);
           context.reportDiagnostic({
-            target: resourceInterface ?? model,
+            target: resourceInterface ?? armResource.typespecType,
             format: {
               name: armResource.name,
             },

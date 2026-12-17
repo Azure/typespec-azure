@@ -1,5 +1,4 @@
 import {
-  createRule,
   getNamespaceFullName,
   isVoidType,
   type Model,
@@ -18,7 +17,7 @@ import {
   isStatusCode,
 } from "@typespec/http";
 import type { ArmResourceOperation } from "../operations.js";
-import { getArmResources, resolveArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
 /**
  * Get the Response type from an operation's template parameter.
@@ -104,7 +103,7 @@ function isHeaderOnlyModel(program: Program, type: Type): boolean {
 /**
  * Verify that the final result of an ARM LRO operation matches the expected response.
  */
-export const lroResponseMismatchRule = createRule({
+export const lroResponseMismatchRule = createArmRule({
   name: "lro-response-mismatch",
   severity: "warning",
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/lro-response-mismatch",
@@ -284,38 +283,35 @@ export const lroResponseMismatchRule = createRule({
     }
 
     return {
-      root: (program: Program) => {
-        for (const resource of getArmResources(program)) {
-          const lifecycle = resource.operations.lifecycle;
+      armResource: (resource) => {
+        const lifecycle = resource.operations.lifecycle;
 
-          // Check resource-level POST actions
-          for (const op of Object.values(resource.operations.actions)) {
-            if (op.httpOperation.verb === "post") {
-              validatePostOperation(op);
-            }
-          }
-
-          // Check PUT (createOrUpdate) lifecycle operation
-          if (lifecycle.createOrUpdate) {
-            validatePutOrPatchOperation(lifecycle.createOrUpdate, resource.typespecType, "put");
-          }
-
-          // Check PATCH (update) lifecycle operation
-          if (lifecycle.update) {
-            validatePutOrPatchOperation(lifecycle.update, resource.typespecType, "patch");
-          }
-
-          // Check DELETE lifecycle operation
-          if (lifecycle.delete) {
-            validateDeleteOperation(lifecycle.delete);
-          }
-        }
-
-        // Check provider-level actions
-        for (const op of resolveArmResources(program).providerOperations ?? []) {
+        // Check resource-level POST actions
+        for (const op of Object.values(resource.operations.actions)) {
           if (op.httpOperation.verb === "post") {
             validatePostOperation(op);
           }
+        }
+
+        // Check PUT (createOrUpdate) lifecycle operation
+        if (lifecycle.createOrUpdate) {
+          validatePutOrPatchOperation(lifecycle.createOrUpdate, resource.typespecType, "put");
+        }
+
+        // Check PATCH (update) lifecycle operation
+        if (lifecycle.update) {
+          validatePutOrPatchOperation(lifecycle.update, resource.typespecType, "patch");
+        }
+
+        // Check DELETE lifecycle operation
+        if (lifecycle.delete) {
+          validateDeleteOperation(lifecycle.delete);
+        }
+      },
+      armProviderOperation: (op) => {
+        // Check provider-level actions
+        if (op.httpOperation.verb === "post") {
+          validatePostOperation(op);
         }
       },
     };

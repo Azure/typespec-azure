@@ -1,7 +1,8 @@
-import { type Operation, createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getHttpOperation, isBodyIgnore } from "@typespec/http";
+import { fileRef, paramMessage } from "@typespec/compiler";
+import { isBodyIgnore } from "@typespec/http";
+import { createHttpRule } from "./http-rule.js";
 
-export const rpcOperationRequestBodyRule = createRule({
+export const rpcOperationRequestBodyRule = createHttpRule({
   name: "rpc-operation-request-body",
   docs: fileRef.fromPackageRoot("src/rules/rpc-operation-request-body.md"),
   description: "Warning for RPC body problems.",
@@ -13,10 +14,9 @@ export const rpcOperationRequestBodyRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation: Operation) => {
-        if (operation.node?.templateParameters.length !== 0) return;
-
-        const originalOperation = operation;
+      httpOperation: (httpOperation) => {
+        const originalOperation = httpOperation.operation;
+        let operation = originalOperation;
         while (operation.sourceOperation) {
           operation = operation.sourceOperation;
           if (
@@ -24,7 +24,6 @@ export const rpcOperationRequestBodyRule = createRule({
             operation.namespace?.name === "Core" &&
             operation.namespace?.namespace?.name === "Azure"
           ) {
-            const httpOperation = getHttpOperation(context.program, originalOperation)[0];
             const bodyParam = httpOperation.parameters.properties.find(
               (p) =>
                 p.kind === "body" ||

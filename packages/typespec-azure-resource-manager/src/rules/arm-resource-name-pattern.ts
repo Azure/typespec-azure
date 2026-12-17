@@ -3,12 +3,11 @@ import {
   type ModelProperty,
   type Program,
   createAddDecoratorCodeFix,
-  createRule,
   fileRef,
   getPattern,
 } from "@typespec/compiler";
 
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
 function createPatternCodeFix(diagnosticTarget: DiagnosticTarget) {
   return createAddDecoratorCodeFix(diagnosticTarget, "pattern", ['"^[a-zA-Z0-9-]{3,24}$"']);
@@ -17,7 +16,7 @@ function createPatternCodeFix(diagnosticTarget: DiagnosticTarget) {
 /**
  * Verify that a delete operation only
  */
-export const armResourceNamePatternRule = createRule({
+export const armResourceNamePatternRule = createArmRule({
   name: "arm-resource-name-pattern",
   docs: fileRef.fromPackageRoot("src/rules/arm-resource-name-pattern.md"),
   severity: "warning",
@@ -28,18 +27,15 @@ export const armResourceNamePatternRule = createRule({
   },
   create(context) {
     return {
-      root: (program: Program) => {
-        const resources = getArmResources(program);
-        for (const resource of resources) {
-          // find the name property
-          const nameProperty = resource.typespecType.properties.get("name");
-          if (nameProperty !== undefined) {
-            if (!hasPattern(program, nameProperty)) {
-              context.reportDiagnostic({
-                target: nameProperty,
-                codefixes: [createPatternCodeFix(nameProperty)],
-              });
-            }
+      armResource: (resource) => {
+        // find the name property
+        const nameProperty = resource.typespecType.properties.get("name");
+        if (nameProperty !== undefined) {
+          if (!hasPattern(context.program, nameProperty)) {
+            context.reportDiagnostic({
+              target: nameProperty,
+              codefixes: [createPatternCodeFix(nameProperty)],
+            });
           }
         }
       },

@@ -1,12 +1,12 @@
-import { type Model, createRule, fileRef, getProperty } from "@typespec/compiler";
+import { fileRef, getProperty } from "@typespec/compiler";
 
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { getProperties } from "./utils.js";
 
 /**
  * verify the 'identity' property should be present in the update resource properties.
  */
-export const envelopePropertiesRules = createRule({
+export const envelopePropertiesRules = createArmRule({
   name: "empty-updateable-properties",
   docs: fileRef.fromPackageRoot("src/rules/empty-updateable-properties.md"),
   severity: "warning",
@@ -17,12 +17,9 @@ export const envelopePropertiesRules = createRule({
   },
   create(context) {
     return {
-      model: (model: Model) => {
-        const resources = getArmResources(context.program);
-        const armResource = resources.find((re) => re.typespecType === model);
-
+      armResource: (armResource) => {
+        const model = armResource.typespecType;
         if (
-          armResource &&
           armResource.operations.lifecycle.update &&
           armResource.operations.lifecycle.createOrUpdate
         ) {

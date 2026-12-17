@@ -1,15 +1,8 @@
-import {
-  type Operation,
-  type Type,
-  createRule,
-  fileRef,
-  ignoreDiagnostics,
-  isErrorModel,
-  paramMessage,
-} from "@typespec/compiler";
-import { Visibility, createMetadataInfo, getHttpOperation } from "@typespec/http";
+import { type Type, fileRef, isErrorModel, paramMessage } from "@typespec/compiler";
+import { Visibility, createMetadataInfo } from "@typespec/http";
+import { createHttpRule } from "./http-rule.js";
 
-export const responseSchemaMultiStatusCodeRule = createRule({
+export const responseSchemaMultiStatusCodeRule = createHttpRule({
   name: "response-schema-problem",
   docs: fileRef.fromPackageRoot("src/rules/response-schema-problem.md"),
   description: "Warn about operations having multiple non-error response schemas.",
@@ -19,13 +12,14 @@ export const responseSchemaMultiStatusCodeRule = createRule({
     multipleSuccessSchemas: paramMessage`Operation '${"name"}' has multiple non-error response schemas. Did you forget to add '@error' to one of them?`,
   },
   create(context) {
+    const metadataInfo = createMetadataInfo(context.program, {
+      canonicalVisibility: Visibility.Read,
+    });
+
     return {
-      operation: (op: Operation) => {
-        const httpOp = ignoreDiagnostics(getHttpOperation(context.program, op));
+      httpOperation: (httpOp) => {
+        const op = httpOp.operation;
         const responses = httpOp.responses.flatMap((x) => x.responses);
-        const metadataInfo = createMetadataInfo(context.program, {
-          canonicalVisibility: Visibility.Read,
-        });
 
         let firstResponse: Type | undefined = undefined;
         for (const resp of responses) {

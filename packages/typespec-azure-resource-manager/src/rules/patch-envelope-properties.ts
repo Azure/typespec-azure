@@ -1,15 +1,8 @@
-import {
-  type Model,
-  type Type,
-  createRule,
-  fileRef,
-  getProperty,
-  paramMessage,
-} from "@typespec/compiler";
+import { type Model, type Type, fileRef, getProperty, paramMessage } from "@typespec/compiler";
 
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
-export const patchEnvelopePropertiesRules = createRule({
+export const patchEnvelopePropertiesRules = createArmRule({
   name: "patch-envelope",
   docs: fileRef.fromPackageRoot("src/rules/patch-envelope.md"),
   severity: "warning",
@@ -21,12 +14,9 @@ export const patchEnvelopePropertiesRules = createRule({
   create(context) {
     const patchEnvelopeProperties: string[] = ["identity", "managedBy", "plan", "sku", "tags"];
     return {
-      model: (model: Model) => {
-        const resources = getArmResources(context.program);
-        const armResource = resources.find((re) => re.typespecType === model);
-
+      armResource: (armResource) => {
+        const model = armResource.typespecType;
         if (
-          armResource &&
           armResource.operations.lifecycle.update &&
           armResource.operations.lifecycle.createOrUpdate
         ) {

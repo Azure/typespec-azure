@@ -332,6 +332,7 @@ it("reports collection GETs outside an ARM provider namespace when enabled direc
   await tester
     .expect(
       `
+      @service
       namespace Contoso;
 
       @route("/providers/Contoso.Widgets/widgets")

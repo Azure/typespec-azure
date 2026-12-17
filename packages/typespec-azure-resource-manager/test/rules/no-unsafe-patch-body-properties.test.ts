@@ -1193,6 +1193,7 @@ describe("scope and applicability", () => {
       await tester
         .expect(
           `
+          @service
           namespace Microsoft.TestService;
           model WidgetPatchBody {
             displayName: string;

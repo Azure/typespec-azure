@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   getDiscriminator,
   paramMessage,
@@ -8,10 +7,11 @@ import {
   type Program,
 } from "@typespec/compiler";
 import type { ArmResourceOperation } from "../operations.js";
-import { getArmResources, type ArmResourceDetails } from "../resource.js";
+import type { ArmResourceDetails } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { getInterface } from "./utils.js";
 
-export const resourceMissingReadRule = createRule({
+export const resourceMissingReadRule = createArmRule({
   name: "resource-missing-read",
   description: "ARM resources with create or update operations must define a read operation.",
   docs: fileRef.fromPackageRoot("src/rules/resource-missing-read.md"),
@@ -22,21 +22,19 @@ export const resourceMissingReadRule = createRule({
   },
   create(context) {
     return {
-      root: (program) => {
-        for (const resource of getArmResources(program)) {
-          if (
-            !requiresRead(resource) ||
-            resource.operations.lifecycle.read !== undefined ||
-            hasDiscriminatorAncestor(program, resource.typespecType)
-          ) {
-            continue;
-          }
-
-          context.reportDiagnostic({
-            target: getDiagnosticTarget(resource),
-            format: { name: resource.name },
-          });
+      armResource: (resource) => {
+        if (
+          !requiresRead(resource) ||
+          resource.operations.lifecycle.read !== undefined ||
+          hasDiscriminatorAncestor(context.program, resource.typespecType)
+        ) {
+          return;
         }
+
+        context.reportDiagnostic({
+          target: getDiagnosticTarget(resource),
+          format: { name: resource.name },
+        });
       },
     };
   },

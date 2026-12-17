@@ -1,12 +1,12 @@
-import { type Program, createRule, fileRef } from "@typespec/compiler";
+import { fileRef } from "@typespec/compiler";
 
 import { getLroMetadata } from "@azure-tools/typespec-azure-core";
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
 /**
  * Verify that a delete operation only
  */
-export const armDeleteResponseCodesRule = createRule({
+export const armDeleteResponseCodesRule = createArmRule({
   name: "arm-delete-operation-response-codes",
   docs: fileRef.fromPackageRoot("src/rules/arm-delete-operation-response-codes.md"),
   severity: "warning",
@@ -18,27 +18,23 @@ export const armDeleteResponseCodesRule = createRule({
   },
   create(context) {
     return {
-      root: (program: Program) => {
-        const resources = getArmResources(program);
-        for (const resource of resources) {
-          if (resource.operations.lifecycle.delete) {
-            const deleteOperation = resource.operations.lifecycle.delete;
-            const isAsync =
-              getLroMetadata(context.program, deleteOperation.operation) !== undefined;
-            const httpOp = deleteOperation.httpOperation;
-            const statusCodes = new Set([...httpOp.responses.map((r) => r.statusCodes.toString())]);
-            const expected = new Set(["204", "*"]);
-            expected.add(isAsync ? "202" : "200");
+      armResource: (resource) => {
+        if (resource.operations.lifecycle.delete) {
+          const deleteOperation = resource.operations.lifecycle.delete;
+          const isAsync = getLroMetadata(context.program, deleteOperation.operation) !== undefined;
+          const httpOp = deleteOperation.httpOperation;
+          const statusCodes = new Set([...httpOp.responses.map((r) => r.statusCodes.toString())]);
+          const expected = new Set(["204", "*"]);
+          expected.add(isAsync ? "202" : "200");
 
-            if (
-              statusCodes.size !== expected.size ||
-              ![...statusCodes].every((v) => expected.has(v))
-            ) {
-              context.reportDiagnostic({
-                target: deleteOperation.operation,
-                messageId: isAsync ? "async" : "sync",
-              });
-            }
+          if (
+            statusCodes.size !== expected.size ||
+            ![...statusCodes].every((v) => expected.has(v))
+          ) {
+            context.reportDiagnostic({
+              target: deleteOperation.operation,
+              messageId: isAsync ? "async" : "sync",
+            });
           }
         }
       },

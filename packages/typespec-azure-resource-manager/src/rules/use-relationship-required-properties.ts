@@ -1,15 +1,9 @@
-import {
-  type Model,
-  type Program,
-  createRule,
-  getProperty,
-  paramMessage,
-} from "@typespec/compiler";
+import { type Model, getProperty, paramMessage } from "@typespec/compiler";
 
 import { type AzureBaseTypeInfo, getAzureBaseTypes } from "../base-types.js";
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
-export const useRelationshipRequiredPropertiesRule = createRule({
+export const useRelationshipRequiredPropertiesRule = createArmRule({
   name: "use-relationship-required-properties",
   severity: "warning",
   description:
@@ -21,46 +15,44 @@ export const useRelationshipRequiredPropertiesRule = createRule({
   },
   create(context) {
     return {
-      root: (program: Program) => {
-        const relationshipResources = getArmResources(program).filter((r) =>
-          hasRelationshipBaseType(r.typespecType),
-        );
+      armResource: (relationshipResource) => {
+        if (!hasRelationshipBaseType(relationshipResource.typespecType)) {
+          return;
+        }
 
-        for (const relationshipResource of relationshipResources) {
-          if (relationshipResource.kind !== "Extension") {
-            context.reportDiagnostic({
-              messageId: "notExtension",
-              target: relationshipResource.typespecType,
-            });
-          }
+        if (relationshipResource.kind !== "Extension") {
+          context.reportDiagnostic({
+            messageId: "notExtension",
+            target: relationshipResource.typespecType,
+          });
+        }
 
-          const properties = getProperty(relationshipResource.typespecType, "properties")?.type;
-          if (properties?.kind !== "Model") {
-            context.reportDiagnostic({
-              messageId: "missingProperties",
-              format: {
-                missing: "sourceId, sourceTenant, targetId, targetTenant, provisioningState",
-              },
-              target: relationshipResource.typespecType,
-            });
-            continue;
-          }
+        const properties = getProperty(relationshipResource.typespecType, "properties")?.type;
+        if (properties?.kind !== "Model") {
+          context.reportDiagnostic({
+            messageId: "missingProperties",
+            format: {
+              missing: "sourceId, sourceTenant, targetId, targetTenant, provisioningState",
+            },
+            target: relationshipResource.typespecType,
+          });
+          return;
+        }
 
-          const missing = [
-            "sourceId",
-            "sourceTenant",
-            "targetId",
-            "targetTenant",
-            "provisioningState",
-          ].filter((propertyName) => getProperty(properties, propertyName) === undefined);
+        const missing = [
+          "sourceId",
+          "sourceTenant",
+          "targetId",
+          "targetTenant",
+          "provisioningState",
+        ].filter((propertyName) => getProperty(properties, propertyName) === undefined);
 
-          if (missing.length > 0) {
-            context.reportDiagnostic({
-              messageId: "missingProperties",
-              format: { missing: missing.join(", ") },
-              target: properties,
-            });
-          }
+        if (missing.length > 0) {
+          context.reportDiagnostic({
+            messageId: "missingProperties",
+            format: { missing: missing.join(", ") },
+            target: properties,
+          });
         }
       },
     };

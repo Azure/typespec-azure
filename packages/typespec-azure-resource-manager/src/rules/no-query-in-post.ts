@@ -1,9 +1,9 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 import { isArmProviderNamespace } from "../namespace.js";
 import { isApiVersionParameterName } from "./utils.js";
 
-export const noQueryInPostRule = createRule({
+export const noQueryInPostRule = createHttpRule({
   name: "no-query-in-post",
   docs: fileRef.fromPackageRoot("src/rules/no-query-in-post.md"),
   severity: "warning",
@@ -14,13 +14,13 @@ export const noQueryInPostRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
         const namespace = operation.interface?.namespace ?? operation.namespace;
         if (!isArmProviderNamespace(context.program, namespace)) {
           return;
         }
 
-        const [httpOperation] = getHttpOperation(context.program, operation);
         if (httpOperation.verb !== "post") {
           return;
         }

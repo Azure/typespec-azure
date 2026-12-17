@@ -1,14 +1,14 @@
-import { type Program, createRule, fileRef } from "@typespec/compiler";
+import { fileRef } from "@typespec/compiler";
 
 import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import type { HttpOperationResponse, HttpPayloadBody } from "@typespec/http";
 import type { ArmResourceOperation } from "../operations.js";
-import { getArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 
 /**
  * Verify that a post operation has the correct response codes.
  */
-export const armPostResponseCodesRule = createRule({
+export const armPostResponseCodesRule = createArmRule({
   name: "arm-post-operation-response-codes",
   docs: fileRef.fromPackageRoot("src/rules/arm-post-operation-response-codes.md"),
   severity: "warning",
@@ -84,24 +84,21 @@ export const armPostResponseCodesRule = createRule({
     }
 
     return {
-      root: (program: Program) => {
-        const resources = getArmResources(program);
-        for (const resource of resources) {
-          const operations = [
-            resource.operations.lifecycle.createOrUpdate,
-            resource.operations.lifecycle.update,
-            ...Object.values(resource.operations.actions),
-          ];
-          for (const op of operations) {
-            if (op === undefined || op.httpOperation.verb !== "post") {
-              continue;
-            }
-            const isAsync = getLroMetadata(context.program, op.operation) !== undefined;
-            if (isAsync) {
-              validateAsyncPost(op);
-            } else {
-              validateSyncPost(op);
-            }
+      armResource: (resource) => {
+        const operations = [
+          resource.operations.lifecycle.createOrUpdate,
+          resource.operations.lifecycle.update,
+          ...Object.values(resource.operations.actions),
+        ];
+        for (const op of operations) {
+          if (op === undefined || op.httpOperation.verb !== "post") {
+            continue;
+          }
+          const isAsync = getLroMetadata(context.program, op.operation) !== undefined;
+          if (isAsync) {
+            validateAsyncPost(op);
+          } else {
+            validateSyncPost(op);
           }
         }
       },
