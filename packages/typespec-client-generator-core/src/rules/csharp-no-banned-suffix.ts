@@ -1,18 +1,11 @@
 import {
   type Model,
-  type SemanticNodeListener,
-  ListenerFlow,
   createRule,
   fileRef,
-  getDiscriminatedUnionFromInheritance,
-  getDiscriminator,
   getLocationContext,
   getNamespaceFullName,
   getService,
   isTemplateDeclarationOrInstance,
-  listOperationsIn,
-  listServices,
-  navigateType,
   paramMessage,
 } from "@typespec/compiler";
 import { split } from "change-case";
@@ -52,12 +45,12 @@ function getSuggestedName(name: string, convention: SuffixConvention) {
   return name.slice(0, -convention.badSuffix.length) + convention.replacementSuffix;
 }
 
-export const csharpModelSuffixRule = createRule({
-  name: "csharp-model-suffix",
-  docs: fileRef.fromPackageRoot("src/rules/csharp-model-suffix.md"),
-  description: "Model names should use recommended suffixes for C# SDKs.",
+export const csharpNoBannedSuffixRule = createRule({
+  name: "csharp-no-banned-suffix",
+  docs: fileRef.fromPackageRoot("src/rules/csharp-no-banned-suffix.md"),
+  description: "Avoid banned model-name suffixes in C# SDKs.",
   severity: "warning",
-  url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-model-suffix",
+  url: "https://azure.github.io/typespec-azure/docs/libraries/typespec-client-generator-core/rules/csharp-no-banned-suffix",
   async: true,
   messages: {
     options: paramMessage`Model '${"modelName"}' ends with 'Options'. Use 'Config' suffix instead (e.g. '${"suggestion"}'). Use @clientName("${"suggestion"}", "csharp") to rename it for C#.`,
@@ -70,6 +63,7 @@ export const csharpModelSuffixRule = createRule({
     const tcgcContext = createTCGCContext(context.program, "@typespec/http-client-csharp", {
       mutateNamespace: false,
     });
+    const dataModels: Model[] = [];
 
     return {
       model: (model: Model) => {
@@ -95,86 +89,43 @@ export const csharpModelSuffixRule = createRule({
           return;
         }
 
-        // Operation checks public project declarations, including unused DTOs.
+        // Check public project declarations whether or not an operation uses them.
         if (
-          model.name &&
-          !isTemplateDeclarationOrInstance(model) &&
-          getLocationContext(context.program, model).type === "project" &&
-          getAccessOverride(tcgcContext, model) !== "internal" &&
-          !getAlternateType(tcgcContext, model) &&
-          endsWithOperation(csharpName, isExactClientName(tcgcContext, model))
-        ) {
+          !model.name ||
+          isTemplateDeclarationOrInstance(model) ||
+          getLocationContext(context.program, model).type !== "project" ||
+          getAccessOverride(tcgcContext, model) === "internal" ||
+          getAlternateType(tcgcContext, model)
+        )
+          return;
+
+        if (endsWithOperation(csharpName, isExactClientName(tcgcContext, model))) {
           context.reportDiagnostic({
             messageId: "operation",
             target: model,
             format: { modelName: csharpName },
           });
         }
+        if (split(csharpName).at(-1)?.toLowerCase() === "data") {
+          dataModels.push(model);
+        }
       },
       async exit() {
-        // Data checks only models reachable through public ARM operations.
+        if (dataModels.length === 0) return;
+        // Defer loading the ARM library until a Data declaration needs checking.
         const {
           getArmResource,
           isArmProviderNamespace,
           isCustomAzureResource,
           isArmVirtualResource,
         } = await import("@azure-tools/typespec-azure-resource-manager");
-        const operations = listServices(context.program)
-          .filter((service) => isArmProviderNamespace(context.program, service.type))
-          .flatMap((service) => listOperationsIn(service.type))
-          .filter((operation) => {
-            if (getAccessOverride(tcgcContext, operation) === "internal") return false;
-            // Nested data-plane services do not inherit an enclosing ARM service's scope.
-            for (let ns = operation.namespace; ns; ns = ns.namespace) {
-              if (getService(context.program, ns)) {
-                return isArmProviderNamespace(context.program, ns);
-              }
-            }
-            return false;
-          });
-
-        const models = new Set<Model>();
-        const listeners: SemanticNodeListener = {
-          model(model) {
-            if (getAccessOverride(tcgcContext, model) === "internal" || models.has(model)) {
-              return ListenerFlow.NoRecursion;
-            }
-            // Library properties can expose project models, so keep them traversable.
-            models.add(model);
-            const discriminator = getDiscriminator(context.program, model);
-            if (discriminator) {
-              const [union] = getDiscriminatedUnionFromInheritance(
-                context.program,
-                model,
-                discriminator,
-              );
-              for (const variant of union.variants.values()) {
-                navigateType(variant, listeners, {});
-              }
-            }
-            return undefined;
-          },
-          modelProperty(property) {
-            if (getAccessOverride(tcgcContext, property) === "internal") {
-              return ListenerFlow.NoRecursion;
-            }
-            return undefined;
-          },
-        };
-        for (const operation of operations) {
-          navigateType(operation.parameters, listeners, {});
-          navigateType(operation.returnType, listeners, {});
-        }
-
-        for (const model of models) {
-          if (
-            model.node === undefined ||
-            getLocationContext(context.program, model).type !== "project"
-          )
-            continue;
-
-          const modelName = getLibraryName(tcgcContext, model, "csharp");
-          if (split(modelName).at(-1)?.toLowerCase() !== "data") continue;
+        for (const model of dataModels) {
+          // The nearest service determines the plane, including nested services.
+          let namespace = model.namespace;
+          while (namespace && !getService(context.program, namespace)) {
+            namespace = namespace.namespace;
+          }
+          if (!namespace || !isArmProviderNamespace(context.program, namespace)) continue;
 
           // Use registered ARM roles, never the spelling or shape of a base model.
           // Custom/virtual resource projections are emitter-specific: leave them alone too.
@@ -191,7 +142,11 @@ export const csharpModelSuffixRule = createRule({
           }
           if (resourceData) continue;
 
-          context.reportDiagnostic({ messageId: "data", target: model, format: { modelName } });
+          context.reportDiagnostic({
+            messageId: "data",
+            target: model,
+            format: { modelName: getLibraryName(tcgcContext, model, "csharp") },
+          });
         }
       },
     };

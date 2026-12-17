@@ -56,7 +56,7 @@ describe("expect all rules to be defined", () => {
     ok(ruleset);
     ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-url-suffix"]);
     strictEqual(
-      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-model-suffix"],
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix"],
       false,
     );
     strictEqual(
@@ -85,7 +85,7 @@ describe("expect all rules to be defined", () => {
   });
 
   it("keeps unified C# suffix guidance opt-in in general presets", () => {
-    const ruleName = "@azure-tools/typespec-client-generator-core/csharp-model-suffix";
+    const ruleName = "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
     for (const name of ["data-plane", "resource-manager"]) {
       strictEqual($linter.ruleSets?.[name].enable?.[ruleName], undefined);
