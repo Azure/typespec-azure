@@ -69,7 +69,7 @@ fi
 az account show --query '{subscription:name, user:user.name}' -o table
 
 step "Resource providers"
-for ns in Microsoft.App Microsoft.ContainerRegistry Microsoft.DocumentDB Microsoft.ManagedIdentity; do
+for ns in Microsoft.App Microsoft.ContainerRegistry Microsoft.DocumentDB Microsoft.ManagedIdentity Microsoft.Network; do
   az provider register --namespace "$ns" --wait && echo "  $ns"
 done
 
