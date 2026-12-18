@@ -246,6 +246,56 @@ describe("migrate (end-to-end)", () => {
     expect(result.files.map((f) => f.path)).toEqual(["examples/Things.yaml"]);
   });
 
+  it("round-trips literal braces alongside a generated API-version placeholder", async () => {
+    const root = await buildFixture();
+    const version = "2024-06-01";
+    const original = {
+      ...getExample(version),
+      title: "Get",
+      parameters: { subscriptionId: "{subscription-id}", id: "1", "api-version": version },
+      responses: {
+        "200": {
+          headers: {
+            "Azure-AsyncOperation": `https://host/{location}/{operation-id}?api-version=${version}`,
+          },
+          body: { token: "{upload-token}", template: "{{api-version}}", fragment: "value}" },
+        },
+      },
+    };
+    await writeFile(
+      join(root, "stable", version, "examples", "Get.json"),
+      JSON.stringify(original),
+    );
+    await writeFile(join(root, "service.yaml"), `versions:\n  - version: "${version}"\n`);
+
+    const { files, versions } = await migrate(root, {
+      splitByInterface: true,
+      versionOrder: [version],
+    });
+    const [{ path, content }] = files;
+    expect(
+      validateExampleFiles([loadExampleFile(path, content)], { serviceVersions: versions }),
+    ).toEqual([]);
+    expect(parse(content)["Things.get"][0]).toMatchObject({
+      request: { path: { subscriptionId: "{{subscription-id}}" } },
+      responses: {
+        "200": {
+          headers: {
+            "Azure-AsyncOperation":
+              "https://host/{{location}}/{{operation-id}}?api-version={api-version}",
+          },
+          body: { token: "{{upload-token}}", template: "{{{{api-version}}}}", fragment: "value}}" },
+        },
+      },
+    });
+    await mkdir(join(root, "examples"));
+    await writeFile(join(root, path), content);
+
+    const expanded = await resolveLegacyExamples(root, version);
+    expect(expanded.diagnostics).toEqual([]);
+    expect(expanded.files.find((file) => file.fileName === "Get.json")?.document).toEqual(original);
+  });
+
   it("ignores on-disk versions absent from the authoritative version order", async () => {
     const root = await buildFixture();
     // An extra swagger version exists on disk but is not part of the service's version list.
