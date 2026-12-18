@@ -1,5 +1,7 @@
 ARM requires Resource provider teams to define types explicitly. This is to ensure good customer experience in terms of the discoverability of concrete type definitions.
 
+The restriction includes dictionary spreads and dictionaries inside nullable types, unions, and arrays. A model named `Record` with only explicitly declared properties is not a dictionary. Standard ARM tags and managed-identity models remain supported.
+
 ## Impact
 
 - **Area:** API, SDK
@@ -10,19 +12,40 @@ ARM requires Resource provider teams to define types explicitly. This is to ensu
 
 This rule corresponds to the LintDiff rule [AvoidAdditionalProperties](https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-additional-properties.md).
 
-## ❌ Incorrect
+## ❌ Incorrect: Resource dictionary property
 
 ```tsp
-model Address {
-  address: Record<string>;
-  city: string;
-  state: string;
+@armProviderNamespace
+namespace Microsoft.Contoso;
+
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model WidgetProperties {
+  addresses: Record<string>[] | null;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
 }
 ```
 
-## ✅ Correct
+## ✅ Correct: Resource dictionary property
 
 ```tsp
+@armProviderNamespace
+namespace Microsoft.Contoso;
+
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model WidgetProperties {
+  addresses: Address[];
+}
+
 model Address {
   street: string;
   city: string;
@@ -30,15 +53,20 @@ model Address {
   country: string;
   postalCode: string;
 }
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
 ```
 
-## ❌ Incorrect
+## ❌ Incorrect: Dictionary alias
 
 ```tsp
 model Address is Record<string>;
 ```
 
-## ✅ Correct
+## ✅ Correct: Dictionary alias
 
 ```tsp
 model Address {
@@ -50,13 +78,13 @@ model Address {
 }
 ```
 
-## ❌ Incorrect
+## ❌ Incorrect: Dictionary inheritance
 
 ```tsp
 model Address extends Record<string> {}
 ```
 
-## ✅ Correct
+## ✅ Correct: Dictionary inheritance
 
 ```tsp
 model Address {
@@ -65,6 +93,23 @@ model Address {
   state: string;
   country: string;
   postalCode: string;
+}
+```
+
+## ❌ Incorrect: Dictionary spread
+
+```tsp
+model Address {
+  ...Record<string>;
+}
+```
+
+## ✅ Correct: Dictionary spread
+
+```tsp
+model Address {
+  street: string;
+  city: string;
 }
 ```
 
