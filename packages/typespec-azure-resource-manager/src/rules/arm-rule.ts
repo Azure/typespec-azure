@@ -7,21 +7,15 @@ import {
   type SemanticNodeListener,
 } from "@typespec/compiler";
 import type { ArmResourceOperation } from "../operations.js";
-import {
-  getArmResources,
-  resolveArmResources,
-  type ArmResourceDetails,
-  type Provider,
-  type ResolvedResource,
-} from "../resource.js";
+import { resolveArmResources, type Provider, type ResolvedResource } from "../resource.js";
 
 export interface ArmRuleNodeListener extends SemanticNodeListener {
-  /** Called once for each ARM resource returned by `getArmResources`. */
-  armResource?: (resource: ArmResourceDetails, resources: readonly ArmResourceDetails[]) => void;
   /** Called once with the resolved ARM provider returned by `resolveArmResources`. */
   armProvider?: (provider: Provider) => void;
   /** Called once for each resolved ARM resource returned by `resolveArmResources`. */
-  resolvedArmResource?: (resource: ResolvedResource, provider: Provider) => void;
+  armResource?: (resource: ResolvedResource, provider: Provider) => void;
+  /** Called for each lifecycle, list, action, or associated operation of each resolved resource. */
+  armResourceOperation?: (operation: ArmResourceOperation, resource: ResolvedResource) => void;
   /** Called once for each provider-level operation returned by `resolveArmResources`. */
   armProviderOperation?: (operation: ArmResourceOperation, provider: Provider) => void;
 }
@@ -52,7 +46,7 @@ export type ArmRuleDefinition<
 
 /**
  * Create a linter rule with ARM resource and provider hooks backed by
- * `getArmResources` and `resolveArmResources`, while still supporting standard
+ * `resolveArmResources`, while still supporting standard
  * `SemanticNodeListener` and `exit` callbacks.
  */
 export function createArmRule<
@@ -63,27 +57,38 @@ export function createArmRule<
   return createRule({
     ...definition,
     create(context) {
-      const { armResource, armProvider, resolvedArmResource, armProviderOperation, root, ...rest } =
-        definition.create(context);
+      const {
+        armProvider,
+        armResource,
+        armResourceOperation,
+        armProviderOperation,
+        root,
+        ...rest
+      } = definition.create(context);
       const listener: SemanticNodeListener & {
         exit?: (program: Program) => void | Promise<void | undefined>;
       } = { ...rest };
 
-      if (root || armResource || armProvider || resolvedArmResource || armProviderOperation) {
+      if (root || armProvider || armResource || armResourceOperation || armProviderOperation) {
         listener.root = (program) => {
           root?.(program);
-          if (armResource) {
-            const resources = getArmResources(program);
-            for (const resource of resources) {
-              armResource(resource, resources);
-            }
-          }
-          if (armProvider || resolvedArmResource || armProviderOperation) {
+          if (armProvider || armResource || armResourceOperation || armProviderOperation) {
             const provider = resolveArmResources(program);
             armProvider?.(provider);
-            if (resolvedArmResource) {
+            if (armResource || armResourceOperation) {
               for (const resource of provider.resources ?? []) {
-                resolvedArmResource(resource, provider);
+                armResource?.(resource, provider);
+                if (armResourceOperation) {
+                  const operations = [
+                    ...Object.values(resource.operations.lifecycle).flatMap((items) => items ?? []),
+                    ...resource.operations.lists,
+                    ...resource.operations.actions,
+                    ...(resource.associatedOperations ?? []),
+                  ];
+                  for (const operation of operations) {
+                    armResourceOperation(operation, resource);
+                  }
+                }
               }
             }
             if (armProviderOperation) {

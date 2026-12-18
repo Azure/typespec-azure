@@ -146,8 +146,10 @@ for package selection, scaffolding, and registration.
   program walks. Collect cross-node state in callbacks and report in `exit` when needed.
 - Prefer `createHttpRule` (from `@azure-tools/typespec-azure-core`) for rules inspecting HTTP
   services or operations, and `createArmRule` (from `@azure-tools/typespec-azure-resource-manager`)
-  for rules inspecting ARM resources or providers, instead of manual `getHttpOperation`,
-  `getAllHttpServices`, `getArmResources`, or `resolveArmResources` boilerplate.
+  for rules inspecting resolved ARM resources, operations, or providers, instead of manual
+  resolution and traversal boilerplate. ARM hooks use `resolveArmResources`: `armResource`
+  receives a `ResolvedResource`, and `armResourceOperation` receives an operation with its
+  owning resolved resource.
 - Evaluate simplification and consolidation against the native guideline and released
   compatibility, not merely the proposed design or its tests. Justify custom resolvers and
   special cases with supported inputs that need them.
