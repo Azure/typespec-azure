@@ -48,9 +48,7 @@ Azure-AsyncOperation header is included by default in the template.
 
 ```typespec
 @Azure.Core.useFinalStateVia("original-uri")
-op createOrUpdate is ArmResourceCreateOrReplaceAsync<
-  MyResource
->;
+op createOrUpdate is ArmResourceCreateOrReplaceAsync<MyResource>;
 ```
 
 ### Customizing to use a Location header
