@@ -22,14 +22,10 @@ model RelayResource {
 interface WcfRelaysOps {
   @get
   get(@query id: string): RelayResource;
-
-  @get
-  @route("/all")
-  list(): RelayResource[];
 }
 
 #suppress "experimental-feature" "exact name test"
-@@clientName(WcfRelaysOps, exact("wCFRelays"));
+@@clientLocation(WcfRelaysOps.get, exact("wCFRelays"));
 ```
 
 ```yaml
