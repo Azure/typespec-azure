@@ -1,4 +1,4 @@
-# should preserve $DO_NOT_NORMALIZE$ operation-group names in classical client
+# should preserve exact operation-group names in classical client
 
 ## TypeSpec
 
@@ -24,7 +24,8 @@ interface WcfRelaysOps {
   get(@query id: string): RelayResource;
 }
 
-@@clientLocation(WcfRelaysOps.get, "$DO_NOT_NORMALIZE$wCFRelays");
+#suppress "experimental-feature" "exact name test"
+@@clientLocation(WcfRelaysOps.get, exact("wCFRelays"));
 ```
 
 ```yaml
