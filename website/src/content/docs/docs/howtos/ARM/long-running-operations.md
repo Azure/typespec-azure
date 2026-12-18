@@ -43,15 +43,13 @@ ArmAsyncOperationHeader<FinalResult = MyResource> & Azure.Core.Foundations.Retry
 ### Using the original URI for the final result
 
 To keep `Azure-AsyncOperation` for polling and resolve the final resource from the original URI,
-set `@Azure.Core.useFinalStateVia("original-uri")` on the operation. Keep
-`ArmAsyncOperationHeader<FinalResult = MyResource>` in `LroHeaders`:
+set `@Azure.Core.useFinalStateVia("original-uri")` on the operation. The 
+Azure-AsyncOperation header is included by default in the template.
 
 ```typespec
 @Azure.Core.useFinalStateVia("original-uri")
 op createOrUpdate is ArmResourceCreateOrReplaceAsync<
-  MyResource,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = MyResource> &
-    Azure.Core.Foundations.RetryAfterHeader
+  MyResource
 >;
 ```
 
