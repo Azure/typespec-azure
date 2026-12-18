@@ -75,6 +75,7 @@ export async function _patchDeserialize(result: PathUncheckedResponse): Promise<
   return;
 }
 
+/** Performs the patch operation. */
 export async function patch(
   context: Client,
   options: PatchOptionalParams = { requestOptions: {} },
