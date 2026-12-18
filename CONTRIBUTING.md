@@ -24,6 +24,18 @@ mise is recommended but not required; if you use another version manager,
 install the versions declared in `mise.toml` and the pnpm version declared by
 the `packageManager` field in `package.json`.
 
+This repository pins pnpm independently of `core`; `pnpm deps fix` syncs dependency
+versions and overrides from `core` without replacing the package manager pin.
+
+Use the pinned pnpm version when updating dependencies. `pnpm install` and
+`pnpm add` automatically deduplicate the lockfile across the workspace, including
+`core`. After resolving a lockfile merge, run `pnpm install` and commit the
+updated `pnpm-lock.yaml`. CI checks this with `pnpm dedupe --check`; run
+`pnpm dedupe` to fix a failure.
+
+Use `pnpm run change` for Chronus commands; `pnpm change` is a built-in pnpm
+command as of pnpm 12.
+
 The Python CI setup action uses the Python and uv versions declared in
 `mise.toml`. After updating either version, run `pnpm deps fix` to sync the
 action. `pnpm deps check` reports version drift as part of the CI consistency
@@ -380,7 +392,7 @@ Depending on the package where the fix needs to go do this on the `Microsoft/typ
 
 1. (only have not done for this sprint yet) Find the commit from the last release and make a new branch called `release/<sprint-name>` at that commit. For example `release/october-2022`. Push the branch to `upstream`.
 1. Make a new branch with your fix like any other bug fix or new feature
-1. Run `pnpm change add` or use the link in the PR comment to make the comment
+1. Run `pnpm run change add` or use the link in the PR comment to make the comment
 1. Make a new PR from that branch targeting the `release/xyz` branch
 1. Wait for CI & approval, then squash merge
 
