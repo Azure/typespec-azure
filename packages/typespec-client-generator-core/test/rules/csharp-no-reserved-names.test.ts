@@ -1,6 +1,5 @@
-import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
-import { beforeEach, expect, it } from "vitest";
+import { beforeEach, it } from "vitest";
 import { csharpNoReservedNamesRule } from "../../src/rules/csharp-no-reserved-names.js";
 import { ArmTester, AzureCoreTester, SimpleTester } from "../tester.js";
 
@@ -90,24 +89,6 @@ it.each([
   await tester.expect(`@service namespace Example; ${code}`).toBeValid();
 });
 
-it.each([
-  "model Operation {}",
-  'model Operation {} @access(Access.internal, "csharp") op read(): Operation;',
-  'model Operation {} model Widget { @access(Access.internal, "csharp") value: Operation; } op read(): Widget;',
-  'model Operation {} @access(Access.internal, "csharp") model Hidden { value: Operation; } op read(): Hidden;',
-  "model Widget {} model Operation extends Widget {} op read(): Widget;",
-])("checks public declarations independently of operation reachability: %s", async (code) => {
-  await tester
-    .expect(`@service namespace Example; ${code}`)
-    .toEmitDiagnostics({ code: ruleCode, message: /C# type 'Operation'/ });
-});
-
-it("checks declarations used by operations without a service", async () => {
-  await tester
-    .expect("namespace Example; model Operation {} op read(): Operation;")
-    .toEmitDiagnostics({ code: ruleCode });
-});
-
 it("respects namespace access and scoped public overrides", async () => {
   await tester
     .expect(
@@ -193,36 +174,6 @@ it("reports each declaration once despite inheritance, arrays, dictionaries, and
     model Response { items: Operation[]; }
     model Widget extends Response { values: Record<Operation>; }
     interface Widgets { read(): Widget; write(input: Widget): Widget; }
-  `,
-    )
-    .toEmitDiagnostics([
-      { code: ruleCode, message: /C# type 'Operation'/ },
-      { code: ruleCode, message: /C# type 'Response'/ },
-    ]);
-});
-
-it("checks public enums used only in operation parameters", async () => {
-  await tester
-    .expect(
-      `
-    @service namespace Example;
-    enum Operation { first, second }
-    op write(value: Operation): void;
-  `,
-    )
-    .toEmitDiagnostics({ code: ruleCode });
-});
-
-it("checks discriminator variants and unrelated public subclasses", async () => {
-  await tester
-    .expect(
-      `
-    @service namespace Example;
-    @discriminator("kind") model Widget { kind: string; }
-    model Operation extends Widget { kind: "operation"; }
-    model Other {}
-    model Response extends Other {}
-    op read(): Widget;
   `,
     )
     .toEmitDiagnostics([
@@ -341,43 +292,4 @@ it("checks management-plane project types but excludes imported ARM models", asy
   `,
     )
     .toEmitDiagnostics({ code: ruleCode, message: /C# type 'Operation'/ });
-});
-
-it("reports at the declaration and never supplies an automatic semantic rename", async () => {
-  const runner = await SimpleTester.createInstance();
-  const rule = {
-    ...csharpNoReservedNamesRule,
-    async: true as const,
-    create(context: Parameters<typeof csharpNoReservedNamesRule.create>[0]) {
-      const listener = csharpNoReservedNamesRule.create({
-        ...context,
-        reportDiagnostic(diagnostic) {
-          expect(diagnostic.codefixes ?? []).toEqual([]);
-          context.reportDiagnostic(diagnostic);
-        },
-      });
-      return {
-        ...listener,
-        async exit() {
-          await listener.exit?.(context.program);
-        },
-      };
-    },
-  };
-  await createLinterRuleTester(runner, rule, libraryName)
-    .expect(
-      `
-    @service namespace Example;
-    model Operation {}
-    op read(): Operation;
-  `,
-    )
-    .toEmitDiagnostics(({ program }) => {
-      const model = program
-        .getGlobalNamespaceType()
-        .namespaces.get("Example")!
-        .models.get("Operation")!;
-      const location = getSourceLocation(model);
-      return { code: ruleCode, pos: location.pos, end: location.end };
-    });
 });

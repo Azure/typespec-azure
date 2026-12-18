@@ -1,8 +1,9 @@
 import { defineLinter } from "@typespec/compiler";
-import { csharpModelSuffixRule } from "./rules/csharp-model-suffix.js";
 import { csharpNameAvailabilityRule } from "./rules/csharp-name-availability.js";
+import { csharpNoBannedSuffixRule } from "./rules/csharp-no-banned-suffix.js";
 import { csharpNoReservedNamesRule } from "./rules/csharp-no-reserved-names.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";
+import { csharpTimestampSuffixRule } from "./rules/csharp-timestamp-suffix.js";
 import { csharpUseBoolPrefixRule } from "./rules/csharp-use-bool-prefix.js";
 import { csharpUseStandardAcronymsRule } from "./rules/csharp-use-standard-acronyms.js";
 import { getOperationNameRule } from "./rules/get-operation-name.rule.js";
@@ -22,7 +23,8 @@ const rules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
   csharpNoReservedNamesRule,
-  csharpModelSuffixRule,
+  csharpNoBannedSuffixRule,
+  csharpTimestampSuffixRule,
   csharpNameAvailabilityRule,
   csharpUseStandardAcronymsRule,
   getOperationNameRule,
@@ -39,8 +41,9 @@ const csharpRules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
   csharpNoReservedNamesRule,
-  csharpModelSuffixRule,
+  csharpNoBannedSuffixRule,
   csharpNameAvailabilityRule,
+  csharpTimestampSuffixRule,
   csharpUseBoolPrefixRule,
   csharpUseStandardAcronymsRule,
 ];

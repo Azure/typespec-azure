@@ -1,4 +1,6 @@
-Avoid public C# type names reserved by the Azure SDK analyzer's AZC0034 catalog, such as `ResourceIdentifier`. A different namespace does not remove a reserved-name conflict.
+Avoid reserved words in public C# type names, such as `ResourceIdentifier`, `Operation`, and `Response`. These are names reserved for existing .NET and Azure SDK types, not C# language keywords. A different namespace does not remove a reserved-name conflict.
+
+The rule compares each effective C# type name against a checked-in list of reserved words. It reports the existing type and package to help authors choose a descriptive service/domain name; it does not scan installed packages or resolve assembly references during compilation.
 
 #### ❌ Incorrect
 

@@ -1,5 +1,33 @@
 import { expect, it } from "vitest";
 import { $linter } from "../src/index.js";
+import { SimpleTester } from "./tester.js";
+
+it("registers banned-suffix guidance under its renamed rule and C# preset", async () => {
+  const name = "csharp-no-banned-suffix";
+  expect($linter.rules.filter((rule) => rule.name === name)).toHaveLength(1);
+  expect(
+    $linter.ruleSets?.["best-practices:csharp"].enable?.[
+      `@azure-tools/typespec-client-generator-core/${name}`
+    ],
+  ).toBe(true);
+  for (const otherName of [
+    "csharp-model-suffix",
+    "csharp-no-operation-suffix",
+    "csharp-resource-data-suffix",
+  ]) {
+    expect($linter.rules.some((rule) => rule.name === otherName)).toBe(false);
+  }
+  const diagnostics = await SimpleTester.diagnose(`model WidgetOperation { id: string; }`, {
+    compilerOptions: {
+      linterRuleSet: {
+        extends: ["@azure-tools/typespec-client-generator-core/best-practices:csharp"],
+      },
+    },
+  });
+  expect(diagnostics.map(({ code }) => code)).toEqual([
+    "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix",
+  ]);
+});
 
 it("registers only the combined verb rule without enabling it for C#", () => {
   const names = $linter.rules.map((rule) => rule.name);

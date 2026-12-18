@@ -279,6 +279,26 @@ describe("resource list matching", () => {
     expect(provider.resources?.[0].operations.lists.map((op) => op.name)).toEqual(["list"]);
   });
 
+  it("resolves a mixed-case instance path and its containing scope", async () => {
+    const instancePath =
+      "/Subscriptions/{subscriptionId}/ResourceGroups/{resourceGroupName}/Providers/Microsoft.Test/Widgets/{widgetName}";
+    const listPath =
+      "/subscriptions/{subscription}/resourcegroups/{group}/providers/microsoft.test/widgets";
+    const { program } = await Tester.compile(`
+      @armProviderNamespace namespace Microsoft.Test;
+      model Widget is TrackedResource<{}> { ...ResourceNameParameter<Widget>; }
+      interface Widgets {
+        @route("${instancePath}") @get @armResourceRead(Widget)
+        op read(${pathParameters(instancePath)}): Widget;
+        @route("${listPath}") @get @armResourceList(Widget)
+        op list(${pathParameters(listPath)}): ResourceListResult<Widget>;
+      }
+    `);
+    const resource = resolveArmResources(program).resources?.[0];
+    expect(resource?.scope).toBe("ResourceGroup");
+    expect(resource?.operations.lists.map((op) => op.name)).toEqual(["list"]);
+  });
+
   it("attaches a parent list to every equivalent-path standard and legacy identity", async () => {
     const { program } = await Tester.compile(`
       @armProviderNamespace namespace Microsoft.Test;
@@ -358,27 +378,39 @@ describe("resource list matching", () => {
       enum Versions { v1: "2024-01-01", v2: "2025-01-01" }
       model Widget is ProxyResource<{}> { ...ResourceNameParameter<Widget>; }
       @armResourceOperations interface Widgets {
-        read is ArmResourceRead<Widget>;
+        listByParent is ArmResourceListByParent<Widget>;
+        @added(Versions.v2)
+        update is ArmCustomPatchSync<Widget>;
         @added(Versions.v2)
         list is ArmListBySubscriptionScope<Widget>;
       }
     `);
     const v2 = resolveArmResources(program, { version: "2025-01-01" });
     const v1 = resolveArmResources(program, { version: "2024-01-01" });
-    expect(v1.providerOperations).toEqual([]);
+    expect(v1.resources).toEqual([]);
+    expect(v1.providerOperations).toMatchObject([
+      { name: "listByParent", kind: "list", resourceModelName: "Widget" },
+    ]);
     expect(v2.providerOperations?.map((op) => [op.name, op.kind])).toEqual([["list", "list"]]);
+    expect(v2.resources).toHaveLength(1);
     const realm = unsafe_Realm.realmForType.get(v2.resources![0].type);
     expect(realm).toBeDefined();
     expect(unsafe_Realm.realmForType.get(v2.providerOperations![0].operation)).toBe(realm);
+    const [attachedList] = v2.resources![0].operations.lists;
+    expect(v2.resources![0].operations.lists.map((op) => op.name)).toEqual(["listByParent"]);
+    expect(unsafe_Realm.realmForType.get(attachedList.operation)).toBe(realm);
     const renamed = resolveArmResources(program, {
       version: "2025-01-01",
       nameResolver: ({ kind }) => (kind === "operation" ? "Renamed" : undefined),
     });
     expect(renamed.providerOperations?.[0].name).toBe("Renamed");
-    expect(resolveArmResources(program).providerOperations?.[0].name).toBe("list");
+    const declaration = resolveArmResources(program);
+    expect(declaration.providerOperations?.map((op) => op.name)).toEqual(["list"]);
+    expect(declaration.resources?.[0].operations.lists.map((op) => op.name)).toEqual([
+      "listByParent",
+    ]);
     expect(
       resolveArmResources(program, { version: "2025-01-01" }).providerOperations?.[0].name,
     ).toBe("list");
-    expect(v2.resources?.[0].operations.lists).toEqual([]);
   });
 });

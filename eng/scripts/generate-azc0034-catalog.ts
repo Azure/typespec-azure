@@ -4,6 +4,8 @@
  * Optionally pass an upstream ref or commit to reproduce a revision, then `--check`
  * to compare with the checked-in catalog without writing it.
  * Both source files are fetched at the same resolved commit and validated before writing.
+ * This is a maintainer-only refresh tool, not a build, lint, or package-install dependency.
+ * Review and commit the generated diff here; normal compilation uses only the checked-in data.
  * Based on the generator in Azure/typespec-azure PR #4910; namespace bans cannot replace
  * the analyzer's exact simple metadata-name membership semantics.
  */
