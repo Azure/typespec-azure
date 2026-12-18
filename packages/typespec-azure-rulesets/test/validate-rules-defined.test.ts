@@ -60,6 +60,10 @@ describe("expect all rules to be defined", () => {
       false,
     );
     strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-timestamp-suffix"],
+      false,
+    );
+    strictEqual(
       ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-name-availability"],
       false,
     );
