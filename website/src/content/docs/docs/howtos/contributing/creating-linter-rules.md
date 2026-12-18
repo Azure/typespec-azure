@@ -232,7 +232,7 @@ pnpm --filter "@azure-tools/typespec-<pkg>..." test
 Choose the rule factory that matches the domain metadata your rule needs:
 
 - **`createHttpRule`** (from `@azure-tools/typespec-azure-core`, or `./http-rule.js` inside `typespec-azure-core`) — Use for rules that inspect HTTP services or HTTP operations (`httpService`, `httpOperation`). It caches `getAllHttpServices(program)` per program across rules, visits only concrete service operations resolved by `getAllHttpServices` (skipping template declarations/instances outside service resolution and out-of-service operations), deduplicates nested `@service` operations under their innermost owning service, and composes with standard `SemanticNodeListener` and `exit` hooks.
-- **`createArmRule`** (from `@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — Use for rules that inspect ARM resources or providers (`armResource`, `armProvider`, `resolvedArmResource`, `armProviderOperation`). It avoids repeated `model` × `getArmResources` scans, lazily invokes `getArmResources(program)` or `resolveArmResources(program)` only when the rule subscribes to the corresponding hook, and composes with standard `SemanticNodeListener` and `exit` hooks. Note that `armResource` yields `getArmResources(program)` entries (which can include template-instance models), so check `isTemplateInstance(resource.typespecType)` if you are inspecting inherited model properties.
+- **`createArmRule`** (from `@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — Use for rules that inspect resolved ARM resources, operations, or providers (`armResource`, `armResourceOperation`, `armProvider`, `armProviderOperation`). It calls `resolveArmResources(program)` only when an ARM hook is subscribed to, traverses only the subscribed metadata, and composes with standard `SemanticNodeListener` and `exit` hooks.
 - **`createRule`** (from `@typespec/compiler`) — Use for general TypeSpec semantic rules (models, properties, enums, unions, namespaces, scalars) that do not need HTTP or ARM resource traversal.
 
 #### HTTP rule example (`createHttpRule`)
@@ -270,8 +270,12 @@ export const noExampleHeaderRule = createHttpRule({
 
 #### ARM rule example (`createArmRule`)
 
+Use `armResource(resource, provider)` for each `ResolvedResource` from `resolveArmResources`, with `resource.type` for its TypeSpec model and `resource.resourceName` for its logical name. Use `armResourceOperation(operation, resource)` to inspect each lifecycle, list, action, or associated operation with its owning resource; `operation.kind` distinguishes operation types such as `"read"` or `"list"`. `armProvider(provider)` visits the provider, and `armProviderOperation(operation, provider)` visits operations not associated with a resource.
+
+Each resource represents a concrete instance path. The same model or operation can occur under several resolved resources, so resource operation callbacks run per resource occurrence rather than once per TypeSpec operation across the provider. See [Getting resource information from ARM specs](../ARM/getting-resource-information.md) for the resolved metadata shape.
+
 ```typescript
-import { fileRef, isTemplateInstance } from "@typespec/compiler";
+import { fileRef } from "@typespec/compiler";
 import { createArmRule } from "./arm-rule.js"; // or "@azure-tools/typespec-azure-resource-manager"
 
 export const myArmResourceRule = createArmRule({
@@ -286,12 +290,9 @@ export const myArmResourceRule = createArmRule({
   create(context) {
     return {
       armResource(resource) {
-        if (isTemplateInstance(resource.typespecType)) {
-          return;
-        }
-        if (resource.name === "BadResource") {
+        if (resource.resourceName === "BadResource") {
           context.reportDiagnostic({
-            target: resource.typespecType,
+            target: resource.type,
           });
         }
       },
