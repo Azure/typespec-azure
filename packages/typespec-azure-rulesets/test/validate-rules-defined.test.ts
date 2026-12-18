@@ -55,7 +55,10 @@ describe("expect all rules to be defined", () => {
     const ruleset = $linter.ruleSets?.["client-sdk"];
     ok(ruleset);
     ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-url-suffix"]);
-    ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-model-suffix"]);
+    strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix"],
+      false,
+    );
     strictEqual(
       ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-name-availability"],
       false,
@@ -79,6 +82,27 @@ describe("expect all rules to be defined", () => {
     ok(
       ruleset.disable?.["@azure-tools/typespec-client-generator-core/csharp-use-standard-acronyms"],
     );
+  });
+
+  it("keeps unified C# suffix guidance opt-in in general presets", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
+    for (const name of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[name].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[name].disable?.[ruleName], undefined);
+    }
+    for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+      for (const name of ["csharp-no-operation-suffix", "csharp-resource-data-suffix"]) {
+        strictEqual(
+          ruleset.enable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+        strictEqual(
+          ruleset.disable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+      }
+    }
   });
 
   it("enables TCGC scope validation only in the client-sdk ruleset", () => {
