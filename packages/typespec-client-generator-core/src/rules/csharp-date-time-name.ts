@@ -115,7 +115,7 @@ function hasExcludedComponent(name: string, suffixLength: number): boolean {
     prefix === "last" ||
     lowerName.startsWith("from") ||
     lowerName.startsWith("to") ||
-    lowerName.endsWith("pointintime") ||
+    /PointInTime$/i.test(name) ||
     // Both StatusTimestamp and StatusTimeStamp compare equal ignoring case.
     lowerName === "statustimestamp"
   );
