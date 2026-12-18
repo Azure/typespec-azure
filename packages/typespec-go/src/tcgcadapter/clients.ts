@@ -652,6 +652,10 @@ export class ClientAdapter {
       { config: tcgc.SdkServiceConfiguration; entry: go.ServiceConfiguration }
     >();
     let sharedScopeSuffix: string | undefined;
+    // TCGC only synthesizes the audience enum when every OAuth2 scope is "<audience>/.default"
+    const unappliedAudienceMembers = catalog.audience
+      ? undefined
+      : tcgc.getClientServiceAudienceOptions(this.ta.ctx, sdkClient.__raw.services[0])?.members;
 
     for (const config of catalog.configurations) {
       const oauth2Schemes = new Array<http.Oauth2Auth<http.OAuth2Flow[]>>();
@@ -722,7 +726,18 @@ export class ClientAdapter {
         }
       }
 
-      const target = this.resolveServiceConfigurationTarget(config.name);
+      const target = this.resolveServiceConfigurationTarget(config.name, catalog.audience);
+      if (
+        target.kind === "custom" &&
+        unappliedAudienceMembers &&
+        Object.hasOwn(unappliedAudienceMembers, config.name)
+      ) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `@clientServiceAudience member override for service configuration "${config.name}" requires every service configuration's OAuth2 scope to have the form "<audience>/.default"`,
+          sdkClient.__raw.type,
+        );
+      }
       const targetKey = getServiceConfigurationTargetKey(target);
       const entry = new go.ServiceConfiguration(
         config.name,
@@ -1127,7 +1142,7 @@ export class ClientAdapter {
     }
 
     // custom cloud variables share the package namespace with all other generated declarations
-    const packageSymbols = go.getPackageSymbols(root);
+    const packageSymbols = new Set([...go.getPackageSymbols(root), ...GeneratedHelperNames]);
     for (const { configuration, sdkClient } of this.cloudConfigurations.values()) {
       if (
         configuration.target.kind === "custom" &&
@@ -1149,18 +1164,27 @@ export class ClientAdapter {
     root.cloudConfig = new go.CloudConfig(serviceName, configurations);
   }
 
-  private resolveServiceConfigurationTarget(name: string): go.ServiceConfigurationTarget {
-    switch (name.toLowerCase()) {
+  private resolveServiceConfigurationTarget(
+    name: string,
+    audience?: tcgc.SdkEnumType,
+  ): go.ServiceConfigurationTarget {
+    switch (name) {
       case "public":
         return { kind: "wellKnown", cloudName: "AzurePublic" };
-      // cspell:ignore usgovernment
       case "government":
-      case "usgovernment":
         return { kind: "wellKnown", cloudName: "AzureGovernment" };
       case "china":
         return { kind: "wellKnown", cloudName: "AzureChina" };
-      default:
-        return { kind: "custom", exportedVarName: `Cloud${ensureNameCase(name)}` };
+      default: {
+        const member = audience?.values.find(
+          (v) => v.crossLanguageDefinitionId === `${audience.crossLanguageDefinitionId}.${name}`,
+        );
+        const customName = member ? helpers.getEffectiveName(member) : ensureNameCase(name);
+        return {
+          kind: "custom",
+          exportedVarName: member?.isExactName ? customName : `Cloud${customName}`,
+        };
+      }
     }
   }
 

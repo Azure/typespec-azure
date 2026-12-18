@@ -125,9 +125,7 @@ const fakeserver = pkgRoot + "test/tsp/FakeServer";
 generate("fakeserver", fakeserver, "test/local/fakeserver");
 
 const sseregression = pkgRoot + "test/tsp/SseRegression";
-generate("sseregression", sseregression, "test/local/sseregression", [
-  "azcore-version=1.23.4-0.20261027204849-705fff0e3d0a",
-]);
+generate("sseregression", sseregression, "test/local/sseregression");
 
 const containingmod = pkgRoot + "test/tsp/ContainingMod";
 generate("containingmod", containingmod, "test/local/containingmod/subpkg", [
