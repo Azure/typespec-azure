@@ -3,15 +3,35 @@ import type {
   DecoratorValidatorCallbacks,
   Enum,
   EnumMember,
+  Interface,
   Model,
   ModelProperty,
   Namespace,
   Operation,
+  Scalar,
   Type,
   TypeRefValue,
   Union,
   UnionVariant,
 } from "@typespec/compiler";
+
+/**
+ * Named Azure service deployment configurations for standard Azure clouds.
+ */
+export interface AzureServiceConfigurations {
+  /**
+   * Azure Public Cloud configuration.
+   */
+  readonly public: AzureServiceConfiguration;
+  /**
+   * Azure Government cloud configuration.
+   */
+  readonly government?: AzureServiceConfiguration;
+  /**
+   * Azure China cloud configuration.
+   */
+  readonly china?: AzureServiceConfiguration;
+}
 
 /**
  * A deployment's HTTP endpoint and OAuth authentication requirements.
@@ -33,6 +53,105 @@ export interface AzureServiceConfiguration {
    * Description of the server.
    */
   readonly description?: string;
+}
+
+/**
+ * Options for the breakingChangeJustification decorator.
+ */
+export interface BreakingChangeJustificationOptions {
+  /**
+   * Optional filter for the kind of breaking change the justification applies to.
+   */
+  readonly kind?:
+    | "ApiVersionRemoved"
+    | "ApiVersionAdded"
+    | "AuthSchemeRemoved"
+    | "AuthSchemeAdded"
+    | "OAuthScopeAdded"
+    | "OAuthScopeRemoved"
+    | "OperationRemoved"
+    | "OperationAdded"
+    | "OperationRouteChanged"
+    | "RequestPathParameterAdded"
+    | "RequestPathParameterRemoved"
+    | "RequestQueryParameterAdded"
+    | "RequestQueryParameterRemoved"
+    | "RequestHeaderAdded"
+    | "RequestHeaderRemoved"
+    | "RequestParameterRenamed"
+    | "RequestParameterMadeRequired"
+    | "RequestParameterMadeOptional"
+    | "RequestParameterDefaultChanged"
+    | "RequestParameterLocationChanged"
+    | "RequestPropertyAdded"
+    | "RequestPropertyRemoved"
+    | "RequestPropertyRenamed"
+    | "RequestPropertyTypeChanged"
+    | "RequestPropertyTypeNarrowed"
+    | "RequestPropertyTypeWidened"
+    | "RequestPropertyMadeRequired"
+    | "RequestPropertyMadeOptional"
+    | "RequestPropertyDefaultChanged"
+    | "RequestTypeChanged"
+    | "RequestTypeNarrowed"
+    | "RequestTypeWidened"
+    | "RequestTypeKindChanged"
+    | "RequestEncodingChanged"
+    | "RequestConstraintStrengthened"
+    | "RequestConstraintRelaxed"
+    | "RequestContentTypeAdded"
+    | "RequestContentTypeRemoved"
+    | "ResponsePropertyAdded"
+    | "ResponsePropertyRemoved"
+    | "ResponsePropertyRenamed"
+    | "ResponsePropertyTypeChanged"
+    | "ResponsePropertyTypeNarrowed"
+    | "ResponsePropertyTypeWidened"
+    | "ResponsePropertyMadeRequired"
+    | "ResponsePropertyMadeOptional"
+    | "ResponseTypeChanged"
+    | "ResponseTypeNarrowed"
+    | "ResponseTypeWidened"
+    | "ResponseTypeKindChanged"
+    | "ResponseEncodingChanged"
+    | "ResponseConstraintStrengthened"
+    | "ResponseConstraintRelaxed"
+    | "ResponseStatusCodeAdded"
+    | "ResponseStatusCodeRemoved"
+    | "ResponseContentTypeAdded"
+    | "ResponseContentTypeRemoved"
+    | "ResponseHeaderAdded"
+    | "ResponseHeaderRemoved"
+    | "ErrorResponseAdded"
+    | "ErrorResponseRemoved"
+    | "TypeKindChanged"
+    | "EnumerationMemberAdded"
+    | "EnumerationMemberRemoved"
+    | "EnumerationOpened"
+    | "EnumerationClosed"
+    | "DiscriminatorChanged"
+    | "DefaultValueAdded"
+    | "DefaultValueRemoved"
+    | "DefaultValueChanged"
+    | "ResourcePropertyAdded"
+    | "ResourcePropertyRemoved"
+    | "ResourcePropertyRenamed"
+    | "ResourcePropertyTypeChanged"
+    | "ResourcePropertyTypeNarrowed"
+    | "ResourcePropertyTypeWidened"
+    | "ResourcePropertyMadeRequired"
+    | "ResourcePropertyMadeOptional";
+  /**
+   * Optional version lower bound — suppression applies when head version >= since.
+   */
+  readonly since?: string;
+  /**
+   * Identity path from the suppression site to the violation target.
+   * Required when the suppression is not on the target node itself.
+   * Uses dot-separated segments matching the finding's element path
+   * (e.g., "body.properties.legacy", "query.filter", "properties.name").
+   */
+  readonly path?: string;
 }
 
 /**
@@ -81,7 +200,7 @@ export type PollingLocationDecorator = (
  *
  * OAuth URL metadata does not change a caller-owned credential's authority or tenant.
  *
- * Declare a value record and use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
+ * Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds. Use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
  *
  * ```yaml
  * kind: project
@@ -90,7 +209,7 @@ export type PollingLocationDecorator = (
  * ```
  *
  * @param target The namespace using these configurations.
- * @param configurations The named endpoint and authentication records.
+ * @param configurations The named endpoint and authentication configurations. Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds.
  * @example
  * ```typespec
  * model PublicAuth is AadOauth2Auth<
@@ -104,7 +223,7 @@ export type PollingLocationDecorator = (
  *   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
  * >;
  *
- * const Configurations: Record<AzureServiceConfiguration> = #{
+ * const Configurations: AzureServiceConfigurations = #{
  *   public: #{
  *     endpoint: "https://api.loganalytics.io",
  *     authentication: typeref(PublicAuth),
@@ -134,7 +253,7 @@ export type PollingLocationDecorator = (
  *
  * model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
  *
- * const Configurations: Record<AzureServiceConfiguration> = #{
+ * const Configurations: AzureServiceConfigurations = #{
  *   public: #{
  *     endpoint: "https://{account}.{region}.example.com",
  *     authentication: typeref(ServiceAuth),
@@ -159,7 +278,7 @@ export type PollingLocationDecorator = (
 export type AzureServiceConfigurationsDecorator = (
   context: DecoratorContext,
   target: Namespace,
-  configurations: Record<string, AzureServiceConfiguration>,
+  configurations: AzureServiceConfigurations | Record<string, AzureServiceConfiguration>,
 ) => DecoratorValidatorCallbacks | void;
 
 /**
@@ -312,6 +431,32 @@ export type UniqueItemsDecorator = (
   entity: ModelProperty | Model,
 ) => DecoratorValidatorCallbacks | void;
 
+/**
+ * Records an in-code justification for a breaking change that has already been approved.
+ *
+ * The decorator does not grant approval. When comparing different API versions,
+ * the breaking-change tool uses the justification to suppress matching findings.
+ *
+ * @param reason A required explanation of why the breaking change was approved.
+ * @param options Optional filters (`kind`, `since`, and `path`) that limit which findings the justification applies to.
+ */
+export type BreakingChangeJustificationDecorator = (
+  context: DecoratorContext,
+  target:
+    | Model
+    | ModelProperty
+    | Operation
+    | Enum
+    | EnumMember
+    | Union
+    | UnionVariant
+    | Scalar
+    | Interface
+    | Namespace,
+  reason: string,
+  options?: BreakingChangeJustificationOptions,
+) => DecoratorValidatorCallbacks | void;
+
 export type AzureCoreDecorators = {
   lroStatus: LroStatusDecorator;
   finalLocation: FinalLocationDecorator;
@@ -329,4 +474,5 @@ export type AzureCoreDecorators = {
   finalOperation: FinalOperationDecorator;
   useFinalStateVia: UseFinalStateViaDecorator;
   uniqueItems: UniqueItemsDecorator;
+  breakingChangeJustification: BreakingChangeJustificationDecorator;
 };

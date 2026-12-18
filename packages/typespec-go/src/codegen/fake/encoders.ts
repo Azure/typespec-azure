@@ -57,7 +57,7 @@ function generateSseEncoder(
   imports: ImportManager,
   indent: helpers.Indentation,
 ): string {
-  const funcName = `encode${goUnion.name}`;
+  const funcName = go.getSseEncoderName(goUnion);
   const typeName = go.getTypeDeclaration(goUnion, pkg);
 
   const article = goUnion.name.match(/^[aeiou]/i) ? "an" : "a";

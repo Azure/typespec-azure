@@ -15,7 +15,6 @@ import { isEvents } from "@typespec/events";
 import { unsafe_getEventDefinitions as getEventDefinitions } from "@typespec/events/experimental";
 import {
   type HttpOperation,
-  type HttpOperationHeaderParameter,
   type HttpOperationParameter,
   type HttpOperationPathParameter,
   type HttpOperationQueryParameter,
@@ -614,7 +613,7 @@ export function getSdkHttpParameter(
       allowReserved:
         (httpParam as HttpOperationPathParameter)?.allowReserved ??
         $(program).type.isAssignableTo(param.type, $(program).builtin.url, param.type),
-      serializedName: getPathParamName(program, param) ?? base.name,
+      serializedName: getPathParamName(program, param) ?? httpParam?.name ?? param.name,
       correspondingMethodParams: [],
       methodParameterSegments: [],
       optional: param.optional,
@@ -624,7 +623,7 @@ export function getSdkHttpParameter(
     return diagnostics.wrap({
       ...base,
       kind: "cookie",
-      serializedName: getCookieParamOptions(program, param)?.name ?? base.name,
+      serializedName: getCookieParamOptions(program, param)?.name ?? httpParam?.name ?? param.name,
       correspondingMethodParams: [],
       methodParameterSegments: [],
       optional: param.optional,
@@ -658,7 +657,7 @@ export function getSdkHttpParameter(
     return diagnostics.wrap({
       ...headerQueryBase,
       kind: "query",
-      serializedName: getQueryParamName(program, param) ?? base.name,
+      serializedName: getQueryParamName(program, param) ?? httpParam?.name ?? param.name,
       explode: (httpParam as HttpOperationQueryParameter)?.explode,
     });
   }
@@ -670,10 +669,24 @@ export function getSdkHttpParameter(
   return diagnostics.wrap({
     ...headerQueryBase,
     kind: "header",
+    serializedName: getHeaderFieldName(program, param) ?? httpParam?.name ?? param.name,
+  });
+}
+
+/** @internal */
+export function createSdkServiceResponseHeader(
+  context: TCGCContext,
+  header: ModelProperty,
+  operation?: Operation,
+  isContentType = false,
+): [SdkServiceResponseHeader, readonly Diagnostic[]] {
+  const diagnostics = createDiagnosticCollector();
+  return diagnostics.wrap({
+    ...diagnostics.pipe(getSdkModelPropertyTypeBase(context, header, operation)),
+    __raw: header,
+    kind: "responseheader",
     serializedName:
-      getHeaderFieldName(program, param) ??
-      (httpParam as HttpOperationHeaderParameter)?.name ??
-      base.name,
+      getHeaderFieldName(context.program, header) ?? (isContentType ? "Content-Type" : header.name),
   });
 }
 
@@ -708,17 +721,16 @@ function getSdkHttpResponseAndExceptions(
         : innerResponse.body?.contentTypes[0];
       for (const header of getHttpOperationResponseHeaders(innerResponse)) {
         if (isNeverOrVoidType(header.type)) continue;
-        headers.push({
-          ...diagnostics.pipe(
-            getSdkModelPropertyTypeBase(context, header, httpOperation.operation),
+        const responseHeader = diagnostics.pipe(
+          createSdkServiceResponseHeader(
+            context,
+            header,
+            httpOperation.operation,
+            header === innerResponse.body?.contentTypeProperty,
           ),
-          __raw: header,
-          kind: "responseheader",
-          serializedName:
-            getHeaderFieldName(context.program, header) ??
-            (header === innerResponse.body?.contentTypeProperty ? "Content-Type" : header.name),
-        });
-        context.__responseHeaderCache.set(header, headers[headers.length - 1]);
+        );
+        headers.push(responseHeader);
+        context.__responseHeaderCache.set(header, responseHeader);
       }
       if (innerResponse.body && !isNeverOrVoidType(innerResponse.body.type)) {
         if (bodyTypes.length > 0 && !bodyTypes.includes(innerResponse.body.type)) {
@@ -1022,7 +1034,7 @@ function filterOutUselessPathParameters(
       httpOperation.parameters.parameters.filter(
         (p) =>
           p.type === "path" &&
-          p.name === (getPathParamName(context.program, param.__raw!) ?? param.name),
+          p.name === (getPathParamName(context.program, param.__raw!) ?? param.__raw!.name),
       ).length === 0
     ) {
       methodParameters.splice(i, 1);

@@ -264,14 +264,14 @@ func (client *ValueCollectionsClient) queryValuesCreateRequest(ctx context.Conte
 	}
 	reqQP := req.Raw().URL.Query()
 	{
-		values := values
-		keys := make([]string, 0, len(values))
-		for key := range values {
+		values1 := values
+		keys := make([]string, 0, len(values1))
+		for key := range values1 {
 			keys = append(keys, key)
 		}
 		sort.Strings(keys)
 		for _, key := range keys {
-			value := values[key]
+			value := values1[key]
 			reqQP.Set(key, strconv.FormatInt(int64(value), 10))
 		}
 	}

@@ -1,5 +1,17 @@
 # Changelog - @azure-tools/typespec-azure-examples
 
+## 0.3.1
+
+### Features
+
+- [#6402](https://github.com/Azure/typespec-azure/pull/6402) Use `{{` and `}}` to keep literal braces in unified example values. `tsp-examples-migrate` escapes braces in legacy JSON values so tokens such as `{upload-token}` survive migration and expansion unchanged.
+
+### Bug Fixes
+
+- [#6402](https://github.com/Azure/typespec-azure/pull/6402) `tsp-examples-migrate` always records a legacy example's name as `id` or `title`, including when it matches the `operationId`, so TCGC example names keep their Swagger casing (for example `GeoCatalogs_Create`).
+- [#6405](https://github.com/Azure/typespec-azure/pull/6405) Validate polymorphic example values against the subtype selected by the Swagger `discriminator` (matching `x-ms-discriminator-value` or the definition name), so subtype-only properties are no longer reported as unevaluated.
+
+
 ## 0.3.0
 
 ### Features

@@ -33,6 +33,14 @@ export class TypeAdapter {
   private unionUsage?: Map<tcgc.SdkUnionType | tcgc.SdkEnumType, UnionUsage>;
 
   private readonly unionInterfaces = new Map<tcgc.SdkUnionType, go.Interface>();
+  // ids shared by model fields adapted from the same base-most property
+  private readonly propertyIds = new Map<tcgc.SdkModelPropertyType, number>();
+
+  // maps a Go type name to the tcgc type it was created from
+  private readonly typeNameSources = new Map<
+    string,
+    tcgc.SdkModelType | tcgc.SdkEnumType | tcgc.SdkUnionType
+  >();
 
   constructor(ctx: tcgc.SdkContext, codeModel: go.CodeModel) {
     this.ctx = ctx;
@@ -105,6 +113,9 @@ export class TypeAdapter {
       ) {
         // skip types without input and output usage
         continue;
+      } else if (enumType.external) {
+        // external types are defined in other modules
+        continue;
       }
       const constType = this.getConstantType(enumType);
       this.getPkg().constants.push(constType);
@@ -115,6 +126,8 @@ export class TypeAdapter {
 
     for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
       if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
+        continue;
+      } else if (isExternalOnly(sdkUnion)) {
         continue;
       }
       const goUnion = this.getUnionStruct(
@@ -153,9 +166,11 @@ export class TypeAdapter {
       ) {
         // use use streaming.MultipartContent from azcore
         continue;
+      } else if (modelType.external) {
+        // external types are defined in other modules
+        continue;
       }
 
-      // TODO: what's the equivalent of x-ms-external?
       const model = this.getModel(modelType);
       if (model.kind === "polymorphicModel" && helpers.isPolymorphicRoot(modelType)) {
         this.getPkg().interfaces.push(model.interface);
@@ -173,7 +188,11 @@ export class TypeAdapter {
     }
 
     for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
-      if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
+      if (
+        sdkUnion.discriminatedOptions &&
+        !this.getSseMetadata(sdkUnion) &&
+        !isExternalOnly(sdkUnion)
+      ) {
         this.getDiscriminatedUnion(sdkUnion);
       }
     }
@@ -297,6 +316,49 @@ export class TypeAdapter {
     return pagedResponses;
   }
 
+  /**
+   * converts tcgc external type info (from @alternateType) to a Go external type.
+   * minVersion is ignored as go mod tidy adds the latest version of any missing module.
+   *
+   * @param eti the tcgc external type info to convert
+   * @param target the target to use for diagnostics
+   * @returns the Go external type
+   */
+  getExternalType(eti: tcgc.ExternalTypeInfo, target?: tsp.DiagnosticTarget): go.ExternalType {
+    const keyName = `external-${eti.identity}`;
+    let externalType = this.types.get(keyName);
+    if (externalType) {
+      return <go.ExternalType>externalType;
+    }
+
+    // identity is the import path followed by the type name (e.g. github.com/contoso/module/pkg.Type)
+    const splitAt = eti.identity.lastIndexOf(".");
+    const importPath = eti.identity.substring(0, splitAt);
+    const typeName = eti.identity.substring(splitAt + 1);
+    if (splitAt < 1 || importPath.endsWith("/") || !/^[A-Za-z_]\w*$/.test(typeName)) {
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `external type identity ${eti.identity} must be in the format <import path>.<type name>`,
+        target,
+      );
+    } else if (
+      eti.package &&
+      importPath !== eti.package &&
+      !importPath.startsWith(`${eti.package}/`)
+    ) {
+      // package is the module containing the type, which can be in a subpackage of the module
+      throw new AdapterError(
+        "UnsupportedTsp",
+        `external type identity ${eti.identity} must be in package ${eti.package} or one of its subpackages`,
+        target,
+      );
+    }
+
+    externalType = new go.ExternalType(typeName, importPath);
+    this.types.set(keyName, externalType);
+    return externalType;
+  }
+
   // returns the Go code model type for the specified SDK type.
   // the operation is idempotent, so getting the same type multiple times
   // returns the same instance of the converted type.
@@ -308,6 +370,10 @@ export class TypeAdapter {
     xmlItemsName?: string,
     mapElementsByValue = false,
   ): Exclude<go.WireType, go.Ptr> {
+    if (type.external) {
+      return this.getExternalType(type.external, type.__raw?.node);
+    }
+
     switch (type.kind) {
       case "boolean":
       case "bytes":
@@ -703,6 +769,7 @@ export class TypeAdapter {
     if (enumType.access === "internal") {
       constTypeName = naming.getEscapedReservedName(naming.uncapitalize(constTypeName), "Type");
     }
+    this.ensureUniqueTypeName(constTypeName, enumType);
     let constType = this.types.get(constTypeName);
     if (constType) {
       return <go.Constant>constType;
@@ -794,6 +861,9 @@ export class TypeAdapter {
       case "unionStruct":
         ptrKey += goType.name;
         break;
+      case "externalType":
+        ptrKey += `${goType.kind}-${goType.importPath}.${goType.name}`;
+        break;
       case "literal": {
         // enum-value literals hold a ConstantValue object; key by its unique name.
         const literal = goType.literal;
@@ -869,11 +939,15 @@ export class TypeAdapter {
 
     let discriminatorField: string | undefined;
     switch (src.kind) {
-      case "model":
-        discriminatorField = src.properties.find(
+      case "model": {
+        const discriminatorProp = src.properties.find(
           (prop) => prop.kind === "property" && prop.discriminator,
-        )?.serializationOptions.json?.name;
+        );
+        // types used only in SSE payloads (e.g. @@usage without JSON) have no JSON options
+        discriminatorField =
+          discriminatorProp?.serializationOptions.json?.name ?? discriminatorProp?.serializedName;
         break;
+      }
       case "union": {
         if (!src.discriminatedOptions) {
           throw new AdapterError(
@@ -986,12 +1060,33 @@ export class TypeAdapter {
     return iface;
   }
 
+  /**
+   * the Go package is flat, so types from different tsp namespaces (or of different
+   * kinds) can map to the same Go type name. report a collision instead of merging them.
+   */
+  private ensureUniqueTypeName(
+    name: string,
+    src: tcgc.SdkModelType | tcgc.SdkEnumType | tcgc.SdkUnionType,
+  ): void {
+    const existing = this.typeNameSources.get(name);
+    if (!existing) {
+      this.typeNameSources.set(name, src);
+    } else if (existing !== src) {
+      throw new AdapterError(
+        "NameCollision",
+        `types ${existing.crossLanguageDefinitionId} and ${src.crossLanguageDefinitionId} both map to type name ${name}`,
+        src.__raw?.node,
+      );
+    }
+  }
+
   // converts an SdkModelType to a go.ModelType or go.PolymorphicType if the model is polymorphic
   private getModel(model: tcgc.SdkModelType): go.Model | go.PolymorphicModel {
     let modelName = helpers.getEffectiveName(model);
     if (model.access === "internal") {
       modelName = naming.getEscapedReservedName(naming.uncapitalize(modelName), "Model");
     }
+    this.ensureUniqueTypeName(modelName, model);
     let modelType = this.types.get(modelName);
     if (modelType) {
       if (
@@ -1115,7 +1210,17 @@ export class TypeAdapter {
 
   private getModelFields(model: tcgc.SdkModelType): Array<go.ModelField> {
     const content = helpers.aggregateProperties(this.ctx, model);
-    const fields = content.props.map((prop) => this.getModelField(prop, model));
+    const fields = content.props.map((prop) => {
+      const field = this.getModelField(prop, model);
+      const origin = content.origins.get(prop) ?? prop;
+      let propertyId = this.propertyIds.get(origin);
+      if (propertyId === undefined) {
+        propertyId = this.propertyIds.size;
+        this.propertyIds.set(origin, propertyId);
+      }
+      field.propertyId = propertyId;
+      return field;
+    });
     if (content.addlProps) {
       const annotations = new go.ModelFieldAnnotations(false, false, true, false);
       const addlPropsType = new go.Map(this.getMapValueType(content.addlProps, false, false));
@@ -1549,6 +1654,7 @@ export class TypeAdapter {
     // Keep an enum's ordinary value representation separate from its event representation.
     const unionName =
       helpers.getEffectiveName(sdkUnion) + (sdkUnion.kind === "enum" ? "Event" : "");
+    this.ensureUniqueTypeName(unionName, sdkUnion);
     let goUnion = this.types.get(unionName);
     if (goUnion) {
       return <go.UnionStruct>goUnion;
@@ -1564,7 +1670,20 @@ export class TypeAdapter {
     const fieldNames = new Set<string>();
     for (const [index, variant] of variants.entries()) {
       const type = this.getWireType(variant, elementTypeByValue, false);
-      if (!go.isUnionVariantType(type)) {
+      if (type.kind === "externalType") {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `external type ${type.importPath}.${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
+      } else if (type.kind === "polymorphicModel" && type.interface.rootType === type) {
+        // a discriminated base held by value would drop the fields of its subtypes
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `discriminated base type ${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
+      } else if (!go.isUnionVariantType(type)) {
         throw new AdapterError(
           "UnsupportedTsp",
           `unsupported kind ${variant.kind} for union variant`,
@@ -1832,6 +1951,14 @@ function getUsageFlags(usage: tcgc.UsageFlags): go.UsageFlags {
   return flags;
 }
 
+/** returns true if the type is only referenced by external types (i.e. via @alternateType) */
+function isExternalOnly(type: tcgc.SdkUnionType): boolean {
+  return (
+    (type.usage & tcgc.UsageFlags.External) !== 0 &&
+    (type.usage & (tcgc.UsageFlags.Input | tcgc.UsageFlags.Output)) === 0
+  );
+}
+
 function getPrimitiveType(
   type: tcgc.SdkBuiltInType,
 ): "bool" | "float32" | "float64" | "int32" | "int64" | "string" {
@@ -1886,6 +2013,9 @@ function recursiveKeyName(
   obj: tcgc.SdkType,
   substituteDiscriminator: boolean,
 ): string {
+  if (obj.external) {
+    return `${root}-external-${obj.external.identity}`;
+  }
   switch (obj.kind) {
     case "array":
       return recursiveKeyName(`${root}-array`, obj.valueType, substituteDiscriminator);
@@ -1928,6 +2058,7 @@ function recursiveVariantFieldName(type: go.WireType): string {
   switch (type.kind) {
     case "constant":
     case "model":
+    case "polymorphicModel":
       return type.name;
     case "encodedBytes":
       return "Bytes";

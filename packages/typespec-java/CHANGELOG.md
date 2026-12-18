@@ -1,5 +1,28 @@
 # Change Log - @azure-tools/typespec-java
 
+## 0.50.0
+
+### Features
+
+- [#6322](https://github.com/Azure/typespec-azure/pull/6322) Update the Java generator to TypeSpec core commit `76cfdb5f94`. The emitter exports Azure Resource Manager resource provider metadata ([microsoft/typespec#12809](https://github.com/microsoft/typespec/pull/12809)) and skips unused metadata while reusing example data for samples and tests ([microsoft/typespec#12748](https://github.com/microsoft/typespec/pull/12748)). Running the emitter now requires Java 17 or later ([microsoft/typespec#12752](https://github.com/microsoft/typespec/pull/12752)).
+
+
+## 0.49.4
+
+No changes, version bump only.
+
+## 0.49.3
+
+### Bug Fixes
+
+- Update the Java generator to TypeSpec core commit `4260b67c` to pick up upstream features and fixes:
+
+  - Fix optional unwrapped XML list fields in immutable models ([microsoft/typespec#12723](https://github.com/microsoft/typespec/pull/12723)).
+  - Preserve ARM paging when chaining `mapPage` ([microsoft/typespec#12665](https://github.com/microsoft/typespec/pull/12665)).
+  - Support string-encoded booleans ([microsoft/typespec#12676](https://github.com/microsoft/typespec/pull/12676)) and expose `getOperationId()` on supported typed poll results ([microsoft/typespec#12566](https://github.com/microsoft/typespec/pull/12566)).
+  - Reduce generated Java boilerplate ([microsoft/typespec#12664](https://github.com/microsoft/typespec/pull/12664)) and shrink the emitter JAR ([microsoft/typespec#12648](https://github.com/microsoft/typespec/pull/12648)).
+
+
 ## 0.49.2
 
 ### Bug Fixes

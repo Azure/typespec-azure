@@ -125,9 +125,7 @@ const fakeserver = pkgRoot + "test/tsp/FakeServer";
 generate("fakeserver", fakeserver, "test/local/fakeserver");
 
 const sseregression = pkgRoot + "test/tsp/SseRegression";
-generate("sseregression", sseregression, "test/local/sseregression", [
-  "azcore-version=1.23.4-0.20261027204849-705fff0e3d0a",
-]);
+generate("sseregression", sseregression, "test/local/sseregression");
 
 const containingmod = pkgRoot + "test/tsp/ContainingMod";
 generate("containingmod", containingmod, "test/local/containingmod/subpkg", [
@@ -152,11 +150,21 @@ function loopSpec(group, root, prefix) {
       outDir = outDir.substring(0, outDir.lastIndexOf("/"));
     }
     outDir = outDir.substring(0, outDir.lastIndexOf("/"));
-    generate(module, root + values[0], `${prefix}/${outDir}/` + module, perTestOptions);
+    const moduleDir = `${prefix}/${outDir}/` + module;
+    // a client.tsp in the module dir is a local overlay (e.g. Go-specific @@clientName
+    // renames) that's imported alongside the upstream spec.
+    const overlay = pkgRoot + moduleDir + "/client.tsp";
+    generate(
+      module,
+      root + values[0],
+      moduleDir,
+      perTestOptions,
+      existsSync(overlay) ? overlay : undefined,
+    );
   }
 }
 
-function generate(moduleName, input, outputDir, perTestOptions) {
+function generate(moduleName, input, outputDir, perTestOptions, overlay) {
   if (!should_generate(moduleName)) {
     return;
   }
@@ -227,7 +235,8 @@ function generate(moduleName, input, outputDir, perTestOptions) {
     // breakpoints before the short-lived emitter runs.
     const nodeArgs = debug ? "--inspect-brk=9229 " : "";
     const configArg = input.startsWith(azureServiceSpecs) ? `--config=${stubConfig} ` : "";
-    const command = `node ${nodeArgs}${compiler} compile ${input} --emit=${emitter} ${configArg}${options.join(" ")}`;
+    const importArg = overlay ? `--import=${overlay} ` : "";
+    const command = `node ${nodeArgs}${compiler} compile ${input} --emit=${emitter} ${configArg}${importArg}${options.join(" ")}`;
     if (switches.includes("--verbose")) {
       console.log(command);
     }

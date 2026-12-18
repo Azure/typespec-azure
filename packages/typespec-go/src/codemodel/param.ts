@@ -57,8 +57,8 @@ export type BodyParameterContentTypeKind = type.Literal<type.String> | Parameter
 
 /** represents parameters that have a default value on the client side */
 export interface ClientSideDefault {
-  /** the literal used for the client-side default value */
-  defaultValue: type.Literal;
+  /** the literal or runtime-computed value used for the client-side default value */
+  defaultValue: type.Literal | RuntimeValue;
 }
 
 /** indicates how a collection is formatted on the wire */
@@ -149,6 +149,9 @@ export type HeaderScalarWireType = type.EncodedBytes | HeaderScalarPtrType;
 /** parameter goes in multipart/form body */
 export interface MultipartFormBodyParameter extends HttpParameterBase {
   kind: "multipartFormBodyParam";
+
+  /** the name of the part in the multipart payload */
+  partName: string;
 }
 
 /**
@@ -159,8 +162,10 @@ export interface MultipartFormBodyParameter extends HttpParameterBase {
  * literal - there is no formal parameter, the value is emitted directly in the code (e.g. the Accept header parameter)
  * flag - the value is a literal and emitted in the code, but sent IFF the flag param is not nil (i.e. an optional LiteralValue)
  * ClientSideDefault - the parameter has an emitted default value that's sent if one isn't specified (implies optional)
+ * RuntimeValue - there is no formal parameter, the value is computed by the generated code at runtime
  */
-export type ParameterStyle = "required" | "optional" | "literal" | "flag" | ClientSideDefault;
+export type ParameterStyle =
+  "required" | "optional" | "literal" | "flag" | ClientSideDefault | RuntimeValue;
 
 /** indicates where the value of a parameter originates */
 export type ParameterLocation = "client" | "method";
@@ -406,6 +411,21 @@ export interface ResumeTokenParameter extends HttpParameterBase {
   kind: "resumeTokenParam";
 }
 
+/** the kinds of values computed by the generated code at runtime */
+export type RuntimeValueKind =
+  /** the current time. the parameter's type must be a Time */
+  | "now"
+  /** a new UUID. the parameter's type must be a String */
+  | "uuid";
+
+/** a value computed by the generated code at runtime */
+export interface RuntimeValue {
+  kind: "runtimeValue";
+
+  /** the kind of value to compute */
+  value: RuntimeValueKind;
+}
+
 /** the synthesized resumption option for SSE streams */
 export interface SseLastEventIDParameter extends HttpParameterBase {
   kind: "sseLastEventIDParam";
@@ -515,7 +535,13 @@ export function isLiteralParameter(paramStyle: ParameterStyle): boolean {
   if (isClientSideDefault(paramStyle)) {
     return false;
   }
-  return paramStyle === "literal";
+  // like literals, runtime values have no formal parameter
+  return paramStyle === "literal" || isRuntimeValue(paramStyle);
+}
+
+/** narrows style to a RuntimeValue within the conditional block */
+export function isRuntimeValue(style: ParameterStyle): style is RuntimeValue {
+  return (<RuntimeValue>style).kind === "runtimeValue";
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -572,8 +598,15 @@ export class BodyParameter extends HttpParameterBase implements BodyParameter {
 }
 
 export class ClientSideDefault implements ClientSideDefault {
-  constructor(defaultValue: type.Literal) {
+  constructor(defaultValue: type.Literal | RuntimeValue) {
     this.defaultValue = defaultValue;
+  }
+}
+
+export class RuntimeValue implements RuntimeValue {
+  constructor(value: RuntimeValueKind) {
+    this.kind = "runtimeValue";
+    this.value = value;
   }
 }
 
@@ -655,9 +688,10 @@ export class MultipartFormBodyParameter
   extends HttpParameterBase
   implements MultipartFormBodyParameter
 {
-  constructor(name: string, type: type.WireType, style: ParameterStyle) {
+  constructor(name: string, partName: string, type: type.WireType, style: ParameterStyle) {
     super(name, type, style, "method");
     this.kind = "multipartFormBodyParam";
+    this.partName = partName;
   }
 }
 

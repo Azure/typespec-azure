@@ -53,11 +53,7 @@ import { buildChangelogFile } from "./metadata/build-changelog-file.js";
 import { buildEsLintConfig } from "./metadata/build-es-lint-config.js";
 import { buildLicenseFile } from "./metadata/build-license-file.js";
 import { buildPackageFile, updatePackageFile } from "./metadata/build-package-file.js";
-import {
-  buildReadmeFile,
-  hasClientNameChanged,
-  updateReadmeFile,
-} from "./metadata/build-readme-file.js";
+import { buildReadmeFile, hasClientNameChanged } from "./metadata/build-readme-file.js";
 import { buildSampleEnvFile } from "./metadata/build-sample-env-file.js";
 import { buildTestBrowserTsConfig, buildTestNodeTsConfig } from "./metadata/build-test-config.js";
 import {
@@ -174,14 +170,13 @@ export async function $onEmit(context: EmitContext) {
   });
   provideSdkTypes(dpgContext);
 
-  let modularEmitterOptions: ModularEmitterOptions;
   // 1. Clear sources folder
   await clearSrcFolder();
   // 2. Clear samples-dev folder if generateSample is true
   await clearSamplesDevFolder();
 
   // 3. Generate sources
-  await generateSources();
+  const modularEmitterOptions = await generateSources();
 
   // 4. Generate metadata and test files
   function getTypespecTsVersion(context: EmitContext): string | undefined {
@@ -192,6 +187,19 @@ export async function $onEmit(context: EmitContext) {
   }
 
   await generateMetadataAndTest(dpgContext);
+
+  // Bind after generating the tests so their references keep the recorder helper alive.
+  binder.resolveAllReferences(
+    dpgContext.generationPathDetail?.sourcesDir ?? "src",
+    dpgContext.generationPathDetail?.rootDir,
+  );
+  for (const file of outputProject.getSourceFiles()) {
+    await emitContentByBuilder(
+      program,
+      () => ({ content: file.getFullText(), path: file.getFilePath() }),
+      modularEmitterOptions as any,
+    );
+  }
 
   // Release the emitter's process-wide singleton state now that this emit has
   // finished writing output. Without this, the context manager keeps the whole
@@ -269,7 +277,7 @@ export async function $onEmit(context: EmitContext) {
   async function generateSources() {
     const sourcesRoot = dpgContext.generationPathDetail?.sourcesDir ?? "src";
     const project = useContext("outputProject");
-    modularEmitterOptions = transformModularEmitterOptions(dpgContext, sourcesRoot, {
+    const modularEmitterOptions = transformModularEmitterOptions(dpgContext, sourcesRoot, {
       casing: "camel",
     });
 
@@ -329,19 +337,7 @@ export async function $onEmit(context: EmitContext) {
         dpgContext.emitterOptions!.generateSample = true;
       }
     }
-
-    binder.resolveAllReferences(sourcesRoot, dpgContext.generationPathDetail?.rootDir);
-    if (program.compilerOptions.noEmit || program.hasError()) {
-      return;
-    }
-
-    for (const file of project.getSourceFiles()) {
-      await emitContentByBuilder(
-        program,
-        () => ({ content: file.getFullText(), path: file.getFilePath() }),
-        modularEmitterOptions as any,
-      );
-    }
+    return modularEmitterOptions;
   }
 
   interface Metadata {
@@ -374,7 +370,6 @@ export async function $onEmit(context: EmitContext) {
   }
 
   async function generateMetadataAndTest(context: SdkContext) {
-    const project = useContext("outputProject");
     const clientCodeModels = await buildClientCodeModels();
     if (clientCodeModels.length === 0 || !clientCodeModels[0]) {
       return;
@@ -496,14 +491,6 @@ export async function $onEmit(context: EmitContext) {
         clientModel,
         dpgContext.generationPathDetail?.metadataDir,
       );
-
-      for (const file of project.getSourceFiles()) {
-        await emitContentByBuilder(
-          program,
-          () => ({ content: file.getFullText(), path: file.getFilePath() }),
-          modularEmitterOptions as any,
-        );
-      }
     } else if (hasPackageFile && !hasManualConvenienceLayer) {
       const updateBuilders = [];
 
@@ -552,19 +539,13 @@ export async function $onEmit(context: EmitContext) {
       updateBuilders.push(() => buildTsSrcCjsConfig(modularPackageInfo["exports"]));
 
       // If the client name changed, regenerate the README and snippets completely;
-      // otherwise update only the API reference link in-place.
+      // otherwise leave the existing README untouched so existing links are preserved.
       if (hasReadmeFile) {
         const readmeSourceFile = await host.readFile(existingReadmeFilePath);
         const existingReadmeContent = readmeSourceFile.text;
         const clientNameChanged = hasClientNameChanged(clientModel, existingReadmeContent);
-        updateBuilders.push(
-          clientNameChanged
-            ? buildReadmeFile
-            : (model: ClientModel) => updateReadmeFile(model, existingReadmeContent),
-        );
-
-        // Regenerate snippets.spec.ts only when the client name changed
         if (clientNameChanged) {
+          updateBuilders.push(buildReadmeFile);
           for (const subClient of dpgContext.sdkPackage.clients) {
             updateBuilders.push((model: ClientModel) =>
               buildSnippets(model, getClassicalClientName(subClient)),

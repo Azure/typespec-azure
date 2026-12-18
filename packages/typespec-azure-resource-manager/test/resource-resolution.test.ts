@@ -491,7 +491,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars", "basses"],
           },
           resourceInstancePath:
-            "/Subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/Providers/{providerName}/{resourceType}/{resourceName}/{childResourceType}/{childResourceName}/providers/Microsoft.Bar/Bars/{barName}/Basses/{name}",
+            "/Subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/Providers/{providerName}/{resourceType}/{resourceName}/{childResourceType}/{childResourceName}/Providers/Microsoft.Bar/Bars/{barName}/Basses/{name}",
         },
         target: {
           resourceType: {
@@ -634,7 +634,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars"],
           },
           resourceInstancePath:
-            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Foo/bars/{barName}",
+            "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/Providers/Microsoft.Foo/bars/{barName}",
           resourceName: "Bars",
         },
         target: {
@@ -643,7 +643,7 @@ describe("unit tests for resource manager helpers", () => {
             types: ["bars"],
           },
           resourceInstancePath:
-            "/subscriptions/{subscriptionId}/providers/Microsoft.Foo/bars/{barName}",
+            "/subscriptions/{subscriptionId}/Providers/Microsoft.Foo/bars/{barName}",
           resourceName: "Bars",
         },
       },
@@ -657,6 +657,59 @@ describe("unit tests for resource manager helpers", () => {
   });
 });
 describe("end-to-end tests for resource manager helpers", () => {
+  it.each([
+    { description: "same path", parentName: "{eventId}", expectedName: "subscription" },
+    {
+      description: "different parameter names",
+      parentName: "{trackingId}",
+      expectedName: "subscription",
+    },
+    { description: "no same-scope parent", parentName: undefined, expectedName: undefined },
+    {
+      description: "different literal parent name",
+      parentName: "current",
+      expectedName: undefined,
+    },
+  ])(
+    "resolves a nested resource's parent at the same scope: $description",
+    async ({ parentName, expectedName }) => {
+      const parentParameter = parentName?.startsWith("{")
+        ? `, @path ${parentName.slice(1, -1)}: string`
+        : "";
+      const { program } = await Tester.compile(`
+        @armProviderNamespace namespace Microsoft.Test;
+        @subscriptionResource
+        model Event is ProxyResource<{}> { ...ResourceNameParameter<Event>; }
+        @parentResource(Event)
+        model ImpactedResource is ProxyResource<{}> { ...ResourceNameParameter<ImpactedResource>; }
+
+        interface Events {
+          @route("/providers/Microsoft.Test/events/{eventId}") @get @armResourceRead(Event)
+          op tenant(@path eventId: string): Event;
+          ${
+            parentName
+              ? `@route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/events/${parentName}")
+                 @get @armResourceRead(Event)
+                 op subscription(@path subscriptionId: string${parentParameter}): Event;`
+              : ""
+          }
+        }
+        interface ImpactedResources {
+          @route("/subscriptions/{subscriptionId}/providers/Microsoft.Test/events/{eventId}/impactedResources/{impactedId}")
+          @get @armResourceRead(ImpactedResource)
+          op get(@path subscriptionId: string, @path eventId: string, @path impactedId: string): ImpactedResource;
+        }
+      `);
+      const resources = resolveArmResources(program).resources!;
+      const child = resources.find((r) => r.type.name === "ImpactedResource" && r.parent);
+      ok(child);
+      expect(child.parent?.resourceInstancePath).toBe(
+        `/subscriptions/{subscriptionId}/providers/Microsoft.Test/events/${expectedName ? parentName : "{eventId}"}`,
+      );
+      expect(child.scope).toBe("Subscription");
+      expect(child.parent?.operations.lifecycle.read?.[0].name).toBe(expectedName);
+    },
+  );
   it("presents every resolved resource as tracked or proxy", async () => {
     const { program } = await Tester.compile(`
 using Azure.Core;
@@ -884,6 +937,11 @@ model Temporary is ProxyResource<{}> {
 interface Operations extends Azure.ResourceManager.Operations {}
 
 @added(Versions.v2)
+@providerOperation
+@route("/providers/Microsoft.ContosoProviderHub/health")
+@get op health(): string;
+
+@added(Versions.v2)
 @route("/providers/Microsoft.ContosoProviderHub/status")
 interface ProviderStatus {
   @returnTypeChangedFrom(Versions.v3, string)
@@ -962,6 +1020,7 @@ interface Temporaries {
     });
     expect(oldWidget.operations.lifecycle.createOrUpdate).toBeUndefined();
     expect(v1.providerOperations?.map((x) => x.name)).not.toContain("status");
+    expect(v1.providerOperations?.map((x) => x.name)).not.toContain("health");
 
     const oldWidgetRealm = unsafe_Realm.realmForType.get(oldWidget.type);
     expect(oldWidgetRealm).toBeDefined();
@@ -985,6 +1044,10 @@ interface Temporaries {
     expect(widget.operations.lifecycle.createOrUpdate).toHaveLength(1);
     expect(widget.operations.lifecycle.update).toHaveLength(1);
     expect(v2.providerOperations?.map((x) => x.name)).toContain("status");
+    expect(v2.providerOperations?.find((x) => x.name === "health")).toMatchObject({
+      operationGroup: "ContosoProviderHub",
+      kind: "other",
+    });
     expect(
       v2.providerOperations?.find((x) => x.name === "status")?.operation.returnType,
     ).toMatchObject({
@@ -2285,7 +2348,10 @@ interface Employees {
     expect(provider.resources).toHaveLength(0);
   });
 
-  it("does not create resolved resource from action-only operation", async () => {
+  it.each([
+    { identity: "no lifecycle operation", update: "" },
+    { identity: "PATCH", update: "update is ArmCustomPatchSync<Employee>;" },
+  ])("retains a registered action with $identity", async ({ update }) => {
     const { program } = await Tester.compile(`
 using Azure.Core;
 
@@ -2313,15 +2379,36 @@ model MoveResponse {
 
 @armResourceOperations
 interface Employees {
+  ${update}
   move is ArmResourceActionSync<Employee, MoveRequest, MoveResponse>;
 }
 `);
 
     const provider = resolveArmResources(program);
-    expect(provider.resources).toHaveLength(0);
+    const providerActions = provider.providerOperations?.filter((op) => op.name === "move");
+    const action = {
+      name: "move",
+      kind: "action",
+      resourceName: "Employee",
+      resourceModelName: "Employee",
+      path: "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/employees/{employeeName}/move",
+    };
+    if (update) {
+      expect(provider.resources).toHaveLength(1);
+      expect(provider.resources![0].operations.actions).toMatchObject([action]);
+      expect(providerActions).toEqual([]);
+    } else {
+      expect(provider.resources).toEqual([]);
+      expect(providerActions).toMatchObject([action]);
+    }
   });
 
-  it("creates resolved resource from createOrUpdate-only operation", async () => {
+  it.each([
+    ["createOrUpdate", "ArmResourceCreateOrReplaceAsync", true],
+    ["update", "ArmCustomPatchSync", true],
+    ["delete", "ArmResourceDeleteSync", true],
+    ["checkExistence", "ArmResourceCheckExistence", false],
+  ] as const)("resolves an instance with only %s", async (kind, template, hasIdentity) => {
     const { program } = await Tester.compile(`
 using Azure.Core;
 
@@ -2340,20 +2427,22 @@ model EmployeeProperties {
 
 @armResourceOperations
 interface Employees {
-  createOrUpdate is ArmResourceCreateOrReplaceAsync<Employee>;
+  ${kind} is ${template}<Employee>;
 }
 `);
 
     const provider = resolveArmResources(program);
+    if (!hasIdentity) {
+      expect(provider.resources).toEqual([]);
+      return;
+    }
     expect(provider.resources).toHaveLength(1);
     const employee = provider.resources![0];
     ok(employee);
     checkResolvedOperations(employee, {
       operations: {
         lifecycle: {
-          createOrUpdate: [
-            { operationGroup: "Employees", name: "createOrUpdate", kind: "createOrUpdate" },
-          ],
+          [kind]: [{ operationGroup: "Employees", name: kind, kind }],
         },
       },
       resourceType: {
@@ -2364,6 +2453,7 @@ interface Employees {
       resourceInstancePath:
         "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContosoProviderHub/employees/{employeeName}",
     });
+    expect(provider.providerOperations?.map((op) => op.name)).not.toContain(kind);
   });
 
   it("collects operation information for extension resources", async () => {

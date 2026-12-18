@@ -10,6 +10,7 @@ import { armNoPathCasingConflictsRule } from "./rules/arm-no-path-casing-conflic
 import { armNoRecordRule } from "./rules/arm-no-record.js";
 import { armPostResponseCodesRule } from "./rules/arm-post-response-codes.js";
 import { armPutResponseCodesRule } from "./rules/arm-put-response-codes.js";
+import { armResourceActionAttachmentRule } from "./rules/arm-resource-action-attachment.js";
 import { armResourceActionNoSegmentRule } from "./rules/arm-resource-action-no-segment.js";
 import { armResourceDuplicatePropertiesRule } from "./rules/arm-resource-duplicate-property.js";
 import { interfacesRule } from "./rules/arm-resource-interfaces.js";
@@ -31,6 +32,7 @@ import { lroMissingPollingMetadataRule } from "./rules/lro-missing-polling-metad
 import { lroResponseMismatchRule } from "./rules/lro-response-mismatch.js";
 import { missingErrorResponseRule } from "./rules/missing-error-response.js";
 import { missingXmsIdentifiersRule } from "./rules/missing-x-ms-identifiers.js";
+import { modelAsResourceRule } from "./rules/model-as-resource.js";
 import { noEmptyModel } from "./rules/no-empty-model.js";
 import { noEmptyPostResponseRule } from "./rules/no-empty-post-response.js";
 import { noOverridePropsRule } from "./rules/no-override-props.js";
@@ -45,28 +47,35 @@ import { noResourceNameConflictRule } from "./rules/no-resource-name-conflict.js
 import { noResponseBodyRule } from "./rules/no-response-body.js";
 import { noTagsOnProxyResourceRule } from "./rules/no-tags-on-proxy-resource.js";
 import { noTenantLevelApisRule } from "./rules/no-tenant-level-apis.js";
+import { noUnsafePatchBodyPropertiesRule } from "./rules/no-unsafe-patch-body-properties.js";
 import { operationsInterfaceMissingRule } from "./rules/operations-interface-missing.js";
 import { patchEnvelopePropertiesRules } from "./rules/patch-envelope-properties.js";
 import { privateEndpointApisMissingRule } from "./rules/private-endpoint-apis-missing.js";
 import { privateLinkResourceSchemaRule } from "./rules/private-link-resource-schema.js";
+import { providerOrResourceOperationRule } from "./rules/provider-or-resource-operation.js";
 import { requireErrorDecoratorRule } from "./rules/require-error-decorator.js";
 import { resourceEnvelopeSchemaRule } from "./rules/resource-envelope-schema.js";
+import { resourceMissingListRule } from "./rules/resource-missing-list.js";
 import { resourceMissingReadRule } from "./rules/resource-missing-read.js";
 import { resourceNameRule } from "./rules/resource-name.js";
 import { retryAfterRule } from "./rules/retry-after.js";
 import { scopePathSegmentCasingRule } from "./rules/scope-path-segment-casing.js";
 import { secretProprule } from "./rules/secret-prop.js";
+import { trackedResourceRequiredOperationsRule } from "./rules/tracked-resource-required-operations.js";
 import { unsupportedTypeRule } from "./rules/unsupported-type.js";
 import { useApiVersionRule } from "./rules/use-api-version.js";
 import { useApplicationJsonContentTypeRule } from "./rules/use-application-json-content-type.js";
 import { useInterfaceRule } from "./rules/use-interface.js";
 import { useModelRequestBodyRule } from "./rules/use-model-request-body.js";
 import { useOperationDecoratorRule } from "./rules/use-operation-decorator.js";
+import { useProviderOperationVerbRule } from "./rules/use-provider-operation-verb.js";
 import { useRelationshipRequiredPropertiesRule } from "./rules/use-relationship-required-properties.js";
 import { useResourcePathForPutRule } from "./rules/use-resource-path-for-put.js";
 import { useScopeForExtensionRoutingRule } from "./rules/use-scope-for-extension-routing.js";
 import { useScopePathStandardNameRule } from "./rules/use-scope-path-standard-name.js";
 import { useStandardErrorRule } from "./rules/use-standard-error.js";
+import { useStandardOperationsResponseRule } from "./rules/use-standard-operations-response.js";
+import { useStandardResourcePathRule } from "./rules/use-standard-resource-path.js";
 import { useStandardResponseCodesRule } from "./rules/use-standard-response-codes.js";
 import { versionProgressionRule } from "./rules/version-progression.js";
 
@@ -85,6 +94,8 @@ const rules = [
   lroResponseMismatchRule,
   missingErrorResponseRule,
   useStandardErrorRule,
+  useStandardOperationsResponseRule,
+  armResourceActionAttachmentRule,
   armResourceActionNoSegmentRule,
   armResourceDuplicatePropertiesRule,
   armResourceEnvelopeProperties,
@@ -95,6 +106,7 @@ const rules = [
   useApiVersionRule,
   useApplicationJsonContentTypeRule,
   useOperationDecoratorRule,
+  useProviderOperationVerbRule,
   armResourcePathInvalidCharsRule,
   armResourceProvisioningStateRule,
   versionProgressionRule,
@@ -117,6 +129,7 @@ const rules = [
   noQueryInPostRule,
   noRepeatedPathInfoRule,
   operationsInterfaceMissingRule,
+  noUnsafePatchBodyPropertiesRule,
   patchEnvelopePropertiesRules,
   patchOperationsRule,
   privateEndpointApisMissingRule,
@@ -136,11 +149,16 @@ const rules = [
   noTenantLevelApisRule,
   noQueryInPointOpRule,
   useResourcePathForPutRule,
+  useStandardResourcePathRule,
   useScopeForExtensionRoutingRule,
   useScopePathStandardNameRule,
   noResourceNameConflictRule,
   noResourceDuplicatesRule,
   requireErrorDecoratorRule,
+  trackedResourceRequiredOperationsRule,
+  resourceMissingListRule,
+  modelAsResourceRule,
+  providerOrResourceOperationRule,
 ];
 
 export const $linter = defineLinter({
@@ -150,7 +168,12 @@ export const $linter = defineLinter({
       enable: Object.fromEntries(
         rules.map((rule) => [
           `@azure-tools/typespec-azure-resource-manager/${rule.name}`,
-          rule !== useScopeForExtensionRoutingRule,
+          rule !== useScopeForExtensionRoutingRule &&
+            rule !== useStandardResourcePathRule &&
+            rule !== trackedResourceRequiredOperationsRule &&
+            rule !== resourceMissingListRule &&
+            rule !== modelAsResourceRule &&
+            rule !== useProviderOperationVerbRule,
         ]),
       ),
     },

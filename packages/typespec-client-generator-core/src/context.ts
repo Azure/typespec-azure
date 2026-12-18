@@ -92,6 +92,7 @@ export function createTCGCContext(
     __httpOperationExamples: new Map(),
     __pagedResultSet: new Set(),
     __namingContextPath: [],
+    __serviceAudienceEnumCache: new Map(),
 
     getMutatedGlobalNamespace(): Namespace {
       if (options?.mutateNamespace === false) {

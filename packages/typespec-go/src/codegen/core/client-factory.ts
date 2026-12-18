@@ -6,6 +6,7 @@
 import * as go from "../../codemodel/index.js";
 import * as helpers from "./helpers.js";
 import { ImportManager } from "./imports.js";
+import { Scope } from "./scope.js";
 
 /**
  * Creates the content for client_factory.go file.
@@ -39,7 +40,7 @@ export function generateClientFactory(
 
   const clientFactoryParamsMap = new Map<string, go.ClientParameter>();
   for (const param of clientFactoryParams) {
-    clientFactoryParamsMap.set(param.name, param);
+    clientFactoryParamsMap.set(helpers.getClientParameterKey(param), param);
   }
 
   // add factory type
@@ -61,29 +62,47 @@ export function generateClientFactory(
 
   // add factory CTOR
   imports.add("github.com/Azure/azure-sdk-for-go/sdk/azcore/arm");
+  const scope = Scope.forFunction(pkg, []);
+  const factoryLocals = new Map<go.ClientParameter, string>();
+  // the credential yields to the other params
+  for (const clientParam of [
+    ...clientFactoryParams.filter((param) => param.kind !== "credentialParam"),
+    ...clientFactoryParams.filter((param) => param.kind === "credentialParam"),
+  ]) {
+    factoryLocals.set(
+      clientParam,
+      scope.declare(clientParam.name, `${clientParam.name}Param`),
+    );
+  }
+  const optionsVar = scope.declare("options", "opts");
+  const internal = scope.declare("internal");
+  const err = scope.declare("err");
+  const credentialParam = clientFactoryParams.find((param) => param.kind === "credentialParam");
+  const credential = credentialParam ? factoryLocals.get(credentialParam)! : "credential";
+
   result +=
     "// NewClientFactory creates a new instance of ClientFactory with the specified values.\n";
   result += "// The parameter values will be propagated to any client created from this factory.\n";
   for (const clientParam of clientFactoryParams) {
-    result += helpers.formatCommentAsBulletItem(clientParam.name, clientParam.docs);
+    result += helpers.formatCommentAsBulletItem(factoryLocals.get(clientParam)!, clientParam.docs);
   }
-  result += helpers.formatCommentAsBulletItem("credential", {
+  result += helpers.formatCommentAsBulletItem(credential, {
     summary: "used to authorize requests. Usually a credential from azidentity.",
   });
-  result += helpers.formatCommentAsBulletItem("options", {
+  result += helpers.formatCommentAsBulletItem(optionsVar, {
     summary: "pass nil to accept the default values.",
   });
 
   result += `func NewClientFactory(${clientFactoryParams
     .map((param) => {
-      return `${param.name} ${helpers.formatParameterTypeName(pkg, param)}`;
+      return `${factoryLocals.get(param)} ${helpers.formatParameterTypeName(pkg, param)}`;
     })
     .join(
       ", ",
-    )}${clientFactoryParams.length > 0 ? "," : ""} options *arm.ClientOptions) (*ClientFactory, error) {\n`;
-  result += `${indent.get()}internal, err := arm.NewClient(moduleName, moduleVersion, credential, options)\n`;
-  result += `${indent.get()}if err != nil {\n`;
-  result += `${indent.push().get()}return nil, err\n`;
+    )}${clientFactoryParams.length > 0 ? "," : ""} ${optionsVar} *arm.ClientOptions) (*ClientFactory, error) {\n`;
+  result += `${indent.get()}${internal}, ${err} := arm.NewClient(moduleName, moduleVersion, ${credential}, ${optionsVar})\n`;
+  result += `${indent.get()}if ${err} != nil {\n`;
+  result += `${indent.push().get()}return nil, ${err}\n`;
   result += `${indent.pop().get()}}\n`;
   result += `${indent.get()}return &ClientFactory{\n`;
 
@@ -93,9 +112,9 @@ export function generateClientFactory(
       // credentials aren't persisted on the client
       continue;
     }
-    result += `${indent.get()}${clientParam.name}: ${clientParam.name},\n`;
+    result += `${indent.get()}${clientParam.name}: ${factoryLocals.get(clientParam)},\n`;
   }
-  result += `${indent.get()}internal: internal,\n`;
+  result += `${indent.get()}internal: ${internal},\n`;
   result += `${indent.pop().get()}}, nil\n`;
   result += "}\n\n";
 
@@ -108,7 +127,7 @@ export function generateClientFactory(
         for (const param of ctor.parameters) {
           if (go.isAPIVersionParameter(param)) {
             continue;
-          } else if (clientFactoryParamsMap.has(param.name)) {
+          } else if (clientFactoryParamsMap.has(helpers.getClientParameterKey(param))) {
             clientCommonParams.push(param);
           } else {
             clientPrivateParams.push(param);
@@ -117,13 +136,19 @@ export function generateClientFactory(
       }
     }
 
+    // the params yield to the receiver
+    const methodScope = Scope.forFunction(pkg, ["c"]);
+    const privateLocals = clientPrivateParams.map((param) =>
+      methodScope.declare(param.name, `${param.name}Param`),
+    );
+
     const ctorName = `New${client.name}`;
     result += `// ${ctorName} creates a new instance of ${client.name}.\n`;
     result += `func (c *ClientFactory) ${ctorName}(`;
     if (clientPrivateParams.length > 0) {
       result += `${clientPrivateParams
-        .map((param) => {
-          return `${param.name} ${helpers.formatParameterTypeName(pkg, param)}`;
+        .map((param, i) => {
+          return `${privateLocals[i]} ${helpers.formatParameterTypeName(pkg, param)}`;
         })
         .join(", ")}`;
     }
@@ -132,8 +157,8 @@ export function generateClientFactory(
 
     // some clients (e.g. operations client) don't utilize the client params
     indent.push();
-    for (const clientParam of clientPrivateParams) {
-      result += `${indent.get()}${clientParam.name}: ${clientParam.name},\n`;
+    for (let i = 0; i < clientPrivateParams.length; ++i) {
+      result += `${indent.get()}${clientPrivateParams[i].name}: ${privateLocals[i]},\n`;
     }
 
     for (const clientParam of clientCommonParams) {

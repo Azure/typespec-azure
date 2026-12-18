@@ -200,7 +200,7 @@ export class Emitter {
     if (this.codeModel.root.kind !== "module") {
       return;
     }
-    const cloudConfig = core.generateCloudConfig(this.codeModel.root, this.codeModel.type);
+    const cloudConfig = core.generateCloudConfig(this.codeModel.root);
     if (cloudConfig.length > 0) {
       await this.fs.write(`${this.filePrefix}cloud_config.go`, cloudConfig);
     }

@@ -272,6 +272,28 @@ func (c *Client) BeginExportUser(ctx context.Context, name string, format string
 
 </ClientTabs>
 
+## Customizing the client result (`@clientLroResult`)
+
+Use [`@clientLroResult`](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.clientLroResult) on a native Azure.Core LRO to preserve an established SDK return type without changing the service's polling protocol. Select either the status-monitor response model, the response model containing the default final result, or a direct status-monitor property such as `Status.result`. Inherited properties are supported; a property selection must have a model or scalar type, or `unknown`, and does not require `@lroResult`.
+
+The decorator changes only the client result. Polling, parameter binding, and any required final HTTP request remain unchanged. An unrelated model, a nested property, or an operation without native LRO metadata produces `invalid-client-lro-result`. Language scopes let you preserve a result for a specific SDK.
+
+:::caution
+Resource LROs should return their resource, and resource DELETE LROs should not return a result. The [`use-valid-client-lro-result` rule](../../libraries/typespec-client-generator-core/rules/use-valid-client-lro-result.md) warns about selections that violate this contract. Suppress it only when necessary to preserve an existing SDK contract.
+:::
+
+## Exposing status-monitor metadata (`@lroStatusMetadata`)
+
+Apply [`@lroStatusMetadata`](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.lroStatusMetadata) to direct or inherited properties of a native LRO's status-monitor model to expose auxiliary values such as progress, usage, or job statistics. Decorate each property you need; selecting a model-valued property exposes that property's typed graph rather than searching its nested properties for annotations. Do not select the structural status, error, logical result, or polling/final-location properties.
+
+These values belong to the SDK's poller or operation object, not the method's final result. They reflect the latest received status-monitor response, may be absent until received, and remain available on failed or canceled terminal responses. They are refreshed after each poll and are not stored in continuation tokens; the next poll repopulates them after rehydration. Language emitters must implement this accessor behavior, so availability depends on the emitter. Scoped inclusion, visibility, and access settings still apply. The decorator has no effect on a model unused by native LROs or on operations recognized only by legacy `@markAsLro`.
+
+## Preserving legacy operation identifiers (`@lroOperationId`)
+
+Use [`@lroOperationId`](../../libraries/typespec-client-generator-core/reference/decorators.md#@Azure.ClientGenerator.Core.lroOperationId) only for compatibility with an established service that returns a server-issued operation identifier in its linked status-monitor URI, response body, or both. Annotate the linked monitor operation's path parameter or a string-like direct or inherited property of its response model. For each language scope, select at most one path parameter and one response property.
+
+The URI-derived identifier is available from the polling URL, including after poller rehydration; a body identifier is available after a status-monitor response arrives. This metadata does not drive polling and is distinct from a caller-supplied `Operation-Id` parameter or a resource's own ID. Path selection requires a modeled polling link; nested body properties are not supported. The generated accessor and storage are emitter-specific. Conforming services with modeled operation identity do not need this compatibility decorator.
+
 ## Legacy LRO Decorators
 
 :::caution
@@ -287,6 +309,10 @@ metadata. Applying it to a native LRO has no effect and reports the `mark-as-lro
 error. For an ordinary operation, the decorator creates only the client-side LRO shape; the
 operation's response remains a normal output model rather than a native initial, polling, or final
 envelope model.
+
+:::caution
+The [`no-get-lro` linter rule](../../libraries/typespec-client-generator-core/rules/no-get-lro.md) warns when an accepted legacy `@markAsLro` annotation is applied to an HTTP GET operation, including language-scoped annotations. It does not reject native GET LROs or disable legacy SDK generation. Suppress this rule only for an approved compatibility requirement; suppressing the separate `mark-as-lro-ineffective` error does not suppress it.
+:::
 
 ```tsp
 import "@azure-tools/typespec-client-generator-core";

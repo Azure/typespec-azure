@@ -46,3 +46,9 @@ After you've created your customization file, compile the project from the `main
 ```shell
 tsp compile .
 ```
+
+## Language scopes
+
+Scoped customizations accept a language name, a comma-separated list, or a negated scope such as `"!python"` or `"!(java, python)"`. Most scoped decorators also accept an options value such as `#{ scope: "python" }`. For `@client` and `@clientInitialization`, set `scope` on their existing options model instead; if it conflicts with the legacy positional scope, the options model wins and TCGC reports `conflicting-scope`.
+
+The [`unsupported-scope` linter rule](../../libraries/typespec-client-generator-core/rules/unsupported-scope.md) recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`. Use `javascript` for the TypeScript emitter, not `typescript` or `js`, and `csharp` rather than `dotnet`. The rule checks both included and excluded names, including scopes on uninstantiated templates and in options bags. Custom emitters with other scope names can disable this rule without changing how scoped decorators work.
