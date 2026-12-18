@@ -91,6 +91,29 @@ describe("tracked-resource-required-operations", () => {
       });
   });
 
+  it("ignores ProxyResource models whose location property is an HTTP path parameter", async () => {
+    await tester
+      .expect(
+        `
+        @armProviderNamespace @service namespace Microsoft.Foo {
+          model LocationBasedWidget is ProxyResource<{}> {
+            @path
+            @segment("locations")
+            @key
+            location: string;
+          }
+
+          @armResourceOperations
+          interface LocationBasedWidgets {
+            get is ArmResourceRead<LocationBasedWidget>;
+            create is ArmResourceCreateOrReplaceSync<LocationBasedWidget>;
+          }
+        }
+        `,
+      )
+      .toBeValid();
+  });
+
   it("accepts declared operations even when they were added in a later API version", async () => {
     await tester
       .expect(
