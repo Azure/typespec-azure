@@ -75,16 +75,18 @@ describe("Package file generation", () => {
         productName: `${libraryName}`,
         productSlugs: ["azure"],
         disableDocsMs: true,
-        apiRefLink: `https://learn.microsoft.com/javascript/api/${libraryName}`,
+        apiRefLink: `https://learn.microsoft.com/javascript/api/?term=${encodeURIComponent(libraryName)}`,
       };
 
       expect(packageFile).to.have.property("//sampleConfiguration");
       expect(packageFile["//sampleConfiguration"]).toEqual(expectedSampleConfig);
     });
 
-    it("should have sample metadata when beta version", () => {
+    it("should have sample metadata with URL-encoded scoped package name when beta version", () => {
+      const scopedName = "@azure/arm-digitalassets";
       const model = createMockModel({
         ...baseConfig,
+        libraryName: scopedName,
         version: "1.0.0-beta.1",
         withSamples: true,
       });
@@ -92,10 +94,10 @@ describe("Package file generation", () => {
       const packageFile = JSON.parse(packageFileContent?.content ?? "{}");
 
       const expectedSampleConfig = {
-        productName: `${libraryName}`,
+        productName: scopedName,
         productSlugs: ["azure"],
         disableDocsMs: true,
-        apiRefLink: `https://learn.microsoft.com/javascript/api/${libraryName}?view=azure-node-preview`,
+        apiRefLink: "https://learn.microsoft.com/javascript/api/?term=%40azure%2Farm-digitalassets",
       };
 
       expect(packageFile).to.have.property("//sampleConfiguration");

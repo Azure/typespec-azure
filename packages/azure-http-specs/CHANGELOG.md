@@ -1,5 +1,13 @@
 # @azure-tools/azure-http-specs
 
+## 0.1.0-alpha.48
+
+### Features
+
+- [#6213](https://github.com/Azure/typespec-azure/pull/6213) Add a Go-scoped `@@alternateType` for `Feature` in the `azure/client-generator-core/alternate-type` spec.
+- [#5837](https://github.com/Azure/typespec-azure/pull/5837) Add resource PUT Spector scenarios for the default LRO result and a result selected with `@clientLroResult`.
+
+
 ## 0.1.0-alpha.47
 
 ### Features

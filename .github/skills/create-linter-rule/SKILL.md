@@ -147,9 +147,10 @@ Edit `packages/<pkg>/src/rules/<rule-name>.md`:
 
 - Replace all placeholder text
 - Write a clear description of what the rule checks and why
+- Keep rule documentation focused on the spec author's requirements, impact, and remediation. Do not describe the rule's implementation details, internal diagnostic identifiers, or enabled/disabled status in rulesets; rule enablement is managed separately.
 - Provide realistic ❌ Incorrect and ✅ Correct examples using actual TypeSpec patterns
 - Add a required **`## Impact`** section: a bulleted `**Area:**` line (e.g. `API`, `SDK`, `Emitters`) followed by a short paragraph describing what breaks or degrades when the rule is violated
-- Add a required **`## Suppression`** section: state whether suppression is acceptable and why, and point to the correct fix. Suppressions use the `#suppress "<rule-id>" "<justification-string>"` **directive** placed on the line above the target — NOT a `// suppress` comment
+- Add a required **`## Suppression`** section: state when suppression is acceptable, if ever, and why. Do not include suppression syntax, instructions, or examples.
 - Add a **`## LintDiff Equivalent`** section when an equivalent LintDiff (azure-openapi-validator) rule exists, deep-linking to the specific rule id in the [OpenAPI authoring automated guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/openapi-authoring-automated-guidelines.md). Omit only when no equivalent exists
 - This file holds only the extended documentation body — the page title, rule id, and
   short description are generated from the rule definition. `tspd` renders the page at
