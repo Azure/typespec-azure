@@ -13,6 +13,40 @@ model ArmOperationOptions {
   route?: string;
 }
 
+/** Options for overriding ARM resource operation metadata. */
+model NonStandardResourceOperationOptions {
+  /** The ARM operation type. */
+  operationType:
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence";
+
+  /** Optional resource name override. */
+  resourceName?: string;
+
+  /**
+   * Whether to append the operation name as the action segment when no segment is defined.
+   * Defaults to `false`.
+   */
+  appendActionSegment?: boolean = false;
+}
+
+/**
+ * Overrides the ARM resource metadata associated with an operation.
+ * @param target The operation to associate with the resource.
+ * @param resourceType The associated resource model.
+ * @param options ARM resource operation metadata.
+ */
+extern dec nonStandardResourceOperation(
+  target: Operation,
+  resourceType: Model,
+  options: valueof NonStandardResourceOperationOptions
+);
+
 /** Options for customizing the behavior of a custom azure resource */
 model CustomResourceOptions {
   /** Should the resource be marked as an Azure resource */
@@ -25,6 +59,45 @@ model CustomResourceOptions {
  * @param options Options for customizing the behavior of the resource
  */
 extern dec customAzureResource(target: Model, options?: valueof CustomResourceOptions);
+
+/** Options for customizing the behavior of a non-standard resource */
+model NonStandardResourceOptions {
+  /** Should the resource be marked with `x-ms-azure-resource` in OpenAPI. Default false. */
+  isAzureResource?: boolean;
+}
+
+/**
+ * Registers a model as an Azure Resource Manager resource without requiring the model to follow
+ * the standard resource shape. The model's properties, the visibility of its `name` property
+ * and its emitted schema are left unchanged.
+ *
+ * ARM operation templates can use a decorated model without requiring it to extend a
+ * standard resource model. Other template requirements still apply.
+ *
+ * This decorator should only be used to describe existing stable APIs whose resource models
+ * cannot be expressed using the standard resource templates without a breaking change.
+ * New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+ *
+ * If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+ * resource name parameter and resource type segment. Otherwise, this information comes from the
+ * resource operations associated with the model.
+ * @param target The model to register as a resource
+ * @param options Options for customizing the behavior of the resource
+ *
+ * @example
+ * ```typespec
+ * @Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+ * model Widget {
+ *   @key("widgetName")
+ *   @segment("widgets")
+ *   @path
+ *   name: string;
+ *
+ *   properties?: WidgetProperties;
+ * }
+ * ```
+ */
+extern dec nonStandardResource(target: Model, options?: valueof NonStandardResourceOptions);
 
 /**
  * Specify an external reference that should be used when emitting this type.

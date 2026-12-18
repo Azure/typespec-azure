@@ -1,5 +1,12 @@
 # Change Log - @azure-tools/typespec-client-generator-core
 
+## 0.75.2
+
+### Bug Fixes
+
+- [#6402](https://github.com/Azure/typespec-azure/pull/6402) Load escaped literal braces in unified SDK examples, including `{{api-version}}` in unversioned services.
+
+
 ## 0.75.1
 
 ### Features

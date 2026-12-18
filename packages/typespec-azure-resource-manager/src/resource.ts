@@ -57,6 +57,8 @@ import type {
   FeatureDecorator,
   FeatureOptionsDecorator,
   FeaturesDecorator,
+  NonStandardResourceDecorator,
+  NonStandardResourceOptions,
 } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import { reportDiagnostic } from "./lib.js";
 import {
@@ -75,9 +77,15 @@ import {
   type ArmResourceOperations,
   getArmResourceOperationData,
   getArmResourceOperationList,
+  isProviderOperation,
   resolveResourceOperations,
 } from "./operations.js";
-import { getArmResource, listArmResources, registerArmResource } from "./private.decorators.js";
+import {
+  getArmResource,
+  listArmResources,
+  registerArmResource,
+  registerNonStandardResource,
+} from "./private.decorators.js";
 import {
   evaluateResourceNameExpression,
   getResourceNameExpression,
@@ -85,6 +93,7 @@ import {
   type ResourceNameExpression,
 } from "./resource-name.js";
 import { ArmStateKeys } from "./state.js";
+import { normalizeArmResourcePath } from "./utils.js";
 
 export type ArmResourceKind =
   "Tracked" | "Proxy" | "Extension" | "Virtual" | "Custom" | "BuiltIn" | "Generic";
@@ -156,7 +165,7 @@ export interface ResourceModel {
 export interface Provider {
   /** The set of resources in this provider */
   resources?: ResolvedResource[];
-  /** non-resource operations in this provider */
+  /** Provider operations and registered lists or actions not attached to a resolved resource. */
   providerOperations?: ArmResourceOperation[];
 }
 
@@ -427,6 +436,14 @@ export const $customAzureResource: CustomAzureResourceDecorator = (
   const optionsValue = options ?? { isAzureResource: false };
   if (isTemplateDeclaration(entity)) return;
   setCustomResource(program, entity, optionsValue);
+};
+
+export const $nonStandardResource: NonStandardResourceDecorator = (
+  context: DecoratorContext,
+  entity: Model,
+  options?: NonStandardResourceOptions,
+) => {
+  registerNonStandardResource(context, entity, options);
 };
 
 function getProperty(
@@ -913,7 +930,7 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
 
   // We haven't generated the full resource details yet
   const resources: StructuralResolvedResource[] = [];
-  const unmatchedLists = new Map<Operation, ArmResourceOperation>();
+  const fallbackOperations = new Map<Operation, ArmResourceOperation>();
   for (const resource of listArmResources(program, realm)) {
     if (
       realm !== undefined &&
@@ -921,10 +938,14 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
     ) {
       continue;
     }
-    const { resources: operations, unmatchedLists: resourceLists } =
-      resolveResourceOperationsWithLists(program, resource.typespecType);
-    for (const list of resourceLists) {
-      unmatchedLists.set(list.operation, list);
+    const { resources: operations, unmatchedOperations } = resolveResourceOperationCandidates(
+      program,
+      resource.typespecType,
+    );
+    for (const operation of unmatchedOperations) {
+      if (isTypeDeclaredInNamespace(operation.operation, providerNamespace)) {
+        fallbackOperations.set(operation.operation, operation);
+      }
     }
     const singletonKeyValues = getSingletonKeyValues(program, resource.typespecType);
     for (const op of operations) {
@@ -951,19 +972,19 @@ function resolveArmResourcesForContext(context: ArmResourceResolutionContext): S
     resource.scope = getResourceScope(resources, resource, toProcess);
   }
 
-  // Add the unmarked operations
+  const attachedOperations = getAttachedOperations(resources);
   const resolved: StructuralProvider = {
     resources: resources,
-    providerOperations: [
-      ...getUnassociatedOperationsForContainer(program, providerNamespace),
-      ...[...unmatchedLists.values()].filter(
-        (list) =>
-          isTypeDeclaredInNamespace(list.operation, providerNamespace) &&
-          !resources.some((resource) =>
-            resource.operations.lists.some((operation) => operation.operation === list.operation),
-          ),
+    providerOperations: dedupeProviderOperations([
+      ...getUnassociatedOperationsForContainer(
+        program,
+        providerNamespace,
+        attachedOperations,
+      ).filter((operation) => !fallbackOperations.has(operation.operation)),
+      ...[...fallbackOperations.values()].filter(
+        (operation) => !attachedOperations.has(operation.operation),
       ),
-    ],
+    ]),
   };
 
   programProviders.set(providerNamespace, resolved);
@@ -1181,13 +1202,13 @@ function getResourceParent(
     .filter((s) => s.length > 0)
     .slice(0, -2)
     .join("/")}`;
-  const normalizedParentPath = normalizePathForResourceIdentity(parentPath);
+  const normalizedParentPath = normalizeArmResourcePath(parentPath);
   for (const resource of knownResources) {
     if (
       resource.resourceType.types.length + 1 === child.resourceType.types.length &&
       resource.resourceType.provider === child.resourceType.provider &&
       resource.resourceType.types.join("/") === child.resourceType.types.slice(0, -1).join("/") &&
-      normalizePathForResourceIdentity(resource.resourceInstancePath) === normalizedParentPath
+      normalizeArmResourcePath(resource.resourceInstancePath) === normalizedParentPath
     ) {
       return resource;
     }
@@ -1228,7 +1249,7 @@ function getResourceScope(
   if (resource.scope !== undefined) return resource.scope;
   if (resource.parent !== undefined)
     return getResourceScope(knownResources, resource.parent, resourcesToProcess);
-  const partsIndex = resource.resourceInstancePath.lastIndexOf("/providers");
+  const partsIndex = getLastProviderIndex(resource.resourceInstancePath);
   if (partsIndex === 0) return "Tenant";
 
   const segments = resource.resourceInstancePath
@@ -1326,6 +1347,10 @@ function isVariableSegment(segment: string): boolean {
   return segment.startsWith("{") && segment.endsWith("}");
 }
 
+function getLastProviderIndex(path: string): number {
+  return [...path.matchAll(/\/providers(?=\/|$)/gi)].at(-1)?.index ?? -1;
+}
+
 /**
  * Extracts the scope prefix from a resource instance path.
  * The scope prefix is the portion of the path before the last `/providers/` occurrence.
@@ -1334,31 +1359,17 @@ function isVariableSegment(segment: string): boolean {
  *   - `/providers/Microsoft.Foo/bars/{name}` → `` (empty)
  */
 function getScopePrefix(resourceInstancePath: string): string {
-  const lastProviders = resourceInstancePath.lastIndexOf("/providers/");
+  const lastProviders = getLastProviderIndex(resourceInstancePath);
   if (lastProviders <= 0) return "";
   return resourceInstancePath.slice(0, lastProviders);
 }
 
-/**
- * Normalizes a path for scope comparison by lowercasing static segments
- * and replacing variable segments with a placeholder.
- */
-function normalizePathForScopeComparison(path: string): string {
-  return path
-    .split("/")
-    .map((s) => (isVariableSegment(s) ? "{}" : s.toLowerCase()))
-    .join("/");
-}
-
-function normalizePathForResourceIdentity(path: string): string {
-  return path
-    .split("/")
-    .map((s) => (isVariableSegment(s) ? "{}" : s.toLowerCase()))
-    .join("/");
+function isPrimaryResourceIdentityOperation(kind: ArmOperationKind): boolean {
+  return kind === "read" || kind === "createOrUpdate";
 }
 
 function isResourceIdentityOperation(kind: ArmOperationKind): boolean {
-  return kind === "read" || kind === "createOrUpdate";
+  return isPrimaryResourceIdentityOperation(kind) || kind === "update" || kind === "delete";
 }
 
 function isInstanceLifecycleOperation(kind: ArmOperationKind): boolean {
@@ -1385,7 +1396,7 @@ function getResourceInfo(operation: ArmResourceOperation): ResolvedResourceInfo 
 
 export function parseArmResourceInstancePath(path: string): ResourcePathInfo | undefined {
   const segments = path.split("/").filter((s) => s.length > 0);
-  const providerIndex = segments.findLastIndex((s) => s === "providers");
+  const providerIndex = segments.findLastIndex((s) => s.toLowerCase() === "providers");
 
   if (providerIndex === -1) {
     return parseKnownProviderlessResourcePath(path, segments);
@@ -1489,8 +1500,8 @@ function isListOperationMatch(
     );
   }
 
-  const operationPath = normalizePathForResourceIdentity(candidate.armOperation.path);
-  const resourcePath = normalizePathForResourceIdentity(resource.resourceInstancePath);
+  const operationPath = normalizeArmResourcePath(candidate.armOperation.path);
+  const resourcePath = normalizeArmResourcePath(resource.resourceInstancePath);
   const collectionPath = resourcePath.slice(0, resourcePath.lastIndexOf("/"));
   if (operationPath === collectionPath) return true;
 
@@ -1506,8 +1517,8 @@ function isActionOperationMatch(
   operation: ArmResourceOperation,
   resource: ResolvedResourceOperations,
 ): boolean {
-  const operationPath = normalizePathForResourceIdentity(operation.httpOperation.path);
-  const instancePath = normalizePathForResourceIdentity(resource.resourceInstancePath);
+  const operationPath = normalizeArmResourcePath(operation.httpOperation.path);
+  const instancePath = normalizeArmResourcePath(resource.resourceInstancePath);
   return operationPath.startsWith(`${instancePath}/`);
 }
 
@@ -1520,11 +1531,6 @@ function tryAddOperationToResolvedResource(
     if (resourceInfo !== undefined && isResourceIdentityMatch(resourceInfo, target)) {
       tryAddLifecycleOperation(target.resourceType, armOperation, target);
     }
-    return;
-  }
-
-  if (armOperation.kind === "action" && isActionOperationMatch(armOperation, target)) {
-    tryAddLifecycleOperation(target.resourceType, armOperation, target);
     return;
   }
 
@@ -1618,9 +1624,7 @@ export function isResourceOperationMatch(
   if (!source.resourceNameIsExplicit && !target.resourceNameIsExplicit) {
     const sourceScope = getScopePrefix(source.resourceInstancePath);
     const targetScope = getScopePrefix(target.resourceInstancePath);
-    if (
-      normalizePathForScopeComparison(sourceScope) !== normalizePathForScopeComparison(targetScope)
-    )
+    if (normalizeArmResourcePath(sourceScope) !== normalizeArmResourcePath(targetScope))
       return false;
   }
 
@@ -1654,8 +1658,8 @@ function isResourceIdentityMatch(
   }
 
   return (
-    normalizePathForResourceIdentity(source.resourceInstancePath) ===
-    normalizePathForResourceIdentity(target.resourceInstancePath)
+    normalizeArmResourcePath(source.resourceInstancePath) ===
+    normalizeArmResourcePath(target.resourceInstancePath)
   );
 }
 
@@ -1668,10 +1672,55 @@ export function getUnassociatedOperations(program: Program): ArmResourceOperatio
 function getUnassociatedOperationsForContainer(
   program: Program,
   container: Namespace | Interface,
+  attachedOperations?: Set<Operation>,
 ): ArmResourceOperation[] {
-  return getAllOperations(program, container)
-    .map((op) => getResourceOperation(program, op))
+  return getAllOperations(program, container, attachedOperations)
+    .map((op) => getResourceOperation(program, op) ?? getNamespaceProviderOperation(program, op))
     .filter((op) => op !== undefined) as ArmResourceOperation[];
+}
+
+function getNamespaceProviderOperation(
+  program: Program,
+  operation: Operation,
+): ArmResourceOperation | undefined {
+  if (operation.interface !== undefined || operation.namespace === undefined) return undefined;
+  if (!isProviderOperation(program, operation)) return undefined;
+  const [httpOp, _] = getHttpOperation(program, operation);
+  return {
+    path: httpOp.path,
+    httpOperation: httpOp,
+    name: operation.name,
+    kind: "other",
+    operation: operation,
+    operationGroup: operation.namespace.name,
+    resourceModelName: "",
+  };
+}
+
+function getAttachedOperations(resources: StructuralResolvedResource[]): Set<Operation> {
+  const attached = new Set<Operation>();
+  for (const resource of resources) {
+    const { lifecycle, lists, actions } = resource.operations;
+    for (const operation of [
+      ...Object.values(lifecycle).flat(),
+      ...lists,
+      ...actions,
+      ...(resource.associatedOperations ?? []),
+    ]) {
+      if (operation !== undefined) attached.add(operation.operation);
+    }
+  }
+  return attached;
+}
+
+function dedupeProviderOperations(operations: ArmResourceOperation[]): ArmResourceOperation[] {
+  const seen = new Set<string>();
+  return operations.filter((operation) => {
+    const key = `${operation.httpOperation.verb} ${operation.path} ${operation.name}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export function getResourceOperation(
@@ -1702,24 +1751,33 @@ function isArmResourceOperation(program: Program, operation: Operation): boolean
   return getArmResourceOperationData(program, operation) !== undefined;
 }
 
-function getAllOperations(program: Program, container: Namespace | Interface): Operation[] {
+function getAllOperations(
+  program: Program,
+  container: Namespace | Interface,
+  attachedOperations?: Set<Operation>,
+): Operation[] {
   const operations: Operation[] = [];
   for (const op of container.operations.values()) {
     if (
       op.kind === "Operation" &&
       op.isFinished &&
       (!isTemplateDeclarationOrInstance(op) || isTemplateInstance(op)) &&
-      !isArmResourceOperation(program, op)
+      (!isArmResourceOperation(program, op) ||
+        // A provider operation that is also a resource operation stays with its resource,
+        // unless that resource is not registered.
+        (attachedOperations !== undefined &&
+          isProviderOperation(program, op) &&
+          !attachedOperations.has(op)))
     ) {
       operations.push(op);
     }
   }
   if (container.kind === "Namespace") {
     for (const child of container.namespaces.values()) {
-      operations.push(...getAllOperations(program, child));
+      operations.push(...getAllOperations(program, child, attachedOperations));
     }
     for (const iface of container.interfaces.values()) {
-      operations.push(...getAllOperations(program, iface));
+      operations.push(...getAllOperations(program, iface, attachedOperations));
     }
   }
   return operations;
@@ -1741,34 +1799,46 @@ export function resolveArmResourceOperations(
   program: Program,
   resourceType: Model,
 ): ResolvedResourceOperations[] {
-  return resolveResourceOperationsWithLists(program, resourceType).resources;
+  return resolveResourceOperationCandidates(program, resourceType).resources;
 }
 
-function resolveResourceOperationsWithLists(
+function resolveResourceOperationCandidates(
   program: Program,
   resourceType: Model,
-): { resources: ResolvedResourceOperations[]; unmatchedLists: ArmResourceOperation[] } {
+): { resources: ResolvedResourceOperations[]; unmatchedOperations: ArmResourceOperation[] } {
   const resolvedOperations: Set<ResolvedResourceOperations> = new Set<ResolvedResourceOperations>();
-  const unmatchedLists: ArmResourceOperation[] = [];
+  const unmatchedOperations: ArmResourceOperation[] = [];
   const isTracked = getArmResource(program, resourceType)?.kind === "Tracked";
   const candidates = [...getArmResourceOperationList(program, resourceType)]
     .map((operation) => resolveArmResourceOperationCandidate(program, resourceType, operation))
     .filter((operation) => operation !== undefined);
 
+  // Keep the canonical path and naming metadata of existing READ/PUT identities.
+  const identityCandidates = candidates
+    .filter(({ armOperation }) => isResourceIdentityOperation(armOperation.kind))
+    .toSorted(
+      (a, b) =>
+        Number(isPrimaryResourceIdentityOperation(b.armOperation.kind)) -
+        Number(isPrimaryResourceIdentityOperation(a.armOperation.kind)),
+    );
   for (const {
     armOperation,
     resourceInfo,
     resourceNameExpression,
     resourceNameIsExplicit,
-  } of candidates) {
-    if (!isResourceIdentityOperation(armOperation.kind)) continue;
+  } of identityCandidates) {
     if (resourceInfo === undefined) continue;
     let matched = false;
     for (const resolvedOp of resolvedOperations) {
       if (isResourceIdentityMatch(resourceInfo, resolvedOp)) {
         matched = true;
-        resolvedOp.resourceNameIsExplicit ||= resourceNameIsExplicit;
-        if (resourceNameIsExplicit) {
+        const { read, createOrUpdate } = resolvedOp.operations.lifecycle;
+        if (
+          resourceNameIsExplicit &&
+          (isPrimaryResourceIdentityOperation(armOperation.kind) ||
+            (read === undefined && createOrUpdate === undefined))
+        ) {
+          resolvedOp.resourceNameIsExplicit = true;
           resolvedOp.resourceNameExpression = resourceNameExpression;
         }
         tryAddLifecycleOperation(resourceInfo.resourceType, armOperation, resolvedOp);
@@ -1787,18 +1857,21 @@ function resolveResourceOperationsWithLists(
   }
 
   for (const candidate of candidates) {
-    if (isResourceIdentityOperation(candidate.armOperation.kind)) continue;
-    if (candidate.armOperation.kind === "list") {
+    const { armOperation } = candidate;
+    if (isResourceIdentityOperation(armOperation.kind)) continue;
+    if (armOperation.kind === "list" || armOperation.kind === "action") {
       let matched = false;
       for (const target of resolvedOperations) {
-        if (isListOperationMatch(candidate, target, isTracked)) {
-          tryAddLifecycleOperation(target.resourceType, candidate.armOperation, target);
+        const matches =
+          armOperation.kind === "list"
+            ? isListOperationMatch(candidate, target, isTracked)
+            : isActionOperationMatch(armOperation, target);
+        if (matches) {
+          tryAddLifecycleOperation(target.resourceType, armOperation, target);
           matched = true;
         }
       }
-      if (!matched) {
-        unmatchedLists.push(candidate.armOperation);
-      }
+      if (!matched) unmatchedOperations.push(armOperation);
       continue;
     }
     for (const resolvedOp of resolvedOperations) {
@@ -1818,7 +1891,7 @@ function resolveResourceOperationsWithLists(
     if (a.resourceInstancePath.toLowerCase() > b.resourceInstancePath.toLowerCase()) return 1;
     return 0;
   });
-  return { resources, unmatchedLists };
+  return { resources, unmatchedOperations };
 }
 
 interface ArmResourceOperationCandidate {

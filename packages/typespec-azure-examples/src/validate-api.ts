@@ -159,7 +159,19 @@ export async function validateApiExamples(
             }
             const validator = await compiled;
             if (!validator(value)) {
-              for (const error of validator.errors ?? []) {
+              const errors = validator.errors ?? [];
+              // A failing discriminator branch reports its own errors; its wrapper error and the
+              // properties it could no longer mark as evaluated are only consequences of those.
+              const dispatched = new Set(
+                errors.filter((error) => error.keyword === "if").map((e) => e.instancePath),
+              );
+              for (const error of errors) {
+                if (
+                  error.keyword === "if" ||
+                  (error.keyword === "unevaluatedProperties" && dispatched.has(error.instancePath))
+                ) {
+                  continue;
+                }
                 const suffix: ValuePath = error.instancePath
                   .split("/")
                   .slice(1)
@@ -447,5 +459,90 @@ function normalizeSchema(
       }
     }
   }
+  if (scope === "value" && isObject(value.definitions) && isObject(normalized.definitions)) {
+    applyDiscriminators(value.definitions, normalized.definitions, normalized);
+  }
   return value["x-nullable"] === true ? { anyOf: [normalized, { type: "null" }] } : normalized;
+}
+
+/**
+ * Swagger selects a polymorphic model's subtype with `discriminator`, which JSON Schema ignores.
+ * Each definition in a discriminated hierarchy is replaced by a dispatch on the discriminator value
+ * to itself or one of its descendants; the original definitions move to `$defs` so subtypes still
+ * inherit base properties through `allOf`.
+ */
+function applyDiscriminators(
+  definitions: JsonObject,
+  normalizedDefinitions: JsonObject,
+  document: AnySchemaObject,
+) {
+  const localName = (schema: unknown) =>
+    isObject(schema) && typeof schema.$ref === "string" && schema.$ref.startsWith("#/definitions/")
+      ? schema.$ref.slice("#/definitions/".length)
+      : undefined;
+  const children = new Map<string, string[]>();
+  for (const [name, definition] of Object.entries(definitions)) {
+    if (!isObject(definition) || !Array.isArray(definition.allOf)) continue;
+    for (const parent of definition.allOf.map(localName)) {
+      if (parent !== undefined) children.set(parent, [...(children.get(parent) ?? []), name]);
+    }
+  }
+  const hierarchy = new Map<string, { discriminator: string; descendants: string[] }>();
+  const visit = (name: string, discriminator: string) => {
+    const definition = definitions[name];
+    if (isObject(definition) && typeof definition.discriminator === "string") {
+      discriminator = definition.discriminator;
+    }
+    if (hierarchy.has(name)) return;
+    const descendants: string[] = [];
+    hierarchy.set(name, { discriminator, descendants });
+    for (const child of children.get(name) ?? []) {
+      visit(child, discriminator);
+      descendants.push(child, ...hierarchy.get(child)!.descendants);
+    }
+  };
+  for (const [name, definition] of Object.entries(definitions)) {
+    if (isObject(definition) && typeof definition.discriminator === "string") {
+      visit(name, definition.discriminator);
+    }
+  }
+  if (hierarchy.size === 0) return;
+
+  const ref = (name: string) => `#/$defs/${pointerSegment(name)}`;
+  const bases: JsonObject = {};
+  for (const name of hierarchy.keys()) {
+    const base = normalizedDefinitions[name];
+    // Inheritance must reach the parent's own shape, not its dispatch back to this subtype.
+    const target = isObject(base) && Array.isArray(base.anyOf) ? base.anyOf[0] : base;
+    if (isObject(target) && Array.isArray(target.allOf)) {
+      target.allOf = target.allOf.map((schema) => {
+        const parent = localName(schema);
+        return parent && hierarchy.has(parent)
+          ? { ...(schema as JsonObject), $ref: ref(parent) }
+          : schema;
+      });
+    }
+    bases[name] = base;
+  }
+  for (const [name, { discriminator, descendants }] of hierarchy) {
+    let dispatch: AnySchemaObject = { $ref: ref(name) };
+    for (const candidate of [...new Set(descendants)].reverse()) {
+      const definition = definitions[candidate];
+      const value =
+        isObject(definition) && typeof definition["x-ms-discriminator-value"] === "string"
+          ? definition["x-ms-discriminator-value"]
+          : candidate;
+      dispatch = {
+        if: { required: [discriminator], properties: { [discriminator]: { const: value } } },
+        then: { $ref: ref(candidate) },
+        else: dispatch,
+      };
+    }
+    normalizedDefinitions[name] = dispatch;
+  }
+  document.$defs = { ...(isObject(document.$defs) ? document.$defs : {}), ...bases };
+}
+
+function pointerSegment(name: string) {
+  return encodeURIComponent(name.replace(/~/g, "~0").replace(/\//g, "~1"));
 }
