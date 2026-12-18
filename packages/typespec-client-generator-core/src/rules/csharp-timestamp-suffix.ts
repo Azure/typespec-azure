@@ -10,6 +10,7 @@ import { createTCGCContext } from "../context.js";
 import {
   getAccessOverride,
   getAlternateType,
+  getOverriddenClientMethod,
   isInScope,
   shouldGenerateConvenient,
   shouldGenerateProtocol,
@@ -122,7 +123,8 @@ export const csharpTimestampSuffixRule = createRule({
           return;
         }
         if (shouldGenerateConvenient(tcgcContext, operation)) {
-          for (const parameter of operation.parameters.properties.values()) {
+          const method = getOverriddenClientMethod(tcgcContext, operation) ?? operation;
+          for (const parameter of method.parameters.properties.values()) {
             checkProperty(parameter, true);
           }
         } else if (shouldGenerateProtocol(tcgcContext, operation)) {

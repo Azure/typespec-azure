@@ -106,6 +106,47 @@ describe("csharp-timestamp-suffix", () => {
       ]);
   });
 
+  it.each(["", '@convenientAPI(false, "csharp")'])(
+    "normalizes parameter suffixes before identifier cleanup: %s",
+    async (decorator) => {
+      await tester
+        .expect(
+          `
+      model Widget { created_at: utcDateTime; }
+      ${decorator}
+      @get op read(@query created_at: utcDateTime): Widget;
+    `,
+        )
+        .toEmitDiagnostics({ code, message: /'createdAt' should end with 'On'/ });
+    },
+  );
+
+  it.each([
+    ["csharp", "createdOn", "expiry", true],
+    ["python", "createdOn", "expiry", false],
+    ["csharp", "expiry", "createdOn", false],
+  ] as const)(
+    "checks effective convenience parameters for %s override from %s to %s",
+    async (scope, originalName, overrideName, reports) => {
+      const diagnostics = await SimpleTester.diagnose(
+        `
+      @service namespace TestService {
+        @get op read(@query ${originalName}: utcDateTime): void;
+      }
+      namespace Customizations {
+        op read(@clientName("${overrideName}", "csharp") ${originalName}: utcDateTime): void;
+      }
+      @@override(TestService.read, Customizations.read, "${scope}");
+    `,
+        { compilerOptions: { linterRuleSet: { enable: { [code]: true } } } },
+      );
+      expectDiagnostics(
+        diagnostics,
+        reports ? [{ code, message: /'expiry' should end with 'On'/ }] : [],
+      );
+    },
+  );
+
   it("excludes non-timestamp types", async () => {
     await tester
       .expect(

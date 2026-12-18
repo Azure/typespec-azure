@@ -3,7 +3,10 @@
 // Identifier cleanup mirrors StringExtensions.ToIdentifierName in the generator's input library:
 // unlike generic Pascal/camel casing, it preserves interior capitals, which affect suffix matching.
 export function getCSharpDateTimeName(name: string, useCamelCase = false): string {
-  return normalizeDateTimeSuffix(toIdentifierName(name, useCamelCase));
+  // ParameterProvider normalizes the raw input name; properties normalize after cleanup.
+  return useCamelCase
+    ? toIdentifierName(normalizeDateTimeSuffix(name), true)
+    : normalizeDateTimeSuffix(toIdentifierName(name, false));
 }
 
 function toIdentifierName(name: string, useCamelCase: boolean): string {
