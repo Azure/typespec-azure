@@ -9,7 +9,7 @@ The following example describes RunCommand resources under a VM and under a VM i
 The ARM resource types are `Microsoft.Compute/virtualMachines/runCommands` and
 `Microsoft.Compute/virtualMachineScaleSets/virtualMachines/runCommands`. The legacy operation
 templates derive their default logical names from the last two resource-type segments, so both
-occurrences are named `VirtualMachinesRunCommands`.
+occurrences are named `VirtualMachineRunCommand`.
 
 These snippets assume `VmParameters` and `ScaleSetVmParameters` describe the respective parent
 paths, and `RunCommandParameters` adds the `runCommands` segment and command name parameter.

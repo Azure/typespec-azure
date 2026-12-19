@@ -51,7 +51,7 @@ const instancePath =
   "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Contoso/widgets/{widgetName}/parts/{partName}";
 
 const diagnostic = (
-  name = "WidgetsParts",
+  name = "WidgetPart",
   path = instancePath,
   first = "Part",
   resourceType = "Microsoft.Contoso/widgets/parts",
@@ -76,7 +76,7 @@ it("reproduces the split legacy PUT and standard read/list identities", async ()
   );
   expect(parts).toHaveLength(2);
   expect(parts?.map((r) => r.resourceInstancePath)).toEqual([instancePath, instancePath]);
-  expect(parts?.map((r) => r.resourceName)).toEqual(["Part", "WidgetsParts"]);
+  expect(parts?.map((r) => r.resourceName)).toEqual(["Part", "WidgetPart"]);
 });
 
 it("warns on the duplicate operation, not the model or synthetic parent", async () => {
@@ -161,7 +161,7 @@ it.each([
 ])("matches $title case-insensitively", async ({ options, path, resourceType }) => {
   await tester
     .expect(service + legacy(options) + mixedOperations)
-    .toEmitDiagnostics(diagnostic("WidgetsParts", path, "Part", resourceType));
+    .toEmitDiagnostics(diagnostic("WidgetPart", path, "Part", resourceType));
 });
 
 it.each([
