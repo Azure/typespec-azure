@@ -910,8 +910,8 @@ function emitBody(
             }
             partText += emitMultipartContentTypeSetter(value, valueType, indent, scope);
           }
-          if (isModelMultipartPart(valueType)) {
-            // model parts are sent as JSON. the []byte is written with an application/json content type
+          if (helpers.isMultipartJSONPart(valueType)) {
+            // JSON parts are sent as a []byte which is written with an application/json content type
             imports.add("encoding/json");
             const data = scope.declare(`${naming.uncapitalize(param.name)}JSON`);
             partText += `${indent.get()}${data}, ${vars.err} := json.Marshal(${value})\n`;
@@ -1291,21 +1291,6 @@ function emitQueryObject(
   }
   text += `${indent.pop().get()}}`;
   return text;
-}
-
-/**
- * determines if a multipart part's value is a model (or a slice/map of models)
- *
- * @param type the part's type, with any pointer unwrapped
- * @returns true if the part (or its elements) is a model
- */
-function isModelMultipartPart(type: go.WireType): boolean {
-  const unwrapped = helpers.recursiveUnwrapMapSlice(type);
-  return (
-    unwrapped.kind === "interface" ||
-    unwrapped.kind === "polymorphicModel" ||
-    (unwrapped.kind === "model" && !unwrapped.annotations.multipartFormData)
-  );
 }
 
 /**
