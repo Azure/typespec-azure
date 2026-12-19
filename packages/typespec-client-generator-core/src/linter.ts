@@ -1,6 +1,7 @@
 import { defineLinter } from "@typespec/compiler";
 import { csharpNameAvailabilityRule } from "./rules/csharp-name-availability.js";
 import { csharpNoBannedSuffixRule } from "./rules/csharp-no-banned-suffix.js";
+import { csharpNoReservedNamesRule } from "./rules/csharp-no-reserved-names.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";
 import { csharpTimestampSuffixRule } from "./rules/csharp-timestamp-suffix.js";
 import { csharpUseBoolPrefixRule } from "./rules/csharp-use-bool-prefix.js";
@@ -21,6 +22,7 @@ const rules = [
   requireClientSuffixRule,
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
+  csharpNoReservedNamesRule,
   csharpNoBannedSuffixRule,
   csharpTimestampSuffixRule,
   csharpNameAvailabilityRule,
@@ -38,6 +40,7 @@ const rules = [
 const csharpRules = [
   propertyNameConflictRule,
   csharpNoUrlSuffixRule,
+  csharpNoReservedNamesRule,
   csharpNoBannedSuffixRule,
   csharpNameAvailabilityRule,
   csharpTimestampSuffixRule,
@@ -48,6 +51,14 @@ const csharpRules = [
 export const $linter = defineLinter({
   rules,
   ruleSets: {
+    all: {
+      enable: Object.fromEntries(
+        rules.map((rule) => [
+          `@azure-tools/typespec-client-generator-core/${rule.name}`,
+          rule !== csharpNoReservedNamesRule,
+        ]),
+      ),
+    },
     "best-practices:csharp": {
       enable: {
         ...Object.fromEntries(
