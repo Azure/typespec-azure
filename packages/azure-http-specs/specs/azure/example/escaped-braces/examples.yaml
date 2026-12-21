@@ -1,0 +1,11 @@
+$namespace: Azure.Example.EscapedBraces
+echo:
+  - id: literal-braces
+    title: Preserve literal braces
+    request:
+      body:
+        template: "{{api-version}}/{{widget}}"
+    responses:
+      200:
+        body:
+          template: "{{api-version}}/{{widget}}"

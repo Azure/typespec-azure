@@ -2,6 +2,17 @@ import { json, passOnSuccess, type ScenarioMockApi } from "@typespec/spec-api";
 
 export const Scenarios: Record<string, ScenarioMockApi> = {};
 
+Scenarios.Client_Naming_UriTemplate_renamedParameters = passOnSuccess({
+  uri: "/client/naming/uri-template/:wirePath",
+  method: "get",
+  request: {
+    pathParams: { wirePath: "sample" },
+    query: { wireQuery: "true" },
+  },
+  response: { status: 204 },
+  kind: "MockApiDefinition",
+});
+
 Scenarios.Client_Naming_Property_client = passOnSuccess({
   uri: "/client/naming/property/client",
   method: "post",

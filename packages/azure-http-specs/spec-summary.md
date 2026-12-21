@@ -1335,6 +1335,23 @@ Expected calls:
 - GET that exact status-monitor URI returns a running status
 - GET that exact status-monitor URI returns a succeeded status with the analysis result
 
+### Azure_ClientGenerator_Core_Lro_OperationId_startEncodedTranslation
+
+- Endpoint: `post /azure/client-generator-core/lro/operation-id/translations:start-encoded`
+
+Poll using a URL supplied in a JSON body rather than an Operation-Location header.
+Both the polling link and status-body operation ID have encoded JSON names distinct from
+their SDK names. Read the wire properties `polling_url` and `operation_id`, not `pollingUrl`
+or `operationId`. The operation ID is not a request parameter or a polling URL.
+Expected calls:
+
+- POST `/translations:start-encoded?api-version=2022-12-01-preview` returns 202 with JSON
+  `{"polling_url":"{endpoint}/translations/encoded/status?api-version=2022-12-01-preview"}`
+- GET that exact URL returns 200 with `{"operation_id":"translation-789","status":"Running"}`
+- GET that exact URL returns 200 with
+  `{"operation_id":"translation-789","status":"Succeeded","result":{"translatedCharacters":42}}`
+  Emitter tests verify that the poller exposes `translation-789` as its operation ID.
+
 ### Azure_ClientGenerator_Core_Lro_OperationId_startTranslation
 
 - Endpoint: `post /azure/client-generator-core/lro/operation-id/translations:start`
@@ -2283,6 +2300,17 @@ Expected response body:
   "stringProperty": "text"
 }
 ```
+
+### Azure_Example_EscapedBraces_echo
+
+- Endpoint: `post /azure/example/escaped-braces`
+
+Generate samples from the unified YAML example at examples.yaml#literal-braces.
+This service is unversioned. Doubled braces escape literal text, including `{{api-version}}`;
+they must not trigger API-version substitution or remain doubled in generated samples.
+Expected request: POST `/azure/example/escaped-braces` with JSON
+`{"template":"{api-version}/{widget}"}`.
+Expected response: 200 with the same JSON body.
 
 ### Azure_Payload_Pageable_list
 
@@ -5980,6 +6008,15 @@ Expected request body:
 { "defaultName": true }
 ```
 
+### Client_Naming_Server_renamedEndpoint
+
+- Endpoint: `get {service_url}/client/naming/server`
+
+Supply `endpoint="http://localhost:3000"` to the generated client. The SDK name is
+`endpoint`, but the server template placeholder remains `service_url`.
+Expected request: GET `/client/naming/server` with no query or body.
+Expected response: 204 with no body.
+
 ### Client_Naming_UnionEnum_unionEnumMemberName
 
 - Endpoint: `post /client/naming/union-enum/union-enum-member-name`
@@ -6007,6 +6044,15 @@ Expected request body:
   ```json
   "value1"
   ```
+
+### Client_Naming_UriTemplate_renamedParameters
+
+- Endpoint: `get /client/naming/uri-template/{wirePath}{?wireQuery}`
+
+Rename implicit URI-template parameters in the SDK without changing their wire names.
+Pass `clientPath="sample"` and `clientQuery="true"`.
+Expected request: GET `/client/naming/uri-template/sample?wireQuery=true`.
+Expected response: 204 with no body.
 
 ### Client_Overload_list
 

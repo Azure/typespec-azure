@@ -147,3 +147,45 @@ op startTranslationWithPath(
   ...global.Azure.Core.Foundations.ApiVersionParameter,
 ): global.Azure.Core.Foundations.AcceptedResponse &
   global.Azure.Core.Foundations.LongRunningStatusLocation<TranslationWithPathStatus>;
+
+model EncodedTranslationStatus {
+  @lroOperationId
+  @encodedName("application/json", "operation_id")
+  operationId: string;
+
+  status: global.Azure.Core.Foundations.OperationState;
+  result?: TranslationResult;
+}
+
+model EncodedTranslationAccepted {
+  @pollingLocation
+  @encodedName("application/json", "polling_url")
+  pollingUrl: global.TypeSpec.Rest.ResourceLocation<EncodedTranslationStatus>;
+}
+
+@route("/translations/encoded/status")
+@get
+op getEncodedTranslationStatus(
+  ...global.Azure.Core.Foundations.ApiVersionParameter,
+): EncodedTranslationStatus;
+
+@scenario
+@scenarioDoc("""
+  Poll using a URL supplied in a JSON body rather than an Operation-Location header.
+  Both the polling link and status-body operation ID have encoded JSON names distinct from
+  their SDK names. Read the wire properties `polling_url` and `operation_id`, not `pollingUrl`
+  or `operationId`. The operation ID is not a request parameter or a polling URL.
+  Expected calls:
+  - POST `/translations:start-encoded?api-version=2022-12-01-preview` returns 202 with JSON
+    `{"polling_url":"{endpoint}/translations/encoded/status?api-version=2022-12-01-preview"}`
+  - GET that exact URL returns 200 with `{"operation_id":"translation-789","status":"Running"}`
+  - GET that exact URL returns 200 with
+    `{"operation_id":"translation-789","status":"Succeeded","result":{"translatedCharacters":42}}`
+  Emitter tests verify that the poller exposes `translation-789` as its operation ID.
+  """)
+@route("/translations:start-encoded")
+@post
+@pollingOperation(getEncodedTranslationStatus)
+op startEncodedTranslation(
+  ...global.Azure.Core.Foundations.ApiVersionParameter,
+): global.Azure.Core.Foundations.AcceptedResponse<EncodedTranslationAccepted>;

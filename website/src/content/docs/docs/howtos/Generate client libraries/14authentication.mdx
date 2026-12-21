@@ -90,6 +90,8 @@ using Azure.ClientGenerator.Core;
 );
 ```
 
+Type-name and member-name settings resolve independently, so a language-scoped member mapping can accompany an unscoped type-name override. Use `exact()` for a type or member name that must bypass the emitter's normal naming conventions. An override only customizes an eligible audience enum; it does not create one when a configuration has multiple distinct OAuth2 scopes or a scope that does not end in `/.default`. Repeating the same scope across multiple OAuth flows is supported.
+
 An adopting emitter must select the endpoint and authentication from the same entry. For Government, that means `https://api.loganalytics.us`, the `login.microsoftonline.us` OAuth URLs, and `https://api.loganalytics.us/.default`; it must not combine the Government endpoint with Public scopes.
 
 Each client, including a child client, gets its catalog from the same first service used by its existing initialization logic. Only a catalog declared on that service is projected; catalogs on SDK-client namespaces or other non-service namespaces do not override it. Clients that merge services use the first service's endpoint, authentication, and configuration catalog; TCGC does not compare the other services' settings. If the first service has no catalog, a later service's catalog is not selected.

@@ -13,6 +13,7 @@ const apiVersion = "2022-12-01-preview";
 let analyzePollCount = 0;
 let translationPollCount = 0;
 let translationWithPathPollCount = 0;
+let encodedTranslationPollCount = 0;
 
 Scenarios.Azure_ClientGenerator_Core_Lro_OperationId_analyze = passOnSuccess([
   {
@@ -268,5 +269,69 @@ function translationWithPathLroHandler(req: MockRequest) {
           status: "Running",
         };
   translationWithPathPollCount += 1;
+  return { status: 200, body: json(response) };
+}
+
+Scenarios.Azure_ClientGenerator_Core_Lro_OperationId_startEncodedTranslation = passOnSuccess([
+  {
+    uri: "/azure/client-generator-core/lro/operation-id/translations:start-encoded",
+    method: "post",
+    request: { query: { "api-version": apiVersion } },
+    response: {
+      status: 202,
+      body: json({
+        polling_url: dyn`${dynItem("baseUrl")}/azure/client-generator-core/lro/operation-id/translations/encoded/status?api-version=2022-12-01-preview`,
+      }),
+    },
+    handler: (req: MockRequest) => {
+      req.expect.containsQueryParam("api-version", apiVersion);
+      encodedTranslationPollCount = 0;
+      return {
+        status: 202,
+        body: json({
+          polling_url: `${req.baseUrl}/azure/client-generator-core/lro/operation-id/translations/encoded/status?api-version=${apiVersion}`,
+        }),
+      };
+    },
+    kind: "MockApiDefinition",
+  },
+  {
+    uri: "/azure/client-generator-core/lro/operation-id/translations/encoded/status",
+    method: "get",
+    request: { query: { "api-version": apiVersion } },
+    response: {
+      status: 200,
+      body: json({ operation_id: "translation-789", status: "Running" }),
+    },
+    handler: encodedTranslationLroHandler,
+    kind: "MockApiDefinition",
+  },
+  {
+    uri: "/azure/client-generator-core/lro/operation-id/translations/encoded/status",
+    method: "get",
+    request: { query: { "api-version": apiVersion } },
+    response: {
+      status: 200,
+      body: json({
+        operation_id: "translation-789",
+        status: "Succeeded",
+        result: { translatedCharacters: 42 },
+      }),
+    },
+    handler: encodedTranslationLroHandler,
+    kind: "MockApiDefinition",
+  },
+]);
+
+function encodedTranslationLroHandler(req: MockRequest) {
+  req.expect.containsQueryParam("api-version", apiVersion);
+  const response =
+    encodedTranslationPollCount++ > 0
+      ? {
+          operation_id: "translation-789",
+          status: "Succeeded",
+          result: { translatedCharacters: 42 },
+        }
+      : { operation_id: "translation-789", status: "Running" };
   return { status: 200, body: json(response) };
 }

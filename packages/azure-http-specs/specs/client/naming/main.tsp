@@ -109,6 +109,22 @@ op parameter(
   defaultName: string,
 ): NoContentResponse;
 
+namespace UriTemplate {
+  @scenario
+  @scenarioDoc("""
+    Rename implicit URI-template parameters in the SDK without changing their wire names.
+    Pass `clientPath="sample"` and `clientQuery="true"`.
+    Expected request: GET `/client/naming/uri-template/sample?wireQuery=true`.
+    Expected response: 204 with no body.
+    """)
+  @route("/uri-template/{wirePath}{?wireQuery}")
+  @get
+  op renamedParameters(
+    @clientName("clientPath") wirePath: string,
+    @clientName("clientQuery") wireQuery: string,
+  ): NoContentResponse;
+}
+
 @route("/header")
 namespace Header {
   @scenario

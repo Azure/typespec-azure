@@ -55,10 +55,10 @@ model Azure.ClientGenerator.Core.ClientServiceAudienceOptions
 
 #### Properties
 
-| Name     | Type             | Description                                                                                                                                                            |
-| -------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name?    | `string`         | Override the generated audience enum name for this service (for example `"SearchAudience"`).                                                                           |
-| members? | `Record<string>` | Override generated audience enum member names, keyed by the `@azureServiceConfigurations`<br />configuration key (for example `#{ government: "AzureUsGovernment" }`). |
+| Name     | Type             | Description                                                                                                                                                                                                                                          |
+| -------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name?    | `string`         | Override the generated audience enum name for this service (for example `"SearchAudience"`).<br />Use `exact("SearchAudience")` to bypass emitter naming conventions.                                                                                |
+| members? | `Record<string>` | Override generated audience enum member names, keyed by the `@azureServiceConfigurations`<br />configuration key (for example `#{ government: "AzureUsGovernment" }`).<br />Member names also accept `exact()` to bypass emitter naming conventions. |
 
 ### `DecoratorOptions` {#Azure.ClientGenerator.Core.DecoratorOptions}
 

@@ -14,9 +14,7 @@ However in Azure we recommend that you define the property name as the value sen
 
 ## Default behaviors
 
-By default, any language code generator will assume the TYPESPEC name is the client. For clarity, generators do not attempt to do any auto-magic rename.
-
-> **NOTE:** While names are not transformed, they will be adapted to what is idiomatic of the language (Python snake_case, etc.).
+By default, language emitters use the TypeSpec name as the starting point for the SDK name, then apply language-specific naming conventions, such as Python snake_case. Normalization can go beyond casing: for example, C# timestamp properties named `createdAt` or `creationTime` normalize to `CreatedOn`. See [C# naming guidance](#c-naming-guidance) for timestamp conventions and use [`exact()`](#preserving-exact-casing) when a name must bypass normalization.
 
 <ClientTabs>
 
@@ -110,6 +108,32 @@ func (client *PetStoreNamespaceClient) Get(ctx context.Context, name string, opt
 ```
 
 </ClientTabs>
+
+## C# naming guidance
+
+The [`best-practices:csharp` ruleset](../../libraries/typespec-client-generator-core/reference/linter.md) enables the C# boolean, banned-suffix, timestamp, and name-availability naming rules. These four rules are opt-in in the general `@azure-tools/typespec-azure-rulesets/client-sdk` preset, where they are disabled by default. They report warnings; enabling them does not rename SDK elements. Use C#-scoped `@clientName` overrides when other languages or the wire contract should remain unchanged. Review compatibility before renaming a public API in a shipped SDK.
+
+### Boolean properties and parameters
+
+[`csharp-use-bool-prefix`](../../libraries/typespec-client-generator-core/rules/csharp-use-bool-prefix.md) checks effective C# names of boolean properties and parameters, including boolean literals, derived scalars, and nullable boolean unions. A supported verb must be followed by another word. Accepted forms include auxiliaries such as `Is`, `Are`, `Was`, `Has`, `Have`, `Can`, `Should`, `Will`, and `Does`, as well as verbs such as `Enable`, `Include`, `Allow`, `Use`, `Disable`, `Ignore`, `Force`, `Delete`, `Exclude`, `Require`, `Support`, and `Contain` and their third-person forms. For example, `supportsHttps` is accepted, but `supports` alone is not.
+
+Leading `not`, `no`, or `never`, or one of those words immediately after an auxiliary, produces an affirmative-naming warning. Negation in an object or qualifier, as in `includeNotTaggedApis`, does not negate the predicate and is not rejected for that reason. A name-only override does not invert boolean values: review names such as `IsNotEnabled` manually rather than simply changing them to `IsEnabled`. Prefix quick fixes are available for missing-verb warnings, not for negative predicates.
+
+### Model suffixes and name availability
+
+[`csharp-no-banned-suffix`](../../libraries/typespec-client-generator-core/rules/csharp-no-banned-suffix.md) replaces the former `csharp-model-suffix` rule identifier. Update explicit rule configuration or suppressions to use the current identifier. It retains `Options` to `Config`, `Request` to `Content`, and `Response` to `Result` guidance and quick fixes, including exemptions for client options and standard Azure error responses.
+
+The same rule reserves `Operation` for SDK operation objects rather than DTOs on both data and management planes. On the management plane, it reserves `Data` for established ARM resource-data roles. These checks inspect public project model declarations, including unused declarations, rather than only models reachable from public operations. They exclude templates, imported declarations, internal models, and C# alternate-mapped models. The older `Options`, `Request`, and `Response` checks retain their existing applicability, including checks on internal and alternate-mapped declarations.
+
+For `Data`, registered ARM resources and their derived types, custom resources, and virtual-resource hierarchies are exempt. A resource-shaped model or a base merely named `Resource` is not sufficient. Models belonging to a nested data-plane service are not treated as ARM models. Choose descriptive names manually for `Operation` and `Data`; no automatic rename is offered, and changing inheritance or the wire contract is not a naming fix.
+
+[`csharp-name-availability`](../../libraries/typespec-client-generator-core/rules/csharp-name-availability.md) reports generic names such as `CheckNameAvailability`, `NameAvailabilityContent`, `NameAvailabilityResult`, and `NameUnavailableReason`. It checks generated service operations and public project models, enums, and enum-like unions, including unused type declarations. Choose a resource- or provider-qualified C# name; the rule does not infer a business noun or offer an automatic semantic rename.
+
+### Timestamp properties and parameters
+
+[`csharp-timestamp-suffix`](../../libraries/typespec-client-generator-core/rules/csharp-timestamp-suffix.md) checks public C# properties and parameters of type `utcDateTime`, `offsetDateTime`, or `plainDate`, including derived and nullable types. It uses C# alternate types and respects access, visibility, and language scopes. It includes client initialization parameters and convenience-method parameters; for protocol-only methods, it checks typed non-body HTTP parameters, including parameters inferred from URI templates, not body members replaced by binary content.
+
+The default suffix is `On`. Non-exact names are checked after C# date-time normalization, so `createdAt`, `startTime`, and `creationTime` already satisfy the convention as `CreatedOn`, `StartsOn`, and `CreatedOn` on properties. For .NET libraries under `sdk/ai`, configure the rule's `suffix` option to `At`; the rule does not infer the SDK category. Use exact C# names such as `CreatedAt` or `startedAt` to bypass normalization when requiring `At`. The rule provides guidance, not an automatic rename.
 
 ## Customizations
 

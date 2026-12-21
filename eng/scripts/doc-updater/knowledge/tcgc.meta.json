@@ -1,10 +1,10 @@
 {
-  "lastCommit": "362f1a587a0c5da8afb8371ccc4dd19554e0cd39",
-  "lastUpdated": "2026-12-07T09:22:29.579Z",
+  "lastCommit": "b226c2e682e94aff877628c2ac99251c9aa8a5c0",
+  "lastUpdated": "2026-12-21T09:30:56.145Z",
   "analyzedPaths": [
     "packages/typespec-client-generator-core/src",
     "packages/typespec-client-generator-core/lib",
     "packages/typespec-client-generator-core/test"
   ],
-  "lastPrNumber": 5772
+  "lastPrNumber": 6259
 }

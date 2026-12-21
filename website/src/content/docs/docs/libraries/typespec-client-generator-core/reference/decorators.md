@@ -818,6 +818,11 @@ model FoundryCreateResponseOptions {}
 
 Customizes the name and member names of the service-level extensible audience enum synthesized
 from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
+Type-name and member-name settings resolve independently using the usual language scopes.
+Use `exact()` for a type or member name that must bypass emitter naming conventions.
+Overrides do not create an audience enum when the catalog is ineligible: every configuration
+must use one distinct OAuth2 scope ending in `/.default`. Repeating that scope across multiple
+OAuth flows is supported.
 
 ```typespec
 @Azure.ClientGenerator.Core.clientServiceAudience(options: valueof Azure.ClientGenerator.Core.ClientServiceAudienceOptions, scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)

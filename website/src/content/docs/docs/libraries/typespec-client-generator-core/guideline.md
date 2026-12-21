@@ -179,6 +179,10 @@ The initialization parameter can be either [`SdkEndpointParameter`](../reference
 
 Choose the endpoint and authentication from the same entry rather than inferring a pairing from matching OAuth scopes. This catalog is separate from, and does not change, `clientInitialization.parameters` or client-level `authentication`, which retain the first service's combined HTTP metadata. Child clients use their own first service, and merged clients do not compare other services' settings or fall back to a later service's catalog. The property is absent when that service has no catalog. Serialized `tcgc-output.yaml` omits authentication compiler `model` references, including inside configurations. Language emitters must implement configuration selection; the metadata alone does not add a constructor option. See [Endpoint and OAuth Configurations](../../howtos/Generate%20client%20libraries/14authentication.mdx) for authoring and runtime boundaries.
 
+Audience eligibility uses the distinct OAuth2 scopes across all flows and authentication alternatives in each configuration. Multiple flows with the same `<audience>/.default` scope are eligible, including catalogs with API-key alternatives. If any configuration has multiple distinct OAuth2 scopes or a scope without the `/.default` suffix, the audience enum is omitted while the configuration catalog remains available. Values remove only the final `/.default`, preserving any preceding trailing slash.
+
+The generated enum is public, extensible (`isFixed: false`), string-valued, and has input usage. It is shared by clients and sub-clients of the same service, but is not included in `SdkPackage.enums`. Canonical keys map to `AzurePublicCloud`, `AzureGovernment`, and `AzureChina`; other keys supply their own member names. `@clientServiceAudience` resolves `name` and `members` independently using the usual language scopes: a scoped member override can coexist with an unscoped type-name override. A nonempty type-name override sets `isGeneratedName: false`; `exact()` on type or member names sets `isExactName: true`. Naming overrides preserve the service-derived `crossLanguageDefinitionId` and configuration-key-based member identities, and do not force enum creation for an ineligible catalog.
+
 ### Method
 
 Emitters get all methods belonging to a client with `SdkClientType.methods`. An [`SdkServiceMethod`](../reference/js-api/type-aliases/sdkservicemethod/) represents a client's method.
@@ -315,6 +319,8 @@ When `examples-dir` is unset, TCGC discovers unified YAML examples in `examples.
 
 YAML examples go through the same typed-value pipeline as JSON examples. Operation matching uses the language-independent `autorest` scope, honors operation IDs, and follows source operations after client customization. `SdkHttpOperationExample.name` and `doc` use the resolved title, made unique within the operation. `filePath` is relative to the project root and appends `#id` for a YAML entry with an explicit ID; there is no separate SDK `id` property. `rawExample` is the materialized legacy-shaped HTTP example, not the original YAML document. The actual API-version wire parameter name is used when populating request parameters. Invalid or unreadable YAML reports `example-loading` diagnostics instead of silently falling back to JSON.
 
+Materialization decodes doubled braces in request and response string values: `{{upload-token}}` becomes the literal `{upload-token}`, and `{{api-version}}` remains the literal `{api-version}` even for an unversioned service. Only an unescaped `{api-version}` is substituted and requires a versioned service. Migration from legacy JSON escapes literal braces before inserting version placeholders and retains the `title` or `id` needed to preserve legacy example names and filenames; do not discard those fields merely because an operation has only one example.
+
 #### Typed example values
 
 [`SdkHttpOperationExample`](../reference/js-api/interfaces/sdkhttpoperationexample/) represents an example. [`SdkHttpParameterExampleValue`](../reference/js-api/interfaces/sdkhttpparameterexamplevalue/), [`SdkHttpResponseExampleValue`](../reference/js-api/interfaces/sdkhttpresponseexamplevalue/), and [`SdkHttpResponseHeaderExampleValue`](../reference/js-api/interfaces/sdkhttpresponseheaderexamplevalue/) represent HTTP parameter, response body, and response header examples. Each type contains the example value and its corresponding definition type.
@@ -395,6 +401,14 @@ Azure.Core remains responsible for polling links, parameter bindings, terminal s
 The Core `getLroMetadata` API, `lroMetadata.__raw`, and the method's `__raw_lro_metadata` retain their existing shapes. TCGC assembles the raw-compatible fields from protocol facts and its client-result policy; new emitter logic should use the SDK metadata rather than assume raw compatibility fields are an independent client contract. Existing result-type defaults are preserved, but inconsistent resource PUT result/envelope/path combinations are corrected.
 
 The legacy `@markAsLro` synthetic fallback remains TCGC-only. It is not native Core protocol metadata and is not included in the native-only LRO usage calculation.
+
+#### Polling and final response links
+
+`SdkOperationLink` is discriminated by `location`. For `"ResponseHeader"`, `property` is an `SdkServiceResponseHeader` (`kind: "responseheader"`), and `property.serializedName` supplies the HTTP header name, such as `Operation-Location` or `Location`. For `"ResponseBody"` and `"Self"`, `property` remains an `SdkModelPropertyType`. Narrow the link by `location` before reading its property; do not treat a header link as a model property or recover its wire name through `__raw`.
+
+Response-body links expose JSON wire names through `property.serializationOptions.json.name`, including when convenience methods are disabled and the polling model is not otherwise emitted. The same guarantee applies to selected status-monitor operation-ID properties. A C#- or other language-specific client name does not replace the JSON name used to read a raw polling response.
+
+Header metadata, including `apiVersions`, belongs to the operation that declares the response. Shared header declarations do not combine versions across operations, and a final-location header on a polling response is attributed to the polling operation rather than the initiating operation. These metadata guarantees support emitter implementations; they do not change polling or implement public poller accessors.
 
 #### Customizing LRO Results
 
@@ -480,6 +494,10 @@ Conforming Azure services expose operation identity through their request and re
 ### HTTP Operation Parameters Handling
 
 The HTTP operation's parameters are inferred from TypeSpec HTTP lib type [`HttpOperationParameters`](https://typespec.io/docs/libraries/http/reference/js-api/interfaces/httpoperationparameters/). Different HTTP parameters are handled by specific logic based on the info from TypeSpec HTTP lib type [`HttpOperationParameter`](https://typespec.io/docs/libraries/http/reference/js-api/type-aliases/httpoperationparameter/).
+
+For path, query, header, and cookie parameters, `name` is the SDK-facing name while `serializedName` is the wire name. An explicit HTTP decorator name takes precedence, followed by the resolved HTTP parameter name, then the original TypeSpec parameter name, not a `@clientName` override. This also applies to parameters inferred from URI templates and to endpoint template arguments: renaming `service_url` to SDK `endpoint` leaves the `{service_url}` server placeholder unchanged. Use `serializedName` when binding URLs or serializing HTTP parameters.
+
+Renaming does not change parameter optionality. HTTP parameter `optional` reflects the TypeSpec declaration; a defaulted client initialization parameter can be optional even while its corresponding HTTP parameter remains required. Do not infer the wire parameter's optionality from its SDK name or constructor default.
 
 TCGC infers the body parameter type from TypeSpec HTTP lib type [`HttpOperationBody`](https://typespec.io/docs/libraries/http/reference/js-api/interfaces/httpoperationbody/). If the body is explicitly defined (with `@body` or `@bodyRoot`), TCGC uses the type directly as the body type. If not, TCGC treats the body parameter as a spread case. For such body types, TCGC tries to get back the original model if all the spread properties are from one model. Otherwise, TCGC creates a new model type for the body parameter.
 
