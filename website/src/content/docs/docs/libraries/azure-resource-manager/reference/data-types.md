@@ -91,7 +91,7 @@ op changeWidget is ArmResourceActionAsync<
   WidgetResource,
   WidgetResourceRequest,
   WidgetResourceResponse,
-  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResource>
+  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResourceResponse>
 >;
 ```
 
@@ -123,7 +123,7 @@ model Azure.ResourceManager.ArmCombinedLroHeaders<StatusMonitor, FinalResult, Po
 ```typespec
 op delete is ArmResourceDeleteWithoutOkAsync<
   Employee,
-  LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, Employee>
+  LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus>
 >;
 ```
 
@@ -345,7 +345,7 @@ model Azure.ResourceManager.ArmLroLocationHeader<LroPollingOptions, FinalResult,
 op update is ArmResourceActionAsync<
   Employee,
   Employee,
-  OkResponse,
+  Employee,
   LroHeaders = ArmLroLocationHeader<
     Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
     Employee
@@ -712,7 +712,6 @@ model Azure.ResourceManager.EntityTagProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...EntityTagProperty;
 }
 ```
@@ -879,7 +878,6 @@ model Azure.ResourceManager.ManagedByProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...ManagedByProperty;
 }
 ```
@@ -1026,12 +1024,12 @@ model Azure.ResourceManager.PrivateLink<Description>
 
 ```ts
 namespace Microsoft.Contoso;
-model PrivateLink is PrivateLinkResource {}
-alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+model MyPrivateLink is Azure.ResourceManager.PrivateLink {}
+alias EmployeeConnectionOps is PrivateLinks<MyPrivateLink>;
 @armResourceOperations
 interface Employees {
- @doc("get a private endpoint connection for resource employee")
- getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+ @doc("get a private link for resource employee")
+ getPrivateLink is EmployeeConnectionOps.Read<Employee>;
 }
 ```
 
@@ -1153,7 +1151,6 @@ model Azure.ResourceManager.ResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...ResourceKindProperty;
 }
 ```
@@ -1307,7 +1304,6 @@ model Azure.ResourceManager.ResourcePlanProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...ResourcePlanProperty;
 }
 ```
@@ -1331,7 +1327,6 @@ model Azure.ResourceManager.ResourceSkuProperty
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...ResourceSkuProperty;
 }
 ```
@@ -1592,7 +1587,7 @@ model Azure.ResourceManager.BaseTypes.BaseTypeInfo
 ### `BaseType` {#Azure.ResourceManager.BaseTypes.BaseType}
 
 The set of Azure base types a resource may declare conformance to via the
-`@azureBaseType` decorator. Modeled as an extensible (open) enum so additional
+`@azureBaseType` decorator. Modeled as an extensible (open) union so additional
 base types can be introduced without a breaking change.
 
 ```typespec
@@ -2405,12 +2400,12 @@ model Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentity
 
 #### Properties
 
-| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                                                             |
-| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity.                                          |
-| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                                                            |
-| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | delegated identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only. |
+| Name                            | Type                                                                                                             | Description                                                                                                                                                                                                                                                                               |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| identityType?                   | [`KeyEncryptionKeyIdentityType`](./data-types.md#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType) | The type of identity to use. Values can be systemAssignedIdentity, userAssignedIdentity, or delegatedResourceIdentity.                                                                                                                                                                    |
+| userAssignedIdentityResourceId? | `Azure.Core.armResourceIdentifier`                                                                               | User assigned identity to use for accessing key encryption key Url. Ex: /subscriptions/fa5fc227-a624-475e-b696-cdd604c735bc/resourceGroups/<resource group>/providers/Microsoft.ManagedIdentity/userAssignedIdentities/myId. Mutually exclusive with identityType systemAssignedIdentity. |
+| federatedClientId?              | `Azure.Core.uuid`                                                                                                | application client identity to use for accessing key encryption key Url in a different tenant. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540                                                                                                                                                   |
+| delegatedIdentityClientId?      | `Azure.Core.uuid`                                                                                                | delegated identity to use for accessing key encryption key Url. Ex: f83c6b1b-4d34-47e4-bb34-9d83df58b540. Mutually exclusive with identityType systemAssignedIdentity and userAssignedIdentity - internal use only.                                                                       |
 
 ### `KeyVaultProperties` {#Azure.ResourceManager.CommonTypes.KeyVaultProperties}
 
@@ -2647,12 +2642,12 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationNameParameter<KeyName, R
 
 #### Template Parameters
 
-| Name                | Description                                                                                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| KeyName             | The name of the network security perimeter configuration resource name parameter.                                   |
-| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is "^[a-z][a-zA-Z0-9]*$") |
-| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                    |
-| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                  |
+| Name                | Description                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| KeyName             | The name of the network security perimeter configuration resource name parameter.                                                              |
+| ResourceNamePattern | The regex pattern for the network security perimeter configuration resource name (default is an empty string, imposing no pattern restriction) |
+| MinLength           | The minimum length for the network security perimeter configuration resource name (default is 1)                                               |
+| MaxLength           | The maximum length for the network security perimeter configuration resource name (default is 512)                                             |
 
 #### Properties
 
@@ -2671,16 +2666,16 @@ model Azure.ResourceManager.CommonTypes.NspConfigurationResource<KeyName, Descri
 
 #### Template Parameters
 
-| Name        | Description                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| KeyName     | Optional. The name of the NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName`. |
-| Description | Optional. The documentary description of the NSP configuration resource name parameter.                                               |
+| Name        | Description                                                                             |
+| ----------- | --------------------------------------------------------------------------------------- |
+| KeyName     | The required name of the NSP configuration resource name parameter.                     |
+| Description | Optional. The documentary description of the NSP configuration resource name parameter. |
 
 #### Examples
 
 ```ts
 namespace Microsoft.Contoso;
-model NspConfiguration is NspConfigurationResource {}
+model NspConfiguration is NspConfigurationResource<"networkSecurityPerimeterConfigurationName"> {}
 alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
 @armResourceOperations
 interface Employees {
@@ -2705,13 +2700,13 @@ model Azure.ResourceManager.CommonTypes.Operation
 
 #### Properties
 
-| Name          | Type                                                                                     | Description                                                                                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name?         | `string`                                                                                 | The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action" |
-| isDataAction? | `boolean`                                                                                | Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations.                          |
-| display?      | [`OperationDisplay`](./data-types.md#Azure.ResourceManager.CommonTypes.OperationDisplay) | Localized display information for this particular operation.                                                                                                                    |
-| origin?       | [`Origin`](./data-types.md#Azure.ResourceManager.CommonTypes.Origin)                     | The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"                                            |
-| actionType?   | [`ActionType`](./data-types.md#Azure.ResourceManager.CommonTypes.ActionType)             | Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.                                                                       |
+| Name          | Type                                                                                     | Description                                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| name?         | `string`                                                                                 | The name of the operation, as per Role-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action" |
+| isDataAction? | `boolean`                                                                                | Whether the operation applies to data-plane. This is "true" for data-plane operations and "false" for Azure Resource Manager/control-plane operations.                      |
+| display?      | [`OperationDisplay`](./data-types.md#Azure.ResourceManager.CommonTypes.OperationDisplay) | Localized display information for this particular operation.                                                                                                                |
+| origin?       | [`Origin`](./data-types.md#Azure.ResourceManager.CommonTypes.Origin)                     | The intended executor of the operation; as in Role-Based Access Control (RBAC) and audit logs UX. Default value is "user,system"                                            |
+| actionType?   | [`ActionType`](./data-types.md#Azure.ResourceManager.CommonTypes.ActionType)             | Extensible enum. Indicates the action type. "Internal" refers to actions that are for internal only APIs.                                                                   |
 
 ### `OperationDisplay` {#Azure.ResourceManager.CommonTypes.OperationDisplay}
 
@@ -2837,22 +2832,22 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResult
 
 #### Properties
 
-| Name      | Type                                                            | Description                                                           |
-| --------- | --------------------------------------------------------------- | --------------------------------------------------------------------- |
-| value?    | `Azure.ResourceManager.CommonTypes.PrivateEndpointConnection[]` | Array of private endpoint connections.                                |
-| nextLink? | `url`                                                           | URL to get the next set of operation list results (if there are any). |
+| Name      | Type                                                            | Description                                                                 |
+| --------- | --------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| value?    | `Azure.ResourceManager.CommonTypes.PrivateEndpointConnection[]` | Array of private endpoint connections.                                      |
+| nextLink? | `url`                                                           | URL to get the next set of private endpoint connections (if there are any). |
 
 ### `PrivateEndpointConnectionListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateEndpointConnectionResourceListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 List of private endpoint connections associated with the specified resource before version v6.
 
 This model represents the standard `PrivateEndpointConnectionResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
 If you are migrating to v6 or above, use `PrivateEndpointConnectionResourceListResult` directly.
 
@@ -2909,7 +2904,7 @@ model Azure.ResourceManager.CommonTypes.PrivateEndpointConnectionNameParameter<K
 | KeyName             | The name of the private endpoint connection name parameter (default is "privateEndpointConnectionName") |
 | ResourceNamePattern | The regex pattern for the private endpoint connection name (default is "^[a-z][a-zA-Z0-9]*$")           |
 | MinLength           | The minimum length for the private endpoint connection name (default is 3)                              |
-| MaxLength           | The maximum length for the private endpoint connection name (default is 63                              |
+| MaxLength           | The maximum length for the private endpoint connection name (default is 63)                             |
 
 #### Properties
 
@@ -2975,19 +2970,19 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResult
 | Name      | Type                                                      | Description                                                           |
 | --------- | --------------------------------------------------------- | --------------------------------------------------------------------- |
 | value?    | `Azure.ResourceManager.CommonTypes.PrivateLinkResource[]` | Array of private link resources                                       |
-| nextLink? | `url`                                                     | URL to get the next set of operation list results (if there are any). |
+| nextLink? | `url`                                                     | URL to get the next set of private link resources (if there are any). |
 
 ### `PrivateLinkResourceListResultV5` {#Azure.ResourceManager.CommonTypes.PrivateLinkResourceListResultV5}
 
 :::caution
-**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Version.v6 or beyond.
+**Deprecated**: Avoid using this model. Instead, use PrivateLinkResourceListResult available in CommonTypes.Versions.v6 or beyond.
 :::
 
 A list of private link resources for versions before v6.
 
 This model represents the standard `PrivateLinkResourceListResult` envelope for versions v3, v4, and v5. It has been deprecated for v6 and beyond.
 
-Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Version.v6 or beyond.
+Note: This is only intended for use with versions before v6. Do not use this if you are already on CommonTypes.Versions.v6 or beyond.
 
 If you are migrating to v6 or above, use `PrivateLinkResourceListResult` directly.
 
@@ -3036,7 +3031,7 @@ model Azure.ResourceManager.CommonTypes.PrivateLinkResourceNameParameter<Segment
 | Segment             | The resource type name for private links (default is privateLinkResources)              |
 | ResourceNamePattern | The regex pattern for the private link resource name (default is "^[a-z][a-zA-Z0-9]*$") |
 | MinLength           | The minimum length for the private link resource name (default is 3)                    |
-| MaxLength           | The maximum length for the private link resource name (default is 63                    |
+| MaxLength           | The maximum length for the private link resource name (default is 63)                   |
 
 #### Properties
 
@@ -3156,7 +3151,7 @@ model Azure.ResourceManager.CommonTypes.Resource
 | id?         | `Azure.Core.armResourceIdentifier`                                           | Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName} |
 | name?       | `string`                                                                     | The name of the resource                                                                                                                                                                  |
 | type?       | `Azure.Core.armResourceType`                                                 | The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"                                                                                 |
-| systemData? | [`SystemData`](./data-types.md#Azure.ResourceManager.CommonTypes.SystemData) | Azure Resource Manager metadata containing createdBy and modifiedBy information.                                                                                                          |
+| systemData? | [`SystemData`](./data-types.md#Azure.ResourceManager.CommonTypes.SystemData) | Azure Resource Manager metadata containing createdBy and lastModifiedBy information.                                                                                                      |
 
 ### `ResourceAssociation` {#Azure.ResourceManager.CommonTypes.ResourceAssociation}
 
@@ -3577,12 +3572,12 @@ union Azure.ResourceManager.CommonTypes.IssueType
 
 #### Variants
 
-| Name                            | Type                                | Description                                                                                                                                                                                                                                                                   |
-| ------------------------------- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unknown                         | `"Unknown"`                         | Unknown issue type                                                                                                                                                                                                                                                            |
-| ConfigurationPropagationFailure | `"ConfigurationPropagationFailure"` | An error occurred while applying the network security perimeter (NSP) configuration.                                                                                                                                                                                          |
-| MissingPerimeterConfiguration   | `"MissingPerimeterConfiguration"`   | A network connectivity issue is happening on the resource which could be addressed either by adding new resources to the network security perimeter (NSP) or by modifying access rules.                                                                                       |
-| MissingIdentityConfiguration    | `"MissingIdentityConfiguration"`    | An managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. |
+| Name                            | Type                                | Description                                                                                                                                                                                                                                                                  |
+| ------------------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unknown                         | `"Unknown"`                         | Unknown issue type                                                                                                                                                                                                                                                           |
+| ConfigurationPropagationFailure | `"ConfigurationPropagationFailure"` | An error occurred while applying the network security perimeter (NSP) configuration.                                                                                                                                                                                         |
+| MissingPerimeterConfiguration   | `"MissingPerimeterConfiguration"`   | A network connectivity issue is happening on the resource which could be addressed either by adding new resources to the network security perimeter (NSP) or by modifying access rules.                                                                                      |
+| MissingIdentityConfiguration    | `"MissingIdentityConfiguration"`    | A managed identity hasn't been associated with the resource. The resource will still be able to validate inbound traffic from the network security perimeter (NSP) or matching inbound access rules, but it won't be able to perform outbound access as a member of the NSP. |
 
 ### `KeyEncryptionKeyIdentityType` {#Azure.ResourceManager.CommonTypes.KeyEncryptionKeyIdentityType}
 
@@ -3630,7 +3625,7 @@ union Azure.ResourceManager.CommonTypes.NetworkSecurityPerimeterConfigurationPro
 
 ### `Origin` {#Azure.ResourceManager.CommonTypes.Origin}
 
-The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+The intended executor of the operation; as in Role-Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
 
 ```typespec
 union Azure.ResourceManager.CommonTypes.Origin
@@ -4281,7 +4276,7 @@ model Azure.ResourceManager.Foundations.ResourceGroupScope<Resource>
 ### `ResourceUpdateModel` {#Azure.ResourceManager.Foundations.ResourceUpdateModel}
 
 Defines a model type used to create named resource update models
-e.g. `model MyResourceUpdate is ResourceUpdate<MyResourceProperties> {}`
+e.g. `model MyResourceUpdate is ResourceUpdateModel<MyResource, MyResourceProperties> {}`
 
 ```typespec
 model Azure.ResourceManager.Foundations.ResourceUpdateModel<Resource, Properties>
@@ -4463,7 +4458,7 @@ model Azure.ResourceManager.Legacy.ArmOperationOptions
 | Name            | Type      | Description                            |
 | --------------- | --------- | -------------------------------------- |
 | useStaticRoute? | `boolean` | Should a static route be used          |
-| route?          | `string`  | The status route for operations to use |
+| route?          | `string`  | The static route for operations to use |
 
 ### `CustomAzureProxyResource` {#Azure.ResourceManager.Legacy.CustomAzureProxyResource}
 
@@ -4713,7 +4708,7 @@ Model representing the standard `ManagedServiceIdentity` envelope property from 
 Please note that this is only included for legacy specs with mixed v3 and v4 types, which would cause
 breaking changes due to the ManagedServiceIdentityType.SystemAndUserAssigned value changes.
 
-Do not use this if you are already on CommonTypes.Version.v4 or beyond.
+Do not use this if you are already on CommonTypes.Versions.v4 or beyond.
 
 ```typespec
 model Azure.ResourceManager.Legacy.ManagedServiceIdentityV4Property
@@ -4880,7 +4875,6 @@ model Azure.ResourceManager.Legacy.PolymorphicResourceKindProperty<Type>
 
 ```typespec
 model Foo is TrackedResource<FooProperties> {
-  // Only have standard Succeeded, Failed, Cancelled states
   ...PolymorphicResourceKindProperty;
 }
 ```

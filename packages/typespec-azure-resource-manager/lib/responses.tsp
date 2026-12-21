@@ -193,7 +193,7 @@ model ArmOperationStatus<
  *  WidgetResource,
  *  WidgetResourceRequest,
  *  WidgetResourceResponse,
- *  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResource>
+ *  LroHeaders = ArmAsyncOperationHeader<FinalResult = WidgetResourceResponse>
  * >;
  * ```
  */
@@ -220,7 +220,7 @@ model ArmAsyncOperationHeader<
  * op update is ArmResourceActionAsync<
  *  Employee,
  *  Employee,
- *  OkResponse,
+ *  Employee,
  *  LroHeaders = ArmLroLocationHeader<
  *    Azure.Core.StatusMonitorPollingOptions<ArmOperationStatus>,
  *    Employee
@@ -251,7 +251,7 @@ model ArmLroLocationHeader<
  * ```typespec
  *  op delete is ArmResourceDeleteWithoutOkAsync<
  *    Employee,
- *    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus, Employee>
+ *    LroHeaders = ArmCombinedLroHeaders<ArmOperationStatus>
  *  >;
  * ```
  */

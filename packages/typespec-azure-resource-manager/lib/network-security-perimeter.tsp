@@ -12,7 +12,7 @@ using Azure.ResourceManager.Private;
  * @example
  * ```ts
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration {}
  * alias EmployeeNspConfigurationOps is NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {
@@ -42,7 +42,7 @@ alias NspConfigurations<
  * @example
  * ```ts
  * namespace Microsoft.Contoso;
- * model NspConfiguration is NspConfigurationResource {}
+ * model NspConfiguration is Azure.ResourceManager.NspConfiguration {}
  * alias EmployeeConfigOps is NspConfigurations<NspConfiguration>;
  * @armResourceOperations
  * interface Employees {

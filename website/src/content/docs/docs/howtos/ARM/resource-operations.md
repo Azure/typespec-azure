@@ -21,6 +21,8 @@ llmstxt: true
 \* Arm requires that, at minimum, a TrackedResource can update Tags. A Full PATCH of all updateable
 resource properties is preferred.
 
+The opt-in [`tracked-resource-required-operations`](../../libraries/azure-resource-manager/rules/tracked-resource-required-operations.md) rule checks for PUT and PATCH on resolved tracked resources with a read operation. It does not check the entire required operation set. [`resource-missing-read`](../../libraries/azure-resource-manager/rules/resource-missing-read.md) checks resources with create or update operations, [`no-resource-delete-operation`](../../libraries/azure-resource-manager/rules/no-resource-delete-operation.md) checks for delete with create, and the opt-in [`resource-missing-list`](../../libraries/azure-resource-manager/rules/resource-missing-list.md) rule checks for a GET list at the containing or immediate-parent scope. Verify list-by-subscription support separately; a parent-scoped list does not prove that both list routes exist.
+
 ### Proxy Resource
 
 | Operation            | Recommended | Required | TypeSpec Representation                                        |

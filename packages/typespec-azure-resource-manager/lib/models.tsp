@@ -287,7 +287,6 @@ alias EntityTag = EntityTagProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...EntityTagProperty;
  * }
  * ```
@@ -310,7 +309,6 @@ alias ResourceKind = ResourceKindProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...ResourceKindProperty;
  * }
  * ```
@@ -366,7 +364,6 @@ alias ResourcePlan = ResourcePlanProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...ResourcePlanProperty;
  * }
  * ```
@@ -387,7 +384,6 @@ alias ResourceSku = ResourceSkuProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...ResourceSkuProperty;
  * }
  * ```
@@ -408,7 +404,6 @@ alias ManagedBy = ManagedByProperty;
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...ManagedByProperty;
  * }
  * ```

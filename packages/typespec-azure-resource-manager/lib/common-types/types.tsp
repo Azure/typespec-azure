@@ -21,7 +21,7 @@ model Resource {
   @visibility(Lifecycle.Read)
   type?: armResourceType;
 
-  /** Azure Resource Manager metadata containing createdBy and modifiedBy information. */
+  /** Azure Resource Manager metadata containing createdBy and lastModifiedBy information. */
   @visibility(Lifecycle.Read)
   systemData?: SystemData;
 }
@@ -140,7 +140,7 @@ model OperationListResult is Azure.Core.Page<Operation>;
 @summary("REST API Operation")
 model Operation {
   /** 
-    The name of the operation, as per Resource-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action"
+    The name of the operation, as per Role-Based Access Control (RBAC). Examples: "Microsoft.Compute/virtualMachines/write", "Microsoft.Compute/virtualMachines/capture/action"
      */
   @visibility(Lifecycle.Read)
   name?: string;
@@ -155,7 +155,7 @@ model Operation {
   display?: OperationDisplay;
 
   /** 
-    The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+    The intended executor of the operation; as in Role-Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
      */
   @visibility(Lifecycle.Read)
   origin?: Origin;
@@ -242,7 +242,7 @@ union ActionType {
 }
 
 /**
- * The intended executor of the operation; as in Resource Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
+ * The intended executor of the operation; as in Role-Based Access Control (RBAC) and audit logs UX. Default value is "user,system"
  */
 union Origin {
   /** Indicates the operation is initiated by a user. */

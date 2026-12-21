@@ -187,7 +187,7 @@ op Azure.ResourceManager.PrivateEndpoints<PrivateEndpointResource, ResourceName,
 
 #### `PrivateEndpoints.Read` {#Azure.ResourceManager.PrivateEndpoints<PrivateEndpointResource, ResourceName, ResourceParameter>.Read}
 
-GET the a private endpoint connection for a particular resource
+GET a private endpoint connection for a particular resource
 
 ```typespec
 op Azure.ResourceManager.PrivateEndpoints<PrivateEndpointResource, ResourceName, ResourceParameter>.Read(provider: "Microsoft.ThisWillBeReplaced"): Response | Error
@@ -442,7 +442,7 @@ op Azure.ResourceManager.PrivateLinks<PrivateLinkResourceModel, ResourceName, Re
 
 #### `PrivateLinks.Read` {#Azure.ResourceManager.PrivateLinks<PrivateLinkResourceModel, ResourceName, ResourceParameter>.Read}
 
-GET the a private link to a particular resource
+GET a private link to a particular resource
 
 ```typespec
 op Azure.ResourceManager.PrivateLinks<PrivateLinkResourceModel, ResourceName, ResourceParameter>.Read(provider: "Microsoft.ThisWillBeReplaced"): Response | Error
@@ -464,8 +464,8 @@ op Azure.ResourceManager.PrivateLinks<PrivateLinkResourceModel, ResourceName, Re
 
 ```ts
 namespace Microsoft.Contoso;
-model PrivateLink is PrivateLinkResource {}
-alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+model MyPrivateLink is Azure.ResourceManager.PrivateLink {}
+alias EmployeeConnectionOps is PrivateLinks<MyPrivateLink>;
 @armResourceOperations
 interface Employees {
  @doc("get a private link for resource employee")
@@ -475,11 +475,12 @@ interface Employees {
 
 ### `ProxyResourceOperations` {#Azure.ResourceManager.ProxyResourceOperations}
 
-A composite interface for Proxy resources that include `ResourceInstanceOperations<Resource, Properties>`
-and `ResourceListByParent<Resource>`. It includes: `GET`, `PUT`, `PATCH`, `DELETE`, ListByParent operations.
+A composite interface for Proxy resources that includes `ResourceRead<Resource>`,
+`ResourceCreate<Resource>`, `ResourceDelete<Resource>`, and `ResourceListByParent<Resource>`.
+It includes: `GET`, `PUT`, `DELETE`, and ListByParent operations, but no `PATCH` operation.
 
 The actual route depends on the resource model but would have started with
-`/subscriptions/{id}/resourcegroups/{rg}/providers/Microsoft.XXX/...`
+`/subscriptions/{id}/resourceGroups/{rg}/providers/Microsoft.XXX/...`
 
 This is the most common API pattern for Proxy Resources to use.
 
@@ -754,7 +755,7 @@ op Azure.ResourceManager.ResourceListByParent<Resource, BaseParameters, ParentNa
 
 ### `ResourceListBySubscription` {#Azure.ResourceManager.ResourceListBySubscription}
 
-An interface for resources with can be listed by subscription.
+An interface for resources which can be listed by subscription.
 
 ```typespec
 interface Azure.ResourceManager.ResourceListBySubscription<Resource>
@@ -1777,8 +1778,8 @@ op Azure.ResourceManager.CommonTypes.NspConfigurationOperations<NspConfiguration
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | ParentResource       | the parent resource of the NspConfiguration                                                                              |
 | Request              | The request body type                                                                                                    |
-| Response             | The success response for the read operation                                                                              |
-| Resource             | the NspConfiguration resource being read                                                                                 |
+| Response             | The success response for the action operation                                                                            |
+| Resource             | the NspConfiguration resource being acted upon                                                                           |
 | BaseParameters       | Optional. Allows overriding the operation parameters                                                                     |
 | KeyName              | Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName` |
 | Parameters           | Optional. Additional parameters after the path parameters                                                                |
@@ -1800,8 +1801,8 @@ op Azure.ResourceManager.CommonTypes.NspConfigurationOperations<NspConfiguration
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | ParentResource       | the parent resource of the NspConfiguration                                                                              |
 | Request              | The request body type                                                                                                    |
-| Response             | The success response for the read operation                                                                              |
-| Resource             | the NspConfiguration resource being read                                                                                 |
+| Response             | The success response for the action operation                                                                            |
+| Resource             | the NspConfiguration resource being acted upon                                                                           |
 | BaseParameters       | Optional. Allows overriding the operation parameters                                                                     |
 | KeyName              | Optional. The NSP configuration resource name parameter. By default, this is `networkSecurityPerimeterConfigurationName` |
 | Parameters           | Optional. Additional parameters after the path parameters                                                                |
@@ -1814,7 +1815,7 @@ op Azure.ResourceManager.CommonTypes.NspConfigurationOperations<NspConfiguration
 
 ```ts
 namespace Microsoft.Contoso;
-model NspConfiguration is NspConfigurationResource {}
+model NspConfiguration is NspConfigurationResource<"networkSecurityPerimeterConfigurationName"> {}
 alias EmployeeNspConfigurationOps is NspConfigurations<NspConfiguration>;
 @armResourceOperations
 interface Employees {
@@ -2312,17 +2313,17 @@ op Azure.ResourceManager.Legacy.ExtensionOperations<TargetParameters, ExtensionP
 
 ##### Template Parameters
 
-| Name                 | Description                                                             |
-| -------------------- | ----------------------------------------------------------------------- |
-| Resource             | the resource being updated                                              |
-| PatchModel           | the PATCH request model                                                 |
-| LroHeaders           | Optional. Allows overriding the lro headers returned on resource create |
-| Parameters           | Optional. Additional parameters after the path parameters               |
-| Response             | Optional. The success response(s) for the PATCH operation               |
-| OptionalRequestBody  | Optional. Indicates whether the request body is optional                |
-| ErrorType            | Optional. The error response, if non-standard.                          |
-| OperationOptions     | Optional. The route options for the operation.                          |
-| OverrideResourceName | Optional. The name of the resource type at this scope in clients.       |
+| Name                 | Description                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Resource             | the resource being updated                                                    |
+| PatchModel           | the PATCH request model                                                       |
+| LroHeaders           | Optional. Allows overriding the lro headers returned in the Accepted response |
+| Parameters           | Optional. Additional parameters after the path parameters                     |
+| Response             | Optional. The success response(s) for the PATCH operation                     |
+| OptionalRequestBody  | Optional. Indicates whether the request body is optional                      |
+| ErrorType            | Optional. The error response, if non-standard.                                |
+| OperationOptions     | Optional. The route options for the operation.                                |
+| OverrideResourceName | Optional. The name of the resource type at this scope in clients.             |
 
 #### `ExtensionOperations.CustomPatchSync` {#Azure.ResourceManager.Legacy.ExtensionOperations<TargetParameters, ExtensionParentParameters, ExtensionInstanceParameters, ResourceName>.CustomPatchSync}
 
@@ -2716,17 +2717,17 @@ op Azure.ResourceManager.Legacy.RoutedOperations<ParentParameters, ResourceTypeP
 
 ##### Template Parameters
 
-| Name                 | Description                                                             |
-| -------------------- | ----------------------------------------------------------------------- |
-| Resource             | the resource being updated                                              |
-| PatchModel           | the PATCH request model                                                 |
-| LroHeaders           | Optional. Allows overriding the lro headers returned on resource create |
-| Parameters           | Optional. Additional parameters after the path parameters               |
-| Response             | Optional. The success response(s) for the PATCH operation               |
-| OptionalRequestBody  | Optional. Indicates whether the request body is optional                |
-| OverrideErrorType    | Optional. The error response, if non-standard.                          |
-| OverrideRouteOptions | Optional. The route options for the operation.                          |
-| OverrideResourceName | Optional. The name of the resource type being acted upon.               |
+| Name                 | Description                                                                   |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Resource             | the resource being updated                                                    |
+| PatchModel           | the PATCH request model                                                       |
+| LroHeaders           | Optional. Allows overriding the lro headers returned in the Accepted response |
+| Parameters           | Optional. Additional parameters after the path parameters                     |
+| Response             | Optional. The success response(s) for the PATCH operation                     |
+| OptionalRequestBody  | Optional. Indicates whether the request body is optional                      |
+| OverrideErrorType    | Optional. The error response, if non-standard.                                |
+| OverrideRouteOptions | Optional. The route options for the operation.                                |
+| OverrideResourceName | Optional. The name of the resource type being acted upon.                     |
 
 #### `RoutedOperations.CustomPatchSync` {#Azure.ResourceManager.Legacy.RoutedOperations<ParentParameters, ResourceTypeParameter, ErrorType, ResourceRoute, RoutedResourceName>.CustomPatchSync}
 
@@ -2740,7 +2741,7 @@ op Azure.ResourceManager.Legacy.RoutedOperations<ParentParameters, ResourceTypeP
 
 | Name                 | Description                                               |
 | -------------------- | --------------------------------------------------------- |
-| Resource             | the resource being created or updated                     |
+| Resource             | the resource being updated                                |
 | PatchModel           | the PATCH request model                                   |
 | Parameters           | Optional. Additional parameters after the path parameters |
 | Response             | Optional. The success response(s) for the PATCH operation |

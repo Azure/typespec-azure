@@ -4,7 +4,7 @@ namespace Azure.ResourceManager.BaseTypes;
 
 /**
  * The set of Azure base types a resource may declare conformance to via the
- * `@azureBaseType` decorator. Modeled as an extensible (open) enum so additional
+ * `@azureBaseType` decorator. Modeled as an extensible (open) union so additional
  * base types can be introduced without a breaking change.
  */
 union BaseType {
@@ -31,7 +31,7 @@ model BaseTypeInfo {
 }
 
 /**
- * `@azureBaseType` marks an Azure Resource Manager resource properties model as implementing
+ * `@azureBaseType` marks an Azure Resource Manager resource model as implementing
  * a base type. Base types define structured constraints including required and
  * optional properties that conforming resources must implement.
  *

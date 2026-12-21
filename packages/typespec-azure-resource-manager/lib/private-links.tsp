@@ -13,12 +13,12 @@ namespace Azure.ResourceManager;
  * @example
  * ```ts
  * namespace Microsoft.Contoso;
- * model PrivateLink is PrivateLinkResource {}
- * alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+ * model MyPrivateLink is Azure.ResourceManager.PrivateLink {}
+ * alias EmployeeConnectionOps is PrivateLinks<MyPrivateLink>;
  * @armResourceOperations
  * interface Employees {
- *  @doc("get a private endpoint connection for resource employee")
- *  getPrivateEndpointConnection is EmployeeConnectionOps.Read<Employee>;
+ *  @doc("get a private link for resource employee")
+ *  getPrivateLink is EmployeeConnectionOps.Read<Employee>;
  * }
  * ```
  */
@@ -41,8 +41,8 @@ model PrivateLink<Description extends valueof string = "A private link resource.
  * @example
  * ```ts
  * namespace Microsoft.Contoso;
- * model PrivateLink is PrivateLinkResource {}
- * alias EmployeeConnectionOps is PrivateLinks<PrivateLink>;
+ * model MyPrivateLink is Azure.ResourceManager.PrivateLink {}
+ * alias EmployeeConnectionOps is PrivateLinks<MyPrivateLink>;
  * @armResourceOperations
  * interface Employees {
  *  @doc("get a private link for resource employee")
@@ -120,7 +120,7 @@ interface PrivateLinks<
   >;
 
   /**
-   * GET the a private link to a particular resource
+   * GET a private link to a particular resource
    * @template ParentResource the parent resource of the PrivateLink
    * @template Resource the PrivateLink resource being read
    * @template BaseParameters Optional. Allows overriding the operation parameters

@@ -1,9 +1,10 @@
 {
-  "lastCommit": "c13ceb43e3229f46bca078fb37817948c898f3ee",
-  "lastUpdated": "2026-10-19T09:46:10.280Z",
+  "lastCommit": "b226c2e682e94aff877628c2ac99251c9aa8a5c0",
+  "lastUpdated": "2026-12-21T09:27:08.744Z",
   "analyzedPaths": [
     "packages/typespec-azure-resource-manager/src",
     "packages/typespec-azure-resource-manager/lib",
     "packages/samples/specs/resource-manager/"
-  ]
+  ],
+  "lastPrNumber": 5769
 }

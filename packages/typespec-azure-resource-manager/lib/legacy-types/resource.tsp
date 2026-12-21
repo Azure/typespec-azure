@@ -46,8 +46,7 @@ model TrackedResourceWithOptionalLocation<
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...ETagProperty;
+ *   ...Azure.ResourceManager.Legacy.EntityTagProperty;
  * }
  * ```
  */
@@ -100,7 +99,6 @@ model ResourceWithPathParameter {}
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
  *   ...PolymorphicResourceKindProperty;
  * }
  * ```

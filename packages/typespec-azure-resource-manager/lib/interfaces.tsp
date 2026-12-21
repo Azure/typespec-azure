@@ -71,11 +71,12 @@ interface TrackedResourceOperations<
     ResourceCollectionOperations<Resource, BaseParameters> {}
 
 /**
- * A composite interface for Proxy resources that include `ResourceInstanceOperations<Resource, Properties>`
- * and `ResourceListByParent<Resource>`. It includes: `GET`, `PUT`, `PATCH`, `DELETE`, ListByParent operations.
+ * A composite interface for Proxy resources that includes `ResourceRead<Resource>`,
+ * `ResourceCreate<Resource>`, `ResourceDelete<Resource>`, and `ResourceListByParent<Resource>`.
+ * It includes: `GET`, `PUT`, `DELETE`, and ListByParent operations, but no `PATCH` operation.
  *
  * The actual route depends on the resource model but would have started with
- *   `/subscriptions/{id}/resourcegroups/{rg}/providers/Microsoft.XXX/...`
+ *   `/subscriptions/{id}/resourceGroups/{rg}/providers/Microsoft.XXX/...`
  *
  * This is the most common API pattern for Proxy Resources to use.
  * @template Resource the ArmResource that provides these operations
@@ -143,7 +144,7 @@ interface ResourceCollectionOperations<
 > extends ResourceListByParent<Resource, BaseParameters>, ResourceListBySubscription<Resource> {}
 
 /**
- * An interface for resources with can be listed by subscription.
+ * An interface for resources which can be listed by subscription.
  * @template Resource The ArmResource that provides these operations
  */
 interface ResourceListBySubscription<Resource extends Foundations.SimpleResource> {

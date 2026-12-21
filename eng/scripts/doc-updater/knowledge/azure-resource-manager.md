@@ -38,7 +38,7 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 Rule documentation is authored beside each rule in `packages/typespec-azure-resource-manager/src/rules/*.md` and associated with the rule through its `docs` field. `pnpm regen-docs` passes `--rules-dir ../rules` and generates the website rule pages under `website/src/content/docs/docs/libraries/azure-resource-manager/rules/`. That website directory is ignored by Git and must not be edited manually.
 
-The `use-relationship-required-properties`, `use-api-version`, `use-operation-decorator`, and `use-interface` rules currently have adjacent Markdown source but no `docs` field in their TypeScript rule definitions. `regen-docs` therefore warns that their documentation is missing and emits description-only rule pages. Fixing those associations requires an edit under `src/`.
+The `use-relationship-required-properties`, `use-api-version`, and `use-interface` rules have adjacent Markdown source but no `docs` field in their TypeScript rule definitions. `regen-docs` therefore warns that their documentation is missing and emits description-only rule pages. `use-operation-decorator` has a `docs` association and generates its full rule page.
 
 ## Reference Documentation Generation
 
@@ -79,7 +79,7 @@ Old paths like `dynatrace/`, `tenantResource/`, `arm-scenarios/singleton/`, `ope
 - Node.js >= 22 is required for `pnpm install` and `pnpm build`.
 - Build the ARM package with: `pnpm -r --filter "@azure-tools/typespec-azure-resource-manager..." build`
 - Format with: `pnpm format`
-- If the default Node.js is too old, download Node 22 manually and prepend to PATH.
+- Prefer repository-pinned tools through `mise exec --` when available. In automated documentation runs, use the pre-provisioned toolchain and disposable caches declared in workflow configuration.
 
 ## Operation Templates (Not Deprecated)
 
@@ -118,7 +118,7 @@ All standard envelope properties (`EntityTagProperty`, `ExtendedLocationProperty
 
 The library provides an experimental **Agent** base type in `lib/base-types/agent.tsp` (namespaces `Azure.ResourceManager.BaseTypes` and `Azure.ResourceManager.BaseTypes.Agents`). Key facts:
 
-- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks a properties model as conforming to a base type. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
+- `@azureBaseType(#{ baseType, version })` (from `base-types.tsp`, `Azure.ResourceManager.BaseTypes`) marks a resource model as conforming to a base type. `BaseTypeInfo` has `baseType` and `version` fields. Applying it in a non-`Azure.ResourceManager` namespace emits the `basetypes-experimental` warning, so user specs must `#suppress "@azure-tools/typespec-azure-resource-manager/basetypes-experimental" "..."`.
 - `Agent<Properties>` is a `TrackedResource` template that applies `@azureBaseType` automatically. Child templates: `AgentConversation<Properties, AgentResource>` and `AgentResponse<Properties, AgentResource>` (both `ProxyResource`, `@parentResource(AgentResource)`).
 - Two deployment variants differ only by property visibility: **Appliance** (service-owned, read-only) and **Platform** (client-owned, writable; `baseTypes` always read-only). Models: `AgentDefinitionAppliance<HasInstructions>`/`AgentDefinitionPlatform<HasModelDeploymentRef, HasInstructions>` (boolean value params gate the optional properties), `AgentPropertiesAppliance`/`AgentPropertiesPlatform<AgentDefinitionType>`, `AgentToolTypeAppliance`/`AgentToolTypePlatform`. `modelDeploymentRef` exists only in the Platform variant; the Appliance variant has no such property and `AgentPropertiesAppliance.definition` is `@visibility(Lifecycle.Read)`.
 - Child property bases: `ConversationProperties`, `ResponseProperties`; both require `input: InputItem` on create. `InputItem` replaced the former `ConversationItem` name, and its `id`, `role`, and `status` properties are read-only. Mix-ins include `PreviousResponseProperty`, `ResponseOutputProperty`, `ResponseInstructionsProperty`, and `InputTypeProperty`.
@@ -177,7 +177,7 @@ Primitive, union, array, and record request bodies are rejected; bodyless and mu
 
 When these rules are added or promoted, update both the generated linter reference and the manually maintained rule evaluation and RPC coverage guides.
 
-The `lro-response-mismatch` implementation has a detailed adjacent Markdown file but no `docs` association in its TypeScript rule definition. Consequently, `pnpm regen-docs` generates only its short description. Fixing the association requires an edit under `packages/typespec-azure-resource-manager/src/rules/`.
+The `lro-response-mismatch` implementation has a detailed adjacent Markdown file but no `docs` association in its TypeScript rule definition. Consequently, `pnpm regen-docs` generates only its short description.
 
 ## Long-Running Operation Results
 
@@ -192,3 +192,32 @@ The internal `getFeatureFileSet` accessor returns the enum configured by `@featu
 ## Documentation Feedback
 
 Use rendered documentation URLs for canonical sample links and link to canonical samples through the published samples site (`https://azure.github.io/typespec-azure/docs/samples/...`) rather than the repository source tree. In examples, omit every template argument that is equal to its declared default, including inferred `ResourceNameParameter` key, segment, and name-pattern values.
+
+Human corrections favor concise behavioral summaries over implementation-level inventories in the coverage guides and knowledge base. Keep the distinctions that affect authoring, such as ruleset defaults and checked scopes, without restating every traversal or diagnostic-count detail. Feedback batches may contain merged source changes and unrelated packages; separate those from direct corrections to ARM documentation.
+
+## Non-standard Resource Registration
+
+- `@Legacy.nonStandardResource` registers an existing resource model without adding properties or changing its name visibility. `@Legacy.customAzureResource` only marks a model as custom and does not register it.
+- `Legacy.NonStandardResource`, `Legacy.NonStandardProxyResource`, `Legacy.NonStandardTrackedResource`, and `Legacy.NonStandardExtensionResource` are non-deprecated compatibility templates for existing stable contracts. Their `IsAzureResource` and `IncludeInapplicableMetadataInPayload` parameters both default to `false`. The specialized templates inherit their respective foundation properties; choose the base that preserves the published shape.
+- `@Legacy.nonStandardResourceOperation(Resource, #{ operationType, resourceName?, appendActionSegment? })` replaces an earlier resource association when applied as the outermost decorator. It only registers operations declared in concrete, non-templated interfaces; top-level `op` examples do not demonstrate working registration.
+- `appendActionSegment` defaults to `false`. Omit it unless enabling action-segment insertion. Model registration and operation association are separate requirements; neither alone invents an identity path.
+- `@providerOperation` classifies provider APIs. Standard provider action, operations-list, name-availability, and operation-status templates supply it automatically.
+
+## Lifecycle and Path Rule Coverage
+
+- ARM `all` excludes `use-scope-for-extension-routing`, `use-standard-resource-path`, `tracked-resource-required-operations`, `resource-missing-list`, `model-as-resource`, and `use-provider-operation-verb`. The Azure `resource-manager` ruleset has additional disabled rules; verify its source independently rather than inferring defaults from ARM registration.
+- `tracked-resource-required-operations` checks PUT and PATCH on resolved models with `location` and a read operation. It is not a complete lifecycle check. `resource-missing-list` checks GET lists at resolved containing or immediate-parent paths, including singleton and extension resources; it does not independently require both resource-group and subscription lists.
+- `use-standard-resource-path` checks resource type/name structure, tracked lifecycle scope, and provider namespaces. `use-scope-for-extension-routing` is an opt-in RPaaS policy, not a restriction on ordinary ARM specific-parent extension routes.
+- `provider-or-resource-operation` requires each ARM operation to reference a registered resource or carry `@providerOperation`; it is included in ARM `all` but disabled in the Azure ruleset.
+- `arm-resource-operation-response` also checks PUT request models and resource-shaped PUT success bodies. `no-unsafe-patch-body-properties` checks partial-update body shape and properties, not just tags.
+- `private-endpoint-apis-missing` checks registered point/collection path presence, not the complete HTTP method set. `private-link-resource-schema` separately checks response properties.
+- `use-standard-response-codes` includes service GET requirements and ARM PATCH-specific status/body requirements. `require-error-decorator`, `missing-error-response`, and `use-standard-error` check distinct error-contract concerns.
+- `version-progression` already checks unique dates and strictly increasing declaration order; do not describe version progression or nested-resource lists as entirely unimplemented linting gaps.
+
+## Declaration Documentation Checks
+
+- `ProxyResourceOperations` provides read, create, delete, and list-by-parent operations, not PATCH.
+- Private-link examples must instantiate the registered `Azure.ResourceManager.PrivateLink` wrapper, not just the common schema. Public NSP examples use `Azure.ResourceManager.NspConfiguration`; the common `NspConfigurationResource` requires an explicit key name.
+- LRO response examples must configure action final results from the action response and DELETE final results as `void`.
+- `pnpm regen-docs` also rewrites the package `README.md`. Documentation automation must retain only generated changes within its allowed paths and discard its own out-of-scope generated README changes.
+- `pnpm change add` can report "No package changed" for uncommitted documentation edits. Changes to package `.tsp` files still require a change description in the standard `.chronus/changes/` format; Markdown-only updates do not.

@@ -63,9 +63,28 @@ path. Several operations on that same occurrence do not create several resources
 
 ### Registration and provider operations
 
-An operation's resource decorator must reference a registered resource model. Standard resource templates register their concrete models; `@Legacy.customAzureResource` only marks a model as custom and does not register it. The optional [`provider-or-resource-operation`](../../libraries/azure-resource-manager/rules/provider-or-resource-operation.md) rule checks this distinction and detects undecorated operations with ARM resource-shaped paths, including registered singletons.
+An operation's resource decorator must reference a registered resource model. Standard resource templates register their concrete models; `@Legacy.customAzureResource` only marks a model as custom and does not register it. The [`provider-or-resource-operation`](../../libraries/azure-resource-manager/rules/provider-or-resource-operation.md) rule checks that each ARM operation is associated with a registered resource or marked as a provider operation. It is enabled in the ARM library's `all` ruleset and disabled in the Azure `resource-manager` ruleset.
 
 Mark custom provider-level APIs with `@providerOperation` rather than a resource-operation decorator. The standard provider action, name availability, operation-status, and provider operations-list templates supply this marker automatically. Do not combine provider registration with a resource-model operation decorator.
+
+### Preserve a non-standard resource schema
+
+For an existing stable API whose resource shape cannot change without breaking compatibility, use `@Azure.ResourceManager.Legacy.nonStandardResource` on the existing model. Unlike `@Legacy.customAzureResource`, this decorator registers the model as an ARM resource. It does not add properties or change property visibility. Its optional `isAzureResource` option defaults to `false`; set it to `true` only when the existing OpenAPI contract requires `x-ms-azure-resource`.
+
+The following non-deprecated templates also register non-standard resource models. Instantiate them with `is` in the provider namespace and retain the existing model body:
+
+| Template                              | Base properties                 |
+| ------------------------------------- | ------------------------------- |
+| `Legacy.NonStandardResource`          | None                            |
+| `Legacy.NonStandardProxyResource`     | `Foundations.ProxyResource`     |
+| `Legacy.NonStandardTrackedResource`   | `Foundations.TrackedResource`   |
+| `Legacy.NonStandardExtensionResource` | `Foundations.ExtensionResource` |
+
+Each template accepts `IsAzureResource` and `IncludeInapplicableMetadataInPayload`, both defaulting to `false`. The second parameter controls whether otherwise inapplicable metadata, such as a `@path` name, is included in the payload. Choose a base and parameter values that preserve the published schema; omit arguments equal to their defaults.
+
+When a model has a `name` property with `@key` and `@segment`, those decorators supply its name parameter and collection segment. Otherwise, resource identity comes from its registered read or create-or-update operation path. Registration alone does not invent an instance route or supply missing parameters required by operation templates.
+
+Use the standard `TrackedResource`, `ProxyResource`, or `ExtensionResource` templates for new resources. The non-standard APIs are compatibility tools for existing contracts, not alternatives for new API designs.
 
 ### Override an occurrence's logical name
 
@@ -293,17 +312,18 @@ object:
 The decorator changes ARM metadata only. It does not change the HTTP verb, route, serialized
 payload, or ARM resource type.
 
-### Register unregistered resources
+### Register unclassified resource operations
 
-Add `@nonStandardResourceOperation` when a resource has an instance route but no operation decorator that
-registers it in ARM metadata. Register its read or create-or-update operation so the resource has
-an identity path:
+After registering the resource model, add `@nonStandardResourceOperation` when an existing operation has an instance route but no operation decorator that associates it with the resource. Declare the operation in a concrete, non-templated interface. Register its read or create-or-update operation so the resource has an identity path:
 
 ```typespec
-@Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
-@autoRoute
-@get
-op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+@armResourceOperations
+interface Employees {
+  @Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
+  @autoRoute
+  @get
+  getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+}
 ```
 
 ### Associate operations with the correct resource
@@ -317,11 +337,14 @@ model Department is ProxyResource<{}> {
   ...ResourceNameParameter<Department>;
 }
 
-@Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
-@armResourceRead(Department)
-@autoRoute
-@get
-op getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+@armResourceOperations
+interface Employees {
+  @Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "read" })
+  @armResourceRead(Department)
+  @autoRoute
+  @get
+  getEmployee(...ResourceInstanceParameters<Employee>): ArmResponse<Employee> | ErrorResponse;
+}
 ```
 
 Set `resourceName` in the same options object when the corrected resource occurrence also needs a
@@ -344,20 +367,22 @@ example, a GET route below an existing resource can be an action rather than the
 lifecycle read:
 
 ```typespec
-@Azure.ResourceManager.Legacy.nonStandardResourceOperation(
-  Employee,
-  #{ operationType: "action", appendActionSegment: false }
-)
-@armResourceRead(Employee)
-@autoRoute
-@get
-op getCommand(
-  ...ResourceInstanceParameters<Employee>,
+@armResourceOperations
+interface Employees {
+  get is ArmResourceRead<Employee>;
 
-  @path
-  @segment("commands")
-  commandId: string,
-): ArmResponse<{}> | ErrorResponse;
+  @Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "action" })
+  @armResourceRead(Employee)
+  @autoRoute
+  @get
+  getCommand(
+    ...ResourceInstanceParameters<Employee>,
+
+    @path
+    @segment("commands")
+    commandId: string,
+  ): ArmResponse<{}> | ErrorResponse;
+}
 ```
 
 `appendActionSegment` defaults to `false`, preserving an existing route. Set it to `true` only when
