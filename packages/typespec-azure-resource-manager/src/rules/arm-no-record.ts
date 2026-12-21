@@ -5,10 +5,13 @@ import {
   type Type,
   createRule,
   fileRef,
+  getLocationContext,
+  getProperty,
   isArrayModelType,
   isRecordModelType,
   isTemplateDeclarationOrInstance,
 } from "@typespec/compiler";
+import { getArmResource } from "../resource.js";
 
 export const armNoRecordRule = createRule({
   name: "arm-no-record",
@@ -26,10 +29,19 @@ export const armNoRecordRule = createRule({
       "Models should not spread type Record. ARM requires Resource provider teams to define types explicitly.",
   },
   create(context): SemanticNodeListener {
+    const checkedModels = new Set<Model>();
+
     function checkModel(model: Model) {
-      const source = model.baseModel ?? model.sourceModel;
+      if (checkedModels.has(model)) return;
+      checkedModels.add(model);
+      // The semantic walker does not visit model-is or spread sources.
+      for (const source of model.sourceModels) {
+        checkModel(source.model);
+      }
+
+      const source = model.sourceModel ?? model.baseModel;
       if (source && containsRecord(source)) {
-        checkNoRecord(source, model, model.baseModel ? "extends" : "is");
+        checkNoRecord(source, model, model.sourceModel ? "is" : "extends");
       } else if (
         model.name &&
         model.sourceModels.some(
@@ -37,6 +49,22 @@ export const armNoRecordRule = createRule({
         )
       ) {
         context.reportDiagnostic({ target: model, messageId: "spread" });
+      }
+
+      if (
+        getLocationContext(context.program, model).type === "project" &&
+        (!source || getLocationContext(context.program, source).type !== "project")
+      ) {
+        const properties = getProperty(model, "properties");
+        // A project-supplied resource body can retain the library field's location.
+        if (
+          properties &&
+          containsRecord(properties.type) &&
+          getLocationContext(context.program, properties).type === "library" &&
+          getArmResource(context.program, model)
+        ) {
+          checkNoRecord(properties.type, model);
+        }
       }
     }
 

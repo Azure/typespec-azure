@@ -1,6 +1,6 @@
 ARM requires Resource provider teams to define types explicitly. This is to ensure good customer experience in terms of the discoverability of concrete type definitions.
 
-The restriction includes dictionary spreads and dictionaries inside nullable types, unions, and arrays. A model named `Record` with only explicitly declared properties is not a dictionary. Standard ARM tags and managed-identity models remain supported.
+The restriction includes dictionary spreads and dictionaries inside nullable types, unions, and arrays. It also applies when a resource template receives a dictionary as its properties type. A model named `Record` with only explicitly declared properties is not a dictionary. Standard ARM tags and managed-identity models remain supported.
 
 ## Impact
 
@@ -18,12 +18,8 @@ This rule corresponds to the LintDiff rule [AvoidAdditionalProperties](https://g
 @armProviderNamespace
 namespace Microsoft.Contoso;
 
-model Widget is TrackedResource<WidgetProperties> {
+model Widget is TrackedResource<Record<unknown>> {
   ...ResourceNameParameter<Widget>;
-}
-
-model WidgetProperties {
-  addresses: Record<string>[] | null;
 }
 
 @armResourceOperations

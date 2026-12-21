@@ -408,3 +408,150 @@ it("reports an exposed operation inherited from a template interface", async () 
       pos: result.pos.target.pos,
     }));
 });
+
+it.each(["is Custom.Record<string>;", "{ ...Custom.Record<string>; }"])(
+  "reports a generic dictionary reached only through a model source: %s",
+  async (source) => {
+    await tester
+      .expect(
+        `
+        namespace Custom {
+          /*target*/model Record<T> is TypeSpec.Record<T>;
+        }
+        model Copy ${source}
+      `,
+      )
+      .toEmitDiagnostics((result) => ({
+        code: recordDiagnostic.code,
+        message:
+          "Models should not equate to type Record. ARM requires Resource provider teams to define types explicitly.",
+        pos: result.pos.target.pos,
+      }));
+  },
+);
+
+it("does not repeat generic dictionary source findings at their uses", async () => {
+  await tester
+    .expect(
+      `
+      namespace Custom {
+        /*target*/model Dictionary<T> is TypeSpec.Record<T>;
+      }
+      model Copy is Custom.Dictionary<string>;
+      model Properties { values: Custom.Dictionary<string>[] | null; }
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: recordDiagnostic.code,
+      message:
+        "Models should not equate to type Record. ARM requires Resource provider teams to define types explicitly.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("does not repeat copied dictionary inheritance at model-is consumers", async () => {
+  await tester
+    .expect(
+      `
+      namespace Custom {
+        /*target*/model Record<T> extends TypeSpec.Record<T> {}
+      }
+      model Copy is Custom.Record<string>;
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: recordDiagnostic.code,
+      message:
+        "Models should not extend type Record. ARM requires Resource provider teams to define types explicitly.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it.each(["ProxyResource", "TrackedResource"])(
+  "reports a resource properties dictionary supplied to %s",
+  async (template) => {
+    await tester
+      .expect(
+        `
+        ${nsDef}
+        /*target*/model Target is ${template}<Record<unknown>> {
+          ...ResourceNameParameter<Target>;
+        }
+      `,
+      )
+      .toEmitDiagnostics((result) => ({
+        ...recordDiagnostic,
+        pos: result.pos.target.pos,
+      }));
+  },
+);
+
+it("allows defined resource properties with standard tags and identity", async () => {
+  await tester
+    .expect(
+      `
+      ${nsDef}
+      model TargetProperties { value: string; }
+      model Target is TrackedResource<TargetProperties> {
+        ...ResourceNameParameter<Target>;
+        identity?: CommonTypes.ManagedServiceIdentity;
+      }
+    `,
+    )
+    .toBeValid();
+});
+
+it("retains the named owner of a resource properties dictionary", async () => {
+  await tester
+    .expect(
+      `
+      ${nsDef}
+      /*target*/model TargetProperties is Record<unknown>;
+      model Target is ProxyResource<TargetProperties> {
+        ...ResourceNameParameter<Target>;
+      }
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: recordDiagnostic.code,
+      message:
+        "Models should not equate to type Record. ARM requires Resource provider teams to define types explicitly.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("reports independent resources sharing a resource properties dictionary type", async () => {
+  await tester
+    .expect(
+      `
+      ${nsDef}
+      /*first*/model First is ProxyResource<Record<unknown>> {
+        ...ResourceNameParameter<First>;
+      }
+      /*second*/model Second is ProxyResource<Record<unknown>> {
+        ...ResourceNameParameter<Second>;
+      }
+    `,
+    )
+    .toEmitDiagnostics((result) => [
+      { ...recordDiagnostic, pos: result.pos.first.pos },
+      { ...recordDiagnostic, pos: result.pos.second.pos },
+    ]);
+});
+
+it("does not repeat a resource properties dictionary through a model-is copy", async () => {
+  await tester
+    .expect(
+      `
+      ${nsDef}
+      /*target*/model Target is ProxyResource<Record<unknown>> {
+        ...ResourceNameParameter<Target>;
+      }
+      model Copy is Target;
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      ...recordDiagnostic,
+      pos: result.pos.target.pos,
+    }));
+});
