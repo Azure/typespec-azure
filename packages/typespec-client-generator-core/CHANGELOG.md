@@ -1,5 +1,19 @@
 # Change Log - @azure-tools/typespec-client-generator-core
 
+## 0.75.2
+
+### Bug Fixes
+
+- [#6402](https://github.com/Azure/typespec-azure/pull/6402) Load escaped literal braces in unified SDK examples, including `{{api-version}}` in unversioned services.
+
+
+## 0.75.1
+
+### Features
+
+- [#6190](https://github.com/Azure/typespec-azure/pull/6190) Expose a shared service-level extensible `SdkEnumType` on `SdkClientInitializationType.serviceConfigurations.audience` when every `@azureServiceConfigurations` entry uses a single `/.default` OAuth2 scope, and add the scoped `@clientServiceAudience` decorator to customize the generated audience enum name and member names in `client.tsp`.
+
+
 ## 0.75.0
 
 ### Breaking Changes
