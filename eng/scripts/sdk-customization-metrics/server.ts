@@ -128,28 +128,38 @@ function upstreamServer(options: ServerOptions) {
     const pathname = url.pathname;
     if (pathname === "/config.json" || pathname.endsWith("/config.json"))
       return send(response, 200, options.siteConfig ?? {}, "application/json; charset=utf-8");
-    const target = new URL(pathname.replace(/^\/+/, ""), base);
-    if (!target.href.startsWith(base.href)) return send(response, 404, "Not found", "text/plain");
-    const last = target.pathname.slice(target.pathname.lastIndexOf("/") + 1);
-    if (last && !last.includes(".")) {
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(pathname);
+    } catch {
+      return send(response, 400, { error: "Bad path" });
+    }
+    const rawSegments = decoded.split("/").filter(Boolean);
+    if (
+      rawSegments.some(
+        (segment) => segment === "." || segment === ".." || !/^[A-Za-z0-9._-]+$/.test(segment),
+      )
+    )
+      return send(response, 404, "Not found", "text/plain");
+    const safeSegments = rawSegments.map((segment) => encodeURIComponent(segment));
+    const last = safeSegments.at(-1) ?? "";
+    if (last && !last.includes(".") && !pathname.endsWith("/")) {
       // Folder without its slash: redirect, so the page's relative links resolve.
-      const dirPath = target.pathname
-        .slice(base.pathname.length)
-        .split("/")
-        .filter(Boolean)
-        .map((segment) => encodeURIComponent(segment))
-        .join("/");
       const query = url.searchParams.toString();
       response.writeHead(301, {
         ...SECURITY_HEADERS,
-        location: `/${dirPath ? `${dirPath}/` : ""}${query ? `?${query}` : ""}`,
+        location: `/${safeSegments.join("/")}/${query ? `?${query}` : ""}`,
       });
       response.end();
       return;
     }
-    const hit = cache.get(target.href);
+    const suffix = safeSegments.length
+      ? `${safeSegments.join("/")}${pathname.endsWith("/") ? "/" : ""}`
+      : "";
+    const targetUrl = `${base.origin}${base.pathname}${suffix}`;
+    const hit = cache.get(targetUrl);
     if (hit && hit.expires > Date.now()) return send(response, 200, hit.body, hit.type);
-    const upstream = await fetch(target, { redirect: "follow" });
+    const upstream = await fetch(targetUrl, { redirect: "follow" });
     if (!upstream.ok) {
       if (hit) return send(response, 200, hit.body, hit.type); // keep serving the last copy
       return send(
@@ -161,14 +171,14 @@ function upstreamServer(options: ServerOptions) {
     }
     const body = Buffer.from(await upstream.arrayBuffer());
     const type =
-      TYPES[extname(target.pathname || "index.html") || ".html"] ??
+      TYPES[extname(suffix || "index.html") || ".html"] ??
       upstream.headers.get("content-type") ??
       "application/octet-stream";
     if (hit) cachedBytes -= hit.body.length;
     if (cachedBytes + body.length <= CACHE_LIMIT) {
-      cache.set(target.href, { expires: Date.now() + ttl, type, body });
+      cache.set(targetUrl, { expires: Date.now() + ttl, type, body });
       cachedBytes += body.length;
-    } else cache.delete(target.href);
+    } else cache.delete(targetUrl);
     send(response, 200, body, type);
   };
 }
