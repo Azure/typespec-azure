@@ -1,6 +1,4 @@
-ARM requires Resource provider teams to define types explicitly. This is to ensure good customer experience in terms of the discoverability of concrete type definitions.
-
-The restriction includes dictionary spreads and dictionaries inside nullable types, unions, and arrays. It also applies when a resource template receives a dictionary as its properties type. A model named `Record` with only explicitly declared properties is not a dictionary. Standard ARM tags and managed-identity models remain supported.
+ARM resource providers must use explicitly defined property types instead of dictionaries (`Record`). Concrete types make API shapes and generated SDKs easier for customers to discover and use.
 
 ## Impact
 

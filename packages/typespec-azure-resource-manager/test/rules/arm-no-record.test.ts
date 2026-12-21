@@ -368,6 +368,40 @@ it("does not repeat a dictionary spread diagnostic through named models", async 
     }));
 });
 
+it("reports a dictionary inherited through a spread-only generic chain", async () => {
+  await tester
+    .expect(
+      `
+      /*target*/model Base<T> extends Record<T> {}
+      model Derived<T> extends Base<T> {}
+      model Address { ...Derived<string>; }
+      model Counts { ...Derived<int32>; }
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: recordDiagnostic.code,
+      message:
+        "Models should not extend type Record. ARM requires Resource provider teams to define types explicitly.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("does not repeat a named dictionary diagnostic through an anonymous spread copy", async () => {
+  await tester
+    .expect(
+      `
+      /*target*/model Dictionary { ...Record<string>; }
+      model Properties { values: { ...Dictionary; }; }
+    `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: recordDiagnostic.code,
+      message:
+        "Models should not spread type Record. ARM requires Resource provider teams to define types explicitly.",
+      pos: result.pos.target.pos,
+    }));
+});
+
 it("preserves library-managed identity properties", async () => {
   await tester
     .expect(

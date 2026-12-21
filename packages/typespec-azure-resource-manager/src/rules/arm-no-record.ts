@@ -30,25 +30,29 @@ export const armNoRecordRule = createRule({
   },
   create(context): SemanticNodeListener {
     const checkedModels = new Set<Model>();
+    const reportedModels = new Set<object>();
 
     function checkModel(model: Model) {
       if (checkedModels.has(model)) return;
       checkedModels.add(model);
       // The semantic walker does not visit model-is or spread sources.
+      if (model.baseModel) {
+        checkModel(model.baseModel);
+      }
       for (const source of model.sourceModels) {
         checkModel(source.model);
       }
 
       const source = model.sourceModel ?? model.baseModel;
       if (source && containsRecord(source)) {
-        checkNoRecord(source, model, model.sourceModel ? "is" : "extends");
+        reportModelDiagnostic(model, model.sourceModel ? "is" : "extends");
       } else if (
         model.name &&
         model.sourceModels.some(
           (source) => source.usage === "spread" && containsRecord(source.model),
         )
       ) {
-        context.reportDiagnostic({ target: model, messageId: "spread" });
+        reportModelDiagnostic(model, "spread");
       }
 
       if (
@@ -63,23 +67,43 @@ export const armNoRecordRule = createRule({
           getLocationContext(context.program, properties).type === "library" &&
           getArmResource(context.program, model)
         ) {
-          checkNoRecord(properties.type, model);
+          reportModelDiagnostic(model);
         }
       }
     }
 
-    function containsRecord(type: Type): boolean {
+    function reportModelDiagnostic(
+      model: Model,
+      messageId: "default" | "extends" | "is" | "spread" = "default",
+    ) {
+      const key = model.node ?? model;
+      if (reportedModels.has(key)) return;
+      reportedModels.add(key);
+      context.reportDiagnostic({ code: "arm-no-record", target: model, messageId });
+    }
+
+    function containsRecord(type: Type, seen = new Set<Type>()): boolean {
+      if (seen.has(type)) return false;
+      seen.add(type);
+
       if (type.kind === "Union") {
         return (
-          !type.name && [...type.variants.values()].some((variant) => containsRecord(variant.type))
+          !type.name &&
+          [...type.variants.values()].some((variant) => containsRecord(variant.type, seen))
         );
       }
       if (type.kind !== "Model") return false;
 
       // Named models own their diagnostics; following their uses would report them again.
       if (type.name && !context.program.checker.isStdType(type)) return false;
-      if (isRecordModelType(type)) return true;
-      return isArrayModelType(type) && containsRecord(type.indexer.value);
+      if (isRecordModelType(type)) {
+        return (
+          type.name !== "" ||
+          type.sourceModels.length === 0 ||
+          type.sourceModels.some((source) => containsRecord(source.model, seen))
+        );
+      }
+      return isArrayModelType(type) && containsRecord(type.indexer.value, seen);
     }
 
     function checkNoRecord(type: Type, target: DiagnosticTarget, kind?: "extends" | "is") {
