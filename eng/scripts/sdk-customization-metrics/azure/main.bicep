@@ -1,15 +1,17 @@
 // Hosting for the SDK customization metrics dashboard with human review.
 //
-//   App Service (Linux, Node)  serves the published dashboard and /api/reviews
+//   Container App (consumption)  serves the dashboard and /api/reviews
+//     - the site files and the server bundle both come from the GitHub Pages copy, so new
+//       data and code reach the site without deploying anything to Azure (GitHub Actions
+//       cannot sign in to Microsoft tenants from a personal fork)
 //     - built-in sign-in (Microsoft Entra ID) identifies reviewers
-//     - system-assigned managed identity reads and writes Cosmos DB
-//   Cosmos DB for NoSQL (serverless)  stores submitted reviews; key access disabled
+//     - a user-assigned managed identity reads and writes Cosmos DB
+//   Cosmos DB for NoSQL (serverless)  stores submitted reviews; key access is disabled
 //
-// Deploy into an existing resource group:
-//   az deployment group create -g <group> -f main.bicep -p reviewers='a@x.com,b@x.com' \
-//     authClientId=<app registration client id> authTenantId=<tenant of the reviewers>
-// The deploying identity needs Contributor on the group (no role-assignment rights are
-// needed: Cosmos DB data access is granted with a Cosmos DB SQL role assignment).
+// Container Apps rather than App Service: internal Microsoft subscriptions start with an App
+// Service quota of zero for every plan size, and Container Apps does not use that quota.
+// Deployed by azure/setup.sh. No role assignments are made here (Cosmos DB data access uses a
+// Cosmos DB SQL role assignment).
 
 @description('Azure region for all resources.')
 param location string = resourceGroup().location
@@ -28,11 +30,11 @@ param authClientId string = ''
 @description('Tenant that reviewers sign in with.')
 param authTenantId string = tenant().tenantId
 
-@description('App Service Linux runtime.')
-param linuxFxVersion string = 'NODE|22-lts'
+@description('GitHub Pages root of the published site; the app serves its files and runs its server bundle.')
+param siteUpstream string = 'https://iscai-msft.github.io/typespec-azure/'
 
-@description('App Service plan size. B1 is the smallest that supports Always On.')
-param planSku string = 'B1'
+@description('Public Node.js image the server bundle runs on.')
+param image string = 'docker.io/library/node:22-alpine'
 
 var suffix = uniqueString(resourceGroup().id, namePrefix)
 var databaseName = 'sdkmetrics'
@@ -73,90 +75,157 @@ resource reviewsContainer 'Microsoft.DocumentDB/databaseAccounts/sqlDatabases/co
   }
 }
 
-resource plan 'Microsoft.Web/serverfarms@2024-04-01' = {
-  name: '${namePrefix}-plan-${suffix}'
+resource appIdentity 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: 'id-${namePrefix}-app'
   location: location
-  kind: 'linux'
-  sku: { name: planSku }
-  properties: { reserved: true }
 }
 
-resource site 'Microsoft.Web/sites@2024-04-01' = {
+// Microsoft subscriptions deny Container Apps environments outside a virtual network
+// (policy "acatsgfornonvnetenv"), so the environment gets its own network. Ingress stays // cspell:disable-line
+// public: the network security group admits HTTPS (and HTTP, which redirects) from the internet.
+resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
+  name: 'nsg-${namePrefix}-apps'
+  location: location
+  properties: {
+    securityRules: [
+      {
+        name: 'allow-web-inbound'
+        properties: {
+          priority: 100
+          direction: 'Inbound'
+          access: 'Allow'
+          protocol: 'Tcp'
+          sourceAddressPrefix: 'Internet'
+          sourcePortRange: '*'
+          destinationAddressPrefix: 'VirtualNetwork'
+          destinationPortRanges: ['80', '443']
+        }
+      }
+    ]
+  }
+}
+
+resource network 'Microsoft.Network/virtualNetworks@2024-05-01' = {
+  name: 'vnet-${namePrefix}'
+  location: location
+  properties: {
+    addressSpace: { addressPrefixes: ['10.40.0.0/16'] }
+    subnets: [
+      {
+        name: 'container-apps'
+        properties: {
+          addressPrefix: '10.40.0.0/23'
+          // Required by Microsoft policy; the environment's own load balancer handles outbound.
+          defaultOutboundAccess: false
+          networkSecurityGroup: { id: nsg.id }
+          delegations: [
+            { name: 'container-apps', properties: { serviceName: 'Microsoft.App/environments' } }
+          ]
+        }
+      }
+    ]
+  }
+}
+
+resource environment 'Microsoft.App/managedEnvironments@2024-03-01' = {
+  name: '${namePrefix}-env-${suffix}'
+  location: location
+  properties: {
+    vnetConfiguration: {
+      infrastructureSubnetId: network.properties.subnets[0].id
+      internal: false
+    }
+    workloadProfiles: [{ name: 'Consumption', workloadProfileType: 'Consumption' }]
+  }
+}
+
+resource app 'Microsoft.App/containerApps@2024-03-01' = {
   name: '${namePrefix}-${suffix}'
   location: location
-  kind: 'app,linux'
-  identity: { type: 'SystemAssigned' }
+  identity: { type: 'UserAssigned', userAssignedIdentities: { '${appIdentity.id}': {} } }
   properties: {
-    serverFarmId: plan.id
-    httpsOnly: true
-    siteConfig: {
-      linuxFxVersion: linuxFxVersion
-      appCommandLine: 'node server.mjs'
-      alwaysOn: true
-      ftpsState: 'Disabled'
-      minTlsVersion: '1.2'
-      http20Enabled: true
-      healthCheckPath: '/healthz'
-      appSettings: [
-        { name: 'COSMOS_ENDPOINT', value: cosmos.properties.documentEndpoint }
-        { name: 'COSMOS_DATABASE', value: databaseName }
-        { name: 'COSMOS_CONTAINER', value: containerName }
-        { name: 'SDK_METRICS_REVIEWERS', value: reviewers }
-        // The deployment is a prebuilt bundle; nothing to install on the server.
-        { name: 'SCM_DO_BUILD_DURING_DEPLOYMENT', value: 'false' }
+    managedEnvironmentId: environment.id
+    workloadProfileName: 'Consumption'
+    configuration: {
+      ingress: {
+        external: true
+        targetPort: 8080
+        transport: 'auto'
+        allowInsecure: false
+      }
+    }
+    template: {
+      containers: [
+        {
+          name: 'site'
+          image: image
+          // Fetch the server bundle the Pages workflow publishes, then run it. Each new replica
+          // (after every scale-from-zero) picks up the latest bundle.
+          command: ['node']
+          args: [
+            '--input-type=module'
+            '-e'
+            'const r = await fetch(process.env.SERVER_URL); if (!r.ok) throw new Error("server bundle: HTTP " + r.status); const { writeFile } = await import("node:fs/promises"); await writeFile("/tmp/server.mjs", Buffer.from(await r.arrayBuffer())); await import("/tmp/server.mjs");'
+          ]
+          resources: { cpu: json('0.25'), memory: '0.5Gi' }
+          env: [
+            { name: 'PORT', value: '8080' }
+            { name: 'NODE_ENV', value: 'production' }
+            { name: 'SITE_UPSTREAM', value: siteUpstream }
+            { name: 'SERVER_URL', value: '${siteUpstream}review-server/server.mjs' }
+            { name: 'COSMOS_ENDPOINT', value: cosmos.properties.documentEndpoint }
+            { name: 'COSMOS_DATABASE', value: databaseName }
+            { name: 'COSMOS_CONTAINER', value: containerName }
+            { name: 'SDK_METRICS_REVIEWERS', value: reviewers }
+            // DefaultAzureCredential picks the user-assigned identity by its client id.
+            { name: 'AZURE_CLIENT_ID', value: appIdentity.properties.clientId }
+            // Trust the sign-in headers only when Container Apps sign-in is in front of the app.
+            { name: 'SDK_METRICS_TRUST_AUTH_HEADERS', value: empty(authClientId) ? 'false' : 'true' }
+          ]
+          probes: [
+            { type: 'Startup', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 5, failureThreshold: 24 }
+            { type: 'Liveness', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 30 }
+            { type: 'Readiness', httpGet: { path: '/healthz', port: 8080 }, periodSeconds: 10 }
+          ]
+        }
       ]
+      // Scales to zero when idle: the first visit after a quiet spell takes a few seconds.
+      scale: { minReplicas: 0, maxReplicas: 1 }
     }
   }
 }
 
-// Deployments use Microsoft Entra tokens (GitHub OIDC), never publishing passwords.
-resource ftpCredentials 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2024-04-01' = {
-  parent: site
-  name: 'ftp'
-  properties: { allow: false }
-}
-
-resource scmCredentials 'Microsoft.Web/sites/basicPublishingCredentialsPolicies@2024-04-01' = {
-  parent: site
-  name: 'scm'
-  properties: { allow: false }
-}
-
 // Sign-in is optional for visitors (the dashboard is public); the API requires it to submit.
-resource auth 'Microsoft.Web/sites/config@2024-04-01' = if (!empty(authClientId)) {
-  parent: site
-  name: 'authsettingsV2'
+resource auth 'Microsoft.App/containerApps/authConfigs@2024-03-01' = if (!empty(authClientId)) {
+  parent: app
+  name: 'current'
   properties: {
     platform: { enabled: true }
-    globalValidation: {
-      requireAuthentication: false
-      unauthenticatedClientAction: 'AllowAnonymous'
-    }
+    globalValidation: { unauthenticatedClientAction: 'AllowAnonymous' }
     identityProviders: {
       azureActiveDirectory: {
         enabled: true
         registration: {
-          openIdIssuer: '${environment().authentication.loginEndpoint}${authTenantId}/v2.0'
+          openIdIssuer: '${az.environment().authentication.loginEndpoint}${authTenantId}/v2.0'
           clientId: authClientId
         }
         validation: { allowedAudiences: [authClientId, 'api://${authClientId}'] }
       }
     }
-    login: { tokenStore: { enabled: true } }
   }
 }
 
 resource cosmosAccess 'Microsoft.DocumentDB/databaseAccounts/sqlRoleAssignments@2024-11-15' = {
   parent: cosmos
-  name: guid(cosmos.id, site.id, cosmosDataContributor)
+  name: guid(cosmos.id, appIdentity.id, cosmosDataContributor)
   properties: {
     roleDefinitionId: '${cosmos.id}/sqlRoleDefinitions/${cosmosDataContributor}'
-    principalId: site.identity.principalId
+    principalId: appIdentity.properties.principalId
     scope: cosmos.id
   }
 }
 
-output siteName string = site.name
-output siteUrl string = 'https://${site.properties.defaultHostName}'
-output signInRedirectUri string = 'https://${site.properties.defaultHostName}/.auth/login/aad/callback'
+output appName string = app.name
+output siteUrl string = 'https://${app.properties.configuration.ingress.fqdn}'
+output signInRedirectUri string = 'https://${app.properties.configuration.ingress.fqdn}/.auth/login/aad/callback'
 output cosmosAccount string = cosmos.name

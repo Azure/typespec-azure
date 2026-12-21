@@ -237,6 +237,9 @@ mise exec -- node eng/scripts/sdk-customization-metrics/cli.ts collect \
   default `github-api` reader is kept for compatibility.
 - `--skip-unchanged` skips a library when its folder's git tree hash and the collector
   version match its latest successful scan, so weekly runs rescan only what changed.
+- A rescan whose review evidence is identical to its library's last reviewed scan (same files,
+  line ranges and text) keeps that review on the dashboard (`carriedAnalysis` in `store.ts`);
+  the package shows `analysisCarriedFrom`. Any difference leaves it awaiting review.
 - `--limit N` scans the first N targets (for trials).
 
 Scans record `provenance.packageTree` and `provenance.reader`. When two folders publish the
@@ -521,104 +524,62 @@ the review site. Without either flag reviewing is hidden.
 
 `azure/main.bicep` creates, in one resource group:
 
-| Resource                         | Purpose                                                          |
-| -------------------------------- | ---------------------------------------------------------------- |
-| App Service (Linux, Node 22, B1) | Serves the dashboard and `/api/reviews` (`azure/main.ts`)        |
-| App Service sign-in (Entra ID)   | Identifies reviewers; visitors can still read without signing in |
-| Managed identity                 | The app's only credential for the database                       |
-| Cosmos DB for NoSQL (serverless) | The `reviews` container; key access is disabled                  |
+| Resource                          | Purpose                                                             |
+| --------------------------------- | ------------------------------------------------------------------- |
+| Container App (consumption)       | Serves the dashboard and `/api/reviews`, in its own virtual network |
+| Container Apps sign-in (Entra ID) | Identifies reviewers; visitors can still read without signing in    |
+| User-assigned managed identity    | The app's only credential, for the database                         |
+| Cosmos DB for NoSQL (serverless)  | The `reviews` container; key access is disabled                     |
+| Virtual network and NSG           | Required by Microsoft policy for Container Apps; admits web traffic |
 
-Expected cost is about the B1 plan (roughly US$13 a month); serverless Cosmos DB at this
-volume is cents. The site package is the published site plus one bundled file
-(`npm run build` in `azure/`). The workflow
-`.github/workflows/sdk-customization-metrics-azure.yml` builds and deploys it with GitHub
-OIDC (no stored passwords or keys); it runs only when started by hand or by the weekly
-workflow, and only when `SDK_METRICS_AZURE_ENABLED` is `true`.
+Nothing is deployed to Azure after setup. The app runs a stock Node.js image that, on start,
+downloads the server bundle the Pages workflow publishes (`review-server/server.mjs`) and
+serves the Pages copy of the site (cached for five minutes), answering `config.json` itself
+so the page sends reviews to this host's `/api`. New data and code therefore reach the review
+site whenever Pages republishes; code changes apply on the next replica start (the app scales
+to zero when idle, so the first visit after a quiet spell takes a few seconds).
 
-Why App Service rather than Static Web Apps: the API needs a managed identity (Microsoft
-subscriptions often block database keys), Static Web Apps' built-in functions cannot use
-one, and its linked-backend option does not document support for current Functions plans.
-One small Node server that also runs locally (`cli.ts serve`) keeps both paths the same.
+This shape follows from three limits of Microsoft subscriptions: internal subscriptions have
+an App Service quota of zero for every plan size (`InternalSubscriptionIsOverQuotaForSku`,
+even where the portal's quota page shows room); Container Apps environments must be in a
+virtual network whose subnets set `defaultOutboundAccess: false`; and the Microsoft tenant
+only accepts GitHub OIDC tokens from repositories in Microsoft's GitHub enterprise, so a
+personal fork cannot deploy. Cost is cents a month: the app stays inside the Container Apps
+free monthly grant at this volume, and serverless Cosmos DB is billed per request.
 
-### One-time setup (TME subscription)
+### One-time setup
 
-The quickest way is the script, which does every step below and is safe to run again
-(bash: macOS, Linux, WSL or Git Bash):
+From the repository root, in bash (macOS, Linux, WSL or Git Bash), signed in with
+Contributor or Owner on the subscription. Safe to run again:
 
 ```bash
-az login --tenant 70a036f6-8e4d-4615-bad6-149c02e7720d
-gh auth login
-REVIEWERS='you@microsoft.com,teammate@microsoft.com' \
+az login --tenant <tenant id>
+SUB=<subscription id> TENANT=<tenant id> \
+  REVIEWERS='you@microsoft.com,teammate@microsoft.com' \
   eng/scripts/sdk-customization-metrics/azure/setup.sh
 ```
 
-It ends by printing the site URL and the command for the sign-in app registration; then run
-it again with `AUTH_CLIENT_ID=<appId>`. The manual steps, for reference:
-
-Run these yourself (Azure CLI, signed in to the TME tenant). They create the resource
-group, an identity for GitHub Actions with Contributor on that group only, and its trust
-for this repository's `sdk-metrics-azure` environment.
+Optional: `RG` and `LOCATION` (default `rg-sdk-customization-metrics` in `eastus2`). The site
+comes up read-only. To add sign-in, create an app registration in the tenant your reviewers
+sign in with, using the redirect URI the script prints (for Microsoft employees that is the
+Microsoft tenant, which may need your org's app-registration process):
 
 ```bash
-SUB=4d042dc6-fe17-4698-a23f-ec6a8d1e98f4
-TENANT=70a036f6-8e4d-4615-bad6-149c02e7720d
-RG=rg-sdk-customization-metrics
-LOCATION=westus2
-REPO=iscai-msft/typespec-azure
-
-az login --tenant $TENANT
-az account set --subscription $SUB
-az group create --name $RG --location $LOCATION
-az identity create --resource-group $RG --name id-sdk-metrics-github
-CLIENT_ID=$(az identity show -g $RG -n id-sdk-metrics-github --query clientId -o tsv)
-PRINCIPAL_ID=$(az identity show -g $RG -n id-sdk-metrics-github --query principalId -o tsv)
-az role assignment create --assignee-object-id $PRINCIPAL_ID \
-  --assignee-principal-type ServicePrincipal --role Contributor \
-  --scope /subscriptions/$SUB/resourceGroups/$RG
-az identity federated-credential create --resource-group $RG \
-  --identity-name id-sdk-metrics-github --name github-sdk-metrics-azure \
-  --issuer https://token.actions.githubusercontent.com \
-  --subject repo:$REPO:environment:sdk-metrics-azure \
-  --audiences api://AzureADTokenExchange
-
-gh variable set AZURE_CLIENT_ID --body "$CLIENT_ID" --repo $REPO
-gh variable set AZURE_TENANT_ID --body "$TENANT" --repo $REPO
-gh variable set AZURE_SUBSCRIPTION_ID --body "$SUB" --repo $REPO
-gh variable set SDK_METRICS_AZURE_RESOURCE_GROUP --body "$RG" --repo $REPO
-gh variable set SDK_METRICS_REVIEWERS --body "you@microsoft.com,teammate@microsoft.com" --repo $REPO
-gh variable set SDK_METRICS_AZURE_ENABLED --body true --repo $REPO
+az ad app create --display-name "SDK customization metrics" \
+  --sign-in-audience AzureADMyOrg --enable-id-token-issuance true \
+  --web-redirect-uris "<signInRedirectUri>" --query appId -o tsv
 ```
 
-Then:
+then run the script again with `AUTH_CLIENT_ID=<appId>` (and `AUTH_TENANT_ID` if reviewers
+sign in with another tenant), after `gh auth login`. That sets `SDK_METRICS_REVIEW_SITE`, so
+the weekly workflow applies reviews from the site and the Pages copy links to it.
 
-1. **Create the resources.** Run "Deploy SDK customization metrics to Azure" with
-   **deploy_infrastructure** checked. The site comes up read-only (no sign-in yet). Its
-   log shows `siteUrl` and `signInRedirectUri`.
-2. **Add sign-in.** Create an app registration in the tenant your reviewers sign in with
-   (for Microsoft employees that is the Microsoft tenant, which may need your org's usual
-   app-registration process; a TME registration only admits TME accounts):
+`SDK_METRICS_REVIEWERS` (the script's `REVIEWERS`) is a comma-separated list of sign-in names
+(usually email addresses) or `*` for anyone who can sign in; empty means nobody can submit.
+Rerun the script to change it.
 
-   ```bash
-   az ad app create --display-name "SDK customization metrics" \
-     --sign-in-audience AzureADMyOrg --enable-id-token-issuance true \
-     --web-redirect-uris "<signInRedirectUri from step 1>" --query appId -o tsv
-   gh variable set SDK_METRICS_AUTH_CLIENT_ID --body "<appId>" --repo $REPO
-   gh variable set SDK_METRICS_AUTH_TENANT_ID --body "<reviewers' tenant id>" --repo $REPO
-   ```
-
-   Run the deploy workflow again with **deploy_infrastructure** checked.
-
-3. **Connect the weekly job and Pages.** Set
-   `gh variable set SDK_METRICS_REVIEW_SITE --body "<siteUrl>" --repo $REPO`. The weekly
-   workflow then applies reviews from it, and the Pages copy links to it.
-
-`SDK_METRICS_REVIEWERS` is a comma-separated list of sign-in names (usually email
-addresses) or `*` for anyone who can sign in; empty means nobody can submit. Changing it
-takes effect on the next infrastructure deployment (or edit the app setting directly).
-
-If the TME subscription is deleted, recreate everything with the steps above; the
-reviews already applied are in git (`state/overrides`), so only reviews still pending are
-lost.
+If the subscription is deleted, run the script again into a new one; the reviews already
+applied are in git (`state/overrides`), so only reviews still pending are lost.
 
 ## Tracking issues and pull requests
 

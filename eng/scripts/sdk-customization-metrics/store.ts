@@ -96,6 +96,7 @@ export function validateScan(scan: Scan): Scan {
         classify(captured.path, captured.text, {
           dotnetFolder: scan.provenance.dotnetGeneratedRule === "folder",
           jsLayout: scan.provenance.jsGeneratedRule === "layout",
+          leadingHeaderOnly: scan.provenance.headerRule === "leading",
         })
       )
         throw new Error("Evidence classification mismatch");
@@ -308,6 +309,61 @@ function relocate(
   return relocated;
 }
 
+// A rescan whose evidence is exactly the evidence of the library's last reviewed scan (same
+// files, line ranges, text and kind) keeps that scan's review: the AI judged this same text.
+// Any difference (a file added, removed or edited, or a different excerpt) leaves the rescan
+// awaiting review. Nothing is written back; the carried review is used for the export only.
+export function carriedAnalysis(
+  scan: Scan,
+  earlier: Scan[],
+): { analysis: Scan["analysis"]; from: string } | null {
+  if (scan.analysis.status === "complete" || scan.coverage.status === "failed") return null;
+  const prior = earlier
+    .filter(
+      (item) =>
+        item.identity === scan.identity &&
+        item.id !== scan.id &&
+        item.analysis.status === "complete" &&
+        item.observedAt < scan.observedAt,
+    )
+    .sort((a, b) => b.observedAt.localeCompare(a.observedAt))[0];
+  if (!prior || prior.evidence.length !== scan.evidence.length) return null;
+  const ids = new Map<string, string>();
+  for (const old of prior.evidence) {
+    const match = scan.evidence.find(
+      (item) =>
+        !ids.has(old.id) &&
+        item.path === old.path &&
+        item.startLine === old.startLine &&
+        item.endLine === old.endLine &&
+        item.kind === old.kind &&
+        item.contentHash === old.contentHash &&
+        item.text === old.text,
+    );
+    if (!match) return null;
+    ids.set(old.id, match.id);
+  }
+  const remap = (finding: Finding): Finding => ({
+    ...finding,
+    evidence: finding.evidence.map((ref) => ({ ...ref, id: ids.get(ref.id)! })),
+  });
+  const before = prior.analysis;
+  const analysis = {
+    ...before,
+    proposals: before.proposals.map(remap),
+    decisions: before.decisions.map((decision) =>
+      decision.finding ? { ...decision, finding: remap(decision.finding) } : decision,
+    ),
+    omissions: before.omissions.map(remap),
+  };
+  try {
+    checkAnalysis(scan, analysis);
+  } catch {
+    return null;
+  }
+  return { analysis, from: prior.id };
+}
+
 export function effectiveDataset(
   scans: Scan[],
   overrides: Override[],
@@ -324,7 +380,12 @@ export function effectiveDataset(
   );
   const findings: FindingRecord[] = [];
   const packages: PackageRecord[] = [];
-  for (const scan of latest.values()) {
+  const byIdentity = new Map<string, Scan[]>();
+  for (const item of publicScans)
+    byIdentity.set(item.identity, [...(byIdentity.get(item.identity) ?? []), item]);
+  for (const latestScan of latest.values()) {
+    const carried = carriedAnalysis(latestScan, byIdentity.get(latestScan.identity) ?? []);
+    const scan = carried ? { ...latestScan, analysis: carried.analysis } : latestScan;
     const current = new Map<string, FindingRecord>();
     for (const proposal of scan.analysis.proposals) {
       // Failed model output must not become an effective finding.
@@ -494,6 +555,7 @@ export function effectiveDataset(
         };
       }),
       analysisStatus: scan.analysis.status,
+      ...(carried ? { analysisCarriedFrom: carried.from } : {}),
       assessmentVersion: {
         schema: scan.schemaVersion,
         collector: scan.provenance.collectorVersion,

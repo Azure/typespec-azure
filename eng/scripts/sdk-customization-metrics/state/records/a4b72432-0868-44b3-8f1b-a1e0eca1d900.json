@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "a4b72432-0868-44b3-8f1b-a1e0eca1d900",
+  "observedAt": "2026-12-17T00:02:12.370Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates:module-v1",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/security/keyvault/azcertificates"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "884f106c950d316ff7b0a4c87bcc8b62ae825e68"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 36,
+    "eligibleFiles": 12,
+    "capturedFiles": 2,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/security/keyvault/azcertificates/custom_client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage azcertificates\n\n// this file contains handwritten additions to the generated code\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal\"\n)\n\n// ClientOptions contains optional settings for Client.\ntype ClientOptions struct {\n\tazcore.ClientOptions\n\n\t// DisableChallengeResourceVerification controls whether the policy requires the\n\t// authentication challenge resource to match the Key Vault or Managed HSM domain.\n\t// See https://aka.ms/azsdk/blog/vault-uri for more information.\n\tDisableChallengeResourceVerification bool\n}\n\n// NewClient creates a client that accesses a Key Vault's certificates. You should validate that\n// vaultURL references a valid Key Vault. See https://aka.ms/azsdk/blog/vault-uri for details.\nfunc NewClient(vaultURL string, credential azcore.TokenCredential, options *ClientOptions) (*Client, error) {\n\tif options == nil {\n\t\toptions = &ClientOptions{}\n\t}\n\tauthPolicy := internal.NewKeyVaultChallengePolicy(\n\t\tcredential,\n\t\t&internal.KeyVaultChallengePolicyOptions{\n\t\t\tDisableChallengeResourceVerification: options.DisableChallengeResourceVerification,\n\t\t},\n\t)\n\tazcoreClient, err := azcore.NewClient(moduleName, version, runtime.PipelineOptions{\n\t\tAPIVersion: runtime.APIVersionOptions{\n\t\t\tLocation: runtime.APIVersionLocationQueryParam,\n\t\t\tName:     \"api-version\",\n\t\t},\n\t\tPerRetry: []policy.Policy{authPolicy},\n\t\tTracing: runtime.TracingOptions{\n\t\t\tNamespace: \"Microsoft.KeyVault\",\n\t\t},\n\t}, &options.ClientOptions)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn &Client{vaultBaseUrl: vaultURL, internal: azcoreClient}, nil\n}\n\n// ID is a certificate's unique ID, containing its name and version.\ntype ID string\n\n// Name of the certificate.\nfunc (i *ID) Name() string {\n\t_, name, _ := internal.ParseID((*string)(i))\n\treturn *name\n}\n\n// Version of the certificate. Returns an empty string when the ID contains no version.\nfunc (i *ID) Version() string {\n\t_, _, version := internal.ParseID((*string)(i))\n\tif version == nil {\n\t\treturn \"\"\n\t}\n\treturn *version\n}\n\n// ErrorInfo - Internal error from Azure Key Vault server.\ntype ErrorInfo struct {\n\t// REQUIRED; A machine readable error code.\n\tCode string\n\n\t// full error message detailing why the operation failed.\n\tdata []byte\n}\n\n// UnmarshalJSON implements the json.Unmarshaller interface for type ErrorInfo.\nfunc (e *ErrorInfo) UnmarshalJSON(data []byte) error {\n\te.data = data\n\tei := struct{ Code string }{}\n\tif err := json.Unmarshal(data, &ei); err != nil {\n\t\treturn fmt.Errorf(\"unmarshalling type %T: %v\", e, err)\n\t}\n\te.Code = ei.Code\n\n\treturn nil\n}\n\n// Error implements a custom error for type ErrorInfo.\n// Returns full error message\nfunc (e *ErrorInfo) Error() string {\n\treturn string(e.data)\n}\n",
+      "contentHash": "6c3b0b1ed515820a7521121b5b50e5ffff7db8b2e8c1ef34621ad3544e5fe1a9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/security/keyvault/azcertificates/custom_client.go",
+      "startLine": 1,
+      "endLine": 99,
+      "kind": "unknown",
+      "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195"
+    },
+    {
+      "path": "sdk/security/keyvault/azcertificates/fake/custom_server.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage fake\n\nimport (\n\t\"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal\"\n)\n\nfunc init() {\n\tserverTransportInterceptor = &internal.FakeChallenge{}\n}\n",
+      "contentHash": "23533192aa0b6ee8346aea16952e132aa8f8a93aaa44e1562b50c7aac211c465",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/security/keyvault/azcertificates/fake/custom_server.go",
+      "startLine": 1,
+      "endLine": 12,
+      "kind": "unknown",
+      "id": "86d78fcfc8e84c9a260b3c37e2fd6a6b2a370774f78eebe22f03641d9ea2a62d"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/security/keyvault/azcertificates/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/security/keyvault/internal v1.2.0\n\tgithub.com/stretchr/testify v1.12.1\n)\n\nrequire (\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgo.yaml.in/yaml/v3 v3.0.6 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "62b1fec0d00c5fdfcba0c16a97d8215f77fdaebbf43ebc746893b8ef67a383fb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/security/keyvault/azcertificates/go.mod"
+    },
+    {
+      "path": "sdk/security/keyvault/azcertificates/README.md",
+      "text": "# Azure Key Vault Certificates client module for Go\n\n* Certificate management (this module) - create, manage, and deploy public and private SSL/TLS certificates\n* Managed HSM administration ([azadmin](https://aka.ms/azsdk/go/keyvault-admin/docs)) - role-based access control (RBAC), settings, and vault-level backup and restore options\n* Cryptographic key management ([azkeys](https://aka.ms/azsdk/go/keyvault-keys/docs)) - create, store, and control access to the keys used to encrypt your data\n* Secrets management ([azsecrets](https://aka.ms/azsdk/go/keyvault-secrets/docs)) - securely store and control access to tokens, passwords, certificates, API keys, and other secrets\n\n[Source code][certificates_client_src] | [Package (pkg.go.dev)][reference_docs] |  [Product documentation][keyvault_docs] | [Samples][certificates_samples]\n\n## Getting started\n\n### Install the package\n\nInstall `azcertificates` and `azidentity` with `go get`:\n```Bash\ngo get github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates\ngo get github.com/Azure/azure-sdk-for-go/sdk/azidentity\n```\n[azidentity][azure_identity] is used for Azure Active Directory authentication as demonstrated below.\n\n### Prerequisites\n\n* An [Azure subscription][azure_sub]\n* A supported Go version (the Azure SDK supports the two most recent Go releases)\n* A key vault. If you need to create one, see the Key Vault documentation for instructions on doing so in the [Azure Portal][azure_keyvault_portal] or with the [Azure CLI][azure_keyvault_cli].\n\n### Authentication\n\nThis document demonstrates using [azidentity.NewDefaultAzureCredential][default_cred_ref] to authenticate. This credential type works in both local development and production environments. We recommend using a [managed identity][managed_identity] in production.\n\n[Client][client_docs] accepts any [azidentity][azure_identity] credential. See the [azidentity][azure_identity] documentation for more information about other credential types.\n\n#### Create a client\n\nConstructing the client also requires your vault's URL, which you can get from the Azure CLI or the Azure Portal.\n\n```go\nimport (\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azidentity\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates\"\n)\n\nfunc main() {\n\tcredential, err := azidentity.NewDefaultAzureCredential(nil)\n\tif err != nil {\n\t\t// TODO: handle error\n\t}\n\n\tclient, err := azcertificates.NewClient(\"https://<TODO: your vault name>.vault.azure.net\", credential, nil)\n\tif err != nil {\n\t\t// TODO: handle error\n\t}\n}\n```\n\n## Key concepts\n\n### Client\n\nWith a [Client][client_docs], you can get certificates from the vault, create new certificates and\nnew versions of existing certificates, update certificate metadata, and delete certificates. You\ncan also manage certificate issuers, contacts, and management policies of certificates. This is\nillustrated in the [examples](#examples) below.\n\n### Platform-managed certificates\n\n`CertificatePolicy.PlatformManaged` is experimental and intended for first-party\nMicrosoft Azure Key Vault internal use only. Calls using this property will fail\nfor external customers, and external use is not recommended. Its metadata schema\nis intentionally unspecified and may change.\n\n## Examples\n\nGet started with our [examples][certificates_samples].\n\n## Troubleshooting\n\n### Error Handling\n\nAll methods which send HTTP requests return `*azcore.ResponseError` when these requests fail. `ResponseError` has error details and the raw response from Key Vault.\n\n```go\nimport \"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\nresp, err := client.GetCertificate(context.Background(), \"certificateName\", nil)\nif err != nil {\n    var httpErr *azcore.ResponseError\n    if errors.As(err, &httpErr) {\n        // TODO: investigate httpErr\n    } else {\n        // TODO: not an HTTP error\n    }\n}\n```\n\n### Logging\n\nThis module uses the logging implementation in `azcore`. To turn on logging for all Azure SDK modules, set `AZURE_SDK_GO_LOGGING` to `all`. By default the logger writes to stderr. Use the `azcore/log` package to control log output. For example, logging only HTTP request and response events, and printing them to stdout:\n\n```go\nimport azlog \"github.com/Azure/azure-sdk-for-go/sdk/azcore/log\"\n\n// Print log events to stdout\nazlog.SetListener(func(cls azlog.Event, msg string) {\n\tfmt.Println(msg)\n})\n\n// Includes only requests and responses in logs\nazlog.SetEvents(azlog.EventRequest, azlog.EventResponse)\n```\n\n### Accessing `http.Response`\n\nYou can access the raw `*http.Response` returned by Key Vault using the `runtime.WithCaptureResponse` method and a context passed to any client method.\n\n```go\nimport \"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\nvar response *http.Response\nctx := runtime.WithCaptureResponse(context.TODO(), &response)\n_, err = client.GetCertificate(ctx, \"certificateName\", nil)\nif err != nil {\n    // TODO: handle error\n}\n// TODO: do something with response\n```\n\n###  Additional Documentation\n\nFor more extensive documentation on Azure Key Vault, see the [API reference documentation][reference_docs].\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.microsoft.com.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][code_of_conduct]. For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact opencode@microsoft.com with any additional questions or comments.\n\n[default_cred_ref]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/azidentity#defaultazurecredential\n[azure_identity]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/azidentity\n[azure_keyvault_cli]: https://learn.microsoft.com/azure/key-vault/general/quick-create-cli\n[azure_keyvault_portal]: https://learn.microsoft.com/azure/key-vault/general/quick-create-portal\n[azure_sub]: https://azure.microsoft.com/free/\n[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/\n[keyvault_docs]: https://learn.microsoft.com/azure/key-vault/\n[client_docs]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azcertificates#Client\n[reference_docs]: https://aka.ms/azsdk/go/keyvault-certificates/docs\n[certificates_client_src]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/security/keyvault/azcertificates\n[certificates_samples]: https://aka.ms/azsdk/go/keyvault-certificates/docs#pkg-examples\n[managed_identity]: https://learn.microsoft.com/azure/active-directory/managed-identities-azure-resources/overview\n\n\n",
+      "contentHash": "e0a13ee7bc19fa65d61483441ac1b3b5178a29aad6891bfb17bace5e6f945d5c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/security/keyvault/azcertificates/README.md"
+    },
+    {
+      "path": "sdk/security/keyvault/azcertificates/tsp-location.yaml",
+      "text": "directory: specification/keyvault/data-plane/Certificates\ncommit: 569464e8c8b02ebd1b4d939f899508467528c696\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n- specification/keyvault/data-plane/Certificates/common\n",
+      "contentHash": "bd10d8fc4e8893ee94b2fda93f2057f952b828daf0c1fd2990ca102542138675",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/security/keyvault/azcertificates/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f7cc8ffbb67eba099c82553c12a7b99bdc08d898e9b48cdd58cab470e70c44cc",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "0a8b5536c5c99cae1410c776e161b7fff7f646eb6f4330664364858b4d1a7fd2",
+        "category": "Auth",
+        "subtype": "Key Vault challenge policy and client initialization",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "yes",
+        "explanation": "NewClient creates a Key Vault challenge policy and installs it per retry, exposing DisableChallengeResourceVerification through ClientOptions. The same constructor handles nil options, configures the api-version query parameter and Microsoft.KeyVault tracing namespace, and binds vaultURL to the generated client.",
+        "handwrittenRationale": "custom_client.go has no generated header, explicitly identifies additions to generated code at line 6, and defines the constructor and option itself. This is positive source context beyond the collector's unknown kind label.",
+        "symbols": [
+          "NewClient",
+          "ClientOptions.DisableChallengeResourceVerification"
+        ],
+        "evidence": [
+          {
+            "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+            "startLine": 6,
+            "endLine": 6
+          },
+          {
+            "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+            "startLine": 18,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "ce606d6d75ad421e2c2f863cf00c4b9b226a5db6fd9a6b9cf5939001977b98b0",
+        "category": "Model overrides",
+        "subtype": "Certificate identifier component accessors",
+        "pattern": "resource-identifier-parser",
+        "generatorAddressable": "yes",
+        "explanation": "ID defines a certificate identifier string type with Name and Version accessors that delegate to internal.ParseID; Version returns an empty string when the parsed version is absent.",
+        "handwrittenRationale": "The public type and accessors occur in custom_client.go, a non-test file without a generated header and with an explicit additions-to-generated-code marker.",
+        "symbols": [
+          "ID",
+          "ID.Name",
+          "ID.Version"
+        ],
+        "evidence": [
+          {
+            "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+            "startLine": 56,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "23a6db5375462c399e9d05c27fb2d28fa6e0ce3be26a06a58554488598247f33",
+        "category": "Retry / error handling",
+        "subtype": "Error code extraction with original JSON retention",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "explanation": "ErrorInfo.UnmarshalJSON retains the original response bytes, extracts Code and wraps JSON decoding errors with the destination type. ErrorInfo.Error returns the complete retained JSON as a string rather than only the extracted code.",
+        "handwrittenRationale": "ErrorInfo and its JSON/error interface methods are explicit implementations in the marked non-generated additions file.",
+        "symbols": [
+          "ErrorInfo",
+          "ErrorInfo.UnmarshalJSON",
+          "ErrorInfo.Error"
+        ],
+        "evidence": [
+          {
+            "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+            "startLine": 74,
+            "endLine": 99
+          }
+        ]
+      },
+      {
+        "key": "49268a327a20301dc7b11e2d1b5ee2cc9de1df61170514d0b441843f40f6a405",
+        "category": "Other",
+        "subtype": "Fake server challenge transport installation",
+        "pattern": "fake-server-transport-interceptor",
+        "generatorAddressable": "yes",
+        "explanation": "The fake package's init function assigns an internal.FakeChallenge instance to serverTransportInterceptor, installing a package-specific transport interceptor for its fake server.",
+        "handwrittenRationale": "fake/custom_server.go is a non-test Go file named as a customization and its complete header has no generated marker. The Go guidelines do not exclude this reusable fake package merely because it supports testing.",
+        "symbols": [
+          "fake.init",
+          "fake.serverTransportInterceptor"
+        ],
+        "evidence": [
+          {
+            "id": "86d78fcfc8e84c9a260b3c37e2fd6a6b2a370774f78eebe22f03641d9ea2a62d",
+            "startLine": 4,
+            "endLine": 12
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "0a8b5536c5c99cae1410c776e161b7fff7f646eb6f4330664364858b4d1a7fd2",
+        "status": "revised",
+        "reason": "The option and per-retry challenge policy are directly shown, but the proposal combines authentication with separate API-version and tracing configuration and calls the returned client generated without evidence of its definition. Narrow the finding to the supported authentication behavior.",
+        "finding": {
+          "key": "0a8b5536c5c99cae1410c776e161b7fff7f646eb6f4330664364858b4d1a7fd2",
+          "category": "Auth",
+          "subtype": "Challenge authentication with configurable resource verification",
+          "explanation": "NewClient creates a Key Vault challenge policy from the supplied credential, passes ClientOptions.DisableChallengeResourceVerification to that policy, and installs it as a per-retry pipeline policy.",
+          "pattern": "challenge-auth-policy",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The non-test custom_client.go lacks a generated header, identifies itself as handwritten additions at line 6, and defines both the option and constructor's policy configuration.",
+          "symbols": [
+            "NewClient",
+            "ClientOptions.DisableChallengeResourceVerification"
+          ],
+          "evidence": [
+            {
+              "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+              "startLine": 18,
+              "endLine": 23
+            },
+            {
+              "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+              "startLine": 27,
+              "endLine": 45
+            }
+          ]
+        }
+      },
+      {
+        "key": "ce606d6d75ad421e2c2f863cf00c4b9b226a5db6fd9a6b9cf5939001977b98b0",
+        "status": "accepted",
+        "reason": "Lines 56-72 define the public string-backed ID and its name/version accessors, including the missing-version fallback; the non-generated file marker and absence of a generated header support handwritten provenance. Parsing is delegated to internal.ParseID, not reimplemented here."
+      },
+      {
+        "key": "23a6db5375462c399e9d05c27fb2d28fa6e0ce3be26a06a58554488598247f33",
+        "status": "revised",
+        "reason": "The error implementation is handwritten and the service-error-type pattern fits, but UnmarshalJSON receives a JSON value, not necessarily the complete HTTP response, and the original claim that Error returns complete response JSON overstates what the source establishes.",
+        "finding": {
+          "key": "23a6db5375462c399e9d05c27fb2d28fa6e0ce3be26a06a58554488598247f33",
+          "category": "Retry / error handling",
+          "subtype": "Error code extraction with retained JSON error value",
+          "explanation": "ErrorInfo.UnmarshalJSON stores the JSON bytes it receives, decodes Code from those bytes, and wraps a JSON decoding error with the destination type; ErrorInfo.Error returns the stored bytes as a string.",
+          "pattern": "service-error-type",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The non-test custom_client.go lacks a generated header, identifies itself as handwritten additions at line 6, and explicitly defines ErrorInfo and both interface methods.",
+          "symbols": [
+            "ErrorInfo",
+            "ErrorInfo.UnmarshalJSON",
+            "ErrorInfo.Error"
+          ],
+          "evidence": [
+            {
+              "id": "db734a923ad491d5b1a0645cefded4861a2c6be9052bd657885920f824a27195",
+              "startLine": 74,
+              "endLine": 99
+            }
+          ]
+        }
+      },
+      {
+        "key": "49268a327a20301dc7b11e2d1b5ee2cc9de1df61170514d0b441843f40f6a405",
+        "status": "rejected",
+        "reason": "The file sets an interceptor in package fake, but the supplied source shows only fake-server test support, not a change to the SDK's public or runtime client behavior. A non-generated Go file alone does not establish a counted SDK customization; there is no evidence the fake interceptor is used by production client operations."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: two files were captured from 12 eligible files and 36 discovered files; this is not exhaustive customization discovery.",
+      "Both evidence records have unknown collector provenance. The first file's explicit additions marker and both files' complete non-generated headers support the Go guideline classification; the unknown labels are not themselves proof of handwritten behavior.",
+      "The implementations of internal.NewKeyVaultChallengePolicy, internal.ParseID and internal.FakeChallenge are absent. Findings describe their visible wiring or delegation, not unobserved parsing, challenge validation or fake transport internals.",
+      "Client construction, challenge options, API-version placement and tracing setup share the constructor implementation and are recorded together to avoid duplicate identities.",
+      "Only two of twelve eligible Go files were captured; this partial package-root evidence cannot establish whether other customizations exist.",
+      "The imported internal challenge policy and ID parser, generated client definitions, and consumers of ErrorInfo are not supplied, so their implementations and broader API interactions cannot be assessed.",
+      "The fake package's runtime role beyond the shown init assignment is not supplied; rejection reflects insufficient evidence of an SDK-client customization, not a claim that the file is generated."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/security/keyvault/azcertificates/custom_client.go",
+      "startLine": 1,
+      "endLine": 99,
+      "provenance": "Go custom source",
+      "contentHash": "6c3b0b1ed515820a7521121b5b50e5ffff7db8b2e8c1ef34621ad3544e5fe1a9"
+    },
+    {
+      "path": "sdk/security/keyvault/azcertificates/fake/custom_server.go",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "Go custom source",
+      "contentHash": "23533192aa0b6ee8346aea16952e132aa8f8a93aaa44e1562b50c7aac211c465"
+    }
+  ]
+}

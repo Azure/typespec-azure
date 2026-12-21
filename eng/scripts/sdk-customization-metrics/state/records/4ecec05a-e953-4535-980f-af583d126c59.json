@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "4ecec05a-e953-4535-980f-af583d126c59",
+  "observedAt": "2026-12-16T17:19:32.995Z",
+  "identity": "dotnet:azure.resourcemanager.sovereign:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Sovereign",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/sovereign/Azure.ResourceManager.Sovereign"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "be9216cd6a284b8c080f4908e14c68cb1f781616"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 174,
+    "eligibleFiles": 163,
+    "capturedFiles": 1,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/sovereign/Azure.ResourceManager.Sovereign/src/Custom/Models/SovereignViewRemediateResult.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sovereign.Models\n{\n    [CodeGenSuppress(\"DeserializeSovereignViewRemediateResult\", typeof(JsonElement), typeof(ModelReaderWriterOptions))]\n    public partial class SovereignViewRemediateResult\n    {\n        internal static SovereignViewRemediateResult DeserializeSovereignViewRemediateResult(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n\n            string remediationId = default;\n            ResponseError error = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (JsonProperty property in element.EnumerateObject())\n            {\n                if (property.NameEquals(\"remediationId\"))\n                {\n                    remediationId = property.Value.GetString();\n                }\n                else if (property.NameEquals(\"error\"))\n                {\n                    if (property.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        error = ModelReaderWriter.Read<ResponseError>(BinaryData.FromString(property.Value.GetRawText()),\n                            ModelSerializationExtensions.WireOptions, AzureResourceManagerSovereignContext.Default);\n                    }\n                }\n                else if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(property.Name, BinaryData.FromString(property.Value.GetRawText()));\n                }\n            }\n\n            // A successful ARM polling response may carry the action result under properties.\n            // Leave LRO status/error handling to the standard ARM operation implementation.\n            if (remediationId == null &&\n                element.TryGetProperty(\"status\", out JsonElement status) &&\n                status.ValueKind == JsonValueKind.String &&\n                string.Equals(status.GetString(), \"Succeeded\", StringComparison.OrdinalIgnoreCase) &&\n                element.TryGetProperty(\"properties\", out JsonElement properties) &&\n                properties.ValueKind == JsonValueKind.Object &&\n                properties.TryGetProperty(\"remediationId\", out JsonElement nestedId))\n            {\n                remediationId = nestedId.GetString();\n            }\n\n            return new SovereignViewRemediateResult(remediationId, error, additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "e05434cc3aa869f7c63f01dcf8791a41a907435750cfc6622f24f05b5f1d4e1f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sovereign/Azure.ResourceManager.Sovereign/src/Custom/Models/SovereignViewRemediateResult.Serialization.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "kind": "handwritten-marker",
+      "id": "69b4b113b329170eb571f399407cd6e5a4784fde291cc8eda5ee654b9cde6297"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/sovereign/Azure.ResourceManager.Sovereign/README.md",
+      "text": "# Microsoft Azure Sovereign management client library for .NET\n\nThis library supports managing Microsoft Azure resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Azure.ResourceManager.Sovereign management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Sovereign --prerelease\n```\n\n### Prerequisites\n\n* You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n## Compliance snapshots and remediation results\n\n`SovereignViewDimensionDetail.EvaluatedOn` and\n`SovereignViewComplianceResourceDetailsContent.EvaluatedOn` use `DateTimeOffset`.\nCopy the returned snapshot directly into the typed request to preserve all seven\nfractional-second digits of the service's `evaluatedAt` value:\n\n```csharp\nSovereignViewDimensionDetail dimension = resource.DimensionDetails[0];\nvar content = new SovereignViewComplianceResourceDetailsContent(resource.ResourceId, dimension.Dimension)\n{\n    EvaluatedOn = dimension.EvaluatedOn\n};\nSovereignViewComplianceResourceDetailsResult details =\n    (await view.ComplianceResourceDetailsAsync(content)).Value;\n```\n\nAfter `await view.RemediateAsync(WaitUntil.Completed, remediationContent)`, use\n`operation.Value.RemediationId` for the `RemediationResultAsync` request. Both flat\naction results and successful ARM responses containing\n`properties.remediationId` are supported. Standard ARM polling, rehydration,\ncancellation, and failure handling are unchanged. Completion of the initial\noperation does not by itself establish success of the remediation job; inspect\nthe remediation-result status and error.\n",
+      "contentHash": "0064d4e2426695aa910734386cb07aeb13efd3156bc7bca87882ec9ce6997f37",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sovereign/Azure.ResourceManager.Sovereign/README.md"
+    },
+    {
+      "path": "sdk/sovereign/Azure.ResourceManager.Sovereign/src/Azure.ResourceManager.Sovereign.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Azure.ResourceManager.Sovereign client library for developing .NET applications with rich experience.</Description>\n    <AssemblyTitle>SDK Code Generation Azure.ResourceManager.Sovereign</AssemblyTitle>\n    <Version>1.0.0-beta.2</Version>\n    <PackageTags>Azure.ResourceManager.Sovereign</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "46527a9787793087f7782f65b9d9877a7210c2fb3d6996e2742d90310f654e29",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sovereign/Azure.ResourceManager.Sovereign/src/Azure.ResourceManager.Sovereign.csproj"
+    },
+    {
+      "path": "sdk/sovereign/Azure.ResourceManager.Sovereign/tsp-location.yaml",
+      "text": "directory: specification/sovereign/resource-manager/Microsoft.Sovereign/Sovereign\ncommit: 75484392d3e5630f643bdf4a733006b1103ba1b0\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "28cfa75162ff087d457b812a6c5fba09949ae29e04e91553543299d9a1739412",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sovereign/Azure.ResourceManager.Sovereign/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/sovereign/Azure.ResourceManager.Sovereign/src/Custom/Models/SovereignViewRemediateResult.Serialization.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e05434cc3aa869f7c63f01dcf8791a41a907435750cfc6622f24f05b5f1d4e1f"
+    }
+  ]
+}

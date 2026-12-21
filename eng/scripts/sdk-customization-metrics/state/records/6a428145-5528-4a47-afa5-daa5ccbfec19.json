@@ -1,0 +1,983 @@
+{
+  "schemaVersion": 1,
+  "id": "6a428145-5528-4a47-afa5-daa5ccbfec19",
+  "observedAt": "2026-12-17T02:37:50.347Z",
+  "identity": "javascript:@azure/storage-file-share:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/storage-file-share",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/storage/storage-file-share"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "1279511a17f295f0cff2e5ecd40a36ae02fe3856",
+    "jsLayout": "wrapper"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 161,
+    "eligibleFiles": 74,
+    "capturedFiles": 8,
+    "skipped": [
+      {
+        "path": "sdk/storage/storage-file-share/src/Clients.ts",
+        "reason": "Review budget; only lines 1-723 sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/FileSASPermissions.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/FileSASSignatureValues.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/FileSystemAttributes.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/generated-classic-models.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/generatedModels.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/index-browser.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/log.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/models.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/Pipeline.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/Range.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/SasIPRange.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/SASQueryParameters.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/ShareClientInternal.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/ShareSASPermissions.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/ShareServiceClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/StorageClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/Batch.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/BufferScheduler.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/constants.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/RetriableReadableStream.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/tracing.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/utils-browser.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/utils-react-native.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/utils.common.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/storage-file-share/src/utils/utils.ts",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASPermissions.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * This is a helper class to construct a string representing the permissions granted by an AccountSAS. Setting a value\n * to true means that any SAS which uses these permissions will grant permissions for that operation. Once all the\n * values are set, this should be serialized with toString and set as the permissions field on an\n * {@link AccountSASSignatureValues} object. It is possible to construct the permissions string without this class, but\n * the order of the permissions is particular and this class guarantees correctness.\n */\nexport class AccountSASPermissions {\n  /**\n   * Parse initializes the AccountSASPermissions fields from a string.\n   *\n   * @param permissions -\n   */\n  public static parse(permissions: string): AccountSASPermissions {\n    const accountSASPermissions = new AccountSASPermissions();\n\n    for (const c of permissions) {\n      switch (c) {\n        case \"r\":\n          accountSASPermissions.read = true;\n          break;\n        case \"w\":\n          accountSASPermissions.write = true;\n          break;\n        case \"d\":\n          accountSASPermissions.delete = true;\n          break;\n        case \"l\":\n          accountSASPermissions.list = true;\n          break;\n        case \"a\":\n          accountSASPermissions.add = true;\n          break;\n        case \"c\":\n          accountSASPermissions.create = true;\n          break;\n        case \"u\":\n          accountSASPermissions.update = true;\n          break;\n        case \"p\":\n          accountSASPermissions.process = true;\n          break;\n        default:\n          throw new RangeError(`Invalid permission character: ${c}`);\n      }\n    }\n\n    return accountSASPermissions;\n  }\n\n  /**\n   * Permission to read resources and list queues and tables granted.\n   */\n  public read: boolean = false;\n\n  /**\n   * Permission to write resources granted.\n   */\n  public write: boolean = false;\n\n  /**\n   * Permission to delete blobs and files granted.\n   */\n  public delete: boolean = false;\n\n  /**\n   * Permission to list blob containers, blobs, shares, directories, and files granted.\n   */\n  public list: boolean = false;\n\n  /**\n   * Permission to add messages, table entities, and append to blobs granted.\n   */\n  public add: boolean = false;\n\n  /**\n   * Permission to create blobs and files granted.\n   */\n  public create: boolean = false;\n\n  /**\n   * Permissions to update messages and table entities granted.\n   */\n  public update: boolean = false;\n\n  /**\n   * Permission to get and delete messages granted.\n   */\n  public process: boolean = false;\n\n  /**\n   * Produces the SAS permissions string for an Azure Storage account.\n   * Call this method to set AccountSASSignatureValues Permissions field.\n   *\n   * Using this method will guarantee the resource types are in\n   * an order accepted by the service.\n   *\n   * @see https://learn.microsoft.com/rest/api/storageservices/constructing-an-account-sas\n   *\n   */\n  public toString(): string {\n    // The order of the characters should be as specified here to ensure correctness:\n    // https://learn.microsoft.com/rest/api/storageservices/constructing-an-account-sas\n    // Use a string array instead of string concatenating += operator for performance\n    const permissions: string[] = [];\n    if (this.read) {\n      permissions.push(\"r\");\n    }\n    if (this.write) {\n      permissions.push(\"w\");\n    }\n    if (this.delete) {\n      permissions.push(\"d\");\n    }\n    if (this.list) {\n      permissions.push(\"l\");\n    }\n    if (this.add) {\n      permissions.push(\"a\");\n    }\n    if (this.create) {\n      permissions.push(\"c\");\n    }\n    if (this.update) {\n      permissions.push(\"u\");\n    }\n    if (this.process) {\n      permissions.push(\"p\");\n    }\n    return permissions.join(\"\");\n  }\n}\n",
+      "contentHash": "3c6d80509fc5173d0f9c5df1d0b5500648fa4fa317c7235b4323fbc895d07c3d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/AccountSASPermissions.ts",
+      "startLine": 1,
+      "endLine": 137,
+      "kind": "unknown",
+      "id": "f63654828ad696e99b3e5cf4379b2d59f17d67b7d6ca15197307a227b7410d84"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASResourceTypes.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * This is a helper class to construct a string representing the resources accessible by an AccountSAS. Setting a value\n * to true means that any SAS which uses these permissions will grant access to that resource type. Once all the\n * values are set, this should be serialized with toString and set as the resources field on an\n * {@link AccountSASSignatureValues} object. It is possible to construct the resources string without this class, but\n * the order of the resources is particular and this class guarantees correctness.\n */\nexport class AccountSASResourceTypes {\n  /**\n   * Creates an {@link AccountSASResourceTypes} from the specified resource types string. This method will throw an\n   * Error if it encounters a character that does not correspond to a valid resource type.\n   *\n   * @param resourceTypes -\n   */\n  public static parse(resourceTypes: string): AccountSASResourceTypes {\n    const accountSASResourceTypes = new AccountSASResourceTypes();\n\n    for (const c of resourceTypes) {\n      switch (c) {\n        case \"s\":\n          accountSASResourceTypes.service = true;\n          break;\n        case \"c\":\n          accountSASResourceTypes.container = true;\n          break;\n        case \"o\":\n          accountSASResourceTypes.object = true;\n          break;\n        default:\n          throw new RangeError(`Invalid resource type: ${c}`);\n      }\n    }\n\n    return accountSASResourceTypes;\n  }\n\n  /**\n   * Permission to access service level APIs granted.\n   */\n  public service: boolean = false;\n\n  /**\n   * Permission to access container level APIs (Blob Containers, Tables, Queues, File Shares) granted.\n   */\n  public container: boolean = false;\n\n  /**\n   * Permission to access object level APIs (Blobs, Table Entities, Queue Messages, Files) granted.\n   */\n  public object: boolean = false;\n\n  /**\n   * Converts the given resource types to a string.\n   *\n   * @see https://learn.microsoft.com/rest/api/storageservices/constructing-an-account-sas\n   *\n   */\n  public toString(): string {\n    const resourceTypes: string[] = [];\n    if (this.service) {\n      resourceTypes.push(\"s\");\n    }\n    if (this.container) {\n      resourceTypes.push(\"c\");\n    }\n    if (this.object) {\n      resourceTypes.push(\"o\");\n    }\n    return resourceTypes.join(\"\");\n  }\n}\n",
+      "contentHash": "8ed15f16845e2832f823428db69e71fd3d50899a8c623efaabd7440ae8a0c97c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/AccountSASResourceTypes.ts",
+      "startLine": 1,
+      "endLine": 76,
+      "kind": "unknown",
+      "id": "a089882400e2313a14ecc74dcbbe09dce83d757ad22b985acd9caa0f1804a12f"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASServices.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * This is a helper class to construct a string representing the services accessible by an AccountSAS. Setting a value\n * to true means that any SAS which uses these permissions will grant access to that service. Once all the\n * values are set, this should be serialized with toString and set as the services field on an\n * {@link AccountSASSignatureValues} object. It is possible to construct the services string without this class, but\n * the order of the services is particular and this class guarantees correctness.\n */\nexport class AccountSASServices {\n  /**\n   * Creates an {@link AccountSASServices} from the specified services string. This method will throw an\n   * Error if it encounters a character that does not correspond to a valid service.\n   *\n   * @param services -\n   */\n  public static parse(services: string): AccountSASServices {\n    const accountSASServices = new AccountSASServices();\n\n    for (const c of services) {\n      switch (c) {\n        case \"b\":\n          accountSASServices.blob = true;\n          break;\n        case \"f\":\n          accountSASServices.file = true;\n          break;\n        case \"q\":\n          accountSASServices.queue = true;\n          break;\n        case \"t\":\n          accountSASServices.table = true;\n          break;\n        default:\n          throw new RangeError(`Invalid service character: ${c}`);\n      }\n    }\n\n    return accountSASServices;\n  }\n\n  /**\n   * Permission to access blob resources granted.\n   */\n  public blob: boolean = false;\n\n  /**\n   * Permission to access file resources granted.\n   */\n  public file: boolean = false;\n\n  /**\n   * Permission to access queue resources granted.\n   */\n  public queue: boolean = false;\n\n  /**\n   * Permission to access table resources granted.\n   */\n  public table: boolean = false;\n\n  /**\n   * Converts the given services to a string.\n   *\n   */\n  public toString(): string {\n    const services: string[] = [];\n    if (this.blob) {\n      services.push(\"b\");\n    }\n    if (this.table) {\n      services.push(\"t\");\n    }\n    if (this.queue) {\n      services.push(\"q\");\n    }\n    if (this.file) {\n      services.push(\"f\");\n    }\n    return services.join(\"\");\n  }\n}\n",
+      "contentHash": "dcd0e95ef69502dbd16a9e949c1036fad6faed264381a56c44e5f746ce54c08a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/AccountSASServices.ts",
+      "startLine": 1,
+      "endLine": 85,
+      "kind": "unknown",
+      "id": "d832c82d2d66ec7b667d34d7978b67ab5220100e7417703483f8d5f256ba78e6"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASSignatureValues.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport { AccountSASPermissions } from \"./AccountSASPermissions.js\";\nimport { AccountSASResourceTypes } from \"./AccountSASResourceTypes.js\";\nimport { AccountSASServices } from \"./AccountSASServices.js\";\nimport type { StorageSharedKeyCredential } from \"@azure/storage-common\";\nimport type { SasIPRange } from \"./SasIPRange.js\";\nimport { ipRangeToString } from \"./SasIPRange.js\";\nimport type { SASProtocol } from \"./SASQueryParameters.js\";\nimport { SASQueryParameters } from \"./SASQueryParameters.js\";\nimport { SERVICE_VERSION } from \"./utils/constants.js\";\nimport { truncatedISO8061Date } from \"./utils/utils.common.js\";\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * AccountSASSignatureValues is used to generate a Shared Access Signature (SAS) for an Azure Storage account. Once\n * all the values here are set appropriately, call {@link generateAccountSASQueryParameters} to obtain a representation of the SAS\n * which can actually be applied to file urls. Note: that both this class and {@link SASQueryParameters} exist because\n * the former is mutable and a logical representation while the latter is immutable and used to generate actual REST\n * requests.\n *\n * @see https://learn.microsoft.com/azure/storage/common/storage-dotnet-shared-access-signature-part-1\n * for more conceptual information on SAS\n *\n * @see https://learn.microsoft.com/rest/api/storageservices/constructing-an-account-sas\n * for descriptions of the parameters, including which are required\n */\nexport interface AccountSASSignatureValues {\n  /**\n   * If not provided, this defaults to the service version targeted by this version of the library.\n   */\n  version?: string;\n\n  /**\n   * Optional. SAS protocols allowed.\n   */\n  protocol?: SASProtocol;\n\n  /**\n   * Optional. When the SAS will take effect.\n   */\n  startsOn?: Date;\n\n  /**\n   * The time after which the SAS will no longer work.\n   */\n  expiresOn: Date;\n\n  /**\n   * Specifies which operations the SAS user may perform. Please refer to {@link AccountSASPermissions} for help\n   * constructing the permissions string.\n   */\n  permissions: AccountSASPermissions;\n\n  /**\n   * Optional. IP range allowed.\n   */\n  ipRange?: SasIPRange;\n\n  /**\n   * The values that indicate the services accessible with this SAS. Please refer to {@link AccountSASServices} to\n   * construct this value.\n   */\n  services: string;\n\n  /**\n   * The values that indicate the resource types accessible with this SAS. Please refer\n   * to {@link AccountSASResourceTypes} to construct this value.\n   */\n  resourceTypes: string;\n}\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * Generates a {@link SASQueryParameters} object which contains all SAS query parameters needed to make an actual\n * REST request.\n *\n * @see https://learn.microsoft.com/rest/api/storageservices/constructing-an-account-sas\n *\n * @param sharedKeyCredential -\n */\nexport function generateAccountSASQueryParameters(\n  accountSASSignatureValues: AccountSASSignatureValues,\n  sharedKeyCredential: StorageSharedKeyCredential,\n): SASQueryParameters {\n  return generateAccountSASQueryParametersInternal(accountSASSignatureValues, sharedKeyCredential)\n    .sasQueryParameters;\n}\n\nexport function generateAccountSASQueryParametersInternal(\n  accountSASSignatureValues: AccountSASSignatureValues,\n  sharedKeyCredential: StorageSharedKeyCredential,\n): { sasQueryParameters: SASQueryParameters; stringToSign: string } {\n  const version = accountSASSignatureValues.version\n    ? accountSASSignatureValues.version\n    : SERVICE_VERSION;\n\n  const parsedPermissions = AccountSASPermissions.parse(\n    accountSASSignatureValues.permissions.toString(),\n  ).toString();\n  const parsedServices = AccountSASServices.parse(accountSASSignatureValues.services).toString();\n  const parsedResourceTypes = AccountSASResourceTypes.parse(\n    accountSASSignatureValues.resourceTypes,\n  ).toString();\n\n  let stringToSign: string;\n\n  if (version >= \"2020-12-06\") {\n    stringToSign = [\n      sharedKeyCredential.accountName,\n      parsedPermissions,\n      parsedServices,\n      parsedResourceTypes,\n      accountSASSignatureValues.startsOn\n        ? truncatedISO8061Date(accountSASSignatureValues.startsOn, false)\n        : \"\",\n      truncatedISO8061Date(accountSASSignatureValues.expiresOn, false),\n      accountSASSignatureValues.ipRange ? ipRangeToString(accountSASSignatureValues.ipRange) : \"\",\n      accountSASSignatureValues.protocol ? accountSASSignatureValues.protocol : \"\",\n      version,\n      \"\", // Reserved for encryption scope\n      \"\", // Account SAS requires an additional newline character\n    ].join(\"\\n\");\n  } else {\n    stringToSign = [\n      sharedKeyCredential.accountName,\n      parsedPermissions,\n      parsedServices,\n      parsedResourceTypes,\n      accountSASSignatureValues.startsOn\n        ? truncatedISO8061Date(accountSASSignatureValues.startsOn, false)\n        : \"\",\n      truncatedISO8061Date(accountSASSignatureValues.expiresOn, false),\n      accountSASSignatureValues.ipRange ? ipRangeToString(accountSASSignatureValues.ipRange) : \"\",\n      accountSASSignatureValues.protocol ? accountSASSignatureValues.protocol : \"\",\n      version,\n      \"\", // Account SAS requires an additional newline character\n    ].join(\"\\n\");\n  }\n\n  const signature: string = sharedKeyCredential.computeHMACSHA256(stringToSign);\n\n  return {\n    sasQueryParameters: new SASQueryParameters(\n      version,\n      signature,\n      parsedPermissions,\n      parsedServices,\n      parsedResourceTypes,\n      accountSASSignatureValues.protocol,\n      accountSASSignatureValues.startsOn,\n      accountSASSignatureValues.expiresOn,\n      accountSASSignatureValues.ipRange,\n    ),\n    stringToSign: stringToSign,\n  };\n}\n",
+      "contentHash": "0e790c4f18aeae89b5c0778ccfd6ddb8811c5a2e60bf57ec00121f861d2c1a38",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/AccountSASSignatureValues.ts",
+      "startLine": 1,
+      "endLine": 160,
+      "kind": "unknown",
+      "id": "903ed5d739ea2c5670da9a79563a25f9e5835201dabb32ae44ca8b9cbd5b2260"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/Clients.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { TokenCredential } from \"@azure/core-auth\";\nimport { isTokenCredential } from \"@azure/core-auth\";\nimport type {\n  RequestBodyType as HttpRequestBody,\n  TransferProgressEvent,\n} from \"@azure/core-rest-pipeline\";\nimport { isNodeLike } from \"@azure/core-util\";\nimport type { AbortSignalLike } from \"@azure/abort-controller\";\nimport type { NodeJSReadableStream, UserDelegationKey } from \"@azure/storage-common\";\nimport type {\n  CopyFileSmbInfo,\n  DeleteSnapshotsOptionType,\n  DirectoryCreateResponse,\n  DirectoryDeleteResponse,\n  DirectoryGetPropertiesResponse,\n  DirectoryItem,\n  DirectoryListFilesAndDirectoriesSegmentResponse,\n  DirectoryListHandlesResponse,\n  DirectorySetMetadataResponse,\n  DirectorySetPropertiesResponse,\n  DirectoryForceCloseHandlesHeaders,\n  FileAbortCopyResponse,\n  FileCreateResponse,\n  FileDeleteResponse,\n  FileDownloadResponseModel,\n  FileForceCloseHandlesHeaders,\n  FileGetPropertiesResponse,\n  FileGetRangeListHeaders,\n  FileGetRangeListDiffResponse,\n  FileItem,\n  FileListHandlesResponse,\n  FilePermissionFormat,\n  FileSetHTTPHeadersResponse,\n  FileSetMetadataResponse,\n  FileStartCopyResponse,\n  FileUploadRangeFromURLResponse,\n  FileUploadRangeResponse,\n  HandleItem,\n  LeaseAccessConditions,\n  ModeCopyMode,\n  OwnerCopyMode,\n  RangeModel,\n  ShareCreatePermissionResponse,\n  ShareCreateResponse,\n  ShareCreateSnapshotResponse,\n  ShareDeleteResponse,\n  ShareFileRange,\n  ShareGetAccessPolicyHeaders,\n  ShareGetPermissionResponse,\n  ShareGetPropertiesResponseModel,\n  ShareGetStatisticsResponseModel,\n  ShareSetAccessPolicyResponse,\n  ShareSetMetadataResponse,\n  ShareSetQuotaResponse,\n  SignedIdentifierModel,\n  SourceModifiedAccessConditions,\n  ShareAccessTier,\n  ShareSetPropertiesResponse,\n  ShareRootSquash,\n  FileRenameResponse,\n  DirectoryRenameResponse,\n  FileLastWrittenMode,\n  ShareFileRangeList,\n  ShareCreateHeaders,\n  ShareGetPropertiesHeaders,\n  ShareDeleteHeaders,\n  ShareSetMetadataHeaders,\n  ShareSetAccessPolicyHeaders,\n  ShareCreateSnapshotHeaders,\n  ShareSetPropertiesHeaders,\n  ShareGetStatisticsHeaders,\n  ShareStats,\n  ShareCreatePermissionHeaders,\n  ShareGetPermissionHeaders,\n  SharePermission,\n  DirectoryCreateHeaders,\n  DirectorySetPropertiesHeaders,\n  DirectoryGetPropertiesHeaders,\n  DirectoryDeleteHeaders,\n  DirectorySetMetadataHeaders,\n  DirectoryListFilesAndDirectoriesSegmentHeaders,\n  DirectoryListHandlesHeaders,\n  DirectoryRenameHeaders,\n  FileCreateHeaders,\n  FileGetPropertiesHeaders,\n  FileDeleteHeaders,\n  FileSetMetadataHeaders,\n  FileUploadRangeHeaders,\n  FileUploadRangeFromURLHeaders,\n  FileStartCopyHeaders,\n  FileAbortCopyHeaders,\n  FileListHandlesHeaders,\n  FileCreateHardLinkResponse,\n  FileSetHTTPHeadersHeaders,\n  FileCreateHardLinkHeaders,\n  FileCreateSymbolicLinkHeaders,\n  FileCreateSymbolicLinkResponse,\n  FileGetSymbolicLinkResponse,\n  FileGetSymbolicLinkHeaders,\n} from \"./generatedModels.js\";\nimport type {\n  FileCreateOptionalParams,\n  FileRenameHeaders,\n  FileUploadRangeOptionalParams,\n  ListFilesAndDirectoriesSegmentResponse as GeneratedListFilesAndDirectoriesSegmentResponse,\n  ListHandlesResponse as GeneratedListHandlesResponse,\n  LeaseDurationType,\n  LeaseStateType,\n  LeaseStatusType,\n} from \"./generated-classic-models.js\";\nimport type {\n  ShareOperations,\n  DirectoryOperations,\n  FileOperations,\n  ListFilesIncludeType,\n  ShareFileRangeListSegment,\n  FileDownloadOptionalParams as FileDownloadOptionalParamsInternal,\n} from \"./generated/index.js\";\nimport type { Pipeline, PipelineLike } from \"./Pipeline.js\";\nimport { isPipelineLike, newPipeline } from \"./Pipeline.js\";\nimport {\n  DEFAULT_MAX_DOWNLOAD_RETRY_REQUESTS,\n  DEFAULT_HIGH_LEVEL_CONCURRENCY,\n  FILE_MAX_SIZE_BYTES,\n  FILE_RANGE_MAX_SIZE_BYTES,\n  URLConstants,\n} from \"./utils/constants.js\";\nimport type { WithResponse } from \"./utils/utils.common.js\";\nimport {\n  appendToURLPath,\n  setURLParameter,\n  truncatedISO8061Date,\n  extractConnectionStringParts,\n  getShareNameAndPathFromUrl,\n  appendToURLQuery,\n  httpAuthorizationToString,\n  setURLPath,\n  setURLQueries,\n  EscapePath,\n  ConvertInternalResponseOfListFiles,\n  ConvertInternalResponseOfListHandles,\n  assertResponse,\n  adjustResponse,\n  removeEmptyString,\n  extractShareFileRangeItems,\n  asSharePermission,\n  parseOctalFileMode,\n  toOctalFileMode,\n  setUploadChecksumParameters,\n  assertNotFileIdAddressed,\n  getFileIdFromURL,\n  setFileIdOnShareURL,\n  StringEncodedToString,\n} from \"./utils/utils.common.js\";\nimport { Credential } from \"@azure/storage-common\";\nimport { StorageSharedKeyCredential } from \"@azure/storage-common\";\nimport { AnonymousCredential } from \"@azure/storage-common\";\nimport { tracingClient } from \"./utils/tracing.js\";\nimport type { CommonOptions } from \"./StorageClient.js\";\nimport { StorageClient } from \"./StorageClient.js\";\nimport type { PageSettings, PagedAsyncIterableIterator } from \"@azure/core-paging\";\nimport { FileDownloadResponse } from \"./FileDownloadResponse.js\";\nimport type { Range } from \"./Range.js\";\nimport { rangeToString } from \"./Range.js\";\nimport {\n  CloseHandlesInfo,\n  FileAndDirectoryCreateCommonOptions,\n  FileAndDirectorySetPropertiesCommonOptions,\n  FileHttpHeaders,\n  Metadata,\n  ShareProtocols,\n  HttpAuthorization,\n  ShareClientOptions,\n  ShareClientConfig,\n  FilePosixProperties,\n  TimeNowType,\n  StorageChecksumAlgorithm,\n} from \"./models.js\";\nimport {\n  fileAttributesToString,\n  fileCreationTimeToString,\n  fileLastWriteTimeToString,\n  validateAndSetDefaultsForFileAndDirectoryCreateCommonOptions,\n  validateAndSetDefaultsForFileAndDirectorySetPropertiesCommonOptions,\n  toShareProtocolsString,\n  toShareProtocols,\n  fileChangeTimeToString,\n  rawHeadersToMetadata,\n  metadataToRawHeaders,\n} from \"./models.js\";\nimport { Batch } from \"./utils/Batch.js\";\nimport { BufferScheduler } from \"./utils/BufferScheduler.js\";\nimport {\n  fsStat,\n  fsCreateReadStream,\n  readStreamToLocalFile,\n  streamToBuffer,\n} from \"./utils/utils.js\";\nimport type { StorageClientContext } from \"./StorageClient.js\";\nimport { randomUUID } from \"@azure/core-util\";\nimport {\n  generateFileSASQueryParameters,\n  generateFileSASQueryParametersInternal,\n} from \"./FileSASSignatureValues.js\";\nimport type { ShareSASPermissions } from \"./ShareSASPermissions.js\";\nimport type { SASProtocol } from \"./SASQueryParameters.js\";\nimport type { SasIPRange } from \"./SasIPRange.js\";\nimport type { FileSASPermissions } from \"./FileSASPermissions.js\";\nimport type { Readable } from \"node:stream\";\nimport {\n  StorageCRC64Calculator,\n  structuredMessageDecodingBrowser,\n  structuredMessageDecodingStream,\n} from \"@azure/storage-common\";\n\nexport type { ShareClientOptions, ShareClientConfig } from \"./models.js\";\n\n/**\n * Options to configure the {@link ShareClient.create} operation.\n */\nexport interface ShareCreateOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * A name-value pair to associate with a file storage object.\n   */\n  metadata?: { [propertyName: string]: string };\n\n  /**\n   * Specifies the maximum size of the share, in\n   * gigabytes.\n   */\n  quota?: number;\n\n  /**\n   * Specifies the access tier of the share. Possible values include: 'TransactionOptimized',\n   * 'Hot', 'Cool'\n   */\n  accessTier?: ShareAccessTier;\n\n  /**\n   * Supported in version 2020-02-10 and above. Specifies the enabled protocols on the share. If not specified, the default is SMB.\n   */\n  protocols?: ShareProtocols;\n  /**\n   * Root squash to set on the share.  Only valid for NFS shares. Possible values include:\n   * 'NoRootSquash', 'RootSquash', 'AllSquash'.\n   */\n  rootSquash?: ShareRootSquash;\n\n  /**\n   * Specifies whether the snapshot virtual directory should be accessible at the root of share mount point when NFS is enabled.\n   * If not specified, the default is true.\n   */\n  enableSnapshotVirtualDirectoryAccess?: boolean;\n\n  /**\n   * Optional. Boolean. Default if not specified is false. This property enables paid bursting.\n   */\n  paidBurstingEnabled?: boolean;\n\n  /**\n   * Optional. Integer. Default if not specified is the maximum throughput the file share can support. Current maximum for a file share is 10,340  MiB/sec.\n   */\n  paidBurstingMaxBandwidthMibps?: number;\n\n  /**\n   * Optional. Integer. Default if not specified is the maximum IOPS the file share can support. Current maximum for a file share is 102,400 IOPS.\n   */\n  paidBurstingMaxIops?: number;\n  /**\n   * Optional. Supported in version 2025-01-05 and later. Only allowed for provisioned v2 file shares.\n   * Specifies the provisioned number of input/output operations per second (IOPS) of the share. If this is not specified, the provisioned IOPS is set to value calculated based on recommendation formula.\n   */\n  shareProvisionedIops?: number;\n\n  /** Optional. Supported in version 2025-01-05 and later. Only allowed for provisioned v2 file shares. Specifies the provisioned bandwidth of the share, in mebibytes per second (MiBps). If this is not specified, the provisioned bandwidth is set to value calculated based on recommendation formula. */\n  shareProvisionedBandwidthMibps?: number;\n\n  /**\n   * Optional. Specifies whether change feed is enabled on the share. If not specified, change feed\n   * is not enabled.\n   */\n  enableChangeFeed?: boolean;\n\n  /**\n   * Optional. Specifies the number of days that the share's change feed records are retained.\n   * Valid values are between 1 and 365. Requires `enableChangeFeed` to be true. If change feed is\n   * enabled without this value, the default is 7 days.\n   */\n  changeFeedRetentionInDays?: number;\n}\n\n/**\n * Options to configure the {@link ShareClient.delete} operation.\n */\nexport interface ShareDeleteMethodOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * Specifies the option\n   * include to delete the base share and all of its snapshots. Possible values\n   * include: 'include'\n   */\n  deleteSnapshots?: DeleteSnapshotsOptionType;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.setMetadata} operation.\n */\nexport interface ShareSetMetadataOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.setAccessPolicy} operation.\n */\nexport interface ShareSetAccessPolicyOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.getAccessPolicy} operation.\n */\nexport interface ShareGetAccessPolicyOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.exists} operation.\n */\nexport interface ShareExistsOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.getProperties} operation.\n */\nexport interface ShareGetPropertiesOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.setQuota} operation.\n */\nexport interface ShareSetQuotaOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Options to configure the {@link ShareClient.setProperties} operation.\n */\nexport interface ShareSetPropertiesOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n\n  /**\n   * Specifies the access tier of the share. Possible values include: 'TransactionOptimized',\n   * 'Hot', 'Cool'.\n   */\n  accessTier?: ShareAccessTier;\n\n  /**\n   * Specifies the maximum size of the share, in gigabytes.\n   */\n  quotaInGB?: number;\n\n  /**\n   * Root squash to set on the share.  Only valid for NFS shares. Possible values include:\n   * 'NoRootSquash', 'RootSquash', 'AllSquash'.\n   */\n  rootSquash?: ShareRootSquash;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n\n  /**\n   * Specifies whether the snapshot virtual directory should be accessible at the root of share mount point when NFS is enabled.\n   * If not specified, the default is true.\n   */\n  enableSnapshotVirtualDirectoryAccess?: boolean;\n\n  /**\n   * Optional. Boolean. Default if not specified is false. This property enables paid bursting.\n   */\n  paidBurstingEnabled?: boolean;\n\n  /**\n   * Optional. Integer. Default if not specified is the maximum throughput the file share can support. Current maximum for a file share is 10,340  MiB/sec.\n   */\n  paidBurstingMaxBandwidthMibps?: number;\n\n  /**\n   * Optional. Integer. Default if not specified is the maximum IOPS the file share can support. Current maximum for a file share is 102,400 IOPS.\n   */\n  paidBurstingMaxIops?: number;\n\n  /**\n   * Optional. Supported in version 2025-01-05 and later. Only allowed for provisioned v2 file shares.\n   * Specifies the provisioned number of input/output operations per second (IOPS) of the share. If this is not specified, the provisioned IOPS is set to value calculated based on recommendation formula.\n   */\n  shareProvisionedIops?: number;\n\n  /** Optional. Supported in version 2025-01-05 and later. Only allowed for provisioned v2 file shares. Specifies the provisioned bandwidth of the share, in mebibytes per second (MiBps).\n   * If this is not specified, the provisioned bandwidth is set to value calculated based on recommendation formula.\n   */\n  shareProvisionedBandwidthMibps?: number;\n\n  /**\n   * Optional. Specifies whether change feed is enabled on the share. If not specified, the share's\n   * current setting is unchanged.\n   */\n  enableChangeFeed?: boolean;\n\n  /**\n   * Optional. Specifies the number of days that the share's change feed records are retained.\n   * Valid values are between 1 and 365. Once change feed is enabled on the share, this value can be\n   * updated on its own. If not specified, the share keeps its current retention, which defaults to\n   * 7 days.\n   */\n  changeFeedRetentionInDays?: number;\n}\n\n/**\n * Options to configure the {@link ShareClient.getStatistics} operation.\n */\nexport interface ShareGetStatisticsOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * If specified, the operation only succeeds if the resource's lease is active and matches this ID.\n   */\n  leaseAccessConditions?: LeaseAccessConditions;\n}\n\n/**\n * Signed Identifier\n */\nexport interface SignedIdentifier {\n  /**\n   * a unique id\n   */\n  id: string;\n  /**\n   * Access Policy\n   */\n  accessPolicy: {\n    /**\n     * the date-time the policy is active.\n     */\n    startsOn: Date;\n    /**\n     * the date-time the policy expires.\n     */\n    expiresOn: Date;\n    /**\n     * the permissions for the acl policy\n     * @see https://learn.microsoft.com/rest/api/storageservices/set-share-acl\n     */\n    permissions: string;\n  };\n}\n\nexport declare type ShareGetAccessPolicyResponse = WithResponse<\n  {\n    signedIdentifiers: SignedIdentifier[];\n  } & ShareGetAccessPolicyHeaders,\n  ShareGetAccessPolicyHeaders,\n  SignedIdentifierModel[]\n>;\n\n/**\n * Options to configure the {@link ShareClient.createSnapshot} operation.\n */\nexport interface ShareCreateSnapshotOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n  /**\n   * A name-value pair to associate with a file storage object.\n   */\n  metadata?: { [propertyName: string]: string };\n}\n\n/**\n * Options to configure the {@link ShareClient.createPermission} operation.\n */\nexport interface ShareCreatePermissionOptions extends CommonOptions {\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n}\n/**\n * Options to configure the {@link ShareClient.getPermission} operation.\n */\nexport interface ShareGetPermissionOptions extends CommonOptions {\n  /**\n   * Optional. Available for version 2023-06-01 and later. Specifies the format in which the permission is returned.\n   * Acceptable values are SDDL or binary. If x-ms-file-permission-format is unspecified or explicitly set to SDDL, the permission is returned in SDDL format.\n   * If x-ms-file-permission-format is explicitly set to binary, the permission is returned as a base64 string representing the binary encoding of the permission\n   */\n  filePermissionFormat?: FilePermissionFormat;\n  /**\n   * An implementation of the `AbortSignalLike` interface to signal the request to cancel the operation.\n   * For example, use the &commat;azure/abort-controller to create an `AbortSignal`.\n   */\n  abortSignal?: AbortSignalLike;\n}\n\n/**\n * Response data for the {@link ShareClient.getStatistics} Operation.\n */\nexport type ShareGetStatisticsResponse = ShareGetStatisticsResponseModel & {\n  /**\n   * @deprecated shareUsage is going to be deprecated. Please use ShareUsageBytes instead.\n   *\n   * The approximate size of the data stored on the share, rounded up to the nearest gigabyte. Note\n   * that this value may not include all recently created or recently resized files.\n   */\n  shareUsage: number;\n};\n\n/**\n * Contains response data for the {@link ShareClient.createIfNotExists} operation.\n */\nexport interface ShareCreateIfNotExistsResponse extends ShareCreateResponse {\n  /**\n   * Indicate whether the share is successfully created. Is false when the share is not changed as it already exists.\n   */\n  succeeded: boolean;\n}\n\n/**\n * Contains response data for the {@link ShareClient.deleteIfExists} operation.\n */\nexport interface ShareDeleteIfExistsResponse extends ShareDeleteResponse {\n  /**\n   * Indicate whether the share is successfully deleted. Is false if the share does not exist in the first place.\n   */\n  succeeded: boolean;\n}\n\n/**\n * Contains response data for the {@link ShareClient.getProperties} operation.\n */\nexport type ShareGetPropertiesResponse = ShareGetPropertiesResponseModel & {\n  /**\n   * The protocols that have been enabled on the share.\n   */\n  protocols?: ShareProtocols;\n};\n\n/**\n * Common options of the {@link ShareGenerateSasUrlOptions} and {@link FileGenerateSasUrlOptions}.\n */\nexport interface CommonGenerateSasUrlOptions {\n  /**\n   * The version of the service this SAS will target. If not specified, it will default to the version targeted by the\n   * library.\n   */\n  version?: string;\n\n  /**\n   * Optional. SAS protocols, HTTPS only or HTTPSandHTTP\n   */\n  protocol?: SASProtocol;\n\n  /**\n   * Optional. When the SAS will take effect.\n   */\n  startsOn?: Date;\n\n  /**\n   * Optional only when identifier is provided. The time after which the SAS will no longer work.\n   */\n  expiresOn?: Date;\n\n  /**\n   * Optional. IP ranges allowed in this SAS.\n   */\n  ipRange?: SasIPRange;\n\n  /**\n   * Optional. The name of the access policy on the share this SAS references if any.\n   *\n   * @see https://learn.microsoft.com/rest/api/storageservices/establishing-a-stored-access-policy\n   */\n  identifier?: string;\n\n  /**\n   * Optional. The cache-control header for the SAS.\n   */\n  cacheControl?: string;\n\n  /**\n   * Optional. The content-disposition header for the SAS.\n   */\n  contentDisposition?: string;\n\n  /**\n   * Optional. The content-encoding header for the SAS.\n   */\n  contentEncoding?: string;\n\n  /**\n   * Optional. The content-language header for the SAS.\n   */\n  contentLanguage?: string;\n\n  /**\n   * Optional. The content-type header for the SAS.\n   */\n  contentType?: string;\n}\n\n/**\n * Options to configure {@link ShareClient.generateSasUrl} operation.\n */\nexport interface ShareGenerateSasUrlOptions extends CommonGenerateSasUrlOptions {\n  /**\n   * Optional only when identifier is provided. Specifies the list of permissions to be associated with the SAS.\n   */\n  permissions?: ShareSASPermissions;\n}\n\n/**\n * A ShareClient represents a URL to the Azure Storage share allowing you to manipulate its directories and files.\n */\nexport class ShareClient extends StorageClient {\n  /**\n   * Share operation context provided by protocol layer.\n   */\n  private context: ShareOperations;\n\n  private _name: string;\n\n  private shareClientConfig?: ShareClientConfig;\n\n  /**\n   * The name of the share\n   */\n  public get name(): string {\n    return this._name;\n  }\n\n  /**\n   * @param connectionString - Account connection string or a SAS connection string of an Azure storage account.\n   *                                  [ Note - Account connection string can only be used in NODE.JS runtime. ]\n   *                                  Account connection string example -\n   *                                  `DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=accountKey;EndpointSuffix=core.windows.net`\n   *                                  SAS connection string example -",
+      "contentHash": "af03a08af73f988ada49f1a09d048f14e21f9fbbd08ddc84720d4d61b57d1ab3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/Clients.ts",
+      "startLine": 1,
+      "endLine": 723,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse-browser.mts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n// FileDownloadResponse is only available in Node.js runtime.\nexport class FileDownloadResponse {\n  _response: any;\n\n  constructor(..._args: any[]) {\n    throw new Error(\"FileDownloadResponse is not supported in the browser.\");\n  }\n}\n",
+      "contentHash": "8cfc7eeca1af987671c06f383d7a12a8e46630486d67c81ba740544e63a0d730",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/FileDownloadResponse-browser.mts",
+      "startLine": 1,
+      "endLine": 11,
+      "kind": "unknown",
+      "id": "7da9820c6f30c76283aa83749fc26e520bc203bf0f5b466139884d9ab2e4372b"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse-react-native.mts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n// FileDownloadResponse is only available in Node.js runtime.\nexport class FileDownloadResponse {\n  _response: any;\n\n  constructor(..._args: any[]) {\n    throw new Error(\"FileDownloadResponse is not supported in React Native.\");\n  }\n}\n",
+      "contentHash": "d66ff63cdb261cd466d2dcec05515a632b9fc4a5abebd1675472e509af78584c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/FileDownloadResponse-react-native.mts",
+      "startLine": 1,
+      "endLine": 11,
+      "kind": "unknown",
+      "id": "7cb54feabcb328cbea9f572ac1680565d455f35b97bd192ba2e2b682ce4862e4"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport { isNodeLike } from \"@azure/core-util\";\nimport type { NodeJSReadableStream } from \"@azure/storage-common\";\nimport type {\n  CopyStatusType,\n  FileDownloadHeaders,\n  FileDownloadResponseModel,\n  LeaseDurationType,\n  LeaseStateType,\n  LeaseStatusType,\n} from \"./generatedModels.js\";\nimport type { FilePosixProperties, Metadata } from \"./models.js\";\nimport type {\n  ReadableStreamGetter,\n  RetriableReadableStreamOptions,\n} from \"./utils/RetriableReadableStream.js\";\nimport { RetriableReadableStream } from \"./utils/RetriableReadableStream.js\";\nimport type { HttpResponse, WithResponse } from \"./utils/utils.common.js\";\nimport { assertResponse } from \"./utils/utils.common.js\";\nimport { structuredMessageDecodingStream } from \"@azure/storage-common\";\n\n/**\n * ONLY AVAILABLE IN NODE.JS RUNTIME.\n *\n * FileDownloadResponse implements the `FileDownloadResponseModel` interface, and in a Node.js runtime it will\n * automatically retry when its internal read stream unexpectedly ends. (This kind of unexpected end cannot\n * trigger retries defined in the pipeline retry policy.)\n *\n * The {@link readableStreamBody} stream will retry beneath the `ReadableStream` layer, so you can just use it as\n * a normal Node.js Readable stream.\n */\nexport class FileDownloadResponse implements FileDownloadResponseModel {\n  /**\n   * Indicates that the service supports\n   * requests for partial file content.\n   *\n   * @readonly\n   */\n  public get acceptRanges(): string | undefined {\n    return this.originalResponse.acceptRanges;\n  }\n\n  /**\n   * Returnes if it was previously specified\n   * for the file.\n   *\n   * @readonly\n   */\n  public get cacheControl(): string | undefined {\n    return this.originalResponse.cacheControl;\n  }\n\n  /**\n   * Returns the value that was specified\n   * for the 'x-ms-content-disposition' header and specifies how to process the\n   * response.\n   *\n   * @readonly\n   */\n  public get contentDisposition(): string | undefined {\n    return this.originalResponse.contentDisposition;\n  }\n\n  /**\n   * Returns the value that was specified\n   * for the Content-Encoding request header.\n   *\n   * @readonly\n   */\n  public get contentEncoding(): string | undefined {\n    return this.originalResponse.contentEncoding;\n  }\n\n  /**\n   * Returns the value that was specified\n   * for the Content-Language request header.\n   *\n   * @readonly\n   */\n  public get contentLanguage(): string | undefined {\n    return this.originalResponse.contentLanguage;\n  }\n\n  /**\n   * The number of bytes present in the\n   * response body.\n   *\n   * @readonly\n   */\n  public get contentLength(): number | undefined {\n    return this.originalResponse.contentLength;\n  }\n\n  /**\n   * If the file has an MD5 hash and the\n   * request is to read the full file, this response header is returned so that\n   * the client can check for message content integrity. If the request is to\n   * read a specified range and the 'x-ms-range-get-content-md5' is set to\n   * true, then the request returns an MD5 hash for the range, as long as the\n   * range size is less than or equal to 4 MB. If neither of these sets of\n   * conditions is true, then no value is returned for the 'Content-MD5'\n   * header.\n   *\n   * @readonly\n   */\n  public get contentMD5(): Uint8Array | undefined {\n    return this.originalResponse.contentMD5;\n  }\n\n  /**\n   * Indicates the range of bytes returned if\n   * the client requested a subset of the file by setting the Range request\n   * header.\n   *\n   * @readonly\n   */\n  public get contentRange(): string | undefined {\n    return this.originalResponse.contentRange;\n  }\n\n  /**\n   * The content type specified for the file.\n   * The default content type is 'application/octet-stream'\n   *\n   * @readonly\n   */\n  public get contentType(): string | undefined {\n    return this.originalResponse.contentType;\n  }\n\n  /**\n   * Conclusion time of the last attempted\n   * Copy File operation where this file was the destination file. This value\n   * can specify the time of a completed, aborted, or failed copy attempt.\n   *\n   * @readonly\n   */\n  public get copyCompletedOn(): Date | undefined {\n    return this.originalResponse.copyCompletedOn;\n  }\n\n  /**\n   * String identifier for the last attempted Copy\n   * File operation where this file was the destination file.\n   *\n   * @readonly\n   */\n  public get copyId(): string | undefined {\n    return this.originalResponse.copyId;\n  }\n\n  /**\n   * Contains the number of bytes copied and\n   * the total bytes in the source in the last attempted Copy File operation\n   * where this file was the destination file. Can show between 0 and\n   * Content-Length bytes copied.\n   *\n   * @readonly\n   */\n  public get copyProgress(): string | undefined {\n    return this.originalResponse.copyProgress;\n  }\n\n  /**\n   * URL up to 2KB in length that specifies the\n   * source file used in the last attempted Copy File operation where this file\n   * was the destination file.\n   *\n   * @readonly\n   */\n  public get copySource(): string | undefined {\n    return this.originalResponse.copySource;\n  }\n\n  /**\n   * State of the copy operation\n   * identified by 'x-ms-copy-id'. Possible values include: 'pending',\n   * 'success', 'aborted', 'failed'\n   *\n   * @readonly\n   */\n  public get copyStatus(): CopyStatusType | undefined {\n    return this.originalResponse.copyStatus;\n  }\n\n  /**\n   * Only appears when\n   * x-ms-copy-status is failed or pending. Describes cause of fatal or\n   * non-fatal copy operation failure.\n   *\n   * @readonly\n   */\n  public get copyStatusDescription(): string | undefined {\n    return this.originalResponse.copyStatusDescription;\n  }\n\n  /**\n   * A UTC date/time value generated by the service that\n   * indicates the time at which the response was initiated.\n   *\n   * @readonly\n   */\n  public get date(): Date | undefined {\n    return this.originalResponse.date;\n  }\n\n  /**\n   * The ETag contains a value that you can use to\n   * perform operations conditionally, in quotes.\n   *\n   * @readonly\n   */\n  public get etag(): string | undefined {\n    return this.originalResponse.etag;\n  }\n\n  public get errorCode(): string | undefined {\n    return this.originalResponse.errorCode;\n  }\n\n  /**\n   * If the file has a MD5 hash, and if\n   * request contains range header (Range or x-ms-range), this response header\n   * is returned with the value of the whole file's MD5 value. This value may\n   * or may not be equal to the value returned in Content-MD5 header, with the\n   * latter calculated from the requested range.\n   *\n   * @readonly\n   */\n  public get fileContentMD5(): Uint8Array | undefined {\n    return this.originalResponse.fileContentMD5;\n  }\n\n  /**\n   * The value of this header is set to\n   * true if the file data and application metadata are completely encrypted\n   * using the specified algorithm. Otherwise, the value is set to false (when\n   * the file is unencrypted, or if only parts of the file/application metadata\n   * are encrypted).\n   *\n   * @readonly\n   */\n  public get isServerEncrypted(): boolean | undefined {\n    return this.originalResponse.isServerEncrypted;\n  }\n\n  /**\n   * Returns the date and time the file was last\n   * modified. Any operation that modifies the file or its properties updates\n   * the last modified time.\n   *\n   * @readonly\n   */\n  public get lastModified(): Date | undefined {\n    return this.originalResponse.lastModified;\n  }\n\n  /**\n   * A name-value pair\n   * to associate with a file storage object.\n   *\n   * @readonly\n   */\n  public get metadata(): Metadata | undefined {\n    return this.originalResponse.metadata;\n  }\n\n  /**\n   * This header uniquely identifies the request\n   * that was made and can be used for troubleshooting the request.\n   *\n   * @readonly\n   */\n  public get requestId(): string | undefined {\n    return this.originalResponse.requestId;\n  }\n\n  /**\n   * Indicates the version of the File service used\n   * to execute the request.\n   *\n   * @readonly\n   */\n  public get version(): string | undefined {\n    return this.originalResponse.version;\n  }\n\n  /**\n   * Attributes set for the file.\n   *\n   * @readonly\n   */\n  public get fileAttributes(): string | undefined {\n    return this.originalResponse.fileAttributes;\n  }\n\n  /**\n   * Creation time for the file.\n   *\n   * @readonly\n   */\n  public get fileCreatedOn(): Date | undefined {\n    return this.originalResponse.fileCreatedOn;\n  }\n\n  /**\n   * Last write time for the file.\n   *\n   * @readonly\n   */\n  public get fileLastWriteOn(): Date | undefined {\n    return this.originalResponse.fileLastWriteOn;\n  }\n\n  /**\n   * Change time for the file.\n   *\n   * @readonly\n   */\n  public get fileChangeOn(): Date | undefined {\n    return this.originalResponse.fileChangeOn;\n  }\n\n  /**\n   * Key of the permission set for the file.\n   *\n   * @readonly\n   */\n  public get filePermissionKey(): string | undefined {\n    return this.originalResponse.filePermissionKey;\n  }\n\n  /**\n   * The fileId of the file.\n   *\n   * @readonly\n   */\n  public get fileId(): string | undefined {\n    return this.originalResponse.fileId;\n  }\n\n  /**\n   * The parent fileId of the file.\n   *\n   * @readonly\n   */\n  public get fileParentId(): string | undefined {\n    return this.originalResponse.fileParentId;\n  }\n\n  /**\n   * The response body as a browser Blob.\n   * Always undefined in node.js.\n   *\n   * @readonly\n   */\n  public get contentAsBlob(): Promise<Blob> | undefined {\n    return this.originalResponse.blobBody;\n  }\n\n  /**\n   * When a file is leased, specifies whether the lease is of infinite or fixed duration. Possible\n   * values include: 'infinite', 'fixed'\n   */\n  public get leaseDuration(): LeaseDurationType | undefined {\n    return this.originalResponse.leaseDuration;\n  }\n\n  /**\n   * Lease state of the file. Possible values include: 'available', 'leased', 'expired',\n   * 'breaking', 'broken'\n   */\n  public get leaseState(): LeaseStateType | undefined {\n    return this.originalResponse.leaseState;\n  }\n\n  /**\n   * The current lease status of the file. Possible values include: 'locked', 'unlocked'\n   */\n  public get leaseStatus(): LeaseStatusType | undefined {\n    return this.originalResponse.leaseStatus;\n  }\n\n  /**\n   * Properties of NFS files\n   */\n  public get posixProperties(): FilePosixProperties | undefined {\n    return this.originalResponse.posixProperties;\n  }\n\n  public get structuredBodyType(): string | undefined {\n    return this.originalResponse.structuredBodyType;\n  }\n\n  public get structuredContentLength(): number | undefined {\n    return this.originalResponse.structuredContentLength;\n  }\n\n  /**\n   * The response body as a node.js Readable stream.\n   * Always undefined in the browser.\n   *\n   * It will automatically retry when internal read stream unexpected ends.\n   *\n   * @readonly\n   */\n  public get readableStreamBody(): NodeJSReadableStream | undefined {\n    return isNodeLike ? this.fileDownloadStream : undefined;\n  }\n\n  public get _response(): HttpResponse & {\n    parsedHeaders: FileDownloadHeaders;\n  } {\n    return this.originalResponse._response;\n  }\n\n  private originalResponse: WithResponse<FileDownloadResponseModel, FileDownloadHeaders>;\n  private fileDownloadStream?: RetriableReadableStream;\n\n  /**\n   * Creates an instance of FileDownloadResponse.\n   *\n   * @param originalResponse -\n   * @param getter -\n   * @param offset -\n   * @param count -\n   * @param options -\n   */\n  public constructor(\n    originalResponse: FileDownloadResponseModel,\n    getter: ReadableStreamGetter,\n    offset: number,\n    count: number,\n    options: RetriableReadableStreamOptions = {},\n  ) {\n    this.originalResponse = assertResponse<FileDownloadResponseModel, FileDownloadHeaders>(\n      originalResponse,\n    );\n    const bodyStream = this.originalResponse.structuredBodyType\n      ? structuredMessageDecodingStream(this.originalResponse.readableStreamBody!, {})\n      : this.originalResponse.readableStreamBody!;\n    this.fileDownloadStream = new RetriableReadableStream(\n      bodyStream,\n      getter,\n      offset,\n      count,\n      options,\n    );\n  }\n}\n",
+      "contentHash": "e8e6008cc3e19ddf35067687dbf45a302af9254946e1ca8ae5b64eb604ff0704",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/src/FileDownloadResponse.ts",
+      "startLine": 1,
+      "endLine": 452,
+      "kind": "unknown",
+      "id": "b4dcb30cfb26a87a87ccb0a48a935def1f7702d05e65f6f8dc963a873d9688a9"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/storage-file-share/package.json",
+      "text": "{\n  \"name\": \"@azure/storage-file-share\",\n  \"sdk-type\": \"client\",\n  \"version\": \"12.34.0-beta.2\",\n  \"description\": \"Microsoft Azure Storage SDK for JavaScript - File\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"react-native\": \"./dist/react-native/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"tsc -p tsconfig.samples.json\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\" \\\"samples-dev/**/*.ts\\\" \\\"*.{js,json}\\\"\",\n    \"clean\": \"rimraf --glob dist dist-* types temp statistics.html coverage coverage-browser .nyc_output *.tgz *.log test*.xml TEST*.xml\",\n    \"clean:samples\": \"rimraf samples/v12/javascript/node_modules samples/v12/typescript/node_modules samples/v12/typescript/dist samples/v12/typescript/package-lock.json samples/v12/javascript/package-lock.json\",\n    \"execute:samples\": \"dev-tool samples run samples-dev\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\" \\\"samples-dev/**/*.ts\\\" \\\"*.{js,mjs,json}\\\"\",\n    \"generate:client\": \"tsp-client update && npm run format\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"npm run test:node && npm run test:browser\",\n    \"test:browser\": \"npm run clean && dev-tool run build-package && dev-tool run build-test && dev-tool run test:vitest --browser\",\n    \"test:node\": \"dev-tool run build-test --no-browser-test && dev-tool run test:vitest\",\n    \"test:node:esm\": \"dev-tool run test:vitest --esm\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"files\": [\n    \"dist/\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/storage/storage-file-share\"\n  },\n  \"keywords\": [\n    \"azure\",\n    \"storage\",\n    \"file\",\n    \"cloud\",\n    \"node.js\",\n    \"typescript\",\n    \"javascript\",\n    \"browser\"\n  ],\n  \"author\": \"Microsoft Corporation\",\n  \"license\": \"MIT\",\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/storage/storage-file-share/README.md\",\n  \"sideEffects\": false,\n  \"//metadata\": {\n    \"constantPaths\": [\n      {\n        \"path\": \"src/utils/constants.ts\",\n        \"prefix\": \"SDK_VERSION\"\n      }\n    ]\n  },\n  \"//sampleConfiguration\": {\n    \"skip\": [\n      \"advancedRequestOptions.js\",\n      \"anonymousAuth.js\",\n      \"shareServiceClient.js\",\n      \"customPipeline.js\",\n      \"listFilesAndDirectories.js\",\n      \"listShares.js\",\n      \"sharedKeyAuth.js\"\n    ],\n    \"productName\": \"Azure Storage File Share\",\n    \"productSlugs\": [\n      \"azure\",\n      \"azure-storage\"\n    ],\n    \"requiredResources\": {\n      \"Azure Storage Account\": \"https://learn.microsoft.com/azure/storage/common/storage-account-overview\"\n    }\n  },\n  \"dependencies\": {\n    \"@azure/abort-controller\": \"^2.1.2\",\n    \"@azure/core-auth\": \"^1.10.1\",\n    \"@azure/core-client\": \"^1.10.2\",\n    \"@azure/core-paging\": \"^1.6.2\",\n    \"@azure/core-rest-pipeline\": \"^1.24.0\",\n    \"@azure/core-tracing\": \"^1.3.1\",\n    \"@azure/core-util\": \"^1.13.1\",\n    \"@azure/logger\": \"^1.3.0\",\n    \"@azure/storage-common\": \"12.6.0-beta.2\",\n    \"@azure-rest/core-client\": \"^2.7.0\",\n    \"events\": \"^3.3.0\",\n    \"fast-xml-parser\": \"^5.9.3\",\n    \"tslib\": \"^2.8.1\"\n  },\n  \"devDependencies\": {\n    \"@azure-tools/test-credential\": \"workspace:^\",\n    \"@azure-tools/test-perf\": \"workspace:^\",\n    \"@azure-tools/test-recorder\": \"workspace:^\",\n    \"@azure-tools/test-utils-vitest\": \"workspace:^\",\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@azure/identity\": \"catalog:internal\",\n    \"@azure/storage-blob\": \"12.31.0\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"cross-env\": \"catalog:\",\n    \"dotenv\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"react-native\": \"catalog:testing\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  },\n  \"type\": \"module\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"react-native\": {\n        \"types\": \"./dist/react-native/index.d.ts\",\n        \"default\": \"./dist/react-native/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    }\n  },\n  \"imports\": {\n    \"#platform/*\": {\n      \"default\": \"./src/*.ts\"\n    }\n  }\n}\n",
+      "contentHash": "702d97e021b4782ee9d548e3e9fd4b2c88e71a7435a6d919736243bd245fae05",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/package.json"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/tsp-location.yaml",
+      "text": "directory: specification/storage/data-plane/FileStorage\ncommit: 678943252036e7a71b4d4ac249eda970b6cacc03\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n",
+      "contentHash": "10ee78bbd4765f3545535d13c342afe121a547919de040f085d256fc25c7a2e8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/storage/storage-file-share/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "a82c6a40079d5b55720946ee36aaa9dff794bfcc0448422e0197fc5db52722e4",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "54d4bbe16d29cb024bb856567a1eeca411cb7151bb695dacdfb2a7c31fe6a209",
+        "category": "Crypto / signing",
+        "subtype": "Validated account permission flags in canonical order",
+        "explanation": "AccountSASPermissions.parse translates r, w, d, l, a, c, u, and p into boolean flags and rejects unknown characters. toString emits enabled flags in that fixed order, independently of the input order.",
+        "pattern": "ordered-flag-string-codec",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This implemented helper lives outside the src/generated layer established by Clients.ts's local generated import. A declared flag alphabet and canonical order could plausibly generate this codec; it is not itself a generated SAS operation.",
+        "symbols": [
+          "AccountSASPermissions.parse",
+          "AccountSASPermissions.toString"
+        ],
+        "evidence": [
+          {
+            "id": "f63654828ad696e99b3e5cf4379b2d59f17d67b7d6ca15197307a227b7410d84",
+            "startLine": 19,
+            "endLine": 54
+          },
+          {
+            "id": "f63654828ad696e99b3e5cf4379b2d59f17d67b7d6ca15197307a227b7410d84",
+            "startLine": 106,
+            "endLine": 136
+          }
+        ]
+      },
+      {
+        "key": "ac504a031ea316b0ef73b918a4cb1aea787392f0b5bf37c40c9c9d911461a604",
+        "category": "Crypto / signing",
+        "subtype": "Validated account resource-type flags",
+        "explanation": "AccountSASResourceTypes.parse maps s, c, and o to service, container, and object flags, rejecting other characters. toString emits the selected flags in sco order.",
+        "pattern": "ordered-flag-string-codec",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper is outside the package's locally imported src/generated layer and implements the parser and ordered renderer. A flag-codec feature could plausibly generate these mappings.",
+        "symbols": [
+          "AccountSASResourceTypes.parse",
+          "AccountSASResourceTypes.toString"
+        ],
+        "evidence": [
+          {
+            "id": "a089882400e2313a14ecc74dcbbe09dce83d757ad22b985acd9caa0f1804a12f",
+            "startLine": 20,
+            "endLine": 40
+          },
+          {
+            "id": "a089882400e2313a14ecc74dcbbe09dce83d757ad22b985acd9caa0f1804a12f",
+            "startLine": 63,
+            "endLine": 75
+          }
+        ]
+      },
+      {
+        "key": "e685e6abe6d01107742ee21a27127506c8f68cdc3f358c4931e3a3b0edd83303",
+        "category": "Crypto / signing",
+        "subtype": "Validated account service flags",
+        "explanation": "AccountSASServices.parse recognizes blob, file, queue, and table letters and rejects unknown letters. toString emits the chosen flags in btqf order.",
+        "pattern": "ordered-flag-string-codec",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This source helper is outside the src/generated context established in the request and adds actual flag parsing and canonical rendering. A declared service-letter order could plausibly generate it.",
+        "symbols": [
+          "AccountSASServices.parse",
+          "AccountSASServices.toString"
+        ],
+        "evidence": [
+          {
+            "id": "d832c82d2d66ec7b667d34d7978b67ab5220100e7417703483f8d5f256ba78e6",
+            "startLine": 20,
+            "endLine": 43
+          },
+          {
+            "id": "d832c82d2d66ec7b667d34d7978b67ab5220100e7417703483f8d5f256ba78e6",
+            "startLine": 69,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "4e48bc199e651fc1148066fbde283b7d0c8afe4752c8d5f1b5d95cccc0147a77",
+        "category": "Crypto / signing",
+        "subtype": "Version-dependent account SAS string-to-sign",
+        "explanation": "generateAccountSASQueryParametersInternal defaults the version, canonicalizes permission/service/resource flags, formats the signed dates and IP range through supplied helper calls, and constructs the newline-delimited string-to-sign. Versions at or above 2020-12-06 include an additional empty encryption-scope field. It computes the HMAC through the credential and constructs SASQueryParameters; the public helper returns that query object.",
+        "pattern": "sas-token-generation",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The full implementation is outside the package's src/generated layer and explicitly encodes the Storage account-SAS signing protocol. Its service-specific signed-field ordering and version boundary are not ordinary REST parameter serialization. No internals of the imported date/IP/query/credential helpers are inferred.",
+        "symbols": [
+          "generateAccountSASQueryParameters",
+          "generateAccountSASQueryParametersInternal"
+        ],
+        "evidence": [
+          {
+            "id": "903ed5d739ea2c5670da9a79563a25f9e5835201dabb32ae44ca8b9cbd5b2260",
+            "startLine": 85,
+            "endLine": 160
+          }
+        ]
+      },
+      {
+        "key": "a935d91b2ae4f08f974de63636c34a821ac7610a174baebaaa8340d8c56bc5eb",
+        "category": "Model overrides",
+        "subtype": "Public share creation and reconfiguration option contracts",
+        "explanation": "ShareCreateOptions supplies a public bag combining metadata, quota, protocols, root squash, tier, snapshot-directory access, bursting, provisioning, and change-feed settings with common operation options. ShareSetPropertiesOptions supplies its update counterpart, including quotaInGB and leaseAccessConditions.",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Clients.ts establishes its src/generated protocol layer and declares these public option bags outside it. Their concrete combined contracts are the customization, not the import list or documented server-side defaults. Public operation-option grouping could plausibly be generated.",
+        "symbols": [
+          "ShareCreateOptions",
+          "ShareSetPropertiesOptions"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 224,
+            "endLine": 298
+          },
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 414,
+            "endLine": 487
+          }
+        ]
+      },
+      {
+        "key": "8121eb939b522b06984407e196b022a7d401cbd125944fa5d44014a19d5053b6",
+        "category": "Model overrides",
+        "subtype": "Date-typed signed identifiers and access-policy response",
+        "explanation": "SignedIdentifier declares an ID and nested accessPolicy containing startsOn and expiresOn as Date values plus permissions. ShareGetAccessPolicyResponse exposes a signedIdentifiers array of that public type, combined with response headers and a WithResponse contract parameterized by SignedIdentifierModel[].",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These public declarations are outside Clients.ts's imported src/generated layer and explicitly compose a public access-policy result distinct from its referenced underlying model type. Public result shaping and native date typing could plausibly be generated; no runtime conversion implementation is supplied.",
+        "symbols": [
+          "SignedIdentifier",
+          "ShareGetAccessPolicyResponse"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 507,
+            "endLine": 538
+          }
+        ]
+      },
+      {
+        "key": "c23f2cf8837e68fea55e9335237378e1fa521c4026ddfd03dd7e9aba9a49eb4b",
+        "category": "Model overrides",
+        "subtype": "Deprecated shareUsage response member retained",
+        "explanation": "ShareGetStatisticsResponse extends the underlying statistics response model with a required numeric shareUsage member marked deprecated in favor of ShareUsageBytes. The retained old member is an API-compatibility surface; no runtime calculation is visible.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The wrapper declaration outside the imported src/generated layer retains an explicitly deprecated response member while directing callers to its replacement. This earlier API preservation is Backcompat, not an addressable opportunity to introduce the same obsolete API in new libraries.",
+        "symbols": [
+          "ShareGetStatisticsResponse.shareUsage"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 585,
+            "endLine": 593
+          }
+        ]
+      },
+      {
+        "key": "b65424fc0a26d7b16c5a89df89f3a193cad7b69b2375bc26691bbc362e3b336a",
+        "category": "Model overrides",
+        "subtype": "Succeeded flags on conditional share operation results",
+        "explanation": "ShareCreateIfNotExistsResponse and ShareDeleteIfExistsResponse extend their respective operation response types with a required succeeded boolean, exposing whether the conditional operation changed the resource.",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These result interfaces are implemented outside the local src/generated layer and add concrete public result fields. Conditional-operation result types could plausibly be generated; the omitted client methods do not establish which errors are caught at runtime.",
+        "symbols": [
+          "ShareCreateIfNotExistsResponse",
+          "ShareDeleteIfExistsResponse"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 598,
+            "endLine": 613
+          }
+        ]
+      },
+      {
+        "key": "f72f25f2f52b36ecc0cb55963cab2d4a71a39a417261b471c5876fe367a72f20",
+        "category": "Model overrides",
+        "subtype": "Public protocols member on share properties",
+        "explanation": "ShareGetPropertiesResponse intersects the underlying properties response model with an optional protocols member typed as the public ShareProtocols type.",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public response declaration outside the imported src/generated layer explicitly adds this typed member. Additional public response properties could plausibly be generated. The source excerpt does not show a runtime protocol parser or a renamed wire field.",
+        "symbols": [
+          "ShareGetPropertiesResponse.protocols"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 618,
+            "endLine": 623
+          }
+        ]
+      },
+      {
+        "key": "9e1fe82219b5b5d6f0a0a748e46f49b4f9334b1f5a88ddc1f24446e4c7dcb894",
+        "category": "Other",
+        "subtype": "Read-only share name",
+        "explanation": "ShareClient exposes its stored _name through a public read-only name getter.",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The getter is implemented in the wrapper outside its locally imported src/generated layer. Public client resource-context accessors could plausibly be generated. No name parsing or constructor behavior is inferred beyond the captured getter.",
+        "symbols": [
+          "ShareClient.name"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 701,
+            "endLine": 716
+          }
+        ]
+      },
+      {
+        "key": "db11c9e6188c66905df0ad7c1fbcb061cd539b5c355d34516b9d6ab73ba8a4bc",
+        "category": "Retry / error handling",
+        "subtype": "Retriable download response with optional structured decoding",
+        "explanation": "FileDownloadResponse retains the original response, optionally sends its readable stream through structuredMessageDecodingStream when structuredBodyType is truthy, and constructs RetriableReadableStream with that body, a getter, offset, count, and options. Its readableStreamBody getter returns the wrapped stream only in a Node-like runtime, while _response delegates to the original response.",
+        "pattern": "download-stream-response-wrapper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This complete response wrapper is outside the package's established src/generated layer. It adds concrete stream selection, decoding, and retriable-wrapper composition beyond response-header forwarding. A configurable download-response adapter could plausibly generate that composition; retry mechanics inside the unsupplied stream class are not claimed.",
+        "symbols": [
+          "FileDownloadResponse.constructor",
+          "FileDownloadResponse.readableStreamBody",
+          "FileDownloadResponse._response"
+        ],
+        "evidence": [
+          {
+            "id": "b4dcb30cfb26a87a87ccb0a48a935def1f7702d05e65f6f8dc963a873d9688a9",
+            "startLine": 409,
+            "endLine": 451
+          }
+        ]
+      },
+      {
+        "key": "d9fc76646a42fc09e9a5135014b6ca2762ba2b5cd029421eb755eade32602865",
+        "category": "Model overrides",
+        "subtype": "Blob body exposed as contentAsBlob",
+        "explanation": "FileDownloadResponse exposes contentAsBlob as a Promise<Blob> or undefined by returning the original response's blobBody property.",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This implemented property alias is outside the established src/generated layer and changes the public response member name. A public response-property alias could plausibly be generated; no earlier-release requirement is shown for this particular alias.",
+        "symbols": [
+          "FileDownloadResponse.contentAsBlob"
+        ],
+        "evidence": [
+          {
+            "id": "b4dcb30cfb26a87a87ccb0a48a935def1f7702d05e65f6f8dc963a873d9688a9",
+            "startLine": 359,
+            "endLine": 361
+          }
+        ]
+      },
+      {
+        "key": "47bf7dcf323e08db0f3670013fe3f54395c929c463a7bb7af5c13156a5637830",
+        "category": "Other",
+        "subtype": "Unsupported-runtime download response constructors",
+        "explanation": "The browser and React Native FileDownloadResponse variants throw runtime-specific unsupported errors on construction instead of exposing the Node implementation.",
+        "pattern": "runtime-api-guard",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These platform implementations are outside the src/generated context established by the request and contain actual rejection behavior rather than empty exports. Runtime-specific availability guards could plausibly be generated; preserving an earlier released API is not demonstrated for these constructors.",
+        "symbols": [
+          "FileDownloadResponse.constructor"
+        ],
+        "evidence": [
+          {
+            "id": "7da9820c6f30c76283aa83749fc26e520bc203bf0f5b466139884d9ab2e4372b",
+            "startLine": 5,
+            "endLine": 11
+          },
+          {
+            "id": "7cb54feabcb328cbea9f572ac1680565d455f35b97bd192ba2e2b682ce4862e4",
+            "startLine": 5,
+            "endLine": 11
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "54d4bbe16d29cb024bb856567a1eeca411cb7151bb695dacdfb2a7c31fe6a209",
+        "status": "revised",
+        "reason": "The parser and fixed-order renderer are visible, but their behavior is a flag-string codec, not cryptographic signing. The local generated-layer import in Clients.ts indicates a wrapper layout, although the request does not separately attest the physical layout.",
+        "finding": {
+          "key": "54d4bbe16d29cb024bb856567a1eeca411cb7151bb695dacdfb2a7c31fe6a209",
+          "category": "Serialization",
+          "subtype": "Account permission flag-string codec",
+          "explanation": "AccountSASPermissions.parse sets flags for r, w, d, l, a, c, u and p and rejects other characters; toString writes enabled flags in that order.",
+          "pattern": "ordered-flag-string-codec",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "This implemented source helper is outside the locally referenced ./generated/ protocol layer; it parses and renders a fixed flag alphabet rather than merely forwarding a generated operation. A declarative flag codec is plausibly generator-addressable.",
+          "symbols": [
+            "AccountSASPermissions.parse",
+            "AccountSASPermissions.toString"
+          ],
+          "evidence": [
+            {
+              "id": "f63654828ad696e99b3e5cf4379b2d59f17d67b7d6ca15197307a227b7410d84",
+              "startLine": 19,
+              "endLine": 54
+            },
+            {
+              "id": "f63654828ad696e99b3e5cf4379b2d59f17d67b7d6ca15197307a227b7410d84",
+              "startLine": 106,
+              "endLine": 136
+            }
+          ]
+        }
+      },
+      {
+        "key": "ac504a031ea316b0ef73b918a4cb1aea787392f0b5bf37c40c9c9d911461a604",
+        "status": "revised",
+        "reason": "The s/c/o validation and ordered rendering are supported; encoding a flag string is serialization, not itself signing. The generated-layer import indicates but does not independently inventory the wrapper layout.",
+        "finding": {
+          "key": "ac504a031ea316b0ef73b918a4cb1aea787392f0b5bf37c40c9c9d911461a604",
+          "category": "Serialization",
+          "subtype": "Account resource-type flag-string codec",
+          "explanation": "AccountSASResourceTypes.parse maps s, c and o into flags, rejects other characters, and toString writes enabled flags in s-c-o order.",
+          "pattern": "ordered-flag-string-codec",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "This source helper implements a flag codec outside the locally referenced ./generated/ protocol layer. Such an alphabet and ordering could plausibly be declared for generation.",
+          "symbols": [
+            "AccountSASResourceTypes.parse",
+            "AccountSASResourceTypes.toString"
+          ],
+          "evidence": [
+            {
+              "id": "a089882400e2313a14ecc74dcbbe09dce83d757ad22b985acd9caa0f1804a12f",
+              "startLine": 20,
+              "endLine": 40
+            },
+            {
+              "id": "a089882400e2313a14ecc74dcbbe09dce83d757ad22b985acd9caa0f1804a12f",
+              "startLine": 63,
+              "endLine": 75
+            }
+          ]
+        }
+      },
+      {
+        "key": "e685e6abe6d01107742ee21a27127506c8f68cdc3f358c4931e3a3b0edd83303",
+        "status": "revised",
+        "reason": "The b/f/q/t parser and b-t-q-f renderer are visible; this is a string codec, not cryptographic signing. The request indicates a local generated layer through Clients.ts but does not provide an independent layout inventory.",
+        "finding": {
+          "key": "e685e6abe6d01107742ee21a27127506c8f68cdc3f358c4931e3a3b0edd83303",
+          "category": "Serialization",
+          "subtype": "Account service flag-string codec",
+          "explanation": "AccountSASServices.parse recognizes b, f, q and t as flags and rejects unknown letters; toString emits enabled flags in b-t-q-f order.",
+          "pattern": "ordered-flag-string-codec",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The implemented codec is source outside the locally referenced ./generated/ protocol layer. A fixed alphabet and emission order could plausibly be generated from declarations.",
+          "symbols": [
+            "AccountSASServices.parse",
+            "AccountSASServices.toString"
+          ],
+          "evidence": [
+            {
+              "id": "d832c82d2d66ec7b667d34d7978b67ab5220100e7417703483f8d5f256ba78e6",
+              "startLine": 20,
+              "endLine": 43
+            },
+            {
+              "id": "d832c82d2d66ec7b667d34d7978b67ab5220100e7417703483f8d5f256ba78e6",
+              "startLine": 69,
+              "endLine": 84
+            }
+          ]
+        }
+      },
+      {
+        "key": "4e48bc199e651fc1148066fbde283b7d0c8afe4752c8d5f1b5d95cccc0147a77",
+        "status": "accepted",
+        "reason": "Lines 97-158 show default version selection, flag normalization, version-specific newline fields, a call to computeHMACSHA256, and SASQueryParameters construction. This is a signing protocol implemented outside the locally referenced generated layer; the imported helpers' internals remain unknown."
+      },
+      {
+        "key": "a935d91b2ae4f08f974de63636c34a821ac7610a174baebaaa8340d8c56bc5eb",
+        "status": "accepted",
+        "reason": "The two public option declarations expose concrete create/update property groupings at lines 224-298 and 414-487, distinct from the generated protocol operation types imported at 114-121. They establish type-surface customization, not runtime forwarding or the documented default behavior."
+      },
+      {
+        "key": "8121eb939b522b06984407e196b022a7d401cbd125944fa5d44014a19d5053b6",
+        "status": "accepted",
+        "reason": "Lines 507-538 declare Date-valued signed identifiers and a public response type carrying those identifiers over SignedIdentifierModel[]; this establishes a public result type, but no runtime date conversion is shown."
+      },
+      {
+        "key": "c23f2cf8837e68fea55e9335237378e1fa521c4026ddfd03dd7e9aba9a49eb4b",
+        "status": "inconclusive",
+        "reason": "Lines 585-593 declare shareUsage and say it is going to be deprecated, but neither an earlier release nor a prior signature is supplied. The underlying ShareGetStatisticsResponseModel is unavailable, so whether this intersection adds an otherwise absent member or retains an earlier API cannot be established; backward-compatibility-shim/no is unsupported."
+      },
+      {
+        "key": "b65424fc0a26d7b16c5a89df89f3a193cad7b69b2375bc26691bbc362e3b336a",
+        "status": "accepted",
+        "reason": "Lines 598-613 declare succeeded on the create-if-not-exists and delete-if-exists public response types. Their runtime implementation and status/error mapping are not shown, but the result type extension is explicit."
+      },
+      {
+        "key": "f72f25f2f52b36ecc0cb55963cab2d4a71a39a417261b471c5876fe367a72f20",
+        "status": "accepted",
+        "reason": "Lines 618-623 explicitly expose a typed optional protocols response member on the public ShareGetPropertiesResponse. This is the catalog's added-property shape; no runtime conversion or different generated field name is established."
+      },
+      {
+        "key": "9e1fe82219b5b5d6f0a0a748e46f49b4f9334b1f5a88ddc1f24446e4c7dcb894",
+        "status": "accepted",
+        "reason": "Lines 701-716 implement a public read-only getter returning _name on ShareClient. The excerpt stops before constructors, so this decision does not claim how _name is initialized."
+      },
+      {
+        "key": "db11c9e6188c66905df0ad7c1fbcb061cd539b5c355d34516b9d6ab73ba8a4bc",
+        "status": "accepted",
+        "reason": "Lines 409-450 expose the selected stream in Node-like runtimes, pass a stream through structuredMessageDecodingStream when structuredBodyType is set, and construct RetriableReadableStream with getter/range/options. That composition adds behavior beyond a trivial response proxy; neither imported helper's actual retry/decoding algorithm is supplied."
+      },
+      {
+        "key": "d9fc76646a42fc09e9a5135014b6ca2762ba2b5cd029421eb755eade32602865",
+        "status": "accepted",
+        "reason": "Lines 359-361 implement contentAsBlob as an alias returning originalResponse.blobBody. This is a concrete public response property, not evidence that blobs are produced in Node or of an earlier-release compatibility requirement."
+      },
+      {
+        "key": "47bf7dcf323e08db0f3670013fe3f54395c929c463a7bb7af5c13156a5637830",
+        "status": "accepted",
+        "reason": "Both complete platform-specific source variants implement a constructor that throws a platform-specific unsupported error (lines 5-11 each), a concrete guard rather than just an export. No history establishes that this preserves a previous API."
+      }
+    ],
+    "omissions": [
+      {
+        "key": "bfacb753f0e0e64084f94d44f806bbc259f5d55c620269ccb80b7fc173fda54f",
+        "category": "Model overrides",
+        "subtype": "Public account SAS signing input contract",
+        "explanation": "AccountSASSignatureValues declares the mutable signing input with optional version, protocol, start time and IP range, and required expiration, permissions, service and resource-type values; its signing function consumes that type.",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The source-only public interface outside the locally referenced ./generated/ protocol layer adds an input contract distinct from the signing algorithm. Its option shape is plausibly generator-addressable; provenance is indicated by the local import, not separately inventoried.",
+        "symbols": [
+          "AccountSASSignatureValues"
+        ],
+        "evidence": [
+          {
+            "id": "903ed5d739ea2c5670da9a79563a25f9e5835201dabb32ae44ca8b9cbd5b2260",
+            "startLine": 30,
+            "endLine": 73
+          }
+        ]
+      },
+      {
+        "key": "edecbbfa9a337c233053f424ba56f2ed33ea08fed89b8dd9c8e3c5a2956aed73",
+        "category": "Model overrides",
+        "subtype": "Public share SAS URL option contract",
+        "explanation": "CommonGenerateSasUrlOptions exposes version, protocol, time bounds, IP range, identifier and content-header options; ShareGenerateSasUrlOptions extends it with typed permissions.",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These source-layer interfaces declare a public SAS URL option shape outside the locally referenced ./generated/ protocol layer. They add a type contract, not demonstrated SAS URL generation behavior.",
+        "symbols": [
+          "CommonGenerateSasUrlOptions",
+          "ShareGenerateSasUrlOptions"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 628,
+            "endLine": 695
+          }
+        ]
+      },
+      {
+        "key": "37c1dd225b4caf38210cd6c44072755046953ec0ee32741005580d45e10675a1",
+        "category": "Model overrides",
+        "subtype": "Public permission-format option",
+        "explanation": "ShareGetPermissionOptions exposes a filePermissionFormat option typed as FilePermissionFormat alongside abortSignal.",
+        "pattern": "public-options-result-model",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The source-layer interface provides a typed public option outside the locally referenced ./generated/ layer; the captured code does not show whether a client method forwards the format to a response header or converts the returned permission.",
+        "symbols": [
+          "ShareGetPermissionOptions.filePermissionFormat"
+        ],
+        "evidence": [
+          {
+            "id": "271389d0218a059c7e39dccae3f7ce27fefdaf564f2b1f7a113def259f23210c",
+            "startLine": 568,
+            "endLine": 580
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Coverage is partial: eight of seventy-four eligible files are captured. Clients.ts stops at line 723 in constructor documentation, before any ShareClient constructor or operation body. Connection-string parsing, paging, transfer orchestration, signing callers, and request option enforcement cannot be inferred from its imports or comments.",
+      "Clients.ts's relative ./generated/index.js import establishes the src/generated context supporting full-wrapper classification. Evidence kind unknown alone is not used as an authorship signal. No package-level generated merge baseline or demonstrated missed merge is supplied.",
+      "The public option and response findings describe TypeScript contracts only. Documented service defaults, retention constraints, date conversion, error suppression, and conditional-operation execution are not claimed without the omitted implementations.",
+      "Account SAS signing is directly visible, but implementations of truncatedISO8061Date, ipRangeToString, SASQueryParameters, and the shared credential are not supplied. No unseen escaping, HMAC internals, or validation is asserted.",
+      "RetriableReadableStream and structuredMessageDecodingStream are imported but not supplied. The visible download wrapper establishes their composition, not the actual retry loop, resumed request conditions, integrity checks, decoder algorithm, or caller installation.",
+      "Forwarding getters on FileDownloadResponse and simple operation-control option bags are not expanded into per-member findings. The substantive retained deprecated shareUsage member is classified as Backcompat with generatorAddressable no; no additional compatibility history is assumed.",
+      "The request captures eight of 74 eligible files among 161 discovered, with Clients.ts only through line 723; omitted files, later client methods, and imported helper implementations cannot be assessed, and no absence conclusion follows.",
+      "The supplied Clients.ts import from ./generated/index.js indicates a src/generated wrapper layer, but the request supplies no explicit jsLayout, per-file generated comparison, or independent folder inventory; evidence kind is unknown for every captured file. Authorship judgments rely on the indicated layout and concrete source behavior, not on the unknown marker alone.",
+      "The package metadata names a tsp-client update workflow, not a file-level provenance or proof of how any specific public type was generated. There is no earlier-release API snapshot to substantiate a backward-compatibility-shim classification for shareUsage or the platform guards.",
+      "The uncaptured generated model declarations, public entry points and client implementation prevent claims about runtime mappings for public option/result types, the inner retry policy, structured decoding semantics, or imported signing helpers."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASPermissions.ts",
+      "startLine": 1,
+      "endLine": 137,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "3c6d80509fc5173d0f9c5df1d0b5500648fa4fa317c7235b4323fbc895d07c3d"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASResourceTypes.ts",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "8ed15f16845e2832f823428db69e71fd3d50899a8c623efaabd7440ae8a0c97c"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASServices.ts",
+      "startLine": 1,
+      "endLine": 85,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "dcd0e95ef69502dbd16a9e949c1036fad6faed264381a56c44e5f746ce54c08a"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/AccountSASSignatureValues.ts",
+      "startLine": 1,
+      "endLine": 160,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "0e790c4f18aeae89b5c0778ccfd6ddb8811c5a2e60bf57ec00121f861d2c1a38"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/Clients.ts",
+      "startLine": 1,
+      "endLine": 7037,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "f037735f64e6fae27063f1840c9efaa8eeb35f1f1e707f4ef34ce1901c1b73b0"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse-browser.mts",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "8cfc7eeca1af987671c06f383d7a12a8e46630486d67c81ba740544e63a0d730"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse-react-native.mts",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d66ff63cdb261cd466d2dcec05515a632b9fc4a5abebd1675472e509af78584c"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileDownloadResponse.ts",
+      "startLine": 1,
+      "endLine": 452,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e8e6008cc3e19ddf35067687dbf45a302af9254946e1ca8ae5b64eb604ff0704"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileSASPermissions.ts",
+      "startLine": 1,
+      "endLine": 87,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "c0367981cd47046f74a6710b2b260cbbf7a3260ab02fc7fb1a69bf27c56c4487"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileSASSignatureValues.ts",
+      "startLine": 1,
+      "endLine": 368,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "b30193213b4557c162941965a96f0d604af5a72f503fc6b0d83fd94dbb75d806"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/FileSystemAttributes.ts",
+      "startLine": 1,
+      "endLine": 157,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "fc4053f251d8c730699b3f140418f54e1fe1ec0f9ec1433013c09c102a4cced3"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/Pipeline.ts",
+      "startLine": 1,
+      "endLine": 457,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "bc56e9ae31e1bfb8061f9202138db22b68973cdfdcc31d57a0a07788b881ec89"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/Range.ts",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "def9e66650e3389479a7d54628bba0b9c0ad2ac84b333d6985265e50be9ef2bf"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/SASQueryParameters.ts",
+      "startLine": 1,
+      "endLine": 403,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "7816f9534640e0f18391bab18377d4571b3cae0779f25b53877fc1eaf317da47"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/SasIPRange.ts",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "2c2a2636711aebb46dea9f0384e60d619b3b8f72cfe3de69b73f8ee8937b23f5"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/ShareClientInternal.ts",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "4bc0ffb69237cab6f0b680830485be3fa06c8e2cd75eb7011a172969f68c7418"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/ShareSASPermissions.ts",
+      "startLine": 1,
+      "endLine": 98,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d4ba36613da0068a7f19c8fd8a3ec826882ea77f83c54d38ad1bc42fe24f5179"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/ShareServiceClient.ts",
+      "startLine": 1,
+      "endLine": 991,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "b0684cb223d3c52acc6287e616339354b6e2ac4486bd1c25c8a3ab2c4212d8d4"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/StorageClient.ts",
+      "startLine": 1,
+      "endLine": 123,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "2d23731ed901591e7babbc44d2d71197f0dfa1a49b0a7ecbced6bf74ae4d269f"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/generated-classic-models.ts",
+      "startLine": 1,
+      "endLine": 2461,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "72de3de317a34344436c3c6364ca02d15b96a8de764534f34f2017b39655f02d"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/generatedModels.ts",
+      "startLine": 1,
+      "endLine": 787,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "179afe4571f24f351c9d5aa00111579ec5a69dc8b0ebe5d5bab2b51ef4b35d92"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/index-browser.mts",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "630437d1dfb4aa8e7680f21ab1998c1c5afef78d7f36b374a1104210075325c2"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/index.ts",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e8263ddb4b90fce107dfa6d6841ea00dba0921ccf066c65346ede2e6778c24f3"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/log.ts",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "056773af5972c4cd08ed664de5490110b935c8050424ae48b0de6c3c7c745125"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/models.ts",
+      "startLine": 1,
+      "endLine": 543,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "57f48e84b4f2aef8230207c06a042fb947f04fe4c3a76dc43530fd9a0640f02a"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/Batch.ts",
+      "startLine": 1,
+      "endLine": 150,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "ffd0c26fa502da0e10c208ea7c81258de7a739a51e4f103ee726ae6ebfa9e078"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/BufferScheduler.ts",
+      "startLine": 1,
+      "endLine": 382,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d1a85c0481b146332ba8a2b62014a7748546c72d50a5f42ff3515172871d251e"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/RetriableReadableStream.ts",
+      "startLine": 1,
+      "endLine": 232,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "13d7bfe3ec0738899ea052f2faec6ffe91d5966f860c713afdce006e68ec05f0"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/constants.ts",
+      "startLine": 1,
+      "endLine": 171,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "83af81edb4ca4bbe69124c6bce37b35327a1c8d9cfc3ea0659713a8d23a37dac"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/tracing.ts",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e50c3eb59ffe693eea8a6b653ee01397647e5223806f98afde3db6f3233182ba"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/utils-browser.mts",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "dda998b34fc3b98b4270881c25edfd7205c7ef442bf1fe73cdfec542d717f9f4"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/utils-react-native.mts",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e6b23543a101542b44b128b29bc8b8089eb80546ad5654db68b443b2edcd8d31"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/utils.common.ts",
+      "startLine": 1,
+      "endLine": 1268,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d64dac0dc6767f7a7645b2c098d85c0170c140fe4efc2c02effa009af4cdcbec"
+    },
+    {
+      "path": "sdk/storage/storage-file-share/src/utils/utils.ts",
+      "startLine": 1,
+      "endLine": 117,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "445e2368cb48c6ce4e4517c60ed9ae0c70d927899cb478a628a51a4fa7ba4a35"
+    }
+  ]
+}

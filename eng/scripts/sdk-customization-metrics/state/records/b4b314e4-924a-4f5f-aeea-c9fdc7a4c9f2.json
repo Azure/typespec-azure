@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "b4b314e4-924a-4f5f-aeea-c9fdc7a4c9f2",
+  "observedAt": "2026-12-16T17:16:23.553Z",
+  "identity": "dotnet:azure.resourcemanager.compute.recommender:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Compute.Recommender",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "c36ffce7c96989ee4a550347a4dc6f21d25a565d"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 114,
+    "eligibleFiles": 99,
+    "capturedFiles": 7,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ArmComputeRecommenderModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.Compute.Recommender.Models\n{\n    public static partial class ArmComputeRecommenderModelFactory\n    {\n        /// <summary> Initializes a placement score for mocking. </summary>\n        /// <param name=\"sku\"> The virtual machine SKU size. </param>\n        /// <param name=\"region\"> The region. </param>\n        /// <param name=\"availabilityZone\"> The availability zone. </param>\n        /// <param name=\"score\"> The placement score. </param>\n        /// <param name=\"isQuotaAvailable\"> Whether quota is available, when returned by an earlier API version. </param>\n        /// <returns> A placement score for mocking. </returns>\n        public static ComputeRecommenderPlacementScore ComputeRecommenderPlacementScore(string sku = default, AzureLocation? region = default, string availabilityZone = default, string score = default, bool? isQuotaAvailable = default)\n        {\n            return ComputeRecommenderPlacementScore(sku, region, availabilityZone, score, null, isQuotaAvailable);\n        }\n\n        /// <summary> Initializes a placement score with placement preference for mocking. </summary>\n        /// <param name=\"sku\"> The virtual machine SKU size. </param>\n        /// <param name=\"region\"> The region. </param>\n        /// <param name=\"availabilityZone\"> The availability zone. </param>\n        /// <param name=\"score\"> The placement score. </param>\n        /// <param name=\"placementPreference\"> Placement preference from 0 to 10 (inclusive). Higher is better. </param>\n        /// <param name=\"isQuotaAvailable\"> Whether quota is available, when returned by an earlier API version. </param>\n        /// <returns> A placement score for mocking. </returns>\n        // Required arguments keep short and null calls bound to the GA overload.\n        public static ComputeRecommenderPlacementScore ComputeRecommenderPlacementScore(string sku, AzureLocation? region, string availabilityZone, string score, int? placementPreference, bool? isQuotaAvailable)\n        {\n            return new ComputeRecommenderPlacementScore(sku, region, availabilityZone, score, placementPreference, isQuotaAvailable, additionalBinaryDataProperties: null);\n        }\n    }\n}\n",
+      "contentHash": "08deb62edac05e7157cac9d173b27642cb7d274490f7538b7a62b83e81a2722f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ArmComputeRecommenderModelFactory.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "kind": "handwritten-marker",
+      "id": "cd5beabdc5157131b14f811f231456e5a85978f0541ef7499fc610589bd70a66"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure.Core;\nusing Azure.ResourceManager.Compute.Recommender.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.Recommender\n{\n    // TODO: Remove this workaround when https://github.com/Azure/azure-sdk-for-net/issues/64741 is fixed.\n    [CodeGenSuppress(\"ComputeRecommenderDiagnosticSupportedResourceTypes\")]\n    [CodeGenSuppress(\"JsonModelWriteCore\", typeof(Utf8JsonWriter), typeof(ModelReaderWriterOptions))]\n    public partial class ComputePlacementScoresData\n    {\n        private IList<string> _missingSupportedResourceTypes;\n\n        /// <summary> Describes the supported resource types for placement scoring. </summary>\n        public IList<string> ComputeRecommenderDiagnosticSupportedResourceTypes =>\n            Properties?.ComputeRecommenderDiagnosticSupportedResourceTypes ?? (_missingSupportedResourceTypes ??= new ChangeTrackingList<string>());\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<ComputePlacementScoresData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(ComputePlacementScoresData)} does not support writing '{format}' format.\");\n            }\n\n            base.JsonModelWriteCore(writer, options);\n            var properties = Properties;\n            if (properties is null && _missingSupportedResourceTypes != null && Optional.IsCollectionDefined(_missingSupportedResourceTypes))\n            {\n                properties = new ComputeRecommenderPlacementScoresProperties(_missingSupportedResourceTypes, null);\n            }\n            if (Optional.IsDefined(properties))\n            {\n                writer.WritePropertyName(\"properties\"u8);\n                writer.WriteObjectValue(properties, options);\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n    }\n}\n",
+      "contentHash": "e529df8144780d65c6aee1ae1f03a0b7a1391000c8f46320d9b8623496ce589f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresData.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "kind": "handwritten-marker",
+      "id": "99cb0eb5e2087749b5652947ea227a8f6ceb5a176c121c28b88b11da0a79055b"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.Recommender\n{\n    // TODO: Remove this workaround when https://github.com/Azure/azure-sdk-for-net/issues/64742 is fixed.\n    [CodeGenSuppress(\"ValidateResourceId\", typeof(ResourceIdentifier))]\n    public partial class ComputePlacementScoresResource\n    {\n        internal static void ValidateResourceId(ResourceIdentifier id)\n        {\n            Argument.AssertNotNull(id, nameof(id));\n            if (id.ResourceType != ResourceType || id.SubscriptionId is null ||\n                !string.Equals(id.ToString(), CreateResourceIdentifier(id.SubscriptionId, new AzureLocation(id.Parent.Name)).ToString(), StringComparison.OrdinalIgnoreCase))\n            {\n                throw new ArgumentException($\"Invalid resource ID {id}; expected a regular placement scores resource.\", nameof(id));\n            }\n        }\n    }\n}\n",
+      "contentHash": "99c4482523cdde2ca64c47cb47111beb63fec2a2c8cfce850be3fef16ed65f92",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresResource.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "kind": "handwritten-marker",
+      "id": "1f9729a9fff430e07aedd9f12c436f47205c88b5c7b010bbaefd2bdc50233a8a"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/ComputeRecommenderExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Azure.ResourceManager.Compute.Recommender.Mocking;\nusing Azure.ResourceManager.Resources;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.Recommender\n{\n    [CodeGenSuppress(\"GetComputePlacementScores\", typeof(SubscriptionResource))]\n    public static partial class ComputeRecommenderExtensions\n    {\n        /// <summary>\n        /// Gets an object representing a <see cref=\"ComputePlacementScoresResource\"/> in the subscription and location.\n        /// <item>\n        /// <term> Mocking. </term>\n        /// <description> To mock this method, please mock <see cref=\"MockableComputeRecommenderSubscriptionResource.GetComputePlacementScores(AzureLocation)\"/> instead. </description>\n        /// </item>\n        /// </summary>\n        /// <param name=\"subscriptionResource\"> The subscription the method will execute against. </param>\n        /// <param name=\"location\"> The location to get placement scores for. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"subscriptionResource\"/> is null. </exception>\n        /// <returns> An object representing a <see cref=\"ComputePlacementScoresResource\"/>. </returns>\n        public static ComputePlacementScoresResource GetComputePlacementScores(this SubscriptionResource subscriptionResource, AzureLocation location)\n        {\n            Argument.AssertNotNull(subscriptionResource, nameof(subscriptionResource));\n\n            return GetMockableComputeRecommenderSubscriptionResource(subscriptionResource).GetComputePlacementScores(location);\n        }\n    }\n}\n",
+      "contentHash": "7b6784dba75cb101a015709c1633e7140bb0a75555e620e0e19d0d3d7b37c937",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/ComputeRecommenderExtensions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "kind": "handwritten-marker",
+      "id": "b198e91198e6ee3652835c1661e4aa022b16e99b0761797261f5fddd63a9dbe1"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/MockableComputeRecommenderSubscriptionResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.Recommender.Mocking\n{\n    [CodeGenSuppress(\"GetComputePlacementScores\")]\n    public partial class MockableComputeRecommenderSubscriptionResource\n    {\n        /// <summary> Gets an object representing a <see cref=\"ComputePlacementScoresResource\"/> in the subscription and location. </summary>\n        /// <param name=\"location\"> The location to get placement scores for. </param>\n        /// <returns> An object representing a <see cref=\"ComputePlacementScoresResource\"/>. </returns>\n        public virtual ComputePlacementScoresResource GetComputePlacementScores(AzureLocation location)\n        {\n            return new ComputePlacementScoresResource(Client, ComputePlacementScoresResource.CreateResourceIdentifier(Id.SubscriptionId, location));\n        }\n    }\n}\n",
+      "contentHash": "c53088102dfc01a92e6c3e4f106b8958ee930406236bb2d164d17088d350aa77",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/MockableComputeRecommenderSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "kind": "handwritten-marker",
+      "id": "a48606fa301b293d36a7e60e1987a1c5f6468c519cb0c1b31483ff07c25462ef"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderGenerateContent.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\n\nnamespace Azure.ResourceManager.Compute.Recommender.Models\n{\n    public partial class ComputeRecommenderGenerateContent\n    {\n        /// <summary> Initializes a new instance of <see cref=\"ComputeRecommenderGenerateContent\"/>. </summary>\n        public ComputeRecommenderGenerateContent() : this(Array.Empty<ComputeRecommenderResourceSize>())\n        {\n        }\n    }\n}\n",
+      "contentHash": "1338207c28d71e22a9a2a2d3fd052ba86efd43f3fc787b2ebcc7b633216562fb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderGenerateContent.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "kind": "handwritten-marker",
+      "id": "370b293ec72b0cbbb17328fa966a6bad70b87ea79fdce60f4b12f305d09c5bfd"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderPlacementScore.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.Recommender.Models\n{\n    [CodeGenSerialization(nameof(IsQuotaAvailable), \"isQuotaAvailable\")]\n    public partial class ComputeRecommenderPlacementScore\n    {\n        // A private setter preserves GA wire serialization without exposing public mutability.\n        /// <summary> Indicates whether quota is available, when returned by an earlier API version. </summary>\n        public bool? IsQuotaAvailable { get; private set; }\n    }\n}\n",
+      "contentHash": "5b156229efaa0787703cd2844201b3b503cc63489451c33c591ee2b19cbf7df7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderPlacementScore.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "kind": "handwritten-marker",
+      "id": "b2b0dfd6e2bcabadeb840b957382f8165502e853f72218e8bdb2405df22e52a3"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/README.md",
+      "text": "# Microsoft Azure Compute Recommender management client library for .NET\n\nThe Microsoft Azure Compute Recommender provides recommendations to help you make informed decisions about deployment of your virtual machines.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Microsoft Azure Compute Recommender management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Compute.Recommender\n```\n\n### Prerequisites\n\n* You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "f5239f67dd9d495c5b0bf0a2ff4cc89c2d0d555bb348f6990ad3f5a3bf1b4774",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/README.md"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Azure.ResourceManager.Compute.Recommender.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>Azure Resource Manager client SDK for Azure resource provider ComputeRecommender.</Description>\n    <Version>1.1.0-beta.4</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.0</ApiCompatVersion>\n    <PackageTags>azure;management;arm;resource manager;computerecommender</PackageTags>\n    <PackageId>Azure.ResourceManager.Compute.Recommender</PackageId>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "db77da7c3bca52d508ec8d3a0a614a559504b2d4b1c04e2bdc3d30bd538449a3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Azure.ResourceManager.Compute.Recommender.csproj"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/tsp-location.yaml",
+      "text": "directory: specification/compute/resource-manager/Microsoft.Compute/Recommender\ncommit: 0cfe0454095022e6e28fcc64775aef2e90abc227\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "5075eb6e900267893e4f8ff157b660b0c4ac889c8e5ec896c3c4b4f84c4b5d6d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ArmComputeRecommenderModelFactory.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "08deb62edac05e7157cac9d173b27642cb7d274490f7538b7a62b83e81a2722f"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresData.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e529df8144780d65c6aee1ae1f03a0b7a1391000c8f46320d9b8623496ce589f"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/ComputePlacementScoresResource.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "99c4482523cdde2ca64c47cb47111beb63fec2a2c8cfce850be3fef16ed65f92"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/ComputeRecommenderExtensions.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7b6784dba75cb101a015709c1633e7140bb0a75555e620e0e19d0d3d7b37c937"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Extensions/MockableComputeRecommenderSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c53088102dfc01a92e6c3e4f106b8958ee930406236bb2d164d17088d350aa77"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderGenerateContent.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1338207c28d71e22a9a2a2d3fd052ba86efd43f3fc787b2ebcc7b633216562fb"
+    },
+    {
+      "path": "sdk/computerecommender/Azure.ResourceManager.Compute.Recommender/src/Custom/Models/ComputeRecommenderPlacementScore.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b156229efaa0787703cd2844201b3b503cc63489451c33c591ee2b19cbf7df7"
+    }
+  ]
+}

@@ -134,6 +134,8 @@ export const scanSchema = object(
         // Generated files with no src/ copy whose users are missing from src/ too: the last
         // generate ran without the merge.
         jsMergeGaps: list(str()),
+        // Absent on historical scans collected before leading-comment-only header detection.
+        headerRule: choice("leading"),
       },
       [
         "packageTree",
@@ -142,6 +144,7 @@ export const scanSchema = object(
         "jsGeneratedRule",
         "jsLayout",
         "jsMergeGaps",
+        "headerRule",
       ],
     ),
     coverage: object({

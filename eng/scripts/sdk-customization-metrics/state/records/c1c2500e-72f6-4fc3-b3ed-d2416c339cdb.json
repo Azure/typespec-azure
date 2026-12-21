@@ -1,0 +1,2171 @@
+{
+  "schemaVersion": 1,
+  "id": "c1c2500e-72f6-4fc3-b3ed-d2416c339cdb",
+  "observedAt": "2026-12-16T23:31:05.962Z",
+  "identity": "dotnet:azure.ai.projects:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.AI.Projects",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/ai/Azure.AI.Projects"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "bd8d27e7481a49d039c6ea764e26f6d8e9a29650"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 897,
+    "eligibleFiles": 710,
+    "capturedFiles": 6,
+    "skipped": [
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectDeploymentsOperations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/AzureAIProjectsModelFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/AzureTokenAuthenticationPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/BlobReferenceSasCredential.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/ClientConnectionCacheManager.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/ClientPipelineExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Evaluations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Experimental.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Memory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Connections/AIProjectConnectionCustomCredential.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Connections/CredentialType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/DataGenerationJobs/DataGenerationJob.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/DataGenerationJobs/DataGenerationJobs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Datasets/AIProjectDataset.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Datasets/AIProjectDatasetsOperations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationRules/EvaluationRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationTaxonomies/AzureAIAgentTarget.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationTaxonomies/EvaluationTaxonomies.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluatorGenerationJobs/EvaluatorGenerationJob.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluatorGenerationJobs/EvaluatorGenerationJobs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/CodeBasedEvaluatorDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/EvaluatorDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/ProjectEvaluators.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/PromptBasedEvaluatorDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryFeaturesOptInKeys.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryFeaturesOptInKeys.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryOpenAIError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Index/AIProjectIndexesOperations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Insights/ProjectInsights.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Insights/ProjectInsights.RestClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/AIProjectMemoryStores.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/InternalCreateMemoryStoreRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemorySearchOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStore.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStoreListOrder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStoreUpdateStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryUpdateOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryUpdateResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/UpdateMemoryStoreRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Models/AIProjectModels.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/PendingUploadConfiguration.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/RedTeams/RedTeams.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/AIProjectRoutines.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/ProjectsRoutineOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/RoutineRun.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectSchedules.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectsSchedule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectsScheduleTask.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ScheduleTrigger.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/WeeklyRecurrenceSchedule.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/AIProjectTelemetry.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/TelemetryWebSocket.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/VoiceAgentRealtimeEventSource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/VoiceAgentRealtimeTelemetry.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeSessionClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeSessionClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/RealtimeClientHelper.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/ClientResultExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/GenericActionPipelinePolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAIAsyncCollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAICollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAICollectionResultOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAIPaginatedListResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/PipelinePolicyHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Projects/src/Helpers/TelemetryDetails.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightMonitors.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Threading;\nusing Azure.AI.Projects.Memory;\n\nnamespace Azure.AI.Projects;\n\n[Experimental(\"AAIP001\")]\n[CodeGenSuppress(\"GetAll\", typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetAll\", typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetRuns\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(ProjectsJobStatus?), typeof(AgentInsightRunTrigger?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetRunsAsync\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(ProjectsJobStatus?), typeof(AgentInsightRunTrigger?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetRuns\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetRunsAsync\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetInsights\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(AgentInsightSeverity?), typeof(AgentInsightStatus?), typeof(bool?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetInsightsAsync\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(MemoryStoreListOrder?), typeof(string), typeof(AgentInsightSeverity?), typeof(AgentInsightStatus?), typeof(bool?), typeof(CancellationToken))]\n[CodeGenSuppress(\"GetInsights\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(RequestOptions))]\n[CodeGenSuppress(\"GetInsightsAsync\", typeof(string), typeof(string), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(string), typeof(string), typeof(bool?), typeof(RequestOptions))]\npublic partial class AgentInsightMonitors\n{\n    /// <summary> List Agent Insights monitors, optionally filtered by agent name. </summary>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"agentName\"> Filter monitors by agent name. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual CollectionResult<AgentInsightMonitorListItem> GetAll(string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string agentName = default, CancellationToken cancellationToken = default)\n    {\n        return new GetAllCollectionResultOfT(\n            client: this,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            agentName: agentName,\n            options: cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> List Agent Insights monitors, optionally filtered by agent name. </summary>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"agentName\"> Filter monitors by agent name. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual AsyncCollectionResult<AgentInsightMonitorListItem> GetAllAsync(string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string agentName = default, CancellationToken cancellationToken = default)\n    {\n        return new GetAllAsyncCollectionResultOfT(\n            client: this,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            agentName: agentName,\n            options: cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> List Agent Insights runs for a monitor. </summary>\n    /// <param name=\"monitorId\"> The identifier of the monitor. </param>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"status\"> Filter runs by status. </param>\n    /// <param name=\"trigger\"> Filter runs by trigger. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"monitorId\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"monitorId\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual CollectionResult<AgentInsightRun> GetRuns(string monitorId, string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, ProjectsJobStatus? status = default, AgentInsightRunTrigger? trigger = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));\n\n        return new GetRunsCollectionResultOfT(\n            client: this,\n            monitorId: monitorId,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            status: status?.ToString(),\n            trigger: trigger?.ToString(),\n            options: cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> List Agent Insights runs for a monitor. </summary>\n    /// <param name=\"monitorId\"> The identifier of the monitor. </param>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"status\"> Filter runs by status. </param>\n    /// <param name=\"trigger\"> Filter runs by trigger. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"monitorId\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"monitorId\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual AsyncCollectionResult<AgentInsightRun> GetRunsAsync(string monitorId, string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, ProjectsJobStatus? status = default, AgentInsightRunTrigger? trigger = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));\n\n        return new GetRunsAsyncCollectionResultOfT(\n            client: this,\n            monitorId: monitorId,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            status: status?.ToString(),\n            trigger: trigger?.ToString(),\n            options: cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> List current insights for an Agent Insights monitor. </summary>\n    /// <param name=\"monitorId\"> The identifier of the monitor. </param>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"category\"> Filter insights by category. </param>\n    /// <param name=\"severity\"> Filter insights by severity. </param>\n    /// <param name=\"status\"> Filter insights by lifecycle status. </param>\n    /// <param name=\"includeDetails\"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"monitorId\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"monitorId\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual CollectionResult<AgentInsight> GetInsights(string monitorId, string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string category = default, AgentInsightSeverity? severity = default, AgentInsightStatus? status = default, bool? includeDetails = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));\n\n        return new GetInsightsCollectionResultOfT(\n            client: this,\n            monitorId: monitorId,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            category: category,\n            severity: severity?.ToString(),\n            status: status?.ToString(),\n            includeDetails: includeDetails,\n            options: cancellationToken.ToRequestOptions());\n    }\n\n    /// <summary> List current insights for an Agent Insights monitor. </summary>\n    /// <param name=\"monitorId\"> The identifier of the monitor. </param>\n    /// <param name=\"after\"> A cursor that identifies the last item in the previous page. </param>\n    /// <param name=\"before\"> A cursor that identifies the first item in the next page. </param>\n    /// <param name=\"limit\"> The maximum number of items to return. Defaults to 20. </param>\n    /// <param name=\"order\"> Sort order by creation time. Defaults to descending. </param>\n    /// <param name=\"category\"> Filter insights by category. </param>\n    /// <param name=\"severity\"> Filter insights by severity. </param>\n    /// <param name=\"status\"> Filter insights by lifecycle status. </param>\n    /// <param name=\"includeDetails\"> Whether to include expanded insight details such as evidence and run links in the response. Defaults to false. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <exception cref=\"ArgumentNullException\"> <paramref name=\"monitorId\"/> is null. </exception>\n    /// <exception cref=\"ArgumentException\"> <paramref name=\"monitorId\"/> is an empty string, and was expected to be non-empty. </exception>\n    /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n    public virtual AsyncCollectionResult<AgentInsight> GetInsightsAsync(string monitorId, string after = default, string before = default, int? limit = default, MemoryStoreListOrder? order = default, string category = default, AgentInsightSeverity? severity = default, AgentInsightStatus? status = default, bool? includeDetails = default, CancellationToken cancellationToken = default)\n    {\n        Argument.AssertNotNullOrEmpty(monitorId, nameof(monitorId));\n\n        return new GetInsightsAsyncCollectionResultOfT(\n            client: this,\n            monitorId: monitorId,\n            after: after,\n            before: before,\n            limit: limit,\n            order: order?.ToString(),\n            category: category,\n            severity: severity?.ToString(),\n            status: status?.ToString(),\n            includeDetails: includeDetails,\n            options: cancellationToken.ToRequestOptions());\n    }\n}\n",
+      "contentHash": "fe101fda5df03a20a8d8ea68d4b9b819a35f38925c609e2a81520e6466a3ba28",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightMonitors.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "kind": "handwritten-marker",
+      "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightRun.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nnamespace Azure.AI.Projects;\n\npublic partial class AgentInsightRun\n{\n    /// <summary> Error details — populated only on failure. </summary>\n    internal FoundryOpenAIError Error { get; }\n}\n",
+      "contentHash": "6d8658cfc90a2b3d45f1155cb44efd2874bdc66838b931f6b6222b3ccde5fc68",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightRun.cs",
+      "startLine": 1,
+      "endLine": 10,
+      "kind": "handwritten-marker",
+      "id": "5d0f0fb32b5ac3346281f86256c541a7bb9212846e59a4e47c8eb91479c42d8f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectBlobReference.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\n\nnamespace Azure.AI.Projects\n{\n    /// <summary> Blob reference details. </summary>\n    [CodeGenType(\"AIProjectBlobReference\")]\n    public partial class AIProjectBlobReference\n    {\n        /// <summary> The absolute URI of the referenced blob. </summary>\n        public Uri BlobUri { get; }\n    }\n}\n",
+      "contentHash": "ad8f71904098a9edf6af87d0cb8badbae08acead97fc7bf1962ba81f3a04682a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AIProjectBlobReference.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "handwritten-marker",
+      "id": "24e6ca1007df4acc90308d770547ded1b766b4441a1ffec53dac0a4aca8846a7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClient.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nglobal using System.ClientModel;\nglobal using System.ComponentModel;\nglobal using Microsoft.TypeSpec.Generator.Customizations;\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Runtime.CompilerServices;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.AI.Extensions.OpenAI;\nusing Azure.AI.Projects.Agents;\nusing Azure.AI.Projects.Evaluation;\nusing Azure.AI.Projects.Memory;\nusing OpenAI.Realtime;\n\n#pragma warning disable AZC0007\n\nnamespace Azure.AI.Projects\n{\n    // Data plane generated client.\n    /// <summary> The AzureAI service client. </summary>\n    // The generator now also emits its own internal AIProjectClient(AuthenticationPolicy, Uri,\n    // AIProjectClientOptions) constructor to support settings-based construction, but it doesn't\n    // chain to ClientConnectionProvider's required base(int) constructor (a generator emission gap\n    // for this base-class shape), so the generated overload fails to compile. Suppress it in favor\n    // of this file's existing, already-correct customization of the same constructor below (which\n    // also threads a token provider through for ProjectsRealtimeClient's use).\n    [CodeGenSuppress(\"AIProjectClient\", typeof(AuthenticationPolicy), typeof(Uri), typeof(AIProjectClientOptions))]\n    public partial class AIProjectClient : ClientConnectionProvider\n    {\n        private const int _defaultMaxCacheSize = 100;\n        private readonly ClientConnectionCacheManager _cacheManager;\n        /// <summary> A credential provider used to authenticate to the service. </summary>\n        private readonly AuthenticationTokenProvider _tokenProvider;\n        private static readonly string[] AuthorizationScopes = [\"https://ai.azure.com/.default\"];\n        private ProjectOpenAIClient _cachedOpenAIClient;\n        private AgentAdministrationClient _cachedAgentsClient;\n        private readonly TelemetryDetails _telemetryDetails;\n        private readonly AIProjectClientOptions _clientOptions;\n        [Experimental(\"AAIP002\")]\n        private ProjectsRealtimeClient _cachedProjectsRealtimeClient;\n        private static readonly string s_experimentalHeaders = \"MemoryStores=V1Preview,WorkflowAgents=V1Preview,Evaluations=V1Preview,Schedules=V1Preview,RedTeams=V1Preview,AgentEndpoints=V1Preview,Skills=V1Preview,Insights=V1Preview,DataGenerationJobs=V1Preview,Models=V1Preview,Routines=V2Preview,ExternalAgents=V1Preview,DraftAgents=V1Preview,VoiceAgents=V1Preview,ModelRouterControls=V1Preview,AgentInsights=V1Preview,DigitalWorker=V1Preview,GitHubCopilot=V1Preview,FineTuningSessions=V1Preview,MicrosoftCopilot=V1Preview\";\n\n        /// <summary> Initializes a new instance of AIProjectClient for mocking. </summary>\n        protected AIProjectClient()\n            : base(maxCacheSize: _defaultMaxCacheSize)\n        {\n        }\n\n        /// <summary> Initializes a new instance of AIProjectClient from a <see cref=\"AIProjectClientSettings\"/>. </summary>\n        /// <param name=\"settings\"> The settings for AIProjectClient. </param>\n        [System.Diagnostics.CodeAnalysis.Experimental(\"SCME0002\")]\n        public AIProjectClient(AIProjectClientSettings settings) : this(AuthenticationPolicy.Create(settings), settings?.Endpoint, settings?.Options, settings?.CredentialProvider)\n        {\n        }\n\n        /// <summary> Initializes a new instance of AIProjectClient. </summary>\n        /// <param name=\"authenticationPolicy\"> The authentication policy to use for pipeline creation. </param>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <param name=\"tokenProvider\">\n        /// The token provider backing <paramref name=\"authenticationPolicy\"/>, if the settings this\n        /// client was constructed from resolved one (for example a token-credential-based\n        /// <see cref=\"AIProjectClientSettings\"/>). REST calls continue to authenticate solely via\n        /// <paramref name=\"authenticationPolicy\"/> on the pipeline; this is stored only so\n        /// subclients with their own independent auth handshake -- such as the WebSocket-based\n        /// <see cref=\"ProjectsRealtimeClient\"/> -- have a provider to use. It is left <see langword=\"null\"/>\n        /// for settings this client cannot resolve one from (for example API-key-based settings),\n        /// in which case such subclients remain unavailable; see <see cref=\"GetProjectsRealtimeClient\"/>.\n        /// </param>\n        internal AIProjectClient(AuthenticationPolicy authenticationPolicy, Uri endpoint, AIProjectClientOptions options, AuthenticationTokenProvider tokenProvider = null)\n            : base(maxCacheSize: _defaultMaxCacheSize)\n        {\n            Argument.AssertNotNull(endpoint, nameof(endpoint));\n\n            options ??= new AIProjectClientOptions();\n\n            _endpoint = endpoint;\n            _tokenProvider = tokenProvider;\n            _clientOptions = options;\n            Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new UserAgentPolicy(typeof(AIProjectClient).Assembly), authenticationPolicy }, Array.Empty<PipelinePolicy>());\n            _apiVersion = options.Version;\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n        }\n\n        /// <summary> Initializes a new instance of AIProjectClient. </summary>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"tokenProvider\"> A credential provider used to authenticate to the service. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/> or <paramref name=\"tokenProvider\"/> is null. </exception>\n        public AIProjectClient(Uri endpoint, AuthenticationTokenProvider tokenProvider) : this(endpoint, tokenProvider, new AIProjectClientOptions())\n        {\n        }\n\n        /// <summary> Initializes a new instance of AIProjectClient. </summary>\n        /// <param name=\"endpoint\"> Service endpoint. </param>\n        /// <param name=\"tokenProvider\"> A credential provider used to authenticate to the service. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/> or <paramref name=\"tokenProvider\"/> is null. </exception>\n        public AIProjectClient(Uri endpoint, AuthenticationTokenProvider tokenProvider, AIProjectClientOptions options)\n            : base(options.ClientCacheSize)\n        {\n            Argument.AssertNotNull(endpoint, nameof(endpoint));\n            Argument.AssertNotNull(tokenProvider, nameof(tokenProvider));\n\n            options ??= new AIProjectClientOptions();\n\n            _apiVersion = options.Version;\n            _endpoint = endpoint;\n            _tokenProvider = tokenProvider;\n            _clientOptions = options;\n            _telemetryDetails = new(typeof(AgentAdministrationClient).Assembly, options?.UserAgentApplicationId);\n\n            PipelinePolicyHelpers.AddQueryParameterPolicyIf(\n                options,\n                \"api-version\",\n                _apiVersion,\n                conditionToEvaluate: request => request?.Uri?.AbsolutePath?.ToLowerInvariant()?.Contains(\"openai/v1\") != true);\n            PipelinePolicyHelpers.AddRequestHeaderPolicy(options, \"Foundry-Features\", s_experimentalHeaders);\n            PipelinePolicyHelpers.AddRequestHeaderPolicy(options, \"User-Agent\", _telemetryDetails.UserAgent.ToString());\n            PipelinePolicyHelpers.AddRequestHeaderPolicy(options, \"x-ms-client-request-id\", () => Guid.NewGuid().ToString().ToLowerInvariant());\n            PipelinePolicyHelpers.OpenAI.AddResponseItemInputTransformPolicy(options);\n            PipelinePolicyHelpers.OpenAI.AddErrorTransformPolicy(options);\n            PipelinePolicyHelpers.OpenAI.AddAzureFinetuningParityPolicy(options);\n\n            Pipeline = ClientPipeline.Create(options, Array.Empty<PipelinePolicy>(), new PipelinePolicy[] { new BearerTokenPolicy(_tokenProvider, _flows) }, Array.Empty<PipelinePolicy>());\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n\n            _cacheManager = new ClientConnectionCacheManager(_endpoint, Pipeline, tokenProvider);\n        }\n\n        /// <summary>\n        /// Retrieves the connection options for a specified client type and instance ID.\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override ClientConnection GetConnection(string connectionId) => _cacheManager.GetConnection(connectionId);\n\n        /// <summary>\n        /// Retrieves all connection options.\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override IEnumerable<ClientConnection> GetAllConnections() => _cacheManager.GetAllConnections();\n\n        /// <summary> Initializes a new instance of AIProjectConnectionsOperations. </summary>\n        internal virtual AIProjectConnectionsOperations GetAIProjectConnectionsOperationsClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectConnectionsOperations) ?? Interlocked.CompareExchange(ref _cachedAIProjectConnectionsOperations, new AIProjectConnectionsOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectConnectionsOperations;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectIndexesOperations. </summary>\n        internal virtual AIProjectIndexesOperations GetAIProjectIndexesOperationsClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectIndexesOperations) ?? Interlocked.CompareExchange(ref _cachedAIProjectIndexesOperations, new AIProjectIndexesOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectIndexesOperations;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectDeploymentsOperations. </summary>\n        internal virtual AIProjectDeploymentsOperations GetAIProjectDeploymentsOperationsClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectDeploymentsOperations) ?? Interlocked.CompareExchange(ref _cachedAIProjectDeploymentsOperations, new AIProjectDeploymentsOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectDeploymentsOperations;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectDatasetsOperations. </summary>\n        internal virtual AIProjectDatasetsOperations GetAIProjectDatasetsOperationsClient()\n        {\n            // Custom method to allow for passing of credential used when SAS is not provided.\n            return Volatile.Read(ref _cachedAIProjectDatasetsOperations) ?? Interlocked.CompareExchange(ref _cachedAIProjectDatasetsOperations, new AIProjectDatasetsOperations(ClientDiagnostics, Pipeline, _endpoint, _apiVersion, _tokenProvider), null) ?? _cachedAIProjectDatasetsOperations;\n        }\n\n        internal virtual ProjectOpenAIClient GetCachedOpenAIClient()\n        {\n            return Volatile.Read(ref _cachedOpenAIClient) ?? Interlocked.CompareExchange(ref _cachedOpenAIClient, this.GetProjectOpenAIClient(), null) ?? _cachedOpenAIClient;\n        }\n\n        internal virtual AgentAdministrationClient GetCachedAgentsClient()\n        {\n            return Volatile.Read(ref _cachedAgentsClient) ?? Interlocked.CompareExchange(ref _cachedAgentsClient,\n                this.GetProjectAgentsClient(options: new AgentAdministrationClientOptions { EnableDistributedTracing = _clientOptions?.EnableDistributedTracing }), null) ?? _cachedAgentsClient;\n        }\n\n        /// <summary> Initializes a new instance of RedTeams. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual RedTeams GetRedTeamsClient()\n        {\n            return Volatile.Read(ref _cachedRedTeams) ?? Interlocked.CompareExchange(ref _cachedRedTeams, new RedTeams(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedRedTeams;\n        }\n\n        /// <summary> Initializes a new instance of EvaluationRules. </summary>\n        internal virtual EvaluationRules GetEvaluationRulesClient()\n        {\n            return Volatile.Read(ref _cachedEvaluationRules) ?? Interlocked.CompareExchange(ref _cachedEvaluationRules, new EvaluationRules(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedEvaluationRules;\n        }\n\n        /// <summary> Initializes a new instance of EvaluationTaxonomies. </summary>\n        internal virtual EvaluationTaxonomies GetEvaluationTaxonomiesClient()\n        {\n            return Volatile.Read(ref _cachedEvaluationTaxonomies) ?? Interlocked.CompareExchange(ref _cachedEvaluationTaxonomies, new EvaluationTaxonomies(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedEvaluationTaxonomies;\n        }\n\n        /// <summary> Initializes a new instance of ProjectEvaluators. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual ProjectEvaluators GetProjectEvaluatorsClient()\n        {\n            return Volatile.Read(ref _cachedProjectEvaluators) ?? Interlocked.CompareExchange(ref _cachedProjectEvaluators, new ProjectEvaluators(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedProjectEvaluators;\n        }\n\n        /// <summary> Initializes a new instance of ProjectInsights. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual ProjectInsights GetProjectInsightsClient()\n        {\n            return Volatile.Read(ref _cachedProjectInsights) ?? Interlocked.CompareExchange(ref _cachedProjectInsights, new ProjectInsights(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedProjectInsights;\n        }\n\n        /// <summary> Initializes a new instance of ProjectSchedules. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual ProjectSchedules GetProjectSchedulesClient()\n        {\n            return Volatile.Read(ref _cachedProjectSchedules) ?? Interlocked.CompareExchange(ref _cachedProjectSchedules, new ProjectSchedules(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedProjectSchedules;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectMemoryStoresOperations. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual AIProjectMemoryStores GetAIProjectMemoryStoresOperationsClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectMemoryStores) ?? Interlocked.CompareExchange(ref _cachedAIProjectMemoryStores, new AIProjectMemoryStores(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectMemoryStores;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectModels. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual AIProjectModels GetAIProjectModelsClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectModels) ?? Interlocked.CompareExchange(ref _cachedAIProjectModels, new AIProjectModels(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectModels;\n        }\n\n        /// <summary> Initializes a new instance of DataGenerationJobs. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual DataGenerationJobs GetDataGenerationJobsClient()\n        {\n            return Volatile.Read(ref _cachedDataGenerationJobs) ?? Interlocked.CompareExchange(ref _cachedDataGenerationJobs, new DataGenerationJobs(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedDataGenerationJobs;\n        }\n\n        /// <summary> Initializes a new instance of EvaluatorGenerationJobs. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual EvaluatorGenerationJobs GetEvaluatorGenerationJobsClient()\n        {\n            return Volatile.Read(ref _cachedEvaluatorGenerationJobs) ?? Interlocked.CompareExchange(ref _cachedEvaluatorGenerationJobs, new EvaluatorGenerationJobs(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedEvaluatorGenerationJobs;\n        }\n\n        /// <summary> Initializes a new instance of AIProjectRoutines. </summary>\n        [Experimental(\"AAIP001\")]\n        internal virtual AIProjectRoutines GetAIProjectRoutinesClient()\n        {\n            return Volatile.Read(ref _cachedAIProjectRoutines) ?? Interlocked.CompareExchange(ref _cachedAIProjectRoutines, new AIProjectRoutines(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAIProjectRoutines;\n        }\n\n        [Experimental(\"AAIP002\")]\n        internal virtual ProjectsRealtimeClient GetProjectsRealtimeClient()\n        {\n            if (_tokenProvider is null)\n            {\n                throw new InvalidOperationException(\n                    $\"{nameof(ProjectsRealtimeClient)} requires an {nameof(AuthenticationTokenProvider)}, but this {nameof(AIProjectClient)} \" +\n                    $\"was not constructed with one (for example, it was constructed from an {nameof(AIProjectClientSettings)} whose credential \" +\n                    $\"could not resolve one). Construct the client with the {nameof(AIProjectClient)}(Uri, AuthenticationTokenProvider, AIProjectClientOptions) \" +\n                    \"constructor to use Voice Agents realtime sessions.\");\n            }\n\n            return Volatile.Read(ref _cachedProjectsRealtimeClient) ?? Interlocked.CompareExchange(ref _cachedProjectsRealtimeClient,\n                new ProjectsRealtimeClient(_endpoint, _tokenProvider, _flows[0], _apiVersion, s_experimentalHeaders, options: new RealtimeClientOptions\n                {\n                    EnableDistributedTracing = _clientOptions?.EnableDistributedTracing,\n                    ClientLoggingOptions = _clientOptions?.ClientLoggingOptions\n                }), null) ?? _cachedProjectsRealtimeClient;\n        }\n\n        /// <summary>\n        /// Gets the client for working with Voice Agents' realtime endpoints. Call\n        /// <see cref=\"ProjectsRealtimeClient.StartSessionAsync\"/> on it (the same method an OpenAI\n        /// <see cref=\"RealtimeClient\"/> consumer would use) to start and connect a session for a\n        /// named voice agent.\n        /// </summary>\n        [Experimental(\"AAIP002\")]\n        public virtual ProjectsRealtimeClient ProjectsRealtimeClient => GetProjectsRealtimeClient();\n\n        /// <summary> Initializes a new instance of AgentInsightMonitors. </summary>\n        internal virtual AgentInsightMonitors GetAgentInsightMonitorsClient()\n        {\n            return Volatile.Read(ref _cachedAgentInsightMonitors) ?? Interlocked.CompareExchange(ref _cachedAgentInsightMonitors, new AgentInsightMonitors(ClientDiagnostics, Pipeline, _endpoint, _apiVersion), null) ?? _cachedAgentInsightMonitors;\n        }\n        /// <summary> Gets the client for managing connections. </summary>\n        public virtual AIProjectConnectionsOperations Connections { get => GetAIProjectConnectionsOperationsClient(); }\n        /// <summary> Gets the client for managing datasets. </summary>\n        public virtual AIProjectDatasetsOperations Datasets { get => GetAIProjectDatasetsOperationsClient(); }\n        /// <summary> Gets the client for managing deployments. </summary>\n        public virtual AIProjectDeploymentsOperations Deployments { get => GetAIProjectDeploymentsOperationsClient(); }\n        /// <summary> Gets the client for managing indexes. </summary>\n        public virtual AIProjectIndexesOperations Indexes { get => GetAIProjectIndexesOperationsClient(); }\n        /// <summary> Gets the client for invoking Azure OpenAI operations scoped to this project. </summary>\n        public virtual ProjectOpenAIClient ProjectOpenAIClient => GetCachedOpenAIClient();\n        /// <summary> Gets the client for administering agents in this project. </summary>\n        public virtual AgentAdministrationClient AgentAdministrationClient => GetCachedAgentsClient();\n        /// <summary> Gets the client for managing memory stores. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual AIProjectMemoryStores MemoryStores => GetAIProjectMemoryStoresClient();\n        /// <summary> Gets the client for managing red team scans. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual RedTeams RedTeams => GetRedTeamsClient();\n        /// <summary> Gets the client for managing evaluation rules. </summary>\n        public virtual EvaluationRules EvaluationRules => GetEvaluationRulesClient();\n        /// <summary> Gets the client for managing evaluation taxonomies. </summary>\n        public virtual EvaluationTaxonomies EvaluationTaxonomies => GetEvaluationTaxonomiesClient();\n        /// <summary> Gets the client for managing project evaluators. </summary>\n        public virtual ProjectEvaluators Evaluators => GetProjectEvaluatorsClient();\n        /// <summary> Gets the client for retrieving project insights. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual ProjectInsights Insights => GetProjectInsightsClient();\n        /// <summary> Gets the client for managing project schedules. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual ProjectSchedules Schedules => GetProjectSchedulesClient();\n        /// <summary> Gets the client for managing model deployments and capabilities. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual AIProjectModels Models => GetAIProjectModelsClient();\n        /// <summary> Gets the client for managing evaluator generation jobs. </summary>\n        public virtual EvaluatorGenerationJobs EvaluatorGenerationJobs => GetEvaluatorGenerationJobsClient();\n        /// <summary> Gets the client for managing data generation jobs. </summary>\n        public virtual DataGenerationJobs DataGenerationJobs => GetDataGenerationJobsClient();\n        /// <summary> Gets the client for routines operations. </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual AIProjectRoutines Routines => GetAIProjectRoutinesClient();\n        /// <summary> Gets the client for Agent Insights Monitors </summary>\n        [Experimental(\"AAIP001\")]\n        public virtual AgentInsightMonitors AgentInsightMonitors => GetAgentInsightMonitorsClient();\n        /// <summary> Gets the client for telemetry operations. </summary>\n        public virtual AIProjectTelemetry Telemetry { get => new AIProjectTelemetry(this); }\n\n        private static PipelineMessageClassifier s_pipelineMessageClassifier;\n        internal static PipelineMessageClassifier PipelineMessageClassifier\n            => s_pipelineMessageClassifier ??= PipelineMessageClassifier.Create(stackalloc ushort[] { 200, 201 });\n    }\n}\n",
+      "contentHash": "02ec4978b9dadc1d9e3a8430aa9bb7d24c0f75b6c6b40cde79ac430a7a259f2c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClient.cs",
+      "startLine": 1,
+      "endLine": 342,
+      "kind": "handwritten-marker",
+      "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClientOptions.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\n\nnamespace Azure.AI.Projects\n{\n    /// <summary> Client options for AIProjectClient. </summary>\n    public partial class AIProjectClientOptions : ClientPipelineOptions\n    {\n        /// <summary> The size of the client cache. </summary>\n        internal int ClientCacheSize { get; set; } = 100;\n\n        private string _userAgentApplicationId;\n        /// <summary>\n        /// An optional application ID to use as part of the request User-Agent header.\n        /// </summary>\n        public string UserAgentApplicationId\n        {\n            get => _userAgentApplicationId;\n            set\n            {\n                AssertNotFrozen();\n                _userAgentApplicationId = value;\n            }\n        }\n    }\n}\n",
+      "contentHash": "5dfe4bd7c60bd7fe9a7b9991f9cd3ea5535a396dad7bdf85e3465a7774d8e4b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClientOptions.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "kind": "handwritten-marker",
+      "id": "f3d6274aa09514f9a166de9756da002c861181cc02012ad891c526a12995ba2e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectConnectionsOperations.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.AI.Projects\n{\n    [CodeGenType(\"AIProjectConnectionsOperations\")]\n    public partial class AIProjectConnectionsOperations\n    {\n        /// <summary>\n        /// Get a connection by name.\n        /// </summary>\n        /// <param name=\"connectionName\">The name of the connection. Required.</param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnection(string connectionName, bool includeCredentials, CancellationToken cancellationToken) instead.\")]\n        public virtual ClientResult<AIProjectConnection> GetConnection(string connectionName, bool includeCredentials, string clientRequestId, CancellationToken cancellationToken)\n        {\n            return GetConnection(connectionName, includeCredentials, cancellationToken);\n        }\n\n        /// <summary>\n        /// Get a connection by name.\n        /// </summary>\n        /// <param name=\"connectionName\">The name of the connection. Required.</param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnectionAsync(string connectionName, bool includeCredentials, CancellationToken cancellationToken) instead.\")]\n        public async virtual Task<ClientResult<AIProjectConnection>> GetConnectionAsync(string connectionName, bool includeCredentials, string clientRequestId, CancellationToken cancellationToken)\n        {\n            return await GetConnectionAsync(connectionName, includeCredentials, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Get a connection by name.\n        /// </summary>\n        /// <param name=\"connectionName\">The name of the connection. Required.</param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        public virtual ClientResult<AIProjectConnection> GetConnection(string connectionName, bool includeCredentials = false, CancellationToken cancellationToken = default)\n        {\n            if (string.IsNullOrWhiteSpace(connectionName))\n            {\n                throw new ArgumentException(\"Connection name cannot be null or empty.\", nameof(connectionName));\n            }\n\n            // Use the instance method instead of incorrectly calling it as static\n            if (includeCredentials)\n            {\n                return GetConnectionWithCredentials(connectionName, cancellationToken);\n            }\n\n            return GetConnection(connectionName, cancellationToken);\n        }\n\n        /// <summary>\n        /// Get a connection by name.\n        /// </summary>\n        /// <param name=\"connectionName\">The name of the connection. Required.</param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        public async virtual Task<ClientResult<AIProjectConnection>> GetConnectionAsync(string connectionName, bool includeCredentials = false, CancellationToken cancellationToken = default)\n        {\n            if (string.IsNullOrWhiteSpace(connectionName))\n            {\n                throw new ArgumentException(\"Connection name cannot be null or empty.\", nameof(connectionName));\n            }\n\n            // Use the instance method instead of incorrectly calling it as static\n            if (includeCredentials)\n            {\n                return await GetConnectionWithCredentialsAsync(connectionName, cancellationToken).ConfigureAwait(false);\n            }\n\n            return await GetConnectionAsync(connectionName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Get the default connection.\n        /// </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        public virtual AIProjectConnection GetDefaultConnection(ConnectionType? connectionType = null, bool includeCredentials = false)\n        {\n            foreach (var connection in GetConnections(connectionType))\n            {\n                if (connection.IsDefault)\n                {\n                    return GetConnection(connection.Name, includeCredentials);\n                }\n            }\n            throw new RequestFailedException(\"No connections found.\");\n        }\n\n        /// <summary>\n        /// Get the default connection.\n        /// </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"includeCredentials\">Whether to include credentials in the response. Default is false.</param>\n        /// <returns>A <see cref=\"AIProjectConnection\"/> object.</returns>\n        /// <exception cref=\"RequestFailedException\">Thrown when the request fails.</exception>\n        public async virtual Task<AIProjectConnection> GetDefaultConnectionAsync(ConnectionType? connectionType = null, bool includeCredentials = false)\n        {\n            await foreach (var connection in GetConnectionsAsync(connectionType).ConfigureAwait(false))\n            {\n                if (connection.IsDefault)\n                {\n                    return await GetConnectionAsync(connection.Name, includeCredentials).ConfigureAwait(false);\n                }\n            }\n            throw new RequestFailedException(\"No connections found.\");\n        }\n        /// <summary>\n        /// [Protocol Method] List all connections in the project, without populating connection credentials\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"defaultConnection\"> List connections that are default connections. </param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnections(string connectionType, bool? defaultConnection, RequestOptions options) instead.\")]\n        public virtual CollectionResult GetConnections(string connectionType, bool? defaultConnection, string clientRequestId, RequestOptions options)\n        {\n            return GetConnections(connectionType, defaultConnection, options);\n        }\n\n        /// <summary>\n        /// [Protocol Method] List all connections in the project, without populating connection credentials\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"defaultConnection\"> List connections that are default connections. </param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"options\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnectionsAsync(string connectionType, bool? defaultConnection, RequestOptions options) instead.\")]\n        public virtual AsyncCollectionResult GetConnectionsAsync(string connectionType, bool? defaultConnection, string clientRequestId, RequestOptions options)\n        {\n            return GetConnectionsAsync(connectionType, defaultConnection, options);\n        }\n\n        /// <summary> List all connections in the project, without populating connection credentials. </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"defaultConnection\"> List connections that are default connections. </param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnections(ConnectionType? connectionType, bool? defaultConnection, CancellationToken cancellationToken) instead.\")]\n        public virtual CollectionResult<AIProjectConnection> GetConnections(ConnectionType? connectionType, bool? defaultConnection, string clientRequestId, CancellationToken cancellationToken)\n        {\n            return GetConnections(connectionType, defaultConnection, cancellationToken);\n        }\n\n        /// <summary> List all connections in the project, without populating connection credentials. </summary>\n        /// <param name=\"connectionType\"> List connections of this specific type. </param>\n        /// <param name=\"defaultConnection\"> List connections that are default connections. </param>\n        /// <param name=\"clientRequestId\"> An opaque, globally-unique, client-generated string identifier for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ClientResultException\"> Service returned a non-success status code. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This method is obsolete as the clientRequestId parameter is not used. Please use GetConnectionsAsync(ConnectionType? connectionType, bool? defaultConnection, CancellationToken cancellationToken) instead.\")]\n        public virtual AsyncCollectionResult<AIProjectConnection> GetConnectionsAsync(ConnectionType? connectionType, bool? defaultConnection, string clientRequestId, CancellationToken cancellationToken)\n        {\n            return GetConnectionsAsync(connectionType, defaultConnection, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "10edbccc6da87efcfde1ea4b34ec986f59439275b1b8ad60f7ed1aee2dfa16bb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Custom/AIProjectConnectionsOperations.cs",
+      "startLine": 1,
+      "endLine": 199,
+      "kind": "handwritten-marker",
+      "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Azure.AI.Projects.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Azure.AI.Projects client library for developing .NET applications with rich experience.</Description>\n    <AssemblyTitle>Microsoft Azure.AI.Projects client library</AssemblyTitle>\n    <Version>3.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>3.0.0</ApiCompatVersion>\n    <PackageTags>Azure.AI.Projects</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <GenerateAPIListing>true</GenerateAPIListing>\n    <IncludeOperationsSharedSource>true</IncludeOperationsSharedSource>\n  </PropertyGroup>\n\n  <PropertyGroup>\n    <IncludeSystemClientModelSharedSourceForTracing>true</IncludeSystemClientModelSharedSourceForTracing>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n    <PackageReference Include=\"Azure.Storage.Blobs\" />\n  </ItemGroup>\n  \n  <ItemGroup>\n    <!-- We need to explicitly link Azure.AI.Projects.Agents so the code generator will replace the gemerated types by OpenAI ones.  -->\n    <!-- This brings the implicit dependency on Azure.AI.Extensions.OprenAI -->\n    <PackageReference Include=\"Azure.AI.Projects.Agents\" />\n  </ItemGroup>\n\n\n    <!-- Shared source from Azure.Core -->\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ArrayBufferWriter.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureEventSource.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureKeyCredentialPolicy.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)Multipart\\MultipartContent.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)Multipart\\MultipartFormDataContent.cs\" LinkBase=\"Shared\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "0add31091ba21176b97c489e319ada2815607bf2a3b7986e8cfd1809aefca752",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/src/Azure.AI.Projects.csproj"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-projects\ncommit: ead2f13b747475e8ad58d078bcda66a66d3eb476\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/agents\n- specification/ai-foundry/data-plane/Foundry/src/agent-insights\n- specification/ai-foundry/data-plane/Foundry/src/agents-containers\n- specification/ai-foundry/data-plane/Foundry/src/agents-invocations\n- specification/ai-foundry/data-plane/Foundry/src/agents-invocations_ws\n- specification/ai-foundry/data-plane/Foundry/src/agents-optimization\n- specification/ai-foundry/data-plane/Foundry/src/agents-session-files\n- specification/ai-foundry/data-plane/Foundry/src/common\n- specification/ai-foundry/data-plane/Foundry/src/connections\n- specification/ai-foundry/data-plane/Foundry/src/datasets\n- specification/ai-foundry/data-plane/Foundry/src/data_generation_jobs\n- specification/ai-foundry/data-plane/Foundry/src/deployments\n- specification/ai-foundry/data-plane/Foundry/src/evaluation-rules\n- specification/ai-foundry/data-plane/Foundry/src/evaluation-suites\n- specification/ai-foundry/data-plane/Foundry/src/evaluation-taxonomies\n- specification/ai-foundry/data-plane/Foundry/src/evaluations\n- specification/ai-foundry/data-plane/Foundry/src/evaluators\n- specification/ai-foundry/data-plane/Foundry/src/indexes\n- specification/ai-foundry/data-plane/Foundry/src/insights\n- specification/ai-foundry/data-plane/Foundry/src/managed-blueprints\n- specification/ai-foundry/data-plane/Foundry/src/memory-stores\n- specification/ai-foundry/data-plane/Foundry/src/models\n- specification/ai-foundry/data-plane/Foundry/src/openai\n- specification/ai-foundry/data-plane/Foundry/src/openai/conversations\n- specification/ai-foundry/data-plane/Foundry/src/openai/evaluations\n- specification/ai-foundry/data-plane/Foundry/src/openai/finetuning\n- specification/ai-foundry/data-plane/Foundry/src/openai/responses\n- specification/ai-foundry/data-plane/Foundry/src/red-teams\n- specification/ai-foundry/data-plane/Foundry/src/routines\n- specification/ai-foundry/data-plane/Foundry/src/schedules\n- specification/ai-foundry/data-plane/Foundry/src/skills\n- specification/ai-foundry/data-plane/Foundry/src/toolboxes\n- specification/ai-foundry/data-plane/Foundry/src/tools\n- specification/ai-foundry/data-plane/Foundry/src/sdk-common\nemitterPackageJsonPath: eng/http-client-csharp-emitter-package.json\n",
+      "contentHash": "6a0fa802ae1e3cb3e417ddc1a51d47f7292c65d9fc07bd34384ad7a416a183a2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Projects/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "d813cd708306d8ea23d16a76592a4bce89e8e9e1fac0d0399dbbaaefdfdc441c",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "91cf5e537480f64e2576700e6c5e9e64e2b107f9e2427a372670ef4d0e3d1865",
+        "category": "Pagination",
+        "subtype": "Typed monitor-list result construction",
+        "explanation": "GetAll and GetAllAsync replace the suppressed typed list entrypoints, create collection results with after/before/limit/agentName, convert nullable order to string and convert cancellation to RequestOptions. Their corresponding protocol overloads are also suppressed; the continuation loop itself is not shown.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Suppression attributes and replacement bodies are in src/Custom outside Generated.",
+        "symbols": [
+          "AgentInsightMonitors.GetAll",
+          "AgentInsightMonitors.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 13,
+            "endLine": 16
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 35,
+            "endLine": 45
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 55,
+            "endLine": 65
+          }
+        ]
+      },
+      {
+        "key": "b4565cc81b491c0fcf306fc9a43b2e6b55644786b8a1ef06d32d74ee57570e2e",
+        "category": "Pagination",
+        "subtype": "Typed run-filter conversion",
+        "explanation": "GetRuns and GetRunsAsync validate monitorId, create the corresponding collection result and convert order, status and trigger to nullable strings while carrying cursors, limit and cancellation-derived options. Typed and protocol generated overloads are suppressed.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The replacement implementations and CodeGenSuppress attributes are under src/Custom outside Generated.",
+        "symbols": [
+          "AgentInsightMonitors.GetRuns",
+          "AgentInsightMonitors.GetRunsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 17,
+            "endLine": 20
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 79,
+            "endLine": 93
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 107,
+            "endLine": 121
+          }
+        ]
+      },
+      {
+        "key": "bf042b52aedca61d8a7df9792aff71b93b8aba06d3e15275fcff4718cafee955",
+        "category": "Pagination",
+        "subtype": "Typed insight-filter conversion",
+        "explanation": "GetInsights and GetInsightsAsync validate monitorId, convert order/severity/status to strings, and build collection results carrying cursors, limit, category, includeDetails and cancellation-derived options. Both generated overload families are suppressed.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The attributed partial and replacement bodies live in src/Custom outside Generated.",
+        "symbols": [
+          "AgentInsightMonitors.GetInsights",
+          "AgentInsightMonitors.GetInsightsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 21,
+            "endLine": 24
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 137,
+            "endLine": 153
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 169,
+            "endLine": 185
+          }
+        ]
+      },
+      {
+        "key": "4df5391ea00d7560ab2939ac19fcdc65445cbd455d4d4bd40e7036228e18a448",
+        "category": "Other",
+        "subtype": "Experimental monitor API marker",
+        "explanation": "AgentInsightMonitors is marked Experimental with diagnostic identifier AAIP001.",
+        "pattern": "preview-api-annotation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The class-level annotation is in the partial declaration under src/Custom outside Generated.",
+        "symbols": [
+          "AgentInsightMonitors"
+        ],
+        "evidence": [
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 12,
+            "endLine": 12
+          },
+          {
+            "id": "f23d424f9ee7ba7a83a2c96a8356df4d6dd19ca8078d5b17b4f0616ce53e8439",
+            "startLine": 25,
+            "endLine": 25
+          }
+        ]
+      },
+      {
+        "key": "97fc3be58fb4bb102789cc098959fabe16f0829d4a233b5e2711df963ad95947",
+        "category": "Model overrides",
+        "subtype": "Internal error property",
+        "explanation": "AgentInsightRun declares Error as an internal get-only FoundryOpenAIError property rather than a public error member.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The nonempty partial model declaration is under src/Custom outside Generated.",
+        "symbols": [
+          "AgentInsightRun.Error"
+        ],
+        "evidence": [
+          {
+            "id": "5d0f0fb32b5ac3346281f86256c541a7bb9212846e59a4e47c8eb91479c42d8f",
+            "startLine": 6,
+            "endLine": 10
+          }
+        ]
+      },
+      {
+        "key": "5b69bdf80a0d9f3bb84bd4af6f6a7eadd2c756b1fd6b4375538b45f23ad2e850",
+        "category": "Model overrides",
+        "subtype": "URI-typed blob reference",
+        "explanation": "AIProjectBlobReference declares BlobUri as a public get-only System.Uri property on its CodeGenType-bound partial model.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The typed property declaration is implemented under src/Custom outside Generated; the original wire type and conversion implementation are not supplied.",
+        "symbols": [
+          "AIProjectBlobReference.BlobUri"
+        ],
+        "evidence": [
+          {
+            "id": "24e6ca1007df4acc90308d770547ded1b766b4441a1ffec53dac0a4aca8846a7",
+            "startLine": 11,
+            "endLine": 15
+          }
+        ]
+      },
+      {
+        "key": "0e7e4db695aa0ebfd42fdb3ba413599c421f1be68318179e1675d97c3b86222b",
+        "category": "Other",
+        "subtype": "Settings constructor with connection-provider base initialization",
+        "explanation": "The SCME0002 settings constructor creates an AuthenticationPolicy and forwards endpoint, options and credential provider to the internal constructor. The generated three-argument constructor is suppressed. The internal implementation calls the connection-provider base with cache size 100, validates endpoint, defaults options, retains the token provider and creates its pipeline, version and diagnostics. The protected mocking constructor also initializes that base cache size.",
+        "pattern": "client-constructor-signature",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The suppression and executable base/constructor chains are under src/Custom outside Generated. The comment's assertion of a generator compilation gap is not needed to establish those behaviors.",
+        "symbols": [
+          "AIProjectClient.AIProjectClient()",
+          "AIProjectClient.AIProjectClient(AIProjectClientSettings)",
+          "AIProjectClient.AIProjectClient(AuthenticationPolicy, Uri, AIProjectClientOptions, AuthenticationTokenProvider)"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 32,
+            "endLine": 35
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 49,
+            "endLine": 59
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 75,
+            "endLine": 88
+          }
+        ]
+      },
+      {
+        "key": "92b61a9b8ee572adf81a641240a6c76d930bfab70d1241006993f842042e639c",
+        "category": "Auth",
+        "subtype": "Token client pipeline and request-policy setup",
+        "explanation": "The token-provider constructors establish the connection-provider base cache size, validate inputs, retain configuration and initialize a BearerTokenPolicy pipeline and connection cache manager. The main body registers api-version insertion except for paths containing openai/v1, Foundry-Features and User-Agent headers, a newly generated lowercase GUID request ID, and OpenAI response-item, error and fine-tuning transform policies.",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete constructors and policy-registration calls are under src/Custom outside Generated. Auth, request shaping and telemetry setup on these same constructors are retained in a single finding identity.",
+        "symbols": [
+          "AIProjectClient.AIProjectClient(Uri, AuthenticationTokenProvider)",
+          "AIProjectClient.AIProjectClient(Uri, AuthenticationTokenProvider, AIProjectClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 46,
+            "endLine": 46
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 94,
+            "endLine": 133
+          }
+        ]
+      },
+      {
+        "key": "5fa09e57571d77fad36a1f3c7dfa59e00b5fb0eb73245e970699471928eac97c",
+        "category": "Other",
+        "subtype": "Connection-provider delegation",
+        "explanation": "The hidden GetConnection and GetAllConnections overrides implement the ClientConnectionProvider surface by delegating to _cacheManager.",
+        "pattern": "client-connection-provider",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both override bodies are under src/Custom outside Generated; the cache manager's internal lookup or eviction behavior is not visible.",
+        "symbols": [
+          "AIProjectClient.GetConnection",
+          "AIProjectClient.GetAllConnections"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 138,
+            "endLine": 145
+          }
+        ]
+      },
+      {
+        "key": "a437a5100c599349b19b918950ed4c809a981cd220a0c693208c43471f52279b",
+        "category": "Convenience methods",
+        "subtype": "Cached connections subclient",
+        "explanation": "GetAIProjectConnectionsOperationsClient uses Volatile.Read and Interlocked.CompareExchange to cache a connections client sharing diagnostics, pipeline, endpoint and API version; Connections exposes that helper.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory and property implementation are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectConnectionsOperationsClient",
+          "AIProjectClient.Connections"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 148,
+            "endLine": 151
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 293,
+            "endLine": 293
+          }
+        ]
+      },
+      {
+        "key": "982fede7e2fd84d913009be113274b4d659ee5bcc49c86804c0642bd81ca50c0",
+        "category": "Convenience methods",
+        "subtype": "Cached indexes subclient",
+        "explanation": "GetAIProjectIndexesOperationsClient atomically caches an indexes client sharing diagnostics, pipeline, endpoint and version; Indexes delegates to it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both implementations reside under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectIndexesOperationsClient",
+          "AIProjectClient.Indexes"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 154,
+            "endLine": 157
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 299,
+            "endLine": 299
+          }
+        ]
+      },
+      {
+        "key": "085c9cb91e986232ba863c3b0f55095351f711c9c155224a23eaab27025226cf",
+        "category": "Convenience methods",
+        "subtype": "Cached deployments subclient",
+        "explanation": "GetAIProjectDeploymentsOperationsClient atomically caches a deployments client using the parent's diagnostics, pipeline, endpoint and version; Deployments calls it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The concrete factory and accessor bodies are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectDeploymentsOperationsClient",
+          "AIProjectClient.Deployments"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 160,
+            "endLine": 163
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 297,
+            "endLine": 297
+          }
+        ]
+      },
+      {
+        "key": "8a764ff521dd487639487359d662a3f08eb109b8663e210d8ed54ed756437d9c",
+        "category": "Auth",
+        "subtype": "Credential propagation into datasets subclient",
+        "explanation": "GetAIProjectDatasetsOperationsClient atomically caches the datasets client and passes _tokenProvider in addition to shared diagnostics, pipeline, endpoint and version. Datasets exposes the resulting client.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The extra credential argument and caching/accessor bodies are visible under src/Custom outside Generated; no SAS behavior is inferred from the adjacent comment.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectDatasetsOperationsClient",
+          "AIProjectClient.Datasets"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 166,
+            "endLine": 170
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 295,
+            "endLine": 295
+          }
+        ]
+      },
+      {
+        "key": "aa6f541b50ba4b5de2731a4bb09ca3b0add7412c0f51f9d8917533574279c0c7",
+        "category": "Convenience methods",
+        "subtype": "Cached project OpenAI client",
+        "explanation": "GetCachedOpenAIClient uses an atomic cache around this.GetProjectOpenAIClient(), and ProjectOpenAIClient returns that cached helper result.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The cache wrapper and public accessor are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetCachedOpenAIClient",
+          "AIProjectClient.ProjectOpenAIClient"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 172,
+            "endLine": 175
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 301,
+            "endLine": 301
+          }
+        ]
+      },
+      {
+        "key": "06cee9324ceb7fff3a363aceaa4b83b2fa7ebb3d6cca12525d16b198ddf88756",
+        "category": "Convenience methods",
+        "subtype": "Cached agents client with tracing options",
+        "explanation": "GetCachedAgentsClient atomically caches GetProjectAgentsClient with an AgentAdministrationClientOptions carrying the parent's nullable EnableDistributedTracing value; AgentAdministrationClient returns it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The options propagation, cache wrapper and property are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetCachedAgentsClient",
+          "AIProjectClient.AgentAdministrationClient"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 177,
+            "endLine": 181
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 303,
+            "endLine": 303
+          }
+        ]
+      },
+      {
+        "key": "df0743a12fb37f4c7f7830e67884ea6bedce2ee303c9caf669738eb7c0318958",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached red-team client",
+        "explanation": "GetRedTeamsClient atomically caches RedTeams with shared diagnostics, pipeline, endpoint and version. The factory and public RedTeams property carry AAIP001 experimental annotations.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Factory, annotations and property are outside Generated under src/Custom.",
+        "symbols": [
+          "AIProjectClient.GetRedTeamsClient",
+          "AIProjectClient.RedTeams"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 184,
+            "endLine": 188
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 308,
+            "endLine": 309
+          }
+        ]
+      },
+      {
+        "key": "344185aaeebb237c8c3022d850dc91b98417ae1a08f9dcb7158dd448b5a3b0c1",
+        "category": "Convenience methods",
+        "subtype": "Cached evaluation-rules client",
+        "explanation": "GetEvaluationRulesClient atomically caches EvaluationRules sharing diagnostics, pipeline, endpoint and version; the public EvaluationRules property calls it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory and property bodies are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetEvaluationRulesClient",
+          "AIProjectClient.EvaluationRules"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 191,
+            "endLine": 194
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 311,
+            "endLine": 311
+          }
+        ]
+      },
+      {
+        "key": "ac499ede1da5f74b565be8172f9c59ea6d99eafb4620654d521b87854f276e0f",
+        "category": "Convenience methods",
+        "subtype": "Cached evaluation-taxonomies client",
+        "explanation": "GetEvaluationTaxonomiesClient atomically caches EvaluationTaxonomies with the shared client context, and EvaluationTaxonomies returns it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The cache/factory expression and accessor are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetEvaluationTaxonomiesClient",
+          "AIProjectClient.EvaluationTaxonomies"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 197,
+            "endLine": 200
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 313,
+            "endLine": 313
+          }
+        ]
+      },
+      {
+        "key": "fc800828970f21966308557561fa23505df85a37950123cf9a5ce48c8aa280e7",
+        "category": "Convenience methods",
+        "subtype": "Cached evaluators client",
+        "explanation": "The AAIP001-annotated GetProjectEvaluatorsClient atomically caches ProjectEvaluators using diagnostics, pipeline, endpoint and version. Evaluators calls that helper.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory body, annotation and accessor reside under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetProjectEvaluatorsClient",
+          "AIProjectClient.Evaluators"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 203,
+            "endLine": 207
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 315,
+            "endLine": 315
+          }
+        ]
+      },
+      {
+        "key": "8de35c3e83a24e4adaac460e26c09b62219ae6fd6cd6eabdbdf5b4d5377f89c2",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached insights client",
+        "explanation": "GetProjectInsightsClient atomically caches ProjectInsights with shared diagnostics, pipeline, endpoint and version; it and Insights carry AAIP001 annotations.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The implemented factory, accessor and annotations occur under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetProjectInsightsClient",
+          "AIProjectClient.Insights"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 210,
+            "endLine": 214
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 317,
+            "endLine": 318
+          }
+        ]
+      },
+      {
+        "key": "f5b19a71aea1c4f89f037861074863b24b418b72d1830ef9418d141839e9f458",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached schedules client",
+        "explanation": "GetProjectSchedulesClient atomically caches ProjectSchedules with shared client context; the factory and Schedules accessor are AAIP001 experimental APIs.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory body and attributed accessor are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetProjectSchedulesClient",
+          "AIProjectClient.Schedules"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 217,
+            "endLine": 221
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 320,
+            "endLine": 321
+          }
+        ]
+      },
+      {
+        "key": "d08c5554974bc621d1376d1629e29a85831a8d50d11ac113ff9f53b5002bc37a",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached memory-store operations client",
+        "explanation": "GetAIProjectMemoryStoresOperationsClient is AAIP001 experimental and atomically caches AIProjectMemoryStores with shared diagnostics, pipeline, endpoint and API version.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete cache/factory method is under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectMemoryStoresOperationsClient"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 224,
+            "endLine": 228
+          }
+        ]
+      },
+      {
+        "key": "76e1d4de3050e6ae9b7458a54ecfe7a1dfe01b679b0fd969b5b961190c0ddac9",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached models client",
+        "explanation": "GetAIProjectModelsClient atomically caches AIProjectModels with shared client context; both it and Models are AAIP001 experimental.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory and public accessor are implemented under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectModelsClient",
+          "AIProjectClient.Models"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 231,
+            "endLine": 235
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 323,
+            "endLine": 324
+          }
+        ]
+      },
+      {
+        "key": "9e58339a723fd983c3fa08001ae7d1ffb97791695450bd6dbf4a58cb0b7df53d",
+        "category": "Convenience methods",
+        "subtype": "Cached data-generation jobs client",
+        "explanation": "The AAIP001-annotated GetDataGenerationJobsClient atomically caches DataGenerationJobs with shared diagnostics, pipeline, endpoint and version; DataGenerationJobs exposes it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Factory and accessor bodies are outside Generated in src/Custom.",
+        "symbols": [
+          "AIProjectClient.GetDataGenerationJobsClient",
+          "AIProjectClient.DataGenerationJobs"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 238,
+            "endLine": 242
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 328,
+            "endLine": 328
+          }
+        ]
+      },
+      {
+        "key": "3e2846e243952d0ffaa230ee2cf4cd5461cb42581764eb89d851e19f661de8fa",
+        "category": "Convenience methods",
+        "subtype": "Cached evaluator-generation jobs client",
+        "explanation": "The AAIP001-annotated GetEvaluatorGenerationJobsClient atomically caches EvaluatorGenerationJobs using shared client context, and the public EvaluatorGenerationJobs property calls it.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The cache expression, annotation and property body are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetEvaluatorGenerationJobsClient",
+          "AIProjectClient.EvaluatorGenerationJobs"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 245,
+            "endLine": 249
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 326,
+            "endLine": 326
+          }
+        ]
+      },
+      {
+        "key": "3ae388ab064a5ff93ececf53f0e9eb9a2ff067f440cbd8bc2c6876b5a363aa61",
+        "category": "Convenience methods",
+        "subtype": "Experimental cached routines client",
+        "explanation": "GetAIProjectRoutinesClient atomically caches AIProjectRoutines with shared diagnostics, pipeline, endpoint and version; it and Routines carry AAIP001 annotations.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The attributed factory and public accessor are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAIProjectRoutinesClient",
+          "AIProjectClient.Routines"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 252,
+            "endLine": 256
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 330,
+            "endLine": 331
+          }
+        ]
+      },
+      {
+        "key": "3294fb6348e0334f98e9971b19725078aa05e2fa7e6f4461ba3cff79f1d86716",
+        "category": "Auth",
+        "subtype": "Token-gated realtime subclient",
+        "explanation": "GetProjectsRealtimeClient throws guidance-bearing InvalidOperationException without a token provider; otherwise it atomically caches ProjectsRealtimeClient with endpoint, provider, first auth flow, version, feature headers and propagated tracing/logging options. The factory and public ProjectsRealtimeClient property are AAIP002 experimental.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The provider guard, constructor arguments and cache/accessor bodies are under src/Custom outside Generated. No WebSocket session implementation is supplied.",
+        "symbols": [
+          "AIProjectClient.GetProjectsRealtimeClient",
+          "AIProjectClient.ProjectsRealtimeClient"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 258,
+            "endLine": 276
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 284,
+            "endLine": 285
+          }
+        ]
+      },
+      {
+        "key": "ddad50ba284a62b98e172945c1c674d39fbb0056d64974fcaf71619b79adbbfd",
+        "category": "Convenience methods",
+        "subtype": "Cached Agent Insights monitors client",
+        "explanation": "GetAgentInsightMonitorsClient atomically caches AgentInsightMonitors with shared diagnostics, pipeline, endpoint and version; the public AgentInsightMonitors property is AAIP001 experimental.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The implemented factory and attributed property reside under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.GetAgentInsightMonitorsClient",
+          "AIProjectClient.AgentInsightMonitors"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 288,
+            "endLine": 291
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 333,
+            "endLine": 334
+          }
+        ]
+      },
+      {
+        "key": "1355e167ee9c1a89e6273151a144fb0f9dcb1e62dc61a5cb732a200edc2bb606",
+        "category": "Convenience methods",
+        "subtype": "Uncached telemetry helper accessor",
+        "explanation": "Each access to Telemetry constructs a new AIProjectTelemetry bound to this project client rather than reading a cached instance.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The allocation expression is in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.Telemetry"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 336,
+            "endLine": 336
+          }
+        ]
+      },
+      {
+        "key": "ef89f7fbd4acd9888ce8d2a140b58aec415079459ed0223ebcad94f6202e47a3",
+        "category": "Retry / error handling",
+        "subtype": "Explicit successful response statuses",
+        "explanation": "PipelineMessageClassifier lazily creates and retains a classifier configured with status codes 200 and 201.",
+        "pattern": "response-classifier-override",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The classifier initialization expression is in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.PipelineMessageClassifier"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 338,
+            "endLine": 340
+          }
+        ]
+      },
+      {
+        "key": "089a8aab82dfbe8001a0d1f9fe2a8dcd22fc6fe5b00938d97d4056fdc5909a71",
+        "category": "Model overrides",
+        "subtype": "Internal client-cache size default",
+        "explanation": "AIProjectClientOptions adds an internal settable ClientCacheSize initialized to 100.",
+        "pattern": "model-default-value",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The nonempty option member initializer is in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClientOptions.ClientCacheSize"
+        ],
+        "evidence": [
+          {
+            "id": "f3d6274aa09514f9a166de9756da002c861181cc02012ad891c526a12995ba2e",
+            "startLine": 9,
+            "endLine": 12
+          }
+        ]
+      },
+      {
+        "key": "7fff5ff26d19ec2826281b264e0fbf3cee71a8430da1bc6a2418087eb1c1f114",
+        "category": "Tracing / telemetry",
+        "subtype": "Freeze-checked user-agent application ID option",
+        "explanation": "UserAgentApplicationId stores an optional application ID through a setter that calls AssertNotFrozen before modifying its backing field.",
+        "pattern": "user-agent-additions",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The additional telemetry option and setter implementation are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClientOptions.UserAgentApplicationId"
+        ],
+        "evidence": [
+          {
+            "id": "f3d6274aa09514f9a166de9756da002c861181cc02012ad891c526a12995ba2e",
+            "startLine": 14,
+            "endLine": 26
+          }
+        ]
+      },
+      {
+        "key": "d40f85bf7db12552ec2e66dbaacc1e32a4560828bf9ecc2da1d08f46474e1a62",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Obsolete, hidden GetConnection and GetConnectionAsync overloads keep the clientRequestId parameter but do not use it, forwarding connectionName, includeCredentials and cancellation to the current signatures.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The deprecated declarations and forwarding bodies are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectConnectionsOperations.GetConnection(string, bool, string, CancellationToken)",
+          "AIProjectConnectionsOperations.GetConnectionAsync(string, bool, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 23,
+            "endLine": 28
+          },
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 39,
+            "endLine": 44
+          }
+        ]
+      },
+      {
+        "key": "bfac020be6cf98e3f63d6dc9c570b8f825681caf0e71c156139737be2291b83c",
+        "category": "Auth",
+        "subtype": "Credential-including operation selection",
+        "explanation": "Current GetConnection and GetConnectionAsync reject null, empty or whitespace names, dispatch to GetConnectionWithCredentials when includeCredentials is true, and otherwise invoke the credential-free overload, forwarding cancellation.",
+        "pattern": "conditional-operation-dispatch",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The validation and branch implementations are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectConnectionsOperations.GetConnection(string, bool, CancellationToken)",
+          "AIProjectConnectionsOperations.GetConnectionAsync(string, bool, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 54,
+            "endLine": 68
+          },
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 78,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "fbaf918f6c5c155b5d6f179b948ae2d56646882c238887882617c88d69e6c283",
+        "category": "Convenience methods",
+        "subtype": "List-select-fetch default connection",
+        "explanation": "GetDefaultConnection and its async counterpart enumerate connections filtered by optional type, fetch the first entry marked IsDefault using the requested credential flag and throw RequestFailedException if enumeration yields no default.",
+        "pattern": "multi-call-composition",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The loops, conditional fetch and no-default exception are implemented in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectConnectionsOperations.GetDefaultConnection",
+          "AIProjectConnectionsOperations.GetDefaultConnectionAsync"
+        ],
+        "evidence": [
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 101,
+            "endLine": 111
+          },
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 120,
+            "endLine": 130
+          }
+        ]
+      },
+      {
+        "key": "501581419c3146b2e41ddf73bb347c525b4a71ef6d180a50ae73c057825d140e",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "The obsolete, hidden protocol GetConnections and GetConnectionsAsync overloads retain a clientRequestId argument but forward only connectionType, defaultConnection and RequestOptions to the current methods.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Deprecated protocol signatures and forwarding implementations are under src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectConnectionsOperations.GetConnections(string, bool?, string, RequestOptions)",
+          "AIProjectConnectionsOperations.GetConnectionsAsync(string, bool?, string, RequestOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 145,
+            "endLine": 150
+          },
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 166,
+            "endLine": 171
+          }
+        ]
+      },
+      {
+        "key": "d62805b49c881135b7b5966be5859acc8f877210248d8e474c67b0e8b789a2b2",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "The obsolete, hidden typed GetConnections and GetConnectionsAsync overloads retain clientRequestId while forwarding only nullable ConnectionType, defaultConnection and cancellation, preserving their typed collection-result APIs.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The compatibility overload declarations and forwarding bodies are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectConnectionsOperations.GetConnections(ConnectionType?, bool?, string, CancellationToken)",
+          "AIProjectConnectionsOperations.GetConnectionsAsync(ConnectionType?, bool?, string, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 179,
+            "endLine": 184
+          },
+          {
+            "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+            "startLine": 192,
+            "endLine": 197
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "91cf5e537480f64e2576700e6c5e9e64e2b107f9e2427a372670ef4d0e3d1865",
+        "status": "accepted",
+        "reason": "AgentInsightMonitors.cs:13-16,35-45,55-65 shows suppressed overloads replaced with typed collection results and an order-to-string conversion. The pagination category concerns the returned collection shape, not an unobserved continuation loop."
+      },
+      {
+        "key": "b4565cc81b491c0fcf306fc9a43b2e6b55644786b8a1ef06d32d74ee57570e2e",
+        "status": "accepted",
+        "reason": "AgentInsightMonitors.cs:17-20,79-93,107-121 supports the typed collection-result replacements, validation and nullable enum-to-string filter conversions; it does not claim implementation of the page loop."
+      },
+      {
+        "key": "bf042b52aedca61d8a7df9792aff71b93b8aba06d3e15275fcff4718cafee955",
+        "status": "accepted",
+        "reason": "AgentInsightMonitors.cs:21-24,137-153,169-185 contains the suppressions and replacement typed collection-result bodies, including filter conversions. The stated scope does not infer a custom continuation loop."
+      },
+      {
+        "key": "4df5391ea00d7560ab2939ac19fcdc65445cbd455d4d4bd40e7036228e18a448",
+        "status": "accepted",
+        "reason": "AgentInsightMonitors.cs:12,25 explicitly marks the handwritten partial class Experimental; preview-api-annotation is the supplied reusable pattern for that public API marker."
+      },
+      {
+        "key": "97fc3be58fb4bb102789cc098959fabe16f0829d4a233b5e2711df963ad95947",
+        "status": "revised",
+        "reason": "AgentInsightRun.cs:6-9 adds an internal Error property, but no generated public error member is supplied to establish that it hides one. Describe the added member without claiming suppression.",
+        "finding": {
+          "key": "97fc3be58fb4bb102789cc098959fabe16f0829d4a233b5e2711df963ad95947",
+          "category": "Model overrides",
+          "subtype": "Added internal error property",
+          "explanation": "The partial AgentInsightRun model declares an internal get-only FoundryOpenAIError Error property; the supplied evidence does not establish a replaced generated member or how the property is populated.",
+          "pattern": "model-property-alias",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The nonempty partial model declaration is in src/Custom outside Generated.",
+          "symbols": [
+            "AgentInsightRun.Error"
+          ],
+          "evidence": [
+            {
+              "id": "5d0f0fb32b5ac3346281f86256c541a7bb9212846e59a4e47c8eb91479c42d8f",
+              "startLine": 6,
+              "endLine": 9
+            }
+          ]
+        }
+      },
+      {
+        "key": "5b69bdf80a0d9f3bb84bd4af6f6a7eadd2c756b1fd6b4375538b45f23ad2e850",
+        "status": "revised",
+        "reason": "AIProjectBlobReference.cs:11-15 establishes the handwritten URI property but shows neither a generated original type nor a conversion; calling it a projection from a different wire type overstates the evidence.",
+        "finding": {
+          "key": "5b69bdf80a0d9f3bb84bd4af6f6a7eadd2c756b1fd6b4375538b45f23ad2e850",
+          "category": "Model overrides",
+          "subtype": "Added URI-typed blob property",
+          "explanation": "The CodeGenType-bound partial AIProjectBlobReference declares a public get-only System.Uri BlobUri property; the supplied source does not show its generated counterpart or serialization.",
+          "pattern": "model-property-alias",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The added property is in src/Custom outside Generated.",
+          "symbols": [
+            "AIProjectBlobReference.BlobUri"
+          ],
+          "evidence": [
+            {
+              "id": "24e6ca1007df4acc90308d770547ded1b766b4441a1ffec53dac0a4aca8846a7",
+              "startLine": 11,
+              "endLine": 15
+            }
+          ]
+        }
+      },
+      {
+        "key": "0e7e4db695aa0ebfd42fdb3ba413599c421f1be68318179e1675d97c3b86222b",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:32-33,49-59,75-88 directly supports the suppressed signature, base initialization, settings forwarding and internal constructor body. The stated generator-gap explanation is a comment, not independently established by generated source."
+      },
+      {
+        "key": "92b61a9b8ee572adf81a641240a6c76d930bfab70d1241006993f842042e639c",
+        "status": "revised",
+        "reason": "AIProjectClient.cs:94-133 supports a token-credential constructor, but conditional API-version insertion, feature headers, generated request IDs and OpenAI transforms are separate policy registrations, not one authentication customization; these are recorded separately as candidate omissions.",
+        "finding": {
+          "key": "92b61a9b8ee572adf81a641240a6c76d930bfab70d1241006993f842042e639c",
+          "category": "Auth",
+          "subtype": "Token-provider client construction",
+          "explanation": "The endpoint/token-provider constructors validate inputs, retain the provider and create a pipeline with BearerTokenPolicy; the longer constructor initializes the connection cache with that provider.",
+          "pattern": "credential-client-constructor",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The constructor overloads, provider field and pipeline setup are in src/Custom outside Generated.",
+          "symbols": [
+            "AIProjectClient.AIProjectClient(Uri, AuthenticationTokenProvider)",
+            "AIProjectClient.AIProjectClient(Uri, AuthenticationTokenProvider, AIProjectClientOptions)"
+          ],
+          "evidence": [
+            {
+              "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+              "startLine": 94,
+              "endLine": 115
+            },
+            {
+              "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+              "startLine": 129,
+              "endLine": 132
+            }
+          ]
+        }
+      },
+      {
+        "key": "5fa09e57571d77fad36a1f3c7dfa59e00b5fb0eb73245e970699471928eac97c",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:138-145 contains both connection-provider overrides forwarding to the cache manager, without requiring assumptions about the manager implementation."
+      },
+      {
+        "key": "a437a5100c599349b19b918950ed4c809a981cd220a0c693208c43471f52279b",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:148-150,293 shows the connections factory with atomic cache and its public accessor; both are handwritten outside Generated."
+      },
+      {
+        "key": "982fede7e2fd84d913009be113274b4d659ee5bcc49c86804c0642bd81ca50c0",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:154-156,299 directly shows the cached indexes subclient factory and accessor."
+      },
+      {
+        "key": "085c9cb91e986232ba863c3b0f55095351f711c9c155224a23eaab27025226cf",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:160-162,297 directly shows the cached deployments subclient and public accessor."
+      },
+      {
+        "key": "8a764ff521dd487639487359d662a3f08eb109b8663e210d8ed54ed756437d9c",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:166-169,295 shows _tokenProvider passed into the cached datasets subclient; no claim about the unprovided SAS implementation is needed."
+      },
+      {
+        "key": "aa6f541b50ba4b5de2731a4bb09ca3b0add7412c0f51f9d8917533574279c0c7",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:172-175,301 shows the atomic caching wrapper around GetProjectOpenAIClient and its public accessor; the underlying factory implementation is not assumed."
+      },
+      {
+        "key": "06cee9324ceb7fff3a363aceaa4b83b2fa7ebb3d6cca12525d16b198ddf88756",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:177-181,303 shows the cached agents factory and explicit propagation of EnableDistributedTracing; this is a subclient configuration behavior, not an asserted tracing span."
+      },
+      {
+        "key": "df0743a12fb37f4c7f7830e67884ea6bedce2ee303c9caf669738eb7c0318958",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:184-188,308-309 contains the cached red-team factory and annotated public accessor. The annotation is noted as context, not a second claimed implementation in this finding."
+      },
+      {
+        "key": "344185aaeebb237c8c3022d850dc91b98417ae1a08f9dcb7158dd448b5a3b0c1",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:191-194,311 shows the cached evaluation-rules subclient and corresponding accessor."
+      },
+      {
+        "key": "ac499ede1da5f74b565be8172f9c59ea6d99eafb4620654d521b87854f276e0f",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:197-200,313 shows the evaluation-taxonomies factory with atomic caching and the matching accessor."
+      },
+      {
+        "key": "fc800828970f21966308557561fa23505df85a37950123cf9a5ce48c8aa280e7",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:203-207,315 shows the cached evaluators subclient and public property; no behavior of the subclient itself is inferred."
+      },
+      {
+        "key": "8de35c3e83a24e4adaac460e26c09b62219ae6fd6cd6eabdbdf5b4d5377f89c2",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:210-214,317-318 shows the cached insights subclient and its experimental public accessor."
+      },
+      {
+        "key": "f5b19a71aea1c4f89f037861074863b24b418b72d1830ef9418d141839e9f458",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:217-221,320-321 shows the cached schedules subclient and its experimental accessor."
+      },
+      {
+        "key": "d08c5554974bc621d1376d1629e29a85831a8d50d11ac113ff9f53b5002bc37a",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:224-228 supports this internal memory-stores factory and atomic cache. The separate MemoryStores property calls a differently named method, so no equivalence between the two is inferred."
+      },
+      {
+        "key": "76e1d4de3050e6ae9b7458a54ecfe7a1dfe01b679b0fd969b5b961190c0ddac9",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:231-235,323-324 shows the cached models subclient and matching public property."
+      },
+      {
+        "key": "9e58339a723fd983c3fa08001ae7d1ffb97791695450bd6dbf4a58cb0b7df53d",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:238-242,328 shows the cached data-generation jobs client and public accessor."
+      },
+      {
+        "key": "3e2846e243952d0ffaa230ee2cf4cd5461cb42581764eb89d851e19f661de8fa",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:245-249,326 shows the cached evaluator-generation jobs client and its public accessor."
+      },
+      {
+        "key": "3ae388ab064a5ff93ececf53f0e9eb9a2ff067f440cbd8bc2c6876b5a363aa61",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:252-256,330-331 shows the cached routines client and public accessor."
+      },
+      {
+        "key": "3294fb6348e0334f98e9971b19725078aa05e2fa7e6f4461ba3cff79f1d86716",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:258-276,284-285 directly supports the provider guard, realtime-client construction, option propagation, atomic cache and public accessor, without inferring an unprovided WebSocket session implementation."
+      },
+      {
+        "key": "ddad50ba284a62b98e172945c1c674d39fbb0056d64974fcaf71619b79adbbfd",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:288-290,333-334 shows the cached Agent Insights monitors factory and experimental public property."
+      },
+      {
+        "key": "1355e167ee9c1a89e6273151a144fb0f9dcb1e62dc61a5cb732a200edc2bb606",
+        "status": "accepted",
+        "reason": "AIProjectClient.cs:336 explicitly allocates a new AIProjectTelemetry(this) for each property access; its internal behavior is not supplied or claimed."
+      },
+      {
+        "key": "ef89f7fbd4acd9888ce8d2a140b58aec415079459ed0223ebcad94f6202e47a3",
+        "status": "inconclusive",
+        "reason": "AIProjectClient.cs:338-340 constructs a classifier listing 200 and 201, but the supplied source does not show it being applied to any request or that these statuses differ from the default classifier; an effective response-classification override is not established."
+      },
+      {
+        "key": "089a8aab82dfbe8001a0d1f9fe2a8dcd22fc6fe5b00938d97d4056fdc5909a71",
+        "status": "accepted",
+        "reason": "AIProjectClientOptions.cs:9-12 explicitly initializes the internal ClientCacheSize to 100; AIProjectClient.cs:103-104 shows the option consumed by a constructor."
+      },
+      {
+        "key": "7fff5ff26d19ec2826281b264e0fbf3cee71a8430da1bc6a2418087eb1c1f114",
+        "status": "accepted",
+        "reason": "AIProjectClientOptions.cs:14-26 declares the optional application-ID property with a freeze-checked setter; AIProjectClient.cs:115,123 shows its use when forming a User-Agent header."
+      },
+      {
+        "key": "d40f85bf7db12552ec2e66dbaacc1e32a4560828bf9ecc2da1d08f46474e1a62",
+        "status": "accepted",
+        "reason": "AIProjectConnectionsOperations.cs:23-28,39-44 explicitly marks the old clientRequestId overloads obsolete and forwards to replacements; backward-compatibility-shim is correct and is not generator-addressable as a general feature."
+      },
+      {
+        "key": "bfac020be6cf98e3f63d6dc9c570b8f825681caf0e71c156139737be2291b83c",
+        "status": "revised",
+        "reason": "AIProjectConnectionsOperations.cs:54-68,78-92 selects between operations returning connections with or without credentials. It does not configure a client credential or authentication policy; the best category is Convenience methods, retaining conditional-operation-dispatch.",
+        "finding": {
+          "key": "bfac020be6cf98e3f63d6dc9c570b8f825681caf0e71c156139737be2291b83c",
+          "category": "Convenience methods",
+          "subtype": "Conditional connection retrieval",
+          "explanation": "The sync and async overloads validate connectionName and dispatch to GetConnectionWithCredentials when includeCredentials is true, otherwise to GetConnection, forwarding cancellation.",
+          "pattern": "conditional-operation-dispatch",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The input validation and conditional forwarding bodies are in src/Custom outside Generated.",
+          "symbols": [
+            "AIProjectConnectionsOperations.GetConnection(string, bool, CancellationToken)",
+            "AIProjectConnectionsOperations.GetConnectionAsync(string, bool, CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+              "startLine": 54,
+              "endLine": 68
+            },
+            {
+              "id": "125cabb7fb28bf56c1227ebc421ab68ff6701f876fa4d8058948dc5990b36feb",
+              "startLine": 78,
+              "endLine": 92
+            }
+          ]
+        }
+      },
+      {
+        "key": "fbaf918f6c5c155b5d6f179b948ae2d56646882c238887882617c88d69e6c283",
+        "status": "accepted",
+        "reason": "AIProjectConnectionsOperations.cs:101-111,120-130 shows the list/filter/fetch loops and the no-default exception in both sync and async implementations."
+      },
+      {
+        "key": "501581419c3146b2e41ddf73bb347c525b4a71ef6d180a50ae73c057825d140e",
+        "status": "accepted",
+        "reason": "AIProjectConnectionsOperations.cs:145-150,166-171 declares obsolete protocol overloads preserving clientRequestId and forwarding to the new signatures; these are backward-compatibility shims."
+      },
+      {
+        "key": "d62805b49c881135b7b5966be5859acc8f877210248d8e474c67b0e8b789a2b2",
+        "status": "accepted",
+        "reason": "AIProjectConnectionsOperations.cs:179-184,192-197 declares obsolete typed overloads retaining the old parameter and forwarding to current overloads; this is backward compatibility, not a generator opportunity."
+      }
+    ],
+    "omissions": [
+      {
+        "key": "04e235a8d46486df7f83431c36696cc5ce1602c6d9be01ea8aeba743905ea1a9",
+        "category": "Other",
+        "subtype": "Feature-opt-in request header",
+        "explanation": "The client constructor registers a Foundry-Features header populated from a handwritten string of preview feature names.",
+        "pattern": "prefer-header-options",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The feature string and request-header registration occur in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient.s_experimentalHeaders"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 46,
+            "endLine": 46
+          },
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 122,
+            "endLine": 122
+          }
+        ]
+      },
+      {
+        "key": "ad785188f465723742073511f68add49852b08e1601531a0da7675aebb0eb262",
+        "category": "Other",
+        "subtype": "Conditional API-version query insertion",
+        "explanation": "The client registers an api-version query-parameter policy conditioned on the request path not containing openai/v1.",
+        "pattern": "conditional-api-version-query",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The path predicate and conditional policy registration are in src/Custom outside Generated.",
+        "symbols": [
+          "AIProjectClient._apiVersion"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 117,
+            "endLine": 121
+          }
+        ]
+      },
+      {
+        "key": "804c15461e5a1592d31bef669b98519ee9a91869559531f492c3724e6b2911a4",
+        "category": "Other",
+        "subtype": "OpenAI transform policy registration",
+        "explanation": "The token-provider client constructor registers OpenAI response-item input, error and fine-tuning parity transform policies; their implementations and effects are not supplied.",
+        "pattern": "response-transform-policy-registration",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "The three explicit policy-registration calls are in src/Custom outside Generated.",
+        "symbols": [
+          "PipelinePolicyHelpers.OpenAI.AddResponseItemInputTransformPolicy",
+          "PipelinePolicyHelpers.OpenAI.AddErrorTransformPolicy",
+          "PipelinePolicyHelpers.OpenAI.AddAzureFinetuningParityPolicy"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 125,
+            "endLine": 127
+          }
+        ]
+      },
+      {
+        "key": "ee562f127b72b561f376576d3e87e10d45c4b897f122fb482e6efecd1e4caeff",
+        "category": "Tracing / telemetry",
+        "subtype": "Generated request-ID header",
+        "explanation": "The constructor registers an x-ms-client-request-id header policy whose supplied value is a newly generated lowercase GUID.",
+        "pattern": "request-id-header-generation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit GUID-producing request-header policy call is in src/Custom outside Generated.",
+        "symbols": [
+          "PipelinePolicyHelpers.AddRequestHeaderPolicy"
+        ],
+        "evidence": [
+          {
+            "id": "4e733150df820cc2b3d6a4e7290da48073793a8bbf105271588d83333306c5d4",
+            "startLine": 124,
+            "endLine": 124
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Coverage is partial: six of 710 eligible files were captured from 897 discovered files; many explicitly budget-skipped customizations and helper implementations are unavailable. These findings do not establish exhaustive package counts.",
+      "Generated counterparts and collection-result implementations are absent. List entrypoint replacement, typed parameter conversion and construction are visible, but page loops, continuation handling and item-deserialization behavior are not inferred.",
+      "Policy-registration calls are visible, but their helper implementations are not. Exact overwrite/append behavior for headers, request-body transformations, transformed error details and fine-tuning parity behavior remain unverified.",
+      "The settings/internal constructor does not visibly initialize _cacheManager or _telemetryDetails as the token-provider constructor does. The token-provider constructor dereferences options.ClientCacheSize in its base initializer before its body defaults options; no runtime validation was performed.",
+      "MemoryStores calls GetAIProjectMemoryStoresClient, whereas the factory implemented in this evidence is named GetAIProjectMemoryStoresOperationsClient. No equivalence or unseen method body is assumed.",
+      "Atomic subclient caching is visible, but CompareExchange can evaluate a new client before discovering another winner; single construction under contention and disposal of losing candidates are not established.",
+      "Error and BlobUri declarations show accessibility and public type, not their generated comparison surfaces or conversion bodies. Same-name CodeGenType annotations alone are not counted as renames.",
+      "Historical compatibility and generator-gap comments were treated as untrusted context. Actual obsolete forwarding bodies support the Backcompat findings; prior release artifacts, claimed compilation failures and linked documentation were not independently inspected.",
+      "AuthorizationScopes is declared but not visibly consumed in these snippets; the contents of _flows, connection-cache eviction behavior, realtime session handling and telemetry emission are not established by this evidence.",
+      "Only six of 710 eligible source files were captured from 897 discovered files; numerous handwritten files were skipped under the review budget. These decisions concern only the supplied snippets and do not establish completeness for Azure.AI.Projects.",
+      "Generated counterparts and implementations of generated collection-result classes, connection-cache manager, helper policies, classifier usage and the OpenAI transforms were not supplied; no behavior beyond the shown declarations and calls is verified.",
+      "Omission candidates identify separate policy registrations shown in the captured client file. Their runtime effects and generator support remain unverified."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectBlobReference.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ad8f71904098a9edf6af87d0cb8badbae08acead97fc7bf1962ba81f3a04682a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClient.cs",
+      "startLine": 1,
+      "endLine": 342,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "02ec4978b9dadc1d9e3a8430aa9bb7d24c0f75b6c6b40cde79ac430a7a259f2c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectClientOptions.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5dfe4bd7c60bd7fe9a7b9991f9cd3ea5535a396dad7bdf85e3465a7774d8e4b9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectConnectionsOperations.cs",
+      "startLine": 1,
+      "endLine": 199,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "10edbccc6da87efcfde1ea4b34ec986f59439275b1b8ad60f7ed1aee2dfa16bb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AIProjectDeploymentsOperations.cs",
+      "startLine": 1,
+      "endLine": 158,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2b54bb74fdab620c7f74cc2189224b04e72254e94c8571a238777da3cfc04d2a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightMonitors.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fe101fda5df03a20a8d8ea68d4b9b819a35f38925c609e2a81520e6466a3ba28"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AgentInsightMonitors/AgentInsightRun.cs",
+      "startLine": 1,
+      "endLine": 10,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d8658cfc90a2b3d45f1155cb44efd2874bdc66838b931f6b6222b3ccde5fc68"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AzureAIProjectsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "de4e972bbe629f0a42363a0fc95bc7aed47e06cb9b699bb3714caf4298e55948"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/AzureTokenAuthenticationPolicy.cs",
+      "startLine": 1,
+      "endLine": 87,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "15df8818bf04e817dc41036e65184fe804ef570f80af4c15eccc272ab3c156fe"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/BlobReferenceSasCredential.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "40d5ab109200d558e42e0dab44e619f219b0f4d259c419e6ac6a516a2c0229d5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/ClientConnectionCacheManager.cs",
+      "startLine": 1,
+      "endLine": 110,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5024fb6d656f9f8f88445b5ee5db5280deb7bde5ff775e74112310033cfa628b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/ClientPipelineExtensions.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a85a8741c2b9134504150fd0a72a327bc627d18b6ddf581c715917f03886ce50"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Evaluations.cs",
+      "startLine": 1,
+      "endLine": 104,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "52ee51d71bdd8721d446278233d2c01d8765ca501a202924282e7448f48d483b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Experimental.cs",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b4b1d7c7463a0f9d27a011ee4a7696ee794bc4ca6ffa8a44c2f0a6944853a05d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.Memory.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a27ff720319038fa008c14591585a06b76cddbf1b0d467b7646a1087e1b5ace9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/CodeGenStubs.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "03909265a4d92d35b3064caad3a2ee969d2e469a4fb91467f3680c9b7bf6d82c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Connections/AIProjectConnectionCustomCredential.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "074d86f7e43c5ea1dff77224762ca18a1940fe835f627ca31faae53bf12a9ae5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Connections/CredentialType.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "761f695e1d0158e266f74fe42cc5a684a55583f7608c6e3eb24ebd518615e486"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/DataGenerationJobs/DataGenerationJob.cs",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "67807a9e43b47624c2ba600bc603d72c84756f0c2402bb3f5bf0b745b5aa222b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/DataGenerationJobs/DataGenerationJobs.cs",
+      "startLine": 1,
+      "endLine": 248,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "99517f1fac05f9d1ebc9aae60f353a788d0a208fa610b8d8388ce900eb6b5af6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Datasets/AIProjectDataset.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "67fc95673f4735ce463542bd8c00fceee1b5bbb5868356bd9fc48efa240f04cb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Datasets/AIProjectDatasetsOperations.cs",
+      "startLine": 1,
+      "endLine": 272,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "eecb389b2d11e2adb514964f391e9d18f1fd5a637fbaf6ae0f66d5aa6902d44b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationRules/EvaluationRule.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "55e0a622b0bdaa8aae34eedff25b6d73162d4263e03d89f4dc2386a9548390cf"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationTaxonomies/AzureAIAgentTarget.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4c8f0b5774a7ba04bdd2d23ecb62359fb3e05727735e13950b2785f9a1abc0b1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluationTaxonomies/EvaluationTaxonomies.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ef95a07092f23a4279cf84050f2321e6544a9207ffe9a05969b1ff8c64e34fe9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluatorGenerationJobs/EvaluatorGenerationJob.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "db187471afb08892dbe0f6adffb903a7831206d458c3707b3ea018827b5b70ab"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/EvaluatorGenerationJobs/EvaluatorGenerationJobs.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fed1b35edfd5122c3b5d5f31e82dc668330dbc725405cb6ca2bc2f96133a01a8"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/CodeBasedEvaluatorDefinition.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "42b46ee6e531395d03288bd9f35916dd5281fc9d1bccf0dbcad9b64bdb6b6458"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/EvaluatorDefinition.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97ad7090fc72173f8152d549dbda11aeafdb1abca41d96c304dc12ec5993ea70"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/ProjectEvaluators.cs",
+      "startLine": 1,
+      "endLine": 84,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dae2ff67486932911871e97f0a12d7443d4eb7de4d57f84ecebd1b8fb9dfbdb7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Evaluators/PromptBasedEvaluatorDefinition.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "448c9fbe85aa77144476de9f3b562ad790f404e9631e464c7abbfe2fee114911"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryFeaturesOptInKeys.Serialization.cs",
+      "startLine": 1,
+      "endLine": 84,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "91665226efafddfe478ef7f5df5e33c7dcf60a8e3cd32086bf4cfdb278db693d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryFeaturesOptInKeys.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5fdb88e395513bcb3ab36ec97d331c6cd2f9e1d5aabc2d9717fc033675d314e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/FoundryOpenAIError.cs",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45549a14c9433a236a083bea266b342ad9dfdd2e1ccc7639605fa825a15a17d3"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Index/AIProjectIndexesOperations.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "635b1715d3d59163b0f3c5e2f860042068d432485dac8d406eeb7181956f8f46"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Insights/ProjectInsights.RestClient.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "09fe3e340af5f2215f11eb98ea487e187a52960b2116131723b316cdebf97372"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Insights/ProjectInsights.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "962b83f8b0ba540bf3252d9d9284460275719bf3c44bfd57f2e48d9e60715562"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/AIProjectMemoryStores.cs",
+      "startLine": 1,
+      "endLine": 338,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "67c317f9436a48c09ba3518a8769302b09b1fd6b1c4675de939daeaba1519e1b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/InternalCreateMemoryStoreRequest.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "caec9a0041e6f3354e9d399633ad2b7ffad7b612fba9ae78dfbd92863405f576"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemorySearchOptions.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4343d17d83a517ce4edb059196ba3e8501631a9b186035718b6dc316894e88eb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStore.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dde8d6845b62cfd3491c37e555e7b4b73977fbee9b1f655ebaa56b99cd02a3cf"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStoreListOrder.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "91c1bb55d2b1dc68f693c5f7f1fd113ced8f1ef21d079925f3baee0342c94f77"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryStoreUpdateStatus.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "272aa3d0479fc54d8a50cd0096704616c36c4a1a39d6bb49650be1342faee715"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryUpdateOptions.cs",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dfd02b2fded7f754b3547fa62133018f4dda74e5a591f63e17d753e315316c8f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/MemoryUpdateResult.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d4203e03486191d3805e5ca6adb5df90a2424e47660a08f98525680bb4acadbd"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/MemoryStores/UpdateMemoryStoreRequest.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8f88d56c6ab14c85939db76cb1963f5c574455f0965839407d8673eb792c132e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Models/AIProjectModels.cs",
+      "startLine": 1,
+      "endLine": 254,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd050d52bfdac4228df866e44dbc8bcf4e1049157fc8cea45f263422cb1cd2a0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/PendingUploadConfiguration.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a00bd06f1f2f38337ec81eecd264b348c502aec7a84f3bbbfb29f585c6d3c6ea"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/RedTeams/RedTeams.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1b934caa3fdda80478c7a7367af907d8b45c4990a56c68559c440ea7a2aef7eb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/AIProjectRoutines.cs",
+      "startLine": 1,
+      "endLine": 322,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fafbbd85b23f143393f4e493c067a6d3988d2181f960e29eaae0a5199e0e50b2"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/ProjectsRoutineOptions.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "83a0995c477dc31b2e08b235a138e02c56414aadcd93b68bfad3d96dbe09b2d5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Routines/RoutineRun.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "260b4f6d082a75d137de6471668c553b2607230f280296c1d124f0cf169f36de"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectSchedules.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3d958209ab1e516549c5f6a264137521c5f3c9b1792230c0179404d1e7fd4b37"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectsSchedule.cs",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bdbeac0a8752a2d9676d1858a8d96a912cebc2883482f6a7bc8f049a57482eae"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ProjectsScheduleTask.cs",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd95ea57cbbc4c154f79c993092c43778f1e443eb5f30cea3e2e5da12b92193a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/ScheduleTrigger.cs",
+      "startLine": 1,
+      "endLine": 9,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e0d2524e51ef4c64dfcb304b50a263dc04ebdcc82205a9a75a4c6a703354a68c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Schedules/WeeklyRecurrenceSchedule.Serialization.cs",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cec278b5290eeee97d644a6864127040e91cbe14866b06e02b25be1001ba1af5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/AIProjectTelemetry.cs",
+      "startLine": 1,
+      "endLine": 90,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7b624d93bedc6cbb853959b74be41462222c926c679ab091cf0aff517df56155"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/TelemetryWebSocket.cs",
+      "startLine": 1,
+      "endLine": 133,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "05bed3406841e3872c68d3a68ee7e66f9c39a1884d92370df2896b413b124e8c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/VoiceAgentRealtimeEventSource.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d8730dfa11d3acf7e5d040ffe213a10dff28c366ad3de5565383abf1d3e0bf66"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/Telemetry/VoiceAgentRealtimeTelemetry.cs",
+      "startLine": 1,
+      "endLine": 1373,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "751038ba886a41f1c5fed7ddca6cb089ba83be8d9e110fca3802fe53a0c9e272"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeClient.cs",
+      "startLine": 1,
+      "endLine": 136,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d9165cc6a0b45227b0858a2b4f5a6af512afbf0c22b718dc9c8b7cc4729552ce"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeSessionClient.cs",
+      "startLine": 1,
+      "endLine": 167,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fce015b51b93583a5a56bfec7c90931b401f300d857c430a69e8d07311cf5f09"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/ProjectsRealtimeSessionClientOptions.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "928a83be9f64076f825aecb023799f76849d4adba6df8c0f1539c58f6da54427"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Custom/VoiceAgent/RealtimeClientHelper.cs",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1448d418a2eac8002ac7a189fed60700748523db14e871a58fb8b88d3fa3ec36"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/ClientResultExtensions.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2e465383f693305fd5b2bfa9ae55f88a7117d5152bb521d7d7fa77420e636c26"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/GenericActionPipelinePolicy.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c46d41e0c626688bcd1741e9c3665adc672f798fcd60f4cf509148ac3c18dbc9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAIAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 93,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f17296c4b5f5a28596d4202ca12fd0447f0eab7ed072551a7e70117c71fdc21f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAICollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 88,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cc272502d05f2953b43366678e9dd6d63b6e4833c060b2a35119a853ba741c8b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAICollectionResultOptions.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "504f5cbb5b00497a6a97ff4c8b4ed44bb64ca293a4f0594bf4e8c801e6d3fe48"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/InternalOpenAIPaginatedListResultOfT.cs",
+      "startLine": 1,
+      "endLine": 84,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "af49d0cb5fdda00f8b51e7735825c5096c928c0c6fe415d01b38578cef0680f6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/PipelinePolicyHelpers.cs",
+      "startLine": 1,
+      "endLine": 303,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9b192657d9b1382a54272a3612ce2418974e87bda396870c0bdfacd2d35cbc84"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Projects/src/Helpers/TelemetryDetails.cs",
+      "startLine": 1,
+      "endLine": 197,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "25c352b9f9fe869732c70946b96e71b1579d927781b769d24c98d8e37b33aa12"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "956e54ab-a010-4a42-bdf3-6cc667152ef4",
+  "observedAt": "2026-12-16T21:39:52.387Z",
+  "identity": "dotnet:azure.resourcemanager.compute.workloadmanager:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Compute.WorkloadManager",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "26139548b8952ac3b467d270ea77406312abea6a"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 166,
+    "eligibleFiles": 152,
+    "capturedFiles": 1,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/src/Customization/MockableComputeWorkloadManagerSubscriptionResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Compute.WorkloadManager.Mocking\n{\n    // Remove after https://github.com/Azure/azure-sdk-for-net/issues/62600 is fixed in the pinned generator.\n    [CodeGenSuppress(\"WorkloadSpacesRestClient\")]\n    public partial class MockableComputeWorkloadManagerSubscriptionResource\n    {\n        private WorkloadSpaces WorkloadSpacesRestClient\n        {\n            get\n            {\n                if (_workloadSpacesRestClient == null)\n                {\n                    TryGetApiVersion(WorkloadSpaceResource.ResourceType, out string apiVersion);\n                    _workloadSpacesRestClient = new WorkloadSpaces(\n                        WorkloadSpacesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint,\n                        apiVersion ?? \"2026-11-01-preview\");\n                }\n                return _workloadSpacesRestClient;\n            }\n        }\n    }\n}\n",
+      "contentHash": "d28d74fa533bcbb0ff8477b3dd348055b73e96a5c6e436b9f9da126ece188c7c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/src/Customization/MockableComputeWorkloadManagerSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "kind": "handwritten-marker",
+      "id": "fcdbee633182fa896e5178169dce93d13548383a8a872c15b65d0ed864775a28"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/README.md",
+      "text": "# Microsoft Azure Compute.WorkloadManager management client library for .NET\n\nThis library supports managing Microsoft Azure resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Azure.ResourceManager.Compute.WorkloadManager management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Compute.WorkloadManager --prerelease\n```\n\n### Prerequisites\n\n* You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "4affa59d4920698b522d1c2b3480cf1e1f7126426a0cfd7313f971c2eb8eb3f1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/README.md"
+    },
+    {
+      "path": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/src/Azure.ResourceManager.Compute.WorkloadManager.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Azure.ResourceManager.Compute.WorkloadManager client library for developing .NET applications with rich experience.</Description>\n    <AssemblyTitle>SDK Code Generation Azure.ResourceManager.Compute.WorkloadManager</AssemblyTitle>\n    <Version>1.0.0-beta.3</Version>\n    <PackageTags>Azure.ResourceManager.Compute.WorkloadManager</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "da7c5f089ca25e05cba922314dd2afd893a08f610197954f1c85f31ad1605ca1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/src/Azure.ResourceManager.Compute.WorkloadManager.csproj"
+    },
+    {
+      "path": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/tsp-location.yaml",
+      "text": "directory: specification/compute/resource-manager/Microsoft.Compute/WorkloadManager\ncommit: 1277069560eb2e14852a899f67a97e8edeb77407\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "bb55695c9c17b128e640a36dd14640bac793e786d81b7974fb5c3b4530dfbbac",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "746a0517702ab659f802e2262f26685bfa525afad44a45d73e0901fd11abaf1c",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "10344bf5afaa1e037cd8b030e38f99280515936db9839cabd4e5e83f87ef9e28",
+        "category": "Other",
+        "subtype": "Resource REST client initialization with version fallback",
+        "explanation": "Suppresses the generated WorkloadSpacesRestClient property and replaces it with lazy initialization that resolves the WorkloadSpaceResource API version and falls back to 2026-11-01-preview when resolution returns null.",
+        "pattern": "resource-rest-client-initialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The partial class is under src/Customization outside Generated, and CodeGenSuppress explicitly replaces the generated REST-client property.",
+        "symbols": [
+          "MockableComputeWorkloadManagerSubscriptionResource.WorkloadSpacesRestClient"
+        ],
+        "evidence": [
+          {
+            "id": "fcdbee633182fa896e5178169dce93d13548383a8a872c15b65d0ed864775a28",
+            "startLine": 9,
+            "endLine": 24
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "10344bf5afaa1e037cd8b030e38f99280515936db9839cabd4e5e83f87ef9e28",
+        "status": "accepted",
+        "reason": "The non-Generated customization file explicitly suppresses WorkloadSpacesRestClient at line 9 and supplies a lazy replacement at lines 12-24, using resource-type API-version lookup and a null-coalescing fallback at lines 17-20. The symbol, Other category, subtype, existing reusable pattern and plausible generator-addressable initialization shape are supported. The comment's claim about a pinned-generator issue is not needed to establish this behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial extraction captured one of 152 eligible files; this assessment does not establish the absence of other customizations.",
+      "The source comment links a generator issue, but its contents were not supplied or inspected; no root cause or fix status is established.",
+      "Library metadata reports release 1.0.0-beta.2 while the supplied project file declares 1.0.0-beta.3.",
+      "Coverage is partial: only one of 152 eligible source files was captured, out of 166 discovered files. No claim is made about customizations outside the supplied evidence.",
+      "The generated counterpart and generator configuration are not supplied, so its original implementation and the comment's asserted upstream issue cannot be independently checked; the suppression attribute and handwritten replacement are visible in the supplied source."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/compute/Azure.ResourceManager.Compute.WorkloadManager/src/Customization/MockableComputeWorkloadManagerSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d28d74fa533bcbb0ff8477b3dd348055b73e96a5c6e436b9f9da126ece188c7c"
+    }
+  ]
+}

@@ -1,0 +1,1906 @@
+{
+  "schemaVersion": 1,
+  "id": "2894147b-197a-43e5-b592-31348cd4a15b",
+  "observedAt": "2026-12-16T23:01:30.780Z",
+  "identity": "java:azure-ai-agents:module-v1",
+  "target": {
+    "language": "java",
+    "package": "azure-ai-agents",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-java",
+    "root": "sdk/ai/azure-ai-agents"
+  },
+  "commit": "f80910027302ec5a286a9abd2722ad7d194abbcf",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "d3c6c91d5c9b4e8bbded47361b1cd5974994cd34"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 1131,
+    "eligibleFiles": 859,
+    "capturedFiles": 10,
+    "skipped": [
+      {
+        "path": "sdk/ai/azure-ai-agents/customizations/src/main/java/AgentsCustomizations.java",
+        "reason": "Review budget; only lines 1-419 sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaMemoryStoresAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaMemoryStoresClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/A2AProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ActivityProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentCard.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentCardSkill.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentEndpointAuthorizationScheme.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentEndpointConfig.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentOptimizationBaselineAgentConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentOptimizationToolsMutation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ApiError.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ApproximateLocation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AzureCreateResponseOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CodeFileDetails.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CodeInterpreterTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CreateAgentVersionInput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FabricIqPreviewTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FileSearchTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FixedRatioVersionSelectionRule.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ImageGenTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InlineVoiceSubagent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InvocationsProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InvocationsWsProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/McpProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/McpTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/OpenApiFunctionDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/PromptAgentDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ReadAccessPolicy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationCreatedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemAssistantMessage.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemFunctionCall.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemFunctionCallOutput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionCompletedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionDeltaEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionFailedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemSystemMessage.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemUserMessage.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeErrorEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeMcpListTools.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeMcpToolCall.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeRateLimitsUpdatedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseContentPart.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseContentPartAddedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputImage.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputMessageUser.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeSessionUpdateEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ResponsesProtocolConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ResponseUsageInputTokensDetails.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/StructuredInputDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyCallJob.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyCallJobCreate.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyRecipient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/UpdateAgentDetailsOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/UpdateTelephonyBindingInput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VersionSelectionRule.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VersionSelector.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentAudioInputConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentAudioOutputConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentInputTranscription.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveConversation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveResponsesDelegation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLlmGeneratedGreetingConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentMcpTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentRealtimeResponse.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentResponseCreateOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSemanticVadTurnDetection.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionHandoffAbortedEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionResponseConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionUpdateConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSystemToolItem.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceConversation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceResponse.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceResponseAudioOutput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebIqPreviewTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebIqPreviewToolboxTool.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebSearchApproximateLocation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketSessionAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketSessionClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/AgentOptimizationOperationLocationPollingStrategy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/AgentsServicePollUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/CampaignOperationLocationPollingStrategy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/AzureHttpResponseAdapter.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/FoundryPolicyHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/HttpClientHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/OpenAITracingContextBridge.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/OpenAIJsonHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketClientConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketHandshakeHandler.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketHttpResponse.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketEventDecoder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionAsyncTransport.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionState.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionTransport.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketTransportOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SessionLogStreamHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/StructuredInputJsonHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SyncAgentOptimizationOperationLocationPollingStrategy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SyncCampaignOperationLocationPollingStrategy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiAgentTracing.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiConstants.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiInstrumentation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiMessageFormatter.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiResponseTracing.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiTracingScope.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/TracedRawStreamingResponse.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/TracedStreamIterable.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/utils/Beta.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/utils/FileUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RawRealtimeServerEvent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputContent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputItem.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveWebSocketConnectionOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentMaxOutputTokens.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentToolChoice.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentWebSocketConnectionOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentWebSocketOverflowStrategy.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/util/StreamingResponseUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketSessionAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketSessionClient.java",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/azure-ai-agents/customizations/src/main/java/AgentsCustomizations.java",
+      "text": "import com.azure.autorest.customization.ClassCustomization;\nimport com.azure.autorest.customization.Customization;\nimport com.azure.autorest.customization.LibraryCustomization;\nimport com.github.javaparser.StaticJavaParser;\nimport com.github.javaparser.ast.Modifier;\nimport com.github.javaparser.ast.Node;\nimport com.github.javaparser.ast.NodeList;\nimport com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;\nimport com.github.javaparser.ast.body.FieldDeclaration;\nimport com.github.javaparser.ast.body.MethodDeclaration;\nimport com.github.javaparser.ast.body.TypeDeclaration;\nimport com.github.javaparser.ast.expr.AnnotationExpr;\nimport com.github.javaparser.ast.expr.AssignExpr;\nimport com.github.javaparser.ast.expr.NormalAnnotationExpr;\nimport com.github.javaparser.ast.expr.ObjectCreationExpr;\nimport com.github.javaparser.ast.expr.StringLiteralExpr;\nimport com.github.javaparser.ast.nodeTypes.NodeWithAnnotations;\nimport com.github.javaparser.ast.nodeTypes.NodeWithJavadoc;\nimport com.github.javaparser.ast.stmt.ExpressionStmt;\nimport java.io.IOException;\nimport java.io.UncheckedIOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport org.slf4j.Logger;\n\n/**\n * This class contains the customization code to customize the AutoRest generated code for the Agents Client library\n * Reference: https://github.com/Azure/autorest.java/blob/main/customization-base/README.md\n */\npublic class AgentsCustomizations extends Customization {\n\n    @Override\n    public void customize(LibraryCustomization libraryCustomization, Logger logger) {\n        renameImageGenToolSize(libraryCustomization, logger);\n        modifyPollingStrategies(libraryCustomization, logger);\n        customizeOptimizationPollingStrategies(libraryCustomization, logger);\n        customizeCampaignPollingStrategies(libraryCustomization, logger);\n        stopPagingWhenHasMoreIsFalse(libraryCustomization, logger);\n        internalizeUnusedFunctionToolType(libraryCustomization, logger);\n        deprecateLegacyBrowserAutomationTools(libraryCustomization);\n        protectPolymorphicBaseConstructors(libraryCustomization);\n        makeRealtimeMessageDiscriminatorsFinal(libraryCustomization);\n        applyUnionTypeWrappers(libraryCustomization, logger);\n        registerRealtimeWebSocketClients(libraryCustomization);\n        annotateBetaClients(libraryCustomization, logger);\n        annotateBetaFields(libraryCustomization, loadBetaAnnotations(logger), logger);\n    }\n\n    private void stopPagingWhenHasMoreIsFalse(LibraryCustomization customization, Logger logger) {\n        int[] customizedMethods = new int[1];\n        customization.getPackage(\"com.azure.ai.agents.implementation\").listClasses().forEach(classCustomization ->\n            classCustomization.customizeAst(ast -> ast.getClassByName(classCustomization.getClassName())\n                .ifPresent(clazz -> clazz.getMethodsByName(\"getNextLink\").forEach(method -> {\n                    method.setBody(StaticJavaParser.parseBlock(\"{\\n\"\n                        + \"    try {\\n\"\n                        + \"        Object value = binaryData.toObject(Map.class);\\n\"\n                        + \"        if (Boolean.FALSE.equals(((Map<?, ?>) value).get(\\\"has_more\\\"))) {\\n\"\n                        + \"            return null;\\n\"\n                        + \"        }\\n\"\n                        + \"        for (String segment : path) {\\n\"\n                        + \"            value = ((Map<?, ?>) value).get(segment);\\n\"\n                        + \"        }\\n\"\n                        + \"        return (String) value;\\n\"\n                        + \"    } catch (RuntimeException e) {\\n\"\n                        + \"        return null;\\n\"\n                        + \"    }\\n\"\n                        + \"}\"));\n                    customizedMethods[0]++;\n                }))));\n\n        if (customizedMethods[0] == 0) {\n            throw new IllegalStateException(\"No generated getNextLink methods were found.\");\n        }\n        logger.info(\"Customized {} paging continuation methods to honor has_more.\", customizedMethods[0]);\n    }\n\n    private static final String MODELS_PACKAGE = \"com.azure.ai.agents.models\";\n\n    private void deprecateLegacyBrowserAutomationTools(LibraryCustomization customization) {\n        for (String className : Arrays.asList(\"BrowserAutomationPreviewTool\", \"BrowserAutomationPreviewToolboxTool\")) {\n            customization.getClass(MODELS_PACKAGE, className).customizeAst(ast -> {\n                ClassOrInterfaceDeclaration clazz = ast.getClassByName(className)\n                    .orElseThrow(() -> new IllegalStateException(className + \" was not generated\"));\n                deprecateBrowserAutomationNode(clazz, className.replace(\"Preview\", \"\"));\n            });\n        }\n\n        customization.getClass(MODELS_PACKAGE, \"ToolType\").customizeAst(ast -> {\n            FieldDeclaration field = ast.getClassByName(\"ToolType\")\n                .orElseThrow(() -> new IllegalStateException(\"ToolType was not generated\"))\n                .getFieldByName(\"BROWSER_AUTOMATION_PREVIEW\")\n                .orElseThrow(() -> new IllegalStateException(\"ToolType.BROWSER_AUTOMATION_PREVIEW was not generated\"));\n            deprecateBrowserAutomationNode(field, \"ToolType#BROWSER_AUTOMATION\");\n        });\n\n        customization.getClass(MODELS_PACKAGE, \"ToolboxToolType\")\n            .customizeAst(ast -> deprecateBrowserAutomationNode(\n                ast.getEnumByName(\"ToolboxToolType\")\n                    .orElseThrow(() -> new IllegalStateException(\"ToolboxToolType was not generated\"))\n                    .getEntries()\n                    .stream()\n                    .filter(entry -> \"BROWSER_AUTOMATION_PREVIEW\".equals(entry.getNameAsString()))\n                    .findFirst()\n                    .orElseThrow(() -> new IllegalStateException(\n                        \"ToolboxToolType.BROWSER_AUTOMATION_PREVIEW was not generated\")),\n                \"ToolboxToolType#BROWSER_AUTOMATION\"));\n    }\n\n    private <T extends Node & NodeWithAnnotations<T> & NodeWithJavadoc<T>> void deprecateBrowserAutomationNode(T node,\n        String replacement) {\n        if (!node.isAnnotationPresent(Deprecated.class)) {\n            node.addMarkerAnnotation(Deprecated.class);\n        }\n        com.github.javaparser.javadoc.Javadoc javadoc = node.getJavadoc()\n            .orElseThrow(() -> new IllegalStateException(\"Missing Javadoc for legacy Browser Automation API\"));\n        javadoc.getBlockTags().removeIf(tag -> \"deprecated\".equals(tag.getTagName()));\n        javadoc.addBlockTag(\"deprecated\",\n            \"This legacy Browser Automation tool is deprecated and is no longer available. Use {@link \" + replacement\n                + \"} instead. See <a href=\\\"https://aka.ms/bat/docs\\\">Browser Automation documentation</a>.\");\n        node.setJavadocComment(javadoc);\n    }\n\n    private static final String UNION_MARKER = \"AI Tooling: union type\";\n\n    private static final String DEDUP_MARKER = \"AI Tooling: openai-java de-dup\";\n\n    private static final String OPENAI_JSON_HELPER = \"com.azure.ai.agents.implementation.OpenAIJsonHelper\";\n\n    // A union variant is described by a flat String[] rather than a helper type: the customization runner only loads\n    // the AgentsCustomizations class file, so no nested, local or anonymous class may be introduced here.\n    private static final int V_SETTER_TYPE = 0;\n\n    private static final int V_GETTER_TYPE = 1;\n\n    private static final int V_TO_OBJECT_ARG = 2;\n\n    private static final int V_SUFFIX = 3;\n\n    private static final int V_FACTORY = 4;\n\n    private static final int V_PARAM_DOC = 5;\n\n    private static final int V_RETURN_DOC = 6;\n\n    private static final int V_TOKEN_GUARD = 7;\n\n    private static final int V_EXTRA_IMPORT = 8;\n\n    private static final int V_SETTER_NULLABLE = 9;\n\n    private static final int V_OPENAI_IMPORT = 10;\n\n    private static final int V_OPENAI_UNION_IMPORT = 11;\n\n    private static final int V_OPENAI_UNION_TYPE = 12;\n\n    private static final int V_OPENAI_IS_METHOD = 13;\n\n    private static final int V_OPENAI_AS_METHOD = 14;\n\n    private static final int V_OPENAI_DOC = 15;\n\n    private static final int V_AZURE_UNION_TYPE = 16;\n\n    private static final int V_STRING_ENUM_TYPE = 17;\n\n    private static final int V_SIZE = 18;\n\n    private void internalizeUnusedFunctionToolType(LibraryCustomization customization, Logger logger) {\n        ClassCustomization enumCustomization = customization.getPackage(MODELS_PACKAGE).listClasses().stream()\n            .filter(clazz -> \"ToolFunctionToolType3\".equals(clazz.getClassName()))\n            .findFirst()\n            .orElse(null);\n        if (enumCustomization == null) {\n            logger.info(\"ToolFunctionToolType3 is not generated; no enum visibility change is needed.\");\n            return;\n        }\n        enumCustomization.customizeAst(ast -> ast.getEnumByName(\"ToolFunctionToolType3\")\n            .orElseThrow(() -> new IllegalStateException(\"ToolFunctionToolType3 was not generated\"))\n            .removeModifier(Modifier.Keyword.PUBLIC));\n    }\n\n    /**\n     * Prevents customers from directly constructing polymorphic base models that do not represent valid wire shapes.\n     * The classes remain concrete so their generated {@code fromJson} methods can deserialize unknown future\n     * discriminator values.\n     *\n     * @param customization the library customization\n     */\n    private void protectPolymorphicBaseConstructors(LibraryCustomization customization) {\n        List<String> classNames = Arrays.asList(\"AgentHarness\", \"AgentOptimizationConfigurationBase\",\n            \"AgentOptimizationEvaluationSet\", \"AgentOptimizationEvaluatorGenerationConfiguration\",\n            \"AgentOptimizationSkillReference\", \"AgentOptimizationTargetCompletionDataSource\",\n            \"AgentOptimizationTraceConnectionConfiguration\", \"AgentOptimizationTraceWindow\",\n            \"AgentOptimizationTargetConfiguration\", \"AgentOptimizationUserConversationSimulationDataSource\",\n            \"CredentialRule\", \"EvaluationVoiceModelConfiguration\", \"OptimizationContext\",\n            \"MemoryItem\", \"MemoryStoreDefinition\",\n            \"RealtimeClientEvent\", \"RealtimeConversationItem\",\n            \"RealtimeConversationItemMessage\", \"RealtimeResponseInputMessage\",\n            \"TelephonyAddress\", \"TelephonyBinding\", \"TelephonyCampaignSchedule\",\n            \"TelephonyOutboundRetryPolicy\",\n            \"UserConversationSimulationInterruptionConfiguration\", \"VoiceAgentBaseDefinition\",\n            \"VoiceAgentGreetingConfiguration\",\n            \"VoiceAgentPostCallDestination\",\n            \"VoiceAgentInterimResponseConfiguration\", \"VoiceAgentLiveDelegation\", \"VoiceAgentSystemTool\", \"VoiceAgentTool\",\n            \"VoiceAgentSubagentConfiguration\", \"VoiceAgentTurnDetectionConfiguration\", \"VoiceConversationEngine\");\n\n        for (String className : classNames) {\n            ClassCustomization classCustomization = customization.getClass(MODELS_PACKAGE, className);\n            classCustomization.customizeAst(ast -> ast.getClassByName(className)\n                .orElseThrow(() -> new IllegalStateException(className + \" was not generated\"))\n                .getConstructors()\n                .stream()\n                .filter(constructor -> constructor.isPublic())\n                .forEach(constructor -> constructor.setModifiers(Modifier.Keyword.PROTECTED)));\n        }\n    }\n\n    /**\n     * Re-applies the typed union accessors on the generated models whose TypeSpec union properties are emitted as\n     * {@code BinaryData}. The generated {@code BinaryData} accessors are hidden from the public API surface (kept\n     * package-private for {@code fromJson}/{@code toJson} and tests) and one typed setter/getter pair is added per\n     * union variant.\n     */\n    private void applyUnionTypeWrappers(LibraryCustomization customization, Logger logger) {\n        List<String[]> requireApproval = Arrays.asList(\n            stringUnionVariant(\"the approval setting string to set (e.g., \\\"always\\\" or \\\"never\\\")\"),\n            modelUnionVariant(\"McpToolRequireApproval\", \"the {@link McpToolRequireApproval} filter to set\"));\n        List<String[]> allowedTools\n            = Arrays.asList(stringListUnionVariant(\"the list of tool name strings to set\"),\n                modelUnionVariant(\"McpToolFilter\", \"the {@link McpToolFilter} to set\"));\n        customizeUnionProperty(customization, \"VoiceAgentMcpTool\", \"allowedTools\", \"The allowed_tools property.\",\n            allowedTools, true, false, logger);\n        customizeUnionProperty(customization, \"VoiceAgentMcpTool\", \"requireApproval\",\n            \"The require_approval property.\", requireApproval, true, false, logger);\n        customizeUnionProperty(customization, \"WebIqPreviewTool\", \"requireApproval\",\n            \"Whether the agent requires approval before executing actions. When omitted, the service defaults to\"\n                + \" \\\"always\\\".\",\n            requireApproval, true, false, logger);\n        customizeUnionProperty(customization, \"WebIqPreviewToolboxTool\", \"requireApproval\",\n            \"Whether the agent requires approval before executing actions. When omitted, the service defaults to\"\n                + \" \\\"always\\\".\",\n            requireApproval, true, false, logger);\n    }\n\n    private void customizeUnionProperty(LibraryCustomization customization, String className, String property,\n                                        String description, List<String[]> variants, boolean addSetters,\n                                        boolean readThroughAccessor, Logger logger) {\n        ClassCustomization classCustomization;\n        try {\n            classCustomization = customization.getClass(MODELS_PACKAGE, className);\n        } catch (IllegalArgumentException ex) {\n            logger.warn(\"{}.{} does not exist; skipping union type wrappers.\", className, property);\n            return;\n        }\n\n        String capitalized = Character.toUpperCase(property.charAt(0)) + property.substring(1);\n        String getterName = \"get\" + capitalized;\n        String setterName = \"set\" + capitalized;\n\n        classCustomization.customizeAst(ast -> ast.getClassByName(className).ifPresent(clazz -> {\n            boolean hidAccessor = false;\n            for (MethodDeclaration method : clazz.getMethodsByName(getterName)) {\n                if (method.getParameters().isEmpty() && isBinaryData(method.getType().asString())) {\n                    hideAccessor(method);\n                    hidAccessor = true;\n                }\n            }\n            for (MethodDeclaration method : clazz.getMethodsByName(setterName)) {\n                if (method.getParameters().size() == 1\n                    && isBinaryData(method.getParameter(0).getType().asString())) {\n                    hideAccessor(method);\n                }\n            }\n\n            // Partial-update generation preserves customization methods from the previous run. Remove all prior\n            // typed wrappers for this property before adding the current variants. Keep the raw BinaryData accessors:\n            // fromJson/toJson and package-local tests still use those.\n            new ArrayList<>(clazz.getMethods()).stream()\n                .filter(AgentsCustomizations::hasUnionMarker)\n                .filter(method -> {\n                    String name = method.getNameAsString();\n                    if (name.startsWith(getterName + \"As\") || name.equals(\"getOpenAI\" + capitalized)) {\n                        return true;\n                    }\n                    return name.equals(setterName) && method.getParameters().size() == 1\n                        && !isBinaryData(method.getParameter(0).getType().asString());\n                })\n                .forEach(MethodDeclaration::remove);\n\n            if (!hidAccessor) {\n                logger.error(\"Could not find a BinaryData {}() accessor on {}\", getterName, className);\n                throw new IllegalStateException(\n                    \"Could not find a BinaryData \" + getterName + \"() accessor on \" + className + \".\");\n            }\n\n            for (String[] variant : variants) {\n                if (variant[V_OPENAI_UNION_TYPE] != null) {\n                    addOpenAIVariant(clazz, className, property, capitalized, description, variant, addSetters);\n                    continue;\n                }\n                if (addSetters) {\n                    addMethod(clazz,\n                        \"Set the \" + property + \" property: \" + description + \"\\n\\n@param \" + property + \" \"\n                            + variant[V_PARAM_DOC] + \".\\n@return the \" + className + \" object itself.\",\n                        \"public \" + className + \" \" + setterName + \"(\" + variant[V_SETTER_TYPE] + \" \" + property\n                            + \") {\\n\" + \"    // \" + UNION_MARKER + \"\\n\"\n                            + (variant[V_OPENAI_IMPORT] == null ? \"\" : \"    // \" + DEDUP_MARKER + \"\\n\")\n                            + \"    this.\" + property + \" = \" + binaryDataExpression(property, variant) + \";\\n\"\n                            + \"    return this;\\n\" + \"}\");\n                }\n\n                String valueExpression = readThroughAccessor ? \"value\" : \"this.\" + property;\n                String nullGuard = readThroughAccessor\n                    ? \"    BinaryData value = \" + getterName + \"();\\n\" + \"    if (value == null) {\\n\"\n                        + \"        return null;\\n\" + \"    }\\n\"\n                    : \"    if (this.\" + property + \" == null) {\\n\" + \"        return null;\\n\" + \"    }\\n\";\n                String body;\n                if (variant[V_AZURE_UNION_TYPE] != null) {\n                    body = nullGuard + \"    \" + variant[V_AZURE_UNION_TYPE] + \" unionValue = \" + valueExpression\n                        + \".toObject(\" + variant[V_AZURE_UNION_TYPE] + \".class);\\n\" + \"    if (!(unionValue instanceof \"\n                        + variant[V_GETTER_TYPE] + \")) {\\n\" + \"        return null;\\n\" + \"    }\\n\" + \"    return (\"\n                        + variant[V_GETTER_TYPE] + \") unionValue;\\n\";\n                } else if (variant[V_STRING_ENUM_TYPE] != null) {\n                    body = nullGuard + \"    String json = \" + valueExpression + \".toString().trim();\\n\"\n                        + \"    if (!(\" + variant[V_TOKEN_GUARD] + \")) {\\n\" + \"        return null;\\n\" + \"    }\\n\"\n                        + \"    return \" + variant[V_STRING_ENUM_TYPE] + \".fromString(\" + valueExpression\n                        + \".toObject(String.class));\\n\";\n                } else if (variant[V_OPENAI_IMPORT] != null) {\n                    body = nullGuard + \"    String json = \" + valueExpression + \".toString().trim();\\n\"\n                        + \"    if (!(\" + variant[V_TOKEN_GUARD] + \")) {\\n\" + \"        return null;\\n\" + \"    }\\n\"\n                        + \"    return \" + OPENAI_JSON_HELPER + \".fromBinaryData(\" + valueExpression + \", \"\n                        + variant[V_TO_OBJECT_ARG] + \");\\n\";\n                } else {\n                    body = nullGuard + \"    String json = \" + valueExpression + \".toString().trim();\\n\"\n                        + \"    if (!(\" + variant[V_TOKEN_GUARD] + \")) {\\n\" + \"        return null;\\n\" + \"    }\\n\"\n                        + \"    return \" + valueExpression + \".toObject(\" + variant[V_TO_OBJECT_ARG] + \");\\n\";\n                }\n                if (variant[V_EXTRA_IMPORT] != null) {\n                    ast.addImport(variant[V_EXTRA_IMPORT]);\n                }\n                if (variant[V_OPENAI_IMPORT] != null) {\n                    ast.addImport(variant[V_OPENAI_IMPORT]);\n                }\n                addMethod(clazz,\n                    \"Get the \" + property + \" property: \" + description + \"\\n\\n@return the \" + property + \" value as \"\n                        + variant[V_RETURN_DOC] + \".\",\n                    \"public \" + (readThroughAccessor ? \"final \" : \"\") + variant[V_GETTER_TYPE] + \" \" + getterName\n                        + \"As\" + variant[V_SUFFIX] + \"() {\\n\" + \"    // \" + UNION_MARKER + \"\\n\"\n                        + (variant[V_OPENAI_IMPORT] == null ? \"\" : \"    // \" + DEDUP_MARKER + \"\\n\") + body + \"}\");\n            }\n\n            String[] openAiVariant = null;\n            for (String[] variant : variants) {\n                if (variant[V_OPENAI_UNION_TYPE] != null) {\n                    openAiVariant = variant;\n                }\n            }\n            if (openAiVariant != null) {\n                ast.addImport(openAiVariant[V_OPENAI_UNION_IMPORT]);\n                addMethod(clazz, null,\n                    \"private \" + openAiVariant[V_OPENAI_UNION_TYPE] + \" getOpenAI\" + capitalized + \"() {\\n\" + \"    // \"\n                        + DEDUP_MARKER + \"\\n\" + \"    if (this.\" + property + \" == null) {\\n\"\n                        + \"        return null;\\n\" + \"    }\\n\" + \"    String json = this.\" + property\n                        + \".toString().trim();\\n\" + \"    if (!json.startsWith(\\\"{\\\")) {\\n\" + \"        return null;\\n\"\n                        + \"    }\\n\" + \"    return \" + OPENAI_JSON_HELPER + \".fromBinaryData(this.\" + property + \", \"\n                        + openAiVariant[V_OPENAI_UNION_TYPE] + \".class);\\n\" + \"}\");\n            }\n        }));\n    }\n\n    /**\n     * Customizes a required union property on a constructor-based model. The raw {@code BinaryData} constructor is\n     * retained package-private for {@code fromJson}, and one public constructor overload is added for each variant.\n     */\n    private void customizeImmutableUnionProperty(LibraryCustomization customization, String className,\n                                                  String property, String description, List<String[]> variants,\n                                                  Logger logger) {\n        customizeUnionProperty(customization, className, property, description, variants, false, false, logger);\n\n        ClassCustomization classCustomization;\n        try {\n            classCustomization = customization.getClass(MODELS_PACKAGE, className);\n        } catch (IllegalArgumentException ex) {\n            logger.warn(\"{}.{} does not exist; skipping union constructors.\", className, property);\n            return;\n        }\n\n        classCustomization.customizeAst(ast -> ast.getClassByName(className).ifPresent(clazz -> {\n            List<com.github.javaparser.ast.body.ConstructorDeclaration> constructors\n                = new ArrayList<>(clazz.getConstructors());\n            boolean found = false;\n            for (com.github.javaparser.ast.body.ConstructorDeclaration constructor : constructors) {\n                if (!constructor.getParameterByName(property).isPresent()\n                    || !isBinaryData(constructor.getParameterByName(property).get().getType().asString())) {\n                    continue;\n                }\n                found = true;\n                constructor.getAnnotationByName(\"Generated\").ifPresent(AnnotationExpr::remove);\n                constructor.setModifiers(new NodeList<>());\n                constructor.getBody()\n                    .getStatements()\n                    .stream()\n                    .findFirst()\n                    .ifPresent(statement -> statement.setLineComment(\" \" + UNION_MARKER));\n\n                for (String[] variant : variants) {\n                    com.github.javaparser.ast.body.ConstructorDeclaration typedConstructor = constructor.clone();\n                    typedConstructor.setModifiers(Modifier.Keyword.PUBLIC);\n                    typedConstructor.getParameterByName(property).get().setType(variant[V_SETTER_TYPE]);\n                    typedConstructor.findAll(AssignExpr.class)\n                        .stream()\n                        .filter(assignment -> assignment.getTarget().toString().equals(\"this.\" + property))\n                        .forEach(assignment -> assignment.setValue(",
+      "contentHash": "912d5ae45c3e4ee106ed4c18a20ff18da01f233a34878d17e63cad8fcdd19b07",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/customizations/src/main/java/AgentsCustomizations.java",
+      "startLine": 1,
+      "endLine": 419,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Deletes a specific version of an agent.\n     * <p><strong>Response Body Schema</strong></p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     object: String(agent/agent.version/agent.deleted/agent.version.deleted/agent.container) (Required)\n     *     name: String (Required)\n     *     version: String (Required)\n     *     deleted: boolean (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param agentName The name of the agent to delete.\n     * @param agentVersion The version of the agent to delete.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return the {@link Response} on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<Void>> deleteAgentVersionWithResponse(String agentName, String agentVersion,\n        RequestOptions requestOptions) {\n        return internalDeleteAgentVersionWithResponse(agentName, agentVersion, requestOptions)\n            .map(response -> new SimpleResponse<>(response, null));\n    }",
+      "contentHash": "649729a7b455b8c909c895305869cebbc76344299d9389dda3b3198b6f7da8fb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 346,
+      "endLine": 375,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7455f4f497a77fa84d70e6be144709002b6b11dc5d50b4cf9d3f63598286ba76"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Deletes a specific version of an agent.\n     *\n     * @param agentName The name of the agent to delete.\n     * @param agentVersion The version of the agent to delete.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return a {@link Mono} that completes when the agent is deleted.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Void> deleteAgentVersion(String agentName, String agentVersion) {\n        return deleteAgentVersionWithResponse(agentName, agentVersion, new RequestOptions()).then();\n    }",
+      "contentHash": "13d9df88e3dae0bff5fbe0bcc901a25b2e4b1e03c1dd17215f1a9c18bd4d6e6f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 377,
+      "endLine": 393,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "fec7f6033019547b625115b2ef65152b94eb9f6ae441c8255f7cfdf7d090fd45"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Deletes an agent.\n     *\n     * @param agentName The name of the agent to delete.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return a {@link Mono} that completes when the agent is deleted.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Void> deleteAgent(String agentName) {\n        return deleteAgentWithResponse(agentName, new RequestOptions()).then();\n    }",
+      "contentHash": "0657967edbf82f8a8c606f96765ebce3724a7346d454e014e4df57e0733268af",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2033,
+      "endLine": 2048,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1a1b74248c0af8dcb0eed68d1684eaf547a2e24673c4cdd12ae59bf04174a756"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Deletes an agent.\n     * <p><strong>Response Body Schema</strong></p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     object: String(agent/agent.version/agent.deleted/agent.version.deleted/agent.container) (Required)\n     *     name: String (Required)\n     *     deleted: boolean (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param agentName The name of the agent to delete.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return the {@link Response} on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<Void>> deleteAgentWithResponse(String agentName, RequestOptions requestOptions) {\n        return internalDeleteAgentWithResponse(agentName, requestOptions)\n            .map(response -> new SimpleResponse<>(response, null));\n    }",
+      "contentHash": "2c840ffd376fcba3f95cdb58037c314ffdcf035c70eaf30f486c29bdc8186595",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2050,
+      "endLine": 2076,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8064d7823333624dd1ec8f64f7f7c39e8c4fe482d137d1278676b98cf700ec75"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Create an agent version\n     *\n     * Creates a new version for the specified agent and returns the created version resource.\n     *\n     * @param agentName The unique name that identifies the agent. Name can be used to retrieve/update/delete the agent.\n     * - Must start and end with alphanumeric characters,\n     * - Can contain hyphens in the middle\n     * - Must not exceed 63 characters.\n     * @param definition The agent definition. This can be a prompt, workflow, hosted, external, or voice agent\n     * definition.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response body on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<AgentVersionDetails> createAgentVersion(String agentName, AgentDefinition definition) {\n        // The TypeSpec operation flattens more fields than the emitter allows for automatic convenience generation.\n        RequestOptions requestOptions = new RequestOptions();\n        CreateAgentVersionRequest createAgentVersionRequestObj = new CreateAgentVersionRequest(definition);\n        BinaryData createAgentVersionRequest = BinaryData.fromObject(createAgentVersionRequestObj);\n        return tracer.traceCreateAgentVersionAsync(agentName, definition,\n            (request, options) -> createAgentVersionWithResponse(agentName, request, options).flatMap(FluxUtil::toMono)\n                .map(protocolMethodData -> protocolMethodData.toObject(AgentVersionDetails.class)),\n            createAgentVersionRequest, requestOptions);\n    }",
+      "contentHash": "ae24efecf5835612d87e2b5c2ecdef02c810e048b09628d06ea3f8c8edfe270a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2196,
+      "endLine": 2225,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "2cf5eae2ce358f7916d75418d8dfc4d4e5b848c399ef9604f06b3955963f4890"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Create a new agent version.\n     *\n     * @param agentName The unique name that identifies the agent. Name can be used to retrieve/update/delete the agent.\n     * - Must start and end with alphanumeric characters,\n     * - Can contain hyphens in the middle\n     * - Must not exceed 63 characters.\n     * @param definition The agent definition. This can be a workflow, hosted agent, or a simple agent definition.\n     * @param metadata Set of 16 key-value pairs that can be attached to an object. This can be\n     * useful for storing additional information about the object in a structured\n     * format, and querying for objects via API or the dashboard.\n     *\n     * Keys are strings with a maximum length of 64 characters. Values are strings\n     * with a maximum length of 512 characters.\n     * @param description A human-readable description of the agent.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response body on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<AgentVersionDetails> createAgentVersion(String agentName, AgentDefinition definition,\n        Map<String, String> metadata, String description) {\n        // Customized convenience method for createAgentVersionWithResponse (removed @Generated to add tracing).\n        RequestOptions requestOptions = new RequestOptions();\n        CreateAgentVersionRequest createAgentVersionRequestObj\n            = new CreateAgentVersionRequest(definition).setMetadata(metadata).setDescription(description);\n        BinaryData createAgentVersionRequest = BinaryData.fromObject(createAgentVersionRequestObj);\n        return tracer.traceCreateAgentVersionAsync(agentName, definition,\n            (request, options) -> createAgentVersionWithResponse(agentName, request, options).flatMap(FluxUtil::toMono)\n                .map(protocolMethodData -> protocolMethodData.toObject(AgentVersionDetails.class)),\n            createAgentVersionRequest, requestOptions);\n    }",
+      "contentHash": "953caf442f9fdc083adfdb22400a8d42f1418ac02d0a5e75fe753d59b76a395c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2227,
+      "endLine": 2262,
+      "kind": "generated",
+      "excerpt": true,
+      "id": "8d9ca7268a79a2113bcbf5d07d412e39048dc866846949840fea53c6e2412888"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Create a new agent version.\n     *\n     * @param agentName The unique name that identifies the agent. Name can be used to retrieve/update/delete the agent.\n     * - Must start and end with alphanumeric characters,\n     * - Can contain hyphens in the middle\n     * - Must not exceed 63 characters.\n     * @param createAgentVersionInput The request body for creating an agent version, which includes the agent\n     * definition and optional metadata.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response body on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<AgentVersionDetails> createAgentVersion(String agentName,\n        CreateAgentVersionInput createAgentVersionInput) {\n        // Customized convenience method for createAgentVersionWithResponse (removed @Generated to add tracing).\n        RequestOptions requestOptions = new RequestOptions();\n        BinaryData createAgentVersionRequest = BinaryData.fromObject(createAgentVersionInput);\n        return tracer.traceCreateAgentVersionAsync(agentName, createAgentVersionInput.getDefinition(),\n            (request, options) -> createAgentVersionWithResponse(agentName, request, options).flatMap(FluxUtil::toMono)\n                .map(protocolMethodData -> protocolMethodData.toObject(AgentVersionDetails.class)),\n            createAgentVersionRequest, requestOptions);\n    }",
+      "contentHash": "375bf20f9653fc3a5e611d801e75d37633f49376cbff7173c098492665cbdabc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2264,
+      "endLine": 2291,
+      "kind": "generated",
+      "excerpt": true,
+      "id": "bb1a301a8c16fd8fb14f6df2ab6b36accf4a5180d882b00187a6e7ed65df8afb"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Returns the list of all conversations.\n     *\n     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the\n     * default is 20.\n     * @param order Sort order by the `created_at` timestamp of the objects. `asc` for ascending order and`desc`\n     * for descending order.\n     * @param after A cursor for use in pagination. `after` is an object ID that defines your place in the list.\n     * For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n     * subsequent call can include after=obj_foo in order to fetch the next page of the list.\n     * @param before A cursor for use in pagination. `before` is an object ID that defines your place in the list.\n     * For instance, if you make a list request and receive 100 objects, ending with obj_foo, your\n     * subsequent call can include before=obj_foo in order to fetch the previous page of the list.\n     * @param agentName Filter by agent name. If provided, only items associated with the specified agent will be\n     * returned.\n     * @param agentId Filter by agent ID in the format `name:version`. If provided, only items associated with the\n     * specified agent ID will be returned.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response data for a requested list of items as paginated response with {@link PagedFlux}.\n     */\n    @ServiceMethod(returns = ReturnType.COLLECTION)\n    public PagedFlux<Conversation> listAgentConversations(Integer limit, PageOrder order, String after, String before,\n        String agentName, String agentId) {\n        // Generated convenience method for listAgentConversations\n        RequestOptions requestOptions = new RequestOptions();\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (after != null) {\n            requestOptions.addQueryParam(\"after\", after, false);\n        }\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        if (agentName != null) {\n            requestOptions.addQueryParam(\"agent_name\", agentName, false);\n        }\n        if (agentId != null) {\n            requestOptions.addQueryParam(\"agent_id\", agentId, false);\n        }\n        PagedFlux<BinaryData> pagedFluxResponse = listAgentConversations(requestOptions);\n        return PagedFlux.create(() -> (continuationTokenParam, pageSizeParam) -> {\n            Flux<PagedResponse<BinaryData>> flux = (continuationTokenParam == null)\n                ? pagedFluxResponse.byPage().take(1)\n                : pagedFluxResponse.byPage(continuationTokenParam).take(1);\n            return flux.map(pagedResponse -> new PagedResponseBase<Void, Conversation>(pagedResponse.getRequest(),\n                pagedResponse.getStatusCode(), pagedResponse.getHeaders(),\n                pagedResponse.getValue()\n                    .stream()\n                    .map(protocolMethodData -> protocolMethodData.toObject(Conversation.class))\n                    .collect(Collectors.toList()),\n                pagedResponse.getContinuationToken(), null));\n        });\n    }",
+      "contentHash": "e237975888809f70911faab2180b3e8cbd294e0ee6c13c161184d124eb2dcb26",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2368,
+      "endLine": 2429,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "003be757d8dfa7971e24b218a3a4a814f8114aefff3a7242923752ae49b94387"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "text": "    /**\n     * Download agent code\n     *\n     * Downloads the code zip for a code-based hosted agent.\n     * Returns the previously-uploaded zip (`application/zip`).\n     *\n     * If `agent_version` is supplied, returns that version's code zip; otherwise\n     * returns the latest version's code zip.\n     *\n     * The SHA-256 digest of the returned bytes matches the `content_hash` on the\n     * resolved version's `code_configuration`.\n     * <p><strong>Query Parameters</strong></p>\n     * <table border=\"1\">\n     * <caption>Query Parameters</caption>\n     * <tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr>\n     * <tr><td>agent_version</td><td>String</td><td>No</td><td>The version of the agent whose code zip should be\n     * downloaded.\n     * If omitted, the latest version's code zip is returned.</td></tr>\n     * </table>\n     * You can add these to a request with {@link RequestOptions#addQueryParam}\n     * <p><strong>Response Body Schema</strong></p>\n     *\n     * <pre>\n     * {@code\n     * BinaryData\n     * }\n     * </pre>\n     *\n     * @param agentName The name of the agent.\n     * @param filePath The path to file in disk for the download. If a file already exists at this path, the returned\n     * {@link Mono} fails; use the {@code overwrite} overload to replace it.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return the response body along with {@link Response} on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<Void>> downloadAgentCodeWithResponse(String agentName, String filePath,\n        RequestOptions requestOptions) {\n        return downloadAgentCodeWithResponse(agentName, filePath, false, requestOptions);\n    }",
+      "contentHash": "c2d1d29522a58435b71fe239c85b9308b2b20ab9fad3a8ee88d6239ba8723a59",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 2721,
+      "endLine": 2763,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b9d91697bda6e1ee2a12fc5582b2f745f23c9a0013e0d63c4f9e7682b04cb79b"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/azure-ai-agents/customizations/pom.xml",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-code-customization-parent</artifactId>\n    <version>1.0.0-beta.1</version> <!-- {x-version-update;com.azure:azure-code-customization-parent;current} -->\n    <relativePath>../../../parents/azure-code-customization-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure.tools</groupId>\n  <artifactId>azure-ai-agents-customizations</artifactId>\n  <version>1.2.0-beta.1</version>\n  <packaging>jar</packaging>\n</project>",
+      "contentHash": "8a60d6cf14231f8e68d2f0430ee06a37724ea40a6eaa315dfb182184fd4fe04e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/customizations/pom.xml"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/pom.xml",
+      "text": "<!--\n ~ Copyright (c) Microsoft Corporation. All rights reserved.\n ~ Licensed under the MIT License.\n ~ Code generated by Microsoft (R) TypeSpec Code Generator.\n -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-client-sdk-parent</artifactId>\n    <version>1.7.0</version> <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->\n    <relativePath>../../parents/azure-client-sdk-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure</groupId>\n  <artifactId>azure-ai-agents</artifactId>\n  <version>2.12.0-beta.1</version> <!-- {x-version-update;com.azure:azure-ai-agents;current} -->\n  <packaging>jar</packaging>\n\n  <name>Microsoft Azure SDK for Agents</name>\n  <description>This package contains Microsoft Azure Agents client library.</description>\n  <url>https://github.com/Azure/azure-sdk-for-java</url>\n\n  <licenses>\n    <license>\n      <name>The MIT License (MIT)</name>\n      <url>http://opensource.org/licenses/MIT</url>\n      <distribution>repo</distribution>\n    </license>\n  </licenses>\n\n  <scm>\n    <url>https://github.com/Azure/azure-sdk-for-java</url>\n    <connection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</connection>\n    <developerConnection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</developerConnection>\n    <tag>HEAD</tag>\n  </scm>\n  <developers>\n    <developer>\n      <id>microsoft</id>\n      <name>Microsoft</name>\n    </developer>\n  </developers>\n  <properties>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    <!-- TODO: remove on Public Preview release -->\n    <jacoco.min.linecoverage>0.0</jacoco.min.linecoverage>\n    <jacoco.min.branchcoverage>0.0</jacoco.min.branchcoverage>\n    <javaModulesSurefireArgLine>\n      --add-modules java.desktop\n      --add-reads com.azure.ai.agents=java.desktop\n      --add-exports com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n      --add-opens com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n      --add-reads com.azure.ai.agents=com.azure.core.tracing.opentelemetry\n      --add-reads com.azure.ai.agents=com.azure.core.metrics.opentelemetry\n    </javaModulesSurefireArgLine>\n  </properties>\n  <dependencies>\n    <!-- compile scope -->\n    <dependency>\n      <groupId>com.openai</groupId>\n      <artifactId>openai-java</artifactId>\n      <version>4.119.0</version> <!-- {x-version-update;com.openai:openai-java;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core</artifactId>\n      <version>1.62.0</version> <!-- {x-version-update;com.azure:azure-core;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-json</artifactId>\n      <version>1.5.1</version> <!-- {x-version-update;com.azure:azure-json;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-netty</artifactId>\n      <version>1.18.0</version> <!-- {x-version-update;com.azure:azure-core-http-netty;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.projectreactor.netty</groupId>\n      <artifactId>reactor-netty-http</artifactId>\n      <version>1.3.9</version> <!-- {x-version-update;io.projectreactor.netty:reactor-netty-http;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.netty</groupId>\n      <artifactId>netty-codec-http</artifactId>\n      <version>4.2.21.Final</version> <!-- {x-version-update;io.netty:netty-codec-http;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.netty</groupId>\n      <artifactId>netty-transport</artifactId>\n      <version>4.2.21.Final</version> <!-- {x-version-update;io.netty:netty-transport;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.netty</groupId>\n      <artifactId>netty-common</artifactId>\n      <version>4.2.21.Final</version> <!-- {x-version-update;io.netty:netty-common;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.netty</groupId>\n      <artifactId>netty-codec-base</artifactId>\n      <version>4.2.21.Final</version> <!-- {x-version-update;io.netty:netty-codec-base;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>io.netty</groupId>\n      <artifactId>netty-buffer</artifactId>\n      <version>4.2.21.Final</version> <!-- {x-version-update;io.netty:netty-buffer;external_dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.squareup.okhttp3</groupId>\n      <artifactId>okhttp</artifactId>\n      <version>4.12.0</version> <!-- {x-version-update;com.squareup.okhttp3:okhttp;external_dependency} -->\n      <exclusions>\n        <exclusion>\n          <groupId>com.squareup.okio</groupId>\n          <artifactId>okio</artifactId>\n        </exclusion>\n      </exclusions>\n    </dependency>\n    <dependency>\n      <groupId>com.squareup.okio</groupId>\n      <artifactId>okio-jvm</artifactId>\n      <version>3.18.1</version> <!-- {x-version-update;com.squareup.okio:okio-jvm;external_dependency} -->\n    </dependency>\n\n    <!-- test scope -->\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-okhttp</artifactId>\n      <version>1.15.0</version> <!-- {x-version-update;com.azure:azure-core-http-okhttp;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-identity</artifactId>\n      <version>1.19.1</version> <!-- {x-version-update;com.azure:azure-identity;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-test</artifactId>\n      <version>1.27.0-beta.21</version> <!-- {x-version-update;com.azure:azure-core-test;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-tracing-opentelemetry</artifactId>\n      <version>1.0.0-beta.69</version> <!-- {x-version-update;com.azure:azure-core-tracing-opentelemetry;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-metrics-opentelemetry</artifactId>\n      <version>1.0.0-beta.42</version> <!-- {x-version-update;com.azure:azure-core-metrics-opentelemetry;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>io.opentelemetry</groupId>\n      <artifactId>opentelemetry-sdk</artifactId>\n      <version>1.65.0</version> <!-- {x-version-update;io.opentelemetry:opentelemetry-sdk;external_dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>io.opentelemetry</groupId>\n      <artifactId>opentelemetry-sdk-testing</artifactId>\n      <version>1.65.0</version> <!-- {x-version-update;io.opentelemetry:opentelemetry-sdk-testing;external_dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>io.opentelemetry</groupId>\n      <artifactId>opentelemetry-exporter-logging</artifactId>\n      <version>1.65.0</version> <!-- {x-version-update;io.opentelemetry:opentelemetry-exporter-logging;external_dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>io.opentelemetry</groupId>\n      <artifactId>opentelemetry-sdk-extension-autoconfigure</artifactId>\n      <version>1.65.0</version> <!-- {x-version-update;io.opentelemetry:opentelemetry-sdk-extension-autoconfigure;external_dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-monitor-opentelemetry-autoconfigure</artifactId>\n      <version>1.8.0</version> <!-- {x-version-update;com.azure:azure-monitor-opentelemetry-autoconfigure;dependency} -->\n      <scope>test</scope>\n    </dependency>\n\n  </dependencies>\n\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-enforcer-plugin</artifactId>\n        <version>3.6.3</version> <!-- {x-version-update;org.apache.maven.plugins:maven-enforcer-plugin;external_dependency} -->\n        <configuration>\n          <rules>\n            <bannedDependencies>\n              <includes>\n                <include>com.openai:openai-java:[4.119.0]</include> <!-- {x-include-update;com.openai:openai-java;external_dependency} -->\n                <include>io.projectreactor.netty:reactor-netty-http:[1.3.9]</include> <!-- {x-include-update;io.projectreactor.netty:reactor-netty-http;external_dependency} -->\n                <include>io.netty:netty-codec-http:[4.2.21.Final]</include> <!-- {x-include-update;io.netty:netty-codec-http;external_dependency} -->\n                <include>io.netty:netty-transport:[4.2.21.Final]</include> <!-- {x-include-update;io.netty:netty-transport;external_dependency} -->\n                <include>io.netty:netty-common:[4.2.21.Final]</include> <!-- {x-include-update;io.netty:netty-common;external_dependency} -->\n                <include>io.netty:netty-codec-base:[4.2.21.Final]</include> <!-- {x-include-update;io.netty:netty-codec-base;external_dependency} -->\n                <include>io.netty:netty-buffer:[4.2.21.Final]</include> <!-- {x-include-update;io.netty:netty-buffer;external_dependency} -->\n                <include>com.squareup.okhttp3:okhttp:[4.12.0]</include> <!-- {x-include-update;com.squareup.okhttp3:okhttp;external_dependency} -->\n                <include>com.squareup.okio:okio-jvm:[3.18.1]</include> <!-- {x-include-update;com.squareup.okio:okio-jvm;external_dependency} -->\n              </includes>\n            </bannedDependencies>\n            <requireReleaseDeps>\n              <excludes>\n                <exclude>com.openai:*</exclude>\n              </excludes>\n            </requireReleaseDeps>\n          </rules>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.revapi</groupId>\n        <artifactId>revapi-maven-plugin</artifactId>\n        <version>0.15.1</version> <!-- {x-version-update;org.revapi:revapi-maven-plugin;external_dependency} -->\n        <configuration>\n          <pipelineConfiguration>\n            <filters>\n              <include combine.children=\"append\">\n                <item>revapi.filter</item>\n              </include>\n            </filters>\n          </pipelineConfiguration>\n        </configuration>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n",
+      "contentHash": "4e2d75228fd611d5bf854504a403f70ca1a2cbf6560de85881f4e93a7dcef1da",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/pom.xml"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-java-azure-ai-agents\ncommit: 4cc015901d05fa33f72a4c24f0fcd6b1ba441e64\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/agents\n- specification/ai-foundry/data-plane/Foundry/src/agents-session-files\n- specification/ai-foundry/data-plane/Foundry/src/agents-egress-credential-rules\n- specification/ai-foundry/data-plane/Foundry/src/agents-microsoft365\n- specification/ai-foundry/data-plane/Foundry/src/agents-optimization\n- specification/ai-foundry/data-plane/Foundry/src/common\n- specification/ai-foundry/data-plane/Foundry/src/data_generation_jobs\n- specification/ai-foundry/data-plane/Foundry/src/evaluators\n- specification/ai-foundry/data-plane/Foundry/src/memory-stores\n- specification/ai-foundry/data-plane/Foundry/src/openai\n- specification/ai-foundry/data-plane/Foundry/src/red-teams\n- specification/ai-foundry/data-plane/Foundry/src/sdk-common\n- specification/ai-foundry/data-plane/Foundry/src/skills\n- specification/ai-foundry/data-plane/Foundry/src/toolboxes\n- specification/ai-foundry/data-plane/Foundry/src/tools\n- specification/ai-foundry/data-plane/Foundry/src/voice-agents\n",
+      "contentHash": "e89f0a0258a3f184146f18028a9b5d6c76833e2d9ef24f20dba8c3134514ca00",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-agents/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "36321af6e95b1f94c9f9fbf5ae71b98146091727c96a77f52e13a9511947aa63",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "d41be9c966c4c3bf8fe48f96d7b97186535ed02a3617cf0d1efefee115e885f6",
+        "category": "Pagination",
+        "subtype": "Response flag terminates continuation",
+        "explanation": "The script replaces implementation getNextLink bodies so has_more=false returns null before traversing the configured next-link path; runtime parsing failures also return null.",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied Customization subclass explicitly replaces getNextLink method bodies through AST edits.",
+        "symbols": [
+          "AgentsCustomizations.stopPagingWhenHasMoreIsFalse",
+          "getNextLink"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 54,
+            "endLine": 80
+          }
+        ]
+      },
+      {
+        "key": "92b7f9957c3df99bfcdd8fa03875f992b997b091004d2fb29fe66f809dcb2ea5",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "The script retains the legacy browser automation preview tool types and enum members while adding @Deprecated and replacement-oriented deprecated Javadoc to them.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The Customization subclass explicitly adds deprecation annotations and rewrites deprecated Javadoc tags on the named legacy API nodes.",
+        "symbols": [
+          "BrowserAutomationPreviewTool",
+          "BrowserAutomationPreviewToolboxTool",
+          "ToolType.BROWSER_AUTOMATION_PREVIEW",
+          "ToolboxToolType.BROWSER_AUTOMATION_PREVIEW"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 84,
+            "endLine": 126
+          }
+        ]
+      },
+      {
+        "key": "9a291527e55c02aafe7fcd66b4ea90530bcfcfb38ccc16a6144e469c84739ebe",
+        "category": "Model overrides",
+        "subtype": "Internal enum visibility",
+        "explanation": "If ToolFunctionToolType3 is generated, the script removes its public modifier.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The Customization subclass directly removes PUBLIC from the named enum rather than merely wiring a replacement client.",
+        "symbols": [
+          "ToolFunctionToolType3"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 174,
+            "endLine": 186
+          }
+        ]
+      },
+      {
+        "key": "79f17ec57deefd348c50687876e1d93ed42c5c61e8548dcdb2706fe6aa1abc72",
+        "category": "Model overrides",
+        "subtype": "Protected polymorphic base constructors",
+        "explanation": "The script changes public constructors on its explicit list of polymorphic base models to protected without making those classes abstract.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied script enumerates target models and explicitly sets their public constructors' modifiers to PROTECTED.",
+        "symbols": [
+          "AgentHarness",
+          "AgentOptimizationConfigurationBase",
+          "AgentOptimizationEvaluationSet",
+          "AgentOptimizationEvaluatorGenerationConfiguration",
+          "AgentOptimizationSkillReference",
+          "AgentOptimizationTargetCompletionDataSource",
+          "AgentOptimizationTraceConnectionConfiguration",
+          "AgentOptimizationTraceWindow",
+          "AgentOptimizationTargetConfiguration",
+          "AgentOptimizationUserConversationSimulationDataSource",
+          "CredentialRule",
+          "EvaluationVoiceModelConfiguration",
+          "OptimizationContext",
+          "MemoryItem",
+          "MemoryStoreDefinition",
+          "RealtimeClientEvent",
+          "RealtimeConversationItem",
+          "RealtimeConversationItemMessage",
+          "RealtimeResponseInputMessage",
+          "TelephonyAddress",
+          "TelephonyBinding",
+          "TelephonyCampaignSchedule",
+          "TelephonyOutboundRetryPolicy",
+          "UserConversationSimulationInterruptionConfiguration",
+          "VoiceAgentBaseDefinition",
+          "VoiceAgentGreetingConfiguration",
+          "VoiceAgentPostCallDestination",
+          "VoiceAgentInterimResponseConfiguration",
+          "VoiceAgentLiveDelegation",
+          "VoiceAgentSystemTool",
+          "VoiceAgentTool",
+          "VoiceAgentSubagentConfiguration",
+          "VoiceAgentTurnDetectionConfiguration",
+          "VoiceConversationEngine"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 188,
+            "endLine": 222
+          }
+        ]
+      },
+      {
+        "key": "2bac444760c6d32c9aa197cffbefb75ef73df44585c7b03bde9bb69e5e4c14fd",
+        "category": "Model overrides",
+        "subtype": "Typed union property access",
+        "explanation": "For VoiceAgentMcpTool.allowedTools, the script requests string-list and McpToolFilter variants, routes the raw BinaryData accessors through hideAccessor, replaces prior marked wrappers, and adds typed setters and null/shape-guarded getters using the supplied variant descriptors.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The Customization subclass explicitly selects this property and generates accessor method declarations and bodies with addMethod.",
+        "symbols": [
+          "VoiceAgentMcpTool.allowedTools",
+          "VoiceAgentMcpTool.getAllowedTools",
+          "VoiceAgentMcpTool.setAllowedTools"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 230,
+            "endLine": 238
+          },
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 251,
+            "endLine": 355
+          }
+        ]
+      },
+      {
+        "key": "fb7a8824bb60e7e345060a99a25e223f0f11b18ccecbc6fab021714dac3e556a",
+        "category": "Model overrides",
+        "subtype": "Typed union property access",
+        "explanation": "For VoiceAgentMcpTool.requireApproval, the script selects string and McpToolRequireApproval variants, routes BinaryData accessors through hideAccessor, replaces prior marked wrappers, and builds typed setters and guarded getters over the stored value.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The script explicitly targets requireApproval on this model and constructs the replacement typed accessor methods through AST additions.",
+        "symbols": [
+          "VoiceAgentMcpTool.requireApproval",
+          "VoiceAgentMcpTool.getRequireApproval",
+          "VoiceAgentMcpTool.setRequireApproval"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 230,
+            "endLine": 240
+          },
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 251,
+            "endLine": 355
+          }
+        ]
+      },
+      {
+        "key": "d182d8070626e0a243ee807b12e0d6952f7e0367eb809d1841d7fc19f8b8b24a",
+        "category": "Model overrides",
+        "subtype": "Typed union property access",
+        "explanation": "For WebIqPreviewTool.requireApproval, the script applies string and McpToolRequireApproval variants, processes the raw BinaryData accessors with hideAccessor, removes prior marked wrappers, and adds typed setters and guarded getters.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The Customization subclass explicitly names the model/property and supplies the method-building AST implementation.",
+        "symbols": [
+          "WebIqPreviewTool.requireApproval",
+          "WebIqPreviewTool.getRequireApproval",
+          "WebIqPreviewTool.setRequireApproval"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 230,
+            "endLine": 244
+          },
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 251,
+            "endLine": 355
+          }
+        ]
+      },
+      {
+        "key": "c00e5af7947538f2ad2f3c82ed8f689dd18ef85310abcd493e4c4d385bb2bb10",
+        "category": "Model overrides",
+        "subtype": "Typed union property access",
+        "explanation": "For WebIqPreviewToolboxTool.requireApproval, the script selects string and McpToolRequireApproval variants and constructs typed setter/getter wrappers, replacing previous marked wrappers and processing raw BinaryData accessors with hideAccessor.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This specific target and the accessor-construction implementation are present in the supplied handwritten-marker customization script.",
+        "symbols": [
+          "WebIqPreviewToolboxTool.requireApproval",
+          "WebIqPreviewToolboxTool.getRequireApproval",
+          "WebIqPreviewToolboxTool.setRequireApproval"
+        ],
+        "evidence": [
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 230,
+            "endLine": 249
+          },
+          {
+            "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+            "startLine": 251,
+            "endLine": 355
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "d41be9c966c4c3bf8fe48f96d7b97186535ed02a3617cf0d1efefee115e885f6",
+        "status": "accepted",
+        "reason": "The handwritten Customization subclass replaces generated getNextLink bodies with a has_more=false termination check and next-link traversal at the cited lines. This is pagination behavior, not a generated pager being counted on its own; next-link-handling is reusable and plausibly generator-addressable."
+      },
+      {
+        "key": "92b7f9957c3df99bfcdd8fa03875f992b997b091004d2fb29fe66f809dcb2ea5",
+        "status": "revised",
+        "reason": "The AST edits explicitly mark four named generated legacy API nodes deprecated and replace their deprecation Javadoc, but the excerpt does not establish that the script itself retains those types or prove an earlier public release. The Backcompat subtype should describe the observed deprecation edit. The known backward-compatibility-shim pattern is appropriate for the explicitly labeled legacy API and is not generally generator-addressable as a service's old API contract.",
+        "finding": {
+          "key": "92b7f9957c3df99bfcdd8fa03875f992b997b091004d2fb29fe66f809dcb2ea5",
+          "category": "Model overrides",
+          "subtype": "Legacy API deprecation annotations",
+          "explanation": "The script adds @Deprecated where absent and replaces deprecated Javadoc tags on two legacy browser automation tool types and two enum members with replacement guidance.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The handwritten Customization subclass targets these four generated API nodes and edits their annotations and Javadoc through AST operations.",
+          "symbols": [
+            "BrowserAutomationPreviewTool",
+            "BrowserAutomationPreviewToolboxTool",
+            "ToolType.BROWSER_AUTOMATION_PREVIEW",
+            "ToolboxToolType.BROWSER_AUTOMATION_PREVIEW"
+          ],
+          "evidence": [
+            {
+              "id": "3ee83c2e0bfbfc37c2d08c8553097d6bea80731eeb1b03170a132c8ea8be6f4a",
+              "startLine": 84,
+              "endLine": 126
+            }
+          ]
+        }
+      },
+      {
+        "key": "9a291527e55c02aafe7fcd66b4ea90530bcfcfb38ccc16a6144e469c84739ebe",
+        "status": "accepted",
+        "reason": "The customization script explicitly searches for the generated ToolFunctionToolType3 enum and removes its PUBLIC modifier when present. Its conditional wording accurately reflects that the excerpt does not show whether that enum exists; hide-generated-surface names the reusable edit."
+      },
+      {
+        "key": "79f17ec57deefd348c50687876e1d93ed42c5c61e8548dcdb2706fe6aa1abc72",
+        "status": "accepted",
+        "reason": "The script lists the affected model symbols and changes their public constructors to PROTECTED. The cited comment explains the intended polymorphic-base shape but is not independent proof of runtime semantics. The known model-alternate-constructors pattern explicitly includes constructor visibility changes; generator support is plausible."
+      },
+      {
+        "key": "2bac444760c6d32c9aa197cffbefb75ef73df44585c7b03bde9bb69e5e4c14fd",
+        "status": "accepted",
+        "reason": "The script specifically targets VoiceAgentMcpTool.allowedTools with string-list and model variants and constructs typed setters and guarded getters around BinaryData storage, hiding the raw accessors. This is a model-property typed projection, with a plausible general union-property generation solution; target existence is not independently shown."
+      },
+      {
+        "key": "fb7a8824bb60e7e345060a99a25e223f0f11b18ccecbc6fab021714dac3e556a",
+        "status": "accepted",
+        "reason": "The script separately targets VoiceAgentMcpTool.requireApproval with string and McpToolRequireApproval variants and builds typed accessors while hiding raw BinaryData accessors. The category and reusable typed-projection pattern fit this distinct property; generated target output is not included."
+      },
+      {
+        "key": "d182d8070626e0a243ee807b12e0d6952f7e0367eb809d1841d7fc19f8b8b24a",
+        "status": "accepted",
+        "reason": "The script selects WebIqPreviewTool.requireApproval and the shared string/model union variants; the cited AST implementation hides raw BinaryData accessors and adds typed accessors. This is a distinct model property even though the same method-building routine handles other targets."
+      },
+      {
+        "key": "c00e5af7947538f2ad2f3c82ed8f689dd18ef85310abcd493e4c4d385bb2bb10",
+        "status": "accepted",
+        "reason": "The script separately selects WebIqPreviewToolboxTool.requireApproval for the typed union accessor rewrite. The AST construction establishes the handwritten customization and the reusable model-property-typed-projection shape; no claim is made that the target model's generated output was inspected."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: ten supplied evidence records cover a truncated customization script and selected AgentsAsyncClient methods, from 859 eligible files. The script ends mid-expression at line 419.",
+      "Only calls, not implementations, are supplied for image-size renaming, polling-strategy edits, realtime discriminator finalization, WebSocket registration, and beta annotation processing. These calls alone are not counted as established behaviors.",
+      "Union descriptor factories, hideAccessor, binaryDataExpression, addMethod, and resulting model files are outside the excerpt. The findings establish the visible script's target selection and wrapper-building logic, not exact generated suffixes, helper internals, runtime conversion correctness, or successful script execution.",
+      "The immutable-union helper is incomplete and its target invocations are absent, so no additional constructor customization is inferred from that fragment.",
+      "Async createAgentVersion excerpts labeled generated contain comments claiming customization and removal of @Generated, but the snippets show no actual @Generated annotations. Other unknown-provenance excerpts also lack neighboring annotated members or a corresponding visible script edit. Their tracing, deletion response projection, conversation paging, and file-download overload are therefore not counted as proven handwritten behavior.",
+      "The generated metadata versus inline customization comments is a provenance inconsistency, not grounds to assume all async methods are handwritten. Documentation and dependency declarations are not executable customization evidence. Results are not exhaustive.",
+      "Coverage is partial: ten captured files out of 859 eligible files, and the customization script is supplied only through line 419. Skipped clients, models, helpers and later script code cannot be assessed.",
+      "The generated-file method excerpts for deleteAgent, listAgentConversations and downloadAgentCode do not supply a handwritten provenance signal; their ordinary generated-looking wrappers are not counted. The createAgentVersion excerpt without a generation label and the two labeled generated excerpts have contradictory or insufficient provenance for an additional independent customization finding.",
+      "The script's guarded enum edit and guarded union model edits may skip absent generated targets; actual output and the union descriptor helper definitions are outside the supplied evidence. Accepted decisions assess the explicit handwritten script behaviors, not verified execution or a measured generator capability.",
+      "The supplied legacy deprecation edit does not independently establish a previous published API, even though its labels and replacement guidance indicate a compatibility intent."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/azure-ai-agents/customizations/src/main/java/AgentsCustomizations.java",
+      "startLine": 1,
+      "endLine": 992,
+      "provenance": "Java customization script",
+      "contentHash": "80fb00e383417107e58c393bfc391697db1defcc869c12b51ae819f8e29e50fa"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsAsyncClient.java",
+      "startLine": 371,
+      "endLine": 3927,
+      "provenance": "Java members without @Generated: deleteAgentVersionWithResponse, deleteAgentVersion, deleteAgent, deleteAgentWithResponse, createAgentVersion, listAgentConversations, +6 more",
+      "contentHash": "53044433ffe47b30b53be7fd3f5975173e349f1985cf35175b38d9031202f696"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsClient.java",
+      "startLine": 366,
+      "endLine": 3774,
+      "provenance": "Java members without @Generated: deleteAgentVersionWithResponse, deleteAgentVersion, deleteAgent, deleteAgentWithResponse, createAgentVersion, listAgentConversations, +6 more",
+      "contentHash": "5a93ac61bc90020281f8d79cad3cc3d70afaa412a013a0d97f8cd301ecd3d8d8"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/AgentsClientBuilder.java",
+      "startLine": 135,
+      "endLine": 970,
+      "provenance": "Java members without @Generated: allowPreview, buildInnerClient, resolvePipeline, createOpenAIHttpClient, resolveOpenAIHttpPipeline, buildResponsesClient, +30 more",
+      "contentHash": "1ebd6dbaac5a602febac46d62e063b74ca4bfd309b99b984284a38c262d60b6b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaMemoryStoresAsyncClient.java",
+      "startLine": 327,
+      "endLine": 1388,
+      "provenance": "Java members without @Generated: deleteMemoryStore, searchMemoriesWithResponse, beginUpdateMemories, deleteScope, deleteScopeWithResponse, deleteMemoryWithResponse, +3 more",
+      "contentHash": "e23bedef1d9d25962faa14ea6c833cd24d12c3a1f396441b64c1f0a9928f9645"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaMemoryStoresClient.java",
+      "startLine": 328,
+      "endLine": 1350,
+      "provenance": "Java members without @Generated: deleteMemoryStoreWithResponse, deleteMemoryStore, beginUpdateMemories, deleteScope, deleteScopeWithResponse, deleteMemoryWithResponse, +3 more",
+      "contentHash": "8cba6ab7644b46849b9c09ca943257b62420b479f4bf69c31e8c696c2ac85167"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketAsyncClient.java",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "Java handwritten source",
+      "contentHash": "5eddbc96f2be0bea31f04b798365c384a3c54925af919db5ca56c2584c8cdcf0"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketClient.java",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "Java handwritten source",
+      "contentHash": "7b67a861c33216e15596c2dc0f4f649011fe971147cad5b776793b7ed8024cfc"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketSessionAsyncClient.java",
+      "startLine": 1,
+      "endLine": 140,
+      "provenance": "Java handwritten source",
+      "contentHash": "c1d217b4716167b6d580cf4841a834a2df7ef25d7bfb360eb3060be5b99a2f5f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/BetaVoiceAgentsLiveWebSocketSessionClient.java",
+      "startLine": 1,
+      "endLine": 167,
+      "provenance": "Java handwritten source",
+      "contentHash": "4e2362878d01d1b9035feab25866fcfc96c0c46764e2a50a4494714c86b8e274"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketAsyncClient.java",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Java handwritten source",
+      "contentHash": "11ec6832adb00859b672b43a76f775122269ade9b0d51b23ebdfe36ef4efd71e"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketClient.java",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Java handwritten source",
+      "contentHash": "6a7218dc202a114fe6ae5d0cf81d6d9cbeb2009a1f3d3d3a2041df2c54c88aa9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketSessionAsyncClient.java",
+      "startLine": 1,
+      "endLine": 261,
+      "provenance": "Java handwritten source",
+      "contentHash": "0fc8b29ae3dac7055b7dca6a8ed0b6ea336db61c2d7e43af26a254243769231d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/VoiceAgentsWebSocketSessionClient.java",
+      "startLine": 1,
+      "endLine": 251,
+      "provenance": "Java handwritten source",
+      "contentHash": "9a5ad42aab5854d9b4d7f0fff5999fac3e1c601332b6ab971fdbebca23f68ef5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/AgentOptimizationOperationLocationPollingStrategy.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "76b8a20925f1f1f69119533242d4b59721987a2581ed0e6a7e456147a5015cba"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/AgentsServicePollUtils.java",
+      "startLine": 1,
+      "endLine": 158,
+      "provenance": "Java handwritten source",
+      "contentHash": "4c3694fe87510c1434ebfa1bff3303ea4d28ed3639ab20c72bcd649a21aa8ff8"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/CampaignOperationLocationPollingStrategy.java",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "Java handwritten source",
+      "contentHash": "8721fcdf0bae225fa3e9eb7a2f61d437040101de83368e7121aeeb881286490c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/OpenAIJsonHelper.java",
+      "startLine": 1,
+      "endLine": 360,
+      "provenance": "Java handwritten source",
+      "contentHash": "7ab70a0c913cfa188ccd43412df7d3f54b4baa72a4508d1229fc40cb2bc832f6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SessionLogStreamHelper.java",
+      "startLine": 1,
+      "endLine": 183,
+      "provenance": "Java handwritten source",
+      "contentHash": "573e5cf2aabd4cf340b24a2f954fd4cea08be1a4d8cc3517c8ba6e248373c951"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/StructuredInputJsonHelper.java",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "Java handwritten source",
+      "contentHash": "1f64bfe33943e16406dfb30593196a44ba1e20c4022a4581abdcd03017b3955b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SyncAgentOptimizationOperationLocationPollingStrategy.java",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "Java handwritten source",
+      "contentHash": "aa89d6a6229102cae57464d123104292a605418d860598e10012f59a160a9ca2"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/SyncCampaignOperationLocationPollingStrategy.java",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "Java handwritten source",
+      "contentHash": "3678346cae03694cc3ad6b7928a1e368deeb87eab165e44d5805cdd201f813fc"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/AzureHttpResponseAdapter.java",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "Java handwritten source",
+      "contentHash": "9096dd509a2c379228d49a7eb7b736d5786f54b89b502b5dd699a6b272bc2270"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/FoundryPolicyHelper.java",
+      "startLine": 1,
+      "endLine": 85,
+      "provenance": "Java handwritten source",
+      "contentHash": "dde60326e9286edd7e990e19d93807ba78001973c4acf1769104b56c5a3cfda3"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/HttpClientHelper.java",
+      "startLine": 1,
+      "endLine": 282,
+      "provenance": "Java handwritten source",
+      "contentHash": "3c3e3c16ce563b1612f9a934cf03df32572204bdd36e2470b94e4e6e1f7f002d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/http/OpenAITracingContextBridge.java",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "Java handwritten source",
+      "contentHash": "72c5a13bc35133d1cd6a8b9f5c644d7b817f8be66624cc004ad0712a66ee5b2b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketClientConfiguration.java",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "Java handwritten source",
+      "contentHash": "d39a1ffae01c90a0997fee167867169b0c8b7e226393ccf3a0617062cc612206"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketHandshakeHandler.java",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "Java handwritten source",
+      "contentHash": "59bd834c22eae9ed68a1ae9e3c02cd91b4cb68ac4fc19419d88fc09c4b3499f4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketHttpResponse.java",
+      "startLine": 1,
+      "endLine": 127,
+      "provenance": "Java handwritten source",
+      "contentHash": "c6658f561d6bd5c31341c41d6cb792dc1e9cb7e59bcaf0010e7bb20df23525e7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/VoiceAgentWebSocketUtils.java",
+      "startLine": 1,
+      "endLine": 269,
+      "provenance": "Java handwritten source",
+      "contentHash": "dda4836672259400b38d4afa559332c0784e8b0004bb001f7048dc31fbf754a0"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketEventDecoder.java",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "Java handwritten source",
+      "contentHash": "39e6ee2e7d5cd852f977992d89a95d980fb7b62abd2c09e188d95bd680ddcbf5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionAsyncTransport.java",
+      "startLine": 1,
+      "endLine": 388,
+      "provenance": "Java handwritten source",
+      "contentHash": "d29da5e3c70a12e50b9655b5221b1b965e71e19b7379e84286c323618bb98b2c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionState.java",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "Java handwritten source",
+      "contentHash": "f6edfc280f751ccb04011dcdcc8e8913c03e3964b23faf08d7bee34f065815e7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketSessionTransport.java",
+      "startLine": 1,
+      "endLine": 463,
+      "provenance": "Java handwritten source",
+      "contentHash": "6a612b8c6a71b98ecc28f0f2685e7e6d6f4297eabd1829c4c82851b4bab228f2"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/realtime/WebSocketTransportOptions.java",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "Java handwritten source",
+      "contentHash": "3d348e8d2faf9326babe332bb27a1714fc1674ad5b930600a7938276d63e2d56"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiAgentTracing.java",
+      "startLine": 1,
+      "endLine": 185,
+      "provenance": "Java handwritten source",
+      "contentHash": "047c40ab82c78d769daf1b6fdd60dc2e1140d0c7e07b68524210418878b8d404"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiConstants.java",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "Java handwritten source",
+      "contentHash": "be17c4405522bde9177574b71ea61b0af34e46f7a1002c67d50eaf32d86db2ab"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiInstrumentation.java",
+      "startLine": 1,
+      "endLine": 195,
+      "provenance": "Java handwritten source",
+      "contentHash": "5445fce97203564297fcfccd0637eb62fea7265aa3639c1ffe15cac13c8f253d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiMessageFormatter.java",
+      "startLine": 1,
+      "endLine": 166,
+      "provenance": "Java handwritten source",
+      "contentHash": "b1d9507fde58547254e0887a667ad55c500d48edfe8d49d3e0a974617cb99b6a"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiResponseTracing.java",
+      "startLine": 1,
+      "endLine": 794,
+      "provenance": "Java handwritten source",
+      "contentHash": "3eee58cfefa0c86bbc23beff9bf621e7f832e1e3916555eaed6eb4e5c52a8423"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/GenAiTracingScope.java",
+      "startLine": 1,
+      "endLine": 241,
+      "provenance": "Java handwritten source",
+      "contentHash": "51c2e94ca0c19d256c65a22ce1818cc72bad09bfb11c7a76895b44e81060a2d4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/TracedRawStreamingResponse.java",
+      "startLine": 1,
+      "endLine": 169,
+      "provenance": "Java handwritten source",
+      "contentHash": "00262d9f8f3572fd386806e410f89d96d53619fdbb94437fac97aae0e7ecd5f6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/telemetry/TracedStreamIterable.java",
+      "startLine": 1,
+      "endLine": 112,
+      "provenance": "Java handwritten source",
+      "contentHash": "7171680996ad8c475aeec7fad10c117fcfbd3283bf0ab2ee8aebf6877142fbed"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/utils/Beta.java",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "Java handwritten source",
+      "contentHash": "6e6aed00383d7691ba1ebcb33489ff7e4b4cc4dc7bd262d24accf515ae351636"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/implementation/utils/FileUtils.java",
+      "startLine": 1,
+      "endLine": 135,
+      "provenance": "Java handwritten source",
+      "contentHash": "1820744e395f6a317cfc304827a8fc24def6213e26165858fa4eef81c489419b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/A2AProtocolConfiguration.java",
+      "startLine": 42,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "589f80a23c894408cd00513b7dd4c75141525509e2016edb1abb5257af962cdf"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ActivityProtocolConfiguration.java",
+      "startLine": 49,
+      "endLine": 56,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "5193bc49b8ee1bc1311f45fc2af10e78185effc090f6346b03bd687d5b49c115"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentCard.java",
+      "startLine": 60,
+      "endLine": 66,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "25420b457ff0b2b9eb1aaeea89cd11df605845549d380d1d86cb557431f31d52"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentCardSkill.java",
+      "startLine": 72,
+      "endLine": 78,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "95a2e8b2a4785764ea2a9cb3b6661499c57a5af4cd756b4c805bf2a3fa842e58"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentEndpointAuthorizationScheme.java",
+      "startLine": 49,
+      "endLine": 56,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "d0f7c4f117d92376c37776104834f7f803823ed3885c3d0601b894e6fe90b8a7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentEndpointConfig.java",
+      "startLine": 54,
+      "endLine": 61,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "845148a3bba4323c4f0eb064a1db70f17d25175deee234fac82ef7e1381a082f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentOptimizationBaselineAgentConfiguration.java",
+      "startLine": 158,
+      "endLine": 176,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "ebba9339db556a0911c061ff55c5be7897b94bfef43236963ff0a977eba42f81"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AgentOptimizationToolsMutation.java",
+      "startLine": 67,
+      "endLine": 83,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "e768b84631e9e728dc16ab819415b3f2405b4239590b822622fac674ae7cb580"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ApiError.java",
+      "startLine": 153,
+      "endLine": 193,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "02db439f0b4f1e4c9c3c9af5f7ba83bb968e733f5622dca9e6fec70521bc3230"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ApproximateLocation.java",
+      "startLine": 148,
+      "endLine": 211,
+      "provenance": "Java members without @Generated: toJson, fromJson, parseTimeZone",
+      "contentHash": "9a8845812713bf3302a863732bdebc4c5876d5054445a9bba4dea20f8bb17a2f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/AzureCreateResponseOptions.java",
+      "startLine": 118,
+      "endLine": 118,
+      "provenance": "Java members without @Generated: fromJson",
+      "contentHash": "c3576923df0575e54751f14b8ca1f6c3d9c747cb0a3d3739fccb81d85c6e5eb5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CodeFileDetails.java",
+      "startLine": 51,
+      "endLine": 51,
+      "provenance": "Java members without @Generated: CodeFileDetails",
+      "contentHash": "12f3a100b23cc78a1982e29ff2daa4ef5d83b674e2d2fe9c93e9c21918409af9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CodeInterpreterTool.java",
+      "startLine": 140,
+      "endLine": 185,
+      "provenance": "Java members without @Generated: setContainer, getContainerAsString, getContainerAsAutoCodeInterpreterToolParameter",
+      "contentHash": "94d9314c62fe83e146d911fb94d4d3a1151e7d6247b387233c82f88b6db11279"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/CreateAgentVersionInput.java",
+      "startLine": 126,
+      "endLine": 126,
+      "provenance": "Java members without @Generated: getDefinition",
+      "contentHash": "603e935d0ec52f4048ae7a402c70fb9fb891446d892f79946b3f66723412ea9f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FabricIqPreviewTool.java",
+      "startLine": 160,
+      "endLine": 199,
+      "provenance": "Java members without @Generated: setRequireApproval, getRequireApprovalAsString, getRequireApprovalAsMcpToolRequireApproval",
+      "contentHash": "6f164b9d582ce66cf6c9a21e659bed9dcc815a27a69cdcb07ce5e24449c0048c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FileSearchTool.java",
+      "startLine": 183,
+      "endLine": 234,
+      "provenance": "Java members without @Generated: setComparisonFilter, getComparisonFilter, setCompoundFilter, getCompoundFilter, getOpenAIFileSearchFilter",
+      "contentHash": "abdcaf79fe55c0734fd7d2f1e1573c94483fb2a82f2d5ef920b715094400111c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/FixedRatioVersionSelectionRule.java",
+      "startLine": 51,
+      "endLine": 51,
+      "provenance": "Java members without @Generated: FixedRatioVersionSelectionRule",
+      "contentHash": "9e1faf07098981310bb16185e55b094523c94674f110b54e8f1c420f1e1965e8"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ImageGenTool.java",
+      "startLine": 514,
+      "endLine": 554,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "105a92efb4b78af84856d48a7b951d6e13a53e106bed5a4bc7d0dc83dcc0f644"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InlineVoiceSubagent.java",
+      "startLine": 287,
+      "endLine": 371,
+      "provenance": "Java members without @Generated: getToolChoice, setToolChoice, getMaxResponseOutputTokens, setMaxResponseOutputTokens",
+      "contentHash": "63f55ca0e0319181f9b2ac26bd5b6bc9c4b303c3ebd9118bd787074d5a2dcb3d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InvocationsProtocolConfiguration.java",
+      "startLine": 42,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "9510b009a5a474c2608c2c8f2fd3d7fdb3bce76b9ba38860312f3628a56b64bd"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/InvocationsWsProtocolConfiguration.java",
+      "startLine": 42,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "6ef8c6c80733e325bc9fc6e208bdc5ff85437a1091d91649d1f05332be8f7e49"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/McpProtocolConfiguration.java",
+      "startLine": 42,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "fad27a957c6244a6a14b31e554918223cdc7cb20ded01ee61fb044f44f574da6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/McpTool.java",
+      "startLine": 280,
+      "endLine": 389,
+      "provenance": "Java members without @Generated: setAllowedTools, getAllowedToolsAsStringList, getAllowedToolsAsMcpToolFilter, setRequireApproval, getRequireApprovalAsString, getRequireApprovalAsMcpToolRequireApproval",
+      "contentHash": "1409ff5342f286483237c98bb969482b6d5ef7e260365c89b406e79741e4ffa3"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/OpenApiFunctionDefinition.java",
+      "startLine": 212,
+      "endLine": 212,
+      "provenance": "Java members without @Generated: readSpecFromFile",
+      "contentHash": "dad3fd0ec07fa277f35ad364b321edc0787c1312a7afea1e0f82ee0c196f01b7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/PromptAgentDefinition.java",
+      "startLine": 201,
+      "endLine": 472,
+      "provenance": "Java members without @Generated: getReasoning, toJson, fromJson, getToolChoiceInternal, setToolChoice, getToolChoiceAsString, +2 more",
+      "contentHash": "dc387feb7af8d51d7b6b19a1fa01b8e3f684b92705eb5bc0eb7dc298fa9bedc4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ProtocolConfiguration.java",
+      "startLine": 77,
+      "endLine": 84,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "90575f0fff56015b00c40b2b8b98772a498ff0b3ff8d4cdeac2994e9c43cd4b6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RawRealtimeServerEvent.java",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "Java handwritten source",
+      "contentHash": "70dd04bb8ffebfc7a1e7facbeeb806e9aebf69c6376dcd8f97261062a487a59f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ReadAccessPolicy.java",
+      "startLine": 53,
+      "endLine": 60,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "2f836db5c495982420480a4c5156773ab04a46714a1c91cc0d8534bbffb59645"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationCreatedEvent.java",
+      "startLine": 75,
+      "endLine": 96,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "bd54c8d460857519dbf8d6d2d0326191dc882f60f07dddbae54f731cc190c637"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemAssistantMessage.java",
+      "startLine": 172,
+      "endLine": 201,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "24e1613063ed7996b9aee20e5e7832fd07fc1bbf10fb5b11e36de80793afc67a"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemFunctionCall.java",
+      "startLine": 199,
+      "endLine": 223,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "8ce0193e54586cc201bb1a96ffe079dd990c744c4a97f6ad2355849eac96e7a7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemFunctionCallOutput.java",
+      "startLine": 201,
+      "endLine": 223,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "430ceebea60f86e0c0d822273468706b99bb0fce34b1018d78cb96b9a839c957"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionCompletedEvent.java",
+      "startLine": 190,
+      "endLine": 234,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "d3b99b61dc07636c4efa0a89d8c188b57bb7887a4e9145e18b66025e049e5a87"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionDeltaEvent.java",
+      "startLine": 121,
+      "endLine": 149,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "de89803ed546ff9864f4d9ce3a3c90142d90c4cc97d56b40e06fa95e4f326725"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemInputAudioTranscriptionFailedEvent.java",
+      "startLine": 109,
+      "endLine": 133,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "5f7a248bd451c18f3576ba6356082c71476bf53b20423c97b93d13b685d529dc"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemSystemMessage.java",
+      "startLine": 175,
+      "endLine": 202,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "d3fc18d9fa87356814247b71a0970fedb7a1d96251fca4dc7c77bd5886d53364"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeConversationItemUserMessage.java",
+      "startLine": 172,
+      "endLine": 199,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "785beb5bd114a4023fd4b73bff80c7bf73547bddc557f9278f2dabcca0a0e4df"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeErrorEvent.java",
+      "startLine": 77,
+      "endLine": 98,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "ecb76cb3370166b47f683eaba82bc48744d5d32f80d493f9c1a0774f97fcb2ef"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeMcpListTools.java",
+      "startLine": 67,
+      "endLine": 178,
+      "provenance": "Java members without @Generated: RealtimeMcpListTools, getTools, toJson, fromJson",
+      "contentHash": "515d48376cea0e068e192a94fe837f321c376739b67eb9549242e5069c70b266"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeMcpToolCall.java",
+      "startLine": 235,
+      "endLine": 261,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "9741c250d41a77470a052f2fe8ae7c4a33164274f135b5d43baa98c28cb22d17"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeRateLimitsUpdatedEvent.java",
+      "startLine": 91,
+      "endLine": 115,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "85f90bb8a8e3047f8894c2cc1ee166733545b052b23dcd8f9fb4e3e72cb94ae4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseContentPart.java",
+      "startLine": 63,
+      "endLine": 134,
+      "provenance": "Java members without @Generated: getType, toJson, fromJson",
+      "contentHash": "a4f56f5e43de2946f7dc9dfededad0c71537507613e1fa682f8d24b2d8b36e53"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseContentPartAddedEvent.java",
+      "startLine": 140,
+      "endLine": 165,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "453e59a3d43661d029ebd8091b74fe1927f3de4cdf2744627908000791dd1335"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputContent.java",
+      "startLine": 1,
+      "endLine": 121,
+      "provenance": "Java handwritten source",
+      "contentHash": "0bc21a92d101ed5a7b1054f8e83ec72f000e6f5da339eebbaaad25d65387f2c7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputImage.java",
+      "startLine": 95,
+      "endLine": 112,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "295783ca4a5ffed68fc83401ae942afcde83f202216f475ae264cb7cffbaf689"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputItem.java",
+      "startLine": 1,
+      "endLine": 145,
+      "provenance": "Java handwritten source",
+      "contentHash": "88a4b5796a3e661241cc1fe6f02372d6b27166ea0efd8e7f79ff56de18ba4c15"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeResponseInputMessageUser.java",
+      "startLine": 54,
+      "endLine": 146,
+      "provenance": "Java members without @Generated: RealtimeResponseInputMessageUser, getContent, toJson, fromJson",
+      "contentHash": "14bfa84168b8bc1aa47823c4c23b0c21ec5f36e1321f98a646faeb40a71d71bf"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/RealtimeSessionUpdateEvent.java",
+      "startLine": 108,
+      "endLine": 129,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "0a5209276f3e1761a2f01e779730a43ce91254f60085fecb5bec58481c6a95d6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ResponseUsageInputTokensDetails.java",
+      "startLine": 27,
+      "endLine": 48,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "e37825abab3e8a5e364a25004fadc4f4d8e0efe9ad90d7ec8aa4c92cc6c569b7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/ResponsesProtocolConfiguration.java",
+      "startLine": 49,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: isJsonMergePatch",
+      "contentHash": "3304aa1fc7896882c24ea70ee7b60a35c3d45bbbeecd47edc58236ca576d4a78"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/StructuredInputDefinition.java",
+      "startLine": 164,
+      "endLine": 164,
+      "provenance": "Java members without @Generated: fromJson",
+      "contentHash": "4ac9620682346539c2a8c38bc5e48bfa06be59c9070205926fbb353bd1d72d4a"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyCallJob.java",
+      "startLine": 308,
+      "endLine": 308,
+      "provenance": "Java members without @Generated: fromJson",
+      "contentHash": "4ca68bea515465d559af9f48e404906e0769f94aabee555127ae3606345a1433"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyCallJobCreate.java",
+      "startLine": 239,
+      "endLine": 239,
+      "provenance": "Java members without @Generated: fromJson",
+      "contentHash": "d8bfbba7833e824367abb995f88e8f69c4e601db95bdc5a92a15bf82166dc5cd"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/TelephonyRecipient.java",
+      "startLine": 157,
+      "endLine": 157,
+      "provenance": "Java members without @Generated: fromJson",
+      "contentHash": "9084ad91f845b7b868737af055421bd05fd8a2c214691b0df1fd0fad8b0ef92b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/UpdateAgentDetailsOptions.java",
+      "startLine": 54,
+      "endLine": 61,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "0861d4632849351322e0adce40fe8d3704d4d8437298ded9ad8b1cfdea150304"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/UpdateTelephonyBindingInput.java",
+      "startLine": 63,
+      "endLine": 70,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "efc8a72986582cd1c7c0fe1a44637924abbf93ab631cc9a1a3f24880f48020f4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VersionSelectionRule.java",
+      "startLine": 53,
+      "endLine": 65,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch, setAgentVersion",
+      "contentHash": "d76f406a81c8b0cfe54ab8b78d3c07bb8700701b79dac239cfd16c3b4ceaf632"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VersionSelector.java",
+      "startLine": 49,
+      "endLine": 101,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch, setVersionSelectionRule",
+      "contentHash": "8129f0d908f2f144d03af620175b7be2c89c8ba2dad0207efebd0421daf2318b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentAudioInputConfiguration.java",
+      "startLine": 165,
+      "endLine": 187,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "bd4de1ac8219cf70198e2defc7add11a849e281c1632d90950278d4b402b4e9b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentAudioOutputConfiguration.java",
+      "startLine": 212,
+      "endLine": 246,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "8c7ce9142d0ca0993b91fc90cdd37892ca69ea5bebfe671868fd33006aaa97ae"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentDefinition.java",
+      "startLine": 285,
+      "endLine": 394,
+      "provenance": "Java members without @Generated: getMaxOutputTokens, setMaxOutputTokens, getToolChoice, setToolChoice",
+      "contentHash": "c15e78b463e9ef359201908c8aa431db004e87d682dc233b47fc4cd0ab4c46ca"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentInputTranscription.java",
+      "startLine": 222,
+      "endLine": 372,
+      "provenance": "Java members without @Generated: getDelay, toJson, fromJson, setDelay",
+      "contentHash": "d8c1d85e458ac54c15417a7dc8c0a3cc48413f1343475495e172dee4b27ea683"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveConversation.java",
+      "startLine": 187,
+      "endLine": 213,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "e08529a7800fdd60f914a193d84482d8034dca2a1b048dc160be0d03570474a1"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveDefinition.java",
+      "startLine": 226,
+      "endLine": 256,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "4e0211be2d43d90784a7a4a1e8d28565acfa27baef27d3a0df9a776d87fc8d89"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveResponsesDelegation.java",
+      "startLine": 73,
+      "endLine": 93,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "5235a0be2258351ddfd847371650419d83019e86e0f96ab97a4e7007a869e2a3"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLiveWebSocketConnectionOptions.java",
+      "startLine": 1,
+      "endLine": 258,
+      "provenance": "Java handwritten source",
+      "contentHash": "f7e4d4fed612478382a25c34f6e280ac56d23698fe589fe0c36b908cb9fbb512"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentLlmGeneratedGreetingConfiguration.java",
+      "startLine": 74,
+      "endLine": 84,
+      "provenance": "Java members without @Generated: getToolChoice, setToolChoice",
+      "contentHash": "dce310226c8a5d60ecd33b8eefab09bdb34fec32294226a128b18a9cb5f4de33"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentMaxOutputTokens.java",
+      "startLine": 1,
+      "endLine": 101,
+      "provenance": "Java handwritten source",
+      "contentHash": "c5d4f2bff9a0096c563dff66467b9955c1ae6e048743f86d25f9f6f96e758711"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentMcpTool.java",
+      "startLine": 504,
+      "endLine": 605,
+      "provenance": "Java members without @Generated: setAllowedTools, getAllowedToolsAsStringList, getAllowedToolsAsMcpToolFilter, setRequireApproval, getRequireApprovalAsString, getRequireApprovalAsMcpToolRequireApproval",
+      "contentHash": "7f17e69f331c4d714980c69e48c30454e9f10628b1c0e4cd818b24b08e1b8a5f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentRealtimeResponse.java",
+      "startLine": 135,
+      "endLine": 261,
+      "provenance": "Java members without @Generated: getMaxOutputTokens, toJson, fromJson",
+      "contentHash": "d14e97931babb0680616249a4133256d746e248dfb7e603c1d39b9a1eef15d42"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentResponseCreateOptions.java",
+      "startLine": 192,
+      "endLine": 510,
+      "provenance": "Java members without @Generated: getToolsAsOpenAITools, setToolsAsOpenAITools, getToolChoice, setToolChoice, getMaxOutputTokens, setMaxOutputTokens, +4 more",
+      "contentHash": "11ec716b47d344179663d151c39c2c27d7de51a75dc7f78e22c8b410af9d7019"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSemanticVadTurnDetection.java",
+      "startLine": 64,
+      "endLine": 183,
+      "provenance": "Java members without @Generated: getEagerness, toJson, fromJson, setEagerness",
+      "contentHash": "85740bdd1051adbbaa08dd54ded6137363692852da1c73cebbbef6334130c475"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionHandoffAbortedEvent.java",
+      "startLine": 252,
+      "endLine": 282,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "7111e4b942a333effdc8aa87c43c6aede77d6adec89593f73ab12973c4b71f44"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionResponseConfiguration.java",
+      "startLine": 196,
+      "endLine": 415,
+      "provenance": "Java members without @Generated: getMaxOutputTokens, getToolChoice, toJson, fromJson",
+      "contentHash": "807811615e1509b08d3774b76357353e57507a6e3d78975fdcbb64a5ebd7e5ce"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSessionUpdateConfiguration.java",
+      "startLine": 188,
+      "endLine": 515,
+      "provenance": "Java members without @Generated: getMaxOutputTokens, setMaxOutputTokens, getToolChoice, setToolChoice, toJson, fromJson",
+      "contentHash": "9d58ef6754a0e67862f344cd3dff6833781afd563effca43c52e1c20e7bd7497"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentSystemToolItem.java",
+      "startLine": 80,
+      "endLine": 126,
+      "provenance": "Java members without @Generated: VoiceAgentSystemToolItem, setId, setObjectType",
+      "contentHash": "9ce37e7f5d41e3db1ab6b540192db8b0f5d2ad6d64375b03df14caa61316a621"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentToolChoice.java",
+      "startLine": 1,
+      "endLine": 155,
+      "provenance": "Java handwritten source",
+      "contentHash": "5c252d2ef65877702d33a9a3f433cfde8303991578117035e7ab6fa33f0f7239"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentWebSocketConnectionOptions.java",
+      "startLine": 1,
+      "endLine": 298,
+      "provenance": "Java handwritten source",
+      "contentHash": "8f536140796061fa4ae3f79d7f82a9058d361e892f267afc7b74079b0cdd2b0f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceAgentWebSocketOverflowStrategy.java",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "Java handwritten source",
+      "contentHash": "97e4b8ff513a69a12a8cb11a3231bacc03c3e0236f7e95cb885e518e3dbbc1ab"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceConversation.java",
+      "startLine": 174,
+      "endLine": 200,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "8ab88156a5652e07c759fbd00090723dfdc86bee36c8071ff40e1e11221fa733"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceResponse.java",
+      "startLine": 223,
+      "endLine": 317,
+      "provenance": "Java members without @Generated: getMaxOutputTokens, toJson, fromJson",
+      "contentHash": "99cc268a75389173caa0736d1064ed06533625ee863f01a5dcd18e3330584db7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/VoiceResponseAudioOutput.java",
+      "startLine": 98,
+      "endLine": 119,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "39bf0d848b3097731af5062dceeceedf013307b9563c19e9927d57ea516c03d9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebIqPreviewTool.java",
+      "startLine": 190,
+      "endLine": 234,
+      "provenance": "Java members without @Generated: setRequireApproval, getRequireApprovalAsString, getRequireApprovalAsMcpToolRequireApproval",
+      "contentHash": "2a0ff2e8102f6ab3401fec20839ecebb9b6f044f96e8046d787ddc9ccbc8a43d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebIqPreviewToolboxTool.java",
+      "startLine": 237,
+      "endLine": 281,
+      "provenance": "Java members without @Generated: setRequireApproval, getRequireApprovalAsString, getRequireApprovalAsMcpToolRequireApproval",
+      "contentHash": "de20fce2dfa1cf028afd106f84287c3b47be927f58389a6bf66b6e72eb9c319a"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/models/WebSearchApproximateLocation.java",
+      "startLine": 150,
+      "endLine": 213,
+      "provenance": "Java members without @Generated: toJson, fromJson, parseTimeZone",
+      "contentHash": "2edee145ad9967fb8be369f3f5f129e05ace8527784fad40fca396d72ba2f2f0"
+    },
+    {
+      "path": "sdk/ai/azure-ai-agents/src/main/java/com/azure/ai/agents/util/StreamingResponseUtils.java",
+      "startLine": 1,
+      "endLine": 105,
+      "provenance": "Java handwritten source",
+      "contentHash": "28d968526cb9995c79c4302e97d8ffa912cf9639a3eb8558cc6687f09a487d81"
+    }
+  ]
+}

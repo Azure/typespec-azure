@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "id": "ae6d6bfb-02e8-4d38-913b-f131d8d347f8",
+  "observedAt": "2026-12-17T00:02:12.385Z",
+  "identity": "dotnet:azure.resourcemanager.sphere:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Sphere",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/sphere/Azure.ResourceManager.Sphere"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "40fb6259e02b999e355947f2ab910371c9c4ea69"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 199,
+    "eligibleFiles": 172,
+    "capturedFiles": 6,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/Models/SphereCertificateData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.Sphere\n{\n    public partial class SphereCertificateData\n    {\n        /// <summary> Initializes a new instance of <see cref=\"SphereCertificateData\"/>. </summary>\n        public SphereCertificateData()\n        {\n        }\n    }\n}\n",
+      "contentHash": "34eb896ebaf4aab75e20dff63a379336bc4dce788b3102d63f9e7ebd2f4be1c9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/Models/SphereCertificateData.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "kind": "handwritten-marker",
+      "id": "1d3a4a7a81dff4ab7941ccffe5621feff67cd5d64e00cb6bb2a0b2ea63adf3b0"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCatalogResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// TODO: This custom code class should be removed after https://github.com/Azure/azure-sdk-for-net/issues/56502 is resolved.\n\n#nullable disable\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.ResourceManager.Sphere.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sphere\n{\n    [CodeGenSuppress(\"GetDeploymentsAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDeployments\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDeviceGroupsAsync\", typeof(ListSphereDeviceGroupsContent), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDeviceGroups\", typeof(ListSphereDeviceGroupsContent), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDeviceInsightsAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDeviceInsights\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDevicesAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetDevices\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    public partial class SphereCatalogResource\n    {\n        /// <summary> Lists deployments for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeploymentResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeploymentResource> GetDeploymentsAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Catalogs.GetDeploymentsAsyncCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeployments\"), data => new SphereDeploymentResource(Client, data));\n        }\n\n        /// <summary> Lists deployments for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeploymentResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeploymentResource> GetDeployments(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Catalogs.GetDeploymentsCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeployments\"), data => new SphereDeploymentResource(Client, data));\n        }\n\n        /// <summary> List the device groups for the catalog. </summary>\n        /// <param name=\"content\"> List device groups for catalog. </param>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        /// <returns> A collection of <see cref=\"SphereDeviceGroupResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeviceGroupResource> GetDeviceGroupsAsync(ListSphereDeviceGroupsContent content, string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new Catalogs.GetDeviceGroupsAsyncCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                ListSphereDeviceGroupsContent.ToRequestContent(content),\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeviceGroups\"), data => new SphereDeviceGroupResource(Client, data));\n        }\n\n        /// <summary> List the device groups for the catalog. </summary>\n        /// <param name=\"content\"> List device groups for catalog. </param>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        /// <returns> A collection of <see cref=\"SphereDeviceGroupResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeviceGroupResource> GetDeviceGroups(ListSphereDeviceGroupsContent content, string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new Catalogs.GetDeviceGroupsCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                ListSphereDeviceGroupsContent.ToRequestContent(content),\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeviceGroups\"), data => new SphereDeviceGroupResource(Client, data));\n        }\n\n        /// <summary> Lists device insights for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceInsight\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeviceInsight> GetDeviceInsightsAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new Catalogs.GetDeviceInsightsAsyncCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeviceInsights\");\n        }\n\n        /// <summary> Lists device insights for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceInsight\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeviceInsight> GetDeviceInsights(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new Catalogs.GetDeviceInsightsCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDeviceInsights\");\n        }\n\n        /// <summary> Lists devices for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeviceResource> GetDevicesAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereDeviceData, SphereDeviceResource>(new Catalogs.GetDevicesAsyncCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDevices\"), data => new SphereDeviceResource(Client, data));\n        }\n\n        /// <summary> Lists devices for catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeviceResource> GetDevices(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereDeviceData, SphereDeviceResource>(new Catalogs.GetDevicesCollectionResultOfT(\n                _catalogsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCatalogResource.GetDevices\"), data => new SphereDeviceResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "97f5357851efd1e5158de2a75fb3ecc67ac20f28c2ace1ac03ee8d510b982f7b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCatalogResource.cs",
+      "startLine": 1,
+      "endLine": 244,
+      "kind": "handwritten-marker",
+      "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCertificateCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// TODO: This custom code class should be removed after https://github.com/Azure/azure-sdk-for-net/issues/56502 is resolved.\n\n#nullable disable\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sphere\n{\n    [CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetAll\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    public partial class SphereCertificateCollection\n    {\n        /// <summary> List Certificate resources by Catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereCertificateResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereCertificateResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereCertificateData, SphereCertificateResource>(new Certificates.GetByCatalogAsyncCollectionResultOfT(\n                _certificatesRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCertificateCollection.GetAll\"), data => new SphereCertificateResource(Client, data));\n        }\n\n        /// <summary> List Certificate resources by Catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereCertificateResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereCertificateResource> GetAll(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereCertificateData, SphereCertificateResource>(new Certificates.GetByCatalogCollectionResultOfT(\n                _certificatesRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereCertificateCollection.GetAll\"), data => new SphereCertificateResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "8c233b57ae2789acaef25dd6ccfefdcb779f54a9c61029c4d768ed2db9a9d4b3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCertificateCollection.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "kind": "handwritten-marker",
+      "id": "5250ea676c2d055a66112f1da1a00babbdce3d7e522b89db94a10bf5c7b65645"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeploymentCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// TODO: This custom code class should be removed after https://github.com/Azure/azure-sdk-for-net/issues/56502 is resolved.\n\n#nullable disable\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sphere\n{\n    [CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetAll\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    public partial class SphereDeploymentCollection\n    {\n        /// <summary> List Deployment resources by DeviceGroup. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeploymentResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeploymentResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Deployments.GetByDeviceGroupAsyncCollectionResultOfT(\n                _deploymentsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Parent.Parent.Name,\n                Id.Parent.Name,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereDeploymentCollection.GetAll\"), data => new SphereDeploymentResource(Client, data));\n        }\n\n        /// <summary> List Deployment resources by DeviceGroup. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeploymentResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeploymentResource> GetAll(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereDeploymentData, SphereDeploymentResource>(new Deployments.GetByDeviceGroupCollectionResultOfT(\n                _deploymentsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Parent.Parent.Name,\n                Id.Parent.Name,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereDeploymentCollection.GetAll\"), data => new SphereDeploymentResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "cb1e4eda6857be3c451d1a85bd35c2aaa3969cf90759fe7ad9737155821889bc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeploymentCollection.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "kind": "handwritten-marker",
+      "id": "ba2819691d96302e9ad94112c179009e498c3aaf5f07f1bb80be2aa28b2d3366"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeviceGroupCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// TODO: This custom code class should be removed after https://github.com/Azure/azure-sdk-for-net/issues/56502 is resolved.\n\n#nullable disable\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sphere\n{\n    [CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetAll\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    public partial class SphereDeviceGroupCollection\n    {\n        /// <summary> List DeviceGroup resources by Product. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceGroupResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereDeviceGroupResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroups.GetByProductAsyncCollectionResultOfT(\n                _deviceGroupsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Parent.Name,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereDeviceGroupCollection.GetAll\"), data => new SphereDeviceGroupResource(Client, data));\n        }\n\n        /// <summary> List DeviceGroup resources by Product. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereDeviceGroupResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereDeviceGroupResource> GetAll(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereDeviceGroupData, SphereDeviceGroupResource>(new DeviceGroups.GetByProductCollectionResultOfT(\n                _deviceGroupsRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Parent.Name,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereDeviceGroupCollection.GetAll\"), data => new SphereDeviceGroupResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "d1e3fe6c840ae85bf8ea7dffbb4f18a137b61aa4c96f78ee1509b26af1a42e42",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeviceGroupCollection.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "kind": "handwritten-marker",
+      "id": "160a8ff6466fcc34ccd8797bc76c41db99a1891e9993e7ff2a2d56cdf74a466a"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereImageCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// TODO: This custom code class should be removed after https://github.com/Azure/azure-sdk-for-net/issues/56502 is resolved.\n\n#nullable disable\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Sphere\n{\n    [CodeGenSuppress(\"GetAllAsync\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    [CodeGenSuppress(\"GetAll\", typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(CancellationToken))]\n    public partial class SphereImageCollection\n    {\n        /// <summary> List Image resources by Catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereImageResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<SphereImageResource> GetAllAsync(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<SphereImageData, SphereImageResource>(new Images.GetByCatalogAsyncCollectionResultOfT(\n                _imagesRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereImageCollection.GetAll\"), data => new SphereImageResource(Client, data));\n        }\n\n        /// <summary> List Image resources by Catalog. </summary>\n        /// <param name=\"filter\"> Filter the result list using the given expression. </param>\n        /// <param name=\"top\"> The number of result items to return. </param>\n        /// <param name=\"skip\"> The number of result items to skip. </param>\n        /// <param name=\"maxpagesize\"> The maximum number of result items per page. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"SphereImageResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<SphereImageResource> GetAll(string filter = default, int? top = default, int? skip = default, int? maxpagesize = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<SphereImageData, SphereImageResource>(new Images.GetByCatalogCollectionResultOfT(\n                _imagesRestClient,\n                Id.SubscriptionId,\n                Id.ResourceGroupName,\n                Id.Name,\n                filter,\n                top,\n                skip,\n                maxpagesize,\n                context,\n                \"SphereImageCollection.GetAll\"), data => new SphereImageResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "aa735766b588cfd67cce878de4767ea1b9ca6f5ee3fd23370d65e6cc13abe7b2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereImageCollection.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "kind": "handwritten-marker",
+      "id": "f166a56faad7482affbdff4ba92e164459d004618515aade69d7cdf91bf0c125"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/README.md",
+      "text": "# Microsoft Azure Sphere management client library for .NET\n\n**Azure Sphere is a secured, high-level application platform with built-in communication and security features for internet-connected devices. It comprises a secured, connected, crossover microcontroller unit (MCU), a custom high-level Linux-based operating system (OS), and a cloud-based security service that provides continuous, renewable security.**\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Sphere management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Sphere\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "adafc8a3c0bcce601ed5ec5a5286085703149da36b8c3faf330fb98fa28d8cad",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/README.md"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Azure.ResourceManager.Sphere.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.2</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Sphere</PackageId>\n    <Description>Azure Resource Manager client SDK for Azure resource provider Sphere.</Description>\n    <PackageTags>azure;management;arm;resource manager;sphere</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "604a3fbe782cbbb1eb0c053ff819072cecd13a71be837358660cfc058af7f2f5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/src/Azure.ResourceManager.Sphere.csproj"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/tsp-location.yaml",
+      "text": "directory: specification/sphere/resource-manager/Microsoft.AzureSphere/AzureSphere\ncommit: dc7218d2648d05079de45c616d940deded784a7d\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "5a0ee049831c9bf8e5359ad3047fe614969d1792c5dd9d26e72a01a05c7bbc7e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/sphere/Azure.ResourceManager.Sphere/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "aa33ba8f1338ab5fc1de8b38ad072816e1d472e5a90d76d48198bd4cd0692e15",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "132c9860376e327bd0c53dbd1d7b94cc66e7d9acd00da2f551be0b4df1afad31",
+        "category": "Model overrides",
+        "subtype": "Public parameterless model constructor",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "explanation": "SphereCertificateData adds a public parameterless constructor, allowing callers to instantiate this model directly.",
+        "handwrittenRationale": "The constructor is declared in a partial model under src/Custom/Models, outside Generated/. Although its body is empty, the public constructor adds an instantiation API rather than merely an empty partial declaration.",
+        "symbols": [
+          "SphereCertificateData.SphereCertificateData"
+        ],
+        "evidence": [
+          {
+            "id": "1d3a4a7a81dff4ab7941ccffe5621feff67cd5d64e00cb6bb2a0b2ea63adf3b0",
+            "startLine": 8,
+            "endLine": 13
+          }
+        ]
+      },
+      {
+        "key": "b33a1c0fa8a207ed5b820698e433ab6e7477401a8b454d84a8562ee627159352",
+        "category": "Pagination",
+        "subtype": "Catalog deployment pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "GetDeployments and GetDeploymentsAsync replace the suppressed methods with pageables that bind the catalog's subscription, resource group and name, pass filter/top/skip/maxpagesize and cancellation, and wrap each SphereDeploymentData as a SphereDeploymentResource using the ARM client.",
+        "handwrittenRationale": "The methods and CodeGenSuppress attributes are in src/Custom/SphereCatalogResource.cs outside Generated/; the explicit data-to-resource mapping is visible in both replacements.",
+        "symbols": [
+          "SphereCatalogResource.GetDeployments",
+          "SphereCatalogResource.GetDeploymentsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 16,
+            "endLine": 17
+          },
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 33,
+            "endLine": 76
+          }
+        ]
+      },
+      {
+        "key": "dbdf0fb99c388749e71ef90ab5ecca61845fcab22f59c36972eeb2866cce7bd2",
+        "category": "Pagination",
+        "subtype": "Catalog device-group pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "GetDeviceGroups and GetDeviceGroupsAsync validate and serialize ListSphereDeviceGroupsContent, bind catalog scope and paging parameters, propagate cancellation, and turn each returned SphereDeviceGroupData into a SphereDeviceGroupResource while preserving the pageable result.",
+        "handwrittenRationale": "The src/Custom partial class suppresses the generated method pair and supplies explicit content conversion and pageable resource projection.",
+        "symbols": [
+          "SphereCatalogResource.GetDeviceGroups",
+          "SphereCatalogResource.GetDeviceGroupsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 18,
+            "endLine": 19
+          },
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 87,
+            "endLine": 138
+          }
+        ]
+      },
+      {
+        "key": "e4290d3a746a048e29b9d98124185416e72ac4d67491a5ea293d0412b9e3d3fe",
+        "category": "Convenience methods",
+        "subtype": "Catalog-bound insight listing",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "explanation": "GetDeviceInsights and GetDeviceInsightsAsync supply subscription ID, resource-group name and catalog name from the resource identifier to the collection-result operation, forwarding the caller's paging arguments and cancellation through a RequestContext. Unlike the neighboring resource lists, they return SphereDeviceInsight pageables directly without a resource projection.",
+        "handwrittenRationale": "The pair is explicitly suppressed and reimplemented in src/Custom/SphereCatalogResource.cs, not in Generated/.",
+        "symbols": [
+          "SphereCatalogResource.GetDeviceInsights",
+          "SphereCatalogResource.GetDeviceInsightsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 20,
+            "endLine": 21
+          },
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 147,
+            "endLine": 190
+          }
+        ]
+      },
+      {
+        "key": "9b2341172f88ca801b51724764863b9c29c5f0f268202ca4280234afb4d4f6e5",
+        "category": "Pagination",
+        "subtype": "Catalog device pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "GetDevices and GetDevicesAsync construct catalog-scoped collection results with filter/top/skip/maxpagesize and cancellation, then project SphereDeviceData items into SphereDeviceResource instances in synchronous and asynchronous pageables.",
+        "handwrittenRationale": "CodeGenSuppress removes the corresponding generated methods and the partial class outside Generated/ implements the resource-producing replacements.",
+        "symbols": [
+          "SphereCatalogResource.GetDevices",
+          "SphereCatalogResource.GetDevicesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 22,
+            "endLine": 23
+          },
+          {
+            "id": "b32529ab4b141715eb32b36a44be9f3eb46b1f09916342b82951bdd18fba71ff",
+            "startLine": 199,
+            "endLine": 242
+          }
+        ]
+      },
+      {
+        "key": "b9fad30f6e8397772d2c2abff5f6c7fdd070c1948ce99041969620d876cf32c5",
+        "category": "Pagination",
+        "subtype": "Certificate pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "SphereCertificateCollection replaces GetAll and GetAllAsync with catalog-bound pageables that forward paging options and cancellation and construct SphereCertificateResource objects from returned SphereCertificateData.",
+        "handwrittenRationale": "The method pair is suppressed and explicitly replaced in src/Custom/SphereCertificateCollection.cs outside Generated/.",
+        "symbols": [
+          "SphereCertificateCollection.GetAll",
+          "SphereCertificateCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "5250ea676c2d055a66112f1da1a00babbdce3d7e522b89db94a10bf5c7b65645",
+            "startLine": 14,
+            "endLine": 16
+          },
+          {
+            "id": "5250ea676c2d055a66112f1da1a00babbdce3d7e522b89db94a10bf5c7b65645",
+            "startLine": 25,
+            "endLine": 68
+          }
+        ]
+      },
+      {
+        "key": "caa0b6cb5f65cd66f91b3e4ff726de9c4c166a2a53a48bb5e79a90572629b48d",
+        "category": "Pagination",
+        "subtype": "Device-group deployment pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "SphereDeploymentCollection.GetAll and GetAllAsync derive catalog, product and device-group names from the identifier's parent chain, preserve paging and cancellation inputs, and wrap deployment data items as SphereDeploymentResource instances.",
+        "handwrittenRationale": "The src/Custom partial class supplies both implementations and suppression attributes, with the parent-chain scope binding and resource mapping visible in the method bodies.",
+        "symbols": [
+          "SphereDeploymentCollection.GetAll",
+          "SphereDeploymentCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ba2819691d96302e9ad94112c179009e498c3aaf5f07f1bb80be2aa28b2d3366",
+            "startLine": 14,
+            "endLine": 16
+          },
+          {
+            "id": "ba2819691d96302e9ad94112c179009e498c3aaf5f07f1bb80be2aa28b2d3366",
+            "startLine": 25,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "12688dd1ca2e41ae3399567f7b39d3ecda97f5b2752f19937dd08f302f0c1e74",
+        "category": "Pagination",
+        "subtype": "Product device-group pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "SphereDeviceGroupCollection.GetAll and GetAllAsync bind catalog and product names from Id.Parent.Name and Id.Name, pass paging options and cancellation, and project returned device-group data into ARM resource objects.",
+        "handwrittenRationale": "The replacements and CodeGenSuppress attributes occur under src/Custom/ rather than Generated/.",
+        "symbols": [
+          "SphereDeviceGroupCollection.GetAll",
+          "SphereDeviceGroupCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "160a8ff6466fcc34ccd8797bc76c41db99a1891e9993e7ff2a2d56cdf74a466a",
+            "startLine": 14,
+            "endLine": 16
+          },
+          {
+            "id": "160a8ff6466fcc34ccd8797bc76c41db99a1891e9993e7ff2a2d56cdf74a466a",
+            "startLine": 25,
+            "endLine": 70
+          }
+        ]
+      },
+      {
+        "key": "7f15416fa9f4db50a4ad24e9eff670c399152ad776e97b2dfe403983c799b9e2",
+        "category": "Pagination",
+        "subtype": "Catalog image pages projected to resources",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "explanation": "SphereImageCollection.GetAll and GetAllAsync replace the suppressed pair with catalog-scoped collection results, propagate paging arguments and cancellation, and wrap each SphereImageData in a SphereImageResource.",
+        "handwrittenRationale": "The explicit pageable adapters are in src/Custom/SphereImageCollection.cs outside Generated/ and accompany suppression of the generated method pair.",
+        "symbols": [
+          "SphereImageCollection.GetAll",
+          "SphereImageCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f166a56faad7482affbdff4ba92e164459d004618515aade69d7cdf91bf0c125",
+            "startLine": 14,
+            "endLine": 16
+          },
+          {
+            "id": "f166a56faad7482affbdff4ba92e164459d004618515aade69d7cdf91bf0c125",
+            "startLine": 25,
+            "endLine": 68
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "132c9860376e327bd0c53dbd1d7b94cc66e7d9acd00da2f551be0b4df1afad31",
+        "status": "accepted",
+        "reason": "The partial model outside Generated/ explicitly declares a public parameterless constructor at lines 8–13. Although its body is empty, the constructor is a public construction surface, not an empty partial-class scaffold. The supplied evidence does not establish why it was added or what other generated constructors exist."
+      },
+      {
+        "key": "b33a1c0fa8a207ed5b820698e433ab6e7477401a8b454d84a8562ee627159352",
+        "status": "accepted",
+        "reason": "The outside-Generated partial suppresses both GetDeployments overloads and explicitly maps each paged SphereDeploymentData item to SphereDeploymentResource in the sync and async replacements (lines 16–17, 33–49, 59–75). This resource-item projection, rather than ordinary paging machinery, supports the proposed Pagination pattern; a generator could plausibly provide that reusable projection."
+      },
+      {
+        "key": "dbdf0fb99c388749e71ef90ab5ecca61845fcab22f59c36972eeb2866cce7bd2",
+        "status": "accepted",
+        "reason": "The suppressed GetDeviceGroups pair is implemented outside Generated/ and both replacements adapt paged SphereDeviceGroupData into SphereDeviceGroupResource (lines 18–19, 87–106, 118–137). The null check and content conversion belong to these same methods and do not alone establish an additional independent customization."
+      },
+      {
+        "key": "e4290d3a746a048e29b9d98124185416e72ac4d67491a5ea293d0412b9e3d3fe",
+        "status": "inconclusive",
+        "reason": "Suppression and handwritten replacement are visible at lines 20–21 and 147–190, but GetDeviceInsights merely forwards the resource identifier, caller paging inputs, and cancellation context to a collection result. This resembles ordinary generated resource-scoped listing, with no supplied generated method or earlier-release signature establishing a distinct convenience behavior or compatibility change. The proposed category, pattern, and generatorAddressable judgment are therefore not substantiated."
+      },
+      {
+        "key": "9b2341172f88ca801b51724764863b9c29c5f0f268202ca4280234afb4d4f6e5",
+        "status": "accepted",
+        "reason": "The outside-Generated partial suppresses the GetDevices pair and converts each paged SphereDeviceData to SphereDeviceResource in both handwritten replacements (lines 22–23, 199–215, 225–241). This is an observable item projection beyond the generic paging and scoped-parameter forwarding."
+      },
+      {
+        "key": "b9fad30f6e8397772d2c2abff5f6c7fdd070c1948ce99041969620d876cf32c5",
+        "status": "accepted",
+        "reason": "Outside Generated/, the suppressed GetAll methods explicitly wrap the certificate collection results and construct SphereCertificateResource from every SphereCertificateData item (lines 14–15, 25–41, 51–67); the synchronous and asynchronous variants represent one projection behavior."
+      },
+      {
+        "key": "caa0b6cb5f65cd66f91b3e4ff726de9c4c166a2a53a48bb5e79a90572629b48d",
+        "status": "accepted",
+        "reason": "The outside-Generated suppressed GetAll pair projects paged SphereDeploymentData into SphereDeploymentResource in both variants (lines 14–15, 25–43, 53–71). Parent-chain scope values are passed to the underlying operation, but the explicit resource-item conversion is the supported customization, not a bespoke next-link loop."
+      },
+      {
+        "key": "12688dd1ca2e41ae3399567f7b39d3ecda97f5b2752f19937dd08f302f0c1e74",
+        "status": "accepted",
+        "reason": "The suppressed GetAll pair lives outside Generated/ and maps paged SphereDeviceGroupData into SphereDeviceGroupResource for synchronous and asynchronous callers (lines 14–15, 25–42, 52–69). Identifier-derived operation parameters are ordinary scope wiring; the item-to-resource mapping supports the proposed pattern."
+      },
+      {
+        "key": "7f15416fa9f4db50a4ad24e9eff670c399152ad776e97b2dfe403983c799b9e2",
+        "status": "accepted",
+        "reason": "The outside-Generated partial suppresses both GetAll signatures and maps each page's SphereImageData into a SphereImageResource in the replacement methods (lines 14–15, 25–41, 51–67). The shared reusable behavior is resource-item projection, not a new pagination loop."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: six files were captured from 172 eligible files and 199 discovered files. These findings do not establish the absence of other customizations.",
+      "The supplied evidence files are complete within their stated bounds; generated counterparts and pageable adapter implementations are not supplied, so their internal continuation behavior is not assessed.",
+      "The repeated TODO links do not establish a measured cause or earlier-release compatibility requirement; no linked issue was accessed and no Backcompat purpose is inferred.",
+      "Synchronous/asynchronous pairs are grouped by their shared behavior and exact symbol set; scope binding, cancellation forwarding and projection on those same methods are described together rather than counted as colliding identities.",
+      "Only six of 172 eligible files were captured; this review covers those supplied files, not all package customizations.",
+      "The request does not include generated counterparts, earlier-release public signatures, or the linked issue's contents. The ApiCompatVersion in the supplied project metadata and TODO comments do not establish that any particular replacement preserves an earlier-release API. If independent earlier-release compatibility evidence becomes available, backward-compatibility-shim (Backcompat display name) with generatorAddressable no would describe that motivation; it cannot be inferred here.",
+      "The supplied snippets show collection-result types and wrappers by reference but not their implementations; no claims about internal next-link behavior or runtime compatibility are made."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/Models/SphereCertificateData.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "34eb896ebaf4aab75e20dff63a379336bc4dce788b3102d63f9e7ebd2f4be1c9"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCatalogResource.cs",
+      "startLine": 1,
+      "endLine": 244,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97f5357851efd1e5158de2a75fb3ecc67ac20f28c2ace1ac03ee8d510b982f7b"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereCertificateCollection.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8c233b57ae2789acaef25dd6ccfefdcb779f54a9c61029c4d768ed2db9a9d4b3"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeploymentCollection.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cb1e4eda6857be3c451d1a85bd35c2aaa3969cf90759fe7ad9737155821889bc"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereDeviceGroupCollection.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d1e3fe6c840ae85bf8ea7dffbb4f18a137b61aa4c96f78ee1509b26af1a42e42"
+    },
+    {
+      "path": "sdk/sphere/Azure.ResourceManager.Sphere/src/Custom/SphereImageCollection.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aa735766b588cfd67cce878de4767ea1b9ca6f5ee3fd23370d65e6cc13abe7b2"
+    }
+  ]
+}

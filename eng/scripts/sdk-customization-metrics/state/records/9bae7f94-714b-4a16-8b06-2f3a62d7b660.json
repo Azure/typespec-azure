@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "id": "9bae7f94-714b-4a16-8b06-2f3a62d7b660",
+  "observedAt": "2026-12-16T17:41:48.992Z",
+  "identity": "dotnet:azure.resourcemanager.search:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Search",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/search/Azure.ResourceManager.Search"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "673b5a04c74bcee6e78f5b6b87c64867fafefe68"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 230,
+    "eligibleFiles": 202,
+    "capturedFiles": 11,
+    "skipped": [
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProvisioningState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProvisioningState.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceStatus.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/SearchPrivateEndpointConnectionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/SearchServiceData.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/ArmSearchModelFactory.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> A factory class for creating instances of the models for mocking. </summary>\n    public static partial class ArmSearchModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Models.SearchServiceNameAvailabilityContent\"/>. </summary>\n        /// <param name=\"name\"> The search service name to validate. </param>\n        /// <param name=\"resourceType\"> The type of the resource whose name is to be validated. </param>\n        /// <returns> A new <see cref=\"Models.SearchServiceNameAvailabilityContent\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServiceNameAvailabilityContent SearchServiceNameAvailabilityContent(string name, SearchServiceResourceType resourceType)\n        {\n            // Preserve even default/custom GA values instead of substituting searchServices.\n            return new SearchServiceNameAvailabilityContent(name, resourceType);\n        }\n\n        /// <summary> Creates search service data for mocking, including extensible service statuses. </summary>\n        public static SearchServiceData SearchServiceData(\n            ResourceIdentifier id = default, string name = default, ResourceType resourceType = default,\n            SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default,\n            int? replicaCount = default, int? partitionCount = default, Uri endpoint = default,\n            SearchServiceHostingMode? hostingMode = default, SearchServiceComputeType? computeType = default,\n            SearchServicePublicInternetAccess? publicInternetAccess = default, SearchServiceState? status = default,\n            string statusDetails = default, SearchServiceProvisioningState? provisioningState = default,\n            SearchServiceNetworkRuleSet networkRuleSet = default,\n            IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections = default,\n            SearchEncryptionWithCmk encryptionWithCmk = default, bool? isLocalAuthDisabled = default,\n            SearchAadAuthDataPlaneAuthOptions authOptions = default, SearchSemanticSearch? semanticSearch = default,\n            SearchKnowledgeRetrieval? knowledgeRetrieval = default,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections = default,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources = default,\n            ETag? eTag = default, SearchServiceUpgradeAvailable? isUpgradeAvailable = default,\n            DateTimeOffset? serviceUpgradedOn = default, SearchServiceSkuName? searchSkuName = default,\n            ManagedServiceIdentity identity = default)\n        {\n            return new SearchServiceData(\n                id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location,\n                replicaCount is null && partitionCount is null && endpoint is null && hostingMode is null &&\n                computeType is null && publicInternetAccess is null && status is null && statusDetails is null &&\n                provisioningState is null && networkRuleSet is null && dataExfiltrationProtections is null &&\n                encryptionWithCmk is null && isLocalAuthDisabled is null && authOptions is null &&\n                semanticSearch is null && knowledgeRetrieval is null && privateEndpointConnections is null &&\n                sharedPrivateLinkResources is null && eTag is null && isUpgradeAvailable is null &&\n                serviceUpgradedOn is null ? default : new SearchServiceProperties(\n                    replicaCount, partitionCount, endpoint, hostingMode, computeType, publicInternetAccess, status,\n                    statusDetails, provisioningState, networkRuleSet,\n                    (dataExfiltrationProtections ?? new ChangeTrackingList<SearchDataExfiltrationProtection>()).ToList(),\n                    encryptionWithCmk, isLocalAuthDisabled, authOptions, semanticSearch, knowledgeRetrieval,\n                    (privateEndpointConnections ?? new ChangeTrackingList<SearchPrivateEndpointConnectionData>()).ToList(),\n                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SharedSearchServicePrivateLinkResourceData>()).ToList(),\n                    eTag, isUpgradeAvailable, serviceUpgradedOn, default),\n                searchSkuName is null ? default : new SearchSku(searchSkuName, default), identity, default);\n        }\n\n        /// <summary> Creates a search service patch for mocking, including extensible service statuses. </summary>\n        public static SearchServicePatch SearchServicePatch(\n            ResourceIdentifier id = default, string name = default, ResourceType resourceType = default,\n            SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default,\n            int? replicaCount = default, int? partitionCount = default, Uri endpoint = default,\n            SearchServiceHostingMode? hostingMode = default, SearchServiceComputeType? computeType = default,\n            SearchServicePublicInternetAccess? publicInternetAccess = default, SearchServiceState? status = default,\n            string statusDetails = default, SearchServiceProvisioningState? provisioningState = default,\n            SearchServiceNetworkRuleSet networkRuleSet = default,\n            IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections = default,\n            SearchEncryptionWithCmk encryptionWithCmk = default, bool? isLocalAuthDisabled = default,\n            SearchAadAuthDataPlaneAuthOptions authOptions = default, SearchSemanticSearch? semanticSearch = default,\n            SearchKnowledgeRetrieval? knowledgeRetrieval = default,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections = default,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources = default,\n            ETag? eTag = default, SearchServiceUpgradeAvailable? isUpgradeAvailable = default,\n            DateTimeOffset? serviceUpgradedOn = default, SearchServiceSkuName? searchSkuName = default,\n            ManagedServiceIdentity identity = default)\n        {\n            return new SearchServicePatch(\n                id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location,\n                replicaCount is null && partitionCount is null && endpoint is null && hostingMode is null &&\n                computeType is null && publicInternetAccess is null && status is null && statusDetails is null &&\n                provisioningState is null && networkRuleSet is null && dataExfiltrationProtections is null &&\n                encryptionWithCmk is null && isLocalAuthDisabled is null && authOptions is null &&\n                semanticSearch is null && knowledgeRetrieval is null && privateEndpointConnections is null &&\n                sharedPrivateLinkResources is null && eTag is null && isUpgradeAvailable is null &&\n                serviceUpgradedOn is null ? default : new SearchServiceProperties(\n                    replicaCount, partitionCount, endpoint, hostingMode, computeType, publicInternetAccess, status,\n                    statusDetails, provisioningState, networkRuleSet,\n                    (dataExfiltrationProtections ?? new ChangeTrackingList<SearchDataExfiltrationProtection>()).ToList(),\n                    encryptionWithCmk, isLocalAuthDisabled, authOptions, semanticSearch, knowledgeRetrieval,\n                    (privateEndpointConnections ?? new ChangeTrackingList<SearchPrivateEndpointConnectionData>()).ToList(),\n                    (sharedPrivateLinkResources ?? new ChangeTrackingList<SharedSearchServicePrivateLinkResourceData>()).ToList(),\n                    eTag, isUpgradeAvailable, serviceUpgradedOn, default),\n                searchSkuName is null ? default : new SearchSku(searchSkuName, default), identity, default);\n        }\n\n        /// <summary> Creates search service data using the legacy model factory signature. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServiceData SearchServiceData(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchSkuName? skuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, Uri endpoint,\n            SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType,\n            SearchServicePublicNetworkAccess? publicNetworkAccess, SearchServiceStatus? status,\n            string statusDetails, SearchServiceProvisioningState? provisioningState,\n            IEnumerable<SearchServiceIPRule> ipRules, IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections,\n            SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions,\n            SearchSemanticSearch? semanticSearch, IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources,\n            bool? upgradeAvailable, DateTimeOffset? serviceUpgradeOn)\n        {\n            return SearchServiceData(\n                id: id, name: name, resourceType: resourceType, systemData: systemData, tags: tags, location: location,\n                replicaCount: replicaCount, partitionCount: partitionCount, endpoint: endpoint, hostingMode: hostingMode,\n                computeType: computeType,\n                publicInternetAccess: publicNetworkAccess.HasValue ? new SearchServicePublicInternetAccess(publicNetworkAccess.Value.ToSerialString()) : (SearchServicePublicInternetAccess?)null,\n                status: (SearchServiceState?)status, statusDetails: statusDetails,\n                provisioningState: provisioningState, networkRuleSet: CreateNetworkRuleSet(ipRules),\n                dataExfiltrationProtections: dataExfiltrationProtections, encryptionWithCmk: encryptionWithCmk,\n                isLocalAuthDisabled: isLocalAuthDisabled, authOptions: authOptions, semanticSearch: semanticSearch,\n                privateEndpointConnections: privateEndpointConnections, sharedPrivateLinkResources: sharedPrivateLinkResources,\n                isUpgradeAvailable: upgradeAvailable.HasValue ? (upgradeAvailable.Value ? SearchServiceUpgradeAvailable.Available : SearchServiceUpgradeAvailable.NotAvailable) : (SearchServiceUpgradeAvailable?)null,\n                serviceUpgradedOn: serviceUpgradeOn,\n                searchSkuName: skuName.HasValue ? new SearchServiceSkuName(skuName.Value.ToSerialString()) : (SearchServiceSkuName?)null, identity: identity);\n        }\n\n        /// <summary> Creates search service data using the legacy model factory signature. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServiceData SearchServiceData(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchSkuName? skuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, SearchServiceHostingMode? hostingMode,\n            SearchServicePublicNetworkAccess? publicNetworkAccess, SearchServiceStatus? status, string statusDetails,\n            SearchServiceProvisioningState? provisioningState, IEnumerable<SearchServiceIPRule> ipRules,\n            SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections, SearchSemanticSearch? semanticSearch,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources)\n        {\n            return SearchServiceData(\n                id, name, resourceType, systemData, tags, location, skuName, identity, replicaCount, partitionCount,\n                null, hostingMode, null, publicNetworkAccess, status, statusDetails, provisioningState, ipRules, null,\n                encryptionWithCmk, isLocalAuthDisabled, authOptions, semanticSearch, privateEndpointConnections,\n                sharedPrivateLinkResources, null, null);\n        }\n\n        /// <summary> Creates a search service patch using the legacy model factory signature. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServicePatch SearchServicePatch(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchSkuName? skuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, Uri endpoint,\n            SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType,\n            SearchServicePublicNetworkAccess? publicNetworkAccess, SearchServiceStatus? status,\n            string statusDetails, SearchServiceProvisioningState? provisioningState,\n            IEnumerable<SearchServiceIPRule> ipRules, IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections,\n            SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions,\n            SearchSemanticSearch? semanticSearch, IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources,\n            bool? upgradeAvailable, DateTimeOffset? serviceUpgradeOn)\n        {\n            return SearchServicePatch(\n                id: id, name: name, resourceType: resourceType, systemData: systemData, tags: tags, location: location,\n                replicaCount: replicaCount, partitionCount: partitionCount, endpoint: endpoint, hostingMode: hostingMode,\n                computeType: computeType,\n                publicInternetAccess: publicNetworkAccess.HasValue ? new SearchServicePublicInternetAccess(publicNetworkAccess.Value.ToSerialString()) : (SearchServicePublicInternetAccess?)null,\n                status: (SearchServiceState?)status, statusDetails: statusDetails,\n                provisioningState: provisioningState, networkRuleSet: CreateNetworkRuleSet(ipRules),\n                dataExfiltrationProtections: dataExfiltrationProtections, encryptionWithCmk: encryptionWithCmk,\n                isLocalAuthDisabled: isLocalAuthDisabled, authOptions: authOptions, semanticSearch: semanticSearch,\n                privateEndpointConnections: privateEndpointConnections, sharedPrivateLinkResources: sharedPrivateLinkResources,\n                isUpgradeAvailable: upgradeAvailable.HasValue ? (upgradeAvailable.Value ? SearchServiceUpgradeAvailable.Available : SearchServiceUpgradeAvailable.NotAvailable) : (SearchServiceUpgradeAvailable?)null,\n                serviceUpgradedOn: serviceUpgradeOn,\n                searchSkuName: skuName.HasValue ? new SearchServiceSkuName(skuName.Value.ToSerialString()) : (SearchServiceSkuName?)null, identity: identity);\n        }\n\n        /// <summary> Creates a search service patch using the legacy model factory signature. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServicePatch SearchServicePatch(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchSkuName? skuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, SearchServiceHostingMode? hostingMode,\n            SearchServicePublicNetworkAccess? publicNetworkAccess, SearchServiceStatus? status, string statusDetails,\n            SearchServiceProvisioningState? provisioningState, IEnumerable<SearchServiceIPRule> ipRules,\n            SearchEncryptionWithCmk encryptionWithCmk, bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections, SearchSemanticSearch? semanticSearch,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources)\n        {\n            return SearchServicePatch(\n                id, name, resourceType, systemData, tags, location, skuName, identity, replicaCount, partitionCount,\n                null, hostingMode, null, publicNetworkAccess, status, statusDetails, provisioningState, ipRules, null,\n                encryptionWithCmk, isLocalAuthDisabled, authOptions, semanticSearch, privateEndpointConnections,\n                sharedPrivateLinkResources, null, null);\n        }\n\n        /// <summary> Creates search service data using the legacy status enum. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServiceData SearchServiceData(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchServiceSkuName? searchSkuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, Uri endpoint,\n            SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType,\n            SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceStatus? status,\n            string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet,\n            IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk,\n            bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources,\n            ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn)\n        {\n            return SearchServiceData(\n                id: id, name: name, resourceType: resourceType, systemData: systemData, tags: tags, location: location,\n                replicaCount: replicaCount, partitionCount: partitionCount, endpoint: endpoint, hostingMode: hostingMode,\n                computeType: computeType, publicInternetAccess: publicInternetAccess,\n                status: (SearchServiceState?)status, statusDetails: statusDetails,\n                provisioningState: provisioningState, networkRuleSet: networkRuleSet,\n                dataExfiltrationProtections: dataExfiltrationProtections, encryptionWithCmk: encryptionWithCmk,\n                isLocalAuthDisabled: isLocalAuthDisabled, authOptions: authOptions, semanticSearch: semanticSearch,\n                privateEndpointConnections: privateEndpointConnections, sharedPrivateLinkResources: sharedPrivateLinkResources,\n                eTag: eTag, isUpgradeAvailable: isUpgradeAvailable, serviceUpgradedOn: serviceUpgradedOn,\n                searchSkuName: searchSkuName, identity: identity);\n        }\n\n        /// <summary> Creates a search service patch using the legacy status enum. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SearchServicePatch SearchServicePatch(\n            ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData,\n            IDictionary<string, string> tags, AzureLocation location, SearchServiceSkuName? searchSkuName,\n            ManagedServiceIdentity identity, int? replicaCount, int? partitionCount, Uri endpoint,\n            SearchServiceHostingMode? hostingMode, SearchServiceComputeType? computeType,\n            SearchServicePublicInternetAccess? publicInternetAccess, SearchServiceStatus? status,\n            string statusDetails, SearchServiceProvisioningState? provisioningState, SearchServiceNetworkRuleSet networkRuleSet,\n            IEnumerable<SearchDataExfiltrationProtection> dataExfiltrationProtections, SearchEncryptionWithCmk encryptionWithCmk,\n            bool? isLocalAuthDisabled, SearchAadAuthDataPlaneAuthOptions authOptions, SearchSemanticSearch? semanticSearch,\n            IEnumerable<SearchPrivateEndpointConnectionData> privateEndpointConnections,\n            IEnumerable<SharedSearchServicePrivateLinkResourceData> sharedPrivateLinkResources,\n            ETag? eTag, SearchServiceUpgradeAvailable? isUpgradeAvailable, DateTimeOffset? serviceUpgradedOn)\n        {\n            return SearchServicePatch(\n                id: id, name: name, resourceType: resourceType, systemData: systemData, tags: tags, location: location,\n                replicaCount: replicaCount, partitionCount: partitionCount, endpoint: endpoint, hostingMode: hostingMode,\n                computeType: computeType, publicInternetAccess: publicInternetAccess,\n                status: (SearchServiceState?)status, statusDetails: statusDetails,\n                provisioningState: provisioningState, networkRuleSet: networkRuleSet,\n                dataExfiltrationProtections: dataExfiltrationProtections, encryptionWithCmk: encryptionWithCmk,\n                isLocalAuthDisabled: isLocalAuthDisabled, authOptions: authOptions, semanticSearch: semanticSearch,\n                privateEndpointConnections: privateEndpointConnections, sharedPrivateLinkResources: sharedPrivateLinkResources,\n                eTag: eTag, isUpgradeAvailable: isUpgradeAvailable, serviceUpgradedOn: serviceUpgradedOn,\n                searchSkuName: searchSkuName, identity: identity);\n        }\n\n        private static SearchServiceNetworkRuleSet CreateNetworkRuleSet(IEnumerable<SearchServiceIPRule> ipRules)\n        {\n            if (ipRules is null)\n            {\n                return null;\n            }\n\n            var networkRuleSet = new SearchServiceNetworkRuleSet();\n            foreach (SearchServiceIPRule ipRule in ipRules)\n            {\n                networkRuleSet.IPRules.Add(ipRule);\n            }\n\n            return networkRuleSet;\n        }\n    }\n}\n",
+      "contentHash": "4f2fcdf03095204a2d58d9e8195df8d79feb0cf2f2b08b6ae045625125ec6ce2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/ArmSearchModelFactory.cs",
+      "startLine": 1,
+      "endLine": 275,
+      "kind": "handwritten-marker",
+      "id": "6f1e031b7f9ed5462aa3b08bffb8143a7dda7765c24cbeaf44ae25b99d824a01"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceNameAvailabilityContent.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> Input of check name availability API. </summary>\n    public partial class SearchServiceNameAvailabilityContent\n    {\n        internal SearchServiceNameAvailabilityContent(string name, SearchServiceResourceType resourceType)\n            : this(name, resourceType.ToString(), additionalBinaryDataProperties: null)\n        {\n            ResourceType = resourceType;\n        }\n\n        /// <summary> The type of the resource whose name is to be validated. This value must always be 'searchServices'. </summary>\n        [WirePath(\"type\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public SearchServiceResourceType ResourceType { get; } = SearchServiceResourceType.SearchServices;\n    }\n}\n",
+      "contentHash": "b8b737f05c59e898121637f4ecfeefd899110e73d9d7b9c204c8c0de5e00b54f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceNameAvailabilityContent.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "kind": "handwritten-marker",
+      "id": "d33020fb054169fbbbecfc171524e33e1ef15f3db43c215f2b31e3ebacee8b9c"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePatch.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> The parameters used to update a search service. </summary>\n    public partial class SearchServicePatch\n    {\n        /// <summary> A list of IP restriction rules used for an IP firewall. Any IPs that do not match the rules are blocked by the firewall. These rules are only applied when the 'publicNetworkAccess' of the search service is 'enabled'. </summary>\n        [WirePath(\"properties.networkRuleSet.ipRules\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public IList<SearchServiceIPRule> IPRules\n        {\n            get\n            {\n                if (NetworkRuleSet is null)\n                    NetworkRuleSet = new SearchServiceNetworkRuleSet();\n                return NetworkRuleSet.IPRules;\n            }\n        }\n\n        /// <summary> This value can be set to 'enabled' to avoid breaking changes on existing customer resources and templates. If set to 'disabled', traffic over public interface is not allowed, and private endpoint connections would be the exclusive access method. </summary>\n        /// <remarks> Returns null for values the legacy enum cannot represent. Use <see cref=\"PublicInternetAccess\"/> to read all public network access values. </remarks>\n        [WirePath(\"properties.publicNetworkAccess\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public SearchServicePublicNetworkAccess? PublicNetworkAccess\n        {\n            get => PublicInternetAccess?.ToString().ToSearchServicePublicNetworkAccess();\n            set => PublicInternetAccess = value.HasValue ? new SearchServicePublicInternetAccess(value.Value.ToSerialString()) : (SearchServicePublicInternetAccess?)null;\n        }\n\n        /// <summary> The SKU of the search service. Valid values include: 'free': Shared service. 'basic': Dedicated service with up to 3 replicas. 'standard': Dedicated service with up to 12 partitions and 12 replicas. 'standard2': Similar to standard, but with more capacity per search unit. 'standard3': The largest Standard offering with up to 12 partitions and 12 replicas (or up to 3 partitions with more indexes if you also set the hostingMode property to 'highDensity'). 'storage_optimized_l1': Supports 1TB per partition, up to 12 partitions. 'storage_optimized_l2': Supports 2TB per partition, up to 12 partitions.'. </summary>\n        /// <remarks> Returns null for SKUs the legacy enum cannot represent. Use <see cref=\"SearchSkuName\"/> to read all SKU values. </remarks>\n        [WirePath(\"sku.name\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public SearchSkuName? SkuName\n        {\n            get => SearchSkuName?.ToString().ToSearchSkuName();\n            set => SearchSkuName = value.HasValue ? new SearchServiceSkuName(value.Value.ToSerialString()) : (SearchServiceSkuName?)null;\n        }\n\n        /// <summary> Gets the legacy status of the search service. Returns null when the status cannot be represented by <see cref=\"SearchServiceStatus\"/>. Use <see cref=\"ServiceStatus\"/> to read all service statuses. </summary>\n        [WirePath(\"properties.status\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"Use ServiceStatus instead. Status returns null for stopped services and other statuses that SearchServiceStatus cannot represent.\")]\n        public SearchServiceStatus? Status => ServiceStatus?.ToString().ToSearchServiceStatus();\n\n        /// <summary> Gets the status of the search service, including stopped services and statuses added by the service in the future. </summary>\n        [WirePath(\"properties.status\")]\n        public SearchServiceState? ServiceStatus => Properties?.Status;\n    }\n}\n",
+      "contentHash": "598be6bcf04424545bd377c4b635d29280c612abdcbac14bbb33541ba41aaa01",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePatch.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "kind": "handwritten-marker",
+      "id": "28639bdb345c4400868ff11f0e1ed2024fc001c541b8191498db5d1e215dddbf"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> This value can be set to 'enabled' to avoid breaking changes on existing customer resources and templates. If set to 'disabled', traffic over public interface is not allowed, and private endpoint connections would be the exclusive access method. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public enum SearchServicePublicNetworkAccess\n    {\n        /// <summary> enabled. </summary>\n        Enabled,\n        /// <summary> disabled. </summary>\n        Disabled\n    }\n}\n",
+      "contentHash": "5d47520b480b92a45f11d196ad26c45ac3d176d484deabd4e53113dcea655d3e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "kind": "handwritten-marker",
+      "id": "2331e73024c41c2d93e4a7d46b826f8dc04f42bf67c0632a4e23b6777d576d48"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    internal static partial class SearchServicePublicNetworkAccessExtensions\n    {\n        public static string ToSerialString(this SearchServicePublicNetworkAccess value) => value switch\n        {\n            SearchServicePublicNetworkAccess.Enabled => \"enabled\",\n            SearchServicePublicNetworkAccess.Disabled => \"disabled\",\n            _ => throw new ArgumentOutOfRangeException(nameof(value), value, \"Unknown SearchServicePublicNetworkAccess value.\")\n        };\n\n        public static SearchServicePublicNetworkAccess? ToSearchServicePublicNetworkAccess(this string value)\n        {\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"enabled\"))\n                return SearchServicePublicNetworkAccess.Enabled;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"disabled\"))\n                return SearchServicePublicNetworkAccess.Disabled;\n            return null;\n        }\n    }\n}\n",
+      "contentHash": "49f6fec03ae8022c5308099f15a97d1020622199e75d2c0fab8aedef011912a0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.Serialization.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "kind": "handwritten-marker",
+      "id": "89e172e535f3c2ef75c3a494d2c1ce8432d76fd5a7fcc8cfc6c20dc84cd1f835"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceResourceType.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> The type of the resource whose name is to be validated. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public readonly partial struct SearchServiceResourceType : IEquatable<SearchServiceResourceType>\n    {\n        private readonly string _value;\n        /// <summary> searchServices. </summary>\n        private const string SearchServicesValue = \"searchServices\";\n\n        /// <summary> Initializes a new instance of <see cref=\"SearchServiceResourceType\"/>. </summary>\n        /// <param name=\"value\"> The value. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"value\"/> is null. </exception>\n        public SearchServiceResourceType(string value)\n        {\n            Argument.AssertNotNull(value, nameof(value));\n\n            _value = value;\n        }\n\n        /// <summary> searchServices. </summary>\n        public static SearchServiceResourceType SearchServices { get; } = new SearchServiceResourceType(SearchServicesValue);\n\n        /// <summary> Determines if two <see cref=\"SearchServiceResourceType\"/> values are the same. </summary>\n        /// <param name=\"left\"> The left value to compare. </param>\n        /// <param name=\"right\"> The right value to compare. </param>\n        public static bool operator ==(SearchServiceResourceType left, SearchServiceResourceType right) => left.Equals(right);\n\n        /// <summary> Determines if two <see cref=\"SearchServiceResourceType\"/> values are not the same. </summary>\n        /// <param name=\"left\"> The left value to compare. </param>\n        /// <param name=\"right\"> The right value to compare. </param>\n        public static bool operator !=(SearchServiceResourceType left, SearchServiceResourceType right) => !left.Equals(right);\n\n        /// <summary> Converts a string to a <see cref=\"SearchServiceResourceType\"/>. </summary>\n        /// <param name=\"value\"> The value. </param>\n        public static implicit operator SearchServiceResourceType(string value) => new SearchServiceResourceType(value);\n\n        /// <summary> Converts a string to a <see cref=\"SearchServiceResourceType\"/>. </summary>\n        /// <param name=\"value\"> The value. </param>\n        public static implicit operator SearchServiceResourceType?(string value) => value == null ? null : new SearchServiceResourceType(value);\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override bool Equals(object obj) => obj is SearchServiceResourceType other && Equals(other);\n\n        /// <inheritdoc/>\n        public bool Equals(SearchServiceResourceType other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override int GetHashCode() => _value != null ? StringComparer.InvariantCultureIgnoreCase.GetHashCode(_value) : 0;\n\n        /// <inheritdoc/>\n        public override string ToString() => _value;\n    }\n}\n",
+      "contentHash": "009a498ca2a556fbbdcd3d56a13576c12048e1b1a6396dad11d47e4bf0493a7f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceResourceType.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "kind": "handwritten-marker",
+      "id": "d8d7c0af493ba70d8802023a3e0fa9ba0ee98eb0235ae4e182c0383a43b2b042"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceState.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Search.Models\n{\n    [CodeGenType(\"SearchServiceStatus\")]\n    public readonly partial struct SearchServiceState\n    {\n        /// <summary> Converts a legacy status to an extensible service status. </summary>\n        /// <param name=\"value\"> The legacy status. </param>\n        public static implicit operator SearchServiceState(SearchServiceStatus value) => value switch\n        {\n            SearchServiceStatus.Running => Running,\n            SearchServiceStatus.Provisioning => Provisioning,\n            SearchServiceStatus.Deleting => Deleting,\n            SearchServiceStatus.Degraded => Degraded,\n            SearchServiceStatus.Disabled => Disabled,\n            SearchServiceStatus.Error => Error,\n            _ => new SearchServiceState(value.ToString())\n        };\n\n        /// <summary> Converts a string to a nullable service status, preserving null. </summary>\n        /// <param name=\"value\"> The status value. </param>\n        // Keep the null branch explicitly nullable to avoid invoking the non-nullable string conversion.\n        public static implicit operator SearchServiceState?(string value) => value is null ? (SearchServiceState?)null : new SearchServiceState(value);\n    }\n}\n",
+      "contentHash": "8b52fc47524b7b798d2e31bf19b029db5977ac21ebe8ec9878199b12827d9edb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceState.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "kind": "handwritten-marker",
+      "id": "bc007ba7b3c38525c1ba82498bb069147f016bfb49eca1c06a8de38909fc20cf"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> The legacy status of a search service. Use <see cref=\"SearchServiceState\"/> to represent all service statuses. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public enum SearchServiceStatus\n    {\n        /// <summary> The search service is running and no provisioning operations are underway. </summary>\n        Running,\n        /// <summary> The search service is being provisioned or scaled up or down. </summary>\n        Provisioning,\n        /// <summary> The search service is being deleted. </summary>\n        Deleting,\n        /// <summary> The search service is degraded because underlying search units are not healthy. </summary>\n        Degraded,\n        /// <summary> The search service is disabled and all API requests will be rejected. </summary>\n        Disabled,\n        /// <summary> The search service is in error state, indicating either a failure to provision or to be deleted. </summary>\n        Error\n    }\n}\n",
+      "contentHash": "d2400eb84d1adf759b62b1ff01f11aa4117ea916c31b5b0a311c18685f6f70e0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "kind": "handwritten-marker",
+      "id": "4e264d44b356d3fc52c573c907635a76fd69cc685bb271b53238ba452100b0e2"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.Serialization.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\n\nnamespace Azure.ResourceManager.Search.Models\n{\n    internal static partial class SearchServiceStatusExtensions\n    {\n        public static string ToSerialString(this SearchServiceStatus value) => value switch\n        {\n            SearchServiceStatus.Running => \"running\",\n            SearchServiceStatus.Provisioning => \"provisioning\",\n            SearchServiceStatus.Deleting => \"deleting\",\n            SearchServiceStatus.Degraded => \"degraded\",\n            SearchServiceStatus.Disabled => \"disabled\",\n            SearchServiceStatus.Error => \"error\",\n            _ => throw new ArgumentOutOfRangeException(nameof(value), value, \"Unknown SearchServiceStatus value.\")\n        };\n\n        public static SearchServiceStatus? ToSearchServiceStatus(this string value)\n        {\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"running\"))\n            {\n                return SearchServiceStatus.Running;\n            }\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"provisioning\"))\n            {\n                return SearchServiceStatus.Provisioning;\n            }\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"deleting\"))\n            {\n                return SearchServiceStatus.Deleting;\n            }\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"degraded\"))\n            {\n                return SearchServiceStatus.Degraded;\n            }\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"disabled\"))\n            {\n                return SearchServiceStatus.Disabled;\n            }\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"error\"))\n            {\n                return SearchServiceStatus.Error;\n            }\n\n            return null;\n        }\n    }\n}\n",
+      "contentHash": "9ff52a66606dae2fac43484fb156654a95f2e3c62eee8d06b0b62af3158a334e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.Serialization.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "kind": "handwritten-marker",
+      "id": "9d2a616af0b669837e08855888db584b49e668d119c03f3a7c4b8e912f0bac08"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    /// <summary> The SKU of the search service. Valid values include: 'free': Shared service. 'basic': Dedicated service with up to 3 replicas. 'standard': Dedicated service with up to 12 partitions and 12 replicas. 'standard2': Similar to standard, but with more capacity per search unit. 'standard3': The largest Standard offering with up to 12 partitions and 12 replicas (or up to 3 partitions with more indexes if you also set the hostingMode property to 'highDensity'). 'storage_optimized_l1': Supports 1TB per partition, up to 12 partitions. 'storage_optimized_l2': Supports 2TB per partition, up to 12 partitions.'. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public enum SearchSkuName\n    {\n        /// <summary> Free tier, with no SLA guarantees and a subset of the features offered on billable tiers. </summary>\n        Free,\n        /// <summary> Billable tier for a dedicated service having up to 3 replicas. </summary>\n        Basic,\n        /// <summary> Billable tier for a dedicated service having up to 12 partitions and 12 replicas. </summary>\n        Standard,\n        /// <summary> Similar to 'standard', but with more capacity per search unit. </summary>\n        Standard2,\n        /// <summary> The largest Standard offering with up to 12 partitions and 12 replicas (or up to 3 partitions with more indexes if you also set the hostingMode property to 'highDensity'). </summary>\n        Standard3,\n        /// <summary> Billable tier for a dedicated service that supports 1TB per partition, up to 12 partitions. </summary>\n        StorageOptimizedL1,\n        /// <summary> Billable tier for a dedicated service that supports 2TB per partition, up to 12 partitions. </summary>\n        StorageOptimizedL2\n    }\n}\n",
+      "contentHash": "c9448071dd8f3c63e9ee00655db575d3377643e12404db4c7778bc027db5fac1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "kind": "handwritten-marker",
+      "id": "60c84b7af35ffebf2e5db2593d90c072ac4fd9398f2ebb737fd2a4f9bd9e24b7"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.Serialization.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\n\n// NOTE: The following customization is intentionally retained for backward compatibility.\nnamespace Azure.ResourceManager.Search.Models\n{\n    internal static partial class SearchSkuNameExtensions\n    {\n        public static string ToSerialString(this SearchSkuName value) => value switch\n        {\n            SearchSkuName.Free => \"free\",\n            SearchSkuName.Basic => \"basic\",\n            SearchSkuName.Standard => \"standard\",\n            SearchSkuName.Standard2 => \"standard2\",\n            SearchSkuName.Standard3 => \"standard3\",\n            SearchSkuName.StorageOptimizedL1 => \"storage_optimized_l1\",\n            SearchSkuName.StorageOptimizedL2 => \"storage_optimized_l2\",\n            _ => throw new ArgumentOutOfRangeException(nameof(value), value, \"Unknown SearchSkuName value.\")\n        };\n\n        public static SearchSkuName? ToSearchSkuName(this string value)\n        {\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"free\"))\n                return SearchSkuName.Free;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"basic\"))\n                return SearchSkuName.Basic;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"standard\"))\n                return SearchSkuName.Standard;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"standard2\"))\n                return SearchSkuName.Standard2;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"standard3\"))\n                return SearchSkuName.Standard3;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"storage_optimized_l1\"))\n                return SearchSkuName.StorageOptimizedL1;\n            if (StringComparer.OrdinalIgnoreCase.Equals(value, \"storage_optimized_l2\"))\n                return SearchSkuName.StorageOptimizedL2;\n            return null;\n        }\n    }\n}\n",
+      "contentHash": "4963372c8fac2f20e3a868e2d135e12aad38846cb796240b2cb4cd777b4813c9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.Serialization.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "kind": "handwritten-marker",
+      "id": "88240baa3bd571f04aa15115e1e79250b1d60334ebeca10bc23d896a111f3275"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/README.md",
+      "text": "# Microsoft Azure AI Search management client library for .NET\n\nAzure AI Search (formerly known as \"Azure Cognitive Search\") is an AI-powered information retrieval platform that helps developers build rich search experiences and generative AI apps that combine large language models with enterprise data.\n\nThis library supports managing Microsoft Azure AI Search resources. Use this library to create, configure, and manage your search resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure AI Search management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Search\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n- [Serverless samples](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.ResourceManager.Search/tests/Samples/Sample_Serverless.cs): authenticate, create/read/delete a serverless service, and inspect subscription/region quota usage.\n- [Knowledge-retrieval billing samples](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/search/Azure.ResourceManager.Search/tests/Samples/Sample_KnowledgeRetrievalBilling.cs): select a billing plan at creation, switch an existing service to Standard or Free billing, and read back the configuration.\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "af3af50b775cdd2a4c1110a67303b12f269b73c8d8bbb91bb2102d48350db5cc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/README.md"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Azure.ResourceManager.Search.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.5.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.4.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Search</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Search.</Description>\n    <PackageTags>azure;management;arm;resource manager;search</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "e43001b5b705bda47a30c48b55e9630538872926df7213892717c067dcca2fa2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/src/Azure.ResourceManager.Search.csproj"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/tsp-location.yaml",
+      "text": "directory: specification/search/resource-manager/Microsoft.Search/Search\ncommit: b339d04156b39ad2275e44d78ce2b035acd8a19d\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "0b55422642cd8d856354faeccf50acfa520ec1af5575b9c2f3a13117e04c0ed2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/search/Azure.ResourceManager.Search/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/ArmSearchModelFactory.cs",
+      "startLine": 1,
+      "endLine": 275,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4f2fcdf03095204a2d58d9e8195df8d79feb0cf2f2b08b6ae045625125ec6ce2"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceNameAvailabilityContent.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8b737f05c59e898121637f4ecfeefd899110e73d9d7b9c204c8c0de5e00b54f"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePatch.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "598be6bcf04424545bd377c4b635d29280c612abdcbac14bbb33541ba41aaa01"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.Serialization.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "49f6fec03ae8022c5308099f15a97d1020622199e75d2c0fab8aedef011912a0"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServicePublicNetworkAccess.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5d47520b480b92a45f11d196ad26c45ac3d176d484deabd4e53113dcea655d3e"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceResourceType.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "009a498ca2a556fbbdcd3d56a13576c12048e1b1a6396dad11d47e4bf0493a7f"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceState.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8b52fc47524b7b798d2e31bf19b029db5977ac21ebe8ec9878199b12827d9edb"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.Serialization.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9ff52a66606dae2fac43484fb156654a95f2e3c62eee8d06b0b62af3158a334e"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchServiceStatus.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d2400eb84d1adf759b62b1ff01f11aa4117ea916c31b5b0a311c18685f6f70e0"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.Serialization.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4963372c8fac2f20e3a868e2d135e12aad38846cb796240b2cb4cd777b4813c9"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SearchSkuName.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c9448071dd8f3c63e9ee00655db575d3377643e12404db4c7778bc027db5fac1"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProperties.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "773a86c60d5bfb0d6137d21b614a8952ae1d90124ec71b9e694fcf8476fe5081"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProvisioningState.Serialization.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fd4749c83dbde864252992655c1849fa1785aff7139d2456e0012bf802f24bf2"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceProvisioningState.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4acfb008d2fe0ca35654510530e7b8dcb7cc3c20ddaa98c97e2b08a396fa7cb0"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceStatus.Serialization.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3422c7d0f2cbfd6afcef49b237d549eb0135a207cd7bf0564c8a76262c34d784"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/Models/SharedSearchServicePrivateLinkResourceStatus.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a15c76593114dcb2e573eb6ece5a9891a95a1b0b8bec331b78e8616e75e002b2"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/SearchPrivateEndpointConnectionResource.cs",
+      "startLine": 1,
+      "endLine": 134,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a9508bfb9b820a7f58987b6f5a2a6167223eb50cde70d7726ac66738a34f0b0e"
+    },
+    {
+      "path": "sdk/search/Azure.ResourceManager.Search/src/Customization/SearchServiceData.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8d602f01d26c5d3068eb9d1f804430ac5cba1e85b079b4ca889290ef0d3c266d"
+    }
+  ]
+}

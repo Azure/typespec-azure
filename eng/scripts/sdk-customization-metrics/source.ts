@@ -73,6 +73,7 @@ export function newScan(
     provenance: {
       origin,
       collectorVersion: COLLECTOR_VERSION,
+      headerRule: "leading" as const,
       ...(target.language === "dotnet" ? { dotnetGeneratedRule: "folder" as const } : {}),
       ...(target.language === "javascript" ? { jsGeneratedRule: "layout" as const } : {}),
     },
@@ -106,16 +107,24 @@ export function sourceUrl(
 // (provenance.dotnetGeneratedRule), so a copied generated header outside it doesn't count.
 // `jsLayout`: the same for JavaScript scans that follow the layout rule
 // (provenance.jsGeneratedRule): only generated/ and src/generated/ hold generated code.
+// `leadingHeaderOnly`: match generated headers only in leading comments so header strings
+// inside Java customization scripts do not cause false matches; false replays legacy scans.
 export function classify(
   path: string,
   text: string,
-  { dotnetFolder = false, jsLayout = false }: { dotnetFolder?: boolean; jsLayout?: boolean } = {},
+  {
+    dotnetFolder = false,
+    jsLayout = false,
+    leadingHeaderOnly = true,
+  }: { dotnetFolder?: boolean; jsLayout?: boolean; leadingHeaderOnly?: boolean } = {},
 ): Evidence["kind"] {
   const headerApplies = !(dotnetFolder || jsLayout) || /(?:^|\/)generated(?:\/|$)/i.test(path);
-  if (
-    headerApplies &&
-    (GENERATED_HEADER.test(leadingHeader(text)) || /^\s*@Generated\b/m.test(text.slice(0, 6000)))
-  ) {
+  const generated = leadingHeaderOnly
+    ? GENERATED_HEADER.test(leadingHeader(text)) || /^\s*@Generated\b/m.test(text.slice(0, 6000))
+    : /auto[- ]generated|automatically generated|code generated|@Generated\b/i.test(
+        text.slice(0, 6000),
+      );
+  if (headerApplies && generated) {
     return "generated";
   }
   if (/(?:^|\/)(?:custom|customization|customizations)(?:\/|$)|(?:^|\/)_patch\.py$/i.test(path)) {
@@ -207,6 +216,7 @@ export function capture(
         kind: classify(file.path, file.text, {
           dotnetFolder: scan.provenance.dotnetGeneratedRule === "folder",
           jsLayout: scan.provenance.jsGeneratedRule === "layout",
+          leadingHeaderOnly: scan.provenance.headerRule === "leading",
         }),
       });
     } else {
@@ -292,6 +302,7 @@ export function reviewEvidence(
       kind: classify(path, lineText, {
         dotnetFolder: scan.provenance.dotnetGeneratedRule === "folder",
         jsLayout: scan.provenance.jsGeneratedRule === "layout",
+        leadingHeaderOnly: scan.provenance.headerRule === "leading",
       }),
       ...(excerpt ? { excerpt: true } : {}),
     };

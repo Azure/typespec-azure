@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -361,7 +362,12 @@ test("history exposes coverage expansion, fixed cohorts, unknown assessments and
   other.analysis.decisions = [
     { key: other.analysis.proposals[0].key, status: "accepted", reason: "Synthetic" },
   ];
-  const missing = fixture({ origin: "public-github", date: "2026-10-04T00:00:00.000Z" });
+  // Edited code, so the earlier review doesn't carry over and the assessment is unknown.
+  const missing = fixture({
+    origin: "public-github",
+    date: "2026-10-04T00:00:00.000Z",
+    text: sourceText.replace("waitForFixture()", "waitForFixture(); retry()"),
+  });
   const observations = effectiveObservations([first, other, second, missing], []);
   const fixed = historyRows(observations, {}, true);
   assert.deepEqual(
@@ -2372,6 +2378,53 @@ test("review server trusts sign-in headers only when told to, and serves only th
   assert.equal((await fetch(`${trusted}/.auth/login/aad`)).status, 404, "no fake sign-in in Azure");
 });
 
+test("review server can serve the site from an upstream copy, with its own config", async (t) => {
+  const hits: string[] = [];
+  const pages = createServer((request, response) => {
+    hits.push(request.url ?? "");
+    const files: Record<string, string> = {
+      "/typespec-azure/sdk-customization-metrics/": "<p>dashboard</p>",
+      "/typespec-azure/sdk-customization-metrics/app.js": "run()",
+      "/typespec-azure/sdk-customization-metrics/config.json": '{"reviewSite":"elsewhere"}',
+      "/secret": "outside",
+    };
+    const body = files[request.url ?? ""];
+    response.writeHead(body === undefined ? 404 : 200);
+    response.end(body ?? "missing");
+  });
+  await new Promise<void>((resolve) => pages.listen(0, "127.0.0.1", resolve));
+  t.after(() => pages.close());
+  const upstream = `http://127.0.0.1:${(pages.address() as { port: number }).port}/typespec-azure/`;
+  const store = new FileReviewStore(await directory(t));
+  const server = createReviewServer({
+    siteDirectory: await directory(t),
+    store,
+    reviewers: ["*"],
+    upstream,
+    siteConfig: { reviewApi: "/api" },
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => server.close());
+  const site = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
+
+  const page = await fetch(`${site}/sdk-customization-metrics/`);
+  assert.equal(await page.text(), "<p>dashboard</p>");
+  assert.match(page.headers.get("content-type") ?? "", /text\/html/);
+  const script = await fetch(`${site}/sdk-customization-metrics/app.js`);
+  assert.match(script.headers.get("content-type") ?? "", /javascript/);
+  await fetch(`${site}/sdk-customization-metrics/app.js`);
+  assert.equal(hits.filter((hit) => hit.endsWith("app.js")).length, 1, "cached");
+  assert.deepEqual(await (await fetch(`${site}/sdk-customization-metrics/config.json`)).json(), {
+    reviewApi: "/api",
+  });
+  const bare = await fetch(`${site}/sdk-customization-metrics`, { redirect: "manual" });
+  assert.equal(bare.status, 301);
+  assert.equal(bare.headers.get("location"), "/sdk-customization-metrics/");
+  assert.equal((await fetch(`${site}/%2e%2e/secret`)).status, 404);
+  assert.equal((await fetch(`${site}/sdk-customization-metrics/nope.js`)).status, 404);
+  assert.equal((await fetch(`${site}/healthz`)).status, 200);
+});
+
 test("service namespaces come from .NET, then tspconfig (C#, Java, Python), then the folder", async () => {
   const config = `emit:
   - "@azure-tools/typespec-autorest"
@@ -2622,4 +2675,25 @@ test(".NET evidence: a copied generated header outside Generated/ is not generat
     classify("sdk/x/Azure.X/src/Generated/Widget.cs", header, { dotnetFolder: true }),
     "generated",
   );
+});
+
+test("a rescan with identical evidence keeps the last review; changed evidence awaits review", () => {
+  const first = reviewed(fixture({ origin: "public-github" }));
+  const same = fixture({ origin: "public-github", date: "2026-12-01T00:00:00.000Z" });
+  same.commit = "b".repeat(40);
+  const kept = effectiveDataset([first, same], []);
+  assert.equal(kept.packages[0].analysisStatus, "complete");
+  assert.equal(kept.packages[0].analysisCarriedFrom, first.id);
+  assert.equal(kept.findings.filter((item) => item.counted).length, 1);
+  assert.equal(kept.packages[0].commit, same.commit);
+  assert.match(kept.findings[0].snippets[0].sourceUrl, new RegExp(`/blob/${same.commit}/`));
+  const edited = fixture({
+    origin: "public-github",
+    date: "2026-12-01T00:00:00.000Z",
+    text: sourceText.replace("waitForFixture()", "waitForFixture(); retry()"),
+  });
+  const awaiting = effectiveDataset([first, edited], []);
+  assert.equal(awaiting.packages[0].analysisStatus, "missing");
+  assert.equal(awaiting.packages[0].analysisCarriedFrom, undefined);
+  assert.equal(awaiting.findings.filter((item) => item.counted).length, 0);
 });

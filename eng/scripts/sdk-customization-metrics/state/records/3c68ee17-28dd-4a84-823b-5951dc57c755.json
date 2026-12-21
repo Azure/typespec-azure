@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "id": "3c68ee17-28dd-4a84-823b-5951dc57c755",
+  "observedAt": "2026-12-17T00:33:35.303Z",
+  "identity": "dotnet:azure.resourcemanager.eventhubs:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.EventHubs",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/eventhub/Azure.ResourceManager.EventHubs"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "2810961c0f758b205f47f72420a1eb33bf794b7e"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 390,
+    "eligibleFiles": 338,
+    "capturedFiles": 9,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.ResourceManager.EventHubs.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.EventHubs\n{\n    // Suppress the generated MessageRetentionInDays property to add [Obsolete] and [EditorBrowsable(Never)] attributes\n    // for backward compatibility with the old AutoRest-generated SDK.\n    public partial class EventHubData\n    {\n        /// <summary> Number of days to retain the events for this Event Hub, value should be 1 to 7 days. </summary>\n        [Obsolete(\"This property is obsolete and will be removed in a future release\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [WirePath(\"properties.messageRetentionInDays\")]\n        public long? MessageRetentionInDays\n        {\n            get\n            {\n                return Properties is null ? default : Properties.MessageRetentionInDays;\n            }\n            set\n            {\n                if (Properties is null)\n                {\n                    Properties = new EventhubProperties();\n                }\n                Properties.MessageRetentionInDays = value.Value;\n            }\n        }\n    }\n}\n",
+      "contentHash": "469eaaf83a1d4f32c470e1c9f212be397127004a171f3de8c81d5caded992658",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubData.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "kind": "handwritten-marker",
+      "id": "44cf2ef75d112faaebfc0ba1d1ed8e86e04776218c3d230d61ea75ef3a9ce69b"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsClusterData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.ResourceManager.EventHubs.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.EventHubs\n{\n    // Rename the generated property \"PlatformCapabilitiesConfidentialComputeMode\" to \"ConfidentialComputeMode\"\n    // for backward compatibility with the old AutoRest-generated SDK (version 1.2.x).\n    //\n    // In the TypeSpec definition (models.tsp), the property is nested 3 levels deep:\n    //   ClusterProperties.platformCapabilities (PlatformCapabilities)\n    //     -> confidentialCompute (ConfidentialCompute)\n    //       -> mode (Mode, renamed to EventHubsConfidentialComputeMode via @@clientName in client.tsp)\n    //\n    // The C# generator applies @@flattenProperty on EventHubsCluster.properties (client.tsp line 341-343),\n    // which flattens ClusterProperties into EventHubsClusterData. However, the nested structure\n    // within ClusterProperties (platformCapabilities -> confidentialCompute -> mode) is further\n    // auto-flattened by the generator into a single property named \"PlatformCapabilitiesConfidentialComputeMode\"\n    // (wire path: \"properties.platformCapabilities.confidentialCompute.mode\").\n    //\n    // The old swagger-based SDK exposed this as simply \"ConfidentialComputeMode\" because AutoRest used\n    // x-ms-client-flatten on ClusterProperties. To maintain API compatibility, we use [CodeGenMember]\n    // to rename the generated property back to \"ConfidentialComputeMode\".\n    public partial class EventHubsClusterData\n    {\n        /// <summary> Setting to Enable or Disable Confidential Compute. </summary>\n        [CodeGenMember(\"PlatformCapabilitiesConfidentialComputeMode\")]\n        public EventHubsConfidentialComputeMode? ConfidentialComputeMode\n        {\n            get\n            {\n                return Properties is null ? default : Properties.PlatformCapabilitiesConfidentialComputeMode;\n            }\n            set\n            {\n                if (Properties is null)\n                {\n                    Properties = new ClusterProperties();\n                }\n                Properties.PlatformCapabilitiesConfidentialComputeMode = value.Value;\n            }\n        }\n    }\n}\n",
+      "contentHash": "0e3b97317b9c362df3d24bfec22218aef4b0d74b5aba1772161b92cbe6233f7c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsClusterData.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "kind": "handwritten-marker",
+      "id": "d53fc8c5624a65e5342f07cc8d44d8e3d01b60bc2a5c30ae32cb8655ca61fa9e"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.ResourceManager.EventHubs.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.EventHubs\n{\n    // Rename the generated property \"PlatformCapabilitiesConfidentialComputeMode\" to \"ConfidentialComputeMode\"\n    // for backward compatibility with the old AutoRest-generated SDK (version 1.2.x).\n    //\n    // In the TypeSpec definition (models.tsp), the property is nested 3 levels deep:\n    //   EHNamespaceProperties.platformCapabilities (PlatformCapabilities)\n    //     -> confidentialCompute (ConfidentialCompute)\n    //       -> mode (Mode, renamed to EventHubsConfidentialComputeMode via @@clientName in client.tsp)\n    //\n    // The C# generator applies @@flattenProperty on EventHubsNamespace.properties (client.tsp line 345-347),\n    // which flattens EHNamespaceProperties into EventHubsNamespaceData. However, the nested structure\n    // within EHNamespaceProperties (platformCapabilities -> confidentialCompute -> mode) is further\n    // auto-flattened by the generator into a single property named \"PlatformCapabilitiesConfidentialComputeMode\"\n    // (wire path: \"properties.platformCapabilities.confidentialCompute.mode\").\n    //\n    // The old swagger-based SDK exposed this as simply \"ConfidentialComputeMode\" because AutoRest used\n    // x-ms-client-flatten on EHNamespaceProperties. To maintain API compatibility, we use [CodeGenMember]\n    // to rename the generated property back to \"ConfidentialComputeMode\".\n    public partial class EventHubsNamespaceData\n    {\n        /// <summary> Setting to Enable or Disable Confidential Compute. </summary>\n        [CodeGenMember(\"PlatformCapabilitiesConfidentialComputeMode\")]\n        public EventHubsConfidentialComputeMode? ConfidentialComputeMode\n        {\n            get\n            {\n                return Properties is null ? default : Properties.PlatformCapabilitiesConfidentialComputeMode;\n            }\n            set\n            {\n                if (Properties is null)\n                {\n                    Properties = new EHNamespaceProperties();\n                }\n                Properties.PlatformCapabilitiesConfidentialComputeMode = value.Value;\n            }\n        }\n    }\n}\n",
+      "contentHash": "e012cbc50b72f205e5f3f139b96cc966e6356d181c64c2ad7de889d11cd14d9b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceData.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "kind": "handwritten-marker",
+      "id": "4e4c9563fdf8dc52b150f4fea714504fe3763dd403201d42e4c476ad97258955"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Linq;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.EventHubs.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.EventHubs\n{\n    /// <summary>\n    /// A Class representing an EventHubsNamespace along with the instance operations that can be performed on it.\n    /// If you have a <see cref=\"ResourceIdentifier\"/> you can construct an <see cref=\"EventHubsNamespaceResource\"/>\n    /// from an instance of <see cref=\"ArmClient\"/> using the GetEventHubsNamespaceResource method.\n    /// Otherwise you can get one from its parent resource <see cref=\"ResourceGroupResource\"/> using the GetEventHubsNamespace method.\n    /// </summary>\n    public partial class EventHubsNamespaceResource : ArmResource\n    {\n        /// <summary>\n        /// Updates a namespace and waits for the operation to complete.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"data\"> Parameters supplied to update a namespace resource. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<EventHubsNamespaceResource> Update(EventHubsNamespaceData data, CancellationToken cancellationToken = default)\n        {\n            var operation = Update(WaitUntil.Completed, data, cancellationToken);\n            return Response.FromValue(operation.Value, operation.GetRawResponse());\n        }\n\n        /// <summary>\n        /// Updates a namespace and waits for the operation to complete.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"data\"> Parameters supplied to update a namespace resource. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<EventHubsNamespaceResource>> UpdateAsync(EventHubsNamespaceData data, CancellationToken cancellationToken = default)\n        {\n            var operation = await UpdateAsync(WaitUntil.Completed, data, cancellationToken).ConfigureAwait(false);\n            return Response.FromValue(operation.Value, operation.GetRawResponse());\n        }\n\n        /// <summary>\n        /// Refreshes a Network Security Perimeter Configuration.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"resourceAssociationName\"> The name of the resource association. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation CreateOrUpdateNetworkSecurityPerimeterConfiguration(WaitUntil waitUntil, string resourceAssociationName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(resourceAssociationName, nameof(resourceAssociationName));\n\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            var resource = collection.Get(resourceAssociationName, cancellationToken).Value;\n            var lro = resource.CreateOrUpdate(waitUntil, cancellationToken);\n            return new NspArmOperationWrapper(lro);\n        }\n\n        /// <summary>\n        /// Refreshes a Network Security Perimeter Configuration.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"resourceAssociationName\"> The name of the resource association. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation> CreateOrUpdateNetworkSecurityPerimeterConfigurationAsync(WaitUntil waitUntil, string resourceAssociationName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(resourceAssociationName, nameof(resourceAssociationName));\n\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            var resource = (await collection.GetAsync(resourceAssociationName, cancellationToken).ConfigureAwait(false)).Value;\n            var lro = await resource.CreateOrUpdateAsync(waitUntil, cancellationToken).ConfigureAwait(false);\n            return new NspArmOperationWrapper(lro);\n        }\n\n        private class NspArmOperationWrapper : ArmOperation\n        {\n            private readonly ArmOperation<EventHubsNetworkSecurityPerimeterConfigurationResource> _inner;\n\n            public NspArmOperationWrapper(ArmOperation<EventHubsNetworkSecurityPerimeterConfigurationResource> inner)\n            {\n                _inner = inner;\n            }\n\n            public override string Id => _inner.Id;\n            public override bool HasCompleted => _inner.HasCompleted;\n            public override Response GetRawResponse() => _inner.GetRawResponse();\n            public override Response UpdateStatus(CancellationToken cancellationToken = default) => _inner.UpdateStatus(cancellationToken);\n            public override ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default) => _inner.UpdateStatusAsync(cancellationToken);\n        }\n\n        /// <summary>\n        /// Gets list of NetworkSecurityPerimeterConfiguration for a namespace.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<EventHubsNetworkSecurityPerimeterConfiguration> GetNetworkSecurityPerimeterConfigurations(CancellationToken cancellationToken = default)\n        {\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            return Pageable<EventHubsNetworkSecurityPerimeterConfiguration>.FromPages(\n                collection.GetAll(cancellationToken).AsPages().Select(page =>\n                    Page<EventHubsNetworkSecurityPerimeterConfiguration>.FromValues(\n                        page.Values.Select(r => EventHubsNetworkSecurityPerimeterConfiguration.FromData(r.Data)).ToArray(),\n                        page.ContinuationToken,\n                        page.GetRawResponse())));\n        }\n\n        /// <summary>\n        /// Gets list of NetworkSecurityPerimeterConfiguration for a namespace.\n        /// This method is preserved for backward compatibility.\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<EventHubsNetworkSecurityPerimeterConfiguration> GetNetworkSecurityPerimeterConfigurationsAsync(CancellationToken cancellationToken = default)\n        {\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            return AsyncPageable<EventHubsNetworkSecurityPerimeterConfiguration>.FromPages(\n                collection.GetAll(cancellationToken).AsPages().Select(page =>\n                    Page<EventHubsNetworkSecurityPerimeterConfiguration>.FromValues(\n                        page.Values.Select(r => EventHubsNetworkSecurityPerimeterConfiguration.FromData(r.Data)).ToArray(),\n                        page.ContinuationToken,\n                        page.GetRawResponse())));\n        }\n\n        /// <summary>\n        /// Return a NetworkSecurityPerimeterConfigurations resourceAssociationName\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkSecurityPerimeterConfigurations/{resourceAssociationName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>NetworkSecurityPerimeterConfigurations_GetResourceAssociationName</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-05-01-preview</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"resourceAssociationName\"> The ResourceAssociation Name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceAssociationName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceAssociationName\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<EventHubsNetworkSecurityPerimeterConfiguration>> GetNetworkSecurityPerimeterAssociationNameAsync(string resourceAssociationName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(resourceAssociationName, nameof(resourceAssociationName));\n\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            var response = await collection.GetAsync(resourceAssociationName, cancellationToken).ConfigureAwait(false);\n            return Response.FromValue(EventHubsNetworkSecurityPerimeterConfiguration.FromData(response.Value.Data), response.GetRawResponse());\n        }\n\n        /// <summary>\n        /// Return a NetworkSecurityPerimeterConfigurations resourceAssociationName\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkSecurityPerimeterConfigurations/{resourceAssociationName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>NetworkSecurityPerimeterConfigurations_GetResourceAssociationName</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-05-01-preview</description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"resourceAssociationName\"> The ResourceAssociation Name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceAssociationName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceAssociationName\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<EventHubsNetworkSecurityPerimeterConfiguration> GetNetworkSecurityPerimeterAssociationName(string resourceAssociationName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(resourceAssociationName, nameof(resourceAssociationName));\n\n            var collection = GetEventHubsNetworkSecurityPerimeterConfigurations();\n            var response = collection.Get(resourceAssociationName, cancellationToken);\n            return Response.FromValue(EventHubsNetworkSecurityPerimeterConfiguration.FromData(response.Value.Data), response.GetRawResponse());\n        }\n    }\n}\n",
+      "contentHash": "45c926ce5e2bb0ff6d5f5d27a7c489e2ed2d4efc70a87d05e773f310d9de77f9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceResource.cs",
+      "startLine": 1,
+      "endLine": 202,
+      "kind": "handwritten-marker",
+      "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/ArmEventHubsModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing Azure.Core;\nusing Azure.ResourceManager.EventHubs.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.EventHubs.Models\n{\n    public static partial class ArmEventHubsModelFactory\n    {\n        /// <summary>\n        /// Initializes a new instance of <see cref=\"EventHubsNetworkSecurityPerimeterConfiguration\"/>.\n        /// This factory method is preserved for backward compatibility.\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static EventHubsNetworkSecurityPerimeterConfiguration EventHubsNetworkSecurityPerimeterConfiguration(\n            ResourceIdentifier id,\n            string name,\n            ResourceType resourceType,\n            SystemData systemData,\n            EventHubsNetworkSecurityPerimeterConfigurationProvisioningState? provisioningState,\n            IEnumerable<EventHubsProvisioningIssue> provisioningIssues,\n            EventHubsNetworkSecurityPerimeter networkSecurityPerimeter,\n            EventHubsNetworkSecurityPerimeterConfigurationPropertiesResourceAssociation resourceAssociation,\n            EventHubsNetworkSecurityPerimeterConfigurationPropertiesProfile profile,\n            bool? isBackingResource,\n            IEnumerable<string> applicableFeatures,\n            string parentAssociationName,\n            ResourceIdentifier sourceResourceId,\n            AzureLocation? location)\n        {\n            var data = EventHubsNetworkSecurityPerimeterConfigurationData(\n                id, name, resourceType, systemData,\n                provisioningState, provisioningIssues, networkSecurityPerimeter,\n                resourceAssociation, profile, isBackingResource,\n                applicableFeatures, parentAssociationName, sourceResourceId, location);\n            return new EventHubsNetworkSecurityPerimeterConfiguration(data);\n        }\n    }\n}\n",
+      "contentHash": "e6c5289e21fbb65fc87219d71a251385105e7d14c5cedab432bee33a3eddd9b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/ArmEventHubsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "kind": "handwritten-marker",
+      "id": "9bbc0dfbb66c25898826ba013880e6aff9b95bfe624914f0f14daf277e8e0913"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsApplicationGroupPolicy.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\n\nnamespace Azure.ResourceManager.EventHubs.Models\n{\n    public abstract partial class EventHubsApplicationGroupPolicy\n    {\n        /// <summary> Initializes a new instance of <see cref=\"EventHubsApplicationGroupPolicy\"/>. </summary>\n        /// <param name=\"name\"> The Name of this policy. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"name\"/> is null. </exception>\n        protected EventHubsApplicationGroupPolicy(string name)\n        {\n            Argument.AssertNotNull(name, nameof(name));\n\n            Name = name;\n        }\n    }\n}\n",
+      "contentHash": "4f424e8d9728116eb38634889d36bb1235988ba988dba27cade3deadbcb5bd72",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsApplicationGroupPolicy.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "1c66e327f20b01c638f803e24c6288d9d060f6dc393ef0bfe19cc0827fe8e645"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsNetworkSecurityPerimeterConfiguration.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Text.Json;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.EventHubs.Models\n{\n    /*\n     * Network Security Perimeter related configurations of a given namespace.\n     * This type is preserved for backward compatibility with the 1.2.x API surface.\n     * New code should use <see cref=\"EventHubsNetworkSecurityPerimeterConfigurationData\"/> instead.\n     */\n    /// <summary>\n    /// Network Security Perimeter related configurations of a given namespace.\n    /// Preserved for backward compatibility with the 1.2.x API surface; hidden from\n    /// IntelliSense. New code should use <see cref=\"EventHubsNetworkSecurityPerimeterConfigurationData\"/>.\n    /// </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public partial class EventHubsNetworkSecurityPerimeterConfiguration : ResourceData,\n        IJsonModel<EventHubsNetworkSecurityPerimeterConfiguration>,\n        IPersistableModel<EventHubsNetworkSecurityPerimeterConfiguration>\n    {\n        private readonly EventHubsNetworkSecurityPerimeterConfigurationData _inner;\n\n        /// <summary> Initializes a new instance of <see cref=\"EventHubsNetworkSecurityPerimeterConfiguration\"/>. </summary>\n        public EventHubsNetworkSecurityPerimeterConfiguration()\n        {\n            _inner = new EventHubsNetworkSecurityPerimeterConfigurationData();\n        }\n\n        internal EventHubsNetworkSecurityPerimeterConfiguration(EventHubsNetworkSecurityPerimeterConfigurationData data)\n            : base(data?.Id, data?.Name, data?.ResourceType ?? default, data?.SystemData)\n        {\n            _inner = data ?? new EventHubsNetworkSecurityPerimeterConfigurationData();\n        }\n\n        /// <summary> The geo-location where the resource lives. </summary>\n        [WirePath(\"location\")]\n        public AzureLocation? Location => _inner.Location;\n\n        /// <summary> Provisioning state of NetworkSecurityPerimeter configuration propagation. </summary>\n        [WirePath(\"properties.provisioningState\")]\n        public EventHubsNetworkSecurityPerimeterConfigurationProvisioningState? ProvisioningState\n        {\n            get => _inner.ProvisioningState;\n            set { }\n        }\n\n        /// <summary> List of Provisioning Issues if any. </summary>\n        [WirePath(\"properties.provisioningIssues\")]\n        public IList<EventHubsProvisioningIssue> ProvisioningIssues => _inner.ProvisioningIssues as IList<EventHubsProvisioningIssue> ?? new List<EventHubsProvisioningIssue>(_inner.ProvisioningIssues ?? Array.Empty<EventHubsProvisioningIssue>());\n\n        /// <summary> NetworkSecurityPerimeter related information. </summary>\n        [WirePath(\"properties.networkSecurityPerimeter\")]\n        public EventHubsNetworkSecurityPerimeter NetworkSecurityPerimeter => _inner.NetworkSecurityPerimeter;\n\n        /// <summary> Information about resource association. </summary>\n        [WirePath(\"properties.resourceAssociation\")]\n        public EventHubsNetworkSecurityPerimeterConfigurationPropertiesResourceAssociation ResourceAssociation => _inner.ResourceAssociation;\n\n        /// <summary> Information about current network profile. </summary>\n        [WirePath(\"properties.profile\")]\n        public EventHubsNetworkSecurityPerimeterConfigurationPropertiesProfile Profile => _inner.Profile;\n\n        /// <summary> True if the EventHub namespace is backed by another Azure resource and not visible to end users. </summary>\n        [WirePath(\"properties.isBackingResource\")]\n        public bool? IsBackingResource => _inner.IsBackingResource;\n\n        /// <summary> Indicates that the NSP controls related to backing association are only applicable to a specific feature in backing resource's data plane. </summary>\n        [WirePath(\"properties.applicableFeatures\")]\n        public IReadOnlyList<string> ApplicableFeatures => _inner.ApplicableFeatures;\n\n        /// <summary> Source Resource Association name. </summary>\n        [WirePath(\"properties.parentAssociationName\")]\n        public string ParentAssociationName => _inner.ParentAssociationName;\n\n        /// <summary> ARM Id of source resource. </summary>\n        [WirePath(\"properties.sourceResourceId\")]\n        public ResourceIdentifier SourceResourceId => _inner.SourceResourceId;\n\n        internal static EventHubsNetworkSecurityPerimeterConfiguration FromData(EventHubsNetworkSecurityPerimeterConfigurationData data)\n            => data == null ? null : new EventHubsNetworkSecurityPerimeterConfiguration(data);\n\n        EventHubsNetworkSecurityPerimeterConfiguration IJsonModel<EventHubsNetworkSecurityPerimeterConfiguration>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            using var doc = JsonDocument.ParseValue(ref reader);\n            var data = ModelReaderWriter.Read<EventHubsNetworkSecurityPerimeterConfigurationData>(\n                BinaryData.FromString(doc.RootElement.GetRawText()), options, AzureResourceManagerEventHubsContext.Default);\n            return new EventHubsNetworkSecurityPerimeterConfiguration(data);\n        }\n\n        void IJsonModel<EventHubsNetworkSecurityPerimeterConfiguration>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            ((IJsonModel<EventHubsNetworkSecurityPerimeterConfigurationData>)_inner).Write(writer, options);\n        }\n\n        EventHubsNetworkSecurityPerimeterConfiguration IPersistableModel<EventHubsNetworkSecurityPerimeterConfiguration>.Create(BinaryData data, ModelReaderWriterOptions options)\n        {\n            var innerData = ModelReaderWriter.Read<EventHubsNetworkSecurityPerimeterConfigurationData>(\n                data, options, AzureResourceManagerEventHubsContext.Default);\n            return new EventHubsNetworkSecurityPerimeterConfiguration(innerData);\n        }\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            var format = options.Format == \"W\" ? ((IPersistableModel<EventHubsNetworkSecurityPerimeterConfiguration>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(EventHubsNetworkSecurityPerimeterConfiguration)} does not support writing '{format}' format.\");\n            }\n\n            base.JsonModelWriteCore(writer, options);\n            if (options.Format != \"W\" && Optional.IsDefined(Location))\n            {\n                writer.WritePropertyName(\"location\"u8);\n                writer.WriteStringValue(Location.Value);\n            }\n            writer.WritePropertyName(\"properties\"u8);\n            writer.WriteStartObject();\n            if (Optional.IsDefined(ProvisioningState))\n            {\n                writer.WritePropertyName(\"provisioningState\"u8);\n                writer.WriteStringValue(ProvisioningState.Value.ToString());\n            }\n            if (Optional.IsCollectionDefined(ProvisioningIssues))\n            {\n                writer.WritePropertyName(\"provisioningIssues\"u8);\n                writer.WriteStartArray();\n                foreach (var item in ProvisioningIssues)\n                {\n                    writer.WriteObjectValue(item, options);\n                }\n                writer.WriteEndArray();\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(NetworkSecurityPerimeter))\n            {\n                writer.WritePropertyName(\"networkSecurityPerimeter\"u8);\n                writer.WriteObjectValue(NetworkSecurityPerimeter, options);\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(ResourceAssociation))\n            {\n                writer.WritePropertyName(\"resourceAssociation\"u8);\n                writer.WriteObjectValue(ResourceAssociation, options);\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(Profile))\n            {\n                writer.WritePropertyName(\"profile\"u8);\n                writer.WriteObjectValue(Profile, options);\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(IsBackingResource))\n            {\n                writer.WritePropertyName(\"isBackingResource\"u8);\n                writer.WriteBooleanValue(IsBackingResource.Value);\n            }\n            if (options.Format != \"W\" && Optional.IsCollectionDefined(ApplicableFeatures))\n            {\n                writer.WritePropertyName(\"applicableFeatures\"u8);\n                writer.WriteStartArray();\n                foreach (var item in ApplicableFeatures)\n                {\n                    writer.WriteStringValue(item);\n                }\n                writer.WriteEndArray();\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(ParentAssociationName))\n            {\n                writer.WritePropertyName(\"parentAssociationName\"u8);\n                writer.WriteStringValue(ParentAssociationName);\n            }\n            if (options.Format != \"W\" && Optional.IsDefined(SourceResourceId))\n            {\n                writer.WritePropertyName(\"sourceResourceId\"u8);\n                writer.WriteStringValue(SourceResourceId);\n            }\n            writer.WriteEndObject();\n        }\n\n        string IPersistableModel<EventHubsNetworkSecurityPerimeterConfiguration>.GetFormatFromOptions(ModelReaderWriterOptions options) => \"J\";\n\n        BinaryData IPersistableModel<EventHubsNetworkSecurityPerimeterConfiguration>.Write(ModelReaderWriterOptions options)\n        {\n            return ModelReaderWriter.Write((object)_inner, options, AzureResourceManagerEventHubsContext.Default);\n        }\n    }\n}\n",
+      "contentHash": "e725b4a5b68273aa5bea86373bcb9bb6eb0f4f866da01a840e47d596ba51c4b5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsNetworkSecurityPerimeterConfiguration.cs",
+      "startLine": 1,
+      "endLine": 195,
+      "kind": "handwritten-marker",
+      "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsPrivateLinkResourceData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.EventHubs.Models\n{\n    // Override the generated RequiredMembers and RequiredZoneNames properties to return IReadOnlyList<string>\n    // instead of IList<string> for backward compatibility with the old AutoRest-generated SDK (version 1.2.x).\n    public partial class EventHubsPrivateLinkResourceData\n    {\n        /// <summary> The private link resource required member names. </summary>\n        [WirePath(\"properties.requiredMembers\")]\n        public IReadOnlyList<string> RequiredMembers\n        {\n            get { return Properties?.RequiredMembers as IReadOnlyList<string>; }\n        }\n\n        /// <summary> The private link resource Private link DNS zone name. </summary>\n        [WirePath(\"properties.requiredZoneNames\")]\n        public IReadOnlyList<string> RequiredZoneNames\n        {\n            get { return Properties?.RequiredZoneNames as IReadOnlyList<string>; }\n        }\n    }\n}\n",
+      "contentHash": "728cc6f9c49b8cdb9b4342afc70fe67d1bb8ffa5fc81cc249cc9517d8aac7575",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsPrivateLinkResourceData.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "kind": "handwritten-marker",
+      "id": "33ade3ddb46cebd07ca1dc77dab30f8dad85a41e19a712646a63e3228201f7c2"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/UnknownApplicationGroupPolicy.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.EventHubs.Models\n{\n    /// <summary>\n    /// Preserves the old type name for backward compatibility.\n    /// The new generator creates UnknownEventHubsApplicationGroupPolicy but the old GA API\n    /// exposed [PersistableModelProxy(typeof(UnknownApplicationGroupPolicy))] on the base class.\n    /// </summary>\n    [CodeGenType(\"UnknownEventHubsApplicationGroupPolicy\")]\n    internal partial class UnknownApplicationGroupPolicy : EventHubsApplicationGroupPolicy\n    {\n    }\n}\n",
+      "contentHash": "5cecdd01ce95bd1ee8b43101a81032d936938582b6526b8a7d16ea92c0ad3020",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/UnknownApplicationGroupPolicy.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "kind": "handwritten-marker",
+      "id": "a7c9a475ea63650736725f3ac02505ebff4f1c169ddde2f6b6df3337cdc46eb3"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/README.md",
+      "text": "# Microsoft Azure Event Hubs management client library for .NET\n\nMicrosoft Azure Elastic SAN is a cloud-native service that offers a scalable, cost-effective, high-performance, and comprehensive storage solution for a range of compute options. Get the same simplified management experience in the cloud as with your on-premises storage area network (SAN). Gain higher resiliency and minimize downtime with rapid provisioning.\n\nThis library supports managing Microsoft Azure Event resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Event Hubs management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.EventHubs\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nThe default option to create an authenticated client is to use `DefaultAzureCredential`. Since all management APIs go through the same endpoint, in order to interact with resources, only one top-level `ArmClient` has to be created.\n\nTo authenticate to Azure and create an `ArmClient`, do the following code:\n\n```C# Snippet:Managing_Namespaces_AuthClient_Usings\nusing Azure.Identity;\n```\n```C# Snippet:Managing_Namespaces_AuthClient\nArmClient armClient = new ArmClient(new DefaultAzureCredential());\n```\n\nMore documentation for the `Azure.Identity.DefaultAzureCredential` class can be found in [this document](https://learn.microsoft.com/dotnet/api/azure.identity.defaultazurecredential).\n\n## Key concepts\n\nKey concepts of the Azure .NET SDK can be found [here](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/README.md#key-concepts)\n\n## Examples\n\n### Create a namespace\n\nBefore creating a namespace, we need to have a resource group.\n\n```C# Snippet:Managing_Namespaces_CreateResourceGroup\nArmClient armClient = new ArmClient(new DefaultAzureCredential());\nSubscriptionResource subscription = await armClient.GetDefaultSubscriptionAsync();\nstring rgName = \"myRgName\";\nAzureLocation location = AzureLocation.WestUS2;\nArmOperation<ResourceGroupResource> operation = await subscription.GetResourceGroups().CreateOrUpdateAsync(WaitUntil.Completed, rgName, new ResourceGroupData(location));\nResourceGroupResource resourceGroup = operation.Value;\n```\n\nThen we can create a namespace inside this resource group.\n\n```C# Snippet:Managing_Namespaces_CreateNamespace\nstring namespaceName = \"myNamespace\";\nEventHubsNamespaceCollection namespaceCollection = resourceGroup.GetEventHubsNamespaces();\nAzureLocation location = AzureLocation.EastUS2;\nEventHubsNamespaceResource eventHubNamespace = (await namespaceCollection.CreateOrUpdateAsync(WaitUntil.Completed, namespaceName, new EventHubsNamespaceData(location))).Value;\n```\n\n### Get all namespaces in a resource group\n\n```C# Snippet:Managing_Namespaces_ListNamespaces\nEventHubsNamespaceCollection namespaceCollection = resourceGroup.GetEventHubsNamespaces();\nawait foreach (EventHubsNamespaceResource eventHubNamespace in namespaceCollection.GetAllAsync())\n{\n    Console.WriteLine(eventHubNamespace.Id.Name);\n}\n```\n\n### Get a namespace\n\n```C# Snippet:Managing_Namespaces_GetNamespace\nEventHubsNamespaceCollection namespaceCollection = resourceGroup.GetEventHubsNamespaces();\nEventHubsNamespaceResource eventHubNamespace = await namespaceCollection.GetAsync(\"myNamespace\");\nConsole.WriteLine(eventHubNamespace.Id.Name);\n```\n\n### Delete a namespace\n```C# Snippet:Managing_Namespaces_DeleteNamespace\nEventHubsNamespaceCollection namespaceCollection = resourceGroup.GetEventHubsNamespaces();\nEventHubsNamespaceResource eventHubNamespace = await namespaceCollection.GetAsync(\"myNamespace\");\nawait eventHubNamespace.DeleteAsync(WaitUntil.Completed);\n```\n\n### Add a tag to the namespace\n\n```C# Snippet:Managing_Namespaces_AddTag\nEventHubsNamespaceCollection namespaceCollection = resourceGroup.GetEventHubsNamespaces();\nEventHubsNamespaceResource eventHubNamespace = await namespaceCollection.GetAsync(\"myNamespace\");\nawait eventHubNamespace.AddTagAsync(\"key\",\"value\");\n```\n\nFor more detailed examples, take a look at [samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/eventhub/Azure.ResourceManager.EventHubs/samples) we have available.\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\n### More sample code\n\n- [Managing EventHubs](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/eventhub/Azure.ResourceManager.EventHubs/samples/Sample1_ManagingEventHubs.md)\n\n### More Documentation\n\nFor more information on Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "e6ccc9e8bdb5a4c9b6f3cf092d91363c0e3ec93981de46052205da69b1e7f8ca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/README.md"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Azure.ResourceManager.EventHubs.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.4.0-beta.3</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.3.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.EventHubs</PackageId>\n    <Description>Microsoft Azure management client SDK for Azure resource provider Microsoft.EventHub.</Description>\n    <PackageTags>azure;management;eventhub</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "53fbe12f611d582e8506bb2057b19adc1316f0d87cb68355c19d549fb367e8b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/src/Azure.ResourceManager.EventHubs.csproj"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/tsp-location.yaml",
+      "text": "directory: specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub\ncommit: 3226dec33f53878347b43a004504d964f8e101bc\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "d9cba633a66109d3cc4993587b4e1ca39d43f99ef83227939f052849f96494ab",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/eventhub/Azure.ResourceManager.EventHubs/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "8860d41c09a7c9187c72d4ab85e849b0edf05eafc7e17b5b1e6736f50f71f88a",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "9a26c20dd9e91bfffa59fc131738059b8da02123fc66c7844828c7e2ea20880c",
+        "category": "Model overrides",
+        "subtype": "Obsolete retention property retained",
+        "explanation": "Retains the old MessageRetentionInDays property, marks it obsolete and hidden from IntelliSense, maps its wire path, reads a missing properties bag as default and creates that bag on assignment. The setter accesses value.Value rather than accepting a null assignment silently.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The concrete member is in src/Custom outside Generated, with explicit obsolete/editor-browsable/wire-path attributes and a comment identifying the old SDK API.",
+        "symbols": [
+          "EventHubData.MessageRetentionInDays"
+        ],
+        "evidence": [
+          {
+            "id": "44cf2ef75d112faaebfc0ba1d1ed8e86e04776218c3d230d61ea75ef3a9ce69b",
+            "startLine": 13,
+            "endLine": 35
+          }
+        ]
+      },
+      {
+        "key": "dd08264eafbe3d030f6c51367097ca7d6d2ca69143b4f5664384acc3c6a44308",
+        "category": "Model overrides",
+        "subtype": "Earlier cluster property name retained",
+        "explanation": "Maps PlatformCapabilitiesConfidentialComputeMode to the earlier ConfidentialComputeMode name; its getter is null-safe and its setter creates ClusterProperties and assigns value.Value.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "CodeGenMember and explicit accessors in src/Custom implement the stated 1.2.x property-name compatibility.",
+        "symbols": [
+          "EventHubsClusterData.ConfidentialComputeMode"
+        ],
+        "evidence": [
+          {
+            "id": "d53fc8c5624a65e5342f07cc8d44d8e3d01b60bc2a5c30ae32cb8655ca61fa9e",
+            "startLine": 25,
+            "endLine": 46
+          }
+        ]
+      },
+      {
+        "key": "b6367cc7b62b37342565ceda8baadef6422f3f8645109445d0cdd2d442fdb368",
+        "category": "Model overrides",
+        "subtype": "Earlier namespace property name retained",
+        "explanation": "Retains ConfidentialComputeMode for the namespace instead of the generated PlatformCapabilitiesConfidentialComputeMode name, reading through Properties and creating EHNamespaceProperties when setting value.Value.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "CodeGenMember and accessors outside Generated implement the documented older API name.",
+        "symbols": [
+          "EventHubsNamespaceData.ConfidentialComputeMode"
+        ],
+        "evidence": [
+          {
+            "id": "4e4c9563fdf8dc52b150f4fea714504fe3763dd403201d42e4c476ad97258955",
+            "startLine": 25,
+            "endLine": 46
+          }
+        ]
+      },
+      {
+        "key": "09feec572b50aaaa78c6c095fa6055e46bc0bab186f826d4dff262f49497735c",
+        "category": "LRO / polling",
+        "subtype": "Completed update exposed through earlier response signature",
+        "explanation": "Preserves sync/async Update overloads without WaitUntil by invoking the current operation with WaitUntil.Completed and returning its value and raw response as Response<EventHubsNamespaceResource>.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The outside-Generated implementations explicitly document preservation for backward compatibility and hide the overloads from IntelliSense.",
+        "symbols": [
+          "EventHubsNamespaceResource.Update(EventHubsNamespaceData,CancellationToken)",
+          "EventHubsNamespaceResource.UpdateAsync(EventHubsNamespaceData,CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0",
+            "startLine": 26,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "0bdc61f436bd80fe0876d481c1d48c40400aa77a95f78909eea3a44f399cd0a3",
+        "category": "LRO / polling",
+        "subtype": "Earlier namespace refresh API and untyped operation",
+        "explanation": "Preserves the namespace-level refresh methods by retrieving the named configuration and starting its CreateOrUpdate operation. NspArmOperationWrapper erases the typed result while forwarding Id, completion state, raw response and sync/async status updates to the inner operation.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Explicit compatibility documentation, hidden public methods and a concrete nested ArmOperation adapter occur in src/Custom, not Generated.",
+        "symbols": [
+          "EventHubsNamespaceResource.CreateOrUpdateNetworkSecurityPerimeterConfiguration",
+          "EventHubsNamespaceResource.CreateOrUpdateNetworkSecurityPerimeterConfigurationAsync",
+          "EventHubsNamespaceResource.NspArmOperationWrapper"
+        ],
+        "evidence": [
+          {
+            "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0",
+            "startLine": 54,
+            "endLine": 104
+          }
+        ]
+      },
+      {
+        "key": "ec6c6f4e7f55c9eefdb01c5c6b44d2bb079974c53c0083f431494dc468c5e39b",
+        "category": "Pagination",
+        "subtype": "Earlier pageable item type retained",
+        "explanation": "Preserves the sync/async configuration-list API by projecting resource Data into the old configuration model while retaining each page's continuation token and raw response. Both implementations visibly use collection.GetAll rather than assuming an unseen async page loop.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden outside-Generated methods explicitly document backward compatibility and implement item/page projection.",
+        "symbols": [
+          "EventHubsNamespaceResource.GetNetworkSecurityPerimeterConfigurations",
+          "EventHubsNamespaceResource.GetNetworkSecurityPerimeterConfigurationsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0",
+            "startLine": 106,
+            "endLine": 138
+          }
+        ]
+      },
+      {
+        "key": "7b9444b1294d0ea99915aab8d42f7a162d3babab9396614ad2a31e723da8616b",
+        "category": "Convenience methods",
+        "subtype": "Namespace getter returning retained configuration model",
+        "explanation": "Adds hidden sync/async namespace getters that validate the association name, fetch the configuration resource and convert its Data to the retained 1.2.x configuration model, preserving the raw response.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Concrete methods outside Generated return the separately documented compatibility type instead of the current data/resource representation.",
+        "symbols": [
+          "EventHubsNamespaceResource.GetNetworkSecurityPerimeterAssociationName",
+          "EventHubsNamespaceResource.GetNetworkSecurityPerimeterAssociationNameAsync"
+        ],
+        "evidence": [
+          {
+            "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0",
+            "startLine": 161,
+            "endLine": 169
+          },
+          {
+            "id": "a119171bd0b14563b2a896d7324a10bddeface73687b1942b16d42319c4225a0",
+            "startLine": 192,
+            "endLine": 200
+          },
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 16,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "bea91c265704c6455d29a39cca9a5622a5b85c9bc3663ffa22637ea6b6373a65",
+        "category": "Model overrides",
+        "subtype": "Earlier model factory retained",
+        "explanation": "Retains the old configuration model factory, forwards all its arguments to the data-model factory and wraps that result in the retained model.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden factory in src/Custom explicitly documents compatibility preservation and contains the wrapping implementation.",
+        "symbols": [
+          "ArmEventHubsModelFactory.EventHubsNetworkSecurityPerimeterConfiguration"
+        ],
+        "evidence": [
+          {
+            "id": "9bbc0dfbb66c25898826ba013880e6aff9b95bfe624914f0f14daf277e8e0913",
+            "startLine": 17,
+            "endLine": 44
+          }
+        ]
+      },
+      {
+        "key": "537f198d31d5e6c67d2493d29ad18c1514bd672f6ceb583f55715a2217b87b70",
+        "category": "Model overrides",
+        "subtype": "Abstract policy base with protected required-name constructor",
+        "explanation": "Declares the policy base abstract and supplies a protected constructor that rejects a null name and sets Name for derived policy implementations.",
+        "pattern": "polymorphic-base-type-override",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "An explicit abstract partial declaration and implemented constructor in src/Custom reshape the model beyond empty partial scaffolding.",
+        "symbols": [
+          "EventHubsApplicationGroupPolicy",
+          "EventHubsApplicationGroupPolicy.EventHubsApplicationGroupPolicy(string)"
+        ],
+        "evidence": [
+          {
+            "id": "1c66e327f20b01c638f803e24c6288d9d060f6dc393ef0bfe19cc0827fe8e645",
+            "startLine": 10,
+            "endLine": 20
+          }
+        ]
+      },
+      {
+        "key": "7c8f5b8408d9d94c1722df979825cdd040457393ffd153dea0bbbb5e8842740f",
+        "category": "Model overrides",
+        "subtype": "Retained resource-data facade over replacement model",
+        "explanation": "Retains the hidden 1.2.x configuration ResourceData type backed by the new data model, including default/fallback construction, resource metadata, wire-mapped forwarding properties and null-preserving FromData conversion. ProvisioningState has a no-op setter; ProvisioningIssues returns an IList view when available or a copied list otherwise.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Custom type explicitly documents 1.2.x compatibility and implements the facade rather than merely declaring an empty partial type.",
+        "symbols": [
+          "EventHubsNetworkSecurityPerimeterConfiguration"
+        ],
+        "evidence": [
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 16,
+            "endLine": 90
+          }
+        ]
+      },
+      {
+        "key": "1dba3d0e9ad86e59e9c9f737ff40da6f44e1b4eaa6880fa4b5f006363452798f",
+        "category": "Serialization",
+        "subtype": "Retained model serialization interfaces delegate to replacement data",
+        "explanation": "Implements the retained model's JSON and persistable Create/Write interfaces by reading or writing EventHubsNetworkSecurityPerimeterConfigurationData with the package serialization context, wrapping reads back into the old model and reporting JSON format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These explicit interfaces outside Generated support the type expressly retained for 1.2.x compatibility.",
+        "symbols": [
+          "EventHubsNetworkSecurityPerimeterConfiguration.IJsonModel.Create",
+          "EventHubsNetworkSecurityPerimeterConfiguration.IJsonModel.Write",
+          "EventHubsNetworkSecurityPerimeterConfiguration.IPersistableModel.Create",
+          "EventHubsNetworkSecurityPerimeterConfiguration.IPersistableModel.Write",
+          "EventHubsNetworkSecurityPerimeterConfiguration.IPersistableModel.GetFormatFromOptions"
+        ],
+        "evidence": [
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 16,
+            "endLine": 29
+          },
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 92,
+            "endLine": 110
+          },
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 188,
+            "endLine": 193
+          }
+        ]
+      },
+      {
+        "key": "184d3d2c1f6ef1a081d8a3d54ffc9455bc93e669e7cd23000cc0764cee58b338",
+        "category": "Serialization",
+        "subtype": "Retained model base writer with wire-format field filtering",
+        "explanation": "The retained model overrides JsonModelWriteCore to reject non-JSON formats, invoke the base writer and emit a nested properties object. ProvisioningState and ProvisioningIssues are presence-checked; location and other listed fields are additionally omitted in wire format W.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit writer outside Generated is part of the type documented as retained for 1.2.x compatibility, distinct from its interface-level delegation.",
+        "symbols": [
+          "EventHubsNetworkSecurityPerimeterConfiguration.JsonModelWriteCore"
+        ],
+        "evidence": [
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 16,
+            "endLine": 29
+          },
+          {
+            "id": "6a05b798a98c777ccc94f57e48e82fd3e4dfb3e136dd43860cfc0d7e883d53fd",
+            "startLine": 114,
+            "endLine": 186
+          }
+        ]
+      },
+      {
+        "key": "f00c937729008658a469d28eca14b1bfca9ddd6138d7540fc3ae3472a60dc438",
+        "category": "Model overrides",
+        "subtype": "Earlier required-members collection signature",
+        "explanation": "Exposes RequiredMembers as a get-only IReadOnlyList<string> using a null-conditional cast of the properties collection to retain the documented 1.2.x signature; an incompatible collection would yield null rather than a copy.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit wire-path member in src/Custom documents replacement of the generated IList signature for the old API.",
+        "symbols": [
+          "EventHubsPrivateLinkResourceData.RequiredMembers"
+        ],
+        "evidence": [
+          {
+            "id": "33ade3ddb46cebd07ca1dc77dab30f8dad85a41e19a712646a63e3228201f7c2",
+            "startLine": 11,
+            "endLine": 20
+          }
+        ]
+      },
+      {
+        "key": "2cf4bfa0d4d1e7e7d7d42fa772e094beac5e53f554efcd91989bf9becc4556b7",
+        "category": "Model overrides",
+        "subtype": "Earlier required-zone-names collection signature",
+        "explanation": "Retains RequiredZoneNames as a get-only IReadOnlyList<string> rather than IList<string>, forwarding through a null-conditional cast of the nested properties collection.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The outside-Generated wire-path property and explicit compatibility comment identify an intentional 1.2.x surface restoration.",
+        "symbols": [
+          "EventHubsPrivateLinkResourceData.RequiredZoneNames"
+        ],
+        "evidence": [
+          {
+            "id": "33ade3ddb46cebd07ca1dc77dab30f8dad85a41e19a712646a63e3228201f7c2",
+            "startLine": 11,
+            "endLine": 13
+          },
+          {
+            "id": "33ade3ddb46cebd07ca1dc77dab30f8dad85a41e19a712646a63e3228201f7c2",
+            "startLine": 22,
+            "endLine": 27
+          }
+        ]
+      },
+      {
+        "key": "bb96953716faa805f3b982edc8cfaf1e0b8148f0904a661739103cf841443a78",
+        "category": "Model overrides",
+        "subtype": "Earlier unknown subtype identity",
+        "explanation": "Maps generated UnknownEventHubsApplicationGroupPolicy to internal UnknownApplicationGroupPolicy to retain the old type name referenced by the documented GA proxy contract.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Although the class body is empty, the CodeGenType metadata outside Generated actively changes type identity and explicitly documents the earlier API.",
+        "symbols": [
+          "UnknownApplicationGroupPolicy"
+        ],
+        "evidence": [
+          {
+            "id": "a7c9a475ea63650736725f3ac02505ebff4f1c169ddde2f6b6df3337cdc46eb3",
+            "startLine": 10,
+            "endLine": 18
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "9a26c20dd9e91bfffa59fc131738059b8da02123fc66c7844828c7e2ea20880c",
+        "status": "accepted",
+        "reason": "The outside-Generated property at lines 18–35 exposes the obsolete, hidden nullable retention member, delegates through Properties, and creates the nested model on assignment. Model override and earlier-API compatibility are supported by the source."
+      },
+      {
+        "key": "dd08264eafbe3d030f6c51367097ca7d6d2ca69143b4f5664384acc3c6a44308",
+        "status": "accepted",
+        "reason": "The outside-Generated CodeGenMember declaration and accessors at lines 31–45 expose ConfidentialComputeMode over PlatformCapabilitiesConfidentialComputeMode. The retained name is documented locally; the model-override category and compatibility pattern fit."
+      },
+      {
+        "key": "b6367cc7b62b37342565ceda8baadef6422f3f8645109445d0cdd2d442fdb368",
+        "status": "accepted",
+        "reason": "The namespace model independently declares the renamed property with CodeGenMember and forwards access to the nested generated property at lines 31–45; this is a distinct handwritten model override."
+      },
+      {
+        "key": "09feec572b50aaaa78c6c095fa6055e46bc0bab186f826d4dff262f49497735c",
+        "status": "accepted",
+        "reason": "Both handwritten overloads call the WaitUntil.Completed operation and wrap its value and raw response in the earlier Response<T> shape. This is operation-result shaping, not a claim that the underlying poller is handwritten."
+      },
+      {
+        "key": "0bdc61f436bd80fe0876d481c1d48c40400aa77a95f78909eea3a44f399cd0a3",
+        "status": "accepted",
+        "reason": "The methods at lines 62–88 retrieve the named resource and start its typed operation; the separate adapter at lines 90–104 exposes that operation as untyped ArmOperation by delegating status and response members. These form one retained refresh-operation behavior, not a newly implemented polling algorithm."
+      },
+      {
+        "key": "ec6c6f4e7f55c9eefdb01c5c6b44d2bb079974c53c0083f431494dc468c5e39b",
+        "status": "accepted",
+        "reason": "Both handwritten pageable methods map each resource's Data to the earlier model and preserve page metadata; the cited async method also visibly constructs its pages from the synchronous GetAll call. This is a page-item projection rather than a new continuation loop."
+      },
+      {
+        "key": "7b9444b1294d0ea99915aab8d42f7a162d3babab9396614ad2a31e723da8616b",
+        "status": "accepted",
+        "reason": "The distinct hidden sync and async getters validate the name, retrieve a configuration resource, wrap its Data in the retained model, and preserve the raw response. The cited model declaration establishes the returned type's compatibility role."
+      },
+      {
+        "key": "bea91c265704c6455d29a39cca9a5622a5b85c9bc3663ffa22637ea6b6373a65",
+        "status": "accepted",
+        "reason": "The handwritten factory overload at lines 22–44 constructs current data through its data factory and wraps it in the retained model; its comment and hidden attribute support the earlier-API compatibility classification."
+      },
+      {
+        "key": "537f198d31d5e6c67d2493d29ad18c1514bd672f6ceb583f55715a2217b87b70",
+        "status": "accepted",
+        "reason": "The outside-Generated partial declaration is abstract and its protected constructor validates and assigns Name; it is not empty scaffolding. A polymorphic base shape with a required-name constructor is plausibly expressible by generation."
+      },
+      {
+        "key": "7c8f5b8408d9d94c1722df979825cdd040457393ffd153dea0bbbb5e8842740f",
+        "status": "accepted",
+        "reason": "The outside-Generated ResourceData facade has concrete constructors, delegated properties, a null-preserving FromData conversion, a no-op ProvisioningState setter, and collection adaptation. These are one retained model surface, separately from its serialization implementations."
+      },
+      {
+        "key": "1dba3d0e9ad86e59e9c9f737ff40da6f44e1b4eaa6880fa4b5f006363452798f",
+        "status": "accepted",
+        "reason": "The retained model's handwritten explicit interfaces at lines 92–110 and 188–193 read or write the replacement data model, wrap read values, and report JSON format; this interface-level adapter is separate from the base JSON writer."
+      },
+      {
+        "key": "184d3d2c1f6ef1a081d8a3d54ffc9455bc93e669e7cd23000cc0764cee58b338",
+        "status": "accepted",
+        "reason": "The independent handwritten JsonModelWriteCore override checks supported format, calls the base writer, writes a nested properties object and conditionally omits fields in W format. This is actual serialization logic rather than a generated poller or an empty compatibility declaration."
+      },
+      {
+        "key": "f00c937729008658a469d28eca14b1bfca9ddd6138d7540fc3ae3472a60dc438",
+        "status": "accepted",
+        "reason": "The outside-Generated, get-only RequiredMembers declaration explicitly exposes IReadOnlyList<string> through a nullable cast of the properties collection; the source comment identifies the earlier IList<string> signature."
+      },
+      {
+        "key": "2cf4bfa0d4d1e7e7d7d42fa772e094beac5e53f554efcd91989bf9becc4556b7",
+        "status": "accepted",
+        "reason": "RequiredZoneNames is a second, separately named get-only collection member reshaped to IReadOnlyList<string> by handwritten code at lines 22–27; the same compatibility rationale applies independently."
+      },
+      {
+        "key": "bb96953716faa805f3b982edc8cfaf1e0b8148f0904a661739103cf841443a78",
+        "status": "revised",
+        "reason": "CodeGenType on the internal partial class establishes an internal generated-type mapping, but the supplied source does not establish that the internal name itself was a publicly exposed earlier subtype. Narrow the explanation to the actual mapping and reported proxy association without implying public type retention.",
+        "finding": {
+          "key": "bb96953716faa805f3b982edc8cfaf1e0b8148f0904a661739103cf841443a78",
+          "category": "Model overrides",
+          "subtype": "Internal unknown-policy type mapping",
+          "explanation": "Maps the generated UnknownEventHubsApplicationGroupPolicy type to an internal UnknownApplicationGroupPolicy partial class; the accompanying comment associates this name with the earlier policy proxy.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The CodeGenType annotation outside Generated changes the generated type's internal identity despite the empty partial body.",
+          "symbols": [
+            "UnknownApplicationGroupPolicy"
+          ],
+          "evidence": [
+            {
+              "id": "a7c9a475ea63650736725f3ac02505ebff4f1c169ddde2f6b6df3337cdc46eb3",
+              "startLine": 10,
+              "endLine": 18
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial frozen package capture: 9 of 338 eligible files from 390 discovered files. No claim is made about uncaptured customizations despite the empty skipped list.",
+      "All supplied implementation evidence is marked handwritten-marker and located outside Generated. Generated counterparts, the older release API and service behavior are not independently supplied; source comments identify compatibility intent, not verified historical equivalence.",
+      "The configuration serialization interfaces delegate to the new data model while JsonModelWriteCore has its own field-by-field implementation. Runtime dispatch and serializer parity cannot be established from these files alone.",
+      "The README includes an Elastic SAN description in this Event Hubs package; it is context inconsistency, not evidence of SDK runtime customization. Metadata and examples were not counted as implementation findings.",
+      "Only nine captured handwritten-source files out of 338 eligible files were supplied; the partial scan cannot support conclusions about other customizations in this library.",
+      "Generated counterparts and earlier-release API declarations are not included. Earlier-release compatibility is reported by the supplied source comments, not independently established by comparing versions; the internal unknown-policy proxy relationship cannot be confirmed.",
+      "The handwritten AsyncPageable method uses the synchronous GetAll page source in the supplied text; runtime behavior and generated collection signatures were not supplied."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubData.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "469eaaf83a1d4f32c470e1c9f212be397127004a171f3de8c81d5caded992658"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsClusterData.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0e3b97317b9c362df3d24bfec22218aef4b0d74b5aba1772161b92cbe6233f7c"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceData.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e012cbc50b72f205e5f3f139b96cc966e6356d181c64c2ad7de889d11cd14d9b"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/EventHubsNamespaceResource.cs",
+      "startLine": 1,
+      "endLine": 202,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45c926ce5e2bb0ff6d5f5d27a7c489e2ed2d4efc70a87d05e773f310d9de77f9"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/ArmEventHubsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e6c5289e21fbb65fc87219d71a251385105e7d14c5cedab432bee33a3eddd9b9"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsApplicationGroupPolicy.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4f424e8d9728116eb38634889d36bb1235988ba988dba27cade3deadbcb5bd72"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsNetworkSecurityPerimeterConfiguration.cs",
+      "startLine": 1,
+      "endLine": 195,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e725b4a5b68273aa5bea86373bcb9bb6eb0f4f866da01a840e47d596ba51c4b5"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/EventHubsPrivateLinkResourceData.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "728cc6f9c49b8cdb9b4342afc70fe67d1bb8ffa5fc81cc249cc9517d8aac7575"
+    },
+    {
+      "path": "sdk/eventhub/Azure.ResourceManager.EventHubs/src/Custom/Models/UnknownApplicationGroupPolicy.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5cecdd01ce95bd1ee8b43101a81032d936938582b6526b8a7d16ea92c0ad3020"
+    }
+  ]
+}

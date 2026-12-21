@@ -1,0 +1,2401 @@
+{
+  "schemaVersion": 1,
+  "id": "0c0322c5-0d54-4e3f-9e53-bed3394062c8",
+  "observedAt": "2026-12-16T21:10:59.203Z",
+  "identity": "dotnet:azure.ai.agentserver.responses:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.AI.AgentServer.Responses",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/agentserver/Azure.AI.AgentServer.Responses"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "d24ace1a3030cbec016c2c3403bcc6a7d20012eb"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 924,
+    "eligibleFiles": 641,
+    "capturedFiles": 8,
+    "skipped": [
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/CreateResponsePayloadValidatorCustom.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/ItemValidatorCustom.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/MetadataValidatorCustom.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/WireFormatExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/CustomToolCallCreatedBy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/CustomToolCallOutputString.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TypeSpec/tsp-output/src/Custom/CodeGenStubs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TypeSpec/tsp-output/src/Custom/Optional.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/BuilderLifecycleState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemCodeInterpreterCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemCustomToolCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemFileSearchCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemFunctionCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemImageGenCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMcpCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMcpListToolsBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMessageBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemReasoningItemBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemWebSearchCallBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/ReasoningSummaryPartBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/RefusalContentBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/TextContentBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/CreateResponsePersistRequest.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/DataUrl.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/BadRequestException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/PayloadValidationException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResourceNotFoundException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResponsesApiException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResponseValidationException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesBuilderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerEndpointRouteBuilderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerHostExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerServiceCollectionExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/InMemoryProviderOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ApiErrorFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ApiErrorResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/BinaryDataConverter.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/DerivationDefaults.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/EventStreamObserver.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageLoggingPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FunctionCallOutputParts.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/IAsyncObserver.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/IdGenerator.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/InMemoryCancellationSignalProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/InMemoryResponsesProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ItemConversion.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ModelJson.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/NullPublisher.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/OpenAIModelFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/OrchestratorResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ClientPayloadSanitizer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ConversationChainIdDerivation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/FileResponsesProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/InternalMetadataEgress.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/RecoveryPayloadFormatException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseRecoveryPayload.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseResilienceDispatch.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskEnablementSetup.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskHandler.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesStatePaths.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseTaskInput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseTaskOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/TaskIdDerivation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseCheckpointEvent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseContextImpl.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseEndpointHandler.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExecution.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExecutionTracker.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExitForRecovery.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseMutations.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseOrchestrator.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponsesExceptionFilter.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponsesStartupLogger.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseStorePartition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseWireStreamCodec.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ServerVersionPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SessionIdDerivation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SessionIdResponseHeaderFilter.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SharedJsonOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseReplayResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseWriter.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/StorageEnvelopeSerializer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/StorageErrorMapper.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/TypeSpecModelConverterFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/WireShorthandNormalizer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseContextExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseEventStream.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseHandler.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesActivitySource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesCancellationSignalProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesProvider.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesServerOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesTracingConstants.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TextResponse.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Validation/ValidationError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Validation/ValidationResult.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/AgentServerResponsesModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Linq;\nusing Azure.AI.AgentServer.Responses.Models;\n\nnamespace Azure.AI.AgentServer.Responses;\n\n/// <summary>\n/// A factory class for creating instances of models used internally.\n/// <para>\n/// This is hand-maintained because the generated factory from tsp-output has\n/// constructor parameter ordering mismatches with our customized generated models.\n/// Only methods actively used by this library are included.\n/// </para>\n/// </summary>\n[Experimental(\"OPENAI001\")]\ninternal static partial class AgentServerResponsesModelFactory\n{\n    /// <summary>Creates an <see cref=\"ApiError\"/> instance for mocking.</summary>\n    /// <param name=\"code\">The error code.</param>\n    /// <param name=\"message\">The error message.</param>\n    /// <param name=\"param\">The parameter that caused the error.</param>\n    /// <param name=\"type\">The error type.</param>\n    /// <param name=\"details\">Nested error details.</param>\n    /// <param name=\"additionalInfo\">Additional structured info.</param>\n    /// <param name=\"debugInfo\">Debug info (not exposed to callers).</param>\n    /// <returns>A new <see cref=\"ApiError\"/> instance.</returns>\n    public static ApiError ApiError(\n        string? code = default,\n        string? message = default,\n        string? @param = default,\n        string? @type = default,\n        IEnumerable<ApiError>? details = default,\n        IDictionary<string, BinaryData>? additionalInfo = default,\n        IDictionary<string, BinaryData>? debugInfo = default)\n    {\n        details ??= new List<ApiError>();\n        additionalInfo ??= new Dictionary<string, BinaryData>();\n        debugInfo ??= new Dictionary<string, BinaryData>();\n\n        // Custom: the generated ApiError ctor also takes the spec's `misalignment` property. This internal\n        // factory doesn't expose it (nothing in the library creates it), so it is always passed as null.\n        return new ApiError(\n            code!,\n            message!,\n            @param!,\n            @type!,\n            misalignment: null,\n            details.ToList(),\n            additionalInfo,\n            debugInfo,\n            additionalBinaryDataProperties: null);\n    }\n\n    /// <summary>Creates an <see cref=\"Models.ApiErrorResponse\"/> instance for mocking.</summary>\n    /// <param name=\"error\">The error object.</param>\n    /// <returns>A new <see cref=\"Models.ApiErrorResponse\"/> instance.</returns>\n    public static ApiErrorResponse ApiErrorResponse(ApiError error = default!)\n    {\n        return new ApiErrorResponse(error, additionalBinaryDataProperties: null);\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseErrorInfo\"/> instance for mocking.</summary>\n    /// <param name=\"code\">The error code.</param>\n    /// <param name=\"message\">The error message.</param>\n    /// <returns>A new <see cref=\"ResponseErrorInfo\"/> instance.</returns>\n    public static ResponseErrorInfo ResponseErrorInfo(\n        ResponseErrorCode code = default,\n        string message = default!)\n    {\n        return Internal.OpenAIModelFactory.CreateError(code.ToString(), message);\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseObject\"/> instance for mocking.</summary>\n    /// <param name=\"id\">The response identifier.</param>\n    /// <param name=\"model\">The model name.</param>\n    /// <param name=\"status\">The response status.</param>\n    /// <param name=\"createdAt\">The creation timestamp.</param>\n    /// <param name=\"error\">The error, if any.</param>\n    /// <param name=\"output\">The output items.</param>\n    /// <returns>A new <see cref=\"ResponseObject\"/> instance.</returns>\n    public static ResponseObject ResponseObject(\n        string id = default!,\n        string model = default!,\n        ResponseStatus? status = default,\n        DateTimeOffset createdAt = default,\n        ResponseErrorInfo error = default!,\n        IEnumerable<OutputItem> output = default!)\n    {\n        output ??= new List<OutputItem>();\n\n        var response = new ResponseObject\n        {\n            Id = id,\n            Object = \"response\",\n            Model = model,\n            Status = status,\n            CreatedAt = createdAt == default ? DateTimeOffset.UtcNow : createdAt,\n            Error = error,\n        };\n\n        foreach (var item in output)\n        {\n            response.OutputItems.Add(item);\n        }\n\n        return response;\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseCreatedEvent\"/> instance for mocking.</summary>\n    /// <param name=\"sequenceNumber\">The SSE sequence number.</param>\n    /// <param name=\"response\">The response object.</param>\n    /// <returns>A new <see cref=\"ResponseCreatedEvent\"/> instance.</returns>\n    public static ResponseCreatedEvent ResponseCreatedEvent(\n        ResponseObject response = default!,\n        long sequenceNumber = default)\n    {\n        return new ResponseCreatedEvent\n        {\n            SequenceNumber = (int)sequenceNumber,\n            Response = response,\n        };\n    }\n\n    /// <summary>Creates a <see cref=\"Models.DeleteResponseResult\"/> instance for mocking.</summary>\n    /// <param name=\"id\">The ID of the deleted response.</param>\n    /// <returns>A new <see cref=\"Models.DeleteResponseResult\"/> with <c>Deleted = true</c>.</returns>\n    public static DeleteResponseResult DeleteResponseResult(string id = default!)\n    {\n        return new DeleteResponseResult(id, \"response\", true, additionalBinaryDataProperties: null);\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseUsage\"/> instance for mocking.</summary>\n    /// <param name=\"inputTokens\">The number of input tokens.</param>\n    /// <param name=\"inputTokensDetails\">A detailed breakdown of the input tokens.</param>\n    /// <param name=\"outputTokens\">The number of output tokens.</param>\n    /// <param name=\"outputTokensDetails\">A detailed breakdown of the output tokens.</param>\n    /// <param name=\"totalTokens\">The total number of tokens used.</param>\n    /// <returns>A new <see cref=\"ResponseUsage\"/> instance.</returns>\n    public static ResponseUsage ResponseUsage(\n        long inputTokens = default,\n        ResponseUsageInputTokensDetails inputTokensDetails = default!,\n        long outputTokens = default,\n        ResponseUsageOutputTokensDetails outputTokensDetails = default!,\n        long totalTokens = default)\n    {\n        inputTokensDetails ??= new ResponseUsageInputTokensDetails();\n        outputTokensDetails ??= new ResponseUsageOutputTokensDetails();\n\n        return new ResponseUsage\n        {\n            InputTokenCount = (int)inputTokens,\n            InputTokenDetails = inputTokensDetails,\n            OutputTokenCount = (int)outputTokens,\n            OutputTokenDetails = outputTokensDetails,\n            TotalTokenCount = (int)totalTokens,\n        };\n    }\n}\n",
+      "contentHash": "11417b823b48c218cc28d504517fbb89c9a8c64780ab075f6b44ca156a3da201",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/AgentServerResponsesModelFactory.cs",
+      "startLine": 1,
+      "endLine": 163,
+      "kind": "handwritten-marker",
+      "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/BinaryDataExpansionHelpers.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Internal helpers for projecting the OpenAI-typed request properties.\n/// </summary>\n[Experimental(\"OPENAI001\")]\ninternal static class BinaryDataExpansionHelpers\n{\n    /// <summary>\n    /// Returns the OpenAI input items as a list of <see cref=\"Item\"/>.\n    /// </summary>\n    internal static List<Item> ExpandInput(IList<Item>? input)\n    {\n        if (input is null)\n        {\n            return new List<Item>();\n        }\n\n        // Input items are already the OpenAI item type. The string shorthand and the per-item\n        // content shorthand were expanded by WireShorthandNormalizer before the request was bound.\n        return new List<Item>(input);\n    }\n}\n",
+      "contentHash": "05711c9cb375d55e693ba7d33a31db0c8afbf44543a83f86dbe316db9d74739c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/BinaryDataExpansionHelpers.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "kind": "handwritten-marker",
+      "id": "5004bf685209b855fad220694165ed44b86ee35b6fe612c8402dc082bb3bd121"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/CreateResponseExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Linq;\nusing System.Text.Json;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Extension methods for <see cref=\"CreateResponse\"/>.\n/// </summary>\n[Experimental(\"OPENAI001\")]\npublic static class CreateResponseExtensions\n{\n    /// <summary>\n    /// Extracts the conversation ID from the <see cref=\"CreateResponse.ConversationOptions\"/> field,\n    /// which may be a plain string ID or a JSON object with an <c>id</c> property.\n    /// Returns <c>null</c> if no conversation context is present.\n    /// </summary>\n    /// <param name=\"request\">The create-response request to extract the conversation ID from.</param>\n    /// <returns>\n    /// The conversation ID if found; otherwise, <c>null</c>.\n    /// </returns>\n    public static string? GetConversationId(this CreateResponse request)\n    {\n        Argument.AssertNotNull(request, nameof(request));\n\n        var conversationId = request.ConversationOptions?.ConversationId;\n        return string.IsNullOrEmpty(conversationId) ? null : conversationId;\n    }\n\n    /// <summary>\n    /// Expands the <see cref=\"CreateResponse.InputItems\"/> BinaryData into a typed list of\n    /// <see cref=\"Item\"/> objects. A plain string input is wrapped as a single\n    /// <see cref=\"ItemMessage\"/> with <see cref=\"MessageRole.User\"/> role and text content.\n    /// Array elements without a <c>\"type\"</c> discriminator default to\n    /// <see cref=\"ItemMessage\"/> deserialization.\n    /// </summary>\n    /// <param name=\"request\">The create-response request.</param>\n    /// <returns>\n    /// A list of deserialized input items, or an empty list if input is <c>null</c>.\n    /// </returns>\n    /// <exception cref=\"ArgumentNullException\"><paramref name=\"request\"/> is <c>null</c>.</exception>\n    /// <exception cref=\"FormatException\">\n    /// The input data could not be parsed. The inner exception contains the parse error details.\n    /// Message: <c>\"Failed to convert input items\"</c>.\n    /// </exception>\n    public static List<Item> GetInputExpanded(this CreateResponse request)\n    {\n        Argument.AssertNotNull(request, nameof(request));\n        return BinaryDataExpansionHelpers.ExpandInput(request.InputItems);\n    }\n\n    /// <summary>\n    /// Extracts all text content from the input items as a single string.\n    /// Expands the input via <see cref=\"GetInputExpanded\"/>, filters for\n    /// <see cref=\"ItemMessage\"/> items, and joins the text of all\n    /// <see cref=\"ResponseContentPartKind.InputText\"/> content parts with newline separators.\n    /// </summary>\n    /// <param name=\"request\">The create-response request.</param>\n    /// <returns>\n    /// The combined text content, or an empty string if no text content is found.\n    /// </returns>\n    /// <exception cref=\"ArgumentNullException\"><paramref name=\"request\"/> is <c>null</c>.</exception>\n    /// <exception cref=\"FormatException\">\n    /// The input data could not be parsed (propagated from <see cref=\"GetInputExpanded\"/>).\n    /// </exception>\n    internal static string GetInputText(this CreateResponse request)\n    {\n        Argument.AssertNotNull(request, nameof(request));\n\n        var texts = request.GetInputExpanded()\n            .OfType<ItemMessage>()\n            .SelectMany(msg => msg.Content)\n            .Where(part => part.Kind == ResponseContentPartKind.InputText)\n            .Select(part => part.Text);\n\n        return string.Join(\"\\n\", texts);\n    }\n\n    /// <summary>\n    /// Converts the <see cref=\"CreateResponse.Instructions\"/> string into a\n    /// <see cref=\"BinaryData\"/> suitable for assigning to <see cref=\"ResponseObject.Instructions\"/>.\n    /// <para>\n    /// This method properly JSON-encodes the string so it can be round-tripped through\n    /// <c>Utf8JsonWriter.WriteRawValue</c>. Use this instead of\n    /// <see cref=\"BinaryData.FromString(string)\"/>, which would produce invalid JSON.\n    /// </para>\n    /// </summary>\n    /// <param name=\"request\">The create-response request.</param>\n    /// <returns>\n    /// A <see cref=\"BinaryData\"/> containing the JSON-encoded instructions string,\n    /// or <c>null</c> if <see cref=\"CreateResponse.Instructions\"/> is <c>null</c>.\n    /// </returns>\n    /// <exception cref=\"ArgumentNullException\"><paramref name=\"request\"/> is <c>null</c>.</exception>\n    public static BinaryData? GetInstructionsBinaryData(this CreateResponse request)\n    {\n        Argument.AssertNotNull(request, nameof(request));\n        return request.Instructions is null\n            ? null\n            : BinaryData.FromObjectAsJson(request.Instructions);\n    }\n}\n",
+      "contentHash": "6a33ea2f0ff35fdd1624a51bae645d7fa731a6036aaf865f578fb78bbfbc08d7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/CreateResponseExtensions.cs",
+      "startLine": 1,
+      "endLine": 107,
+      "kind": "handwritten-marker",
+      "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ItemExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Linq;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Extension methods for sequences of <see cref=\"Item\"/> instances.\n/// </summary>\n[Experimental(\"OPENAI001\")]\npublic static class ItemExtensions\n{\n    /// <summary>\n    /// Extracts all text content from a sequence of <see cref=\"Item\"/> instances as a single string.\n    /// Filters for <see cref=\"ItemMessage\"/> items and joins the text of all\n    /// <see cref=\"ResponseContentPartKind.InputText\"/> content parts with newline separators.\n    /// </summary>\n    /// <param name=\"items\">The input items to extract text from.</param>\n    /// <returns>\n    /// The combined text content, or an empty string if no text content is found.\n    /// </returns>\n    public static string GetInputText(this IEnumerable<Item> items)\n    {\n        Argument.AssertNotNull(items, nameof(items));\n\n        // Explicit loops instead of a LINQ chain: the generator's custom-code analyzer throws\n        // ArgumentException on lambda chains over externalized OpenAI types, which breaks regeneration.\n        var texts = new List<string>();\n        foreach (Item item in items)\n        {\n            if (item is not ItemMessage msg)\n            {\n                continue;\n            }\n\n            foreach (ResponseContentPart part in msg.Content)\n            {\n                if (part.Kind == ResponseContentPartKind.InputText)\n                {\n                    texts.Add(part.Text);\n                }\n            }\n        }\n\n        return string.Join(\"\\n\", texts);\n    }\n}\n",
+      "contentHash": "abee9a57bb39b0a29929605db74452be745e9aee449c904196fe12ed95af4214",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ItemExtensions.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "kind": "handwritten-marker",
+      "id": "ffdaa337fe4ad545be4d591cc0cdf83e69528c6f809a2180896bbb8f3252ed63"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Extension methods for <see cref=\"ResponseObject\"/> that provide typed access\n/// to <see cref=\"ResponseObject.Instructions\"/>.\n/// </summary>\n[Experimental(\"OPENAI001\")]\npublic static class ResponseExtensions\n{\n    /// <summary>\n    /// Expands the <see cref=\"ResponseObject.Instructions\"/> BinaryData into a typed list of\n    /// <see cref=\"Item\"/> objects. A plain string is wrapped as a single <see cref=\"ItemMessage\"/>\n    /// with <see cref=\"MessageRole.Developer\"/> role and the instruction text.\n    /// </summary>\n    /// <param name=\"response\">The response.</param>\n    /// <returns>\n    /// A list of instruction items, or an empty list if instructions is <c>null</c>.\n    /// </returns>\n    /// <exception cref=\"ArgumentNullException\"><paramref name=\"response\"/> is <c>null</c>.</exception>\n    public static List<Item> GetInstructionItems(this ResponseObject response)\n    {\n        Argument.AssertNotNull(response, nameof(response));\n        return new List<Item>(response.Instructions);\n    }\n\n    /// <summary>\n    /// Sets the <see cref=\"ResponseObject.Instructions\"/> property from a plain text string.\n    /// </summary>\n    /// <param name=\"response\">The response.</param>\n    /// <param name=\"instructions\">The instruction text.</param>\n    /// <exception cref=\"ArgumentNullException\">\n    /// <paramref name=\"response\"/> or <paramref name=\"instructions\"/> is <c>null</c>.\n    /// </exception>\n    public static void SetInstructions(this ResponseObject response, string instructions)\n    {\n        Argument.AssertNotNull(response, nameof(response));\n        Argument.AssertNotNull(instructions, nameof(instructions));\n        response.Instructions.Clear();\n        response.Instructions.Add(ResponseItem.CreateDeveloperMessageItem(instructions));\n    }\n\n    /// <summary>\n    /// Sets the <see cref=\"ResponseObject.Instructions\"/> property from a list of\n    /// <see cref=\"Item\"/> objects.\n    /// </summary>\n    /// <param name=\"response\">The response.</param>\n    /// <param name=\"items\">The instruction items.</param>\n    /// <exception cref=\"ArgumentNullException\">\n    /// <paramref name=\"response\"/> or <paramref name=\"items\"/> is <c>null</c>.\n    /// </exception>\n    public static void SetInstructions(this ResponseObject response, IList<Item> items)\n    {\n        Argument.AssertNotNull(response, nameof(response));\n        Argument.AssertNotNull(items, nameof(items));\n\n        response.Instructions.Clear();\n        foreach (var item in items)\n        {\n            response.Instructions.Add(item);\n        }\n    }\n}\n",
+      "contentHash": "c066a645f004273d3e34d2304d735d33b6f33a1b56170f0256936c4f71d1cca9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseExtensions.cs",
+      "startLine": 1,
+      "endLine": 69,
+      "kind": "handwritten-marker",
+      "id": "c0057f5862668e8d9ac389906a73a4362eddf0464c25bf05fbdfac3143bd2808"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseItemAttributionExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable enable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Diagnostics.CodeAnalysis;\nusing Azure.AI.AgentServer.Responses.Models;\nusing Azure.AI.Extensions.OpenAI;\nusing OpenAI.Responses;\n\n#pragma warning disable SCME0001\n\nnamespace Azure.AI.AgentServer.Responses;\n\n/// <summary>\n/// Read/write accessors for Azure-specific fields that the OpenAI models carry only in their\n/// <see cref=\"JsonPatch\"/>, such as <c>created_by</c> on <see cref=\"ResponseItem\"/>.\n/// </summary>\n/// <remarks>\n/// <para>\n/// These are implemented over the public <see cref=\"JsonPatch\"/> surface, mirroring how\n/// <c>Azure.AI.Extensions.OpenAI</c> implements its own accessors.\n/// </para>\n/// <para>\n/// <c>Azure.AI.Extensions.OpenAI.ResponseItemExtensions</c> already exposes read-only\n/// <c>ResponseId</c> and <c>AgentReference</c> on <see cref=\"ResponseItem\"/>. This package is the\n/// server side and has to stamp those fields on the items it produces, so it keeps settable\n/// versions of them, but only internally: public duplicates would make every use ambiguous\n/// (CS9339) in files that import both namespaces. Make them public only once the ambiguity is\n/// resolved, for example by moving the setters to Extensions.\n/// </para>\n/// </remarks>\n[Experimental(\"OPENAI001\")]\npublic static class ResponseItemAttributionExtensions\n{\n    private static readonly ReadOnlyMemory<byte> ResponseIdPath = \"$.response_id\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> AgentReferencePath = \"$.agent_reference\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> DeprecatedAgentPath = \"$.agent\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> CreatedByPath = \"$.created_by\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> AgentSessionIdPath = \"$.agent_session_id\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> CompletedAtPath = \"$.completed_at\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> ItemIdPath = \"$.item_id\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> OutputIndexPath = \"$.output_index\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> DeltaPath = \"$.delta\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> InputPath = \"$.input\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> StatusPath = \"$.status\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> ApprovalRequestIdPath = \"$.approval_request_id\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> PromptCacheBreakpointPath = \"$.prompt_cache_breakpoint\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> NamespacePath = \"$.namespace\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> AsyncPath = \"$.async\"u8.ToArray();\n    private static readonly ReadOnlyMemory<byte> CallerPath = \"$.caller\"u8.ToArray();\n\n    extension(ResponseItem item)\n    {\n        /// <summary> Gets or sets the ID of the response that the item belongs to. </summary>\n        internal string? ResponseId\n        {\n            get => GetString(ref item.Patch, ResponseIdPath.Span);\n            set => SetOrClear(ref item.Patch, ResponseIdPath.Span, value);\n        }\n\n        /// <summary> Gets or sets the agent that created the item. </summary>\n        internal AgentReference? AgentReference\n        {\n            get => GetJsonModel<AgentReference>(ref item.Patch, AgentReferencePath.Span);\n            set => SetOrClear(ref item.Patch, AgentReferencePath.Span, value);\n        }\n\n        /// <summary> Gets or sets the information about the creator of the item. </summary>\n        public BinaryData? CreatedBy\n        {\n            get => GetBinaryData(ref item.Patch, CreatedByPath.Span);\n            set => SetOrClear(ref item.Patch, CreatedByPath.Span, value);\n        }\n    }\n\n    extension(ResponseResult response)\n    {\n        /// <summary> Gets or sets the agent session that produced the response. </summary>\n        public string? AgentSessionId\n        {\n            get => GetString(ref response.Patch, AgentSessionIdPath.Span);\n            set => SetOrClear(ref response.Patch, AgentSessionIdPath.Span, value);\n        }\n\n        /// <summary> Gets or sets the agent that produced the response. </summary>\n        public AgentReference? AgentReference\n        {\n            get => GetJsonModel<AgentReference>(ref response.Patch, AgentReferencePath.Span);\n            set => SetOrClear(ref response.Patch, AgentReferencePath.Span, value);\n        }\n\n        /// <summary> Gets or sets the time at which the response reached a terminal state. </summary>\n        public DateTimeOffset? CompletedAt\n        {\n            get => GetUnixTime(ref response.Patch, CompletedAtPath.Span);\n            set => SetOrClearUnixTime(ref response.Patch, CompletedAtPath.Span, value);\n        }\n\n        /// <summary>\n        /// Gets the concatenated text of every output text part across all assistant messages\n        /// in <see cref=\"ResponseResult.OutputItems\"/>, or <see langword=\"null\"/> when the\n        /// response produced no text.\n        /// </summary>\n        public string? OutputText\n        {\n            get\n            {\n                System.Text.StringBuilder? builder = null;\n                foreach (ResponseItem item in response.OutputItems)\n                {\n                    if (item is not MessageResponseItem message)\n                    {\n                        continue;\n                    }\n\n                    foreach (ResponseContentPart part in message.Content)\n                    {\n                        if (part.Kind != ResponseContentPartKind.OutputText)\n                        {\n                            continue;\n                        }\n\n                        builder ??= new System.Text.StringBuilder();\n                        builder.Append(part.Text);\n                    }\n                }\n\n                return builder?.ToString();\n            }\n        }\n    }\n\n    extension(CreateResponseOptions options)\n    {\n        /// <summary> Gets or sets the agent session to run the response in. </summary>\n        public string? AgentSessionId\n        {\n            get => GetString(ref options.Patch, AgentSessionIdPath.Span);\n            set => SetOrClear(ref options.Patch, AgentSessionIdPath.Span, value);\n        }\n\n        /// <summary> Gets or sets the agent that should serve the response. </summary>\n        public AgentReference? AgentReference\n        {\n            get => GetJsonModel<AgentReference>(ref options.Patch, AgentReferencePath.Span);\n            set => SetOrClear(ref options.Patch, AgentReferencePath.Span, value);\n        }\n\n        // Clients may still send the deprecated \"agent\" property instead of \"agent_reference\".\n        // It used to be modelled as CreateResponse.Agent; it now only exists in the patch, and\n        // the handler still needs it as a fallback when deriving conversation chain and task IDs.\n        internal AgentReference? DeprecatedAgent\n            => GetJsonModel<AgentReference>(ref options.Patch, DeprecatedAgentPath.Span);\n    }\n\n    extension(StreamingResponseUpdate update)\n    {\n        /// <summary> Gets or sets the <c>item_id</c> carried by updates that do not model it directly. </summary>\n        public string? ItemId\n        {\n            get => GetString(ref update.Patch, ItemIdPath.Span);\n            set => SetOrClear(ref update.Patch, ItemIdPath.Span, value);\n        }\n\n        /// <summary> Gets or sets the <c>output_index</c> carried by updates that do not model it directly. </summary>\n        public int? OutputIndex\n        {\n            get => GetInt32(ref update.Patch, OutputIndexPath.Span);\n            set\n            {\n                if (value is null)\n                {\n                    update.Patch.Remove(OutputIndexPath.Span);\n                }\n                else\n                {\n                    update.Patch.Set(OutputIndexPath.Span, value.Value);\n                }\n            }\n        }\n\n        /// <summary> Gets or sets the <c>delta</c> carried by updates that do not model it directly. </summary>\n        public string? Delta\n        {\n            get => GetString(ref update.Patch, DeltaPath.Span);\n            set => SetOrClear(ref update.Patch, DeltaPath.Span, value);\n        }\n\n        /// <summary> Gets or sets the <c>input</c> carried by updates that do not model it directly. </summary>\n        public string? Input\n        {\n            get => GetString(ref update.Patch, InputPath.Span);\n            set => SetOrClear(ref update.Patch, InputPath.Span, value);\n        }\n    }\n\n    extension(McpToolCallItem mcpCall)\n    {\n        /// <summary> Gets or sets the call status, which OpenAI does not model on this item. </summary>\n        public Models.McpToolCallStatus? Status\n        {\n            get\n            {\n                var raw = GetString(ref mcpCall.Patch, StatusPath.Span);\n                return raw is null ? null : Models.McpToolCallStatusExtensions.ToMcpToolCallStatus(raw);\n            }\n\n            set => SetOrClear(ref mcpCall.Patch, StatusPath.Span, value is null ? null : Models.McpToolCallStatusExtensions.ToSerialString(value.Value));\n        }\n\n        /// <summary>\n        /// Gets or sets the approval request that authorised the call, which OpenAI does not\n        /// model on this item.\n        /// </summary>\n        public string? ApprovalRequestId\n        {\n            get => GetString(ref mcpCall.Patch, ApprovalRequestIdPath.Span);\n            set => SetOrClear(ref mcpCall.Patch, ApprovalRequestIdPath.Span, value);\n        }\n    }\n\n    extension(ResponseContentPart part)\n    {\n        /// <summary>\n        /// Gets or sets the raw JSON of the <c>prompt_cache_breakpoint</c> on an input text, image or\n        /// file part (for example <c>{\"mode\":\"explicit\"}</c>), which OpenAI does not model.\n        /// </summary>\n        public BinaryData? PromptCacheBreakpoint\n        {\n            get => GetBinaryData(ref part.Patch, PromptCacheBreakpointPath.Span);\n            set => SetOrClear(ref part.Patch, PromptCacheBreakpointPath.Span, value);\n        }\n    }\n\n    // OpenAI's CustomToolCallItem deserializes namespace and caller into internal properties, so a\n    // deserialized item does not have them in its JsonPatch. The getters below fall back to the\n    // item's serialized form for those values.\n    extension(CustomToolCallItem customToolCall)\n    {\n        /// <summary>Gets or sets the namespace of the custom tool being called.</summary>\n        public string? Namespace\n        {\n            get => GetString(ref customToolCall.Patch, NamespacePath.Span)\n                ?? GetSerializedProperty(customToolCall, \"namespace\")?.GetString();\n            set => SetOrClear(ref customToolCall.Patch, NamespacePath.Span, value);\n        }\n\n        /// <summary>Gets or sets whether the custom tool call runs asynchronously.</summary>\n        public bool? Async\n        {\n            get => TryGetValueJson(ref customToolCall.Patch, AsyncPath.Span, out _)\n                ? customToolCall.Patch.GetBoolean(AsyncPath.Span)\n                : null;\n            set\n            {\n                if (value is null)\n                {\n                    customToolCall.Patch.Remove(AsyncPath.Span);\n                }\n                else\n                {\n                    customToolCall.Patch.Set(AsyncPath.Span, value.Value);\n                }\n            }\n        }\n\n        /// <summary>Gets or sets the caller of the custom tool call.</summary>\n        public ToolCallCaller? Caller\n        {\n            get => GetJsonModel<ToolCallCaller>(ref customToolCall.Patch, CallerPath.Span)\n                ?? ReadSerializedModel<ToolCallCaller>(customToolCall, \"caller\");\n            set => SetOrClear(ref customToolCall.Patch, CallerPath.Span, value);\n        }\n    }\n\n    // As for CustomToolCallItem, OpenAI's CustomToolCallOutputItem keeps caller in an internal property.\n    extension(CustomToolCallOutputItem customToolCallOutput)\n    {\n        /// <summary>Gets or sets the caller of the custom tool call this output is for.</summary>\n        public ToolCallCaller? Caller\n        {\n            get => GetJsonModel<ToolCallCaller>(ref customToolCallOutput.Patch, CallerPath.Span)\n                ?? ReadSerializedModel<ToolCallCaller>(customToolCallOutput, \"caller\");\n            set => SetOrClear(ref customToolCallOutput.Patch, CallerPath.Span, value);\n        }\n    }\n\n    extension(ReasoningSummaryPart part)\n    {\n        /// <summary>\n        /// Gets the summary text when the part is a <see cref=\"ReasoningSummaryTextPart\"/>,\n        /// or <see langword=\"null\"/> otherwise.\n        /// </summary>\n        public string? Text => (part as ReasoningSummaryTextPart)?.Text;\n    }\n\n    // A JSON null (for example \"completed_at\": null on an in-progress response) means the value\n    // is absent; the typed JsonPatch getters would otherwise throw on it.\n    private static bool TryGetValueJson(ref JsonPatch patch, ReadOnlySpan<byte> path, out ReadOnlyMemory<byte> json)\n    {\n        if (patch.IsRemoved(path) || !patch.TryGetJson(path, out json) || json.IsEmpty)\n        {\n            json = default;\n            return false;\n        }\n\n        return !json.Span.Trim(\" \\t\\r\\n\"u8).SequenceEqual(\"null\"u8);\n    }\n\n    private static int? GetInt32(ref JsonPatch patch, ReadOnlySpan<byte> path)\n        => TryGetValueJson(ref patch, path, out _)\n            ? patch.GetInt32(path)\n            : null;\n\n    private static DateTimeOffset? GetUnixTime(ref JsonPatch patch, ReadOnlySpan<byte> path)\n    {\n        var seconds = GetInt64(ref patch, path);\n        return seconds is null ? null : DateTimeOffset.FromUnixTimeSeconds(seconds.Value);\n    }\n\n    private static long? GetInt64(ref JsonPatch patch, ReadOnlySpan<byte> path)\n        => TryGetValueJson(ref patch, path, out _)\n            ? patch.GetInt64(path)\n            : null;\n\n    private static void SetOrClearUnixTime(ref JsonPatch patch, ReadOnlySpan<byte> path, DateTimeOffset? value)\n    {\n        if (value is null)\n        {\n            patch.Remove(path);\n        }\n        else\n        {\n            patch.Set(path, value.Value.ToUnixTimeSeconds());\n        }\n    }\n\n    private static System.Text.Json.JsonElement? GetSerializedProperty<T>(T model, string name)\n        where T : IPersistableModel<T>\n    {\n        using var document = System.Text.Json.JsonDocument.Parse(ModelReaderWriter.Write(model, ModelReaderWriterOptions.Json, global::OpenAI.OpenAIContext.Default));\n        if (!document.RootElement.TryGetProperty(name, out var value) || value.ValueKind == System.Text.Json.JsonValueKind.Null)\n        {\n            return null;\n        }\n\n        return value.Clone();\n    }\n\n    private static TModel? ReadSerializedModel<TModel>(ResponseItem item, string name)\n        where TModel : class, IJsonModel<TModel>\n    {\n        var json = GetSerializedProperty(item, name);\n        return json is null\n            ? null\n            : ModelReaderWriter.Read<TModel>(\n                BinaryData.FromString(json.Value.GetRawText()),\n                ModelReaderWriterOptions.Json,\n                AzureAIAgentServerResponsesContext.Default);\n    }\n\n    private static string? GetString(ref JsonPatch patch, ReadOnlySpan<byte> path)\n        => TryGetValueJson(ref patch, path, out _)\n            ? patch.GetString(path)\n            : null;\n\n    private static BinaryData? GetBinaryData(ref JsonPatch patch, ReadOnlySpan<byte> path)\n        => TryGetValueJson(ref patch, path, out ReadOnlyMemory<byte> json)\n            ? BinaryData.FromBytes(json)\n            : null;\n\n    private static T? GetJsonModel<T>(ref JsonPatch patch, ReadOnlySpan<byte> path)\n        where T : class, IJsonModel<T>\n    {\n        if (!TryGetValueJson(ref patch, path, out ReadOnlyMemory<byte> json))\n        {\n            return null;\n        }\n\n        return ModelReaderWriter.Read<T>(\n            BinaryData.FromBytes(json),\n            ModelReaderWriterOptions.Json,\n            AzureAIAgentServerResponsesContext.Default);\n    }\n\n    private static void SetOrClear(ref JsonPatch patch, ReadOnlySpan<byte> path, string? value)\n    {\n        if (value is null)\n        {\n            patch.Remove(path);\n        }\n        else\n        {\n            patch.Set(path, value);\n        }\n    }\n\n    private static void SetOrClear(ref JsonPatch patch, ReadOnlySpan<byte> path, BinaryData? value)\n    {\n        if (value is null)\n        {\n            patch.Remove(path);\n        }\n        else\n        {\n            patch.Set(path, value.ToMemory().Span);\n        }\n    }\n\n    private static void SetOrClear<T>(ref JsonPatch patch, ReadOnlySpan<byte> path, T? value)\n        where T : class, IJsonModel<T>\n    {\n        if (value is null)\n        {\n            patch.Remove(path);\n        }\n        else\n        {\n            patch.Set(\n                path,\n                ModelReaderWriter.Write(value, ModelReaderWriterOptions.Json, AzureAIAgentServerResponsesContext.Default).ToMemory().Span);\n        }\n    }\n}\n",
+      "contentHash": "263ff802ebb4a08c1996dc87d630e8f12e841153aeeae401c2074024fc90b6c4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseItemAttributionExtensions.cs",
+      "startLine": 1,
+      "endLine": 427,
+      "kind": "handwritten-marker",
+      "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponsesModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Factory for creating model instances with specific values for testing and mocking.\n/// Provides a curated subset of factory methods with cleaner parameter names,\n/// delegating to the internal <c>AgentServerResponsesModelFactory</c>.\n/// </summary>\n/// <remarks>\n/// Most model types now have public constructors (via @@usage) and can be\n/// constructed directly. This factory is primarily useful for types where\n/// all-defaults construction is convenient for tests.\n/// </remarks>\n[Experimental(\"OPENAI001\")]\npublic static class ResponsesModelFactory\n{\n    /// <summary>Creates a <see cref=\"ResponseObject\"/> instance for mocking.</summary>\n    /// <param name=\"id\">The unique response identifier.</param>\n    /// <param name=\"model\">The model name (e.g. \"gpt-4o\").</param>\n    /// <param name=\"status\">The response status.</param>\n    /// <param name=\"createdAt\">The creation timestamp.</param>\n    /// <param name=\"error\">The error, if any.</param>\n    /// <param name=\"output\">The output items.</param>\n    /// <returns>A new <see cref=\"ResponseObject\"/> instance.</returns>\n    public static ResponseObject ResponseObject(\n        string id = default!,\n        string model = default!,\n        ResponseStatus? status = default,\n        DateTimeOffset createdAt = default,\n        ResponseErrorInfo error = default!,\n        IEnumerable<OutputItem> output = default!)\n    {\n        return AgentServerResponsesModelFactory.ResponseObject(\n            id: id,\n            model: model,\n            status: status,\n            createdAt: createdAt,\n            error: error,\n            output: output);\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseErrorInfo\"/> instance for mocking.</summary>\n    /// <param name=\"code\">The error code.</param>\n    /// <param name=\"message\">The error message.</param>\n    /// <returns>A new <see cref=\"ResponseErrorInfo\"/> instance.</returns>\n    public static ResponseErrorInfo ResponseErrorInfo(\n        ResponseErrorCode code = default,\n        string message = default!)\n    {\n        return AgentServerResponsesModelFactory.ResponseErrorInfo(\n            code: code,\n            message: message);\n    }\n\n    /// <summary>Creates a <see cref=\"ResponseCreatedEvent\"/> instance for mocking.</summary>\n    /// <param name=\"response\">The response object.</param>\n    /// <param name=\"sequenceNumber\">The SSE sequence number.</param>\n    /// <returns>A new <see cref=\"ResponseCreatedEvent\"/> instance.</returns>\n    public static ResponseCreatedEvent ResponseCreatedEvent(\n        ResponseObject response = default!,\n        long sequenceNumber = default)\n    {\n        return AgentServerResponsesModelFactory.ResponseCreatedEvent(\n            response: response,\n            sequenceNumber: sequenceNumber);\n    }\n}\n",
+      "contentHash": "ab4d495ada9a01ca2bcf04df59ba2a416e4bfdfe6e16afa644905c2dbb1baf53",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponsesModelFactory.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "kind": "handwritten-marker",
+      "id": "0e3f8cea01fa1e7b73f359a45d6e0bcb82618b628a457ae5e9bd7d977fa0c583"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseSnapshotExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\nusing System.Diagnostics.CodeAnalysis;\n\nnamespace Azure.AI.AgentServer.Responses.Models;\n\n/// <summary>\n/// Extension methods for creating immutable snapshots of <see cref=\"ResponseObject\"/> objects.\n/// </summary>\n[Experimental(\"OPENAI001\")]\npublic static class ResponseSnapshotExtensions\n{\n    /// <summary>\n    /// Creates an immutable deep copy of the <see cref=\"ResponseObject\"/> via\n    /// <see cref=\"ModelReaderWriter\"/> round-trip serialization.\n    /// </summary>\n    /// <param name=\"response\">The source response to snapshot.</param>\n    /// <returns>\n    /// A new <see cref=\"ResponseObject\"/> instance that is fully independent of the original.\n    /// Mutations to the original do not affect the snapshot and vice versa.\n    /// </returns>\n    /// <remarks>\n    /// Round-trips through <see cref=\"IPersistableModel{T}\"/> with runtime type dispatch.\n    /// This guarantees all properties — including polymorphic <see cref=\"OutputItem\"/> subtypes,\n    /// <see cref=\"BinaryData\"/> union fields, and additional binary data properties — are\n    /// fully serialized and deserialized into an independent object graph.\n    /// </remarks>\n    public static ResponseObject Snapshot(this ResponseObject response)\n    {\n        BinaryData data = Internal.ModelJson.Write(response, ModelReaderWriterOptions.Json);\n        return Internal.ModelJson.Read<ResponseObject>(data, ModelReaderWriterOptions.Json)\n            ?? throw new InvalidOperationException($\"Failed to deserialize snapshot of {nameof(ResponseObject)}.\");\n    }\n\n    /// <summary>\n    /// If the event is a lifecycle event that embeds a <see cref=\"ResponseObject\"/> reference,\n    /// replaces it with an immutable snapshot of the given <paramref name=\"accumulator\"/>.\n    /// Non-lifecycle events are left unchanged.\n    /// </summary>\n    /// <param name=\"evt\">The event whose embedded Response to replace.</param>\n    /// <param name=\"accumulator\">\n    /// The mutable accumulator <see cref=\"ResponseObject\"/> that has been updated by\n    /// <c>UpdateFromEvent</c>. A snapshot of this is set on the event.\n    /// </param>\n    /// <remarks>\n    /// The handler's local Response object may not have accumulated output items.\n    /// The SDK's accumulator (<c>execution.Response</c>) is the authoritative state.\n    /// Snapshotting the accumulator onto the event ensures the buffered event's payload\n    /// reflects the full accumulated state at emission time.\n    /// </remarks>\n    public static void SnapshotEmbeddedResponse(this ResponseStreamEvent evt, ResponseObject accumulator)\n    {\n        switch (evt)\n        {\n            case ResponseCreatedEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n            case ResponseInProgressEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n            case ResponseCompletedEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n            case ResponseFailedEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n            case ResponseIncompleteEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n            case ResponseQueuedEvent e:\n                e.Response = accumulator.Snapshot();\n                break;\n        }\n    }\n}\n",
+      "contentHash": "1216640e226eb616442342162c514eb31a12de353bba55da636d87dce6b53c7c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseSnapshotExtensions.cs",
+      "startLine": 1,
+      "endLine": 77,
+      "kind": "handwritten-marker",
+      "id": "8484430ae27d750479ac13d99d63d5fc1251df5c19483bd68be7248d95666061"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Azure.AI.AgentServer.Responses.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <!-- Server-side ASP.NET Core library — no netstandard2.0 support needed. -->\n    <RequiredTargetFrameworks>$(RequiredRunnableTargetFrameworks)</RequiredTargetFrameworks>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <RootNamespace>Azure.AI.AgentServer.Responses</RootNamespace>\n    <Version>1.0.0</Version>\n    <Description>An SDK for building ASP.NET Core servers that implement the Azure AI Responses API.</Description>\n    <PackageTags>Microsoft Azure AI Agent Server Responses API SSE Streaming</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n    <Nullable>enable</Nullable>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <FrameworkReference Include=\"Microsoft.AspNetCore.App\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n    <PackageReference Include=\"OpenAI\" />\n    <!-- Pinned to the released 3.0.0 package (see overrides/Azure.AI.AgentServer.Responses.Packages.props)\n         so this package does not depend on an unreleased Azure.AI.Extensions.OpenAI version. -->\n    <PackageReference Include=\"Azure.AI.Extensions.OpenAI\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.AI.AgentServer.Core\" />\n  </ItemGroup>\n\n  <!-- Exclude TypeSpec compilation output (used only for copy to Generated/) -->\n  <ItemGroup>\n    <Compile Remove=\"TypeSpec/tsp-output/**\" />\n    <None Remove=\"TypeSpec/tsp-output/**\" />\n  </ItemGroup>\n\n  <!-- Re-include hand-written custom partials (Optional, CodeGenStubs, etc.) -->\n  <ItemGroup>\n    <Compile Include=\"TypeSpec/tsp-output/src/Custom/*.cs\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "2f34e4cea5767262af7550771ed925eefadd50fee0940bccc295d1c8cc403f27",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/src/Azure.AI.AgentServer.Responses.csproj"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-agentserver-responses\ncommit: dab3a429edcec3c972a1379b728d0045d9d602bf\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: eng/http-client-csharp-emitter-package.json\nentrypointFile: client.tsp\nadditionalDirectories:\n  - specification/ai-foundry/data-plane/Foundry/src/agents\n  - specification/ai-foundry/data-plane/Foundry/src/common\n  - specification/ai-foundry/data-plane/Foundry/src/memory-stores\n  - specification/ai-foundry/data-plane/Foundry/src/openai\n  - specification/ai-foundry/data-plane/Foundry/src/openai/conversations\n  - specification/ai-foundry/data-plane/Foundry/src/openai/responses\n  - specification/ai-foundry/data-plane/Foundry/src/skills\n  - specification/ai-foundry/data-plane/Foundry/src/toolboxes\n  - specification/ai-foundry/data-plane/Foundry/src/tools\n",
+      "contentHash": "f685263245a453ca07cb328fbb94f8f7ac56c8938671209c81b15cec5d16da57",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/agentserver/Azure.AI.AgentServer.Responses/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "c6237003ff0549e4a715bbe03d4adda69ab2674318a58a41ac7354694553d93f",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "084aa60feca2333a25669043c0c5d0a6ee4cc756263d0f8e1c885bb5e89fe96c",
+        "category": "Model overrides",
+        "subtype": "Error model factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Constructs ApiError with empty collections when omitted and null misalignment and additional binary properties.",
+        "handwrittenRationale": "Factory implementation is under src/Custom/, outside Generated/.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ApiError"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 32,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "6d3a794ca3224a85c13d0e7a4e439b0344a721eca8fc306d9f5520f1ee07be77",
+        "category": "Model overrides",
+        "subtype": "Error envelope factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a factory constructing ApiErrorResponse from its error with null additional binary properties.",
+        "handwrittenRationale": "The factory method is implemented outside Generated/ in src/Custom/.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ApiErrorResponse"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 59,
+            "endLine": 65
+          }
+        ]
+      },
+      {
+        "key": "4a373497db301b516f65edf5c17cf2de1eae98962f8d0a9b7b4e9cf064b7b5e2",
+        "category": "Model overrides",
+        "subtype": "Shared error model factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Exposes a public mocking factory through the internal factory, converting the error code to a string for OpenAIModelFactory.CreateError.",
+        "handwrittenRationale": "Both forwarding and construction methods are in supplied src/Custom/ files.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ResponseErrorInfo",
+          "ResponsesModelFactory.ResponseErrorInfo"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 67,
+            "endLine": 76
+          },
+          {
+            "id": "0e3f8cea01fa1e7b73f359a45d6e0bcb82618b628a457ae5e9bd7d977fa0c583",
+            "startLine": 48,
+            "endLine": 59
+          }
+        ]
+      },
+      {
+        "key": "716a23ef3e615a40ac7fee16e52aed2939d6436864fb7b7a115266e873516008",
+        "category": "Model overrides",
+        "subtype": "Response model factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a public response factory whose implementation fixes Object to response, substitutes UtcNow for a default creation time, and copies supplied output items.",
+        "handwrittenRationale": "The public factory and internal implementation are outside Generated/.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ResponseObject",
+          "ResponsesModelFactory.ResponseObject"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 86,
+            "endLine": 112
+          },
+          {
+            "id": "0e3f8cea01fa1e7b73f359a45d6e0bcb82618b628a457ae5e9bd7d977fa0c583",
+            "startLine": 31,
+            "endLine": 46
+          }
+        ]
+      },
+      {
+        "key": "897350051b275a2e90a1340379596cbac66f14707b1fa685927e1b9d77c18d2d",
+        "category": "Model overrides",
+        "subtype": "Event model factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a response-created event factory, assigning the response and casting the supplied long sequence number to int.",
+        "handwrittenRationale": "The paired public and internal methods are implemented in src/Custom/.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ResponseCreatedEvent",
+          "ResponsesModelFactory.ResponseCreatedEvent"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 118,
+            "endLine": 127
+          },
+          {
+            "id": "0e3f8cea01fa1e7b73f359a45d6e0bcb82618b628a457ae5e9bd7d977fa0c583",
+            "startLine": 65,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "750f5089c9e84204a1f732b63c156bbc9945471ac29d7526e4b1b2d8bcfdb2da",
+        "category": "Model overrides",
+        "subtype": "Deletion result factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Constructs a deletion result with the supplied ID, fixed response object kind and Deleted set to true.",
+        "handwrittenRationale": "The implementation resides in src/Custom/, not Generated/.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.DeleteResponseResult"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 129,
+            "endLine": 135
+          }
+        ]
+      },
+      {
+        "key": "5d398e449a0bc4601824b959486da16c785e2d65de18be0cccbc1cb72cf70162",
+        "category": "Model overrides",
+        "subtype": "Token usage factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Builds ResponseUsage with default detail objects and long-to-int token count conversions.",
+        "handwrittenRationale": "The factory implementation is in the handwritten src/Custom/ folder.",
+        "symbols": [
+          "AgentServerResponsesModelFactory.ResponseUsage"
+        ],
+        "evidence": [
+          {
+            "id": "a8ffd46f846e54e9777b20e1d63a9f1c78057bb703c832f22d79f093b332c868",
+            "startLine": 144,
+            "endLine": 161
+          }
+        ]
+      },
+      {
+        "key": "5ab859326fb4ede08b19765e5cb916030070bd558e74b64f100ee388607d69da",
+        "category": "Convenience methods",
+        "subtype": "Conversation identifier extraction",
+        "pattern": "value-parsing-helper",
+        "generatorAddressable": "yes",
+        "explanation": "Returns the request's ConversationOptions.ConversationId, normalizing an empty identifier to null.",
+        "handwrittenRationale": "The extension body is outside Generated/ in src/Custom/.",
+        "symbols": [
+          "CreateResponseExtensions.GetConversationId"
+        ],
+        "evidence": [
+          {
+            "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18",
+            "startLine": 28,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "5ee3a20e3abdc4a3801324f75b1894ff5573095aa6eab53af839675c4121fe47",
+        "category": "Model overrides",
+        "subtype": "Copied input collection",
+        "pattern": "model-collection-defensive-copy",
+        "generatorAddressable": "yes",
+        "explanation": "Returns a new list of the already-typed input items, or an empty list for null input; the extension delegates to this helper.",
+        "handwrittenRationale": "Both helper and extension have executable bodies under src/Custom/.",
+        "symbols": [
+          "BinaryDataExpansionHelpers.ExpandInput",
+          "CreateResponseExtensions.GetInputExpanded"
+        ],
+        "evidence": [
+          {
+            "id": "5004bf685209b855fad220694165ed44b86ee35b6fe612c8402dc082bb3bd121",
+            "startLine": 18,
+            "endLine": 28
+          },
+          {
+            "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18",
+            "startLine": 52,
+            "endLine": 56
+          }
+        ]
+      },
+      {
+        "key": "09a770c3bc35bdf97329d9859a8188b94a78b15a1aef564a6f3134b2cbf0d98b",
+        "category": "Convenience methods",
+        "subtype": "Input text aggregation",
+        "pattern": "model-collection-helpers",
+        "generatorAddressable": "yes",
+        "explanation": "Selects input-text content from message input items and joins the texts with newlines.",
+        "handwrittenRationale": "The internal extension has an explicit LINQ aggregation outside Generated/.",
+        "symbols": [
+          "CreateResponseExtensions.GetInputText"
+        ],
+        "evidence": [
+          {
+            "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18",
+            "startLine": 72,
+            "endLine": 83
+          }
+        ]
+      },
+      {
+        "key": "3b655c4ed247af9991afe0d12daa3eecfa323bc79cc04d2e7a9d56fc21cd1716",
+        "category": "Serialization",
+        "subtype": "Instruction string JSON encoding",
+        "pattern": "union-json-codec",
+        "generatorAddressable": "yes",
+        "explanation": "Converts non-null request instructions to JSON-encoded BinaryData with FromObjectAsJson rather than storing unquoted string bytes.",
+        "handwrittenRationale": "The explicit encoding extension is implemented in src/Custom/.",
+        "symbols": [
+          "CreateResponseExtensions.GetInstructionsBinaryData"
+        ],
+        "evidence": [
+          {
+            "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18",
+            "startLine": 85,
+            "endLine": 106
+          }
+        ]
+      },
+      {
+        "key": "e1b5964ec9bc4ec107edc3de1a73f928b3be787d3257294b4ff649b5619e071f",
+        "category": "Convenience methods",
+        "subtype": "Sequence text aggregation",
+        "pattern": "model-collection-helpers",
+        "generatorAddressable": "yes",
+        "explanation": "Walks message items and their content, collecting input-text parts and joining them with newlines.",
+        "handwrittenRationale": "Explicit nested loops implement the public helper in src/Custom/, outside Generated/.",
+        "symbols": [
+          "ItemExtensions.GetInputText"
+        ],
+        "evidence": [
+          {
+            "id": "ffdaa337fe4ad545be4d591cc0cdf83e69528c6f809a2180896bbb8f3252ed63",
+            "startLine": 26,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "765a11c68adfb77f5fb2852d1f32a52558ddaa2d2e6277c51730b03e18f94bb8",
+        "category": "Model overrides",
+        "subtype": "Copied instruction collection",
+        "pattern": "model-collection-defensive-copy",
+        "generatorAddressable": "yes",
+        "explanation": "Returns a new List<Item> copied from response.Instructions.",
+        "handwrittenRationale": "The extension body is in src/Custom/, outside Generated/.",
+        "symbols": [
+          "ResponseExtensions.GetInstructionItems"
+        ],
+        "evidence": [
+          {
+            "id": "c0057f5862668e8d9ac389906a73a4362eddf0464c25bf05fbdfac3143bd2808",
+            "startLine": 27,
+            "endLine": 31
+          }
+        ]
+      },
+      {
+        "key": "59e556ce8e3757bbbd7d3d79ab4b8a173c3a2f4b2072f01ae58b95e13824070a",
+        "category": "Convenience methods",
+        "subtype": "Instruction replacement overloads",
+        "pattern": "alternative-input-forms",
+        "generatorAddressable": "yes",
+        "explanation": "Replaces response instructions from either a string converted into a developer message or a list of items, clearing the existing collection first.",
+        "handwrittenRationale": "Both overloads contain explicit collection mutation in src/Custom/.",
+        "symbols": [
+          "ResponseExtensions.SetInstructions"
+        ],
+        "evidence": [
+          {
+            "id": "c0057f5862668e8d9ac389906a73a4362eddf0464c25bf05fbdfac3143bd2808",
+            "startLine": 41,
+            "endLine": 68
+          }
+        ]
+      },
+      {
+        "key": "ebace5258214312e55b213c935d822a8e145b59a457b4937b0f80b14799d5c46",
+        "category": "Model overrides",
+        "subtype": "Patch-backed response identifier",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds an internal read/write ResponseId extension property backed by the response_id JSON patch field; null removes the field.",
+        "handwrittenRationale": "The extension property and patch setter implementation are in src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.ResponseId"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 55,
+            "endLine": 62
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 365,
+            "endLine": 398
+          }
+        ]
+      },
+      {
+        "key": "f8d77e6894bd5235628fa3f293c251bc7b90b1801141de6948c0de1f91e79ff6",
+        "category": "Model overrides",
+        "subtype": "Patch-backed typed agent references",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Adds AgentReference extension properties on ResponseItem, ResponseResult and CreateResponseOptions, reading typed JSON models from agent_reference and setting or removing the patch field.",
+        "handwrittenRationale": "Explicit extension declarations and ModelReaderWriter conversion code are supplied under src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.AgentReference"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 64,
+            "endLine": 69
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 88,
+            "endLine": 93
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 145,
+            "endLine": 150
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 375,
+            "endLine": 387
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 413,
+            "endLine": 425
+          }
+        ]
+      },
+      {
+        "key": "2d251a2ad8e806cac6348117a6f55cc3ea8a9bb604de77d60444e0ea1586f643",
+        "category": "Model overrides",
+        "subtype": "Patch-backed attribution JSON",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Exposes created_by as nullable BinaryData on ResponseItem, preserving its JSON bytes and removing the patch entry on null.",
+        "handwrittenRationale": "The extension property and JSON byte accessors are implemented outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.CreatedBy"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 71,
+            "endLine": 76
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 370,
+            "endLine": 373
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 401,
+            "endLine": 410
+          }
+        ]
+      },
+      {
+        "key": "e8a0c9cdf549c540b91cef3bf57c3ea71f8cfafa7fe375cd6b0873af2fa5c524",
+        "category": "Model overrides",
+        "subtype": "Patch-backed session identifiers",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds read/write AgentSessionId extension properties on responses and create options, backed by agent_session_id.",
+        "handwrittenRationale": "Both extension declarations reside in src/Custom/ and call explicit patch helpers.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.AgentSessionId"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 79,
+            "endLine": 86
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 136,
+            "endLine": 143
+          }
+        ]
+      },
+      {
+        "key": "9375c1187eebc47c116e331d026918c8c33c7a066f068702dff173e1dd920e5d",
+        "category": "Serialization",
+        "subtype": "Unix timestamp projection",
+        "pattern": "datetime-wire-normalization",
+        "generatorAddressable": "yes",
+        "explanation": "Maps completed_at Unix seconds to nullable DateTimeOffset and writes non-null values back as Unix seconds, removing the patch field for null.",
+        "handwrittenRationale": "Explicit time conversion and patch mutation are outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.CompletedAt"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 95,
+            "endLine": 100
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 318,
+            "endLine": 339
+          }
+        ]
+      },
+      {
+        "key": "c7648d297a651216fd502171a94243a587319934377f6e2a0158bbaba0ef1088",
+        "category": "Convenience methods",
+        "subtype": "Output text aggregation",
+        "pattern": "model-collection-helpers",
+        "generatorAddressable": "yes",
+        "explanation": "Concatenates OutputText parts from MessageResponseItem outputs without separators and returns null when no text part was encountered.",
+        "handwrittenRationale": "The extension property's explicit traversal is under src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.OutputText"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 107,
+            "endLine": 133
+          }
+        ]
+      },
+      {
+        "key": "296f7a9f45f9520bf2c5753d0f105eb7f193e5b99af6a92f307a0b1566182da8",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains internal access to the deprecated agent JSON field through DeprecatedAgent after it ceased being a modeled CreateResponse property.",
+        "handwrittenRationale": "The compatibility accessor is explicitly implemented in src/Custom/, with its earlier field usage documented immediately above.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.DeprecatedAgent"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 152,
+            "endLine": 156
+          }
+        ]
+      },
+      {
+        "key": "6e9f01cf5d92bc7e183b2bb03327a9b44285397128a5f774401950bff5f4bf02",
+        "category": "Model overrides",
+        "subtype": "Patch-backed stream item identifier",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds nullable read/write ItemId to StreamingResponseUpdate through its item_id JSON patch field.",
+        "handwrittenRationale": "The extension getter and setter are outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.ItemId"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 159,
+            "endLine": 166
+          }
+        ]
+      },
+      {
+        "key": "ed92da45f5f28ff85326a5d0929250be5fb70bb7c4c7132d869187d33c82acad",
+        "category": "Model overrides",
+        "subtype": "Patch-backed stream index",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Adds nullable integer OutputIndex on StreamingResponseUpdate, reading output_index and removing the field when assigned null.",
+        "handwrittenRationale": "The patch-backed extension property is implemented in src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.OutputIndex"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 168,
+            "endLine": 183
+          }
+        ]
+      },
+      {
+        "key": "19dfc2c200d862ccf2148dfde8cf7a7a833c6d45fe0875636f40fe656ec42a3d",
+        "category": "Model overrides",
+        "subtype": "Patch-backed stream delta",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds nullable read/write Delta to StreamingResponseUpdate backed by the delta patch field.",
+        "handwrittenRationale": "The extension declaration is in src/Custom/, not Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Delta"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 185,
+            "endLine": 190
+          }
+        ]
+      },
+      {
+        "key": "8e6e60b347b403f1be9dfdb4f1484e73a8c3e09d056640ead55a4f40ee455dd0",
+        "category": "Model overrides",
+        "subtype": "Patch-backed stream input",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds nullable read/write Input to StreamingResponseUpdate backed by the input patch field.",
+        "handwrittenRationale": "The extension declaration is outside Generated/ in src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Input"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 192,
+            "endLine": 197
+          }
+        ]
+      },
+      {
+        "key": "a03dbca9e5d348619c679de5832b74aed382c5e445ef0c4fcc7ef2e4b037b49b",
+        "category": "Model overrides",
+        "subtype": "Patch-backed typed status",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Projects McpToolCallItem's status patch string as nullable McpToolCallStatus and uses the enum serial-string conversion when setting it.",
+        "handwrittenRationale": "Explicit enum and patch conversion code is under src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Status"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 200,
+            "endLine": 212
+          }
+        ]
+      },
+      {
+        "key": "34b92c48572524e3a2cf991c847446e914e9b63471384ef1fb50d306921d61c6",
+        "category": "Model overrides",
+        "subtype": "Patch-backed approval identifier",
+        "pattern": "model-property-alias",
+        "generatorAddressable": "yes",
+        "explanation": "Adds nullable ApprovalRequestId on McpToolCallItem backed by approval_request_id.",
+        "handwrittenRationale": "The extension is implemented outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.ApprovalRequestId"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 214,
+            "endLine": 222
+          }
+        ]
+      },
+      {
+        "key": "5c5d5972acb26f1557f6b524e45a9dd3280ae94ba46640accc06632e72292052",
+        "category": "Model overrides",
+        "subtype": "Patch-backed content JSON",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a BinaryData PromptCacheBreakpoint extension over the prompt_cache_breakpoint JSON field of ResponseContentPart.",
+        "handwrittenRationale": "The explicit patch-backed extension is in src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.PromptCacheBreakpoint"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 225,
+            "endLine": 235
+          }
+        ]
+      },
+      {
+        "key": "d44f1725ea8a74a8723f32fd31715922702d8c5201a6b6fa72ebae3dc6724494",
+        "category": "Model overrides",
+        "subtype": "Hidden serialized property projection",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Reads CustomToolCallItem.Namespace from its patch, falling back to the serialized namespace property; setters update or remove the patch field.",
+        "handwrittenRationale": "The extension and serialization fallback are implemented under src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Namespace"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 238,
+            "endLine": 249
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 341,
+            "endLine": 351
+          }
+        ]
+      },
+      {
+        "key": "f4b5032e448dbfea0d3b7094c1b03eb939ed9de3a99deef5ddf4dbc8a4d6eb4f",
+        "category": "Model overrides",
+        "subtype": "Patch-backed asynchronous flag",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a nullable Async boolean over CustomToolCallItem's async JSON field, removing it on null.",
+        "handwrittenRationale": "The getter and explicit setter body are outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Async"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 251,
+            "endLine": 268
+          }
+        ]
+      },
+      {
+        "key": "8567706b8dbaaedbda4bb6c8b841321d20bab66670e7453446f742222e4c1501",
+        "category": "Model overrides",
+        "subtype": "Typed caller projection with serialized fallback",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "explanation": "Adds typed Caller extensions for custom tool calls and outputs, reading the patch first and otherwise deserializing the serialized caller property; setters update the patch.",
+        "handwrittenRationale": "Both declarations and the serialization fallback are in src/Custom/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Caller"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 270,
+            "endLine": 289
+          },
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 353,
+            "endLine": 363
+          }
+        ]
+      },
+      {
+        "key": "edcbb6b4047e18e68430c3c779e73261c6fc74073400a59ee4916bd1117ccd7b",
+        "category": "Model overrides",
+        "subtype": "Common reasoning text accessor",
+        "pattern": "polymorphic-value-accessor",
+        "generatorAddressable": "yes",
+        "explanation": "Exposes Text on ReasoningSummaryPart by returning the text subtype's Text or null for other variants.",
+        "handwrittenRationale": "The extension accessor is declared outside Generated/.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.Text"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 291,
+            "endLine": 298
+          }
+        ]
+      },
+      {
+        "key": "2b18a7f59f171a6d9a24dde71d478e2757f378e9772fe513612ac3f2bf4338b5",
+        "category": "Serialization",
+        "subtype": "Null-aware patch decoding",
+        "pattern": "conditional-field-serialization",
+        "generatorAddressable": "yes",
+        "explanation": "Treats removed, absent, empty and whitespace-trimmed JSON null patch values as missing before invoking typed getters.",
+        "handwrittenRationale": "The explicit raw JSON presence check is outside Generated/ and is shared by the supplied typed accessors.",
+        "symbols": [
+          "ResponseItemAttributionExtensions.TryGetValueJson"
+        ],
+        "evidence": [
+          {
+            "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+            "startLine": 300,
+            "endLine": 311
+          }
+        ]
+      },
+      {
+        "key": "f495e9a6ce405653ad168da114017aa1cb4141fd2480b4daa0d2758c0ecc03a1",
+        "category": "Model overrides",
+        "subtype": "Serialized deep copy",
+        "pattern": "model-copy-update-helper",
+        "generatorAddressable": "yes",
+        "explanation": "Creates an independent ResponseObject by writing and reading it using ModelJson with JSON options, throwing if the read returns null.",
+        "handwrittenRationale": "The explicit snapshot helper is implemented outside Generated/.",
+        "symbols": [
+          "ResponseSnapshotExtensions.Snapshot"
+        ],
+        "evidence": [
+          {
+            "id": "8484430ae27d750479ac13d99d63d5fc1251df5c19483bd68be7248d95666061",
+            "startLine": 30,
+            "endLine": 35
+          }
+        ]
+      },
+      {
+        "key": "203bf5d6f450c693423464e45ff7b8027d21896e25f00f0b681de7cb67aa2d92",
+        "category": "SSE / streaming",
+        "subtype": "Lifecycle event payload snapshots",
+        "pattern": "sse-typed-event-stream",
+        "generatorAddressable": "yes",
+        "explanation": "Replaces embedded response references on six lifecycle event variants with snapshots of the supplied accumulator; other variants are unchanged.",
+        "handwrittenRationale": "The explicit event-type dispatch and replacement code is under src/Custom/.",
+        "symbols": [
+          "ResponseSnapshotExtensions.SnapshotEmbeddedResponse"
+        ],
+        "evidence": [
+          {
+            "id": "8484430ae27d750479ac13d99d63d5fc1251df5c19483bd68be7248d95666061",
+            "startLine": 53,
+            "endLine": 76
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "084aa60feca2333a25669043c0c5d0a6ee4cc756263d0f8e1c885bb5e89fe96c",
+        "status": "accepted",
+        "reason": "The internal factory initializes three omitted collections and passes null for misalignment and additional properties at the cited lines; the file is outside Generated/."
+      },
+      {
+        "key": "6d3a794ca3224a85c13d0e7a4e439b0344a721eca8fc306d9f5520f1ee07be77",
+        "status": "accepted",
+        "reason": "The cited handwritten factory creates ApiErrorResponse with the error and null additional properties; model-factory-method describes its shape."
+      },
+      {
+        "key": "4a373497db301b516f65edf5c17cf2de1eae98962f8d0a9b7b4e9cf064b7b5e2",
+        "status": "accepted",
+        "reason": "The public method delegates to the internal method, which converts the code to a string and calls OpenAIModelFactory.CreateError; both cited implementations are outside Generated/."
+      },
+      {
+        "key": "716a23ef3e615a40ac7fee16e52aed2939d6436864fb7b7a115266e873516008",
+        "status": "accepted",
+        "reason": "The public factory forwards to an internal factory that fixes Object, defaults CreatedAt and populates OutputItems; the two cited files are handwritten."
+      },
+      {
+        "key": "897350051b275a2e90a1340379596cbac66f14707b1fa685927e1b9d77c18d2d",
+        "status": "accepted",
+        "reason": "The public and internal methods construct a ResponseCreatedEvent with a cast sequence number and assigned response; the cited lines identify both."
+      },
+      {
+        "key": "750f5089c9e84204a1f732b63c156bbc9945471ac29d7526e4b1b2d8bcfdb2da",
+        "status": "accepted",
+        "reason": "The handwritten method calls the deletion-result constructor with supplied ID, fixed kind and true Deleted value at the cited lines."
+      },
+      {
+        "key": "5d398e449a0bc4601824b959486da16c785e2d65de18be0cccbc1cb72cf70162",
+        "status": "accepted",
+        "reason": "The cited handwritten factory initializes missing detail objects and casts the three long token counts to int."
+      },
+      {
+        "key": "5ab859326fb4ede08b19765e5cb916030070bd558e74b64f100ee388607d69da",
+        "status": "accepted",
+        "reason": "The body reads the already-typed ConversationId and maps null or empty to null; the comment's extra claim about parsing JSON does not describe this implementation."
+      },
+      {
+        "key": "5ee3a20e3abdc4a3801324f75b1894ff5573095aa6eab53af839675c4121fe47",
+        "status": "accepted",
+        "reason": "The helper creates a new List<Item> or an empty list for null, and the extension delegates to it; neither body expands raw BinaryData despite its stale documentation."
+      },
+      {
+        "key": "09a770c3bc35bdf97329d9859a8188b94a78b15a1aef564a6f3134b2cbf0d98b",
+        "status": "accepted",
+        "reason": "The internal extension selects InputText parts from typed message items and joins them with newlines in the cited handwritten body."
+      },
+      {
+        "key": "3b655c4ed247af9991afe0d12daa3eecfa323bc79cc04d2e7a9d56fc21cd1716",
+        "status": "revised",
+        "reason": "The implementation JSON-encodes one string into BinaryData, not a union property with variant dispatch; use a pattern for JSON-encoded string storage.",
+        "finding": {
+          "key": "3b655c4ed247af9991afe0d12daa3eecfa323bc79cc04d2e7a9d56fc21cd1716",
+          "category": "Serialization",
+          "subtype": "JSON-encoded string value",
+          "explanation": "Returns null for absent request instructions and otherwise JSON-encodes the string into BinaryData with FromObjectAsJson.",
+          "pattern": "json-encoded-string-value",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The explicit conversion is implemented in src/Custom/CreateResponseExtensions.cs, outside Generated/.",
+          "symbols": [
+            "CreateResponseExtensions.GetInstructionsBinaryData"
+          ],
+          "evidence": [
+            {
+              "id": "b530631fa8a55c76ca9cfa19069a0009eeeb8ff204634eb5740e42a23ecdae18",
+              "startLine": 100,
+              "endLine": 106
+            }
+          ]
+        }
+      },
+      {
+        "key": "e1b5964ec9bc4ec107edc3de1a73f928b3be787d3257294b4ff649b5619e071f",
+        "status": "accepted",
+        "reason": "The nested loops collect InputText parts from ItemMessage instances and return their newline-joined text, independently of the request-specific helper."
+      },
+      {
+        "key": "765a11c68adfb77f5fb2852d1f32a52558ddaa2d2e6277c51730b03e18f94bb8",
+        "status": "accepted",
+        "reason": "The cited accessor copies response.Instructions into a new list; the documentation's claim of BinaryData decoding is not implemented."
+      },
+      {
+        "key": "59e556ce8e3757bbbd7d3d79ab4b8a173c3a2f4b2072f01ae58b95e13824070a",
+        "status": "accepted",
+        "reason": "The two handwritten overloads clear instructions and repopulate from either a developer-message item created from text or an item list."
+      },
+      {
+        "key": "ebace5258214312e55b213c935d822a8e145b59a457b4937b0f80b14799d5c46",
+        "status": "revised",
+        "reason": "This is an internal settable bridge to an otherwise read-only externally exposed field, not a public property alias; generator support for extending this external model is uncertain.",
+        "finding": {
+          "key": "ebace5258214312e55b213c935d822a8e145b59a457b4937b0f80b14799d5c46",
+          "category": "Model overrides",
+          "subtype": "Internal response ID setter bridge",
+          "explanation": "Adds an internal read/write ResponseId accessor on ResponseItem via its response_id JSON patch field, clearing that field when assigned null.",
+          "pattern": "internal-model-accessor-bridge",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The internal extension property and patch helpers are implemented in src/Custom/ outside Generated/.",
+          "symbols": [
+            "ResponseItemAttributionExtensions.ResponseId"
+          ],
+          "evidence": [
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 55,
+              "endLine": 62
+            },
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 388,
+              "endLine": 398
+            }
+          ]
+        }
+      },
+      {
+        "key": "f8d77e6894bd5235628fa3f293c251bc7b90b1801141de6948c0de1f91e79ff6",
+        "status": "accepted",
+        "reason": "Three extension scopes project the same agent_reference patch field as AgentReference and use handwritten JSON-model conversion helpers; cited locations cover the behavior."
+      },
+      {
+        "key": "2d251a2ad8e806cac6348117a6f55cc3ea8a9bb604de77d60444e0ea1586f643",
+        "status": "accepted",
+        "reason": "CreatedBy reads raw JSON bytes as BinaryData and removes or sets the patch field on assignment; the source and helper spans support this typed projection."
+      },
+      {
+        "key": "e8a0c9cdf549c540b91cef3bf57c3ea71f8cfafa7fe375cd6b0873af2fa5c524",
+        "status": "accepted",
+        "reason": "Both response and create-options extensions map AgentSessionId to the same patch field in handwritten code."
+      },
+      {
+        "key": "9375c1187eebc47c116e331d026918c8c33c7a066f068702dff173e1dd920e5d",
+        "status": "accepted",
+        "reason": "The accessor and cited helpers convert nullable completed_at seconds to and from DateTimeOffset with patch removal on null."
+      },
+      {
+        "key": "c7648d297a651216fd502171a94243a587319934377f6e2a0158bbaba0ef1088",
+        "status": "accepted",
+        "reason": "The getter concatenates OutputText parts from message output items without separators and returns null if none were seen."
+      },
+      {
+        "key": "296f7a9f45f9520bf2c5753d0f105eb7f193e5b99af6a92f307a0b1566182da8",
+        "status": "accepted",
+        "reason": "The adjacent comment explicitly identifies the earlier CreateResponse.Agent and deprecated agent field, while the accessor reads that field for old callers; this is Backcompat, not evidence that the generator can infer old API usage."
+      },
+      {
+        "key": "6e9f01cf5d92bc7e183b2bb03327a9b44285397128a5f774401950bff5f4bf02",
+        "status": "accepted",
+        "reason": "The handwritten extension maps ItemId reads and writes to the item_id patch field with the shared null-removal setter."
+      },
+      {
+        "key": "ed92da45f5f28ff85326a5d0929250be5fb70bb7c4c7132d869187d33c82acad",
+        "status": "accepted",
+        "reason": "The cited OutputIndex getter and setter use nullable int access, removing output_index on null and setting it otherwise."
+      },
+      {
+        "key": "19dfc2c200d862ccf2148dfde8cf7a7a833c6d45fe0875636f40fe656ec42a3d",
+        "status": "accepted",
+        "reason": "The extension supplies patch-backed read/write access to the stream update's delta field."
+      },
+      {
+        "key": "8e6e60b347b403f1be9dfdb4f1484e73a8c3e09d056640ead55a4f40ee455dd0",
+        "status": "accepted",
+        "reason": "The extension supplies patch-backed read/write access to the stream update's input field."
+      },
+      {
+        "key": "a03dbca9e5d348619c679de5832b74aed382c5e445ef0c4fcc7ef2e4b037b49b",
+        "status": "accepted",
+        "reason": "The handwritten property converts the patch status string to a nullable McpToolCallStatus and converts that typed value back on assignment."
+      },
+      {
+        "key": "34b92c48572524e3a2cf991c847446e914e9b63471384ef1fb50d306921d61c6",
+        "status": "accepted",
+        "reason": "ApprovalRequestId is added as a read/write extension on McpToolCallItem backed by approval_request_id in the cited code."
+      },
+      {
+        "key": "5c5d5972acb26f1557f6b524e45a9dd3280ae94ba46640accc06632e72292052",
+        "status": "accepted",
+        "reason": "PromptCacheBreakpoint exposes the patch's JSON as nullable BinaryData on ResponseContentPart with handwritten getter and setter."
+      },
+      {
+        "key": "d44f1725ea8a74a8723f32fd31715922702d8c5201a6b6fa72ebae3dc6724494",
+        "status": "revised",
+        "reason": "Namespace is a string-to-string accessor with a serialized-model fallback rather than a different typed projection; support for synthesizing the fallback over an external model is uncertain.",
+        "finding": {
+          "key": "d44f1725ea8a74a8723f32fd31715922702d8c5201a6b6fa72ebae3dc6724494",
+          "category": "Model overrides",
+          "subtype": "Serialized-field accessor fallback",
+          "explanation": "Reads CustomToolCallItem.Namespace from its patch, then from its serialized namespace property if absent, and writes or removes the patch field.",
+          "pattern": "serialized-model-field-accessor",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The external-model extension and serialization fallback are implemented in src/Custom/ outside Generated/.",
+          "symbols": [
+            "ResponseItemAttributionExtensions.Namespace"
+          ],
+          "evidence": [
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 238,
+              "endLine": 249
+            },
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 341,
+              "endLine": 351
+            }
+          ]
+        }
+      },
+      {
+        "key": "f4b5032e448dbfea0d3b7094c1b03eb939ed9de3a99deef5ddf4dbc8a4d6eb4f",
+        "status": "accepted",
+        "reason": "The property reads an optional boolean from the async patch path and explicitly removes that path when assigned null."
+      },
+      {
+        "key": "8567706b8dbaaedbda4bb6c8b841321d20bab66670e7453446f742222e4c1501",
+        "status": "revised",
+        "reason": "Typed Caller conversion is supported, but serialized fallback compensates for an external model's inaccessible property; the supplied evidence does not establish that the TypeSpec generator could reproduce this bridge.",
+        "finding": {
+          "key": "8567706b8dbaaedbda4bb6c8b841321d20bab66670e7453446f742222e4c1501",
+          "category": "Model overrides",
+          "subtype": "Typed caller with serialized fallback",
+          "explanation": "Custom tool call and output item Caller extensions read a typed ToolCallCaller from the patch or the serialized caller property and set or remove its patch value.",
+          "pattern": "model-property-typed-projection",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "Both external-model extensions and their handwritten serialized fallback are in src/Custom/ outside Generated/.",
+          "symbols": [
+            "ResponseItemAttributionExtensions.Caller"
+          ],
+          "evidence": [
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 270,
+              "endLine": 289
+            },
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 353,
+              "endLine": 363
+            }
+          ]
+        }
+      },
+      {
+        "key": "edcbb6b4047e18e68430c3c779e73261c6fc74073400a59ee4916bd1117ccd7b",
+        "status": "accepted",
+        "reason": "The extension returns Text only for ReasoningSummaryTextPart and null for other variants, as stated."
+      },
+      {
+        "key": "2b18a7f59f171a6d9a24dde71d478e2757f378e9772fe513612ac3f2bf4338b5",
+        "status": "revised",
+        "reason": "The helper handles JSON-null and missing values on reading, whereas conditional-field-serialization describes whether fields are written.",
+        "finding": {
+          "key": "2b18a7f59f171a6d9a24dde71d478e2757f378e9772fe513612ac3f2bf4338b5",
+          "category": "Serialization",
+          "subtype": "JSON null treated as missing",
+          "explanation": "Treats removed, absent, empty and whitespace-trimmed JSON null patch values as missing before patch-backed typed getters read them.",
+          "pattern": "json-null-as-missing",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The shared raw JSON presence check is handwritten in src/Custom/ outside Generated/.",
+          "symbols": [
+            "ResponseItemAttributionExtensions.TryGetValueJson"
+          ],
+          "evidence": [
+            {
+              "id": "2d8a6fc0a81d5780e17bdcc4098b4ee3761fbd9c90c059afffa597669d2652e0",
+              "startLine": 300,
+              "endLine": 311
+            }
+          ]
+        }
+      },
+      {
+        "key": "f495e9a6ce405653ad168da114017aa1cb4141fd2480b4daa0d2758c0ecc03a1",
+        "status": "accepted",
+        "reason": "Snapshot round-trips the response through ModelJson and throws if reading fails; it creates a mutable independent copy, not an immutable object despite the comment."
+      },
+      {
+        "key": "203bf5d6f450c693423464e45ff7b8027d21896e25f00f0b681de7cb67aa2d92",
+        "status": "revised",
+        "reason": "The code replaces existing lifecycle-event payloads with snapshots rather than building or parsing typed streaming events; selecting the mutable accumulator and emission-time snapshot is server lifecycle logic not evidently derivable from the TypeSpec contract.",
+        "finding": {
+          "key": "203bf5d6f450c693423464e45ff7b8027d21896e25f00f0b681de7cb67aa2d92",
+          "category": "SSE / streaming",
+          "subtype": "Lifecycle event payload snapshot",
+          "explanation": "For six response lifecycle event variants, replaces the embedded response with a snapshot of the supplied accumulator; leaves other event types unchanged.",
+          "pattern": "sse-event-payload-snapshot",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The lifecycle event switch and snapshot assignments are in src/Custom/ outside Generated/.",
+          "symbols": [
+            "ResponseSnapshotExtensions.SnapshotEmbeddedResponse"
+          ],
+          "evidence": [
+            {
+              "id": "8484430ae27d750479ac13d99d63d5fc1251df5c19483bd68be7248d95666061",
+              "startLine": 53,
+              "endLine": 76
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 8 of 641 eligible files were captured from 924 discovered files; budget-skipped validators, server, streaming and persistence implementations were not supplied and were not assessed.",
+      "Several comments describe older BinaryData or string-expansion behavior, but the supplied bodies copy already-typed collections instead. No shorthand parsing is inferred from those comments.",
+      "Attribution properties with the same extension-member name in the same file are represented together rather than given invented receiver-qualified symbols to create distinct identities.",
+      "ModelJson, OpenAIModelFactory, generated model definitions and runtime consumers are not supplied as evidence; statements about calls do not assert their unseen implementations. Snapshot copies are independent objects, not proven immutable types.",
+      "Only eight of 641 eligible source files were captured; the many listed skipped files, including hosting, validators, builders, orchestration, SSE handling and resilience, were not supplied, so this assessment cannot describe their customizations.",
+      "No generated counterpart, call sites or tests for the supplied custom files were included; these findings describe visible handwritten behaviors and do not verify their runtime effects or actual generator support.",
+      "Several documentation comments describe earlier raw BinaryData decoding, JSON-object ID parsing or immutable snapshots, while the current method bodies perform typed-list copies, direct ConversationId access and mutable deep-copy construction respectively; judgments follow executable source.",
+      "The package is described as a server-side ASP.NET Core library rather than a conventional generated SDK client; some cited helpers support server behavior, and whether every such helper changes a generator-produced API cannot be independently established from this slice."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/BuilderLifecycleState.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0688dc60fbc615e235f542a55c9bc5c0fbc764b80a7e0bf54b243ead361903b3"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemBuilder.cs",
+      "startLine": 1,
+      "endLine": 125,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0f5fde003a6a76ef6e355dc59e108303b1375625614fddafb5dc312326475a26"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemCodeInterpreterCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 148,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7c304b1867af2611e3fe649e0a591f1e5f20e9b1c761cc6de492c261ece1ad52"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemCustomToolCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 143,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bb7c656071221053cbdf95eb4d87f6af66a53effce90c9379aeb2e9be6127fd1"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemFileSearchCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f2e9885c05c842234f9679c933795ae277028ba62b5df895034b55e209d56696"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemFunctionCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 132,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dd319d8cda3b984a63931ce812f05c4e294446aab4b1c18d0cd79acf622ff4da"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemImageGenCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 125,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d984cbeaff1c1c48b7f1b7a4a1f2a9dbbdf0c7b01e2a3f9c8b120489708acd2f"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMcpCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 159,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4f05998ce191cf3b7fa8e50cf7b29c210cf3d85c4fb5115f2168cf1735333a9b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMcpListToolsBuilder.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3a3dc2ae9471b671efe26680c27c54fc2089a12204e045dc655c14d1973201ae"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemMessageBuilder.cs",
+      "startLine": 1,
+      "endLine": 234,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5332ee026952f35a526401953ba0d36c517a4a6f29033fbb41cf76175054f356"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemReasoningItemBuilder.cs",
+      "startLine": 1,
+      "endLine": 140,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f52a582a6b46ab20f6e8bbaa7f8527557482d6e3e16f07044172a9c95c508ce9"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/OutputItemWebSearchCallBuilder.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7173b439764f6e7842095ccdd3183a2d2374814147813333ffd8dada9b1f7aae"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/ReasoningSummaryPartBuilder.cs",
+      "startLine": 1,
+      "endLine": 110,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "238e21401e328ff3e41bda2808d099be20fcc156b1dc128a85e2dd853ac0a1ae"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/RefusalContentBuilder.cs",
+      "startLine": 1,
+      "endLine": 117,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e38eef239e386fd1ad8e69a662d8d7d64c239c38667cb28ae66b2578a98ffe16"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Builders/TextContentBuilder.cs",
+      "startLine": 1,
+      "endLine": 149,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4ad125889e73a4297bc4a9e0229b90a62a6767de37816e02d54cfc012c99b621"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/CreateResponsePersistRequest.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b7ac944c8356d438bd1cac6a480deaa966be812e91a202a3fc4327a0baaf5ef3"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/AgentServerResponsesModelFactory.cs",
+      "startLine": 1,
+      "endLine": 163,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "11417b823b48c218cc28d504517fbb89c9a8c64780ab075f6b44ca156a3da201"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/BinaryDataExpansionHelpers.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "05711c9cb375d55e693ba7d33a31db0c8afbf44543a83f86dbe316db9d74739c"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/CreateResponseExtensions.cs",
+      "startLine": 1,
+      "endLine": 107,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6a33ea2f0ff35fdd1624a51bae645d7fa731a6036aaf865f578fb78bbfbc08d7"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ItemExtensions.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "abee9a57bb39b0a29929605db74452be745e9aee449c904196fe12ed95af4214"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseExtensions.cs",
+      "startLine": 1,
+      "endLine": 69,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c066a645f004273d3e34d2304d735d33b6f33a1b56170f0256936c4f71d1cca9"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseItemAttributionExtensions.cs",
+      "startLine": 1,
+      "endLine": 427,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "263ff802ebb4a08c1996dc87d630e8f12e841153aeeae401c2074024fc90b6c4"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponseSnapshotExtensions.cs",
+      "startLine": 1,
+      "endLine": 77,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1216640e226eb616442342162c514eb31a12de353bba55da636d87dce6b53c7c"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/ResponsesModelFactory.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ab4d495ada9a01ca2bcf04df59ba2a416e4bfdfe6e16afa644905c2dbb1baf53"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/CreateResponsePayloadValidatorCustom.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "22bcff0efbe670b8975957af504e94869ad0f7d4648e7ec034831e66c2e74a9e"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/ItemValidatorCustom.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "19df8523b3a5c1363c2469ee072b7fec287383d5af8a8e79a2f5f616a89359ab"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/Validators/MetadataValidatorCustom.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bd7f77a8479d48a21359f2bb92fe13a4fc87186029851d28794b31817a1efaab"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Custom/WireFormatExtensions.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5162e8e397502261fdd6c335deab31db9998b23f30368320e92da9cd011be179"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/DataUrl.cs",
+      "startLine": 1,
+      "endLine": 174,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f6f491dcd60a32e6ef30dfc51c01402c01198d67c9aeeb48960688e382fe69b2"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/BadRequestException.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d1fedef34b175f7f78296a7c10f877be17d866f8911b7042a11c044837213b5a"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/PayloadValidationException.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a461c62ccce4f7043e6d8edfe8994180d5183349be62d97458b6a0d6f40c3bb3"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResourceNotFoundException.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f5020ab96053fdb5d77966539432fb4dc659f26fc3378c247b628b92fe9d09cb"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResponseValidationException.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "355c9ca919b6aacf6c9357417f5da6d3e61bb1a83af63bd5f11014afc974ca8e"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Exceptions/ResponsesApiException.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5d6c0785bec39c1f9295111a696066a39fbe39f1255abfed200dd0073557d724"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 132,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b55314dfa9a5772ec7e3f0713f96877bd50273f56f05036078c7c0a49084f507"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServer.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4eb143c52ba7036b151a24cc95aaa3c2e9a5e9ae1df05d4bad2c307c64e65766"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerEndpointRouteBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 189,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b117e4b349681c55857c978f957750a2d48820dc650b3253411563e5678f866b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerHostExtensions.cs",
+      "startLine": 1,
+      "endLine": 228,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "eccababcd14ebd941c2bb4ff868b1f6e423ff000704d3c7dcdbc91642b0d1562"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerServiceCollectionExtensions.cs",
+      "startLine": 1,
+      "endLine": 304,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "20f5af35983e3dd58718daff50d5b701634f58406cb914aa168ef047003099d3"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Hosting/ResponsesServerSettings.cs",
+      "startLine": 1,
+      "endLine": 166,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd36b6288260790b1dd673df6169d8f0d8857cc5d9eaa685ace968fe1821eb3c"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/InMemoryProviderOptions.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7f83faba2e96fe2f51560155a27846b4094d58d83e9d51f5be87caf02cda7a2c"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ApiErrorFactory.cs",
+      "startLine": 1,
+      "endLine": 232,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d3e4b44851a6d49bcb20592680892d2e6c83e9b4da23e96f0f791a085d18312d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ApiErrorResult.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5c60d0837e7dcaa718972121062c171585ff8bce1f4537f0f488a11ce359887"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/BinaryDataConverter.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "56574ee44f5e53a96071750e8108ded81df5a0253f84cd019be4c69d7fe614b8"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/CustomToolCallCreatedBy.cs",
+      "startLine": 1,
+      "endLine": 123,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "06c49b373777e16cb05a79275fb643bb92602be9d6840dce6d7315e9fa7aed9d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/CustomToolCallOutputString.cs",
+      "startLine": 1,
+      "endLine": 107,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2d43311038d5180b7dd73bf0f8689c135984b9017c2e36fd29ac53f646cf78fc"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/DerivationDefaults.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "342e1e117f6d429621977f30a236fee1689bc9b797e0c32fc147f47ab7811e0d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/EventStreamObserver.cs",
+      "startLine": 1,
+      "endLine": 145,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4bb90f356a4e7774ca8ec9f741687685a3a1b26d4ce0a3bcae854a5788cfca4a"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageClientOptions.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7b9cd255731ff9e8117e805876bc629549c5f9dd039e87607c7de830affbf953"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageLoggingPolicy.cs",
+      "startLine": 1,
+      "endLine": 242,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "38f6af5cda1ebfc778fe38b8efc5d5aa7427a6c5316cf035251addb81448dc00"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FoundryStorageProvider.cs",
+      "startLine": 1,
+      "endLine": 242,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "79b6fecb7fb1cfe229c39ac8a4ba8b1facc37cbf669efa91d09968da3cea5450"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/FunctionCallOutputParts.cs",
+      "startLine": 1,
+      "endLine": 214,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c66658fe6b34b4f3a3f74b1771a4aebcfa4f007dabea1c307897d73cdf6611c3"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/IAsyncObserver.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "014caab54d51f1f3678facb9e55dcf357a1bb85fc65d17fc883de6c03a1b706b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/IdGenerator.cs",
+      "startLine": 1,
+      "endLine": 468,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7ef4b8bcd037890b7b5939de84233611da1b5485f26967c477b0e76d7ada46dc"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/InMemoryCancellationSignalProvider.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ba159c54fff22d407db139f582be2682764c73da706720ac47f52bc8b2381a8b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/InMemoryResponsesProvider.cs",
+      "startLine": 1,
+      "endLine": 564,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "89ce67591df4a835f1a121a1d5af293b38ad9ddccb01324ccf0028d25c088b52"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ItemConversion.cs",
+      "startLine": 1,
+      "endLine": 139,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "910ca2c7663c18fd4c479376cb41c1362f9d0ee2d0e7860bc3d3b22b4b9849ac"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ModelJson.cs",
+      "startLine": 1,
+      "endLine": 103,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d88e19f2612704170d9bfdff848be70ab0ffd9a56c3691d7134cad30ae2d3033"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/NullPublisher.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a8910aea00d690e37fed7217326d5519f604d49e665afa5940d4ccf6ce48edd1"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/OpenAIModelFactory.cs",
+      "startLine": 1,
+      "endLine": 108,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f0769b830d38e58a086ed7525c8362a469ead9601c998e66ef7dbaabfdc01a62"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/OrchestratorResult.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "449b509661c0f9fb7990dcf0408b743eb7f4e152a929aec23a436289aaaadf40"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ClientPayloadSanitizer.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5eef8636a3b0b3e7765416cad41462d16296620ef150bb03acb0ddad535191c"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ConversationChainIdDerivation.cs",
+      "startLine": 1,
+      "endLine": 128,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61759572b5f82598c603754b0579426650c4e7e66be0c473fb40a52e70fb3d9b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/FileResponsesProvider.cs",
+      "startLine": 1,
+      "endLine": 706,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c2df5a9483a0cc459e9941ae9435f794258791e01785bddc1357fb057ecf1451"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/InternalMetadataEgress.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "117d80b046f05a8c204d1112d3de45928fb74aceb598cff486848eac633327ad"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/RecoveryPayloadFormatException.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d0a44cc00a1ae46a67c628b28ea0dc1d6738581279be085e55e92eb87b4f98d4"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseRecoveryPayload.cs",
+      "startLine": 1,
+      "endLine": 366,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6cd054196220273671e5f48331b0d5f976f2405ce2b395e1eeeb50533377d28f"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseResilienceDispatch.cs",
+      "startLine": 1,
+      "endLine": 88,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3952d3a267740e269684f20414b61b8ee0d9aa07cfcdb0e3d6e87b022549b4b9"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseTaskInput.cs",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97e8952bc891f70db5da490be743116b6a6b4ee7e75b8768da578f1baa372e25"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponseTaskOutput.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1bc881d97221fc461f8082fed83c7423ea26142354b1a6ff17de9702f288907d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskEnablementSetup.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8393f87e0cf568a6ebbc73e3288d7d64ea10c644e949c142f2e41b7f631a1e8"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskHandler.cs",
+      "startLine": 1,
+      "endLine": 298,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "802cc2a82899e2b91f4f638628f7a5aaba63ff25005d81e7ffae58ad8d8152ae"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesResilientTaskOptions.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "72ee6eab58b21f094452f8db1ee3d5041d45b861880c79e4793e2ba5b60fd877"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/ResponsesStatePaths.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3bd674cbd5afd05dfbf303d46b3bf49351f02fc59485d5f4ab2d52926e5b8a4f"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/Resilience/TaskIdDerivation.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "20c64b27075ec095ee31c6af9845bf6af9d67e9c0c426e2dfedd6dc279a4f7c5"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseCheckpointEvent.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5fd6fb2af3b83d6c276522e43a70e9d0ee6adfe04ea7c9cfbfe814e1fcc517fd"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseContextImpl.cs",
+      "startLine": 1,
+      "endLine": 304,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6223567c9adaa766c48bd185e5b4fd139b6e263424b0265eaefeec378dbcf178"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseEndpointHandler.cs",
+      "startLine": 1,
+      "endLine": 1375,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "33774ffa932c961829f108d462e8b90e692009c9c44b8c2be8f79798bf590287"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExecution.cs",
+      "startLine": 1,
+      "endLine": 329,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1900abc6a30b6531bf588467f308eea59a9f07485b93691b280e4593cf5b647d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExecutionTracker.cs",
+      "startLine": 1,
+      "endLine": 188,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b065b0c293c3a04b639a3c3909970fcbd1139ad23fe320415a5b8a71a3863e85"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseExitForRecovery.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cdc58ac5bc85a493ff4846548c7c8cc52a73ae80ddf1159ee5b9a77dd883e988"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseMutations.cs",
+      "startLine": 1,
+      "endLine": 362,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d4902dcb34cbf511a907f85af56429d7a44ba348861e1b6eb01b9e946d681a23"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseOrchestrator.cs",
+      "startLine": 1,
+      "endLine": 1355,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b4d53c09ff130ba48a6d2e66429618651358944389ea6aed2950ec3c5d6d8b64"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseStorePartition.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6bf249417fdf25c98799087f6e06bb6c885eb4b6c4d26c11cd76d50169dc6b48"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponseWireStreamCodec.cs",
+      "startLine": 1,
+      "endLine": 79,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "01425b1c69b029442ba5027610668b0fd9ade9d2ba02728304167d1b29b0af0d"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponsesExceptionFilter.cs",
+      "startLine": 1,
+      "endLine": 299,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a39226468b687c89d3bf986c2bd8001af9bf0498aaa0ba2e3d2f86aea615c057"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ResponsesStartupLogger.cs",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "484804dfe58cf61dacfc6bd78acf08e56af358895f883b24059e9d30ab3e9b36"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/ServerVersionPolicy.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "107fe4ecda048450f60b65fa3c15be6b4833ee2aff1315fb6beaf5c19c1337c8"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SessionIdDerivation.cs",
+      "startLine": 1,
+      "endLine": 90,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3725aa4a6c6a13dd483bfa0fd3f263650c1afc4874f0e410ebb01ca18cafbb4b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SessionIdResponseHeaderFilter.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "70dd65ba2ecd5898a3107e9d36fa5656dd2e5bf82e2ab9b873f98f5c978e2c15"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SharedJsonOptions.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3a09bf9e243613f11bc6bbab75211e60cba351abae9baca8282c5e4a67c42405"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseReplayResult.cs",
+      "startLine": 1,
+      "endLine": 115,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7fd947da763024592ba05e5aa66436c89388c010a74325c23cd44a50c9b4fd7b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseResult.cs",
+      "startLine": 1,
+      "endLine": 117,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4fdd2b4b410635d01b4c9f9fe5b3a3aa40fb461c5419d79863bb63334257fe45"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/SseWriter.cs",
+      "startLine": 1,
+      "endLine": 110,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "caa73df437498e3f8250b7e47de763f6c1b744d0c4ec366e959bbae283bb0b79"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/StorageEnvelopeSerializer.cs",
+      "startLine": 1,
+      "endLine": 143,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "670168c14465f0db3457761f60634879e7be8714f1e2db85bf5a9831bee6acc2"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/StorageErrorMapper.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "db34c9c08771a0d602a9c0465b640d6b606a3068d8b2e95e4391e52bef5f6361"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/TypeSpecModelConverterFactory.cs",
+      "startLine": 1,
+      "endLine": 126,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c50d8db66de2a838dbb0b2c0d697ad9a182819d075acbb833fd9c0626e73fcb4"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Internal/WireShorthandNormalizer.cs",
+      "startLine": 1,
+      "endLine": 159,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2584d8b9e029eeb371c4abfdf29501f44e94b7c923345e963e9eb9f3ab45a848"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseContext.cs",
+      "startLine": 1,
+      "endLine": 235,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d716d263fec62276b9754e996dc96aac2c20085e20aa349adbfac27f5eb24943"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseContextExtensions.cs",
+      "startLine": 1,
+      "endLine": 174,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1da31e93bf029db8585e605ca7911dd0894211f9631597d24b1e2fa24f164289"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseEventStream.cs",
+      "startLine": 1,
+      "endLine": 1021,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3005d65ed88c4df007f62756c03adb441e26875ad76a98cf16993753103b49c0"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponseHandler.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ae06a5cbd1883d87bf54f033ba689b0f0006207031b0e530a756120d5c82f62b"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesActivitySource.cs",
+      "startLine": 1,
+      "endLine": 105,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4a4843d893f51185e4db7a782127e59222d91a61337ab040872cc33114373419"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesCancellationSignalProvider.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dee0a5ab4e5f3a07a1b08b5ff708ed3bf0c918b3fd8d8c2ca44ec52f87307c05"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesProvider.cs",
+      "startLine": 1,
+      "endLine": 132,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b43de491e46dd4916c179ca49fccb6e45645f57a7ad341e1d3b9f1ee7236d26"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesServerOptions.cs",
+      "startLine": 1,
+      "endLine": 100,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dc9f2892f3d20056226879962936ae2f33e6fcfccfd9231293cf98c7161e6944"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/ResponsesTracingConstants.cs",
+      "startLine": 1,
+      "endLine": 143,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e62c6738e63e8dc2dd3f80f416d1fe3027be0741bd335366580b7705a4899146"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TextResponse.cs",
+      "startLine": 1,
+      "endLine": 138,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "789b62d2efabe5b7eefdc277038a6c8a07b8080baa38d3e43f29c21c568d8aae"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TypeSpec/tsp-output/src/Custom/CodeGenStubs.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f72b844b83381edfaad33dfc16e311c0041293fb90634451ade97c8771b125be"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/TypeSpec/tsp-output/src/Custom/Optional.cs",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "78e264e74a11b6269b4c02bf20a58b9b132c8f0def9145dfa9ae778447199369"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Validation/ValidationError.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f8def7ae15f5e92cbd1cf5a4257fb19782ef0c76060361d21e5ab5d36ad166d8"
+    },
+    {
+      "path": "sdk/agentserver/Azure.AI.AgentServer.Responses/src/Validation/ValidationResult.cs",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1ea57bf796ab2d17aa207bfbaadc3dc405903aed0c6520d5db86e27f32124f01"
+    }
+  ]
+}
