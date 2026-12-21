@@ -1,5 +1,7 @@
 import { join, resolve } from "path";
+
 import { describe, expect, it } from "vitest";
+
 import type { SwaggerDocument } from "../../src/migrate/swagger-types.js";
 import {
   collectParamLocations,

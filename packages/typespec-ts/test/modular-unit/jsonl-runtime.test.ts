@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
 import { clearContexts, useContext } from "../../src/context-manager.js";
 import { emitModularOperationsFromTypeSpec } from "../util/emit-util.js";
 import { createGeneratedRuntime } from "../util/generated-runtime.js";

@@ -1,11 +1,13 @@
+import { deepStrictEqual, strictEqual } from "assert";
+
 import {
   expectDiagnosticEmpty,
   expectDiagnostics,
   t,
   type TesterInstance,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual, strictEqual } from "assert";
 import { beforeEach, describe, it } from "vitest";
+
 import { getSourceTraitName } from "../src/traits.js";
 import { getServiceForVersion, Tester } from "./test-host.js";
 

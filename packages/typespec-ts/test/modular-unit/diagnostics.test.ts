@@ -1,7 +1,8 @@
-import { afterAll, assert, describe, expect, it } from "vitest";
+import { ok } from "assert";
 
 import { Diagnostic } from "@typespec/compiler";
-import { ok } from "assert";
+import { afterAll, assert, describe, expect, it } from "vitest";
+
 import {
   emitModularModelsFromTypeSpec,
   emitModularOperationsFromTypeSpec,

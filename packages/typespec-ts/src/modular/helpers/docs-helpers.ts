@@ -1,4 +1,5 @@
 import type { SdkType } from "@azure-tools/typespec-client-generator-core";
+
 import type { ServiceOperation } from "../../utils/operation-util.js";
 
 const decimalGuidance = `**Important:** JavaScript uses IEEE 754 floating-point arithmetic, which can introduce

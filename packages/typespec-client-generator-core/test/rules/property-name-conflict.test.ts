@@ -4,6 +4,7 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
 import { propertyNameConflictRule } from "../../src/rules/property-name-conflict.rule.js";
 import { SimpleTester } from "../tester.js";
 

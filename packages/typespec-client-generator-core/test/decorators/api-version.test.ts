@@ -1,5 +1,7 @@
 import { ok, strictEqual } from "assert";
+
 import { describe, it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 
 describe("@apiVersion", () => {

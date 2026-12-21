@@ -10,6 +10,7 @@ import {
   joinPaths,
   NoTarget,
 } from "@typespec/compiler";
+
 import * as codegen from "./codegen/index.js";
 import { CodeModelError } from "./codemodel/errors.js";
 import { type GoEmitterOptions, reportDiagnostic } from "./lib.js";

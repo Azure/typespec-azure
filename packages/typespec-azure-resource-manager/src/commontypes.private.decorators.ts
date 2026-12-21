@@ -8,6 +8,7 @@ import type {
   Union,
 } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type {
   ArmCommonDefinitionDecorator,
   ArmCommonParameterDecorator,

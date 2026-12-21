@@ -1,10 +1,12 @@
-import { Tester } from "#test/tester.js";
 import {
   createLinterRuleTester,
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { useStandardOperationsResponseRule } from "../../src/rules/use-standard-operations-response.js";
 
 let runner: TesterInstance;

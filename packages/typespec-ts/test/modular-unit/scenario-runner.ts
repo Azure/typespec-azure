@@ -1,10 +1,11 @@
-import { afterAll, assert, describe, it } from "vitest";
-
 import { readdirSync, readFileSync, statSync, writeFileSync } from "fs";
 import path from "path";
-import { format } from "prettier";
 import { fileURLToPath } from "url";
+
+import { format } from "prettier";
+import { afterAll, assert, describe, it } from "vitest";
 import { parse as loadYaml } from "yaml";
+
 import { prettierTypeScriptOptions } from "../../src/lib.js";
 import {
   emitModularClientContextFromTypeSpec,

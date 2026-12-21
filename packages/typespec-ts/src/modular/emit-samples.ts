@@ -10,6 +10,7 @@ import {
 } from "@azure-tools/typespec-client-generator-core";
 import { joinPaths, NoTarget } from "@typespec/compiler";
 import { type FunctionDeclarationStructure, SourceFile, StructureKind } from "ts-morph";
+
 import { useContext } from "../context-manager.js";
 import { resolveReference } from "../framework/reference.js";
 import { reportDiagnostic } from "../index.js";

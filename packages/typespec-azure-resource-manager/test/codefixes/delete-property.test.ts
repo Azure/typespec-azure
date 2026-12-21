@@ -1,7 +1,9 @@
+import { ok, strictEqual } from "node:assert";
+
 import { SyntaxKind } from "@typespec/compiler/ast";
 import { expectCodeFixOnAst } from "@typespec/compiler/testing";
-import { ok, strictEqual } from "node:assert";
 import { it } from "vitest";
+
 import { createDeletePropertyCodeFix } from "../../src/codefixes/delete-property.js";
 
 it.each([

@@ -1,5 +1,6 @@
 import { ignoreDiagnostics } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import type { UseFinalStateViaDecorator } from "../../generated-defs/Azure.Core.js";
 import { createDiagnostic, reportDiagnostic } from "../lib.js";
 import {

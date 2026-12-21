@@ -6,6 +6,7 @@ import {
   NoTarget,
   type Operation,
 } from "@typespec/compiler";
+
 import { reportDiagnostic } from "../lib.js";
 import type { SdkContext } from "./interfaces.js";
 

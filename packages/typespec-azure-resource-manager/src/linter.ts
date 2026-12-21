@@ -1,4 +1,5 @@
 import { defineLinter } from "@typespec/compiler";
+
 import { armAgentBaseTypeChildResourcesRule } from "./rules/arm-agent-base-type-child-resources.js";
 import { armAgentBaseTypeLifecycleOperationsRule } from "./rules/arm-agent-base-type-lifecycle-operations.js";
 import { armCommonTypesVersionRule } from "./rules/arm-common-types-version.js";

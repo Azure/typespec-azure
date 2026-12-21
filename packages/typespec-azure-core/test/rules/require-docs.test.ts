@@ -1,7 +1,9 @@
+import { ok } from "node:assert";
+
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
-import { ok } from "node:assert";
 import { beforeEach, describe, it } from "vitest";
+
 import { requireDocumentation } from "../../src/rules/require-docs.js";
 import { Tester } from "../test-host.js";
 

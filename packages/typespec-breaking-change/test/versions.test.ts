@@ -1,5 +1,6 @@
 import type { Namespace } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import { computeDiffs } from "../src/diff/diff-engine.js";
 import { analyzeProgram } from "../src/pipeline/orchestrator.js";
 import {

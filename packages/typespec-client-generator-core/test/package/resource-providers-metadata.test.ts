@@ -1,6 +1,8 @@
-import { resolveArmResources } from "@azure-tools/typespec-azure-resource-manager";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { resolveArmResources } from "@azure-tools/typespec-azure-resource-manager";
 import { describe, it } from "vitest";
+
 import {
   ArmBaseTester,
   ArmTester,

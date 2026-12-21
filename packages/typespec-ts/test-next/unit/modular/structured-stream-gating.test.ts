@@ -1,11 +1,13 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT License.
 
-import { NodeHost, resolvePath, type EmitContext, type Program } from "@typespec/compiler";
-import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { NodeHost, resolvePath, type EmitContext, type Program } from "@typespec/compiler";
+import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { afterEach, describe, expect, it } from "vitest";
+
 import { useContext } from "../../../src/context-manager.js";
 import { useBinder } from "../../../src/framework/hooks/binder.js";
 import { $onEmit } from "../../../src/index.js";

@@ -1,4 +1,5 @@
 import { createRule, fileRef, paramMessage } from "@typespec/compiler";
+
 import { createTCGCContext } from "../context.js";
 import { getClientNameOverride } from "../decorators.js";
 import { AllScopes } from "../internal-utils.js";

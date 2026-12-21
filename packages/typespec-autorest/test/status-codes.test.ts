@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { diagnoseOpenApiFor, openApiFor } from "./test-host.js";
 
 describe("autorest: response status code", () => {

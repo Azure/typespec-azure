@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { secretProprule } from "../../src/rules/secret-prop.js";
 
 let tester: LinterRuleTester;

@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { describe, it } from "vitest";
+
 import { oapiForModel } from "./test-host.js";
 
 describe("extends Record<T>", () => {

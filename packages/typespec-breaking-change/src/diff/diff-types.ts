@@ -12,6 +12,7 @@ import {
   type UnionVariant,
 } from "@typespec/compiler";
 import type { HttpCanonicalization } from "@typespec/http-canonicalization";
+
 import type { ApiDiff, DiffComponent, OperationDiffIdentity, OperationIdentity } from "../types.js";
 import { resolveOrigin } from "./origin.js";
 
@@ -571,7 +572,8 @@ function qualifiedName(
       namespaceParts.unshift(current.name);
     }
     current = current.namespace as
-      { name: string; namespace?: { name: string; namespace?: unknown } } | undefined;
+      | { name: string; namespace?: { name: string; namespace?: unknown } }
+      | undefined;
   }
 
   namespaceParts.push(name);

@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { it } from "vitest";
+
 import { oapiForModel } from "./test-host.js";
 
 it("defines array inline", async () => {

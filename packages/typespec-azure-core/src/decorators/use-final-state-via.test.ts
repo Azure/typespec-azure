@@ -1,7 +1,10 @@
-import { Tester } from "#test/test-host.js";
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import assert from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { FinalStateValue, getFinalStateOverride } from "../state/final-state.js";
 
 it("correctly overrides PUT lro final-state-via", async () => {

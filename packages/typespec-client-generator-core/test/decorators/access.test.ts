@@ -1,7 +1,9 @@
+import { strictEqual } from "assert";
+
 import type { Model } from "@typespec/compiler";
 import { expectDiagnostics, t } from "@typespec/compiler/testing";
-import { strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { getAccess } from "../../src/decorators.js";
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
 

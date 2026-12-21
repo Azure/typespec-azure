@@ -7,6 +7,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { csharpUseBoolPrefixRule } from "../../src/rules/csharp-use-bool-prefix.js";
 import { ArmTester, AzureCoreTester, d, SimpleBaseTester, SimpleTester } from "../tester.js";
 

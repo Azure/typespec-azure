@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 it("applies x-ms-client-default for property marked with @clientDefault", async () => {

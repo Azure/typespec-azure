@@ -1,11 +1,13 @@
+import { strictEqual } from "node:assert";
+
 import {
   createLinterRuleTester,
   expectDiagnostics,
   t,
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
-import { strictEqual } from "node:assert";
 import { beforeEach, it } from "vitest";
+
 import { noGetLroRule } from "../../src/rules/no-get-lro.js";
 import { ArmTester, createSdkContextForTester, SimpleTester } from "../tester.js";
 

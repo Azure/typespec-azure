@@ -3,9 +3,8 @@ import type {
   SdkServiceOperation,
 } from "@azure-tools/typespec-client-generator-core";
 import { joinPaths } from "@typespec/compiler";
-import type { ModularEmitterOptions } from "./interfaces.js";
-
 import { Node, SourceFile, StructureKind } from "ts-morph";
+
 import { useContext } from "../context-manager.js";
 import {
   beginSourceFileBatch,
@@ -13,6 +12,7 @@ import {
   flushSourceFileBatch,
 } from "../framework/source-file-batch.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
+import type { ModularEmitterOptions } from "./interfaces.js";
 
 export interface buildSubpathIndexFileOptions {
   exportIndex?: boolean;

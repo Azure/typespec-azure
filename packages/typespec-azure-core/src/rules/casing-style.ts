@@ -5,6 +5,7 @@ import {
   isTemplateDeclarationOrInstance,
   paramMessage,
 } from "@typespec/compiler";
+
 import { isCamelCaseNoAcronyms, isPascalCaseWithAcceptedAcronyms, isSnakeCase } from "./utils.js";
 
 const acceptedAzureAcronyms = ["AI", "VM", "OS", "IP", "CPU", "GPU", "LRO"];

@@ -1,6 +1,8 @@
-import { paramMessage } from "@typespec/compiler";
 import { deepStrictEqual } from "assert";
+
+import { paramMessage } from "@typespec/compiler";
 import { it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 it("includes x-ms-long-running-operation", async () => {

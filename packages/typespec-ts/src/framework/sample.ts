@@ -4,6 +4,7 @@ import {
   Project,
   StructureKind,
 } from "ts-morph";
+
 import { addDeclaration } from "./declaration.js";
 import { useBinder } from "./hooks/binder.js";
 import { resolveReference } from "./reference.js";

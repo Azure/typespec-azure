@@ -6,6 +6,7 @@ import type {
   SdkModelType,
   SdkType,
 } from "@azure-tools/typespec-client-generator-core";
+
 import type { SdkContext } from "../../utils/interfaces.js";
 import { normalizeSdkPropertyName } from "../../utils/name-utils.js";
 import {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import type { AnalysisResult, Finding } from "../src/index.js";
 import { formatConsoleReport, formatGithubReport, formatJsonReport } from "../src/index.js";
 import { renderMarkdownSummary } from "../src/reporting/reporter-markdown.js";

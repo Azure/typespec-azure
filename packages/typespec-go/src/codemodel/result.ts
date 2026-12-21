@@ -161,7 +161,8 @@ export interface MonomorphicResult {
 
 /** the possible monomorphic result types */
 export type MonomorphicResultType =
-  Exclude<MonomorphicResultWireType, MonomorphicResultPtrType> | type.Ptr<MonomorphicResultPtrType>;
+  | Exclude<MonomorphicResultWireType, MonomorphicResultPtrType>
+  | type.Ptr<MonomorphicResultPtrType>;
 
 /**
  * the set of monomorphic result types wrapped in a Ptr.
@@ -179,7 +180,12 @@ export type MonomorphicResultPtrType =
 
 /** the set of monomorphic result wire types */
 export type MonomorphicResultWireType =
-  type.Any | type.EncodedBytes | type.Map | type.RawJSON | type.Slice | MonomorphicResultPtrType;
+  | type.Any
+  | type.EncodedBytes
+  | type.Map
+  | type.RawJSON
+  | type.Slice
+  | MonomorphicResultPtrType;
 
 /**
  * used for methods that return a discriminated type.

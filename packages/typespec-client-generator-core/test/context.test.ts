@@ -1,9 +1,11 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { resolveArmResources } from "@azure-tools/typespec-azure-resource-manager";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { resolveVirtualPath } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { it } from "vitest";
 import { parse } from "yaml";
+
 import { createSdkContext } from "../src/context.js";
 import { listClients } from "../src/decorators.js";
 import { getLibraryName } from "../src/public-utils.js";

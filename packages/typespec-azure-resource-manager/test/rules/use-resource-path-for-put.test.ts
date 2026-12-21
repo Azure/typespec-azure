@@ -1,7 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
-
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { useResourcePathForPutRule } from "../../src/rules/use-resource-path-for-put.js";
 
 let tester: LinterRuleTester;

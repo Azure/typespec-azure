@@ -1,5 +1,6 @@
 import { type CompilerHost, joinPaths } from "@typespec/compiler";
 import { SourceFile } from "ts-morph";
+
 import { resolveReference } from "../framework/reference.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName, normalizeSdkName } from "../utils/name-utils.js";

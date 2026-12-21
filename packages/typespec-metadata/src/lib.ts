@@ -1,4 +1,5 @@
 import { createTypeSpecLibrary } from "@typespec/compiler";
+
 import { metadataEmitterOptionsSchema } from "./options.js";
 
 export const $lib = createTypeSpecLibrary({

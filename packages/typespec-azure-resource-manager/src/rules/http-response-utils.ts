@@ -24,7 +24,9 @@ export function isStatusCodeAllowed(
 }
 
 export type ResponseBodySelection =
-  { kind: "missing" } | { kind: "body"; body: HttpPayloadBody } | { kind: "ambiguous" };
+  | { kind: "missing" }
+  | { kind: "body"; body: HttpPayloadBody }
+  | { kind: "ambiguous" };
 
 export function selectResponseBody(bodies: Iterable<HttpPayloadBody>): ResponseBodySelection {
   let selected: HttpPayloadBody | undefined;

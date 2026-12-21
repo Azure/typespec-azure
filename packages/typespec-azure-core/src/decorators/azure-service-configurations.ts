@@ -15,6 +15,7 @@ import {
   getServers,
   setAuthentication,
 } from "@typespec/http";
+
 import type { AzureServiceConfigurationsDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../lib.js";
 

@@ -1,5 +1,7 @@
 import { resolve } from "path";
+
 import { describe, expect, it } from "vitest";
+
 import { repoRoot } from "../helpers.js";
 import { renderMarkdown } from "./compare.ts";
 import type { SizeReport } from "./measure.ts";

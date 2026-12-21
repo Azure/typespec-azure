@@ -1,4 +1,5 @@
 import type { SourceLocation } from "@typespec/compiler";
+
 import { getFindingIdentity } from "../finding-identity.js";
 import { resolveFindingLocation } from "../pipeline/resolve-location.js";
 import { formatSuppressionHint, NOT_SUPPRESSIBLE } from "../suppression/suppression-guidance.js";

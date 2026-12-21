@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { InitializedByFlags, type SdkHeaderParameter } from "../../src/interfaces.js";
 import { isAzureCoreModel } from "../../src/public-utils.js";
 import { AzureCoreTester, createSdkContextForTester } from "../tester.js";

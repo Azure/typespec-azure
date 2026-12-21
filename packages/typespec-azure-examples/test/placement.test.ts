@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { loadExampleFile, parseServiceVersions } from "../src/loader.js";
 import { checkFilePlacement } from "../src/rules.js";
 

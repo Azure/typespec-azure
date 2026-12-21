@@ -1,7 +1,9 @@
+import { strictEqual } from "assert";
+
 import { t } from "@typespec/compiler/testing";
 import { getHttpOperation } from "@typespec/http";
-import { strictEqual } from "assert";
 import { it } from "vitest";
+
 import { Tester } from "./tester.js";
 
 it("singleton resource route check", async () => {

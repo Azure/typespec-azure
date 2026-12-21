@@ -30,6 +30,7 @@ import {
   type HttpStatusCodeRange,
   type HttpVerb,
 } from "@typespec/http";
+
 import type { ContextNode } from "./internal-utils.js";
 
 // Types for TCGC lib
@@ -714,7 +715,10 @@ export interface SdkModelPropertyTypeBase<
 }
 
 export type ArrayKnownEncoding =
-  "pipeDelimited" | "spaceDelimited" | "commaDelimited" | "newlineDelimited";
+  | "pipeDelimited"
+  | "spaceDelimited"
+  | "commaDelimited"
+  | "newlineDelimited";
 
 /**
  * Options to show how to serialize a model/property.
@@ -1036,7 +1040,11 @@ export interface SdkBodyParameter extends SdkModelPropertyTypeBase {
 }
 
 export type SdkHttpParameter =
-  SdkQueryParameter | SdkPathParameter | SdkBodyParameter | SdkHeaderParameter | SdkCookieParameter;
+  | SdkQueryParameter
+  | SdkPathParameter
+  | SdkBodyParameter
+  | SdkHeaderParameter
+  | SdkCookieParameter;
 
 export interface SdkMethodParameter extends SdkModelPropertyTypeBase {
   kind: "method";
@@ -1276,7 +1284,8 @@ export interface SdkLroStatusMetadata {
 }
 
 export type SdkLroOperationIdMetadata =
-  SdkLroOperationIdPathMetadata | SdkLroOperationIdPropertyMetadata;
+  | SdkLroOperationIdPathMetadata
+  | SdkLroOperationIdPropertyMetadata;
 
 export interface SdkLroOperationIdPathMetadata {
   kind: "path";

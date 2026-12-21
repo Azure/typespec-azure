@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { getSdkHttpParameter } from "../../src/http.js";
 import type {
   SdkHeaderParameter,

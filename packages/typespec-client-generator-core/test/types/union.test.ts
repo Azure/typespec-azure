@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { createTCGCContext } from "../../src/context.js";
 import { getAccess, getUsage } from "../../src/decorators.js";
 import { type SdkArrayType, type SdkMethodResponse, UsageFlags } from "../../src/interfaces.js";

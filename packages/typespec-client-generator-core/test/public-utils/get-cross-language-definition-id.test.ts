@@ -1,6 +1,8 @@
-import { t } from "@typespec/compiler/testing";
 import { strictEqual } from "assert";
+
+import { t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { getCrossLanguageDefinitionId } from "../../src/public-utils.js";
 import {
   AzureCoreTester,

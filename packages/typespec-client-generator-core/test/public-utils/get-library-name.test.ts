@@ -1,8 +1,10 @@
+import { ok, strictEqual } from "assert";
+
 import { getFriendlyName } from "@typespec/compiler";
 import { t } from "@typespec/compiler/testing";
-import { ok, strictEqual } from "assert";
 import { it } from "vitest";
 import { parse } from "yaml";
+
 import { createTCGCContext } from "../../src/context.js";
 import { getLibraryName } from "../../src/public-utils.js";
 import { SdkTestLibrary } from "../../src/testing/index.js";

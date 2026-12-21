@@ -1,7 +1,9 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { Visibility } from "@typespec/http";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { it } from "vitest";
+
 import { type SdkModelType, UsageFlags } from "../../src/interfaces.js";
 import { isAzureCoreTspModel } from "../../src/internal-utils.js";
 import { isAzureCoreModel } from "../../src/public-utils.js";

@@ -1,4 +1,5 @@
 import { beforeEach, describe, it } from "vitest";
+
 import { ConditionalRequestClient } from "./generated/azure/special-headers/conditional-request/src/index.js";
 
 describe("Azure_SpecialHeaders_ConditionalRequest", () => {

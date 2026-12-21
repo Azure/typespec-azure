@@ -7,6 +7,7 @@
 // Invoke it like so: "node run-python3.js script.py"
 
 import cp from "child_process";
+
 import { patchPythonPath } from "./system-requirements.js";
 
 async function runPython3(...args) {

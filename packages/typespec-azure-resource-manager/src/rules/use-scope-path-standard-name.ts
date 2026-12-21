@@ -1,5 +1,6 @@
 import { createRule, fileRef, isTemplateDeclarationOrInstance } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { getArmProviderNamespace } from "../namespace.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 

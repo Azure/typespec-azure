@@ -10,6 +10,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { useStateMap, useStateSet } from "@typespec/compiler/utils";
+
 import type { FinalLocationDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys } from "../lib.js";
 

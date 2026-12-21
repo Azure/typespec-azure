@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import { getLroOperationIdLink } from "../../src/lro-operation-id.js";
 import { AzureCoreTester, createSdkContextForTester } from "../tester.js";
 

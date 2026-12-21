@@ -1,7 +1,9 @@
 import { mkdir, mkdtemp, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
+
 import { describe, expect, it } from "vitest";
+
 import { resolveExamplesDir } from "../../src/resolve/index.js";
 
 const serviceYaml = `

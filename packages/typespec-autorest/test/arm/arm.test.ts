@@ -1,7 +1,9 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { resolvePath } from "@typespec/compiler";
 import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { expect, it } from "vitest";
+
 import {
   AzureTester,
   compileOpenAPI,

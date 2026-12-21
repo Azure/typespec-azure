@@ -1,4 +1,5 @@
 import { Ajv2020, type ErrorObject, type ValidateFunction } from "ajv/dist/2020.js";
+
 import { type LoadedExampleFile, positionAt } from "./loader.js";
 import { checkFilePlacement, checkSemantics, type SemanticContext } from "./rules.js";
 import { ExamplesYamlSchema } from "./schema.js";

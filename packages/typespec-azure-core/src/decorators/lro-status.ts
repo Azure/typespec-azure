@@ -13,6 +13,7 @@ import {
   type UnionVariant,
 } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { LroStatusDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys, createDiagnostic } from "../lib.js";
 import { getAllProperties } from "../utils.js";

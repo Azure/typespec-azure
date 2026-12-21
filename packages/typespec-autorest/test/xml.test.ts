@@ -1,5 +1,7 @@
 import { deepStrictEqual, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("chooses XML as the default consumes/produces when an API has only XML payloads", async () => {

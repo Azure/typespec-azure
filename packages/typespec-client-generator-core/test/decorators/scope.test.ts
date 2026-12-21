@@ -1,7 +1,9 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { setTypeSpecNamespace } from "@typespec/compiler";
 import { expectDiagnostics, mockFile, t } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { getAccess, getClientNameOverride, getClientOptionValue } from "../../src/decorators.js";
 import { getSdkModel } from "../../src/types.js";
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";

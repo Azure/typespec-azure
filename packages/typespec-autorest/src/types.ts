@@ -10,6 +10,7 @@ import {
 } from "@typespec/compiler";
 import { type HttpOperation, Visibility } from "@typespec/http";
 import type { AdditionalInfo } from "@typespec/openapi";
+
 import type { AutorestEmitterContext } from "./index.js";
 import type {
   OpenAPI2Document,
@@ -24,7 +25,8 @@ import type {
  * a particular service definition.
  */
 export type AutorestServiceRecord =
-  AutorestUnversionedServiceRecord | AutorestVersionedServiceRecord;
+  | AutorestUnversionedServiceRecord
+  | AutorestVersionedServiceRecord;
 
 export interface AutorestUnversionedServiceRecord extends AutorestEmitterResult {
   /** The service that generated this OpenAPI document */

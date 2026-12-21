@@ -32,6 +32,7 @@ import type {
   HttpOperationResponse,
   HttpStatusCodesEntry,
 } from "@typespec/http";
+
 import { resolveReference } from "../framework/reference.js";
 import {
   OPERATION_LRO_HIGH_PRIORITY,

@@ -1,5 +1,7 @@
 import { ok } from "assert";
+
 import { it } from "vitest";
+
 import { isPagedResultModel } from "../../src/public-utils.js";
 import { AzureCoreTesterWithService, createSdkContextForTester } from "../tester.js";
 

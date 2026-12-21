@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import type { ParameterLocation, XmsExampleDoc } from "../../src/migrate/swagger-types.js";
 import { transformExample } from "../../src/migrate/transform.js";
 

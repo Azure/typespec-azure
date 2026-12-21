@@ -1,6 +1,8 @@
-import { compile, formatDiagnostic, NodeHost } from "@typespec/compiler";
 import fs from "node:fs";
 import path from "node:path";
+
+import { compile, formatDiagnostic, NodeHost } from "@typespec/compiler";
+
 import { computeDiffs } from "../dist/src/diff/diff-engine.js";
 import { analyzeBaseAndHead, analyzeProgram } from "../dist/src/pipeline/orchestrator.js";
 import { resolveFindingLocation } from "../dist/src/pipeline/resolve-location.js";

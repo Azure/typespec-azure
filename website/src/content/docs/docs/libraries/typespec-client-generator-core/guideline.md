@@ -27,8 +27,8 @@ In your emitter's `$onEmit` function, use [`createSdkContext`](../reference/js-a
 If your client emitter has options or global variables, extend [`SdkContext`](../reference/js-api/interfaces/sdkcontext/) with your custom emitter context. Example:
 
 ```ts
-import { EmitContext } from "@typespec/compiler";
 import { createSdkContext } from "@azure-tools/typespec-client-generator-core";
+import { EmitContext } from "@typespec/compiler";
 
 interface PythonEmitterOptions extends SdkEmitterOptions {
   // Options specific to the client emitter

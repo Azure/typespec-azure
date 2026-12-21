@@ -13,6 +13,7 @@ import {
   TypeAliasDeclaration,
   type TypeAliasDeclarationStructure,
 } from "ts-morph";
+
 import { useBinder } from "./hooks/binder.js";
 import { refkey as getRefKey } from "./refkey.js";
 import { enqueueStatement } from "./source-file-batch.js";

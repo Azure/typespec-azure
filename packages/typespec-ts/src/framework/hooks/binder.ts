@@ -6,6 +6,7 @@ import {
   SourceFile,
   StructureKind,
 } from "ts-morph";
+
 import { provideContext, useContext } from "../../context-manager.js";
 import { generateLocallyUniqueName } from "../../modular/helpers/naming-helpers.js";
 import type { ReferenceableSymbol } from "../dependency.js";

@@ -1,5 +1,6 @@
-import { bearerTokenAuthenticationPolicyName } from "@azure/core-rest-pipeline";
 import { readFile } from "node:fs/promises";
+
+import { bearerTokenAuthenticationPolicyName } from "@azure/core-rest-pipeline";
 import { assert, describe, it } from "vitest";
 
 import { ExampleClient } from "./generated/azure/resource-manager/example/src/index.js";

@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { expect, it } from "vitest";
+
 import { getTestSchema } from "./test-host.js";
 
 async function getPropertySchema(code: string) {

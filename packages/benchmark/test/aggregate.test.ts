@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { aggregateDurations } from "../src/aggregate.js";
 
 it("aggregateDurations uses trimmed mean for 5+ samples", () => {

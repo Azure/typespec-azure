@@ -12,6 +12,7 @@ import type {
   HttpOperationParameter,
   HttpOperationParameters,
 } from "@typespec/http";
+
 import {
   type ApiVersionInfo,
   type Imports,

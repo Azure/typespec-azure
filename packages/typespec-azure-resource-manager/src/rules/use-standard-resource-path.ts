@@ -13,6 +13,7 @@ import {
 } from "@typespec/compiler";
 import { getHttpOperation, isPathParam } from "@typespec/http";
 import { getActionDetails, getSegment } from "@typespec/rest";
+
 import { getArmProviderNamespace } from "../namespace.js";
 import type { ArmOperationKind } from "../operations.js";
 import { getArmResource, getSingletonResourceKey, resolveArmResources } from "../resource.js";

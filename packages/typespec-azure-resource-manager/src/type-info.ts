@@ -1,5 +1,6 @@
 import { defineTypeInfoProvider, getTypeName } from "@typespec/compiler";
 import { getParentResource } from "@typespec/rest";
+
 import { resolveResourceOperations } from "./operations.js";
 import { getArmResource, getResourceBaseType } from "./resource.js";
 

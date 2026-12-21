@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { armFeatureFileUsageDiscourage } from "../../src/rules/arm-feature-file-usage-discourage.js";
 

@@ -7,6 +7,7 @@ import {
   getNamespaceFullName,
 } from "@typespec/compiler";
 import type { TypeReferenceNode } from "@typespec/compiler/ast";
+
 import { isExcludedCoreType } from "./utils.js";
 
 function getTypeReferenceNamespace(program: Program, ref: TypeReferenceNode): string {

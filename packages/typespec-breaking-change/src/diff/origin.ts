@@ -10,6 +10,7 @@ import {
   type Type,
   type UnionVariant,
 } from "@typespec/compiler";
+
 import type { OriginDeclaration } from "../types.js";
 
 /**

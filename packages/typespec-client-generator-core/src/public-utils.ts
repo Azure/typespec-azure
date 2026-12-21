@@ -33,6 +33,7 @@ import {
 import { getOperationId } from "@typespec/openapi";
 import { type Version, getVersions } from "@typespec/versioning";
 import { pascalCase } from "change-case";
+
 import {
   getAlternateType,
   getClientLocation,

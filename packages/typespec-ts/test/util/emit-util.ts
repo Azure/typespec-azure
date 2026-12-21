@@ -1,17 +1,5 @@
-import { buildApiOptions } from "../../src/modular/emit-models-options.js";
-import {
-  emitNonModelResponseTypes,
-  emitTypes,
-  getModelsPath,
-} from "../../src/modular/emit-models.js";
-import {
-  compileTypeSpecFor,
-  createDpgContextTestHelper,
-  ExampleJson,
-  rlcEmitterFor,
-} from "./test-util.js";
-
 import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
+
 import { useContext } from "../../src/context-manager.js";
 import { useBinder } from "../../src/framework/hooks/binder.js";
 import { renameClientName } from "../../src/index.js";
@@ -23,9 +11,21 @@ import { transformModularEmitterOptions } from "../../src/modular/build-modular-
 import { buildOperationFiles } from "../../src/modular/build-operations.js";
 import { buildRootIndex } from "../../src/modular/build-root-index.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
+import { buildApiOptions } from "../../src/modular/emit-models-options.js";
+import {
+  emitNonModelResponseTypes,
+  emitTypes,
+  getModelsPath,
+} from "../../src/modular/emit-models.js";
 import { emitSamples } from "../../src/modular/emit-samples.js";
 import { emitTests } from "../../src/modular/emit-tests.js";
 import { getClientHierarchyMap } from "../../src/utils/client-utils.js";
+import {
+  compileTypeSpecFor,
+  createDpgContextTestHelper,
+  ExampleJson,
+  rlcEmitterFor,
+} from "./test-util.js";
 
 export interface ModelConfigOptions extends ClientOptions {
   needOptions?: boolean;

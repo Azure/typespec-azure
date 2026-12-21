@@ -7,6 +7,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { getHttpOperation, type HttpOperationPathParameter } from "@typespec/http";
+
 import { isExcludedCoreType, isTemplatedInterfaceOperation } from "./utils.js";
 
 interface PathParamInfo {

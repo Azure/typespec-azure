@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeAll, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { useProviderOperationVerbRule } from "../../src/rules/use-provider-operation-verb.js";
 
 let tester: LinterRuleTester;

@@ -4,6 +4,7 @@ import type {
 } from "@azure-tools/typespec-client-generator-core";
 import { joinPaths, NoTarget } from "@typespec/compiler";
 import { Project, SourceFile, StructureKind } from "ts-morph";
+
 import { useContext } from "../context-manager.js";
 import { resolveReference } from "../framework/reference.js";
 import {

@@ -133,9 +133,11 @@ Write or refine tests before implementing the rule logic.
 For data-plane rules, start from the Azure Core test host:
 
 ```typescript
-import { TesterWithService } from "#test/test-host.js";
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { TesterWithService } from "#test/test-host.js";
+
 import { myNewRule } from "../../src/rules/my-new-rule.js";
 
 let tester: LinterRuleTester;
@@ -149,9 +151,11 @@ beforeEach(async () => {
 For ARM rules, use the ARM tester:
 
 ```typescript
-import { Tester } from "#test/tester.js";
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { myArmRule } from "../../src/rules/my-arm-rule.js";
 
 let tester: LinterRuleTester;
@@ -171,6 +175,7 @@ For client generator rules, start from one of the package-local testers:
 ```typescript
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach } from "vitest";
+
 import { myClientRule } from "../../src/rules/my-client-rule.js";
 import { SimpleTester } from "../tester.js";
 

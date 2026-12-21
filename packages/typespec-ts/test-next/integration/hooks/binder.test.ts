@@ -1,3 +1,6 @@
+import path from "path";
+import { fileURLToPath } from "url";
+
 import { getDirectoryPath, NodeHost } from "@typespec/compiler";
 import {
   FunctionDeclarationStructure,
@@ -6,13 +9,11 @@ import {
   StructureKind,
   TypeAliasDeclarationStructure,
 } from "ts-morph";
-import { fileURLToPath } from "url";
 import { assert, beforeEach, describe, expect, it } from "vitest";
-import { Binder, provideBinder, useBinder } from "../../../src/framework/hooks/binder.js";
 
-import path from "path";
 import { addDeclaration } from "../../../src/framework/declaration.js";
 import { ExternalDependencies } from "../../../src/framework/dependency.js";
+import { Binder, provideBinder, useBinder } from "../../../src/framework/hooks/binder.js";
 import { useDependencies } from "../../../src/framework/hooks/use-dependencies.js";
 import { loadStaticHelpers, StaticHelpers } from "../../../src/framework/load-static-helpers.js";
 import { resolveReference } from "../../../src/framework/reference.js";

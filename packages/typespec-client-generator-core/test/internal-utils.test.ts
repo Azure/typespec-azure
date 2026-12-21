@@ -1,6 +1,8 @@
-import { t } from "@typespec/compiler/testing";
 import { deepStrictEqual, strictEqual } from "assert";
+
+import { t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { compareModelProperties, getValueTypeValue } from "../src/internal-utils.js";
 import { createSdkContextForTester, SimpleTesterWithService } from "./tester.js";
 

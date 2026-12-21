@@ -1,12 +1,13 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import {
   createLinterRuleTester,
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
-
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { scopePathSegmentCasingRule } from "../../src/rules/scope-path-segment-casing.js";
 
 let runner: TesterInstance;

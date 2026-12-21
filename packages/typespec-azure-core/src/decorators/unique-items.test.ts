@@ -1,7 +1,10 @@
-import { Tester } from "#test/test-host.js";
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import assert from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { hasUniqueItems } from "../decorators.js";
 
 it("correctly detects uniqueItems on an array type property", async () => {

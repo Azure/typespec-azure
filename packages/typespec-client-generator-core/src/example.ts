@@ -13,6 +13,7 @@ import {
   normalizePath,
   resolvePath,
 } from "@typespec/compiler";
+
 import {
   type UnifiedExample,
   type UnifiedExamples,

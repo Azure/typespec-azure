@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { selectApplicable } from "../../src/resolve/select.js";
 
 const order = ["2023-01-01", "2024-06-01", "2025-01-01"];

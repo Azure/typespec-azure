@@ -9,6 +9,7 @@ import {
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
 import { isVisible, Visibility } from "@typespec/http";
+
 import { getLroOperationIdDecorator } from "./decorators.js";
 import type { TCGCContext } from "./interfaces.js";
 import { createDiagnostic } from "./lib.js";
@@ -88,7 +89,8 @@ export function resolveLroOperationId(
 }
 
 export type LroOperationIdSelection =
-  { kind: "path"; property: ModelProperty } | { kind: "property"; property: ModelProperty };
+  | { kind: "path"; property: ModelProperty }
+  | { kind: "property"; property: ModelProperty };
 
 function getPathSelections(context: TCGCContext, raw: LroMetadata) {
   const statusMonitorOperation =

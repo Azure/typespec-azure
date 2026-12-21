@@ -1,4 +1,5 @@
 import { isKey, type DecoratorContext, type Model } from "@typespec/compiler";
+
 import type { OmitKeyPropertiesDecorator } from "../../../generated-defs/Azure.Core.Foundations.js";
 
 export const $omitKeyProperties: OmitKeyPropertiesDecorator = (

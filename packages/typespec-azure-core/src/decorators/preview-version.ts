@@ -1,6 +1,7 @@
 import type { DecoratorContext, EnumMember, Program } from "@typespec/compiler";
 import { useStateSet } from "@typespec/compiler/utils";
 import { getVersionForEnumMember } from "@typespec/versioning";
+
 import type { PreviewVersionDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys, createDiagnostic } from "../lib.js";
 

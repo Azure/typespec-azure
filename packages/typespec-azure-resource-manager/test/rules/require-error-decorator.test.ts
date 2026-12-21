@@ -1,7 +1,9 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { requireErrorDecoratorRule } from "../../src/rules/require-error-decorator.js";
 
 let tester: LinterRuleTester;

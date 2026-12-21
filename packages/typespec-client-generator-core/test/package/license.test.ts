@@ -1,5 +1,7 @@
 import { strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { licenseMap } from "../../src/license.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 

@@ -1,5 +1,6 @@
 import { readdir, readFile, stat } from "fs/promises";
 import { join, relative } from "path";
+
 import { loadExampleFile, parseServiceVersions, type LoadedExampleFile } from "./loader.js";
 import type { ExampleDiagnostic } from "./types.js";
 import { validateExampleFiles } from "./validate.js";

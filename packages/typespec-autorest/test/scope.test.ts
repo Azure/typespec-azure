@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 describe("@scope decorator", () => {

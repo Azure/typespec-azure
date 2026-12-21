@@ -7,6 +7,7 @@
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
 import * as tsp from "@typespec/compiler";
+
 import * as go from "../codemodel/index.js";
 import type { GoEmitterOptions } from "../lib.js";
 import * as naming from "../naming/index.js";

@@ -1,4 +1,5 @@
 import { defineLinter } from "@typespec/compiler";
+
 import { authRequiredRule } from "./rules/auth-required.js";
 import { badRecordTypeRule } from "./rules/bad-record-type.js";
 import { byosRule } from "./rules/byos.js";

@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import os from "node:os";
 import { performance } from "node:perf_hooks";
+
 import { aggregateDurations } from "./aggregate.js";
 import { validateEmitterStats } from "./compile.js";
 import { summarize } from "./statistics.js";

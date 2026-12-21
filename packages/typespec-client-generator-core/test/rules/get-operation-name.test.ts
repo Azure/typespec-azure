@@ -4,6 +4,7 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { getOperationNameRule } from "../../src/rules/get-operation-name.rule.js";
 import { ArmTester, SimpleTester } from "../tester.js";
 

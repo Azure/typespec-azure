@@ -6,6 +6,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
+
 import { createTCGCContext } from "../context.js";
 import {
   getAccessOverride,

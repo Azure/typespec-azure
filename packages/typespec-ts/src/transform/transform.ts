@@ -4,6 +4,7 @@
 import type { SdkClient } from "@azure-tools/typespec-client-generator-core";
 import { getDoc, joinPaths } from "@typespec/compiler";
 import { getServers } from "@typespec/http";
+
 import {
   type ClientModel,
   type ClientOptions,

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import type { BenchmarkPlan, BenchmarkShard, Stats, Workload } from "../src/types.js";
 import { combineShards, createWorkloads, measureWorkload } from "../src/workloads.js";
 

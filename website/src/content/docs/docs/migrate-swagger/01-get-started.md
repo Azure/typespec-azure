@@ -87,10 +87,11 @@ You will need to compare the OpenAPI file generated from TypeSpec with the origi
 
   :::tip[Recommended order for fixing differences]
   For more effective visualization, fix differences in this order:
+
   1. **Path (route) differences** first
   2. **Definition (model) name differences** next
   3. **Detail differences** within paths and definitions last
-     :::
+  :::
 
 #### Prioritize semantic equivalence over textual parity
 

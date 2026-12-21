@@ -1,6 +1,8 @@
 import { readdirSync } from "fs";
 import path from "path";
+
 import { assert, it } from "vitest";
+
 import { getLeafScenarioDirs, PACKAGE_ROOT } from "./scenario-runner.js";
 
 const SUITES_DIR = path.resolve(PACKAGE_ROOT, "test", "modular-unit", "scenario-suites");

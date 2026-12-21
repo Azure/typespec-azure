@@ -1,5 +1,6 @@
 import { createRule, fileRef, isList, paramMessage } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { isApiVersionParameterName, isCollectionPath } from "./utils.js";
 
 export const noQueryInCollectionRule = createRule({

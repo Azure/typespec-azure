@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { resourceMissingListRule } from "../../src/rules/resource-missing-list.js";
 
 let tester: LinterRuleTester;

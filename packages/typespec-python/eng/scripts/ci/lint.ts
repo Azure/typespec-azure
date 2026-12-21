@@ -1,6 +1,7 @@
+import { parseArgs } from "util";
+
 /* eslint-disable no-console */
 import pc from "picocolors";
-import { parseArgs } from "util";
 
 const argv = parseArgs({
   args: process.argv.slice(2),

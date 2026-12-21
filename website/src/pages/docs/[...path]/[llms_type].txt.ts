@@ -1,5 +1,6 @@
 /* eslint-disable unicorn/filename-case */
 import type { RouteParams, RouteProps } from "@typespec/astro-utils/llmstxt";
+
 import { collectLlmsDocs, generateLlmsTopics } from "../../../utils/llmstxt";
 
 export { spreadLlmsTxtRoute as GET } from "@typespec/astro-utils/llmstxt";

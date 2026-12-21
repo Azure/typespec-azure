@@ -34,6 +34,7 @@ import {
 import { type StreamMetadata, getStreamMetadata } from "@typespec/http/experimental";
 import { isTerminalEvent } from "@typespec/sse";
 import { camelCase } from "change-case";
+
 import { getResponseAsBool, isInScope, shouldOmitSlashFromEmptyRoute } from "./decorators.js";
 import type {
   CollectionFormat,

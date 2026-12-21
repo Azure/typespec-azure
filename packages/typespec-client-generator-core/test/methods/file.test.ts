@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
 
 it("basic file input", async () => {

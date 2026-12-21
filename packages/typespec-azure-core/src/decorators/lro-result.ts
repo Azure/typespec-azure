@@ -9,6 +9,7 @@ import {
   isUnknownType,
   walkPropertiesInherited,
 } from "@typespec/compiler";
+
 import type { LroResultDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys, createDiagnostic } from "../lib.js";
 import { createMarkerDecorator } from "./utils.js";

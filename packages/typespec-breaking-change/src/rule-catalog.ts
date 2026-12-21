@@ -1,4 +1,5 @@
 import { diffKinds, type DiffKind } from "@azure-tools/typespec-azure-core";
+
 import { phaseBRuleCatalog } from "./pipeline/policy.js";
 
 export type DiffKindSupportStatus = "emitted" | "derived" | "declared-only";

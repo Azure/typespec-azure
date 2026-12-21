@@ -7,6 +7,7 @@ import {
 } from "@azure-tools/typespec-client-generator-core";
 import { getDoc, isVoidType } from "@typespec/compiler";
 import type { HttpOperation, HttpOperationResponse } from "@typespec/http";
+
 import {
   type Imports,
   type OperationResponse,

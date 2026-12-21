@@ -1,9 +1,11 @@
+import { deepStrictEqual, ok } from "assert";
+
 import { type LroMetadata, getLroMetadata } from "@azure-tools/typespec-azure-core";
 import type { Diagnostic, Model, Program } from "@typespec/compiler";
 import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { type HttpOperation, getAllHttpServices } from "@typespec/http";
-import { deepStrictEqual, ok } from "assert";
 import { describe, it } from "vitest";
+
 import { Tester } from "./tester.js";
 
 async function getOperations(code: string): Promise<[HttpOperation[], Program]> {

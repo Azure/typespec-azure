@@ -1,8 +1,11 @@
-import { Tester } from "#test/test-host.js";
+import { strictEqual } from "assert";
+
 import type { Scalar } from "@typespec/compiler";
 import { t, type TesterInstance } from "@typespec/compiler/testing";
-import { strictEqual } from "assert";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { getArmResourceIdentifierConfig } from "../../src/decorators/private/arm-resource-identifier-config.js";
 
 let runner: TesterInstance;

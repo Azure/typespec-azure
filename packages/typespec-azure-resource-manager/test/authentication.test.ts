@@ -1,7 +1,9 @@
+import { deepStrictEqual, strictEqual } from "assert";
+
 import { t } from "@typespec/compiler/testing";
 import { getAuthentication } from "@typespec/http";
-import { deepStrictEqual, strictEqual } from "assert";
 import { it } from "vitest";
+
 import { Tester } from "./tester.js";
 
 it("@armProviderNamespace injects the canonical absolute ARM scope as the only scope", async () => {

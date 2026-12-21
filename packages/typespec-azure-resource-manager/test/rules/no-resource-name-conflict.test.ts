@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { resolveArmResources } from "../../src/resource.js";
 import { noResourceNameConflictRule } from "../../src/rules/no-resource-name-conflict.js";
 

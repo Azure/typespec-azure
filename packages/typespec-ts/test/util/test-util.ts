@@ -1,12 +1,14 @@
+import { appendFileSync } from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
 import { listAllServiceNamespaces } from "@azure-tools/typespec-client-generator-core";
 import { EmitContext, getDirectoryPath, NodeHost, Program, resolvePath } from "@typespec/compiler";
 import { createTester } from "@typespec/compiler/testing";
-import { appendFileSync } from "fs";
-import path from "path";
 import { format } from "prettier";
 import { Project } from "ts-morph";
-import { fileURLToPath } from "url";
 import { assert } from "vitest";
+
 import { provideContext } from "../../src/context-manager.js";
 import { provideBinder } from "../../src/framework/hooks/binder.js";
 import { provideSdkTypes } from "../../src/framework/hooks/sdk-types.js";

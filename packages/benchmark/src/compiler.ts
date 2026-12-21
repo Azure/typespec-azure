@@ -1,7 +1,9 @@
-/* eslint-disable no-console */
-import { compile, formatDiagnostic, NodeHost, resolveCompilerOptions } from "@typespec/compiler";
 import { execFileSync } from "node:child_process";
 import { join } from "path";
+
+/* eslint-disable no-console */
+import { compile, formatDiagnostic, NodeHost, resolveCompilerOptions } from "@typespec/compiler";
+
 import { validateEmitterStats, type CompilationMode } from "./compile.js";
 import type { Stats } from "./types.js";
 

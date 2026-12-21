@@ -27,6 +27,7 @@ import {
   getParentResource,
   getSegment,
 } from "@typespec/rest";
+
 import type {
   ArmResourceActionDecorator,
   ArmResourceCheckExistenceDecorator,
@@ -64,7 +65,11 @@ import {
 import { ArmStateKeys } from "./state.js";
 
 export type ArmLifecycleOperationKind =
-  "read" | "createOrUpdate" | "update" | "delete" | "checkExistence";
+  | "read"
+  | "createOrUpdate"
+  | "update"
+  | "delete"
+  | "checkExistence";
 export type ArmOperationKind = ArmLifecycleOperationKind | "list" | "action" | "other";
 
 const [hasProviderOperation, addProviderOperation] = useStateSet<Operation>(

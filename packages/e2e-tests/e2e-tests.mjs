@@ -1,9 +1,11 @@
-// @ts-check
-/* eslint-disable no-console */
-import dotenv from "dotenv";
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "fs";
 import path, { dirname, join, resolve } from "path";
 import { fileURLToPath } from "url";
+
+// @ts-check
+/* eslint-disable no-console */
+import dotenv from "dotenv";
+
 import { coreRepoRoot, repoRoot, run } from "../../eng/scripts/helpers.js";
 
 const e2eTestDir = join(repoRoot, "packages/e2e-tests");

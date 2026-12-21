@@ -18,6 +18,8 @@ import {
   type SdkUnionType,
   UsageFlags,
 } from "@azure-tools/typespec-client-generator-core";
+import { getNamespaceFullName, joinPaths, NoTarget } from "@typespec/compiler";
+import { isMetadata, isOrExtendsHttpFile, Visibility } from "@typespec/http";
 import {
   type EnumDeclarationStructure,
   type EnumMemberStructure,
@@ -28,15 +30,7 @@ import {
   StructureKind,
   type TypeAliasDeclarationStructure,
 } from "ts-morph";
-// import { isKey } from "@typespec/compiler";
-import {
-  getExternalModel,
-  getModelExpression,
-  getMultipartFileTypeExpression,
-} from "./type-expressions/get-model-expression.js";
 
-import { getNamespaceFullName, joinPaths, NoTarget } from "@typespec/compiler";
-import { isMetadata, isOrExtendsHttpFile, Visibility } from "@typespec/http";
 import { useContext } from "../context-manager.js";
 import { addDeclaration } from "../framework/declaration.js";
 import {
@@ -90,6 +84,12 @@ import {
   isDiscriminatedUnion,
 } from "./serialization/serialize-utils.js";
 import { isExtensibleEnum } from "./type-expressions/get-enum-expression.js";
+// import { isKey } from "@typespec/compiler";
+import {
+  getExternalModel,
+  getModelExpression,
+  getMultipartFileTypeExpression,
+} from "./type-expressions/get-model-expression.js";
 import {
   getTypeExpression,
   normalizeModelPropertyName,
@@ -103,7 +103,12 @@ type InterfaceStructure = OptionalKind<InterfaceDeclarationStructure> & {
 function isGenerableType(
   type: SdkType,
 ): type is
-  SdkModelType | SdkEnumType | SdkUnionType | SdkDictionaryType | SdkArrayType | SdkNullableType {
+  | SdkModelType
+  | SdkEnumType
+  | SdkUnionType
+  | SdkDictionaryType
+  | SdkArrayType
+  | SdkNullableType {
   return (
     type.kind === "model" ||
     type.kind === "enum" ||
@@ -833,7 +838,12 @@ export function getAdditionalPropertiesName(context: SdkContext, model: SdkModel
 export function normalizeModelName(
   context: SdkContext,
   type:
-    SdkModelType | SdkEnumType | SdkUnionType | SdkArrayType | SdkDictionaryType | SdkNullableType,
+    | SdkModelType
+    | SdkEnumType
+    | SdkUnionType
+    | SdkArrayType
+    | SdkDictionaryType
+    | SdkNullableType,
   nameType: NameType = NameType.Interface,
   skipPolymorphicUnionSuffix = false,
   rawModelName?: boolean,

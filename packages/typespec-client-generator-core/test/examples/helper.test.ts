@@ -1,6 +1,8 @@
-import { t } from "@typespec/compiler/testing";
 import { strictEqual } from "assert";
+
+import { t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { getHttpOperationExamples, getHttpOperationWithCache } from "../../src/public-utils.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 

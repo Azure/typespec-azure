@@ -9,6 +9,7 @@ import {
   createRule,
   fileRef,
 } from "@typespec/compiler";
+
 import { isExcludedCoreType } from "./utils.js";
 
 export const noOffsetDateTimeRule = createRule({

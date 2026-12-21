@@ -1,8 +1,10 @@
+import { exec, execSync } from "child_process";
+import { existsSync, opendirSync, readFileSync, unlinkSync, writeFileSync } from "fs";
+
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License. See License.txt in the project root for license information.
 import { loadSpectorConfig, resolveSpecs } from "@azure-tools/spector-runner";
-import { exec, execSync } from "child_process";
-import { existsSync, opendirSync, readFileSync, unlinkSync, writeFileSync } from "fs";
+
 import { semaphore } from "./semaphore.js";
 import { syncAzureRestApiSpecs } from "./sync-azure-rest-api-specs.js";
 

@@ -1,3 +1,4 @@
+import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import {
   createRule,
   getNamespaceFullName,
@@ -9,14 +10,13 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
-
-import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import {
   type HttpOperationResponse,
   type HttpPayloadBody,
   isHeader,
   isStatusCode,
 } from "@typespec/http";
+
 import type { ArmResourceOperation } from "../operations.js";
 import { getArmResources, resolveArmResources } from "../resource.js";
 

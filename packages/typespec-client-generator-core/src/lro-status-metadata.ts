@@ -5,6 +5,7 @@ import {
   type ModelProperty,
   walkPropertiesInherited,
 } from "@typespec/compiler";
+
 import { getLroStatusMetadataDecorator } from "./decorators.js";
 import type { SdkLroStatusMetadata, TCGCContext } from "./interfaces.js";
 import { createDiagnostic } from "./lib.js";

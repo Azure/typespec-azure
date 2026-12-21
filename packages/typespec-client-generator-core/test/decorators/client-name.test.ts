@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { getClientNameOverride } from "../../src/decorators.js";
 import {
   createClientCustomizationInput,

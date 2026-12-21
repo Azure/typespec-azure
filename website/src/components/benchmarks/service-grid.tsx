@@ -1,7 +1,7 @@
 import { Caption1, Card, CardHeader, makeStyles, Text, tokens } from "@fluentui/react-components";
+import type { Theme } from "@typespec/astro-utils/utils/theme";
 import { useMemo } from "react";
 
-import type { Theme } from "@typespec/astro-utils/utils/theme";
 import {
   BASELINE_DAYS,
   buildComparisonView,

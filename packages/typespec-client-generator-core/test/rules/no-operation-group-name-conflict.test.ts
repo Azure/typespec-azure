@@ -1,6 +1,7 @@
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, t, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
 import { noOperationGroupNameConflictRule as rule } from "../../src/rules/no-operation-group-name-conflict.rule.js";
 import { SimpleBaseTester } from "../tester.js";
 

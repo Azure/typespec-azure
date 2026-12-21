@@ -15,9 +15,9 @@ import {
   type TableColumnDefinition,
   type TableColumnSizingOptions,
 } from "@fluentui/react-components";
+import type { Theme } from "@typespec/astro-utils/utils/theme";
 import { useMemo, useRef, useState, type ReactNode } from "react";
 
-import type { Theme } from "@typespec/astro-utils/utils/theme";
 import { formatMs, formatPercent, formatShare } from "./data.js";
 import { trendColor } from "./palette.js";
 import { EmptyNote, SectionHeader } from "./section.js";

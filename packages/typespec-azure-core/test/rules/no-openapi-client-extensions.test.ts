@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noOpenapiClientExtensionsRule } from "../../src/rules/no-openapi-client-extensions.js";
 
 let tester: LinterRuleTester;

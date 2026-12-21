@@ -1,6 +1,9 @@
-import { Tester } from "#test/tester.js";
 import { ok } from "node:assert";
+
 import { describe, expect, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import {
   getProviderOperation,
   isProviderOperation,

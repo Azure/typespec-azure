@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { writeFileSync } from "node:fs";
+
 import type { CompilationMode } from "./compile.js";
 import { compileInProcess } from "./compiler.js";
 

@@ -1,5 +1,7 @@
 import { ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { getHttpOperationParametersForClientParameter } from "../../src/public-utils.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 

@@ -1,5 +1,6 @@
 import type { DecoratorContext, ModelProperty, Type } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { PollingOperationParameterDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys } from "../lib.js";
 

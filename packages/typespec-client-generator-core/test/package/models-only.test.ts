@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { AzureCoreTester, createSdkContextForTester, SimpleTester } from "../tester.js";
 
 it("models only package", async () => {

@@ -1,4 +1,5 @@
 import { emitFile, joinPaths, NoTarget, type EmitContext } from "@typespec/compiler";
+
 import { CodeModelBuilder, type EmitterOptionsDev } from "../src/code-model-builder.js";
 import type { CodeModel } from "../src/common/code-model.js";
 import { reportDiagnostic } from "../src/lib.js";

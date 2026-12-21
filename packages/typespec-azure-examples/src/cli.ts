@@ -2,6 +2,7 @@
 /* eslint-disable no-console */
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+
 import { addCommand } from "./commands/add.js";
 import { validateCommand } from "./commands/validate.js";
 

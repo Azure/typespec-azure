@@ -1,5 +1,7 @@
 import { readFileSync } from "fs";
+
 import { parse } from "yaml";
+
 import {
   type ResolvedSpec,
   type SpecEntry,

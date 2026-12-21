@@ -1,7 +1,9 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import { afterEach, beforeEach, expect, it } from "vitest";
+
 import { compileSpec, validateEmitterStats } from "../src/compile.js";
 import type { Stats } from "../src/types.js";
 

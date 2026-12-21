@@ -1,4 +1,5 @@
 import { expect, it, vi } from "vitest";
+
 import * as library from "../src/index.js";
 
 vi.mock("@azure-tools/typespec-autorest", () => {

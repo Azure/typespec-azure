@@ -1,5 +1,6 @@
 import { getEncode, NoTarget, type Program } from "@typespec/compiler";
 import type { HttpOperationParameter } from "@typespec/http";
+
 import { type Schema, SchemaContext } from "../interfaces.js";
 import { reportDiagnostic } from "../lib.js";
 import type { SdkContext } from "./interfaces.js";

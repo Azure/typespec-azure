@@ -1,5 +1,6 @@
 import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { Tester } from "../tester.js";
 
 it.each(["ArmResourceActionSync", "ArmResourceActionAsync"])(

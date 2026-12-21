@@ -169,7 +169,13 @@ export interface OriginDeclaration {
 }
 
 export type SourceTraceLevel =
-  "direct" | "ancestor" | "origin" | "base" | "parentModel" | "operation" | "namespace";
+  | "direct"
+  | "ancestor"
+  | "origin"
+  | "base"
+  | "parentModel"
+  | "operation"
+  | "namespace";
 
 export interface ResolvedLocation {
   location: SourceLocation;

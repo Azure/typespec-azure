@@ -6,6 +6,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { matchesStatusCode } from "./http-response-utils.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 

@@ -1,6 +1,8 @@
-import { expectDiagnostics, t, type TesterInstance } from "@typespec/compiler/testing";
 import { deepEqual, strictEqual } from "assert";
+
+import { expectDiagnostics, t, type TesterInstance } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import {
   getAboutDisplayNames,
   getAboutKeywords,

@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   createLinterRuleTester,
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { noOverridePropsRule } from "../../src/rules/no-override-props.js";
 

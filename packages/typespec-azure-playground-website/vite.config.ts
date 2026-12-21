@@ -1,5 +1,6 @@
 import { definePlaygroundViteConfig } from "@typespec/playground/vite";
 import { defineConfig, loadEnv } from "vite";
+
 import { javaWasmPoc } from "./java-wasm-poc.js";
 import { TypeSpecPlaygroundConfig } from "./src/index.js";
 

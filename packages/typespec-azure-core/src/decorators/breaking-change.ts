@@ -1,5 +1,6 @@
 import type { DecoratorContext, Program, Type } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import { isDiffKind, type DiffKind } from "../breaking-change-kinds.js";
 import { AzureCoreStateKeys as BreakingChangeStateKeys, reportDiagnostic } from "../lib.js";
 

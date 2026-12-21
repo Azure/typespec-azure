@@ -7,6 +7,7 @@ import {
   isKey,
   paramMessage,
 } from "@typespec/compiler";
+
 import { isExcludedCoreType, isInlineModel, isTemplateDeclarationType } from "./utils.js";
 
 export const requireKeyVisibility = createRule({

@@ -1,7 +1,10 @@
-import { Tester, TesterWithService } from "#test/test-host.js";
-import { expectDiagnosticEmpty, expectDiagnostics, t } from "@typespec/compiler/testing";
 import { ok } from "assert";
+
+import { expectDiagnosticEmpty, expectDiagnostics, t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
+import { Tester, TesterWithService } from "#test/test-host.js";
+
 import { getOperationLinks } from "./operation-link.js";
 
 it("works for sample usage", async () => {

@@ -1,5 +1,6 @@
 import { readdir, readFile } from "fs/promises";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "path";
+
 import { resolveJsonReference } from "../resolve-ref.js";
 import type {
   ParameterLocation,

@@ -1,5 +1,6 @@
 import { getSourceLocation } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import { analyzeBaseAndHead, analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { resolveFindingLocation } from "../src/pipeline/resolve-location.js";
 import { formatJsonReport } from "../src/reporting/reporter-json.js";

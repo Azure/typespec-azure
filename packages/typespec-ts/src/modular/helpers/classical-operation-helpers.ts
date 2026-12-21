@@ -10,6 +10,7 @@ import {
   SourceFile,
   StructureKind,
 } from "ts-morph";
+
 import { addDeclaration } from "../../framework/declaration.js";
 import { resolveReference } from "../../framework/reference.js";
 import { refkey } from "../../framework/refkey.js";

@@ -1,6 +1,6 @@
+import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import { type Program, createRule, fileRef } from "@typespec/compiler";
 
-import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import { getArmResources } from "../resource.js";
 
 /**

@@ -1,6 +1,7 @@
-import { type PlaywrightTestConfig } from "@playwright/test";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
+
+import { type PlaywrightTestConfig } from "@playwright/test";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, "..");

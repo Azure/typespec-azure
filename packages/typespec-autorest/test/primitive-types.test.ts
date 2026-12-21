@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import type { OpenAPI2Parameter, OpenAPI2Schema } from "../src/openapi2-document.js";
 import { diagnoseOpenApiFor, oapiForModel, openApiFor } from "./test-host.js";
 

@@ -1,5 +1,6 @@
-import { HttpResponse, StreamableMethod } from "@azure-rest/core-client";
 import { Buffer } from "node:buffer";
+
+import { HttpResponse, StreamableMethod } from "@azure-rest/core-client";
 
 /**
  * Gets a response type representing the given streamable response, using the stream methods

@@ -1,7 +1,9 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { missingErrorResponseRule } from "../../src/rules/missing-error-response.js";
 
 let tester: LinterRuleTester;

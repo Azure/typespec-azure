@@ -1,6 +1,8 @@
+import { fileURLToPath } from "url";
+
 /* eslint-disable no-console */
 import { loadSpectorConfig, resolveSpecs } from "@azure-tools/spector-runner";
-import { fileURLToPath } from "url";
+
 import { runTypespec } from "./run.ts";
 
 // Spec selection lives in the opt-in `spector.config.yaml` at the package root

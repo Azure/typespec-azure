@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+
 import type { Plugin } from "vite";
 
 export function javaWasmPoc(): Plugin {

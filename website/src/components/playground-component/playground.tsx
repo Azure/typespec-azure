@@ -1,6 +1,5 @@
 import { TypeSpecPlaygroundConfig } from "@azure-tools/typespec-azure-playground-website";
 import { useTheme } from "@typespec/astro-utils/utils/theme-react";
-
 import {
   Footer,
   FooterVersionItem,
@@ -10,6 +9,7 @@ import {
 } from "@typespec/playground/react";
 import { SwaggerUIViewer } from "@typespec/playground/react/viewers";
 import { type FunctionComponent, useMemo } from "react";
+
 import versions from "../../../playground-versions.json";
 import { type VersionData } from "./import-map";
 import { LoadingSpinner } from "./loading-spinner";

@@ -1,8 +1,10 @@
-import type { Diagnostic } from "@typespec/compiler";
 import { readFile } from "fs/promises";
 import { createRequire } from "module";
 import { join, resolve } from "path";
 import { pathToFileURL } from "url";
+
+import type { Diagnostic } from "@typespec/compiler";
+
 import { discoverExampleFiles } from "./discover.js";
 import { loadExampleFile, parseServiceVersions } from "./loader.js";
 import type { ExampleDiagnostic } from "./types.js";

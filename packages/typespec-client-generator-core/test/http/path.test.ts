@@ -1,5 +1,7 @@
 import { strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTesterWithService } from "../tester.js";
 import { getServiceMethodOfClient } from "../utils.js";
 

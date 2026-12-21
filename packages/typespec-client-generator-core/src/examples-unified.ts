@@ -17,6 +17,7 @@ import {
   type SourceFile,
 } from "@typespec/compiler";
 import { getVersions } from "@typespec/versioning";
+
 import type { TCGCContext } from "./interfaces.js";
 import { createDiagnostic } from "./lib.js";
 

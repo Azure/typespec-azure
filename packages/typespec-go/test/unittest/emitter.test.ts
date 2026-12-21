@@ -2,7 +2,9 @@ import { existsSync, rmSync } from "fs";
 import { mkdir, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
+
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
 import { cleanupGeneratedFiles } from "../../src/emitter.js";
 
 describe("cleanupGeneratedFiles", () => {

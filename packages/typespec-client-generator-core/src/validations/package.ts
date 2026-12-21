@@ -1,5 +1,6 @@
 import { getNamespaceFullName, type Namespace } from "@typespec/compiler";
 import { getVersions } from "@typespec/versioning";
+
 import { getExplicitClientApiVersions } from "../decorators.js";
 import type { TCGCContext } from "../interfaces.js";
 import { listAllUserDefinedNamespaces } from "../internal-utils.js";

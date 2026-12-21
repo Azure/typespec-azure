@@ -1,8 +1,9 @@
-/* eslint-disable no-console */
-import { execa } from "execa";
 import { copyFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+/* eslint-disable no-console */
+import { execa } from "execa";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const emitterTestsRoot = join(packageRoot, "emitter-tests");

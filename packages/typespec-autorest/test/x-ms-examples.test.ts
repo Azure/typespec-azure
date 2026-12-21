@@ -1,3 +1,5 @@
+import { deepStrictEqual } from "assert";
+
 import {
   type EmitterTesterInstance,
   expectDiagnosticEmpty,
@@ -5,8 +7,8 @@ import {
   resolveVirtualPath,
   type TestEmitterCompileResult,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual } from "assert";
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { compileOpenAPI, ignoreDiagnostics, ignoreUseStandardOps, Tester } from "./test-host.js";
 
 let tester: EmitterTesterInstance<TestEmitterCompileResult>;

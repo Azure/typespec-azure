@@ -1,11 +1,13 @@
+import { fail, ok, strictEqual } from "node:assert";
+
 import { $lib as AzureCoreLib, $linter as AzureCoreLinter } from "@azure-tools/typespec-azure-core";
 import {
   $lib as ResourceManagerLib,
   $linter as ResourceManagerLinter,
 } from "@azure-tools/typespec-azure-resource-manager";
 import type { LinterDefinition } from "@typespec/compiler";
-import { fail, ok, strictEqual } from "node:assert";
 import { describe, it } from "vitest";
+
 import { $linter } from "../src/index.js";
 
 interface DependingLinter {

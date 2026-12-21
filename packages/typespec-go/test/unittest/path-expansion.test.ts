@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { emitGoFor } from "./scenario-runner.js";
 
 describe("path expansion helper emission", () => {

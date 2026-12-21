@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 import { UsageFlags } from "@azure-tools/typespec-client-generator-core";
+
 import { transformModularEmitterOptions } from "../modular/build-modular-options.js";
 import type { SdkContext } from "./interfaces.js";
 import { NameType, normalizeName } from "./name-utils.js";

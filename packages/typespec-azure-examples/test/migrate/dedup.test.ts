@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { buildLineages, type CollectedExample } from "../../src/migrate/dedup.js";
 import type { MigratedVariant } from "../../src/migrate/model.js";
 

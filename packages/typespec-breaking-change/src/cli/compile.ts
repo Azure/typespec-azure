@@ -1,7 +1,8 @@
-import { compile, NodeHost, type CompilerHost, type Program } from "@typespec/compiler";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { compile, NodeHost, type CompilerHost, type Program } from "@typespec/compiler";
 
 /**
  * Options for compiling a TypeSpec entry point.

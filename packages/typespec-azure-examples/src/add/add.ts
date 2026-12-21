@@ -9,6 +9,7 @@
 
 import { readFile } from "fs/promises";
 import { join, relative, sep } from "path";
+
 import { discoverExampleFiles } from "../discover.js";
 import { loadExampleFile, parseServiceVersions } from "../loader.js";
 import { serializeExamplesYaml } from "../migrate/emit.js";

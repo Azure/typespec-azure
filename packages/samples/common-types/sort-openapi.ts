@@ -1,7 +1,8 @@
-import { sortOpenAPIDocument } from "@azure-tools/typespec-autorest";
 import { readFile, readdir, writeFile } from "fs/promises";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
+
+import { sortOpenAPIDocument } from "@azure-tools/typespec-autorest";
 
 const dir = dirname(fileURLToPath(import.meta.url));
 

@@ -1,11 +1,13 @@
 ---
-import { FluentLayout } from "../../components/fluent/fluent-layout";
-import BaseLayout from "../../layouts/base-layout.astro";
 import {
   DashboardFromAzureStorage,
   type CoverageFromAzureStorageOptions,
 } from "@typespec/spec-dashboard";
+
+import { FluentLayout } from "../../components/fluent/fluent-layout";
+import BaseLayout from "../../layouts/base-layout.astro";
 import { scenarioTiers } from "./scenario-tiers.js";
+
 import "@typespec/spec-dashboard/style.css";
 
 const options: CoverageFromAzureStorageOptions = {

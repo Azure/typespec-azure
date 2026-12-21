@@ -12,21 +12,23 @@ using global.Azure.Core;
 @azureServiceConfigurations(Configurations)
 namespace _Specs_.Azure.Core.Authentication.Configurations;
 
-model PublicAuth is OAuth2Auth<[
-  {
-    type: OAuth2FlowType.clientCredentials;
-    tokenUrl: "http://localhost:3000/azure/core/authentication/configurations/oauth2/public/token";
-    scopes: ["https://api.loganalytics.io/.default"];
-  }
-]>;
+model PublicAuth
+  is OAuth2Auth<[
+    {
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "http://localhost:3000/azure/core/authentication/configurations/oauth2/public/token";
+      scopes: ["https://api.loganalytics.io/.default"];
+    }
+  ]>;
 
-model GovernmentAuth is OAuth2Auth<[
-  {
-    type: OAuth2FlowType.clientCredentials;
-    tokenUrl: "http://localhost:3000/azure/core/authentication/configurations/oauth2/government/token";
-    scopes: ["https://api.loganalytics.us/.default"];
-  }
-]>;
+model GovernmentAuth
+  is OAuth2Auth<[
+    {
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "http://localhost:3000/azure/core/authentication/configurations/oauth2/government/token";
+      scopes: ["https://api.loganalytics.us/.default"];
+    }
+  ]>;
 
 const Configurations: Record<AzureServiceConfiguration> = #{
   government: #{

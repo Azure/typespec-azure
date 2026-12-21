@@ -30,6 +30,7 @@ import {
   type HttpOperationResponse,
 } from "@typespec/http";
 import { getResourceOperation } from "@typespec/rest";
+
 import { getArmResource } from "../resource.js";
 import {
   containsStatusCode,
@@ -205,7 +206,12 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
 
       function report(
         messageId:
-          "missing" | "incompatibleType" | "immutable" | "required" | "default" | "visibility",
+          | "missing"
+          | "incompatibleType"
+          | "immutable"
+          | "required"
+          | "default"
+          | "visibility",
         target: DiagnosticTarget,
         path: string[],
       ) {

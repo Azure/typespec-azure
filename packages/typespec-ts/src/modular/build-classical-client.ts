@@ -1,20 +1,17 @@
 import {
+  InitializedByFlags,
+  type SdkClientType,
+  type SdkServiceMethod,
+  type SdkServiceOperation,
+} from "@azure-tools/typespec-client-generator-core";
+import {
   ClassDeclaration,
   type MethodDeclarationStructure,
   Scope,
   SourceFile,
   StructureKind,
 } from "ts-morph";
-import { getClientParametersDeclaration } from "./helpers/client-helpers.js";
-import { getClassicalClientName, getClientName } from "./helpers/naming-helpers.js";
-import type { ModularEmitterOptions } from "./interfaces.js";
 
-import {
-  InitializedByFlags,
-  type SdkClientType,
-  type SdkServiceMethod,
-  type SdkServiceOperation,
-} from "@azure-tools/typespec-client-generator-core";
 import { useContext } from "../context-manager.js";
 import { useDependencies } from "../framework/hooks/use-dependencies.js";
 import { resolveReference } from "../framework/reference.js";
@@ -25,8 +22,11 @@ import { NameType, normalizeName, normalizeSdkName } from "../utils/name-utils.j
 import { getMethodHierarchiesMap, isTenantLevelOperation } from "../utils/operation-util.js";
 import { AzurePollingDependencies } from "./external-dependencies.js";
 import { getPagingLROMethodName } from "./helpers/classical-operation-helpers.js";
+import { getClientParametersDeclaration } from "./helpers/client-helpers.js";
 import { getDocsFromDescription } from "./helpers/docs-helpers.js";
+import { getClassicalClientName, getClientName } from "./helpers/naming-helpers.js";
 import { getOperationFunction } from "./helpers/operation-helpers.js";
+import type { ModularEmitterOptions } from "./interfaces.js";
 import { PagingHelpers, SimplePollerHelpers } from "./static-helpers-metadata.js";
 
 export function buildClassicalClient(

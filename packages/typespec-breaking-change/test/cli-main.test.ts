@@ -1,6 +1,7 @@
 import { mkdtemp, rm } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("CLI main module", () => {

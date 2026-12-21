@@ -12,6 +12,7 @@ import {
 import { unsafe_Realm as Realm } from "@typespec/compiler/experimental";
 import { getHttpOperation, type HttpOperation } from "@typespec/http";
 import { getParentResource, getSegment } from "@typespec/rest";
+
 import { isArmProviderNamespace } from "../namespace.js";
 import {
   getOriginalResourceOperationModels,

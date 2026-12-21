@@ -1,7 +1,9 @@
 import { mkdtemp, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
+
 import { describe, expect, it } from "vitest";
+
 import { validateExamplesDir } from "../src/discover.js";
 
 const examplesYaml = `

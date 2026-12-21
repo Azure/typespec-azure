@@ -8,6 +8,7 @@ import {
   HttpCanonicalizer,
   OperationHttpCanonicalization,
 } from "@typespec/http-canonicalization";
+
 import type { OperationIdentity } from "../types.js";
 import { getOperationIdentity, identityKey } from "./operation-identity.js";
 

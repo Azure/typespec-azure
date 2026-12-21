@@ -2,9 +2,10 @@
 import { spawn } from "child_process";
 import fs from "fs";
 import { dirname, join } from "path";
-import pc from "picocolors";
 import { fileURLToPath } from "url";
 import { parseArgs } from "util";
+
+import pc from "picocolors";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../../");
 

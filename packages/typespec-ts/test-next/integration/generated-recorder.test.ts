@@ -1,8 +1,10 @@
-import { NodeHost, resolvePath, type EmitContext, type Program } from "@typespec/compiler";
-import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { NodeHost, resolvePath, type EmitContext, type Program } from "@typespec/compiler";
+import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { afterEach, expect, it } from "vitest";
+
 import { $onEmit } from "../../src/index.js";
 import { clearCompileCache, compileTypeSpecFor } from "../../test/util/test-util.js";
 

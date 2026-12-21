@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { expect, it } from "vitest";
+
 import { compileOpenAPI, oapiForModel } from "./test-host.js";
 
 const enumBase = Object.freeze({

@@ -1,13 +1,15 @@
-import type { IExtractorConfigPrepareOptions } from "@microsoft/api-extractor";
-import { Extractor, ExtractorConfig, ExtractorLogLevel } from "@microsoft/api-extractor";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "fs";
 import * as fs from "fs/promises";
 import { createRequire } from "module";
 import { tmpdir } from "os";
 import { dirname, join as joinPath } from "path";
+import { fileURLToPath } from "url";
+
+import type { IExtractorConfigPrepareOptions } from "@microsoft/api-extractor";
+import { Extractor, ExtractorConfig, ExtractorLogLevel } from "@microsoft/api-extractor";
 import type { CompilerOptions } from "typescript";
 import { createProgram } from "typescript";
-import { fileURLToPath } from "url";
+
 import { createTaskLogger } from "./logger.js";
 import { runCommand } from "./run-command.js";
 

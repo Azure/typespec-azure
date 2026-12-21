@@ -1,5 +1,6 @@
 import { normalizePath } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import { buildLanguageMetadata, inferLanguageFromEmitterName } from "../src/collector.js";
 
 describe("outputDir path handling", () => {

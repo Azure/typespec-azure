@@ -1,9 +1,11 @@
+import { ok } from "assert";
+
 import { getNamespaceFullName, listServices } from "@typespec/compiler";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { expectDiagnostics } from "@typespec/compiler/testing";
 import { getAllVersions, type Version } from "@typespec/versioning";
-import { ok } from "assert";
 import { describe, expect, it } from "vitest";
+
 import { getArmProviderNamespace } from "../src/namespace.js";
 import type { ArmOperationKind, ArmResourceOperation } from "../src/operations.js";
 import {

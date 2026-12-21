@@ -1,4 +1,5 @@
 import type { Type } from "@typespec/compiler";
+
 import { isOperationIdentity, type Finding, type OperationDiffIdentity } from "../types.js";
 
 export interface SuppressionTarget {

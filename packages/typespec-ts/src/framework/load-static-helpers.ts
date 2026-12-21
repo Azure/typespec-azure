@@ -8,6 +8,7 @@ import {
   SourceFile,
   TypeAliasDeclaration,
 } from "ts-morph";
+
 import { reportDiagnostic } from "../lib.js";
 import type { ModularEmitterOptions } from "../modular/interfaces.js";
 import { resolveProjectRoot } from "../utils/resolve-project-root.js";

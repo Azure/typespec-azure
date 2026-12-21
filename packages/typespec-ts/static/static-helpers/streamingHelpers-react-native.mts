@@ -1,4 +1,5 @@
 import type { StreamableMethod } from "@azure-rest/core-client";
+
 import { getJsonlStreamResponse, type StreamResponse } from "./streamingHelpers-browser.mjs";
 
 export { readJsonlStream } from "./streamingHelpers-browser.mjs";

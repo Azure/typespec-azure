@@ -19,6 +19,7 @@ import {
 } from "@typespec/compiler";
 import type { Authentication, HttpAuth, HttpOperation } from "@typespec/http";
 import { stringify } from "yaml";
+
 import { prepareClientAndOperationCache } from "./cache.js";
 import { defaultDecoratorsAllowList } from "./configs.js";
 import { handleClientExamples } from "./example.js";

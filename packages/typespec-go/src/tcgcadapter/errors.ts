@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as tsp from "@typespec/compiler";
+
 import type { ErrorCode } from "../codemodel/errors.js";
 
 /**

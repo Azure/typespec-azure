@@ -1,8 +1,10 @@
+import { strictEqual } from "assert";
+
 import type { Diagnostic, Namespace } from "@typespec/compiler";
 import { getService } from "@typespec/compiler";
 import { expectDiagnosticEmpty, expectDiagnostics, t } from "@typespec/compiler/testing";
-import { strictEqual } from "assert";
 import { describe, expect, it } from "vitest";
+
 import { findArmCommonTypeRecord, getExternalTypeRef } from "../src/common-types.js";
 import type { ArmCommonTypeRecord } from "../src/commontypes.private.decorators.js";
 import { Tester } from "./tester.js";

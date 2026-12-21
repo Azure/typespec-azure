@@ -1,4 +1,5 @@
 import type { DiagnosticTarget } from "@typespec/compiler";
+
 import { AllScopes } from "../internal-utils.js";
 import { createDiagnostic } from "../lib.js";
 

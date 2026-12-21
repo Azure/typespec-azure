@@ -5,6 +5,7 @@ import {
   type Model,
   type Program,
 } from "@typespec/compiler";
+
 import { isCustomAzureResource } from "../resource.js";
 import { hasSuppression } from "./utils.js";
 

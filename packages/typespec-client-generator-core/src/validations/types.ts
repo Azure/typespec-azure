@@ -18,6 +18,7 @@ import type {
 } from "@typespec/compiler/ast";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { DuplicateTracker } from "@typespec/compiler/utils";
+
 import { getClientNameOverride } from "../decorators.js";
 import type { TCGCContext } from "../interfaces.js";
 import {

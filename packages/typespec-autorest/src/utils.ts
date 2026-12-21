@@ -18,6 +18,7 @@ import {
 } from "@typespec/compiler";
 import { capitalize } from "@typespec/compiler/casing";
 import { getOperationId } from "@typespec/openapi";
+
 import type { OpenApi2DocumentProxy } from "./types.js";
 
 export interface AutorestEmitterContext {

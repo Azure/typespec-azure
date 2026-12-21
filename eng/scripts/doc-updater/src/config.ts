@@ -6,9 +6,10 @@
  * matching set of prompt files in `prompts/<name>/`.
  */
 
-import { load as parseYaml } from "js-yaml";
 import { readdir, readFile } from "node:fs/promises";
 import { basename, resolve } from "node:path";
+
+import { load as parseYaml } from "js-yaml";
 
 /**
  * Configuration for a single package's documentation update.

@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import { ignoreUseStandardOps, openApiFor, Tester } from "./test-host.js";
 
 it("model used with @body and without shouldn't conflict if it contains no metadata", async () => {

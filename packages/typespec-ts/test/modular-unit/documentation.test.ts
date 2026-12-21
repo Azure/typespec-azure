@@ -1,4 +1,5 @@
 import { afterAll, assert, describe, it } from "vitest";
+
 import { useContext } from "../../src/context-manager.js";
 import { transformModularEmitterOptions } from "../../src/modular/build-modular-options.js";
 import { buildRestorePoller } from "../../src/modular/build-restore-poller.js";

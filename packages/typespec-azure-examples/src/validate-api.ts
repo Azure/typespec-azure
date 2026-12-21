@@ -1,8 +1,10 @@
-import { fullFormats } from "ajv-formats/dist/formats.js";
-import { Ajv2020 as Ajv, type AnySchemaObject, type ValidateFunction } from "ajv/dist/2020.js";
 import { readFile } from "fs/promises";
 import { resolve } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
+
+import { fullFormats } from "ajv-formats/dist/formats.js";
+import { Ajv2020 as Ajv, type AnySchemaObject, type ValidateFunction } from "ajv/dist/2020.js";
+
 import { locationAt, type LoadedExampleFile } from "./loader.js";
 import { deriveOperationKey } from "./migrate/operation-key.js";
 import { HTTP_METHODS } from "./migrate/swagger-types.js";

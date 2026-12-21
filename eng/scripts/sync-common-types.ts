@@ -1,6 +1,7 @@
 // @ts-check
 import { existsSync, mkdirSync, writeFileSync } from "fs";
 import { join } from "path";
+
 import pc from "picocolors";
 
 const versions = ["v3", "v4", "v5", "v6"];

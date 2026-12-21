@@ -1,5 +1,7 @@
 import { ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 
 it("model with tupled properties", async function () {

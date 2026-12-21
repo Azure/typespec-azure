@@ -4,6 +4,7 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
 import { requireClientSuffixRule } from "../../src/rules/require-client-suffix.rule.js";
 import { SimpleTester } from "../tester.js";
 

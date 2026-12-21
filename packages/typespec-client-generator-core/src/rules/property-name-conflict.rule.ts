@@ -1,4 +1,5 @@
 import { type ModelProperty, createRule, fileRef, paramMessage } from "@typespec/compiler";
+
 import { createTCGCContext } from "../context.js";
 import { getLibraryName } from "../public-utils.js";
 

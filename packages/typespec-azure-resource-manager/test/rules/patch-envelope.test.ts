@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import { paramMessage } from "@typespec/compiler";
 import {
   type LinterRuleTester,
@@ -6,6 +5,8 @@ import {
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { patchEnvelopePropertiesRules } from "../../src/rules/patch-envelope-properties.js";
 

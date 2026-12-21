@@ -7,6 +7,7 @@ import {
   type Model,
   type Program,
 } from "@typespec/compiler";
+
 import type { ArmResourceOperation } from "../operations.js";
 import { getArmResources, type ArmResourceDetails } from "../resource.js";
 import { getInterface } from "./utils.js";

@@ -1,5 +1,7 @@
 import { strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { AzureCoreTesterWithService, createSdkContextForTester } from "../tester.js";
 
 it("encode propagated to merge patch model properties for arrays", async () => {

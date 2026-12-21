@@ -16,6 +16,7 @@ import {
 import { $ } from "@typespec/compiler/typekit";
 import { useStateMap, useStateSet } from "@typespec/compiler/utils";
 import { isMetadata } from "@typespec/http";
+
 import type { PollingLocationDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys } from "../lib.js";
 import type { ModelPropertyTerminationStatus } from "../lro-helpers.js";

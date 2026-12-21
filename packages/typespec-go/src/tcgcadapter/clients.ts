@@ -8,6 +8,7 @@
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
 import { type DiagnosticTarget, type ModelProperty, NoTarget } from "@typespec/compiler";
 import * as http from "@typespec/http";
+
 import * as go from "../codemodel/index.js";
 import { AzcorePackageNames, GeneratedHelperNames } from "../naming/mappings.js";
 import {
@@ -2697,7 +2698,9 @@ export class ClientAdapter {
 
     const paramLoc = opParam.onClient ? "client" : "method";
     let apiVersionParam:
-      go.HeaderScalarParameter | go.PathScalarParameter | go.QueryScalarParameter;
+      | go.HeaderScalarParameter
+      | go.PathScalarParameter
+      | go.QueryScalarParameter;
     switch (opParam.kind) {
       case "header":
         apiVersionParam = new go.HeaderScalarParameter(

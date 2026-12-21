@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   LinterRuleTester,
   TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { lroResponseMismatchRule } from "../../src/rules/lro-response-mismatch.js";
 

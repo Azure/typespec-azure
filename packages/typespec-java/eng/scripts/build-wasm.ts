@@ -1,6 +1,7 @@
-import { execa } from "execa";
 import { cp, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+
+import { execa } from "execa";
 
 const root = new URL("../../", import.meta.url);
 await execa(

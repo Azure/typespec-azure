@@ -1,7 +1,7 @@
-import { type Program, createRule, fileRef } from "@typespec/compiler";
-
 import { getLroMetadata } from "@azure-tools/typespec-azure-core";
+import { type Program, createRule, fileRef } from "@typespec/compiler";
 import type { HttpOperationResponse, HttpPayloadBody } from "@typespec/http";
+
 import type { ArmResourceOperation } from "../operations.js";
 import { getArmResources } from "../resource.js";
 

@@ -1,5 +1,6 @@
 import { type Operation, createRule, fileRef, ignoreDiagnostics } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { isAzureSubNamespace, isExcludedCoreType } from "./utils.js";
 
 export const noErrorStatusCodesRule = createRule({

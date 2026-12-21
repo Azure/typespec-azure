@@ -8,6 +8,7 @@ import type {
   Program,
 } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import {
   $breakingChangeJustification,
   $lib,

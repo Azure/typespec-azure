@@ -1,10 +1,12 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import {
   createTestRunner,
   expectDiagnosticEmpty,
   expectDiagnostics,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { it } from "vitest";
+
 import type { UnionEnumVariant } from "../../src/helpers/union-enums.js";
 import { getUnionAsEnum } from "../../src/index.js";
 

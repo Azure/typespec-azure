@@ -64,8 +64,6 @@ import {
   isBody,
   isStatusCode,
 } from "@typespec/http";
-import type { GetSchemaOptions, SdkContext } from "./interfaces.js";
-import { KnownMediaType, hasMediaType, isMediaTypeMultipartFormData } from "./media-types.js";
 
 import {
   type ArraySchema,
@@ -75,6 +73,8 @@ import {
   SchemaContext,
 } from "../interfaces.js";
 import { reportDiagnostic } from "../lib.js";
+import type { GetSchemaOptions, SdkContext } from "./interfaces.js";
+import { KnownMediaType, hasMediaType, isMediaTypeMultipartFormData } from "./media-types.js";
 import { NameType, normalizeName } from "./name-utils.js";
 import { getModelNamespaceName } from "./namespace-utils.js";
 import { isArraySchema } from "./schema-helpers.js";

@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { canonicalVersion } from "../src/emitter.js";
 import { diagnoseOpenApiFor, openApiFor } from "./tester.js";
 

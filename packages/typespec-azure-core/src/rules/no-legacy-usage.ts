@@ -6,6 +6,7 @@ import {
   paramMessage,
   type Type,
 } from "@typespec/compiler";
+
 import {
   checkDecoratorsInDisallowedNamespace,
   checkReferenceInDisallowedNamespace,

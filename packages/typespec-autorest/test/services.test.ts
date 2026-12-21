@@ -1,6 +1,8 @@
-import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok } from "assert";
+
+import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { AzureTester, compileMultipleOpenAPI } from "./test-host.js";
 
 it("supports emitting multiple services", async () => {

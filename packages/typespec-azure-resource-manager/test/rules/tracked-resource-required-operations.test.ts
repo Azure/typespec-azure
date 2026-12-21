@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { trackedResourceRequiredOperationsRule } from "../../src/rules/tracked-resource-required-operations.js";
 
 let tester: LinterRuleTester;

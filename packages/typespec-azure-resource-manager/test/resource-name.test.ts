@@ -1,5 +1,6 @@
 import type { Model } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import {
   evaluateResourceNameExpression,
   getDefaultLegacyExtensionResourceName,

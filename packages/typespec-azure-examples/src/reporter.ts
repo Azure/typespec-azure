@@ -1,5 +1,7 @@
 import { relative } from "path";
+
 import pc from "picocolors";
+
 import type { ExampleDiagnostic } from "./types.js";
 
 /** Format a set of diagnostics for terminal output, grouped by file. */

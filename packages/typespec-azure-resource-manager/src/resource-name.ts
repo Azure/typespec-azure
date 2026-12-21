@@ -1,6 +1,7 @@
 import type { Model, Operation } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
 import { pascalCase } from "change-case";
+
 import { parseArmResourceInstancePath } from "./resource.js";
 import { ArmStateKeys } from "./state.js";
 

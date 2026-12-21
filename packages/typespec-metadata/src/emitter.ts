@@ -10,6 +10,7 @@ import {
 } from "@typespec/compiler";
 import { getVersions } from "@typespec/versioning";
 import { stringify as stringifyYaml } from "yaml";
+
 import packageJson from "../package.json" with { type: "json" };
 import { buildSpecMetadata, collectLanguagePackages } from "./collector.js";
 import type { MetadataSnapshot } from "./metadata.js";

@@ -1,6 +1,8 @@
-import { t } from "@typespec/compiler/testing";
 import { deepEqual, deepStrictEqual, ok, strictEqual } from "assert";
+
+import { t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import {
   type SdkEnumType,
   type SdkModelType,

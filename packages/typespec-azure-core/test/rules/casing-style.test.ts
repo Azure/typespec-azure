@@ -1,4 +1,5 @@
-import { Tester } from "#test/test-host.js";
+import assert from "assert";
+
 import { type LinterRuleSet, resolveCompilerOptions } from "@typespec/compiler";
 import {
   expectDiagnosticEmpty,
@@ -6,8 +7,10 @@ import {
   mockFile,
   resolveVirtualPath,
 } from "@typespec/compiler/testing";
-import assert from "assert";
 import { describe, expect, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import type { CasingStyleOptions } from "../../src/rules/casing-style.js";
 import {
   isCamelCaseNoAcronyms,

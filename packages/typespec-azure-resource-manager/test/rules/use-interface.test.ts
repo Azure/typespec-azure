@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   LinterRuleTester,
   TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { useInterfaceRule } from "../../src/rules/use-interface.js";
 

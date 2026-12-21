@@ -1,6 +1,8 @@
-import { t } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { t } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { getCrossLanguageDefinitionId, getPropertyNames } from "../../src/public-utils.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 

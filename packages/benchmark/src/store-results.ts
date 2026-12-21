@@ -2,6 +2,7 @@
 // cspell:ignore mktree
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
 import { generateHistory } from "./generate-history.js";
 import type { BenchmarkResult } from "./types.js";
 import { DEFAULT_BRANCH, gitCommand, withTemporaryWorktree } from "./utils.js";

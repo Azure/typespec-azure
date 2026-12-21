@@ -1,3 +1,5 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import type { Model, Scalar, StringLiteral } from "@typespec/compiler";
 import {
   type TesterInstance,
@@ -5,8 +7,8 @@ import {
   expectDiagnostics,
 } from "@typespec/compiler/testing";
 import type { HttpOperation } from "@typespec/http";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { isFinalLocation } from "../src/decorators/final-location.js";
 import { isPollingLocation } from "../src/decorators/polling-location.js";
 import { type LroMetadata, getLroMetadata, getLroProtocolMetadata } from "../src/lro-helpers.js";

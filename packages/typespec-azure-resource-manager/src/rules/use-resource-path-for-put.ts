@@ -6,6 +6,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { isTemplatedInterfaceOperation } from "./utils.js";
 
 const evenSegmentedArmPutPathPattern = /.*\/providers\/\w+\.\w+(\/\w+\/(default|\{\w+\}))+$/;

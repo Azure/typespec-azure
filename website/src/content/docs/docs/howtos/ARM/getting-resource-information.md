@@ -154,13 +154,13 @@ ARM provider string.
 Use the compiler and versioning APIs to discover each ARM service and its latest declared version:
 
 ```ts
-import { getNamespaceFullName, listServices } from "@typespec/compiler";
-import { getAllVersions } from "@typespec/versioning";
 import {
   getArmProviderNamespace,
   resolveArmResources,
   type ArmServiceVersionSelection,
 } from "@azure-tools/typespec-azure-resource-manager";
+import { getNamespaceFullName, listServices } from "@typespec/compiler";
+import { getAllVersions } from "@typespec/versioning";
 
 const serviceVersions: ArmServiceVersionSelection[] = listServices(context.program)
   .filter(

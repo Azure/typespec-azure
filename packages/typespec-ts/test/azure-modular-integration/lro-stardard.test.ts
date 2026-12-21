@@ -1,6 +1,6 @@
+import { OperationState } from "@azure/core-lro";
 import { assert, beforeEach, describe, expect, it } from "vitest";
 
-import { OperationState } from "@azure/core-lro";
 import { StandardClient, User } from "./generated/azure/core/lro/standard/src/index.js";
 import { restorePoller } from "./generated/azure/core/lro/standard/src/restorePollerHelpers.js";
 

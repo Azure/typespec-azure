@@ -15,6 +15,7 @@ import {
   NoTarget,
   type Operation,
 } from "@typespec/compiler";
+
 import type { ClientModuleInfo } from "../modular/interfaces.js";
 import type { SdkContext } from "./interfaces.js";
 import { NameType, normalizeSdkName, reportInvalidExactName } from "./name-utils.js";

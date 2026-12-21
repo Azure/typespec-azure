@@ -1,6 +1,8 @@
-import { getServiceForVersion, Tester } from "#test/test-host.js";
 import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
+import { getServiceForVersion, Tester } from "#test/test-host.js";
+
 import { getApiVersionOverride, getEffectiveApiVersionOverride } from "./override-api-version.js";
 
 const decorator = "Azure.Core.Legacy.overrideApiVersion";

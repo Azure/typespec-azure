@@ -1,4 +1,5 @@
 import { type Document, isScalar, LineCounter, parse, parseDocument, Scalar } from "yaml";
+
 import type { ServiceVersions } from "./types.js";
 
 /** A parsed `examples.yaml` (or `examples/<Interface>.yaml`) file with location metadata. */

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { TesterWithSuppressions } from "./test-host.js";
 

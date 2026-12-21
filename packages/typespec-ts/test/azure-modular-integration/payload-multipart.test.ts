@@ -1,7 +1,8 @@
-import { resolvePath } from "@typespec/compiler";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { resolvePath } from "@typespec/compiler";
 import { beforeEach, describe, it } from "vitest";
 
 import { MultiPartClient } from "./generated/payload/multipart/src/index.js";

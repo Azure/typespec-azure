@@ -1,4 +1,5 @@
 import { ok, strictEqual } from "assert";
+
 import type { SdkContext, SdkModelPropertyType, SdkType } from "../../src/interfaces.js";
 
 export function getSdkModelPropertyTypeHelper(context: SdkContext): SdkModelPropertyType {

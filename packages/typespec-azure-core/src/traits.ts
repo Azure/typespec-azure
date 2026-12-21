@@ -13,6 +13,7 @@ import {
 } from "@typespec/compiler";
 import { isHeader, isQueryParam } from "@typespec/http";
 import { $added } from "@typespec/versioning";
+
 import type {
   TraitAddedDecorator,
   TraitContextDecorator,

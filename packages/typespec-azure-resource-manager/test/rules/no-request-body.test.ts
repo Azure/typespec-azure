@@ -1,8 +1,10 @@
-import { Tester } from "#test/tester.js";
+import { ok } from "node:assert";
+
 import { $linter } from "@azure-tools/typespec-azure-core";
 import { createLinterRuleTester } from "@typespec/compiler/testing";
-import { ok } from "node:assert";
 import { it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 const noRequestBodyRule = $linter.rules.find((rule) => rule.name === "no-request-body");
 ok(noRequestBodyRule);

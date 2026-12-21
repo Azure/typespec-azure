@@ -1,3 +1,4 @@
+import { getUnionAsEnum } from "@azure-tools/typespec-azure-core";
 import {
   type Enum,
   type Model,
@@ -7,7 +8,6 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 
-import { getUnionAsEnum } from "@azure-tools/typespec-azure-core";
 import { getArmResource } from "../resource.js";
 import { isReadonlyProperty } from "../utils.js";
 import { getSourceProperty } from "./utils.js";

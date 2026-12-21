@@ -8,8 +8,8 @@ import {
   Text,
   tokens,
 } from "@fluentui/react-components";
-
 import type { Theme } from "@typespec/astro-utils/utils/theme";
+
 import { BASELINE_DAYS, formatMs, formatPercent, NOISE_FLOOR_RATIO } from "./data.js";
 import { trendColor } from "./palette.js";
 import { Sparkline } from "./sparkline.js";

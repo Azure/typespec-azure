@@ -1,4 +1,5 @@
 import type { Namespace, Program } from "@typespec/compiler";
+
 import { computeDiffs } from "../diff/diff-engine.js";
 import { detectAmbiguousSuppressions } from "../suppression/ambiguity.js";
 import { compareSuppressions } from "../suppression/classification.js";
@@ -23,7 +24,11 @@ import {
 } from "./versions.js";
 
 export type AnalysisStage =
-  "classified" | "deduplicated" | "resource-merged" | "collapsed" | "complete";
+  | "classified"
+  | "deduplicated"
+  | "resource-merged"
+  | "collapsed"
+  | "complete";
 
 export interface AnalysisOptions {
   /** If provided, only analyze this specific service namespace. */

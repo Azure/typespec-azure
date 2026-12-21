@@ -7,6 +7,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { walkJsonProperties } from "./model-utils.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 

@@ -1,4 +1,5 @@
 import type { Model, Operation, Program } from "@typespec/compiler";
+
 import type {
   NonStandardResourceOperationDecorator,
   NonStandardResourceOperationOptions,

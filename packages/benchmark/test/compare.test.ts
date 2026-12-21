@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { compareBenchmarks, hasNotableChanges, isNotableMetricChange } from "../src/compare.js";
 import { formatPrComment } from "../src/format-comment.js";
 import type { BenchmarkResult, ComparisonResult, MetricComparison } from "../src/types.js";

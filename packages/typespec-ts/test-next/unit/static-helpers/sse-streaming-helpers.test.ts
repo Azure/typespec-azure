@@ -1,7 +1,9 @@
+import { Readable } from "node:stream";
+
 import type { StreamableMethod } from "@azure-rest/core-client";
 import { createSseStream, type EventMessage } from "@azure/core-sse";
-import { Readable } from "node:stream";
 import { describe, expect, it, vi } from "vitest";
+
 import { getSseResponse as getBrowserSseResponse } from "../../../static/static-helpers/getSseResponse-browser.mjs";
 import { parseSseErrorResponse } from "../../../static/static-helpers/getSseResponse.js";
 import {

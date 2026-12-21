@@ -6,6 +6,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { unsupportedScopeRule } from "../../src/rules/unsupported-scope.js";
 import { ArmTester, SimpleBaseTester, SimpleTester } from "../tester.js";
 

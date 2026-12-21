@@ -1,6 +1,7 @@
+import { text } from "node:stream/consumers";
+
 import { PathUncheckedResponse, StreamableMethod } from "@azure-rest/core-client";
 import type { NodeJSReadableStream } from "@azure/core-sse";
-import { text } from "node:stream/consumers";
 
 export type SseResponse = PathUncheckedResponse & {
   body?: NodeJSReadableStream;

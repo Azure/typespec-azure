@@ -9,6 +9,7 @@ import {
   type Type,
   walkPropertiesInherited,
 } from "@typespec/compiler";
+
 import { isClientInitializationOptionsBag, parseScopes } from "../internal-utils.js";
 
 const supportedScopes = new Set([

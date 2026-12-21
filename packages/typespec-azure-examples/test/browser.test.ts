@@ -1,6 +1,7 @@
-import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
+
+import { build } from "esbuild";
 import { assert, expect, it } from "vitest";
 
 it("bundles and runs the public API without Node.js globals or polyfills", async () => {

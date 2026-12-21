@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /* eslint-disable no-console */
 
-import { formatDiagnostic, type Program } from "@typespec/compiler";
 import { mkdir, stat, writeFile } from "fs/promises";
 import { dirname, relative, resolve } from "path";
+
+import { formatDiagnostic, type Program } from "@typespec/compiler";
+
 import {
   analyzeBaseAndHead,
   analyzeProgram,

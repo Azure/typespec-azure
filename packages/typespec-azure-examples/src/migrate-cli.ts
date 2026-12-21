@@ -2,8 +2,10 @@
 /* eslint-disable no-console */
 import { mkdir, readFile, writeFile } from "fs/promises";
 import { dirname, join, resolve } from "path";
+
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+
 import { loadExampleFile, parseServiceVersions } from "./loader.js";
 import { migrate } from "./migrate/index.js";
 import { formatDiagnostics, formatSummary } from "./reporter.js";

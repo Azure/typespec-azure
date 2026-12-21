@@ -1,4 +1,5 @@
 import { defineLinter } from "@typespec/compiler";
+
 import { csharpNameAvailabilityRule } from "./rules/csharp-name-availability.js";
 import { csharpNoBannedSuffixRule } from "./rules/csharp-no-banned-suffix.js";
 import { csharpNoUrlSuffixRule } from "./rules/csharp-no-url-suffix.js";

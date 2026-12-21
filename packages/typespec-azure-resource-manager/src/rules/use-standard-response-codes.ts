@@ -14,6 +14,7 @@ import {
   type HttpOperationResponse,
   type HttpStatusCodeRange,
 } from "@typespec/http";
+
 import { getArmProviderNamespace } from "../namespace.js";
 import { matchesStatusCode } from "./http-response-utils.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";

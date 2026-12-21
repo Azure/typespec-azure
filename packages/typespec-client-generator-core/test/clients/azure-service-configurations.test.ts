@@ -1,9 +1,11 @@
+import { ok } from "assert";
+
 import { getAzureServiceConfigurations } from "@azure-tools/typespec-azure-core";
 import { expectDiagnostics, resolveVirtualPath } from "@typespec/compiler/testing";
 import { getAuthentication, getHttpOperation, getServers } from "@typespec/http";
-import { ok } from "assert";
 import { expect, it } from "vitest";
 import { parse } from "yaml";
+
 import { type SdkClientType, UsageFlags } from "../../src/interfaces.js";
 import { AzureCoreTester, createSdkContextForTester } from "../tester.js";
 

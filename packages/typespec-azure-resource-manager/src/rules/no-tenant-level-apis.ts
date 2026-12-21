@@ -1,5 +1,6 @@
 import { createRule, fileRef, paramMessage } from "@typespec/compiler";
 import { getAllHttpServices } from "@typespec/http";
+
 import { getArmProviderNamespace } from "../namespace.js";
 
 export const noTenantLevelApisRule = createRule({

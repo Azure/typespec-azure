@@ -1,7 +1,9 @@
-import { CompilerTester } from "#test/tester.js";
 import { t } from "@typespec/compiler/testing";
 import type { HttpOperationBody, HttpPayloadBody } from "@typespec/http";
 import { describe, expect, it } from "vitest";
+
+import { CompilerTester } from "#test/tester.js";
+
 import {
   containsStatusCode,
   isStatusCodeAllowed,

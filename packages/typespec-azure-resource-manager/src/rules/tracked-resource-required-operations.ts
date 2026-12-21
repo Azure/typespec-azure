@@ -6,6 +6,7 @@ import {
   type DiagnosticTarget,
   type Model,
 } from "@typespec/compiler";
+
 import type { ArmResourceOperation } from "../operations.js";
 import { resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";

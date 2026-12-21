@@ -1,5 +1,7 @@
 import { exec } from "child_process";
+
 import * as yaml from "js-yaml";
+
 import { scanSwaggers } from "./helpers.js";
 class LintErrorParser {
   results;

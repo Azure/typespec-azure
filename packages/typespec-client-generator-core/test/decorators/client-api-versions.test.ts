@@ -1,6 +1,8 @@
-import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnosticEmpty } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { UsageFlags } from "../../src/interfaces.js";
 import {
   createClientCustomizationInput,

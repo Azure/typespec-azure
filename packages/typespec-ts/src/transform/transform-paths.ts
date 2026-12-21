@@ -6,8 +6,20 @@ import {
   getHttpOperationWithCache,
   isApiVersion,
 } from "@azure-tools/typespec-client-generator-core";
+import { getDoc } from "@typespec/compiler";
 import type { HttpOperation, HttpOperationParameters } from "@typespec/http";
+
+import {
+  type Imports,
+  type OperationMethod,
+  type PathMetadata,
+  type Paths,
+  SchemaContext,
+} from "../interfaces.js";
+import { listOperationsUnderClient } from "../utils/client-utils.js";
+import type { SdkContext } from "../utils/interfaces.js";
 import { getImportedModelName, getSchemaForType, isBodyRequired } from "../utils/model-utils.js";
+import { getParameterTypeName, getResponseTypeName } from "../utils/name-constructors.js";
 import {
   extractOperationLroDetail,
   getOperationGroupName,
@@ -18,18 +30,6 @@ import {
   isPagingOperation,
   sortedOperationResponses,
 } from "../utils/operation-util.js";
-
-import { getDoc } from "@typespec/compiler";
-import {
-  type Imports,
-  type OperationMethod,
-  type PathMetadata,
-  type Paths,
-  SchemaContext,
-} from "../interfaces.js";
-import { listOperationsUnderClient } from "../utils/client-utils.js";
-import type { SdkContext } from "../utils/interfaces.js";
-import { getParameterTypeName, getResponseTypeName } from "../utils/name-constructors.js";
 import { getParameterSerializationInfo } from "../utils/parameter-utils.js";
 
 export function transformPaths(

@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+
 import type { BenchmarkPlan, BenchmarkShard, Stats, Workload } from "./types.js";
 
 const compileOncePath = fileURLToPath(new URL("./compile-once.js", import.meta.url));

@@ -5,6 +5,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { csharpTimestampSuffixRule } from "../../src/rules/csharp-timestamp-suffix.js";
 import { SimpleTester, SimpleTesterWithService } from "../tester.js";
 

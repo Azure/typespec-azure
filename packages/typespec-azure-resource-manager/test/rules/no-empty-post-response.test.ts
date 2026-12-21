@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation, type Entity } from "@typespec/compiler";
 import {
   createLinterRuleTester,
@@ -6,6 +5,9 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { noEmptyPostResponseRule } from "../../src/rules/no-empty-post-response.js";
 
 const header = `

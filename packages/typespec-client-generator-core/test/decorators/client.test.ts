@@ -1,3 +1,5 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { ignoreDiagnostics } from "@typespec/compiler";
 import {
   createLinterRuleTester,
@@ -5,8 +7,8 @@ import {
   expectDiagnostics,
   t,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import {
   getClient,
   listClients,
