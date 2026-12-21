@@ -267,56 +267,77 @@ op getModel(): Fish;
 
 ```typespec
 // Access.internal
-model Test1 {}
+model Test1 {
+}
 
 // Access.internal
 @access(Access.internal)
 @route("/func1")
-op func1(@body body: Test1): void;
+op func1(
+  @body body: Test1
+): void;
 
 // Access.public
-model Test2 {}
+model Test2 {
+}
 
 // Access.public
 @route("/func2")
-op func2(@body body: Test2): void;
+op func2(
+  @body body: Test2
+): void;
 
 // Access.public
-model Test3 {}
+model Test3 {
+}
 
 // Access.public
 @access(Access.public)
 @route("/func3")
-op func3(@body body: Test3): void;
+op func3(
+  @body body: Test3
+): void;
 
 // Access.public
-model Test4 {}
+model Test4 {
+}
 
 // Access.internal
 @access(Access.internal)
 @route("/func4")
-op func4(@body body: Test4): void;
+op func4(
+  @body body: Test4
+): void;
 
 // Access.public
 @route("/func5")
-op func5(@body body: Test4): void;
+op func5(
+  @body body: Test4
+): void;
 
 // Access.public
-model Test5 {}
+model Test5 {
+}
 
 // Access.internal
 @access(Access.internal)
 @route("/func6")
-op func6(@body body: Test5): void;
+op func6(
+  @body body: Test5
+): void;
 
 // Access.public
 @route("/func7")
-op func7(@body body: Test5): void;
+op func7(
+  @body body: Test5
+): void;
 
 // Access.public
 @access(Access.public)
 @route("/func8")
-op func8(@body body: Test5): void;
+op func8(
+  @body body: Test5
+): void;
 ```
 
 #### `@alternateType`
@@ -348,7 +369,7 @@ The source type to which the alternate type will be applied.
 
 ```typespec
 model Foo {
-  date: utcDateTime;
+   date: utcDateTime;
 }
 @@alternateType(Foo.date, string);
 ```
@@ -381,29 +402,23 @@ model Test {
 ###### Use external type for DFE case
 
 ```typespec
-@alternateType(
-  {
-    identity: "Azure.Core.Expressions.DataFactoryExpression",
-  },
-  "csharp"
-)
+@alternateType({
+  identity: "Azure.Core.Expressions.DataFactoryExpression",
+}, "csharp")
 union Dfe<T> {
   T,
-  DfeExpression,
+  DfeExpression
 }
 ```
 
 ###### Use external type with package information
 
 ```typespec
-@alternateType(
-  {
-    identity: "pystac.Collection",
-    package: "pystac",
-    minVersion: "1.13.0",
-  },
-  "python"
-)
+@alternateType({
+  identity: "pystac.Collection",
+  package: "pystac",
+  minVersion: "1.13.0",
+}, "python")
 model ItemCollection {
   // ... properties
 }
@@ -416,21 +431,14 @@ model MyModel {
   field: FieldType;
 }
 // This will emit a warning - external types cannot be applied to properties
-@@alternateType(
-  MyModel.field,
-  {
-    identity: "ExternalType",
-  },
-  "rust"
-);
+@@alternateType(MyModel.field, {
+  identity: "ExternalType",
+}, "rust");
 
 // Correct: Apply external type to the type definition instead
-@alternateType(
-  {
-    identity: "ExternalType",
-  },
-  "rust"
-)
+@alternateType({
+  identity: "ExternalType",
+}, "rust")
 model FieldType {
   // ... properties
 }
@@ -469,7 +477,7 @@ namespace Contoso;
 op test(
   @apiVersion
   @header("x-ms-version")
-  version: string,
+  version: string
 ): void;
 ```
 
@@ -511,27 +519,18 @@ The target namespace or interface that you want to define as a client.
 ###### Basic client definition
 
 ```typespec
-namespace MyService {
+namespace MyService {}
 
-}
-
-@client({
-  service: MyService,
-})
+@client({service: MyService})
 interface MyInterface {}
 ```
 
 ###### Changing client name
 
 ```typespec
-namespace MyService {
+namespace MyService {}
 
-}
-
-@client({
-  service: MyService,
-  name: "MySpecialClient",
-})
+@client({service: MyService, name: "MySpecialClient"})
 interface MyInterface {}
 ```
 
@@ -565,22 +564,14 @@ The target client for which you want to define additional API versions.
 // main.tsp
 @versioned(Versions)
 namespace Contoso {
-  enum Versions {
-    v4,
-    v5,
-  }
+ enum Versions { v4, v5 }
 }
 
 // client.tsp
 
-enum ClientApiVersions {
-  v1,
-  v2,
-  v3,
-  ...Contoso.Versions,
-}
+enum ClientApiVersions { v1, v2, v3, ...Contoso.Versions }
 
-@@clientApiVersions(Contoso, ClientApiVersions);
+@@clientApiVersions(Contoso, ClientApiVersions)
 ```
 
 #### `@clientDoc`
@@ -768,6 +759,7 @@ interface ResourceOperations {
   @clientLocation(MoveToRootClient)
   getHealthStatus(): void; // This operation will be moved to the root client of MoveToRootClient namespace.
 }
+
 ```
 
 ###### Move parameter from operation to client
@@ -859,7 +851,7 @@ The type you want to rename.
 ```typespec
 @clientName("RenamedModel")
 model TestModel {
-  prop: string;
+ prop: string;
 }
 ```
 
@@ -867,8 +859,8 @@ model TestModel {
 
 ```typespec
 model TestModel {
-  @clientName("renamedProp")
-  prop: string;
+ @clientName("renamedProp")
+ prop: string;
 }
 ```
 
@@ -930,7 +922,7 @@ namespace Contoso;
 ```typespec
 @clientNamespace("ContosoClient.Models")
 model Test {
-  prop: string;
+ prop: string;
 }
 ```
 
@@ -1008,17 +1000,18 @@ The `@service` namespace decorated with `@azureServiceConfigurations`.
 ###### Override the audience enum name across all languages
 
 ```typespec
-@@clientServiceAudience(Azure.Search.Documents, #{ name: "SearchAudience" });
+@@clientServiceAudience(Azure.Search.Documents, #{
+  name: "SearchAudience",
+});
 ```
 
 ###### Override the type name and a member name for a specific language
 
 ```typespec
-@@clientServiceAudience(
-  Azure.Monitor.Query.Metrics,
-  #{ name: "MetricsAudience", members: #{ government: "AzureUsGovernment" } },
-  "java"
-);
+@@clientServiceAudience(Azure.Monitor.Query.Metrics, #{
+  name: "MetricsAudience",
+  members: #{ government: "AzureUsGovernment" },
+}, "java");
 ```
 
 #### `@convenientAPI`
@@ -1056,8 +1049,8 @@ op test(): void;
 ```typespec
 @convenientAPI(false, "java, csharp")
 interface MyOperations {
-  test1(): void;
-  test2(): void;
+  op test1(): void;
+  op test2(): void;
 }
 ```
 
@@ -1233,7 +1226,7 @@ The target namespace or interface that you want to define as a sub client.
 
 ```typespec
 @operationGroup
-interface MyInterface {}
+interface MyInterface{}
 ```
 
 #### `@override`
@@ -1381,8 +1374,8 @@ op test(): void;
 ```typespec
 @protocolAPI(false, "java, csharp")
 interface MyOperations {
-  test1(): void;
-  test2(): void;
+  op test1(): void;
+  op test2(): void;
 }
 ```
 
@@ -1477,7 +1470,10 @@ model TestModel {
 ###### Exclude an operation parameter from a specific language
 
 ```typespec
-op test(name: string, @header("X-Custom-Header") @scope("!python") customHeader?: string): void;
+op test(
+  name: string,
+  @header("X-Custom-Header") @scope("!python") customHeader?: string,
+): void;
 ```
 
 #### `@usage`
@@ -1521,7 +1517,7 @@ op test(): OutputModel;
 // The resolved usage  for `OutputModel` is `Usage.input | Usage.output | Usage.json`
 @usage(Usage.input | Usage.json)
 model OutputModel {
-  prop: string;
+  prop: string
 }
 ```
 
@@ -1648,8 +1644,7 @@ model RequestOptions {
 ```typespec
 op getItems(
   @Azure.ClientGenerator.Core.Legacy.clientDefaultValue(10)
-  @query
-  pageSize?: int32,
+  @query pageSize?: int32
 ): Item[];
 ```
 
@@ -1727,10 +1722,11 @@ The target model property that you want to flatten.
 
 ```typespec
 model Foo {
-  @flattenProperty
-  prop: Bar;
+   @flattenProperty
+   prop: Bar;
 }
-model Bar {}
+model Bar {
+}
 ```
 
 #### `@hierarchyBuilding`
@@ -1936,7 +1932,9 @@ The operation that should be treated as a Long Running Operation
 @Azure.ClientGenerator.Core.Legacy.markAsLro
 @route("/deployments/{deploymentId}")
 @post
-op startDeployment(@path deploymentId: string): DeploymentResult | ErrorResponse;
+op startDeployment(
+  @path deploymentId: string,
+): DeploymentResult | ErrorResponse;
 ```
 
 #### `@markAsPageable`

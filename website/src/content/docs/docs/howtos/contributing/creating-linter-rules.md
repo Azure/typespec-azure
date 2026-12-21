@@ -673,7 +673,7 @@ website/
 | ------------------------------ | ------------------------- | ----------------------------------------------------------------- |
 | `validate-rules-defined` fails | Rule not in ruleset       | Add to `data-plane.ts` or `resource-manager.ts`                   |
 | Tests can't find rule          | Import path wrong         | Check the `.js` extension and `linter.ts`                         |
-| `pnpm format` fails            | Prettier plugin not built | Run `pnpm --filter "@typespec/prettier-plugin-typespec..." build` |
+| `pnpm format` fails            | Compiler not built        | Run `pnpm --filter "@typespec/compiler..." build`                 |
 | External Integration fails     | Rule flags existing specs | Fix the spec, suppress the rule, or use `typespec-next` as needed |
 | `regen-docs` shows changes     | Forgot `regen-docs`       | Run it and commit the output                                      |
 | Changeset missing              | `pnpm change add` not run | Run it and select the package                                     |

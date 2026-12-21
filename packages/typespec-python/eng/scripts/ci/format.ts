@@ -34,11 +34,11 @@ if (argv.values.help) {
 ${pc.bold("Usage:")} node format.ts [options]
 
 ${pc.bold("Description:")}
-  Format code using Prettier (TypeScript) and Black (Python).
+  Format code using oxfmt (TypeScript) and Black (Python).
 
 ${pc.bold("Options:")}
   ${pc.cyan("-t, --typescript")}
-      Format TypeScript code with Prettier.
+      Format TypeScript code with oxfmt.
 
   ${pc.cyan("-p, --python")}
       Format Python scripts with Black.
@@ -101,8 +101,8 @@ async function formatTypeScript(check: boolean): Promise<boolean> {
   console.log(`\n${pc.bold("=== Formatting TypeScript ===")}\n`);
   const args = check
     ? ["--check", "src/", "eng/", "*.json", "*.md"]
-    : ["--write", "src/", "eng/", "*.json", "*.md"];
-  return runCommand("prettier", args);
+    : ["src/", "eng/", "*.json", "*.md"];
+  return runCommand("oxfmt", args);
 }
 
 async function formatPython(check: boolean): Promise<boolean> {
