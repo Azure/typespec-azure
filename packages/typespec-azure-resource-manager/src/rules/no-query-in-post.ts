@@ -1,7 +1,12 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  isTemplateDeclarationOrInstance,
+  paramMessage,
+} from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
 import { isArmProviderNamespace } from "../namespace.js";
-import { isApiVersionParameterName } from "./utils.js";
+import { isApiVersionParameterName, isTemplatedInterfaceOperation } from "./utils.js";
 
 export const noQueryInPostRule = createRule({
   name: "no-query-in-post",
@@ -15,6 +20,13 @@ export const noQueryInPostRule = createRule({
   create(context) {
     return {
       operation: (operation) => {
+        if (
+          isTemplateDeclarationOrInstance(operation) ||
+          isTemplatedInterfaceOperation(operation)
+        ) {
+          return;
+        }
+
         const namespace = operation.interface?.namespace ?? operation.namespace;
         if (!isArmProviderNamespace(context.program, namespace)) {
           return;
