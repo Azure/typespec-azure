@@ -8,10 +8,6 @@ A point operation targets one specific ARM resource instance. Its path contains 
 
 Additional query parameters on point operations make the resource contract inconsistent with ARM RPC guidance and can complicate generated SDK method signatures.
 
-## LintDiff Equivalent
-
-This rule corresponds to the Swagger linter rule [ValidQueryParametersForPointOperations](https://github.com/Azure/azure-openapi-validator/blob/main/docs/valid-query-parameters-for-point-operations.md).
-
 #### ❌ Incorrect
 
 ```tsp
@@ -64,3 +60,7 @@ interface Widgets {
 ## Suppression
 
 Do not suppress this rule unless the operation is intentionally exempt from ARM RPC guidance. Remove the additional query parameter or model the API as a collection or action operation when that better reflects its semantics.
+
+## LintDiff Equivalent
+
+This rule covers the GET policy of [ParametersInPointGet](https://github.com/Azure/azure-openapi-validator/blob/main/docs/parameters-in-point-get.md) and the GET, PUT, PATCH, and DELETE policy of [ValidQueryParametersForPointOperations](https://github.com/Azure/azure-openapi-validator/blob/main/docs/valid-query-parameters-for-point-operations.md). Unlike these Swagger rules, the native rule accepts `api-version` case-insensitively.
