@@ -494,7 +494,7 @@ to equalize counts.
 ## Deliverable
 
 Write `migration.md` using the shared
-[four-section report plus NOTES contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
+[six-section report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
 Apply its whole-report refresh/read gate and
 [assessment/publication gate](../analyze-swagger-typespec-lint-gap/SKILL.md#assessment-and-publication-gate).
 Retain every member conclusion, both directions of differences, TypeSpec-only

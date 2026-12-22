@@ -249,7 +249,9 @@ evaluation; current-time reassessment needs a fresh validator run.
 ## Migration note and replay
 
 Write singleton, group and member `migration.md` using the shared
-[four-section report plus NOTES contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
+[six-section report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
+Read its guide, template and pinned example before writing; preserve detailed
+analysis while separating valid grouped totals, observed keys and raw diagnostics.
 Apply its whole-report refresh/read gate and
 [assessment/publication gate](../analyze-swagger-typespec-lint-gap/SKILL.md#assessment-and-publication-gate):
 reconcile membership and raw/check/corresponding-warning scopes, and verify the

@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,47 +12,72 @@ SPEC = importlib.util.spec_from_file_location("validate_migration_report", SCRIP
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 
-VALID_REPORT = """# ExampleRule migration
+VALID_REPORT = """# Migration report: `example-rule`
 
-## 1. Scope
+## Scope
 
-The TypeSpec linter `@azure-tools/typespec-azure-resource-manager/example-rule` is assessed against Swagger linter [`ExampleRule`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/example-rule.md). Original migration linter PR: [Azure/typespec-azure#1234](https://github.com/Azure/typespec-azure/pull/1234).
+_If any terminology in this report is unfamiliar, refer to the [shared glossary](evidence-details.md#terminology) for definitions._
 
-## 2. Coverage
+- **Swagger rules:** [`ExampleRule / R1234`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/example-rule.md).
+- **TypeSpec rule:** [`example-rule`](https://github.com/Azure/typespec-azure/blob/main/example-rule.ts).
+- **Implementation PR:** [Azure/typespec-azure#1234](https://github.com/Azure/typespec-azure/pull/1234)
+- **Enablement PR:**
 
-All **490 / 490** frozen ARM projects were assessed with zero failures (`10` configured + `2` suppressed = `12`).
+## Coverage
 
-| Count                | Swagger linter | TypeSpec linter |
-| -------------------- | -------------: | --------------: |
-| Reported diagnostics |             10 |              12 |
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| ---: | ---: | ---: | ---: | ---: |
+| 5 | 7 | 100% | 6 | 1,200 |
 
-**Assessed coverage:** **5 / 5 (100.0%)** project overlap (`0` Swagger-only; `1` TypeSpec-only).
+## Why diagnostic counts differ
 
-**Analysis:** The TypeSpec linter matches all 10 Swagger occurrences and flags 2 unemitted source declarations. See [Why diagnostic counts differ](#3-why-diagnostic-counts-differ).
+Supporting observations use `(project, target)` keys before validity filtering.
 
-## 3. Why diagnostic counts differ
-
-| Difference (with evidence) | Swagger diagnostics | TypeSpec diagnostics for the same check | analysis |
+| Comparison | Swagger | TypeSpec | Explanation |
 | --- | ---: | ---: | --- |
-| [Unemitted source declarations](evidence-details.md) | 0 | 2 | Source-only operations absent from latest emitted Swagger. **Coverage status:** source scope. **Proposed action:** retain check. |
+| Equivalent cases | 5 | 5 | Source witnesses confirm the same valid violations. |
+| Swagger False positives | 0 | - | All Swagger groups were assessed as valid. |
+| TypeSpec False Positives | - | 0 | All TypeSpec groups were assessed as valid. |
+| Functional issues | 0 | 0 | No implementation issue observed. |
+| TypeSpec Improvements | - | 2 | Two valid source-only groups; see [detailed cases](evidence-details.md#cases). |
+| Grouped cases (all observations) | 5 | 7 | 5 shared + 0 Swagger-only; 5 shared + 2 TypeSpec-only. |
+| Raw diagnostics | 10 | 12 | Swagger emits twice per group; TypeSpec has 10 configured and 2 captured suppressed occurrences. |
 
-**Raw-count reconciliation:** **`10 - 12 = -2`** (`0` unresolved residual).
+Matching grouped totals do not imply individual diagnostics pair, and shared keys
+do not establish operation-level, path-level, or API-version-level parity.
 
-## 4. Function-level coverage
+## One-sided cases
 
-| Behavior | Result | analysis |
-| --- | --- | --- |
-| Flag violating pattern | Covered | Verified by `example-rule.ts:12` and `example-rule.test.ts:25` ([evidence-details.md](evidence-details.md)). |
+| Disposition | Swagger-only | TypeSpec-only |
+| --- | ---: | ---: |
+| Valid source-only declarations | 0 | [2](evidence-details.md#cases) |
+| **Total (unique observed cases)** | **0** | **2** |
 
-## NOTES
+## Function-level coverage
 
-- **Inputs:** Candidate `Azure/typespec-azure` `216ccf8e69`, specs `6eeeaa99a3a7`, baseline `swagger-arm-20261117-6eeeaa99`.
-- **Counting evidence:** [evidence-details.md](evidence-details.md), [`runs/run-1/manifest.json`](runs/run-1/manifest.json), [`runs/native-20261118/per-project-counts.json`](runs/native-20261118/per-project-counts.json).
+| Swagger behavior | TypeSpec outcome and limit |
+| --- | --- |
+| Flag violating pattern | **Covered** - Violating/compliant controls and source witnesses in [evidence-details.md](evidence-details.md). |
+
+## Notes
+
+- **Count basis:** Distinct `(project, target)` keys with confirmed violations; no unresolved validity.
+- **TypeSpec impact and files:** 6 compiling projects with observed diagnostics out of 490 assessed; 1,200 unique assessed input files.
+- **Percentage:** Swagger baseline recall, 5 / (5 + 0) = 100%, with equivalent valid source witnesses.
+- **Difference:** Complete valid Swagger groups minus TypeSpec groups: 5 - 7 = -2.
+- **Raw difference:** Swagger minus TypeSpec: 10 - 12 = -2; source-only occurrences explain the entire gap.
+- **Population scope:** 490 assessed projects, no failures or exclusions.
+- **Revisions and run policy:** Candidate `216ccf8e69`, specs `6eeeaa99a3a7`; configured and captured suppressed observations retained.
+- **Validation:** Focused controls passed at the assessed revision.
+- **Evidence:** [evidence-details.md](evidence-details.md), [`runs/run-1/manifest.json`](runs/run-1/manifest.json), [`runs/native-20261118/per-project-counts.json`](runs/native-20261118/per-project-counts.json).
 """
 
 
 def write_fixture(root: Path, report_text: str = VALID_REPORT, create_manifest: bool = True) -> Path:
-    (root / "evidence-details.md").write_text("# Details\n", encoding="utf-8")
+    (root / "evidence-details.md").write_text(
+        "# Details\n\n## Terminology\n\nDefinitions.\n\n## Cases\n\nSource witnesses.\n",
+        encoding="utf-8",
+    )
     (root / "runs" / "native-20261118").mkdir(parents=True, exist_ok=True)
     (root / "runs" / "native-20261118" / "per-project-counts.json").write_text("{}\n", encoding="utf-8")
     if create_manifest:
@@ -68,48 +94,81 @@ class ValidateMigrationReportTests(unittest.TestCase):
             md_path = write_fixture(Path(tmp))
             self.assertEqual(MODULE.validate_report(md_path), [])
 
+    def test_filled_authoring_template_matches_validator(self):
+        template = SCRIPT.parent / "report-authoring" / "migration.md"
+        replacements = {
+            "TYPESPEC_RULE": "example-rule",
+            "PUBLISHED_GUIDANCE_URL": "evidence-details.md",
+            "VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY": "",
+            "VERIFIED_SPECS_ENABLEMENT_PR_LINK_OR_EMPTY": "",
+        }
+
+        def fill(match):
+            token = match[1]
+            return replacements.get(
+                token, "N/A" if token.endswith("_OR_NA") else "Recorded evidence"
+            )
+
+        filled = re.sub(r"\{\{([^{}]+)\}\}", fill, template.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), filled)), [])
+
     def test_missing_manifest_link_fails(self):
         with tempfile.TemporaryDirectory() as tmp:
             md_path = write_fixture(Path(tmp), create_manifest=False)
             errs = MODULE.validate_report(md_path)
             self.assertTrue(any("runs/run-1/manifest.json" in e for e in errs))
 
-    def test_section_2_grouped_cell_and_extra_row_fail(self):
-        bad = VALID_REPORT.replace(
-            "| Reported diagnostics |             10 |              12 |",
-            "| Reported diagnostics |        10 / 5  |              12 |\n| Projects | 5 | 6 |",
+    def test_unknown_totals_and_partial_subtotals_pass(self):
+        partial = (
+            VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", "| N/A | N/A | N/A | 6 | N/A |")
+            .replace("| Equivalent cases | 5 | 5 |", "| Equivalent cases | N/A | N/A |")
+            .replace("| TypeSpec Improvements | - | 2 |", "| TypeSpec Improvements | - | 2 (known subtotal) |")
+            .replace("5 - 7 = -2", "N/A because complete validity is unresolved")
+            .replace("5 / (5 + 0) = 100%", "N/A because matching is unresolved")
         )
         with tempfile.TemporaryDirectory() as tmp:
-            md_path = write_fixture(Path(tmp), bad)
-            errs = MODULE.validate_report(md_path)
-            self.assertTrue(any("exactly 1 data row" in e for e in errs))
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), partial)), [])
 
-        bad_slash = VALID_REPORT.replace(
-            "| Reported diagnostics |             10 |              12 |",
-            "| Reported diagnostics |         10 / 5 |              12 |",
-        )
+    def test_coverage_schema_and_values_fail(self):
+        for replacement, expected in [
+            ("| 5 | 7 | 100% | 6 | 1,200 |\n| 1 | 2 | N/A | 3 | 4 |", "exactly 1 data row"),
+            ("| 10 / 5 | 7 | 100% | 6 | 1,200 |", "valid grouped findings"),
+            ("| 5 | 7 | 101% | 6 | 1,200 |", "Percentage"),
+            ("| 5 | 7 | 100% | - | 1,200 |", "impacted projects"),
+        ]:
+            with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as tmp:
+                bad = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", replacement)
+                errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
+                self.assertTrue(any(expected in e for e in errs), errs)
+        bad_header = VALID_REPORT.replace("TypeSpec spec files |", "Diagnostic files |")
         with tempfile.TemporaryDirectory() as tmp:
-            md_path = write_fixture(Path(tmp), bad_slash)
-            errs = MODULE.validate_report(md_path)
-            self.assertTrue(any("no '/'" in e for e in errs))
+            errs = MODULE.validate_report(write_fixture(Path(tmp), bad_header))
+            self.assertTrue(any("5-column" in e for e in errs), errs)
 
-    def test_missing_assessed_coverage_analysis_and_anchor_fail(self):
-        bad = (
-            VALID_REPORT.replace("**Assessed coverage:**", "Coverage summary:")
-            .replace("**Analysis:**", "Summary:")
-            .replace("[Why diagnostic counts differ](#3-why-diagnostic-counts-differ)", "see section 3")
+    def test_glossary_and_link_only_pr_fields(self):
+        for old, new, expected in [
+            ("_If any terminology", "If any terminology", "glossary"),
+            ("- **Enablement PR:**", "- **Enablement PR:** not approved yet", "Enablement PR"),
+            ("/pull/1234)", "/issues/1234)", "Implementation PR"),
+        ]:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                errs = MODULE.validate_report(write_fixture(Path(tmp), VALID_REPORT.replace(old, new)))
+                self.assertTrue(any(expected in e for e in errs), errs)
+
+    def test_required_notes_and_unresolved_tokens_fail(self):
+        bad = VALID_REPORT.replace("**Percentage:**", "**Metric:**").replace(
+            "Flag violating pattern", "{{UNFILLED_BEHAVIOR}}"
         )
         with tempfile.TemporaryDirectory() as tmp:
-            md_path = write_fixture(Path(tmp), bad)
-            errs = MODULE.validate_report(md_path)
-            self.assertTrue(any("Assessed coverage" in e for e in errs))
-            self.assertTrue(any("Analysis" in e for e in errs))
-            self.assertTrue(any("#3-why-diagnostic-counts-differ" in e for e in errs))
+            errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
+            self.assertTrue(any("Percentage" in e for e in errs), errs)
+            self.assertTrue(any("template token" in e for e in errs), errs)
 
     def test_prose_jargon_rejected_while_filenames_and_urls_allowed(self):
         bad = VALID_REPORT.replace(
-            "The TypeSpec linter matches all 10 Swagger occurrences",
-            "The native rule matches all 10 validator occurrences",
+            "No implementation issue observed.",
+            "The native rule and validator differ.",
         )
         with tempfile.TemporaryDirectory() as tmp:
             md_path = write_fixture(Path(tmp), bad)
@@ -117,19 +176,56 @@ class ValidateMigrationReportTests(unittest.TestCase):
             self.assertTrue(any("validator" in e for e in errs))
             self.assertTrue(any("native" in e for e in errs))
 
-    def test_wrong_section_3_and_4_headers_fail(self):
+    def test_versioned_tool_identity_is_not_reader_facing_jargon(self):
+        report = VALID_REPORT.replace(
+            "configured and captured suppressed observations retained.",
+            "validator `2.2.4`; configured and captured suppressed observations retained.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_wrong_comparison_and_function_headers_fail(self):
         bad = VALID_REPORT.replace(
-            "| Difference (with evidence) | Swagger diagnostics | TypeSpec diagnostics for the same check | analysis |",
+            "| Comparison | Swagger | TypeSpec | Explanation |",
             "| Difference | Swagger | TypeSpec | Analysis |",
         ).replace(
-            "| Behavior | Result | analysis |",
+            "| Swagger behavior | TypeSpec outcome and limit |",
             "| Behavior | Result | Analysis |",
         )
         with tempfile.TemporaryDirectory() as tmp:
             md_path = write_fixture(Path(tmp), bad)
             errs = MODULE.validate_report(md_path)
-            self.assertTrue(any("Section 3" in e for e in errs))
-            self.assertTrue(any("Section 4" in e for e in errs))
+            self.assertTrue(any("Why diagnostic counts differ" in e for e in errs), errs)
+            self.assertTrue(any("Function-level coverage" in e for e in errs), errs)
+
+    def test_comparison_row_order_and_inapplicable_cells_fail(self):
+        bad_order = VALID_REPORT.replace("Equivalent cases", "Shared keys")
+        bad_cell = VALID_REPORT.replace(
+            "| Swagger False positives | 0 | - |", "| Swagger False positives | 0 | 0 |"
+        )
+        for bad, expected in [(bad_order, "row order"), (bad_cell, "inapplicable")]:
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
+                self.assertTrue(any(expected in e for e in errs), errs)
+
+    def test_old_headings_and_missing_one_sided_table_fail(self):
+        bad = VALID_REPORT.replace("## Scope", "## 1. Scope").replace(
+            "| Disposition | Swagger-only | TypeSpec-only |", "| Disposition | Count |"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
+            self.assertTrue(any("exact H2" in e for e in errs), errs)
+            self.assertTrue(any("One-sided cases" in e for e in errs), errs)
+
+    def test_relative_and_internal_fragments_are_checked(self):
+        for target in ["evidence-details.md#absent", "#absent"]:
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as tmp:
+                bad = VALID_REPORT.replace("evidence-details.md#cases", target)
+                errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
+                self.assertTrue(any("fragment" in e for e in errs), errs)
+        with tempfile.TemporaryDirectory() as tmp:
+            good = VALID_REPORT.replace("evidence-details.md#cases", "#one-sided-cases")
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), good)), [])
 
     def test_check_members_catches_boilerplate_stub(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -140,6 +236,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
             (member_dir / "migration.md").write_text(
                 VALID_REPORT.replace("Flag violating pattern", "Unassessed separately")
                 .replace("(evidence-details.md)", "(../../evidence-details.md)")
+                .replace("(evidence-details.md#", "(../../evidence-details.md#")
                 .replace("(runs/", "(../../runs/"),
                 encoding="utf-8",
             )

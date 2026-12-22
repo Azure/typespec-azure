@@ -1097,7 +1097,8 @@ original Swagger documentation/logic links, then the published `migration.md`
 link and the verified companion section when applicable. Add no other body content.
 
 Keep all of the following required analysis in `migration.md` or its linked
-appendix, within the shared four-section report plus NOTES contract:
+appendix, within the shared six-section report contract. Read its linked guide,
+template and pinned example before authoring:
 
 - **Original Swagger linter:** link the original documentation and implementation
   and list every specific check the original rule performs.

@@ -104,5 +104,5 @@ Keep all required analysis and evidence in `migration.md` or its linked appendix
 validator/native mapping, original and native logic, examples, source provenance,
 destination rationale, fixture-to-test mapping, counts, validation outcomes and
 limitations, and repair/sync policy. Follow the shared
-[four-section migration report plus NOTES contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note);
+[six-section migration report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note);
 the short PR body does not waive any checks or disclosures.

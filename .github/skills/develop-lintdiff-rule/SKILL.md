@@ -743,18 +743,24 @@ the newly generated results. This step is required for every rule that proceeds
 through the Development workflow, including runs that started with an empty
 diff or required no production rule change.
 
-#### Use the shared four-section report plus NOTES
+#### Use the shared six-section report
 
 Follow the [migration report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note):
-scope; coverage; count differences; function-level coverage; then concise NOTES.
+Scope; Coverage; Why diagnostic counts differ; One-sided cases;
+Function-level coverage; then Notes. Read its linked guide, template and pinned
+example before writing.
 Name and hyperlink the original Swagger linter and original migration PR when
-available. Count only diagnostic occurrences in the original rules' assessed
-scope, including captured corresponding suppressions; preserve unfiltered
-totals and exclusions in linked evidence. Reconcile the complete raw-count gap,
+available, with separate link-only Implementation PR and Enablement PR fields.
+Keep complete valid grouped totals separate from observed keys and raw
+occurrences; unsupported totals/percentages stay `N/A` with known subtotals.
+State impacted-project and assessed-input-file count bases. Raw counts retain
+the original rules' assessed scope and captured corresponding suppressions;
+preserve unfiltered totals and exclusions in linked evidence. Reconcile the complete raw-count gap,
 including multiplicity and overlapping owning diagnostics. Present analysis and
 proposed actions rather than a blanket verdict. Keep technical detail and
-code-backed examples under directly linked appendix groups; do not add a
-standalone fifth examples/actions section or duplicate evidence in NOTES.
+code-backed examples under directly linked appendix groups, while retaining
+substantive explanations, mechanisms, examples and tracking links in the report.
+Do not add a standalone actions/examples section or duplicate evidence in Notes.
 Separate representation corner cases from missing core behavior; a targeted
 stress-test percentage is not production coverage.
 
@@ -897,7 +903,7 @@ The reviewer must:
   `refs/remotes/origin/<target-branch>`, not a same-named local branch
 - inspect the production rule, fixtures, snapshots, `rule.md`, `migration.md`
   and its linked supporting evidence
-- verify the shared four-section migration report plus NOTES: evidenced positives,
+- verify the shared six-section migration report against its guide/template: evidenced positives,
   actual counts, core/corner-case context, concrete causes, rule-change decision
   and material uncertainty must agree with the linked evidence; examples must
   be easy to reach, and stress-test percentages must not imply production coverage
@@ -1033,7 +1039,7 @@ creating a draft PR.
    original Swagger documentation/logic links, then the published `migration.md`
    link and the verified companion section when applicable. Add no other body content.
    Keep the following required explanation in `migration.md` or its linked
-   appendix, within the shared four-section report plus NOTES contract:
+   appendix, within the shared six-section report contract:
    - **Original Swagger linter:** link the original documentation and
      implementation and list every specific check the original rule performs.
    - **How the Swagger linter works:** explain the Swagger objects it inspects,
