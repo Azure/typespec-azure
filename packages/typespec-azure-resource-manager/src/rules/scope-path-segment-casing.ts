@@ -1,5 +1,11 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  isTemplateDeclarationOrInstance,
+  paramMessage,
+} from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+import { isTemplatedInterfaceOperation } from "./utils.js";
 
 const canonicalSegments = ["resourceGroups", "subscriptions"] as const;
 
@@ -15,6 +21,12 @@ export const scopePathSegmentCasingRule = createRule({
   create(context) {
     return {
       operation: (operation) => {
+        if (
+          isTemplateDeclarationOrInstance(operation) ||
+          isTemplatedInterfaceOperation(operation)
+        ) {
+          return;
+        }
         const [httpOperation] = getHttpOperation(context.program, operation);
         for (const mismatch of getSegmentCasingMismatches(httpOperation.path)) {
           context.reportDiagnostic({
