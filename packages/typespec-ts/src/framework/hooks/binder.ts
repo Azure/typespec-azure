@@ -24,15 +24,26 @@ export interface BinderOptions {
   dependencies?: Record<string, ReferenceableSymbol>;
 }
 
+export interface TrackDeclarationOptions {
+  isInternal?: boolean;
+}
+
 export interface Binder {
   /**
    * Tracks a new declaration.
    * @param refkey - A unique reference key for the declaration.
    * @param name - The name of the declaration.
    * @param sourceFile - The source file where the declaration is made.
+   * @param options - Optional declaration metadata such as internal visibility.
    * @returns The tracked declaration name.
    */
-  trackDeclaration(refkey: unknown, name: string, sourceFile: SourceFile): string;
+  trackDeclaration(
+    refkey: unknown,
+    name: string,
+    sourceFile: SourceFile,
+    options?: TrackDeclarationOptions,
+  ): string;
+  isInternalDeclaration(sourceFile: SourceFile, name: string): boolean;
   resolveReference(refkey: unknown): string;
   resolveAllReferences(sourceRoot: string, testRoot?: string): void;
 }
@@ -44,6 +55,7 @@ class BinderImp implements Binder {
   private references = new Map<unknown, Set<SourceFile>>();
   private imports = new Map<SourceFile, ImportDeclarationStructure[]>();
   private symbolsBySourceFile = new Map<SourceFile, Set<string>>();
+  private internalSymbolsBySourceFile = new Map<SourceFile, Set<string>>();
   private project: Project;
   private dependencies: Record<string, ReferenceableSymbol>;
   private staticHelpers: Map<string, StaticHelperMetadata>;
@@ -56,7 +68,12 @@ class BinderImp implements Binder {
     this.dependencies = useDependencies();
   }
 
-  trackDeclaration(refkey: unknown, name: string, sourceFile: SourceFile): string {
+  trackDeclaration(
+    refkey: unknown,
+    name: string,
+    sourceFile: SourceFile,
+    options?: TrackDeclarationOptions,
+  ): string {
     const uniqueName = this.generateLocallyUniqueDeclarationName(name, sourceFile);
     const declarationInfo: DeclarationInfo = { name: uniqueName, sourceFile };
     this.declarations.set(refkey, declarationInfo);
@@ -67,7 +84,20 @@ class BinderImp implements Binder {
     }
     this.symbolsBySourceFile.get(sourceFile)!.add(uniqueName);
 
+    if (options?.isInternal) {
+      let internalSet = this.internalSymbolsBySourceFile.get(sourceFile);
+      if (!internalSet) {
+        internalSet = new Set();
+        this.internalSymbolsBySourceFile.set(sourceFile, internalSet);
+      }
+      internalSet.add(uniqueName);
+    }
+
     return uniqueName;
+  }
+
+  isInternalDeclaration(sourceFile: SourceFile, name: string): boolean {
+    return this.internalSymbolsBySourceFile.get(sourceFile)?.has(name) ?? false;
   }
 
   /**
