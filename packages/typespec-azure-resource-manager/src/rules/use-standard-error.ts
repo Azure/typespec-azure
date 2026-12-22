@@ -10,6 +10,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { getOperationVerb, getResponsesForOperation } from "@typespec/http";
+
 import { getSingleNonNullMember } from "./model-utils.js";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 

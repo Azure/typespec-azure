@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { expectDiagnosticEmpty, expectDiagnostics, t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { getArmIdentifiers } from "../../resource.js";
 
 it("allows multiple model properties in identifiers decorator", async () => {

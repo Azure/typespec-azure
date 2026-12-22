@@ -3,6 +3,7 @@
 
 import { createTypeSpecLibrary, type JSONSchemaType, paramMessage } from "@typespec/compiler";
 import type { Options } from "prettier";
+
 import type { PackageDetails } from "./interfaces.js";
 
 export interface EmitterOptions {

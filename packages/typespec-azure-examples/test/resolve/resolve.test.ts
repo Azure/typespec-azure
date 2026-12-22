@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { loadExampleFile } from "../../src/loader.js";
 import { resolveExampleFiles } from "../../src/resolve/resolve.js";
 

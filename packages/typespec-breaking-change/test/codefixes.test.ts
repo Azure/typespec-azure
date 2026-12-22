@@ -1,5 +1,6 @@
 import { resolveCodeFix } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import { analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { createApproveBreakingChangeCodeFix } from "../src/suppression/codefixes.js";
 import { emitFindingDiagnostics } from "../src/suppression/diagnostics.js";

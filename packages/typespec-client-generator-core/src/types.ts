@@ -36,6 +36,7 @@ import {
   resolveEncodedEnumMemberValue,
   resolveEncodedName,
 } from "@typespec/compiler";
+import { $ } from "@typespec/compiler/typekit";
 import { isEvents } from "@typespec/events";
 import { unsafe_getEventDefinitions as getEventDefinitions } from "@typespec/events/experimental";
 import {
@@ -52,6 +53,10 @@ import {
 } from "@typespec/http";
 import { getStreamMetadata } from "@typespec/http/experimental";
 import { getStreamOf, isStream } from "@typespec/streams";
+import { getNs, isAttribute, isUnwrapped } from "@typespec/xml";
+import { pascalCase } from "change-case";
+import pluralize from "pluralize";
+
 import {
   getAccess,
   getAccessOverride,
@@ -69,6 +74,7 @@ import {
   shouldFlattenProperty,
   shouldGenerateConvenient,
 } from "./decorators.js";
+import { getSdkHttpParameter } from "./http.js";
 import {
   type AccessFlags,
   type ArrayKnownEncoding,
@@ -122,6 +128,7 @@ import {
 import { createDiagnostic } from "./lib.js";
 import { getClientLroMetadataWithDiagnostics } from "./lro-metadata.js";
 import { resolveLroStatusMetadata } from "./lro-status-metadata.js";
+import { isMediaTypeJson, isMediaTypeTextPlain, isMediaTypeXml } from "./media-types.js";
 import {
   getCrossLanguageDefinitionId,
   getEffectivePayloadType,
@@ -131,13 +138,6 @@ import {
   getPropertyNames,
   isExactClientName,
 } from "./public-utils.js";
-
-import { $ } from "@typespec/compiler/typekit";
-import { getNs, isAttribute, isUnwrapped } from "@typespec/xml";
-import { pascalCase } from "change-case";
-import pluralize from "pluralize";
-import { getSdkHttpParameter } from "./http.js";
-import { isMediaTypeJson, isMediaTypeTextPlain, isMediaTypeXml } from "./media-types.js";
 
 /**
  * Push a naming context node onto the stack. The stack is read by getGeneratedName/getCrossLanguageDefinitionId
@@ -1181,7 +1181,8 @@ export function getSdkModelWithDiagnostics(
     const rawBaseModel = getLegacyHierarchyBuilding(context, type) || type.baseModel;
     if (rawBaseModel) {
       sdkType.baseModel = context.__referencedTypeCache.get(rawBaseModel) as
-        SdkModelType | undefined;
+        | SdkModelType
+        | undefined;
 
       if (sdkType.baseModel === undefined) {
         // Use "AdditionalProperty" label for Record base models

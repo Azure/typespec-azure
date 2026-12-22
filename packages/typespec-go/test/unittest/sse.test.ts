@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See License.txt in the project root for license information.
 
 import { describe, expect, it } from "vitest";
+
 import { emitGoFor } from "./scenario-runner.js";
 
 describe("SSE connectors and resumption options", () => {

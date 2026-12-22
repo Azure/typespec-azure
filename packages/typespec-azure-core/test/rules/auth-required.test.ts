@@ -1,6 +1,8 @@
-import { TesterWithService } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { TesterWithService } from "#test/test-host.js";
+
 import { authRequiredRule } from "../../src/rules/auth-required.js";
 
 let tester: LinterRuleTester;

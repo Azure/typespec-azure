@@ -1,5 +1,7 @@
 import { deepStrictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { compileOpenAPI } from "../test-host.js";
 
 it("@armProviderNamespace emits the legacy user_impersonation scope in OpenAPI v2 securityDefinitions", async () => {

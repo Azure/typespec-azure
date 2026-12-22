@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as tcgc from "@azure-tools/typespec-client-generator-core";
+
 import packageJson from "../../package.json" with { type: "json" };
 
 /**

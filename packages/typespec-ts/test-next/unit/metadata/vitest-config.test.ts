@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { buildVitestConfig } from "../../../src/metadata/build-vitest-config.js";
-
 import { createMockModel } from "./mock-helper.js";
 
 describe("vitest.config", () => {

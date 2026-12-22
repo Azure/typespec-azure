@@ -1,4 +1,5 @@
 import { makeStyles, Tag, TagGroup, tokens } from "@fluentui/react-components";
+import type { Theme } from "@typespec/astro-utils/utils/theme";
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -14,7 +15,6 @@ import {
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Line } from "react-chartjs-2";
 
-import type { Theme } from "@typespec/astro-utils/utils/theme";
 import { formatMs } from "./data.js";
 import { chartTheme } from "./palette.js";
 import { EmptyNote } from "./section.js";

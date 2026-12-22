@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { shouldGenerateConvenient, shouldGenerateProtocol } from "../../src/decorators.js";
 import { UsageFlags } from "../../src/interfaces.js";
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";

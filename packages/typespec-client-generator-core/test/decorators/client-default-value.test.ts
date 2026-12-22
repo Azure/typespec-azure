@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { getAllModels } from "../../src/types.js";
 import {
   AzureCoreTester,

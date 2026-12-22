@@ -1,5 +1,7 @@
 import { ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import type { SdkBuiltInType } from "../../src/interfaces.js";
 import {
   AzureCoreTesterWithService,

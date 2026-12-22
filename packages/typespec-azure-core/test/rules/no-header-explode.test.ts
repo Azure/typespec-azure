@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noHeaderExplodeRule } from "../../src/rules/no-header-explode.js";
 
 let tester: LinterRuleTester;

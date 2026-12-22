@@ -1,5 +1,3 @@
-import { reportDiagnostic } from "./lib.js";
-
 import {
   isErrorModel,
   type Model,
@@ -8,6 +6,8 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { getHttpOperation, type HttpOperation, isStatusCode } from "@typespec/http";
+
+import { reportDiagnostic } from "./lib.js";
 
 /**
  * Filter the model properties of a model, using the given predicate

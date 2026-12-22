@@ -1,5 +1,6 @@
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { noRedundantSummaryRule } from "../../src/rules/no-redundant-summary.js";
 import { Tester } from "../test-host.js";
 

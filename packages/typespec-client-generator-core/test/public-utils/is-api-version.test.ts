@@ -1,8 +1,10 @@
+import { ok } from "assert";
+
 import { ignoreDiagnostics } from "@typespec/compiler";
 import { t } from "@typespec/compiler/testing";
 import { getHttpOperation, getServers } from "@typespec/http";
-import { ok } from "assert";
 import { it } from "vitest";
+
 import { isApiVersion, listAllServiceNamespaces } from "../../src/public-utils.js";
 import {
   createSdkContextForTester,

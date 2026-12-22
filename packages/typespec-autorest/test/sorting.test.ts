@@ -1,5 +1,7 @@
 import { deepStrictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { sortOpenAPIDocument } from "../src/openapi.js";
 import { openApiFor } from "./test-host.js";
 

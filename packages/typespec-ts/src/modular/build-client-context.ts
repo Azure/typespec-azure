@@ -1,13 +1,3 @@
-import {
-  buildGetClientCredentialParam,
-  buildGetClientEndpointParam,
-  buildGetClientOptionsParam,
-  getClientParameterName,
-  getClientParameters,
-  getClientParametersDeclaration,
-} from "./helpers/client-helpers.js";
-import type { ModularEmitterOptions } from "./interfaces.js";
-
 import type {
   SdkClientType,
   SdkCredentialParameter,
@@ -18,6 +8,7 @@ import type {
 } from "@azure-tools/typespec-client-generator-core";
 import { NoTarget } from "@typespec/compiler";
 import { SourceFile } from "ts-morph";
+
 import { useContext } from "../context-manager.js";
 import { useDependencies } from "../framework/hooks/use-dependencies.js";
 import { resolveReference } from "../framework/reference.js";
@@ -27,8 +18,17 @@ import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName } from "../utils/name-utils.js";
 import { buildEnumTypes, getApiVersionEnum } from "./emit-models.js";
+import {
+  buildGetClientCredentialParam,
+  buildGetClientEndpointParam,
+  buildGetClientOptionsParam,
+  getClientParameterName,
+  getClientParameters,
+  getClientParametersDeclaration,
+} from "./helpers/client-helpers.js";
 import { getDocsFromDescription, getInputDocs } from "./helpers/docs-helpers.js";
 import { getClassicalClientName, getClientName } from "./helpers/naming-helpers.js";
+import type { ModularEmitterOptions } from "./interfaces.js";
 import { CloudSettingHelpers } from "./static-helpers-metadata.js";
 import { getTypeExpression } from "./type-expressions/get-type-expression.js";
 

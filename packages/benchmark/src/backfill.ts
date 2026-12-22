@@ -14,6 +14,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, relative, resolve } from "node:path";
+
 import { inspectCSharpInstallation, linkCSharpEmitter } from "./csharp.js";
 import { storeResults } from "./store-results.js";
 import type { BenchmarkResult } from "./types.js";

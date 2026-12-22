@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { $linter } from "../src/index.js";
 import { SimpleTester } from "./tester.js";
 

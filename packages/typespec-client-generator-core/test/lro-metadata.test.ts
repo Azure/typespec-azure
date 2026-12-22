@@ -1,8 +1,10 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { getLroMetadata, getLroProtocolMetadata } from "@azure-tools/typespec-azure-core";
 import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { getAllHttpServices } from "@typespec/http";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { getRawLroMetadata, resolveLroClientResult } from "../src/lro-metadata.js";
 import { AzureCoreTester } from "./tester.js";
 

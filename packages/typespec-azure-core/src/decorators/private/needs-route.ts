@@ -1,6 +1,7 @@
 import type { Operation, Program } from "@typespec/compiler";
 import { getRoutePath } from "@typespec/http";
 import { isAutoRoute } from "@typespec/rest";
+
 import type { NeedsRouteDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../../lib.js";
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { normalizePath, resolveOperationIdentities } from "../src/diff/operation-identity.js";
 import { createVersionedView, enumerateVersions } from "../src/pipeline/versions.js";
 import { matchOperations } from "../src/suppression/match.js";

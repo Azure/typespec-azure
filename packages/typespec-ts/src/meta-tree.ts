@@ -1,4 +1,5 @@
 import type { Type } from "@typespec/compiler";
+
 import type { Schema } from "./interfaces.js";
 
 export interface ClientTypeMetadata {

@@ -4,6 +4,7 @@ import {
   type JSONSchemaType,
   paramMessage,
 } from "@typespec/compiler";
+
 import type {
   BrandedSdkEmitterOptionsInterface,
   TCGCEmitterOptions,

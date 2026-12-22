@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import type { SdkHeaderParameter } from "../../src/interfaces.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 import { getServiceMethodOfClient } from "../utils.js";

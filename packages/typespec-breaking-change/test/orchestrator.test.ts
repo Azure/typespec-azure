@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { analyzeBaseAndHead, analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { Tester, TesterWithSuppressions } from "./test-host.js";
 

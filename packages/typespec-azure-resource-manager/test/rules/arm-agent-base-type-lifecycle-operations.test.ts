@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { armAgentBaseTypeLifecycleOperationsRule } from "../../src/rules/arm-agent-base-type-lifecycle-operations.js";
 

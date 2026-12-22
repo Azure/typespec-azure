@@ -1,5 +1,6 @@
 import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import { Tester } from "./tester.js";
 
 describe("basetypes-experimental diagnostic", () => {

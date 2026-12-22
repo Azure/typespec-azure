@@ -7,6 +7,7 @@ import {
   type Namespace,
   type Program,
 } from "@typespec/compiler";
+
 import type { LanguagePackageMetadata, TypeSpecMetadata } from "./metadata.js";
 
 const PACKAGE_NAME_KEYS = ["package-name", "packageName", "package"];

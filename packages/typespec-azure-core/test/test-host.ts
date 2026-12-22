@@ -1,3 +1,5 @@
+import { strictEqual } from "assert";
+
 import {
   type Diagnostic,
   listServices,
@@ -15,7 +17,6 @@ import {
   type HttpVerb,
 } from "@typespec/http";
 import { getVersioningMutators } from "@typespec/versioning";
-import { strictEqual } from "assert";
 
 export const Tester = createTester(resolvePath(import.meta.dirname, ".."), {
   features: ["typeref"],

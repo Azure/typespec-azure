@@ -1,5 +1,7 @@
 import { ok, strictEqual } from "assert";
+
 import { describe, it } from "vitest";
+
 import {
   AzureCoreTesterWithService,
   createClientCustomizationInput,

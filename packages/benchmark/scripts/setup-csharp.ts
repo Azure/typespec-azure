@@ -2,6 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+
 import { inspectCSharpInstallation, linkCSharpEmitter } from "../src/csharp.ts";
 
 const benchmarkDir = fileURLToPath(new URL("../", import.meta.url));

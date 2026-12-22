@@ -5,6 +5,7 @@ import {
   resolveVirtualPath,
 } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import type { OpenAPI2Document } from "../../src/openapi2-document.js";
 import { AzureTester, compileVersionedOpenAPI } from "../test-host.js";
 

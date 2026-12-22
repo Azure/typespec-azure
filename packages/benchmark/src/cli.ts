@@ -4,6 +4,7 @@
 import { appendFile, readFile, readdir, writeFile } from "fs/promises";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
+
 import { backfill } from "./backfill.js";
 import { compareBenchmarks, hasNotableChanges } from "./compare.js";
 import {

@@ -6,6 +6,7 @@ import {
   type Operation,
   type Program,
 } from "@typespec/compiler";
+
 import { isArmLibraryNamespace, isArmProviderNamespace } from "../namespace.js";
 import { resolveArmResources } from "../resource.js";
 import { normalizeArmResourcePath } from "../utils.js";

@@ -8,11 +8,14 @@ import {
   StandalonePlayground,
 } from "@typespec/playground/react";
 import { SwaggerUIViewer } from "@typespec/playground/react/viewers";
+
 import "@typespec/playground/styles.css";
 import { registerMonacoDefaultWorkersForVite } from "@typespec/playground/vite/workers";
 import { createRoot } from "react-dom/client";
+
 import samples from "../samples/dist/samples.js";
 import { useImportCommandBarItem } from "./import.js";
+
 import "./style.css";
 
 registerMonacoDefaultWorkersForVite();

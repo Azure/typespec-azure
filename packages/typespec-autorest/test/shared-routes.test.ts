@@ -1,6 +1,8 @@
-import type { HttpVerb } from "@typespec/http";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import type { HttpVerb } from "@typespec/http";
 import { it } from "vitest";
+
 import type { OpenAPI2Document } from "../src/openapi2-document.js";
 import { openApiFor } from "./test-host.js";
 

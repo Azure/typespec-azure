@@ -12,6 +12,7 @@ import {
 } from "@typespec/compiler";
 import { type Node, SyntaxKind } from "@typespec/compiler/ast";
 import { getResourceOperation } from "@typespec/rest";
+
 import type { ArmResourceOperation } from "../operations.js";
 import { type ArmResourceDetails, getArmResourceKind } from "../resource.js";
 

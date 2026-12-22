@@ -7,6 +7,7 @@ import {
   createDiagnosticCollector,
   isNullType,
 } from "@typespec/compiler";
+
 import { createDiagnostic } from "../lib.js";
 
 export interface UnionEnumBase<K extends string, T> {

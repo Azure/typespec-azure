@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { compileOpenAPI, openApiFor, Tester } from "./test-host.js";
 
 it("discriminator can be a simple string literal", async () => {

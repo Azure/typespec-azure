@@ -1,8 +1,10 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { getDirectoryPath, resolveCompilerOptions } from "@typespec/compiler";
 import { resolveVirtualPath } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { it } from "vitest";
 import { parse } from "yaml";
+
 import {
   createClientCustomizationInput,
   createSdkContextForTester,

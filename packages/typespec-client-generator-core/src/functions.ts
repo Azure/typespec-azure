@@ -1,5 +1,6 @@
 import type { FunctionContext, ModelProperty, Operation, Type } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
+
 import { EXACT_NAME_PREFIX, responseOverrideKey } from "./internal-utils.js";
 import { reportDiagnostic } from "./lib.js";
 

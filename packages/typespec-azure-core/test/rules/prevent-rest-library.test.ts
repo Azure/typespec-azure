@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { preventRestLibraryInterfaces } from "../../src/rules/prevent-rest-library.js";
 
 let tester: LinterRuleTester;

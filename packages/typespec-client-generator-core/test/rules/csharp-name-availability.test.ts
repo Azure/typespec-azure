@@ -1,5 +1,6 @@
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, expect, it } from "vitest";
+
 import { csharpNameAvailabilityRule } from "../../src/rules/csharp-name-availability.js";
 import { ArmTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
 

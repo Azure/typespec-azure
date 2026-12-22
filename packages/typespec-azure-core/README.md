@@ -150,8 +150,14 @@ model GovernmentAuth is AadOauth2Auth<
 >;
 
 const Configurations: AzureServiceConfigurations = #{
-  public: #{ endpoint: "https://api.loganalytics.io", authentication: typeref(PublicAuth) },
-  government: #{ endpoint: "https://api.loganalytics.us", authentication: typeref(GovernmentAuth) },
+  public: #{
+    endpoint: "https://api.loganalytics.io",
+    authentication: typeref(PublicAuth),
+  },
+  government: #{
+    endpoint: "https://api.loganalytics.us",
+    authentication: typeref(GovernmentAuth),
+  },
 };
 
 @service
@@ -180,10 +186,10 @@ const Configurations: AzureServiceConfigurations = #{
     authentication: typeref(ServiceAuth),
     parameters: typeref({
       @doc("Account name.")
-      account: string,
+      account: string;
 
       @doc("Deployment region.")
-      region?: string = "westus",
+      region?: string = "westus";
     }),
     description: "Regional service endpoint",
   },
@@ -463,9 +469,8 @@ namespace DemoService;
 enum Versions {
   v1,
   v2,
-
   @previewVersion
-  v3Preview,
+  v3Preview
 }
 ```
 

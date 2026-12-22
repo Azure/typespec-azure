@@ -1,7 +1,9 @@
 import { execSync } from "child_process";
 import { readFileSync, writeFileSync } from "fs";
 import { join, relative, resolve } from "path";
+
 import pc from "picocolors";
+
 import { coreRepoRoot, repoRoot } from "./helpers.js";
 import { syncCiToolVersions } from "./sync-ci-tool-versions.ts";
 

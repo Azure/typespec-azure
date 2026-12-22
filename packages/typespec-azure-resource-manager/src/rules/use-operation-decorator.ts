@@ -8,6 +8,7 @@ import { createRule, fileRef, isTemplateInstance, paramMessage } from "@typespec
 import type { HttpVerb } from "@typespec/http";
 import { getOperationVerb } from "@typespec/http";
 import { getSegment } from "@typespec/rest";
+
 import { isProviderOperation } from "../operations.js";
 import {
   isSourceOperationResourceManagerInternal,

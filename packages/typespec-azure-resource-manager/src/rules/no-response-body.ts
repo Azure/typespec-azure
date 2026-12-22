@@ -1,5 +1,6 @@
 import { createRule, fileRef, isTemplateInstance, type Operation } from "@typespec/compiler";
 import { getHttpOperation, type HttpOperationResponse } from "@typespec/http";
+
 import { isTemplatedInterfaceOperation } from "./utils.js";
 /**
  * verify that 202, 204 and DELETE 200 responses do not contain a response body.

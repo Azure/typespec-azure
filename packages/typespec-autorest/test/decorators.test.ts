@@ -1,11 +1,13 @@
+import { deepStrictEqual, strictEqual } from "assert";
+
 import {
   expectDiagnosticEmpty,
   expectDiagnostics,
   resolveVirtualPath,
   t,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { getRef } from "../src/decorators.js";
 import { BasicTester, ignoreDiagnostics, ignoreUseStandardOps, openApiFor } from "./test-host.js";
 

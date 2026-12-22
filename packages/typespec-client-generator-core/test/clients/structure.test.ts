@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { createTCGCContext } from "../../src/context.js";
 import { getClient } from "../../src/decorators.js";
 import { InitializedByFlags } from "../../src/interfaces.js";

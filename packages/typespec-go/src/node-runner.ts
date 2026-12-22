@@ -1,9 +1,11 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License. See License.txt in the project root for license information.
 
-import { type DiagnosticSeverity, type EmitContext, NoTarget } from "@typespec/compiler";
 import { execSync } from "child_process";
 import { existsSync, opendirSync, readFileSync, unlinkSync } from "fs";
+
+import { type DiagnosticSeverity, type EmitContext, NoTarget } from "@typespec/compiler";
+
 import { doNotEditRegex } from "./codegen/index.js";
 import type { GoEmitterOptions } from "./lib.js";
 

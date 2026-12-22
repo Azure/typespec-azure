@@ -15,6 +15,7 @@ import {
   validateDecoratorUniqueOnNode,
 } from "@typespec/compiler";
 import { VersionMap, getVersions } from "@typespec/versioning";
+
 import { PortalCoreKeys, reportDiagnostic } from "./lib.js";
 import type {
   AboutOptions,

@@ -1,6 +1,7 @@
 import { type Operation, type Program } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
 import { getHttpOperation } from "@typespec/http";
+
 import type { EnsureVerbDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../../lib.js";
 

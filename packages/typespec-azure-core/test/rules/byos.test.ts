@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { byosRule } from "../../src/rules/byos.js";
 
 let tester: LinterRuleTester;

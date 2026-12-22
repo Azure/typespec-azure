@@ -13,6 +13,7 @@
 
 import { readFile } from "fs/promises";
 import { dirname, isAbsolute, resolve as resolvePath } from "path";
+
 import { HTTP_METHODS } from "../migrate/swagger-types.js";
 
 /** A resolved, comparison-ready signature for a single Swagger operation. */

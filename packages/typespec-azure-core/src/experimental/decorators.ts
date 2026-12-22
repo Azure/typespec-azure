@@ -6,6 +6,7 @@ import type {
   Scalar,
   Union,
 } from "@typespec/compiler";
+
 import type {
   ChangePropertyTypeDecorator,
   CopyPropertiesDecorator,

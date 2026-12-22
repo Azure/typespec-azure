@@ -1,6 +1,6 @@
+import { bearerTokenAuthenticationPolicyName } from "@azure/core-rest-pipeline";
 import { assert, describe, it } from "vitest";
 
-import { bearerTokenAuthenticationPolicyName } from "@azure/core-rest-pipeline";
 import { customBearerTokenAuthenticationPolicy } from "../util/custom-bearer-token-testing-policy.js";
 import {
   createUnion,

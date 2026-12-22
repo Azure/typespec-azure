@@ -10,6 +10,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { getAllHttpServices } from "@typespec/http";
+
 import { containsStatusCode } from "./http-response-utils.js";
 
 const OPERATIONS_API_PATH_REGEX = /^\/providers\/[^/]+\/operations$/i;

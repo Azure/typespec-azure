@@ -1,6 +1,8 @@
 import { FluentLayout } from "@components/fluent/fluent-layout";
+
 import "@typespec/playground/styles.css";
 import { useEffect, useState, type ReactNode } from "react";
+
 import { loadImportMap, type VersionData } from "../playground-component/import-map";
 
 const additionalPlaygroundPackages = [

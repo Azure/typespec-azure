@@ -1,5 +1,7 @@
 import { deepStrictEqual } from "assert";
+
 import { expect, it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("model properties are spread into individual parameters", async () => {

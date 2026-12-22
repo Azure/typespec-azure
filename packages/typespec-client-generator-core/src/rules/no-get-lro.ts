@@ -1,5 +1,6 @@
 import { createRule, fileRef, listOperationsIn, listServices } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { markAsLroKey } from "../internal-utils.js";
 
 export const noGetLroRule = createRule({

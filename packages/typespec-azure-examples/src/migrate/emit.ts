@@ -1,4 +1,5 @@
 import { Document, isPair, isScalar, Scalar, visit } from "yaml";
+
 import type { MigratedVariant } from "./model.js";
 import { interfaceOf } from "./operation-key.js";
 

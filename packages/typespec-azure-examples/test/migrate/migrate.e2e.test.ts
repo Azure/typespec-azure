@@ -1,8 +1,10 @@
 import { mkdir, mkdtemp, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
+
 import { afterAll, describe, expect, it } from "vitest";
 import { parse } from "yaml";
+
 import { loadExampleFile } from "../../src/loader.js";
 import { migrate } from "../../src/migrate/index.js";
 import { resolveLegacyExamples } from "../../src/resolve/legacy.js";

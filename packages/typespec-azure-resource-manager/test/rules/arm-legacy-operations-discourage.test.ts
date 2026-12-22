@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { armLegacyOperationsDiscourage } from "../../src/rules/arm-legacy-operations-discourage.js";
 

@@ -1,5 +1,6 @@
 import type { DecoratorContext, ModelProperty, Operation, Program, Type } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { OperationLinkDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys } from "../lib.js";
 import { type PropertyMap, type ResultInfo, getLroOperationInfo } from "../lro-info.js";

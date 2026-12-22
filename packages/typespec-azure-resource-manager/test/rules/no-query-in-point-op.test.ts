@@ -1,10 +1,12 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { noQueryInPointOpRule } from "../../src/rules/no-query-in-point-op.js";
 
 let runner: TesterInstance;

@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { describe, it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 it("use Azure.Core.Page as the response", async () => {

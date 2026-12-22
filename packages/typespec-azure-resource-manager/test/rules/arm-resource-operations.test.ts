@@ -1,7 +1,9 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, t, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { armResourceOperationsRule } from "../../src/rules/arm-resource-operation-response.js";
 
 let tester: LinterRuleTester;

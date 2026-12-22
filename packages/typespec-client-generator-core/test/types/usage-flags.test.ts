@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { UsageFlags } from "../../src/interfaces.js";
 
 it("all possible values in UsageFlags should be orthogonal", async () => {

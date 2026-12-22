@@ -9,6 +9,7 @@
  */
 
 import { readFile } from "node:fs/promises";
+
 import { loadConfig } from "./config.ts";
 import { readMeta, writeMeta } from "./state.ts";
 

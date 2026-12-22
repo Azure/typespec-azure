@@ -2,6 +2,7 @@ import type { Namespace, Program } from "@typespec/compiler";
 import { listServices } from "@typespec/compiler";
 import { unsafe_mutateSubgraphWithNamespace } from "@typespec/compiler/experimental";
 import { getVersioningMutators } from "@typespec/versioning";
+
 import type { ComparisonPhase, VersionedView, VersionPair } from "../types.js";
 
 /**

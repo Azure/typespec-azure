@@ -1,5 +1,7 @@
-import { Tester } from "#test/tester.js";
 import { expect, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { $linter } from "../src/linter.js";
 
 const code = "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing";

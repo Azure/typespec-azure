@@ -1,5 +1,6 @@
 import { createRule, fileRef, paramMessage } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { isArmProviderNamespace } from "../namespace.js";
 import { isApiVersionParameterName } from "./utils.js";
 

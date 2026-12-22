@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
 
 describe("deserialized empty string as null", () => {

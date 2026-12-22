@@ -1,7 +1,8 @@
-import type { PlaygroundSample } from "@typespec/playground";
 import { mkdir, readFile, readdir, writeFile } from "fs/promises";
-import { dirname, join, resolve } from "pathe";
 import { fileURLToPath } from "url";
+
+import type { PlaygroundSample } from "@typespec/playground";
+import { dirname, join, resolve } from "pathe";
 import { parse as parseYaml } from "yaml";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

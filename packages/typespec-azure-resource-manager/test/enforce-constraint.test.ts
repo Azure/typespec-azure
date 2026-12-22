@@ -1,5 +1,6 @@
 import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { Tester } from "./tester.js";
 
 it("emits no error when template param extends from Resource", async () => {

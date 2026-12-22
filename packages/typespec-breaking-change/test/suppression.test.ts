@@ -1,5 +1,6 @@
 import { BreakingChangeStateKeys } from "@azure-tools/typespec-azure-core";
 import { describe, expect, it } from "vitest";
+
 import {
   applySuppressions,
   classifyDiffs,

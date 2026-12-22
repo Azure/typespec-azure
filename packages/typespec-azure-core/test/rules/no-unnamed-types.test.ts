@@ -1,10 +1,12 @@
-import { Tester } from "#test/test-host.js";
 import {
   createLinterRuleTester,
   expectDiagnostics,
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noUnnamedTypesRule } from "../../src/rules/no-unnamed-types.js";
 
 let tester: LinterRuleTester;

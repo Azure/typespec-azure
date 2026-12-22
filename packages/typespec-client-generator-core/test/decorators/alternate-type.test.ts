@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { type SdkArrayType, type SdkBuiltInType, UsageFlags } from "../../src/interfaces.js";
 import { getAllModels } from "../../src/types.js";
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";

@@ -1,10 +1,11 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
   createLinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { missingXmsIdentifiersRule } from "../../src/rules/missing-x-ms-identifiers.js";
 

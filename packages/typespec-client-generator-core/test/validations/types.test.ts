@@ -1,6 +1,8 @@
-import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { strictEqual } from "assert";
+
+import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import {
   createClientCustomizationInput,
   createSdkContextForTester,

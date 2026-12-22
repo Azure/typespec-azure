@@ -1,6 +1,8 @@
-import type { ApiKeyAuth, Oauth2Auth, OAuth2Flow } from "@typespec/http";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import type { ApiKeyAuth, Oauth2Auth, OAuth2Flow } from "@typespec/http";
 import { it } from "vitest";
+
 import type {
   SdkCredentialParameter,
   SdkCredentialType,

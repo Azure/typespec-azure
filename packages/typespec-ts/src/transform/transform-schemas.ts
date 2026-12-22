@@ -7,6 +7,11 @@ import {
 } from "@azure-tools/typespec-client-generator-core";
 import type { Model, Type } from "@typespec/compiler";
 import { type HttpOperation, getServers } from "@typespec/http";
+
+import { useContext } from "../context-manager.js";
+import { SchemaContext } from "../interfaces.js";
+import { listOperationsUnderClient } from "../utils/client-utils.js";
+import type { SdkContext } from "../utils/interfaces.js";
 import { KnownMediaType, extractMediaTypes } from "../utils/media-types.js";
 import {
   getBodyType,
@@ -16,11 +21,6 @@ import {
   isAzureCoreErrorType,
   trimUsage,
 } from "../utils/model-utils.js";
-
-import { useContext } from "../context-manager.js";
-import { SchemaContext } from "../interfaces.js";
-import { listOperationsUnderClient } from "../utils/client-utils.js";
-import type { SdkContext } from "../utils/interfaces.js";
 
 export function transformSchemas(client: SdkClient, dpgContext: SdkContext) {
   const program = dpgContext.program;

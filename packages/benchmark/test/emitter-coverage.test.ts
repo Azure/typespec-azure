@@ -1,7 +1,8 @@
-import { NodeHost, resolveCompilerOptions } from "@typespec/compiler";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { NodeHost, resolveCompilerOptions } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
 
 const expectedEmitters = [

@@ -1,4 +1,5 @@
 import type { Program } from "@typespec/compiler";
+
 import {
   buildSuppressionInventory,
   suppressionIdentityKey,

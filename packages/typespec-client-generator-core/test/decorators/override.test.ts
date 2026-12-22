@@ -1,6 +1,8 @@
-import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { describe, it } from "vitest";
+
 import { UsageFlags } from "../../src/interfaces.js";
 import {
   AzureCoreBaseTester,

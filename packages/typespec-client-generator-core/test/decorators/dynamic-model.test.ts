@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 
 const decoratorName = "Azure.ClientGenerator.Core.@dynamicModel";

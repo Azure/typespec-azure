@@ -1,5 +1,6 @@
 import { findSuppressions, type ResolvedSuppression } from "@azure-tools/typespec-azure-core";
 import type { Program, Type } from "@typespec/compiler";
+
 import type { Finding } from "../types.js";
 import { isOperationIdentity } from "../types.js";
 import { composeFullIdentityPath } from "./target.js";

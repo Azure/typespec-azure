@@ -1,5 +1,6 @@
 import type { HttpOperation } from "@typespec/http";
 import { describe, expect, it } from "vitest";
+
 import {
   inferResourceOperationKind,
   normalizeArmRoute,

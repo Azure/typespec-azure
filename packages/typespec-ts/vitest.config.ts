@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+
 import { testNextConfig } from "./vitest.config.repo.js";
 
 // Settings the `unit-modular` suites need (heavy TypeSpec compiles): no per-test

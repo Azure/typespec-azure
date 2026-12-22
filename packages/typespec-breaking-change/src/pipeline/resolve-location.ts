@@ -7,6 +7,7 @@ import {
   type SourceLocation,
   type Type,
 } from "@typespec/compiler";
+
 import { resolveOrigin } from "../diff/origin.js";
 import type { Finding, ResolvedLocation, SourceTraceLevel } from "../types.js";
 

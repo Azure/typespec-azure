@@ -2,6 +2,7 @@
 // Licensed under the MIT License. See License.txt in the project root for license information.
 
 import { describe, expect, it } from "vitest";
+
 import packageJson from "../../package.json" with { type: "json" };
 import { emitGoFor } from "./scenario-runner.js";
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
+
 import type { MetadataSnapshot } from "../src/metadata.js";
 import { EmitterTester } from "./tester.js";
 

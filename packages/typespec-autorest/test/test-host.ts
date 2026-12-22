@@ -1,3 +1,5 @@
+import { ok } from "assert";
+
 import { type Diagnostic, resolvePath } from "@typespec/compiler";
 import {
   createTester,
@@ -5,7 +7,7 @@ import {
   expectDiagnosticEmpty,
   resolveVirtualPath,
 } from "@typespec/compiler/testing";
-import { ok } from "assert";
+
 import type { AutorestEmitterOptions } from "../src/lib.js";
 import type { OpenAPI2Document, OpenAPI2Schema } from "../src/openapi2-document.js";
 

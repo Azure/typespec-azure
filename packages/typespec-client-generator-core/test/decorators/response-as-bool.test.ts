@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester, SimpleTesterWithService } from "../tester.js";
 
 it("head operation marked as void", async () => {

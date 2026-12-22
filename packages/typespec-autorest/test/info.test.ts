@@ -1,5 +1,7 @@
 import { deepStrictEqual, strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("set the service title with @service", async () => {

@@ -4,7 +4,9 @@
 import { readdirSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+
 import { assert, it } from "vitest";
+
 import { listScenarioNames } from "./gen-scenario-suites.mjs";
 
 // Fails when the generated per-scenario suite files drift from the `.md` set,

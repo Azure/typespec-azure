@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { CONFIG, computeAffected, matchesAny } from "./detect-affected.ts";
 
 const NONE = new Set<string>();

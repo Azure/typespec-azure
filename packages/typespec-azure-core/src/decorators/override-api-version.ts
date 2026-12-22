@@ -6,6 +6,7 @@ import type {
   Program,
 } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { OverrideApiVersionDecorator } from "../../generated-defs/Azure.Core.Legacy.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../lib.js";
 

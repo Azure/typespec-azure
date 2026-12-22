@@ -1,4 +1,5 @@
 import { createRule, fileRef, paramMessage } from "@typespec/compiler";
+
 import { resolveArmResources, type ResolvedResource } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";
 

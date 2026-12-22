@@ -1,6 +1,6 @@
 import { Badge, Button, Card, makeStyles, Text, tokens } from "@fluentui/react-components";
-
 import type { Theme } from "@typespec/astro-utils/utils/theme";
+
 import { BASELINE_DAYS, formatMs, formatPercent, type Changes } from "./data.js";
 import { trendColor } from "./palette.js";
 import { EmptyNote, SectionHeader } from "./section.js";

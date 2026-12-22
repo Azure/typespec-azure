@@ -13,6 +13,7 @@ import {
   getServers,
   type HttpServer,
 } from "@typespec/http";
+
 import {
   getClientInitializationOptions,
   getClientNameOverride,

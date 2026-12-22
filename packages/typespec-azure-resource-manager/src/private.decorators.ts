@@ -25,7 +25,6 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
-
 import { $ } from "@typespec/compiler/typekit";
 import { useStateMap } from "@typespec/compiler/utils";
 import { $bodyRoot, getHttpOperation } from "@typespec/http";
@@ -42,6 +41,7 @@ import {
 } from "@typespec/rest";
 import { camelCase } from "change-case";
 import pluralize from "pluralize";
+
 import type {
   AzureResourceManagerExtensionPrivateDecorators,
   BuiltInResourceDecorator,
@@ -855,7 +855,13 @@ function callOperationDecorator(
   resourceType: Model,
   resourceName: string,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
 ): void {
   switch (operationType) {
     case "read":
@@ -887,7 +893,13 @@ function callLifecycleDecorator(
   target: Operation,
   resourceType: Model,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
 ): void {
   switch (operationType) {
     case "read":
@@ -917,7 +929,13 @@ const $extensionResourceOperation: ExtensionResourceOperationDecorator = (
   targetResourceType: Model,
   extensionResourceType: Model,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
   resourceName?: string,
 ) => {
   if (
@@ -958,7 +976,13 @@ const $builtInResourceOperation: BuiltInResourceOperationDecorator = (
   parentResourceType: Model,
   builtInResourceType: Model,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
   resourceName?: string,
 ) => {
   if (
@@ -993,7 +1017,13 @@ export function applyLegacyResourceOperation(
   target: Operation,
   resourceType: Model,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
   resourceName?: string,
   appendActionSegment = true,
 ) {
@@ -1075,7 +1105,13 @@ const $legacyExtensionResourceOperation: LegacyExtensionResourceOperationDecorat
   target: Operation,
   resourceType: Model,
   operationType:
-    "read" | "createOrUpdate" | "update" | "delete" | "list" | "action" | "checkExistence",
+    | "read"
+    | "createOrUpdate"
+    | "update"
+    | "delete"
+    | "list"
+    | "action"
+    | "checkExistence",
   resourceName?: string,
 ) => {
   if (

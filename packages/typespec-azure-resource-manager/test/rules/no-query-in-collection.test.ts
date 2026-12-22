@@ -1,10 +1,12 @@
-import { Tester } from "#test/tester.js";
 import {
   createLinterRuleTester,
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { noQueryInCollectionRule } from "../../src/rules/no-query-in-collection.js";
 
 let runner: TesterInstance;

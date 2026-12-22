@@ -1,8 +1,11 @@
-import { Tester } from "#test/test-host.js";
+import { ok } from "assert";
+
 import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { getAuthentication, getServers } from "@typespec/http";
-import { ok } from "assert";
 import { describe, expect, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { getAzureServiceConfigurations } from "./azure-service-configurations.js";
 
 const authentication = `

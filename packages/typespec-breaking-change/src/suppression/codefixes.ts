@@ -4,6 +4,7 @@ import {
   type DiagnosticTarget,
   type Type,
 } from "@typespec/compiler";
+
 import type { Finding } from "../types.js";
 import { isSuppressibleFinding } from "./suppression-guidance.js";
 import { resolveSuppressionTarget } from "./target.js";

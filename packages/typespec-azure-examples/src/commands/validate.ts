@@ -1,6 +1,8 @@
 /* eslint-disable no-console */
 import { resolve } from "path";
+
 import type { CommandModule } from "yargs";
+
 import { validateExamplesDir } from "../discover.js";
 import { formatDiagnostics, formatSummary } from "../reporter.js";
 import { validateProjectExamples } from "../validate-project.js";

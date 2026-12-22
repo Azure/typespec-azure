@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { analyzeBaseAndHead, analyzeProgram } from "../src/index.js";
 import { compareInventories } from "../src/suppression/classification.js";
 import { buildSuppressionInventory, suppressionIdentityKey } from "../src/suppression/inventory.js";

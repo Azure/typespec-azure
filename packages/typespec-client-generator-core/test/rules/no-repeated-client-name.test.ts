@@ -1,6 +1,7 @@
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, t, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
 import { noRepeatedClientNameRule } from "../../src/rules/no-repeated-client-name.js";
 import { ArmTester, AzureCoreTester, SimpleTester } from "../tester.js";
 

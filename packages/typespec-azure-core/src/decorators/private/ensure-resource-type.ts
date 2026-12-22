@@ -1,6 +1,7 @@
 import { getNamespaceFullName, getTypeName, type Operation } from "@typespec/compiler";
 import { useStateSet } from "@typespec/compiler/utils";
 import { getResourceTypeKey, getSegment } from "@typespec/rest";
+
 import type { EnsureResourceTypeDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../../lib.js";
 

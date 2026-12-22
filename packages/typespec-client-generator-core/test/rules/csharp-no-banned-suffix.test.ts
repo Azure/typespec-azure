@@ -7,6 +7,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
 import { csharpNoBannedSuffixRule } from "../../src/rules/csharp-no-banned-suffix.js";
 import {
   ArmTester,

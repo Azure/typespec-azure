@@ -13,11 +13,12 @@
  * from this module.
  */
 
-import { compile, NodeHost } from "@typespec/compiler";
 import { execSync } from "child_process";
 import { existsSync, rmSync } from "fs";
 import { access, mkdir, readdir, writeFile } from "fs/promises";
 import { dirname, join, relative, resolve } from "path";
+
+import { compile, NodeHost } from "@typespec/compiler";
 import pc from "picocolors";
 
 // ---- Public types ----

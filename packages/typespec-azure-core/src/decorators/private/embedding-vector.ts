@@ -1,5 +1,6 @@
 import type { Model, Type } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { EmbeddingVectorDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 import { AzureCoreStateKeys } from "../../lib.js";
 

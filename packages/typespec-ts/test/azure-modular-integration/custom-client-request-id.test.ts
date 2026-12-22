@@ -1,6 +1,6 @@
+import { PipelinePolicy } from "@azure/core-rest-pipeline";
 import { assert, beforeEach, describe, it } from "vitest";
 
-import { PipelinePolicy } from "@azure/core-rest-pipeline";
 import { XmsClientRequestIdClient } from "./generated/azure/special-headers/client-request-id/src/index.js";
 describe("XmsRequestIdClient Classical Client", () => {
   let client: XmsClientRequestIdClient;

@@ -7,6 +7,7 @@ import {
   type Type,
 } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { UniqueItemsDecorator } from "../../generated-defs/Azure.Core.js";
 import { AzureCoreStateKeys, reportDiagnostic } from "../lib.js";
 

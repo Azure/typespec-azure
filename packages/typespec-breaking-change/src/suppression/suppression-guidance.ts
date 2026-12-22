@@ -1,4 +1,5 @@
 import type { SourceLocation } from "@typespec/compiler";
+
 import { resolveFindingLocation } from "../pipeline/resolve-location.js";
 import type { Finding, OriginDeclaration } from "../types.js";
 import { isOperationIdentity } from "../types.js";

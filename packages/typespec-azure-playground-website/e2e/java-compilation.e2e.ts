@@ -1,9 +1,11 @@
-import { expect, test } from "@playwright/test";
-import type { BrowserHost } from "@typespec/playground";
 import { execFile } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { promisify } from "node:util";
+
+import { expect, test } from "@playwright/test";
+import type { BrowserHost } from "@typespec/playground";
+
 import samples from "../samples/dist/samples.js";
 
 const run = promisify(execFile);

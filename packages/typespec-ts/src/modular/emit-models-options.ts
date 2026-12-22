@@ -1,17 +1,16 @@
-import { joinPaths } from "@typespec/compiler";
-
-import type { ModularEmitterOptions } from "./interfaces.js";
-
 import type {
   SdkClientType,
   SdkServiceOperation,
 } from "@azure-tools/typespec-client-generator-core";
+import { joinPaths } from "@typespec/compiler";
+
 import { useContext } from "../context-manager.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName } from "../utils/name-utils.js";
 import { getMethodHierarchiesMap } from "../utils/operation-util.js";
 import { buildOperationOptions } from "./build-operations.js";
+import type { ModularEmitterOptions } from "./interfaces.js";
 
 // ====== UTILITIES ======
 

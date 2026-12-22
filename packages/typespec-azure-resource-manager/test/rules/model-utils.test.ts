@@ -1,5 +1,6 @@
 import { t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
 import { getSingleNonNullMember, walkJsonProperties } from "../../src/rules/model-utils.js";
 import { CompilerTester } from "../tester.js";
 

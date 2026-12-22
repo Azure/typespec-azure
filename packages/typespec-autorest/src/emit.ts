@@ -23,6 +23,7 @@ import {
 import { resolveInfo } from "@typespec/openapi";
 import { getVersioningMutators } from "@typespec/versioning";
 import { isMap, isSeq, parseDocument, stringify as stringifyYaml } from "yaml";
+
 import { type AutorestEmitterOptions, getTracer, reportDiagnostic } from "./lib.js";
 import {
   type AutorestDocumentEmitterOptions,

@@ -7,6 +7,7 @@ import {
   type ModelProperty,
 } from "@typespec/compiler";
 import { getResourceOperation } from "@typespec/rest";
+
 import { clientLroResultKey } from "../internal-utils.js";
 import { getRawLroMetadata, resolveClientLroResultSelection } from "../lro-metadata.js";
 

@@ -1,6 +1,8 @@
-import type { StreamableMethod } from "@azure-rest/core-client";
 import { Readable } from "node:stream";
+
+import type { StreamableMethod } from "@azure-rest/core-client";
 import { describe, expect, it, vi } from "vitest";
+
 import {
   getStreamResponse as getBrowserStreamResponse,
   readJsonlStream as readBrowserJsonlStream,

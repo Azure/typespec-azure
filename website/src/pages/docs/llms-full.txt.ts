@@ -1,5 +1,6 @@
 import { generateLlmstxtFull } from "@typespec/astro-utils/llmstxt";
 import type { APIRoute } from "astro";
+
 import { collectLlmsDocs } from "../../utils/llmstxt";
 
 export const GET: APIRoute = async () => {

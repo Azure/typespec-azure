@@ -1,10 +1,12 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   createLinterRuleTester,
   expectDiagnosticEmpty,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { resolveArmResources } from "../../src/resource.js";
 import { providerOrResourceOperationRule } from "../../src/rules/provider-or-resource-operation.js";
 

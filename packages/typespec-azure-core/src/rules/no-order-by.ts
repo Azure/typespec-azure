@@ -1,5 +1,6 @@
 import { type Operation, createRule } from "@typespec/compiler";
 import { getResourceOperation } from "@typespec/rest";
+
 import { isExcludedCoreType } from "./utils.js";
 
 export const orderByRule = createRule({

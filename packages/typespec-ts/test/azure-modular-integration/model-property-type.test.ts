@@ -1,6 +1,6 @@
+import { stringToUint8Array } from "@azure/core-util";
 import { assert, beforeEach, describe, it } from "vitest";
 
-import { stringToUint8Array } from "@azure/core-util";
 import { ValueTypesClient } from "./generated/type/property/value-types/src/index.js";
 
 interface TypeDetail {

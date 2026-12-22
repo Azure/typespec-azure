@@ -11,6 +11,7 @@ import type {
   ModelPropertyHttpCanonicalization,
   OperationHttpCanonicalization,
 } from "@typespec/http-canonicalization";
+
 import type { ApiDiff, DiffComponent, OperationDiffIdentity, OperationIdentity } from "../types.js";
 import type { DiffContext } from "./diff-types.js";
 import { compareTypes } from "./diff-types.js";

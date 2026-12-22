@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
-import pc from "picocolors";
 import { parseArgs } from "util";
+
+import pc from "picocolors";
+
 import { runOrExit } from "../../core/packages/internal-build-utils/dist/src/common.js";
 import {
   CommandFailedError,

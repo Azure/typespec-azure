@@ -1,5 +1,6 @@
 import { getLroMetadata } from "@azure-tools/typespec-azure-core";
 import { createRule, fileRef, isVoidType } from "@typespec/compiler";
+
 import { getArmResources } from "../resource.js";
 
 export const noEmptyPostResponseRule = createRule({

@@ -1,5 +1,7 @@
 import { deepEqual, deepStrictEqual, ok, strictEqual } from "assert";
+
 import { describe, expect, it } from "vitest";
+
 import { compileOpenAPI } from "../test-host.js";
 
 describe("CustomAzureProxyResource", () => {

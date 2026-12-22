@@ -217,5 +217,5 @@ Report clearly:
    - A step was ambiguous enough to create a real risk or delay.
    - A command was unnecessary or could be replaced by a demonstrably safer or more reliable command.
 3. Do not change the skill based on preference, speculation, or an unobserved edge case. For every update, record the observed evidence and explain why the edit improves future runs.
-4. Keep any skill update minimal, validate its formatting and spelling (`prettier`, `cspell`), and keep it separate from unrelated PRs unless the user explicitly asks to include it there.
+4. Keep any skill update minimal, validate its formatting and spelling (`oxfmt`, `cspell`), and keep it separate from unrelated PRs unless the user explicitly asks to include it there.
 5. If the review finds no evidence-backed improvement, leave the skill unchanged and state that no update was warranted.

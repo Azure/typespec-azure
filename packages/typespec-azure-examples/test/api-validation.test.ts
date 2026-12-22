@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { loadExampleFile } from "../src/loader.js";
 import { validateApiExamples } from "../src/validate-api.js";
 

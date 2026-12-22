@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { noTenantLevelApisRule } from "../../src/rules/no-tenant-level-apis.js";
 
 let tester: LinterRuleTester;

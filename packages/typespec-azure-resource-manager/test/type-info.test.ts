@@ -1,5 +1,6 @@
 import { t } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import { $provideTypeInfo } from "../src/type-info.js";
 import { Tester } from "./tester.js";
 

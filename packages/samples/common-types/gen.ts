@@ -1,3 +1,7 @@
+import { mkdir, rm, writeFile } from "fs/promises";
+import { dirname, resolve } from "path";
+import { fileURLToPath } from "url";
+
 import {
   type OpenAPI2Document,
   type OpenAPI2SchemaProperty,
@@ -6,9 +10,6 @@ import {
   sortOpenAPIDocument,
 } from "@azure-tools/typespec-autorest";
 import { NodeHost, compile, logDiagnostics } from "@typespec/compiler";
-import { mkdir, rm, writeFile } from "fs/promises";
-import { dirname, resolve } from "path";
-import { fileURLToPath } from "url";
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(dir, "openapi");

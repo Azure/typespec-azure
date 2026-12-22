@@ -1,5 +1,7 @@
 import { deepStrictEqual } from "assert";
+
 import { expect, it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 it("applies x-ms-client-flatten for property marked with @flattenProperty", async () => {

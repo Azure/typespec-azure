@@ -1,10 +1,12 @@
-import { Tester } from "#test/test-host.js";
 import {
   type LinterRuleTester,
   createLinterRuleTester,
   mockFile,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noLegacyUsage } from "../../src/rules/no-legacy-usage.js";
 
 let tester: LinterRuleTester;

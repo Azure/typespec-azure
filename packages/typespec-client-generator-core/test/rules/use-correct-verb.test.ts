@@ -1,5 +1,6 @@
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { useCorrectVerbRule } from "../../src/rules/use-correct-verb.js";
 import { ArmTester, SimpleTester } from "../tester.js";
 

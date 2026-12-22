@@ -1,11 +1,11 @@
 import type { DiffKind } from "@azure-tools/typespec-azure-core";
+import { getSourceLocation, type SourceLocation, type Type } from "@typespec/compiler";
+
 import type { ApiDiff, OperationDiffIdentity, OperationIdentity, VersionedView } from "../types.js";
+import { isOperationIdentity } from "../types.js";
 import { canonicalizeOperations, type CanonicalizationResult } from "./canonicalize.js";
 import { diffOperations } from "./diff-operations.js";
 import { resolveOrigin } from "./origin.js";
-
-import { getSourceLocation, type SourceLocation, type Type } from "@typespec/compiler";
-import { isOperationIdentity } from "../types.js";
 
 /**
  * Result of computing diffs between two versioned views.

@@ -1,7 +1,9 @@
+import { strictEqual } from "assert";
+
 import { t } from "@typespec/compiler/testing";
 import { getHttpOperation } from "@typespec/http";
-import { strictEqual } from "assert";
 import { expect, it } from "vitest";
+
 import { resolveArmResources } from "../src/resource.js";
 import { Tester } from "./tester.js";
 

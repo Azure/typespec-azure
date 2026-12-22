@@ -16,6 +16,7 @@ import * as http from "@typespec/http";
 import { getAuthentication, setAuthentication } from "@typespec/http";
 import { unsafe_setRouteOptionsForNamespace as setRouteOptionsForNamespace } from "@typespec/http/experimental";
 import { getResourceTypeForKeyParam } from "@typespec/rest";
+
 import type {
   ArmLibraryNamespaceDecorator,
   ArmProviderNamespaceDecorator,

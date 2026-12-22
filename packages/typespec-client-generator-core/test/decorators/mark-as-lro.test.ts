@@ -1,7 +1,9 @@
+import { ok, strictEqual } from "assert";
+
 import { FinalStateValue, getLroMetadata } from "@azure-tools/typespec-azure-core";
 import { expectDiagnostics } from "@typespec/compiler/testing";
-import { ok, strictEqual } from "assert";
 import { it } from "vitest";
+
 import { UsageFlags } from "../../src/interfaces.js";
 import {
   ArmTesterWithService,

@@ -5,6 +5,7 @@ import {
   type ModelProperty,
   Numeric,
 } from "@typespec/compiler";
+
 import { getUnionAsEnum } from "../helpers/union-enums.js";
 
 export const useKnownEnumDefaultRule = createRule({

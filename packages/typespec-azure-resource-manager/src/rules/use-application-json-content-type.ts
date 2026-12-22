@@ -8,6 +8,7 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { getHttpOperation, type HttpPayloadBody } from "@typespec/http";
+
 import { isArmProviderNamespace } from "../namespace.js";
 
 export const useApplicationJsonContentTypeRule = createRule({

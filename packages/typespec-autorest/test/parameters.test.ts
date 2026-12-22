@@ -1,6 +1,8 @@
-import { expectDiagnostics, extractSquiggles } from "@typespec/compiler/testing";
 import { deepStrictEqual, ok, strictEqual } from "assert";
+
+import { expectDiagnostics, extractSquiggles } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import type {
   OpenAPI2HeaderParameter,
   OpenAPI2PathParameter,

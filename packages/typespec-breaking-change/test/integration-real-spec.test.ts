@@ -1,5 +1,6 @@
 import { compile, NodeHost } from "@typespec/compiler";
 import { describe, expect, it } from "vitest";
+
 import { computeDiffs } from "../src/diff/diff-engine.js";
 import { analyzeBaseAndHead, analyzeProgram } from "../src/pipeline/orchestrator.js";
 import { createVersionedView, enumerateVersions } from "../src/pipeline/versions.js";

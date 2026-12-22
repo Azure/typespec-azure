@@ -3,7 +3,9 @@ import { chmod, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { expect, it } from "vitest";
+
 import { linkCSharpEmitter } from "../src/csharp.js";
 
 it.each([

@@ -1,6 +1,7 @@
-import { Tester } from "#test/test-host.js";
 import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
 
 it("emit error if response of operation is a scalar", async () => {
   const diagnostics = await Tester.diagnose(`

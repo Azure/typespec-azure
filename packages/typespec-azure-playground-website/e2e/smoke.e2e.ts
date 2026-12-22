@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import samples from "../samples/dist/samples.js";
 
 const host = `http://localhost:5174`;

@@ -14,6 +14,7 @@ import {
   isTypeSpecValueTypeOf,
 } from "@typespec/compiler";
 import { $useDependency, getVersion } from "@typespec/versioning";
+
 import type { ArmCommonTypesVersionDecorator } from "../generated-defs/Azure.ResourceManager.js";
 import type { ExternalTypeRefDecorator } from "../generated-defs/Azure.ResourceManager.Legacy.js";
 import {

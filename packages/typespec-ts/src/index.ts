@@ -2,6 +2,12 @@
 // Licensed under the MIT License.
 
 import {
+  type SdkClientType,
+  type SdkServiceOperation,
+  createSdkContext,
+  listAllServiceNamespaces,
+} from "@azure-tools/typespec-client-generator-core";
+import {
   type CompilerHost,
   type EmitContext,
   type Program,
@@ -10,39 +16,9 @@ import {
   joinPaths,
   resolvePath,
 } from "@typespec/compiler";
-import { clearContexts, provideContext, useContext } from "./context-manager.js";
-import { buildRootIndex, buildSubClientIndexFile } from "./modular/build-root-index.js";
-import {
-  AzureCoreDependencies,
-  AzureIdentityDependencies,
-  AzurePollingDependencies,
-  AzureTestDependencies,
-} from "./modular/external-dependencies.js";
-import {
-  CloudSettingHelpers,
-  CreateRecorderHelpers,
-  MultipartHelpers,
-  PagingHelpers,
-  PollingHelpers,
-  SerializationHelpers,
-  SimplePollerHelpers,
-  SseStreamingHelpers,
-  StorageCompatHelpers,
-  StreamingHelpers,
-  UrlTemplateHelpers,
-  XmlHelpers,
-} from "./modular/static-helpers-metadata.js";
-import { emitContentByBuilder } from "./utils/emit-util.js";
-import { clearDirectory, emptyDir, pathExists } from "./utils/file-system-utils.js";
-import type { GenerationDirDetail, SdkContext } from "./utils/interfaces.js";
-
-import {
-  type SdkClientType,
-  type SdkServiceOperation,
-  createSdkContext,
-  listAllServiceNamespaces,
-} from "@azure-tools/typespec-client-generator-core";
 import { Project } from "ts-morph";
+
+import { clearContexts, provideContext, useContext } from "./context-manager.js";
 import { provideBinder } from "./framework/hooks/binder.js";
 import { provideSdkTypes, resetSdkTypesState } from "./framework/hooks/sdk-types.js";
 import { loadStaticHelpers } from "./framework/load-static-helpers.js";
@@ -78,12 +54,19 @@ import { transformModularEmitterOptions } from "./modular/build-modular-options.
 import { buildOperationFiles } from "./modular/build-operations.js";
 import { getModuleExports } from "./modular/build-project-files.js";
 import { buildRestorePoller } from "./modular/build-restore-poller.js";
+import { buildRootIndex, buildSubClientIndexFile } from "./modular/build-root-index.js";
 import { buildSubpathIndexFile } from "./modular/build-subpath-index.js";
 import { emitLoggerFile } from "./modular/emit-logger-file.js";
 import { buildApiOptions } from "./modular/emit-models-options.js";
 import { emitNonModelResponseTypes, emitTypes } from "./modular/emit-models.js";
 import { emitSamples } from "./modular/emit-samples.js";
 import { emitTests } from "./modular/emit-tests.js";
+import {
+  AzureCoreDependencies,
+  AzureIdentityDependencies,
+  AzurePollingDependencies,
+  AzureTestDependencies,
+} from "./modular/external-dependencies.js";
 import { getClassicalClientName } from "./modular/helpers/naming-helpers.js";
 import {
   packageHasSseStreaming,
@@ -91,10 +74,27 @@ import {
 } from "./modular/helpers/operation-helpers.js";
 import type { ModularEmitterOptions } from "./modular/interfaces.js";
 import { packageUsesXmlSerialization } from "./modular/serialization/build-xml-serializer-function.js";
+import {
+  CloudSettingHelpers,
+  CreateRecorderHelpers,
+  MultipartHelpers,
+  PagingHelpers,
+  PollingHelpers,
+  SerializationHelpers,
+  SimplePollerHelpers,
+  SseStreamingHelpers,
+  StorageCompatHelpers,
+  StreamingHelpers,
+  UrlTemplateHelpers,
+  XmlHelpers,
+} from "./modular/static-helpers-metadata.js";
 import { transformClientOptions } from "./transform/transform-client-options.js";
 import { transformClientModel } from "./transform/transform.js";
 import { getClientHierarchyMap, getClientModuleInfo, getClients } from "./utils/client-utils.js";
 import { generateCrossLanguageDefinitionFile } from "./utils/cross-language-def.js";
+import { emitContentByBuilder } from "./utils/emit-util.js";
+import { clearDirectory, emptyDir, pathExists } from "./utils/file-system-utils.js";
+import type { GenerationDirDetail, SdkContext } from "./utils/interfaces.js";
 
 export * from "./lib.js";
 

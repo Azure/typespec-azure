@@ -17,7 +17,9 @@ export type FormBodyParameter = FormBodyCollectionParameter | FormBodyScalarPara
 
 /** the union of all header parameter types */
 export type HeaderParameter =
-  HeaderCollectionParameter | HeaderMapParameter | HeaderScalarParameter;
+  | HeaderCollectionParameter
+  | HeaderMapParameter
+  | HeaderScalarParameter;
 
 /** the union of all path parameter types */
 export type PathParameter = PathCollectionParameter | PathMapParameter | PathScalarParameter;
@@ -137,11 +139,18 @@ export interface HeaderScalarParameter extends HttpParameterBase {
 
 /** defines the possible types for a scalar header */
 export type HeaderScalarType =
-  HeaderScalarPtrType | type.EncodedBytes | type.Ptr<HeaderScalarPtrType>;
+  | HeaderScalarPtrType
+  | type.EncodedBytes
+  | type.Ptr<HeaderScalarPtrType>;
 
 /** the set of scalar header types wrapped in a Ptr */
 export type HeaderScalarPtrType =
-  type.Constant | type.ETag | type.Literal | type.Scalar | type.String | type.Time;
+  | type.Constant
+  | type.ETag
+  | type.Literal
+  | type.Scalar
+  | type.String
+  | type.Time;
 
 /** the set of scalar header wire types */
 export type HeaderScalarWireType = type.EncodedBytes | HeaderScalarPtrType;
@@ -165,7 +174,12 @@ export interface MultipartFormBodyParameter extends HttpParameterBase {
  * RuntimeValue - there is no formal parameter, the value is computed by the generated code at runtime
  */
 export type ParameterStyle =
-  "required" | "optional" | "literal" | "flag" | ClientSideDefault | RuntimeValue;
+  | "required"
+  | "optional"
+  | "literal"
+  | "flag"
+  | ClientSideDefault
+  | RuntimeValue;
 
 /** indicates where the value of a parameter originates */
 export type ParameterLocation = "client" | "method";
@@ -306,11 +320,16 @@ export interface PathScalarParameter extends HttpParameterBase {
 
 /** defines the possible types for a PathScalarParameter */
 export type PathScalarParameterType =
-  PathScalarParameterWireType | type.Ptr<PathScalarParameterPtrType>;
+  | PathScalarParameterWireType
+  | type.Ptr<PathScalarParameterPtrType>;
 
 /** the set of scalar path types wrapped in a Ptr */
 export type PathScalarParameterPtrType =
-  type.Constant | type.Literal | type.Scalar | type.String | type.Time;
+  | type.Constant
+  | type.Literal
+  | type.Scalar
+  | type.String
+  | type.Time;
 
 /** the set of scalar path wire types */
 export type PathScalarParameterWireType = type.EncodedBytes | PathScalarParameterPtrType;
@@ -397,11 +416,16 @@ export interface QueryScalarParameter extends HttpParameterBase {
 
 /** defines the possible types for a QueryScalarParameter */
 export type QueryScalarParameterType =
-  QueryScalarParameterWireType | type.Ptr<QueryScalarParameterPtrType>;
+  | QueryScalarParameterWireType
+  | type.Ptr<QueryScalarParameterPtrType>;
 
 /** the set of scalar query types wrapped in a Ptr */
 export type QueryScalarParameterPtrType =
-  type.Constant | type.Literal | type.Scalar | type.String | type.Time;
+  | type.Constant
+  | type.Literal
+  | type.Scalar
+  | type.String
+  | type.Time;
 
 /** the set of scalar query wire types */
 export type QueryScalarParameterWireType = type.EncodedBytes | QueryScalarParameterPtrType;

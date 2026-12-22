@@ -1,5 +1,6 @@
 import { expectDiagnosticEmpty, expectDiagnostics, t } from "@typespec/compiler/testing";
 import { describe, expect, it } from "vitest";
+
 import { getFeatureOptions, getResourceFeatureSet } from "../src/resource.js";
 import { Tester } from "./tester.js";
 

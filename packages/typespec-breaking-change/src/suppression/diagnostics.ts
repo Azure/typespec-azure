@@ -1,5 +1,6 @@
 import { $lib } from "@azure-tools/typespec-azure-core";
 import type { Diagnostic, DiagnosticTarget, Program } from "@typespec/compiler";
+
 import type { AnalysisResult, Finding } from "../types.js";
 import { createApproveBreakingChangeCodeFix } from "./codefixes.js";
 

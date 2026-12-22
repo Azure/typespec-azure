@@ -1,6 +1,7 @@
 import type { Operation, Program } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
 import type { HttpOperation, HttpOperationResponse } from "@typespec/http";
+
 import { AzureCoreStateKeys, reportDiagnostic } from "../lib.js";
 
 /**

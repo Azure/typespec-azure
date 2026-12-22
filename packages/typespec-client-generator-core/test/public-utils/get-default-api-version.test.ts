@@ -1,7 +1,9 @@
+import { ok, strictEqual } from "assert";
+
 import type { Namespace } from "@typespec/compiler";
 import { t } from "@typespec/compiler/testing";
-import { ok, strictEqual } from "assert";
 import { it } from "vitest";
+
 import { getDefaultApiVersion, listAllServiceNamespaces } from "../../src/public-utils.js";
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 

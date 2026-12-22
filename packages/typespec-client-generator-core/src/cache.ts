@@ -10,6 +10,7 @@ import {
 } from "@typespec/compiler";
 import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { getVersions } from "@typespec/versioning";
+
 import { getClientLocation, getClientNameOverride, isInScope } from "./decorators.js";
 import { normalizeExactName } from "./functions.js";
 import type { SdkClient, TCGCContext } from "./interfaces.js";

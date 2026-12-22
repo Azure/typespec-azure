@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noCaseMismatchRule } from "../../src/rules/no-case-mismatch.js";
 
 let tester: LinterRuleTester;

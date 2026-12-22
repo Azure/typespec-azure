@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import {
   createLinterRuleTester,
@@ -6,6 +5,9 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { lroMissingPollingMetadataRule } from "../../src/rules/lro-missing-polling-metadata.js";
 
 const header = `

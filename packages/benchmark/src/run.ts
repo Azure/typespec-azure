@@ -1,9 +1,11 @@
-/* eslint-disable no-console */
-import { NodeHost, formatDiagnostic, resolveCompilerOptions } from "@typespec/compiler";
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve } from "node:path";
+
+/* eslint-disable no-console */
+import { NodeHost, formatDiagnostic, resolveCompilerOptions } from "@typespec/compiler";
+
 import { compileSpec, measureCompiler } from "./compile.js";
 import { inspectCSharpInstallation } from "./csharp.js";
 import {

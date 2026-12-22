@@ -10,6 +10,7 @@ import {
 } from "@typespec/compiler";
 import { namespace as httpNamespace } from "@typespec/http";
 import { assert, beforeAll, describe, it } from "vitest";
+
 import { provideContext } from "../../../src/context-manager.js";
 import { provideSdkTypes, useSdkTypes } from "../../../src/framework/hooks/sdk-types.js";
 import { createSdkContextFromTypespec } from "../test-hots.js";

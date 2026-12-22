@@ -1,5 +1,7 @@
 import { strictEqual } from "assert";
+
 import { describe, it } from "vitest";
+
 import { createSdkContextForTester, SimpleTesterWithService } from "../tester.js";
 
 describe("@clientOption omitSlashFromEmptyRoute", () => {

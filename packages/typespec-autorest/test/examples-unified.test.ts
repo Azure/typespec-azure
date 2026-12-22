@@ -5,6 +5,7 @@ import {
   type TestEmitterCompileResult,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
 import type { OpenAPI2Document } from "../src/openapi2-document.js";
 import { ignoreDiagnostics, Tester } from "./test-host.js";
 

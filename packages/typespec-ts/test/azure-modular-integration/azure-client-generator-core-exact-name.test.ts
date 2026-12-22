@@ -1,4 +1,5 @@
 import { assert, beforeEach, describe, it } from "vitest";
+
 import {
   ExactNameClient,
   KnownAgentEndpointProtocol,

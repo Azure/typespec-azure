@@ -1,3 +1,4 @@
+import { FluentLayout } from "@components/fluent/fluent-layout";
 import {
   Button,
   makeStyles,
@@ -11,10 +12,8 @@ import {
   TabList,
   tokens,
 } from "@fluentui/react-components";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-
-import { FluentLayout } from "@components/fluent/fluent-layout";
 import { useTheme } from "@typespec/astro-utils/utils/theme-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { ChangesPanel } from "./changes-panel.js";
 import {

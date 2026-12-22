@@ -8,8 +8,8 @@ import {
   getClientType,
 } from "@azure-tools/typespec-client-generator-core";
 import { type Operation, type Type, getNamespaceFullName } from "@typespec/compiler";
-import { provideContext, useContext } from "../../context-manager.js";
 
+import { provideContext, useContext } from "../../context-manager.js";
 import { reportDiagnostic } from "../../lib.js";
 import { visitPackageTypes } from "../../modular/emit-models.js";
 import { getAllAncestors, getAllProperties } from "../../modular/helpers/operation-helpers.js";

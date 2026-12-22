@@ -1,3 +1,5 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { resolvePath } from "@typespec/compiler";
 import {
   type EmitterTesterInstance,
@@ -6,8 +8,8 @@ import {
   resolveVirtualPath,
   type TestEmitterCompileResult,
 } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { beforeEach, describe, it } from "vitest";
+
 import type { AutorestEmitterOptions } from "../src/lib.js";
 import { ApiTester, compileOpenAPI, ignoreDiagnostics, Tester } from "./test-host.js";
 

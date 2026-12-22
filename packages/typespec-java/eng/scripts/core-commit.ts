@@ -1,8 +1,9 @@
-/* eslint-disable no-console */
-import { execa } from "execa";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
+/* eslint-disable no-console */
+import { execa } from "execa";
 import { extract } from "tar";
 
 const coreJavaSubtree = "packages/http-client-java";

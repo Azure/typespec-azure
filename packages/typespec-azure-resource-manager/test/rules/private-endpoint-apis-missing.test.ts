@@ -1,6 +1,8 @@
-import { Tester } from "#test/tester.js";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { privateEndpointApisMissingRule } from "../../src/rules/private-endpoint-apis-missing.js";
 
 const setup = `

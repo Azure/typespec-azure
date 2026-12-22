@@ -1,5 +1,6 @@
 import { EncodingType } from "@typespec/ts-http-runtime";
 import { describe, expect, it, vi } from "vitest";
+
 import {
   isPassthroughElement,
   serializeArray,

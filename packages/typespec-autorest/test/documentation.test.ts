@@ -1,5 +1,7 @@
 import { deepStrictEqual, strictEqual } from "assert";
+
 import { expect, it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("supports summary and description", async () => {

@@ -1,4 +1,5 @@
 import { getRelativePathFromDirectory, joinPaths } from "@typespec/compiler";
+
 import { useContext } from "../context-manager.js";
 import { getClientHierarchyMap, getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";

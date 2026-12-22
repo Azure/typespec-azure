@@ -29,8 +29,8 @@ import { useStateMap } from "@typespec/compiler/utils";
 import { getHttpOperation, isPathParam } from "@typespec/http";
 import { $autoRoute, getParentResource, getSegment } from "@typespec/rest";
 import { getAllVersions, getVersioningMutators, type Version } from "@typespec/versioning";
-
 import { camelCase, pascalCase } from "change-case";
+
 import type {
   ArmFeatureFileOptions,
   ArmProviderNameValueDecorator,
@@ -96,7 +96,13 @@ import { ArmStateKeys } from "./state.js";
 import { normalizeArmResourcePath } from "./utils.js";
 
 export type ArmResourceKind =
-  "Tracked" | "Proxy" | "Extension" | "Virtual" | "Custom" | "BuiltIn" | "Generic";
+  | "Tracked"
+  | "Proxy"
+  | "Extension"
+  | "Virtual"
+  | "Custom"
+  | "BuiltIn"
+  | "Generic";
 
 /**
  * The base details for all kinds of resources
@@ -220,7 +226,8 @@ export interface ResolveArmResourcesMultiServiceOptions {
  * ```
  */
 export type ResolveArmResourcesOptions =
-  ResolveArmResourcesSingleServiceOptions | ResolveArmResourcesMultiServiceOptions;
+  | ResolveArmResourcesSingleServiceOptions
+  | ResolveArmResourcesMultiServiceOptions;
 
 /**
  * Logical ARM metadata name that can be customized by a consumer.

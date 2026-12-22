@@ -1,4 +1,5 @@
 import { text } from "node:stream/consumers";
+
 import { assert, beforeEach, describe, it } from "vitest";
 
 import { ResponseReplacementClient } from "./generated/azure/client-generator-core/response-replacement/src/index.js";

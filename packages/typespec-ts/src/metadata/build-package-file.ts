@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 import { Project, SourceFile } from "ts-morph";
+
 import type { ClientModel } from "../interfaces.js";
 import { hasPollingOperations } from "../utils/operation-helpers.js";
 import { buildAzureMonorepoPackage } from "./package-json/build-azure-monorepo-package.js";

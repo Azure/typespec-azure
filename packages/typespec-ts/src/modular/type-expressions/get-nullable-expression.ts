@@ -1,4 +1,5 @@
 import type { SdkNullableType } from "@azure-tools/typespec-client-generator-core";
+
 import { resolveReference } from "../../framework/reference.js";
 import type { SdkContext } from "../../utils/interfaces.js";
 import { type EmitTypeOptions, getTypeExpression } from "./get-type-expression.js";

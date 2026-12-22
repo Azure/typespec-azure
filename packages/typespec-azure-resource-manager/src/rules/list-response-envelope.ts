@@ -23,6 +23,7 @@ import {
   Visibility,
   type HttpStatusCodesEntry,
 } from "@typespec/http";
+
 import { isCollectionPath } from "./utils.js";
 
 type DiagnosticMessageId = "invalidEnvelope" | "valueArray" | "missingList" | "pagingMetadata";

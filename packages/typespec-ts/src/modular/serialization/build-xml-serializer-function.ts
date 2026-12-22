@@ -12,6 +12,7 @@ import {
 import { NoTarget } from "@typespec/compiler";
 import { isMetadata } from "@typespec/http";
 import { type FunctionDeclarationStructure, StructureKind } from "ts-morph";
+
 import { useDependencies } from "../../framework/hooks/use-dependencies.js";
 import { resolveReference } from "../../framework/reference.js";
 import { refkey } from "../../framework/refkey.js";

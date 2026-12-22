@@ -9,6 +9,7 @@ import * as tcgc from "@azure-tools/typespec-client-generator-core";
 import * as tsp from "@typespec/compiler";
 import { isEventData } from "@typespec/events";
 import * as http from "@typespec/http";
+
 import * as go from "../codemodel/index.js";
 import * as naming from "../naming/naming.js";
 import { AdapterError } from "../tcgcadapter/errors.js";

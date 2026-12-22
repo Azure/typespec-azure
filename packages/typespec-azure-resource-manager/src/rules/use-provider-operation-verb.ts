@@ -8,6 +8,7 @@ import {
 } from "@typespec/compiler";
 import { getOperationVerb } from "@typespec/http";
 import { getResourceTypeForKeyParam, getSegment } from "@typespec/rest";
+
 import {
   getArmResourceOperationData,
   isArmCollectionAction,

@@ -2,6 +2,7 @@ import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compile
 import { beforeEach, it } from "vitest";
 
 import { Tester } from "#test/tester.js";
+
 import { armCustomResourceNoKey } from "../../src/rules/arm-custom-resource-no-key.js";
 
 let tester: LinterRuleTester;

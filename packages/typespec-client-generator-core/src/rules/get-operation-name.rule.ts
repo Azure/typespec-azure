@@ -5,6 +5,7 @@ import {
   paramMessage,
 } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { createTCGCContext } from "../context.js";
 import { AllScopes } from "../internal-utils.js";
 import { getLibraryName } from "../public-utils.js";

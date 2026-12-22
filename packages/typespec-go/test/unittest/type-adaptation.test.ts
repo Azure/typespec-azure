@@ -5,7 +5,9 @@ import { execFileSync } from "child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "fs";
 import os from "os";
 import path from "path";
+
 import { describe, expect, it } from "vitest";
+
 import { emitGoFor } from "./scenario-runner.js";
 
 describe("Recursive type adaptation", () => {

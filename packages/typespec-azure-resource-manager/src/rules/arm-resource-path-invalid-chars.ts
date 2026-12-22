@@ -5,8 +5,8 @@ import {
   fileRef,
   paramMessage,
 } from "@typespec/compiler";
-
 import { getSegment } from "@typespec/rest";
+
 import { getDecoratorParam, isInternalTypeSpec, isResource, isValidKey } from "./utils.js";
 
 export const armResourcePathInvalidCharsRule = createRule({

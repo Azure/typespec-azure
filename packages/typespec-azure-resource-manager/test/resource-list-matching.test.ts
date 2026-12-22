@@ -1,6 +1,8 @@
-import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { ok } from "node:assert";
+
+import { unsafe_Realm } from "@typespec/compiler/experimental";
 import { describe, expect, it } from "vitest";
+
 import { resolveArmResources } from "../src/resource.js";
 import { Tester } from "./tester.js";
 

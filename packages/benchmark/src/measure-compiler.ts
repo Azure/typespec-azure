@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { writeFileSync } from "node:fs";
+
 import { compileInProcess } from "./compiler.js";
 import type { BenchmarkPlan, Workload } from "./types.js";
 import { measureWorkload } from "./workloads.js";

@@ -1,7 +1,8 @@
-import type { Octokit } from "@octokit/rest";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+
+import type { Octokit } from "@octokit/rest";
 
 type GitHub = InstanceType<typeof Octokit>;
 type Issue = Awaited<ReturnType<GitHub["rest"]["issues"]["listForRepo"]>>["data"][number];

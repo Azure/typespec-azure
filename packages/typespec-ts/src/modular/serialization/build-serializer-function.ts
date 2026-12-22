@@ -10,6 +10,7 @@ import {
 import { NoTarget } from "@typespec/compiler";
 import { isOrExtendsHttpFile } from "@typespec/http";
 import { type FunctionDeclarationStructure, StructureKind } from "ts-morph";
+
 import { useContext } from "../../context-manager.js";
 import { resolveReference } from "../../framework/reference.js";
 import { refkey } from "../../framework/refkey.js";

@@ -20,9 +20,10 @@
  */
 import fs from "fs";
 import { dirname, join, relative, sep } from "path";
-import pc from "picocolors";
 import { fileURLToPath } from "url";
 import { parseArgs } from "util";
+
+import pc from "picocolors";
 
 const here = dirname(fileURLToPath(import.meta.url));
 // eng/scripts/sync.ts -> package root is two levels up

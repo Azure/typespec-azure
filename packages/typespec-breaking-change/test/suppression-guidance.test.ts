@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { formatConsoleReport } from "../src/reporting/reporter-console.js";
 import { formatJsonReport } from "../src/reporting/reporter-json.js";
 import { renderMarkdownSummary } from "../src/reporting/reporter-markdown.js";

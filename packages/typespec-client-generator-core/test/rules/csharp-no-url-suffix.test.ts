@@ -5,6 +5,7 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { csharpNoUrlSuffixRule } from "../../src/rules/csharp-no-url-suffix.js";
 import { SimpleBaseTester, SimpleTester } from "../tester.js";
 

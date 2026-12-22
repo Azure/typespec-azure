@@ -1,6 +1,7 @@
 import { unsafe_Realm as Realm } from "@typespec/compiler/experimental";
 import { $ } from "@typespec/compiler/typekit";
 import { describe, expect, it } from "vitest";
+
 import { computeDiffs } from "../src/diff/diff-engine.js";
 import { diffOperations } from "../src/diff/diff-operations.js";
 import { compareTypes } from "../src/diff/diff-types.js";

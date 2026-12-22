@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 import { NoTarget, type DiagnosticTarget, type Program } from "@typespec/compiler";
+
 import { reportDiagnostic } from "../lib.js";
 
 export interface NormalizeNameOption {

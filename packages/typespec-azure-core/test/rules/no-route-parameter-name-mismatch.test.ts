@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noRouteParameterNameMismatchRule } from "../../src/rules/no-route-parameter-name-mismatch.js";
 
 let tester: LinterRuleTester;

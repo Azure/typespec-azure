@@ -1,11 +1,11 @@
-import { assert, beforeEach, describe, it } from "vitest";
-
-import { uint8ArrayToString } from "@azure/core-util";
-import { ContentNegotiationClient } from "./generated/payload/content-negotiation/src/index.js";
-
-import { resolvePath } from "@typespec/compiler";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
+
+import { uint8ArrayToString } from "@azure/core-util";
+import { resolvePath } from "@typespec/compiler";
+import { assert, beforeEach, describe, it } from "vitest";
+
+import { ContentNegotiationClient } from "./generated/payload/content-negotiation/src/index.js";
 
 const root = resolvePath(fileURLToPath(import.meta.url), "../../../temp");
 const pngFile = readFileSync(resolvePath(root, "assets/image.png"));

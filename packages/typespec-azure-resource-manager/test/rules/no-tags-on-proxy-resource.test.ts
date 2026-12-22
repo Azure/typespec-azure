@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import {
   createLinterRuleTester,
   expectDiagnostics,
@@ -6,6 +5,8 @@ import {
   type TesterInstance,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { noTagsOnProxyResourceRule } from "../../src/rules/no-tags-on-proxy-resource.js";
 

@@ -9,6 +9,7 @@ import {
   isArrayModelType,
   paramMessage,
 } from "@typespec/compiler";
+
 import { isArmCommonType } from "../common-types.js";
 import { getArmIdentifiers, getArmKeyIdentifiers } from "../resource.js";
 

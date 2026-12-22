@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { loadExampleFile } from "../src/loader.js";
 import type { ExampleDiagnostic } from "../src/types.js";
 import { validateExampleFiles } from "../src/validate.js";

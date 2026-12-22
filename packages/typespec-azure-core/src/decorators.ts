@@ -1,7 +1,7 @@
-import { AzureCoreStateKeys } from "./lib.js";
-
 import type { DecoratorContext, Model, ModelProperty, Program, Type } from "@typespec/compiler";
+
 import { getUniqueItems } from "./decorators/unique-items.js";
+import { AzureCoreStateKeys } from "./lib.js";
 
 export const $requestParameter = (context: DecoratorContext, entity: Model, name: string) => {
   context.program.stateMap(AzureCoreStateKeys.requestParameter).set(entity, name);

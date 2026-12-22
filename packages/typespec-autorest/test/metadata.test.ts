@@ -1,5 +1,7 @@
 import { deepStrictEqual, strictEqual } from "assert";
+
 import { describe, it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("will expose create visibility properties on PATCH model using @requestVisibility", async () => {

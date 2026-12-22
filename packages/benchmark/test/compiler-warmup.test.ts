@@ -2,7 +2,9 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+
 import { expect, it } from "vitest";
+
 import { measureCompiler } from "../src/compile.js";
 import type { BenchmarkPlan } from "../src/types.js";
 

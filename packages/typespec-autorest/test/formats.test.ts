@@ -1,6 +1,8 @@
-import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { deepStrictEqual } from "assert";
+
+import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
 import {
   AzureTester,
   diagnoseOpenApiFor,

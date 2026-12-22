@@ -1,7 +1,9 @@
+import { strictEqual } from "assert";
+
 import type { ModelProperty } from "@typespec/compiler";
 import { t } from "@typespec/compiler/testing";
-import { strictEqual } from "assert";
 import { it } from "vitest";
+
 import { getParamAlias } from "../../src/decorators.js";
 import {
   createClientCustomizationInput,

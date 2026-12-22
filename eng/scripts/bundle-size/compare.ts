@@ -10,6 +10,7 @@
 import { appendFile, mkdir, readFile, writeFile } from "fs/promises";
 import { dirname } from "path";
 import { pathToFileURL } from "url";
+
 import type { PackageSize, SizeReport } from "./measure.ts";
 import {
   changeIndicator,

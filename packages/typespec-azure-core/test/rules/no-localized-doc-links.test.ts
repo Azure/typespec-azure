@@ -4,6 +4,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { noLocalizedDocLinksRule } from "../../src/rules/no-localized-doc-links.js";
 import { Tester } from "../test-host.js";
 

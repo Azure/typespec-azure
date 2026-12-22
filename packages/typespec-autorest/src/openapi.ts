@@ -158,6 +158,7 @@ import {
   resolveInfo,
 } from "@typespec/openapi";
 import { getVersionsForEnum } from "@typespec/versioning";
+
 import { AutorestOpenAPISchema } from "./autorest-openapi-schema.js";
 import { getExamples as getAutorestExamples, getRef } from "./decorators.js";
 import {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { camelCase } from "../../src/codegen/core/helpers.js";
 import * as go from "../../src/codemodel/index.js";
 

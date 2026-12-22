@@ -1,6 +1,7 @@
 import type { SdkContext } from "@azure-tools/typespec-client-generator-core";
 import type { EmitContext } from "@typespec/compiler";
 import { Project, SourceFile } from "ts-morph";
+
 import type { ExternalDependencies } from "./framework/dependency.js";
 import type { Binder } from "./framework/hooks/binder.js";
 import type { SdkTypeContext } from "./framework/hooks/sdk-types.js";

@@ -1,6 +1,8 @@
-import { TesterWithService } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { TesterWithService } from "#test/test-host.js";
+
 import { compositionOverInheritanceRule } from "../../src/rules/composition-over-inheritance.js";
 
 let tester: LinterRuleTester;

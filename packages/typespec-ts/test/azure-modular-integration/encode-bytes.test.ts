@@ -1,8 +1,9 @@
-import { assert, beforeEach, describe, it } from "vitest";
-
-import { stringToUint8Array, uint8ArrayToString } from "@azure/core-util";
 import { readFileSync } from "fs";
 import { resolve } from "path";
+
+import { stringToUint8Array, uint8ArrayToString } from "@azure/core-util";
+import { assert, beforeEach, describe, it } from "vitest";
+
 import { BytesClient } from "./generated/encode/bytes/src/index.js";
 describe("EncodeBytesClient Modular Client", () => {
   let client: BytesClient;

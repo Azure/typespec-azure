@@ -9,13 +9,15 @@
 // or Go toolchain) and compares the generated Go source against the expected
 // blocks. Run with SCENARIOS_UPDATE=true to (re)generate the expected output.
 
-import type { EmitContext } from "@typespec/compiler";
-import { resolvePath } from "@typespec/compiler";
-import { createTester, resolveVirtualPath } from "@typespec/compiler/testing";
 import { execFileSync } from "child_process";
 import { readdirSync, readFileSync, statSync, writeFileSync } from "fs";
 import path from "path";
+
+import type { EmitContext } from "@typespec/compiler";
+import { resolvePath } from "@typespec/compiler";
+import { createTester, resolveVirtualPath } from "@typespec/compiler/testing";
 import { assert, describe, it } from "vitest";
+
 import * as codegen from "../../src/codegen/index.js";
 import type { GoEmitterOptions } from "../../src/lib.js";
 import { Adapter } from "../../src/tcgcadapter/adapter.js";

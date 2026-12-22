@@ -5,7 +5,6 @@ import {
   fileRef,
   paramMessage,
 } from "@typespec/compiler";
-
 import { getVersion } from "@typespec/versioning";
 
 interface ParsedVersion {

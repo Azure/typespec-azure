@@ -26,6 +26,7 @@ import {
   getTypeChangedFrom,
   getVersion,
 } from "@typespec/versioning";
+
 import { type AutorestCanonicalEmitterOptions, reportDiagnostic } from "./lib.js";
 
 const defaultOptions = {

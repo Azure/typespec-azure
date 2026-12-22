@@ -1,7 +1,7 @@
 import { type Operation, createRule, fileRef } from "@typespec/compiler";
 import { getOperationVerb } from "@typespec/http";
-
 import { getActionDetails } from "@typespec/rest";
+
 import { isSourceOperationResourceManagerInternal } from "./utils.js";
 
 export const armResourceInvalidActionVerbRule = createRule({

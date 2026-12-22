@@ -1,6 +1,8 @@
-import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { strictEqual } from "assert";
+
+import { expectDiagnostics, t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
+
 import { getParameterizedNextLinkArguments } from "../../src/decorators/private/parameterized-next-link-config.js";
 import { TesterWithService } from "../test-host.js";
 

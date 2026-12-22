@@ -7,6 +7,7 @@
  */
 
 import { readFile } from "fs/promises";
+
 import { materializeLegacyExample } from "../legacy.js";
 import { deriveOperationKey } from "../migrate/operation-key.js";
 import { HTTP_METHODS, type ParameterLocation } from "../migrate/swagger-types.js";

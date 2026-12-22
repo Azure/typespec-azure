@@ -1,6 +1,7 @@
 import { getHttpOperationWithCache } from "@azure-tools/typespec-client-generator-core";
 import { getDoc, NoTarget, type Program } from "@typespec/compiler";
 import { getAuthentication } from "@typespec/http";
+
 import type { ClientOptions, PackageDetails, ServiceInfo } from "../interfaces.js";
 import { type EmitterOptions, reportDiagnostic } from "../lib.js";
 import { getClientParameters } from "../modular/helpers/client-helpers.js";

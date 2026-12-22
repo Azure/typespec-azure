@@ -1,7 +1,9 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import { createLinterRuleTester, type LinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { useScopePathStandardNameRule } from "../../src/rules/use-scope-path-standard-name.js";
 
 const code = "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name";

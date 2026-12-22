@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
 import {
   createLinterRuleTester,
@@ -6,8 +5,10 @@ import {
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
-
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
+
 import { useScopeForExtensionRoutingRule as rule } from "../../src/rules/use-scope-for-extension-routing.js";
 
 const code = "@azure-tools/typespec-azure-resource-manager/use-scope-for-extension-routing";

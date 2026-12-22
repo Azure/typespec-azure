@@ -1,7 +1,9 @@
+import { ok, strictEqual } from "assert";
+
 import type { Model } from "@typespec/compiler";
 import { expectDiagnostics, t } from "@typespec/compiler/testing";
-import { ok, strictEqual } from "assert";
 import { describe, it } from "vitest";
+
 import { UsageFlags } from "../../src/interfaces.js";
 import { getGeneratedName, getHttpOperationWithCache } from "../../src/public-utils.js";
 import { getSdkUnion } from "../../src/types.js";

@@ -1,3 +1,5 @@
+import { Client, PathUncheckedResponse, createRestError } from "@azure-rest/core-client";
+import { AbortSignalLike } from "@azure/abort-controller";
 import {
   OperationResponse,
   OperationState,
@@ -6,9 +8,6 @@ import {
   RunningOperation,
   createHttpPoller,
 } from "@azure/core-lro";
-
-import { Client, PathUncheckedResponse, createRestError } from "@azure-rest/core-client";
-import { AbortSignalLike } from "@azure/abort-controller";
 
 export interface GetLongRunningPollerOptions<TResponse> {
   /** Delay to wait until next poll, in milliseconds. */

@@ -4,6 +4,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { useUnionHierarchyRule } from "../../src/rules/use-union-hierarchy.js";
 import { SimpleTester } from "../tester.js";
 

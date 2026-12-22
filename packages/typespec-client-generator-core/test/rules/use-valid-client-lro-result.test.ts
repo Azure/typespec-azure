@@ -4,6 +4,7 @@ import {
   type LinterRuleTester,
 } from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
+
 import { useValidClientLroResultRule } from "../../src/rules/use-valid-client-lro-result.js";
 import { ArmTester, AzureCoreTester } from "../tester.js";
 

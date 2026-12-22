@@ -1,4 +1,5 @@
 import type { Badge, SidebarItem } from "@typespec/astro-utils/sidebar";
+
 import { type DirectoryNode, type SampleNode, getSampleStructure } from "../utils/samples";
 
 function createLibraryReferenceStructure(

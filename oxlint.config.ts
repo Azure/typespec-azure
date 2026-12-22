@@ -1,4 +1,5 @@
 import { defineConfig } from "oxlint";
+
 import { TypeSpecCommonOxlintConfigs } from "./core/oxlint.config.ts";
 
 const {

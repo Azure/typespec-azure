@@ -1,11 +1,12 @@
-/* eslint-disable no-console */
-import { execa } from "execa";
 import { randomInt } from "node:crypto";
 import { cp, mkdir, readdir, rm, stat } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+
+/* eslint-disable no-console */
+import { execa } from "execa";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const emitterTestsRoot = join(packageRoot, "emitter-tests");

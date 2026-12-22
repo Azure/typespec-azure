@@ -1,4 +1,3 @@
-import { Tester } from "#test/tester.js";
 import {
   type LinterRuleTester,
   type TesterInstance,
@@ -7,6 +6,8 @@ import {
   expectDiagnostics,
 } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/tester.js";
 
 import { armResourceEnvelopeProperties } from "../../src/rules/arm-resource-invalid-envelope-property.js";
 

@@ -3,6 +3,7 @@
 
 import { Project } from "ts-morph";
 import { describe, expect, it } from "vitest";
+
 import { buildUserAgentOptions } from "../../../src/modular/helpers/client-helpers.js";
 import { ModularEmitterOptions } from "../../../src/modular/interfaces.js";
 

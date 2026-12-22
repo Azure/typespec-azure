@@ -573,23 +573,9 @@ scalar Azure.Core.armResourceIdentifier
 ```tsp
 model MyModel {
   otherArmId: armResourceIdentifier;
-  networkId: armResourceIdentifier<[
-    {
-      type: "Microsoft.Network/vnet";
-    }
-  ]>;
-  vmIds: armResourceIdentifier<[
-    {
-      type: "Microsoft.Compute/vm";
-      scopes: ["*"];
-    }
-  ]>;
-  scoped: armResourceIdentifier<[
-    {
-      type: "Microsoft.Compute/vm";
-      scopes: ["Tenant", "ResourceGroup"];
-    }
-  ]>;
+  networkId: armResourceIdentifier<[{type:"Microsoft.Network/vnet"}]>
+  vmIds: armResourceIdentifier<[{type:"Microsoft.Compute/vm", scopes: ["*"]}]>
+  scoped: armResourceIdentifier<[{type:"Microsoft.Compute/vm", scopes: ["Tenant", "ResourceGroup"]}]>
 }
 ```
 
@@ -1111,9 +1097,7 @@ model Certificate {
 }
 model Page {
   @pageItems items: Certificate[];
-  @nextLink nextLink: Azure.Core.Legacy.parameterizedNextLink<[
-    ListCertificateOptions.includePending
-  ]>;
+  @nextLink nextLink: Azure.Core.Legacy.parameterizedNextLink<[ListCertificateOptions.includePending]>;
 }
 ```
 

@@ -1,9 +1,11 @@
-import { NodeHost, resolvePath } from "@typespec/compiler";
 import { ok } from "assert";
 import { type SpawnOptions, spawn } from "child_process";
 import { mkdir, readFile, rm } from "fs/promises";
 import { resolve } from "path/posix";
+
+import { NodeHost, resolvePath } from "@typespec/compiler";
 import { beforeAll, describe, it } from "vitest";
+
 import type { InitTemplate } from "../node_modules/@typespec/compiler/dist/src/init/init-template.js";
 import {
   makeScaffoldingConfig,

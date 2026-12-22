@@ -1,7 +1,9 @@
 /* eslint-disable no-console */
 import { mkdir, writeFile } from "fs/promises";
 import { dirname, join, resolve } from "path";
+
 import type { CommandModule } from "yargs";
+
 import { add } from "../add/index.js";
 import { loadExampleFile } from "../loader.js";
 import { formatDiagnostics, formatSummary } from "../reporter.js";

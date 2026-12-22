@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { listOperationMissing200ResponseRule } from "../../src/rules/list-operation-missing-200-response.js";
 
 let tester: LinterRuleTester;

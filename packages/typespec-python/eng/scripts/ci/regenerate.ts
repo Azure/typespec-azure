@@ -14,11 +14,11 @@
 
 import { platform } from "os";
 import { dirname, relative, resolve } from "path";
-import pc from "picocolors";
 import { fileURLToPath } from "url";
 import { parseArgs } from "util";
 
 import { isSpecEnabled, loadSpectorConfig, type SpectorConfig } from "@azure-tools/spector-runner";
+import pc from "picocolors";
 
 import {
   buildTaskGroups,

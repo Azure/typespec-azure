@@ -1,4 +1,5 @@
 import type { DecoratorContext, Operation, Type } from "@typespec/compiler";
+
 import type { FinalOperationDecorator } from "../../generated-defs/Azure.Core.js";
 import { reportDiagnostic } from "../lib.js";
 import { $operationLink, getOperationLink } from "./operation-link.js";

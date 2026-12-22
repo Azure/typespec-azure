@@ -1,5 +1,6 @@
 import { typespecTypeToJson, type Scalar } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
+
 import type { ArmResourceIdentifierConfigDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 import { AzureCoreStateKeys } from "../../lib.js";
 
@@ -8,7 +9,12 @@ export interface ArmResourceIdentifierConfig {
 }
 
 export type ArmResourceDeploymentScope =
-  "Tenant" | "Subscription" | "ResourceGroup" | "ManagementGroup" | "ServiceGroup" | "Extension";
+  | "Tenant"
+  | "Subscription"
+  | "ResourceGroup"
+  | "ManagementGroup"
+  | "ServiceGroup"
+  | "Extension";
 
 export interface ArmResourceIdentifierAllowedResource {
   /** The type of resource that is being referred to. For example Microsoft.Network/virtualNetworks or Microsoft.Network/virtualNetworks/subnets. See Example Types for more examples. */

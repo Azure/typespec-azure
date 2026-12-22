@@ -1,4 +1,5 @@
 import { NoTarget, resolvePath, type CompilerHost, type Program } from "@typespec/compiler";
+
 import { reportDiagnostic } from "../lib.js";
 
 export async function pathExists(host: CompilerHost, targetPath: string): Promise<boolean> {

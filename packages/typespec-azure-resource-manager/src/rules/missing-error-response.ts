@@ -5,6 +5,7 @@ import {
   isTemplateDeclarationOrInstance,
 } from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+
 import { isTemplatedInterfaceOperation } from "./utils.js";
 
 export const missingErrorResponseRule = createRule({

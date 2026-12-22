@@ -1,4 +1,5 @@
 import type { DecoratorContext, Model, Type } from "@typespec/compiler";
+
 import type { SpreadCustomParametersDecorator } from "../../../generated-defs/Azure.Core.Foundations.Private.js";
 
 export const $spreadCustomParameters: SpreadCustomParametersDecorator = (

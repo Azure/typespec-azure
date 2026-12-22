@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+
 import { coefficientOfVariation, summarize } from "../src/statistics.js";
 
 it("computes coefficient of variation", () => {

@@ -1,5 +1,6 @@
 import { isTemplateDeclarationOrInstance, type Operation } from "@typespec/compiler";
 import type { HttpOperation, HttpVerb } from "@typespec/http";
+
 import type { ArmOperationKind } from "../../operations.js";
 
 export interface ArmRoutePair {

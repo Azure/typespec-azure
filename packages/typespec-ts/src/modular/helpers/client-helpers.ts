@@ -12,11 +12,11 @@ import {
   type ParameterDeclarationStructure,
   StatementedNode,
 } from "ts-morph";
-import type { ModularEmitterOptions } from "../interfaces.js";
 
 import { resolveReference } from "../../framework/reference.js";
 import type { SdkContext } from "../../utils/interfaces.js";
 import { NameType, normalizeSdkName } from "../../utils/name-utils.js";
+import type { ModularEmitterOptions } from "../interfaces.js";
 import { CloudSettingHelpers } from "../static-helpers-metadata.js";
 import { getTypeExpression } from "../type-expressions/get-type-expression.js";
 import { getClassicalClientName } from "./naming-helpers.js";
@@ -32,7 +32,10 @@ interface ClientParameterOptions {
 }
 
 type SdkParameter =
-  SdkMethodParameter | SdkEndpointParameter | SdkCredentialParameter | SdkHttpParameter;
+  | SdkMethodParameter
+  | SdkEndpointParameter
+  | SdkCredentialParameter
+  | SdkHttpParameter;
 
 export function hasDefaultValue(p: SdkParameter) {
   if (p.clientDefaultValue || p.__raw?.defaultValue || p.type.kind === "constant") {

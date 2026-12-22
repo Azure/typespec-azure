@@ -1,5 +1,7 @@
 import { strictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { createSdkContextForTester, SimpleTester } from "../tester.js";
 
 it("same type's dictionary come to same type", async () => {

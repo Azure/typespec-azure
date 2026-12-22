@@ -1,6 +1,7 @@
 import { $linter } from "@azure-tools/typespec-azure-core";
 import { createLinterRuleTester } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import { Tester } from "../tester.js";
 
 it("accepts a named generic response declared by Azure Resource Manager", async () => {

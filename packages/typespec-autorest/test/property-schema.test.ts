@@ -1,5 +1,7 @@
 import { deepStrictEqual, ok } from "assert";
+
 import { it } from "vitest";
+
 import { openApiFor } from "./test-host.js";
 
 it("produces standard schema for lro status by default", async () => {

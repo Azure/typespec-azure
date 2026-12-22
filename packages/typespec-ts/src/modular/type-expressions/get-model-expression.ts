@@ -1,19 +1,19 @@
-import {
-  type EmitTypeOptions,
-  getTypeExpression,
-  normalizeModelPropertyName,
-} from "./get-type-expression.js";
-
 import type {
   SdkModelPropertyType,
   SdkModelType,
   SdkServiceResponseHeader,
 } from "@azure-tools/typespec-client-generator-core";
+
 import { useContext } from "../../context-manager.js";
 import { resolveReference } from "../../framework/reference.js";
 import { refkey } from "../../framework/refkey.js";
 import type { SdkContext } from "../../utils/interfaces.js";
 import { MultipartHelpers } from "../static-helpers-metadata.js";
+import {
+  type EmitTypeOptions,
+  getTypeExpression,
+  normalizeModelPropertyName,
+} from "./get-type-expression.js";
 import { shouldEmitInline } from "./utils.js";
 
 export interface ModelExpressionOptions extends EmitTypeOptions {

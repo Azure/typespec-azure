@@ -1,6 +1,6 @@
 packages:
   - packages/*
-  - core/ # Install core workspace dependencies too. Needed for prettier plugins
+  - core/ # Install core workspace dependencies too. Needed to build the compiler used by `tsp format`
   - website/
   - eng/feeds/
   - core/packages/*
@@ -165,6 +165,7 @@ catalog:
   multer: ^2.5.0
   mustache: ^4.2.0
   ora: ^10.0.0
+  oxfmt: ^0.83.0
   oxlint: ^1.96.0
   oxlint-tsgolint: ^7.0.2009
   p-limit: ^7.3.3

@@ -1,6 +1,8 @@
-import { Tester } from "#test/test-host.js";
 import { type LinterRuleTester, createLinterRuleTester } from "@typespec/compiler/testing";
 import { beforeEach, it } from "vitest";
+
+import { Tester } from "#test/test-host.js";
+
 import { noExplicitRoutesResourceOps } from "../../src/rules/no-explicit-routes-resource-ops.js";
 
 let tester: LinterRuleTester;

@@ -1,6 +1,8 @@
-import { expectDiagnostics } from "@typespec/compiler/testing";
 import { ok, strictEqual } from "assert";
+
+import { expectDiagnostics } from "@typespec/compiler/testing";
 import { it } from "vitest";
+
 import type { SdkHttpOperation, SdkServiceMethod } from "../../src/interfaces.js";
 import {
   createClientCustomizationInput,

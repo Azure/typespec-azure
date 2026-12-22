@@ -1,7 +1,9 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { compile, getDirectoryPath, resolveCompilerOptions } from "@typespec/compiler";
 import { expectDiagnostics, resolveVirtualPath } from "@typespec/compiler/testing";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { describe, it, vi } from "vitest";
+
 import type {
   SdkHttpOperation,
   SdkMethod,

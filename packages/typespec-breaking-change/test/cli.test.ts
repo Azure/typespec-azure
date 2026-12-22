@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import { formatResult, main, parseArgs, type CliOptions } from "../src/cli/cli.js";
 import * as compileModule from "../src/cli/compile.js";
 import * as orchestratorModule from "../src/pipeline/orchestrator.js";

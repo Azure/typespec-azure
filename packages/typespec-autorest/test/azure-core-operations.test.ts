@@ -1,5 +1,7 @@
 import { deepStrictEqual } from "assert";
+
 import { it } from "vitest";
+
 import { compileOpenAPI } from "./test-host.js";
 
 const wrapperCode = `

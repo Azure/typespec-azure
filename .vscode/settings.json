@@ -19,19 +19,27 @@
   },
   "[javascript][javascriptreact][typescript][typescriptreact]": {
     "editor.formatOnSave": true,
-    "editor.formatOnPaste": false, // work around https://github.com/simonhaenisch/prettier-plugin-organize-imports/issues/53
+    "editor.formatOnPaste": true,
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.detectIndentation": false,
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "[json][[jsonc][yaml][typespec][markdown][css][astro][mdx]": {
+  "[json][jsonc][yaml][markdown][css][astro][mdx]": {
     "editor.formatOnSave": true,
     "editor.formatOnPaste": true,
     "editor.insertSpaces": true,
     "editor.tabSize": 2,
     "editor.detectIndentation": false,
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  },
+  "[typespec]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false,
+    "editor.defaultFormatter": "typespec.typespec-vscode"
   },
   "[csharp]": {
     "editor.insertSpaces": true,
@@ -53,10 +61,6 @@
   "typescript.tsdk": "node_modules/typescript/lib",
   "git.ignoreLimitWarning": true,
   "vitest.workspaceConfig": "./vitest.config.ts",
-  "prettier.configPath": ".prettierrc.json",
-  "prettier.ignorePath": ".prettierignore",
-  "prettier.prettierPath": "./core/packages/compiler/node_modules/prettier/index.cjs",
-  "prettier.documentSelectors": ["**/*.tsp"],
   "typespec.tsp-server.path": "${workspaceRoot}/core/packages/compiler",
   "eslint.rules.customizations": [{ "rule": "*", "severity": "warn" }],
   "cSpell.words": ["autorest", "typespec"],

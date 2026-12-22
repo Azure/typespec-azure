@@ -1,7 +1,9 @@
+import { deepStrictEqual, ok, strictEqual } from "assert";
+
 import { expectDiagnosticEmpty, expectDiagnostics } from "@typespec/compiler/testing";
 import { $ } from "@typespec/compiler/typekit";
-import { deepStrictEqual, ok, strictEqual } from "assert";
 import { it } from "vitest";
+
 import { getLroProtocolMetadata } from "../src/index.js";
 import { getOperations } from "./test-host.js";
 

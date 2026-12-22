@@ -1,12 +1,4 @@
 import {
-  filterModelProperties,
-  filterResponseModels,
-  getHttpMetadata,
-  getResultModelWithProperty,
-  getSuccessResponse,
-} from "./utils.js";
-
-import {
   getEffectiveModelType,
   ignoreDiagnostics,
   type IntrinsicType,
@@ -66,6 +58,13 @@ import { PollingOperationKey } from "./decorators/polling-operation.js";
 import { reportDiagnostic } from "./lib.js";
 import type { PropertyMap } from "./lro-info.js";
 import { FinalStateValue, getFinalStateOverride } from "./state/final-state.js";
+import {
+  filterModelProperties,
+  filterResponseModels,
+  getHttpMetadata,
+  getResultModelWithProperty,
+  getSuccessResponse,
+} from "./utils.js";
 
 /**
  * Custom polling
@@ -191,7 +190,10 @@ export interface NextOperationReference extends LogicalOperationStep {
  * getting to a success result
  */
 export type FinalOperationStep =
-  FinalOperationLink | FinalOperationReference | PollingSuccessProperty | NoPollingSuccessProperty;
+  | FinalOperationLink
+  | FinalOperationReference
+  | PollingSuccessProperty
+  | NoPollingSuccessProperty;
 
 /**
  * For long-running operations, the resource link to the final result
@@ -361,8 +363,9 @@ export function getLroProtocolMetadata(
   processFinalReference(program, operation, context);
   processFinalLink(program, operation, context);
   const nextReference:
-    NextOperationReference | (NextOperationLink & { operation: Operation }) | undefined =
-    processStatusMonitorReference(program, operation, context);
+    | NextOperationReference
+    | (NextOperationLink & { operation: Operation })
+    | undefined = processStatusMonitorReference(program, operation, context);
   if (nextReference !== undefined && nextReference.responseModel.kind === "Model") {
     context.statusMonitorStep = nextReference;
     const linkedOperation =
