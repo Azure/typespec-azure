@@ -4,68 +4,87 @@ applyTo: "packages/typespec-ts/**/*"
 
 # @azure-tools/typespec-ts Development
 
-These notes supplement the repo-level `.github/copilot-instructions.md` with details specific to the `packages/typespec-ts` emitter. Standard repo conventions still apply (pnpm, `pnpm build`, `pnpm change add` for changelogs).
+These notes supplement the repo-level `.github/copilot-instructions.md` with coding conventions and workflows specific to `packages/typespec-ts`.
 
-## Scope: Azure-only
+## Scope and generation defaults
 
-- This emitter generates **only Azure-branded** packages. The `branded` / `flavor` emitter options and the `PackageFlavor` type were removed. Unbranded emit lives in `@typespec/http-client-js`. Do not reintroduce non-Azure ("standard"/"unbranded") code paths, options, tests, or generated baselines.
+- **Azure-only scope:** This emitter generates only Azure-branded packages. The `branded` / `flavor` emitter options and `PackageFlavor` type were removed; unbranded emit lives in `@typespec/http-client-js`. Keep all code paths, options, tests, and baselines Azure-only.
+- **Collapsed defaults:** Several options were removed because only one mode is supported. Keep generation targeting these defaults without reintroducing removed options or branches:
+  - `module-kind` — always **ESM** (no CommonJS output path).
+  - `azure-sdk-for-js` — always **Azure SDK for JS monorepo** layout (no standalone-package path).
+  - `source-from` — always **TypeSpec** (no `"Swagger"`/`sourceFrom`/`specSource` branches).
 
-## Collapsed generation defaults
+## Architecture and coding conventions
 
-Several emitter options were removed because only one value was ever supported. Do not reintroduce these options or the branches they gated:
+### Emitter framework and ts-morph
 
-- `module-kind` — generation always targets **ESM**; there is no CommonJS output path.
-- `azure-sdk-for-js` — generation always targets the **Azure SDK for JS monorepo** layout; there is no standalone-package path.
-- `source-from` — input is always **TypeSpec**. The `sourceFrom`/`specSource` plumbing and all `"Swagger"` source branches were removed.
+- **Shared emit contexts:** Read and register per-emit singletons through `contextManager` (`provideContext`, `useContext`, `clearContexts` in `src/context-manager.ts`), which holds `outputProject` (the in-memory `ts-morph` `Project`), `emitContext` (`compilerContext`, `tcgcContext`), `binder`, `sdkTypes`, `dependencies`, `clientTypeMetaTree`, and `symbolMap`. Always release singleton state after emit (`clearContexts()`, `resetSdkTypesState()`).
+- **Declarations and imports via `Binder`:** Register emitted declarations with `addDeclaration(sourceFile, declaration, refkey)` (`src/framework/declaration.ts`) using keys from `refkey(...)` (`src/framework/refkey.ts`), and emit cross-file symbol references via `resolveReference(refkey)` (`src/framework/reference.ts`) instead of hand-writing import statements. `binder.resolveAllReferences(...)` (`src/framework/hooks/binder.ts`) runs once after all source and test files are generated to resolve placeholders, external dependencies, and static helper imports in one pass.
+- **Batch AST writes:** Wrap loops that emit many declarations or exports in `beginSourceFileBatch()` / `flushSourceFileBatch()` (`src/framework/source-file-batch.ts`) and use `enqueueStatement` (which `addDeclaration` already calls) to avoid O(N²) `ts-morph` reparsing.
+- **Index barrels:** Build subpath `index.ts` files through `buildSubpathIndexFile` (`src/modular/build-subpath-index.ts`) and the top-level `src/index.ts` through `buildRootIndex` (`src/modular/build-root-index.ts`).
 
-## Generated JSDoc
+### Naming and TCGC helpers
 
-- Keep JSDoc on emitter-synthesized declarations concise and user-facing, matching the existing single-sentence style in `src/modular/` (describing what the type or member represents rather than adding ad-hoc prose about internal runtime mechanics).
+- **Preserve `isExactName`:** Pass SDK objects through `normalizeSdkName(sdkName, nameType, options)` (using `options.nameOverride` when deriving a modified base name) or `normalizeSdkPropertyName` in `src/utils/name-utils.ts` so `isExactName` metadata survives. Calling `normalizeName` on a bare string bypasses `isExactName`. Report invalid exact identifiers via `reportInvalidExactName`.
+- **Client and method hierarchy traversal:** Traverse clients, subfolders, and operation groups through `getClientHierarchyMap` / `getClientModuleInfo` (`src/utils/client-utils.ts`) and `getMethodHierarchiesMap` (`src/utils/operation-util.ts`) rather than walking `tcgcContext.sdkPackage.clients` ad hoc.
 
-## Test layout
+### Module layout
+
+Extend the existing builder modules rather than creating parallel emitters:
+
+- **Models and serialization:** `src/modular/emit-models.ts`, `src/modular/serialization/`, `src/modular/type-expressions/`
+- **Operations, options, and client context:** `src/modular/emit-models-options.ts`, `src/modular/build-operations.ts`, `src/modular/build-client-context.ts`, `src/modular/build-restore-poller.ts`
+- **Classical clients and operation groups:** `src/modular/build-classical-client.ts`, `src/modular/build-classical-operation-groups.ts`
+- **Exports and package metadata:** `src/modular/build-subpath-index.ts`, `src/modular/build-root-index.ts`, `src/modular/build-project-files.ts` (`getModuleExports`), `src/metadata/`
+
+### Generated JSDoc
+
+- Keep JSDoc on emitter-synthesized declarations concise and user-facing, matching the existing single-sentence style in `src/modular/` (describing what the type or member represents rather than internal runtime mechanics).
+
+## Testing
+
+### Test layout
 
 The package is tested through vitest projects (see `vitest.config.ts`):
 
-- `test-next` — `test-next/**` (modern unit tests).
-- `unit-modular` — `test/modular-unit/**` (Modular unit tests; Azure).
-- `integration-azure-modular` — `test/azure-modular-integration/**` (Modular spector e2e).
+- `test-next` — `test-next/**` (modern unit tests). Run with `pnpm test-next`.
+- `unit-modular` — `test/modular-unit/**` (modular unit tests; Azure). Run with `pnpm unit-test`.
+- `integration-azure-modular` — `test/azure-modular-integration/**` (modular Spector e2e). Run with `pnpm integration-test-ci`.
 
-Run them with `pnpm test-next`, `pnpm unit-test` (runs the modular unit project), and `pnpm integration-test-ci`. There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within `test/azure-modular-integration`. Prefer testing legacy or compatibility emitter flags in `test-next` or `unit-modular` tests rather than adding duplicate Spector e2e fixtures.
+There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within `test/azure-modular-integration`. Test legacy or compatibility emitter flags in `test-next` or `unit-modular` rather than adding duplicate Spector e2e fixtures.
+
+### Scenario snapshots vs. plain unit tests
+
+- **Prefer `.md` scenario snapshots for generated code:** Verify codegen changes (models, serializers, operations, client context, classical clients, root index, samples, tests) with Markdown scenario files under `test/modular-unit/scenarios/`.
+- **Updating and registering scenarios:** Refresh snapshots with `SCENARIOS_UPDATE=true` (e.g., `SCENARIOS_UPDATE=true pnpm unit-test` or targeting one suite file) and review the diff. Whenever adding, renaming, or removing a leaf scenario directory, run `pnpm gen:scenario-suites` so `test/modular-unit/scenario-suites/` stays in sync with `scenario-suites.guard.test.ts`.
+- **Plain `.test.ts` files:** Add `.test.ts` files in `test/modular-unit/` or `test-next/` only for assertions scenarios cannot express (for example, `package.json` subpath exports in `module-exports.test.ts`, compiler diagnostics in `diagnostics.test.ts`, static runtime helpers, or internal utility functions).
 
 ### Modular unit test compilation
 
-`unit-modular` tests don't compile TypeSpec directly — they go through the helpers in `test/util/test-util.ts` (`rlcEmitterFor`, `compileTypeSpecFor`, wrapped by `emit-util.ts`'s `emitModular*FromTypeSpec`). Keep using these helpers; a few conventions keep the suite fast without lowering coverage:
+`unit-modular` tests compile through `test/util/test-util.ts` (`rlcEmitterFor`, `compileTypeSpecFor`, wrapped by `emit-util.ts`'s `emitModular*FromTypeSpec`). Follow these conventions to keep the suite fast:
 
-- **One shared `createTester`, not `createTestHost`.** A single module-level `createTester` loads the TypeSpec libraries once and clones an in-memory filesystem per compile, instead of re-reading every library from disk on each compile. Don't reintroduce `createTestHost` / the `*TestLibrary` objects for new tests — compile through the helpers (or `compileTypeSpecFor` for raw inline content, which is what `diagnostics.test.ts` uses).
-- **Import/`using` prefix is trimmed per scenario.** The helpers only inject the libraries a scenario actually references (regex usage detectors near the top of `test-util.ts`). Detection is deliberately over-inclusive — a false positive just keeps an unused import, while the exact-snapshot assertions catch any false negative as a loud compile failure. Keep the detectors broad if you touch them.
-- **Per-scenario `compileCache`.** Identical repeat compilations within a scenario are memoized and the cache is cleared by the scenario runner's `afterAll` (`clearCompileCache`) to bound retained programs. New scenario suites should run through the scenario runner so this stays wired up.
-- **Focused scenario directives.** Keep `test/modular-unit/scenario-runner.ts` code-block directives narrowly scoped to the specific declaration or artifact under test instead of bundling unrelated generated helpers into the same block, which keeps snapshots readable and avoids unnecessary churn across scenarios.
+- **One shared `createTester`, not `createTestHost`:** A module-level `createTester` loads TypeSpec libraries once and clones an in-memory filesystem per compile. Compile new tests through the helpers (or `compileTypeSpecFor` for raw inline content, as in `diagnostics.test.ts`) instead of reintroducing `createTestHost` / `*TestLibrary` objects.
+- **Trimmed import/`using` prefix per scenario:** The helpers inject only the libraries a scenario references (regex usage detectors near the top of `test-util.ts`). Keep detectors deliberately over-inclusive — a false positive only keeps an unused import, while a false negative fails compilation loudly.
+- **Per-scenario `compileCache`:** Identical repeat compilations within a scenario are memoized and cleared in the scenario runner's `afterAll` (`clearCompileCache`) to bound retained programs. Run new scenario suites through the scenario runner so cleanup stays wired up.
+- **Focused scenario directives:** Keep `test/modular-unit/scenario-runner.ts` code-block directives narrowly scoped to the specific declaration or artifact under test instead of bundling unrelated generated helpers into the same block.
 
 ## Spector e2e generation pipeline
 
-Integration (spector) tests generate real clients from specs, then assert on the output:
+Integration (Spector) tests generate real clients from specs, then assert on the output:
 
-1. `pnpm copy:typespec` assembles `./temp/specs` from `@typespec/http-specs`, `@azure-tools/azure-http-specs`, and the shared custom specs in `test/integration/typespec/` (this `typespec/` dir is shared infra — keep it even though the rest of `test/integration/` is gone). It also copies assets to `./temp/assets`. It is a cross-platform Node script (`test/commands/copy-typespec.ts`) and runs the same on Windows, macOS, and Linux.
-2. `test/commands/gen-spector.js` resolves the enabled specs from `spector.config.yaml` (via `@azure-tools/spector-runner`) and runs `test/commands/run.ts` for each entry, emitting into `test/azure-modular-integration/generated/<outputPath>`. Generation is split into two phases via `--phase` (default `all` runs both):
-   - `--phase=client` emits the `src/*.ts` sources the tests import. It runs the TypeSpec CLI in a separate Node process, passing `--config` only if the generated fixture has a `tspconfig.yaml`. Otherwise, it lets TypeSpec discover the source scenario's config and passes the emitter, fixture output path, and optional `packageName` from `spector.config.yaml` as CLI flags.
-   - `--phase=declarations` emits the tracked `src/index.d.ts` baseline (tsc `.d.ts` + api-extractor rollup). Only `check:tree` consumes these, so the e2e script `generate-and-run` runs the vitest suite in parallel with the declaration regen, keeping the (slow) api-extractor work off the test critical path.
-3. The vitest `integration-azure-modular` project then runs the `*.test.ts` assertions.
+1. `pnpm copy:typespec` (`test/commands/copy-typespec.ts`, cross-platform Node script) assembles `./temp/specs` from `@typespec/http-specs`, `@azure-tools/azure-http-specs`, and the shared custom specs in `test/integration/typespec/` (keep this shared `typespec/` directory), and copies assets to `./temp/assets`.
+2. `test/commands/gen-spector.js` resolves enabled specs from `spector.config.yaml` (via `@azure-tools/spector-runner`) and runs `test/commands/run.ts` into `test/azure-modular-integration/generated/<outputPath>`. Generation runs in two phases via `--phase` (default `all` runs both):
+   - `--phase=client` emits `src/*.ts` by invoking the TypeSpec CLI in a separate Node process, passing `--config` only if the fixture has a `tspconfig.yaml` (otherwise letting TypeSpec discover the source scenario's config and passing the emitter, output path, and optional `packageName` as CLI flags).
+   - `--phase=declarations` emits the tracked `src/index.d.ts` baseline (tsc `.d.ts` + api-extractor rollup). `generate-and-run` runs the vitest suite in parallel with declaration regen to keep api-extractor off the test critical path.
+3. The vitest `integration-azure-modular` project runs the `*.test.ts` assertions.
 
-`pnpm regen-test-baselines` (alias of `generate-tsp-only`, which runs both phases) regenerates all Azure baselines.
+Run `pnpm regen-test-baselines` (alias of `generate-tsp-only`, running both phases) to regenerate all Azure baselines.
 
-### Keep fixture `tspconfig.yaml` files minimal
-
-Only add a `tspconfig.yaml` under a generated Spector fixture when the scenario requires non-default emitter options that cannot be inferred from `spector.config.yaml`. Omit options that match defaults or have been removed, and keep fixture configs non-project so the compiler still inherits project-level features from the source scenario's entrypoint config.
-
-### Only `src/index.d.ts` is tracked per generated package
-
-Each generated package writes a `.gitignore` that ignores everything except `src/index.d.ts`, `.gitignore`, and `tspconfig.yaml`. So a generated folder is full of files on disk (`src/*.ts`, `types/`, `temp/`), but git only tracks the rolled-up `src/index.d.ts` (produced by the api-extractor "dtsRollup" pass in the `declarations` phase of `run.ts`). The `client` phase rewrites `src/` and therefore _removes_ `src/index.d.ts`; the `declarations` phase restores it byte-for-byte — so both phases must run before `check:tree`.
-
-## CI: `e2e-test` job in `.github/workflows/ci-typescript.yml`
-
-The e2e job runs `copy:typespec` → `spector-test` → `pnpm check:tree`. `check:tree` (`test/commands/check-clean-tree.ts`) **fails if regeneration leaves the git tree dirty**. So a baseline that doesn't match freshly generated output (changed, missing, or added `src/index.d.ts`) breaks CI even when the unit tests pass.
+- **Keep fixture `tspconfig.yaml` files minimal:** Add a `tspconfig.yaml` under a generated Spector fixture only when the scenario needs non-default emitter options that cannot be inferred from `spector.config.yaml`. Omit default or removed options, and keep fixture configs non-project so the compiler inherits project-level features from the source scenario's entrypoint config.
+- **Only `src/index.d.ts` is tracked per generated package:** Each generated package's `.gitignore` ignores everything except `src/index.d.ts`, `.gitignore`, and `tspconfig.yaml`. Because `--phase=client` rewrites `src/` and removes `src/index.d.ts` while `--phase=declarations` restores it, both phases must run before `check:tree`.
+- **CI `e2e-test` (`check:tree`):** `.github/workflows/ci-typescript.yml` runs `copy:typespec` → `spector-test` → `pnpm check:tree` (`test/commands/check-clean-tree.ts`), which fails if regeneration leaves the git tree dirty. Any changed, missing, or added `src/index.d.ts` breaks CI even when tests pass.
 
 ## Gotchas
 
-- **Command scripts run on `node`, not `tsx`.** The `test/commands/*` scripts (including `copy:typespec`, `gen-spector.js`, `check:tree`, and `gen:scenario-suites`) are executed directly with `node`, which strips TypeScript types natively — this requires **Node >= 22.18**. When adding or editing one: import sibling `.ts` files with an explicit `.ts` specifier (node does not remap `.js` -> `.ts` the way tsx did), and use `import type` for type-only names from CommonJS deps such as `typescript` (`CompilerOptions`) and `@microsoft/api-extractor` (`IExtractorConfigPrepareOptions`) — otherwise node tries to load them as runtime named exports and throws. `copy:typespec` is cross-platform, so the old Windows workaround (replicating Unix `rm`/`cp` by hand) is no longer needed.
-- **Never `git add -A` after regenerating baselines.** The api-extractor rollup step can intermittently fail to (re)write `src/index.d.ts` for a few specs (concurrent workers in gen-spector share an api-extractor temp workspace per package). The folder still regenerates, but the tracked rollup goes missing — which `git add -A` silently stages as a deletion. Review `git status` for _unexpected_ deletions/additions and stage baseline changes by explicit path before committing. If a baseline went missing this way, restore it from the previous commit rather than re-deleting it.
+- **Command scripts run on `node`, not `tsx`:** Scripts in `test/commands/*` (`copy:typespec`, `gen-spector.js`, `check:tree`, `gen:scenario-suites`) execute directly on `node` using native TypeScript stripping (**Node >= 22.18**). Import sibling `.ts` files with explicit `.ts` specifiers, and use `import type` for type-only names from CommonJS deps such as `typescript` (`CompilerOptions`) and `@microsoft/api-extractor` (`IExtractorConfigPrepareOptions`) so Node does not try to load them as runtime exports.
+- **Stage baseline changes explicitly (never `git add -A`):** Concurrent `gen-spector` workers share an api-extractor temp workspace per package and can intermittently fail to rewrite `src/index.d.ts` for a few specs, leaving tracked rollups missing on disk. Review `git status` for unexpected deletions/additions, restore accidentally deleted baselines from the previous commit, and stage baseline updates by explicit path.
