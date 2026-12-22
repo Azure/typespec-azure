@@ -55,7 +55,14 @@ describe("expect all rules to be defined", () => {
     const ruleset = $linter.ruleSets?.["client-sdk"];
     ok(ruleset);
     ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-url-suffix"]);
-    ok(ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-model-suffix"]);
+    strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix"],
+      false,
+    );
+    strictEqual(
+      ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-timestamp-suffix"],
+      false,
+    );
     strictEqual(
       ruleset.enable?.["@azure-tools/typespec-client-generator-core/csharp-name-availability"],
       false,
@@ -81,6 +88,27 @@ describe("expect all rules to be defined", () => {
     );
   });
 
+  it("keeps unified C# suffix guidance opt-in in general presets", () => {
+    const ruleName = "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix";
+    strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], false);
+    for (const name of ["data-plane", "resource-manager"]) {
+      strictEqual($linter.ruleSets?.[name].enable?.[ruleName], undefined);
+      strictEqual($linter.ruleSets?.[name].disable?.[ruleName], undefined);
+    }
+    for (const ruleset of Object.values($linter.ruleSets ?? {})) {
+      for (const name of ["csharp-no-operation-suffix", "csharp-resource-data-suffix"]) {
+        strictEqual(
+          ruleset.enable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+        strictEqual(
+          ruleset.disable?.[`@azure-tools/typespec-client-generator-core/${name}`],
+          undefined,
+        );
+      }
+    }
+  });
+
   it("enables TCGC scope validation only in the client-sdk ruleset", () => {
     const ruleName = "@azure-tools/typespec-client-generator-core/unsupported-scope";
     strictEqual($linter.ruleSets?.["client-sdk"].enable?.[ruleName], true);
@@ -99,6 +127,29 @@ describe("expect all rules to be defined", () => {
 
   it("keeps standard resource path validation opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/use-standard-resource-path";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps provider verb validation opt-in without disabling resource decorator validation", () => {
+    const enable = $linter.ruleSets?.["resource-manager"].enable;
+    strictEqual(
+      enable?.["@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb"],
+      false,
+    );
+    strictEqual(
+      enable?.["@azure-tools/typespec-azure-resource-manager/use-operation-decorator"],
+      true,
+    );
+  });
+
+  it("keeps ARM resource list validation opt-in", () => {
+    const ruleName = "@azure-tools/typespec-azure-resource-manager/resource-missing-list";
+    strictEqual(
+      ResourceManagerLinter.rules.filter((rule) => rule.name === "resource-missing-list").length,
+      1,
+    );
     strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
@@ -322,6 +373,14 @@ describe("expect all rules to be defined", () => {
 
   it("keeps ARM resource-group path guidance opt-in", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/use-scope-path-standard-name";
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
+  });
+
+  it("keeps required tracked-resource operations opt-in", () => {
+    const ruleName =
+      "@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations";
+    strictEqual(ResourceManagerLinter.ruleSets?.all.enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
   });

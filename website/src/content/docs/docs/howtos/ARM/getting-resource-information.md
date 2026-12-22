@@ -73,7 +73,9 @@ for (const resource of provider.resources ?? []) {
 resource graph. Compare object identity or stable ARM identity fields rather than resolving those
 relationships again.
 
-Provider operations are available separately:
+Provider operations are available separately. This includes registered actions and lists that
+do not match a resource occurrence; these retain their operation kind and resource names.
+An action-only resource is not returned as a concrete resource instance.
 
 ```ts
 for (const operation of provider.providerOperations ?? []) {
@@ -83,7 +85,7 @@ for (const operation of provider.providerOperations ?? []) {
 
 ## How list operations are associated
 
-List operations do not create resource identities. The resolver first detects occurrences from read and create/update operations, then associates each registered list with existing occurrences of its resource model:
+The resolver detects resource occurrences from registered read, create-or-update (PUT), update (PATCH), and delete operations with valid instance paths. Lists, actions, and check-existence operations do not establish resource identities. The resolver associates each registered list with existing occurrences of its resource model:
 
 - Every resource kind matches its immediate parent collection: the instance path with its final resource-name segment removed. A parent resource's collection does not automatically match a child or auxiliary resource.
 - Resource-group-scoped tracked resources also match the corresponding subscription collection, with the resource-group scope segment removed and the remaining provider, complete resource-type path, and parent identities preserved. Proxy, extension, and other resource kinds do not automatically match across scopes.

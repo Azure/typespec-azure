@@ -67,6 +67,12 @@ export function generatePolymorphicHelpers(pkg: go.FakePackage | go.PackageConte
       }
     }
 
+    for (const union of pkg.unions) {
+      for (const field of union.fields) {
+        trackDiscriminator(field.type);
+      }
+    }
+
     for (const respEnv of pkg.responseEnvelopes) {
       switch (respEnv.result?.kind) {
         case "monomorphicResult":
