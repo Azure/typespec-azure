@@ -18,6 +18,7 @@ import { buildOperationFiles } from "../../src/modular/build-operations.js";
 import { getModuleExports } from "../../src/modular/build-project-files.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
 import { buildApiOptions } from "../../src/modular/emit-models-options.js";
+import { emitNonModelResponseTypes, emitTypes } from "../../src/modular/emit-models.js";
 import { transformClientOptions } from "../../src/transform/transform-client-options.js";
 import { getClientHierarchyMap } from "../../src/utils/client-utils.js";
 import { createMockModel } from "../../test-next/unit/metadata/mock-helper.js";
@@ -183,6 +184,45 @@ describe("API subpath exports", () => {
       }
     });
   });
+
+  it.each([
+    ["internal-only", "@access(Access.internal)", undefined],
+    ["public", "", "./src/models/index.ts"],
+  ])(
+    "matches the flat models export to the emitted barrel for a %s model",
+    async (_, access, expected) => {
+      const { program } = await compileTypeSpecFor(
+        imports +
+          `
+        @service namespace TestService {
+          model Widget { name: string; }
+          @get @route("/ping") op ping(): void;
+          @get @route("/widget") ${access} op getWidget(): Widget;
+        }
+      `,
+      );
+      expect(program.diagnostics).toEqual([]);
+      const context = await createDpgContextTestHelper(program);
+      const sourceRoot = "/package/src";
+      context.generationPathDetail = {
+        rootDir: "/package",
+        metadataDir: "/package",
+        sourcesDir: sourceRoot,
+      };
+      context.emitterOptions = transformClientOptions({ "hierarchy-client": false }, context);
+      const options = transformModularEmitterOptions(context, sourceRoot);
+      emitTypes(context, { sourceRoot });
+      emitNonModelResponseTypes(context, { sourceRoot });
+      buildSubpathIndexFile(options, "models", undefined, { recursive: true });
+
+      const project = useContext("outputProject");
+      expect(project.getSourceFile(`${sourceRoot}/models/models.ts`)).toBeDefined();
+      expect(project.getSourceFile(`${sourceRoot}/models/index.ts`) !== undefined).toBe(
+        expected !== undefined,
+      );
+      expect(getModuleExports(context, options)["./models"]).toBe(expected);
+    },
+  );
 
   it("omits all-internal operation groups from subpath exports and barrel files", async () => {
     const { program } = await compileTypeSpecFor(

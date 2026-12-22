@@ -67,7 +67,6 @@ function buildExportsForMultiClient(
           `${srcPrefix}/${subfolder ? subfolder + "/" : ""}${subApiPath}/index.ts`;
       }
     }
-    delete packageInfo.exports["./models"];
     const modelSubpaths = getModelSubpaths(emitterOptions);
     for (const modelSubpath of modelSubpaths) {
       packageInfo.exports[`./${modelSubpath.replace("/index.ts", "")}`] =
@@ -80,13 +79,19 @@ function buildExportsForMultiClient(
 
 export function getModuleExports(context: SdkContext, emitterOptions: ModularEmitterOptions) {
   const srcPrefix = getSourceRootPrefix(emitterOptions, context);
-  const exports: Record<string, any> = {
+  const { sourceRoot } = emitterOptions.modularOptions;
+  const exports: { exports: Record<string, string> } = {
     exports: {
       ".": `${srcPrefix}/index.ts`,
-      "./models": `${srcPrefix}/models/index.ts`,
     },
   };
-  exports["exports"]["./api"] = `${srcPrefix}/api/index.ts`;
+  if (
+    !emitterOptions.options.hierarchyClient &&
+    useContext("outputProject").getSourceFile(joinPaths(sourceRoot, "models", "index.ts"))
+  ) {
+    exports.exports["./models"] = `${srcPrefix}/models/index.ts`;
+  }
+  exports.exports["./api"] = `${srcPrefix}/api/index.ts`;
 
   return buildExportsForMultiClient(context, emitterOptions, exports);
 }
