@@ -130,8 +130,11 @@ Use Scope, Coverage, Why diagnostic counts differ, One-sided cases,
 Function-level coverage and Notes, in that order. Require the template's five
 Coverage metrics and exact seven-row comparison order. Separate complete valid
 grouped findings from observed keys/raw diagnostics, independently establish
-validity and matching, and use `N/A` with known subtotals when totals or recall
-are unsupported. State impacted-project and assessed-input-file count bases.
+validity before matching. Require bounded saved-evidence analysis before an
+unknown disposition, and display confirmed/pending counts or justified bounds
+when complete totals are unsupported. Distinguish Not assessed, Unavailable and
+Not applicable; matching gaps must not erase independently established totals.
+State impacted-project and assessed-input-file count bases.
 A raw-diagnostic scorecard or shared-key overlap alone is not an assessment.
 
 On every refresh, rewrite `migration.md` as a coherent whole for human readers,

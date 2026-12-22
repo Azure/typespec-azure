@@ -752,7 +752,9 @@ example before writing.
 Name and hyperlink the original Swagger linter and original migration PR when
 available, with separate link-only Implementation PR and Enablement PR fields.
 Keep complete valid grouped totals separate from observed keys and raw
-occurrences; unsupported totals/percentages stay `N/A` with known subtotals.
+occurrences. Establish valid totals independently from cross-linter matching;
+show supported complete counts, confirmed/pending counts or bounds prominently.
+Investigate recoverable evidence before using a precise unknown status.
 State impacted-project and assessed-input-file count bases. Raw counts retain
 the original rules' assessed scope and captured corresponding suppressions;
 preserve unfiltered totals and exclusions in linked evidence. Reconcile the complete raw-count gap,

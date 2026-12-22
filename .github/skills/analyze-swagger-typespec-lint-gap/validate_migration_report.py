@@ -50,11 +50,31 @@ FENCED_CODE_RE = re.compile(r"```.*?```", re.DOTALL)
 INLINE_CODE_RE = re.compile(r"`[^`]+`")
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 URL_RE = re.compile(r"https?://\S+")
-COUNT_RE = re.compile(r"(?:N/A|0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)")
+NUMBER_PATTERN = r"(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)"
+NUMBER_RE = re.compile(NUMBER_PATTERN)
+METRIC_STATUSES = frozenset(("Not assessed", "Unavailable", "Not applicable", "N/A"))
 
 
 def _visible_cell(cell: str) -> str:
     return MD_LINK_RE.sub(r"\1", cell).strip().strip("*`")
+
+
+def _valid_coverage_value(value: str, *, percentage: bool) -> bool:
+    if value in METRIC_STATUSES:
+        return True
+    if percentage:
+        match = re.fullmatch(
+            r"(\d+(?:\.\d+)?)%(?:-(\d+(?:\.\d+)?)%)?"
+            r"(?: \([A-Za-z][A-Za-z0-9 /-]*\))?",
+            value,
+        )
+        return bool(match) and 0 <= float(match[1]) <= float(match[2] or match[1]) <= 100
+    if NUMBER_RE.fullmatch(value):
+        return True
+    if re.fullmatch(rf"{NUMBER_PATTERN} confirmed; {NUMBER_PATTERN} pending", value):
+        return True
+    match = re.fullmatch(rf"({NUMBER_PATTERN})-({NUMBER_PATTERN})", value)
+    return bool(match) and int(match[1].replace(",", "")) <= int(match[2].replace(",", ""))
 
 
 def _table(
@@ -165,16 +185,10 @@ def validate_report(
     elif len(rows[0]) == len(COVERAGE_HEADERS):
         for label, cell in zip(COVERAGE_HEADERS, rows[0]):
             value = _visible_cell(cell)
-            if label == "Percentage":
-                valid = value == "N/A" or (
-                    re.fullmatch(r"\d+(?:\.\d+)?%", value) is not None
-                    and 0 <= float(value[:-1]) <= 100
-                )
-            else:
-                valid = COUNT_RE.fullmatch(value) is not None
-            if not valid:
+            if not _valid_coverage_value(value, percentage=label == "Percentage"):
                 errors.append(
-                    f"Coverage '{label}' must be a single count/percentage or N/A, got {cell!r}."
+                    f"Coverage '{label}' must be an exact value, labeled confirmed/pending count, "
+                    f"ordered range or explicit status, got {cell!r}."
                 )
 
     comparison = _table(

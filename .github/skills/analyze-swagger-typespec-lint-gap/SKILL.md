@@ -454,9 +454,13 @@ On a refresh, reconcile one underlying assessment and rewrite all six sections
 and member reports as a coherent whole. Replace stale conclusions throughout;
 do not append corrections or only patch the newest numbers.
 
-Independently establish validity and correspondence before complete totals,
-differences or percentages. Unknown totals stay `N/A`, with known valid
-subtotals and precise limitations in Notes. Retain configured/scoped raw counts,
+Establish each linter's validity independently before matching across linters.
+Missing correspondence limits equivalent-case and recall claims, not otherwise
+established valid totals. Complete bounded saved-evidence analysis and inventory
+recovery before declaring a metric unknown. Show exact counts, confirmed/pending
+counts or justified bounds in the main table; distinguish Not assessed,
+Unavailable and Not applicable instead of hiding known subtotals behind `N/A`.
+Explain the precise remaining evidence or decision in Notes. Retain configured/scoped raw counts,
 captured suppressions, exclusions and complete signed reconciliation in linked
 evidence. The new presentation does not waive any investigation, acceptance,
 validation, review, recovery or replay requirement.

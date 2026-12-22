@@ -13,28 +13,48 @@ Use the [shared assessment and publication gate](../SKILL.md#assessment-and-publ
 This guide changes presentation, not investigation, validation, acceptance,
 replay, publication ownership or confidentiality requirements. An editorial
 request does not authorize corpus runs, implementation changes, issue creation
-or enablement. Reuse verified execution evidence for report-only work.
+or enablement. A report-only refresh does include bounded semantic analysis,
+inventory recovery and deterministic recounting of saved evidence; it is not
+formatting-only unless the user explicitly limits it to formatting.
 
 ## Authoring sequence
 
 1. Pin the source report and its detailed evidence before a refresh. Establish
    the applicable requirement, all Swagger members, the TypeSpec rule, selection
    and version policy, suppression capture, assessed revisions and grouping key.
-2. Audit validity independently for each linter: **valid**, **false positive** or
-   **unresolved**. A shared key, cause category, authoring issue, platform limit
-   or intentional difference is not a validity decision.
+2. Audit validity independently for each linter and captured occurrence:
+   **valid**, **false positive** or **unresolved**, with comparison scope recorded
+   separately. A shared key, cause category, authoring issue, platform limit or
+   intentional difference is not a validity decision. Scope inclusion alone is
+   not proof of validity, but an actual semantic dictionary/predicate witness can
+   establish validity without first matching every finding from the other linter.
 3. Count distinct valid groups. A key counts once if at least one actual
-   violation is confirmed. Exclude keys supported only by false positives or
-   unresolved observations. Do not call grouped keys individual defects.
+   violation is confirmed. A group with a confirmed valid finding stays confirmed
+   when another occurrence at that key is unresolved. Count pending-only groups
+   separately; do not add them twice or merge different semantic owners' raw
+   occurrences. Exclude keys supported only by false positives from valid totals.
+   Do not call grouped keys individual defects.
 4. Establish correspondence separately, using both source witnesses and the
    actual operation, path/target and version. Shared model keys can hide different
-   violations; different model keys can identify the same violation.
+   violations; different model keys can identify the same violation. Missing
+   cross-linter matching limits equivalent-case and recall claims, not independently
+   established per-linter valid totals.
 5. Reconcile grouped validity before calculating complete totals, differences
    or percentages. Audit raw multiplicities separately; never subtract raw
    false-positive occurrences from grouped totals.
-6. Fill Coverage last. Use `N/A` for unsupported complete totals or matching,
-   with precise missing evidence and known valid subtotals in Notes. Preserve
-   useful established counts rather than replacing the analysis with N/A rows.
+6. Fill Coverage last. Investigate recoverable saved inputs before declaring a
+   number unknown: inspect retained manifests, archived diagnostics, source/schema
+   witnesses and inventories. Show complete counts, confirmed/pending counts or
+   justified bounds directly in the table. Use **Not assessed**, **Unavailable**
+   or **Not applicable** only for the precise remaining measurement, with its
+   reason and next required evidence in Notes. Never hide a known subtotal because
+   the complete total or cross-linter matching is unfinished.
+
+For each remaining unknown, record the question, saved evidence checked, observed
+result and exact missing artifact or policy decision. If fresh execution is
+needed, name the smallest question-driven capture and its cost before seeking
+the required authorization. Do not silently run a new corpus or change the
+candidate merely to fill a cell.
 
 Retain substantive explanations, source examples, primary causes and
 subcategories, tracking links and overlapping comparison/version limits from
@@ -66,23 +86,38 @@ Material release, availability, merge or enablement qualifications go in Notes.
 
 Use exactly one five-column table and one data row:
 
-| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
-| -----------------------------: | ------------------------------: | ---------: | -------------------------: | ------------------: |
-|                            N/A |                             N/A |        N/A |                        N/A |                 N/A |
+|      Swagger valid grouped findings |     TypeSpec valid grouped findings |                      Percentage |        TypeSpec impacted projects |               TypeSpec spec files |
+| ----------------------------------: | ----------------------------------: | ------------------------------: | --------------------------------: | --------------------------------: |
+| Complete count or confirmed/pending | Complete count or confirmed/pending | Named value or justified bounds | Measured count or explicit status | Measured count or explicit status |
 
-These are complete evidence-backed valid grouped totals, not raw diagnostic
-totals, all observed keys or project overlap. A partly assessed population
-does not yield a complete total by subtracting known false positives.
+Use complete evidence-backed valid grouped totals where established. Otherwise
+label the partial measurement, for example `1,000 confirmed; 12 pending`, or
+give an evidence-backed ordered range such as `1,000-1,012`. These are examples
+of notation, not reusable counts. Do not substitute raw diagnostics, all
+observed keys or project overlap. A partly assessed population does not yield
+a complete total by subtracting only known false positives.
+
+The supported metric forms are an exact count, `X confirmed; Y pending`, an
+ordered `L-U` range, or an explicit status. Percentage cells also accept a named
+metric such as `80%-90% (valid-key coverage)` when both bounds are justified.
+Keep remaining counts and limitations visible without declaring the partial
+measurement complete. Legacy `N/A` remains readable but is not the default for
+new or refreshed reports.
 
 Count impacted TypeSpec projects with observed diagnostics, including false
 positives, not all assessed projects or services. Explain the project/entrypoint
 mapping, assessed denominator, and whether this counts source-owning projects
 or all compiling projects that emit diagnostics through imports.
 
-Count unique TypeSpec input files in the assessed population. State that basis;
-diagnostic-source files are a separate subset, not raw diagnostic occurrences.
-Use `N/A` if the required inventory is unavailable. Put population and execution
-details in Notes and linked inventories, not extra Coverage columns or rows.
+Count unique spec-owned TypeSpec input files under a stated inventory basis,
+for example the frozen project-source snapshots. Recover and filter an existing
+file manifest before declaring this unavailable. State how shared imports,
+library files and generated files are treated. A scoped project snapshot count
+is useful and must be labeled; it need not wait for an unrelated complete
+installed-library/compiler-input closure. Diagnostic-source files are a separate
+subset, not raw occurrences. Do not silently call a partial lexical catalog an
+exhaustive compiler-input inventory. Put population and execution details in
+Notes and linked inventories, not extra Coverage columns or rows.
 
 ### Why diagnostic counts differ
 
@@ -99,7 +134,9 @@ Use the template's four columns and exactly these seven rows, in this order:
 The first six rows use declared grouped-case units; only the last uses emitted
 occurrences. Equivalent cases require equivalent **valid** violations, not just
 shared keys. Keep known false-positive/improvement subtotals labeled as partial,
-and functional cause counts labeled as observations. Explain overlapping rows;
+and functional cause counts labeled as observations. `0 confirmed` is not a
+claim that the complete population has zero findings: state pending cases and
+the assessed scope. Explain overlapping rows;
 the first five are not an additive partition or independent defect totals.
 
 Use `-` in the other linter's cell for linter-specific rows. Use `0` only for
@@ -108,7 +145,7 @@ links in the table. Reconcile shared plus one-sided observed keys for each
 linter. Explain raw multiplicity, attribution and deduplication separately.
 Retain the template's matching caveat below the table.
 
-Keep complete valid totals, the signed grouped difference, raw difference and
+Keep complete or explicitly partial valid totals, the signed grouped difference, raw difference and
 validity/matching qualifications in Notes. Link the complete signed raw-count
 reconciliation, including opposing project differences, overlapping owning
 diagnostics and any unresolved residual. Equal totals do not prove parity.
@@ -127,7 +164,8 @@ disposition counts remain observed keys, not confirmed valid totals. Explain
 validity independently, including false positives from either linter and
 legitimate added coverage. Preserve material examples and comparison caveats
 in this section, not just in the appendix. A measured empty one-sided set is
-`0`; missing case evidence is `N/A`, not zero.
+`0`; missing case evidence needs an explicit status and the known subtotal,
+not zero. Distinguish cases not yet paired from proven one-sided findings.
 
 ### Function-level coverage
 
@@ -143,7 +181,7 @@ relevant difference entry; no standalone actions/examples section is needed.
 ### Notes
 
 Use compact labeled bullets for the template's count bases, known subtotals,
-unknown totals, project/file mappings, percentage provenance, grouped and raw
+pending counts and bounds, project/file mappings, percentage provenance, grouped and raw
 differences, population boundaries, assessed revisions/closure, version and
 suppression limits, validation and evidence links. Include the quantified
 assessed-coverage conclusion and remaining semantic limits across Coverage,
@@ -177,17 +215,23 @@ baseline recall** is `M / (M + S) x 100`: `M` is valid baseline violations
 equivalently detected by TypeSpec; `S` is valid unmatched baseline violations
 in the same comparable assessed scope. State the metric name, fraction, scope,
 validity and matching evidence in Notes. Additional TypeSpec findings do not
-inflate recall. A zero denominator is `N/A`, not `100%`.
+inflate recall. A zero denominator is **Not applicable**, not `100%`.
 
 A separately named valid-key overlap metric requires fully adjudicated keys;
 it is not operation/path/version-level recall. Neither a diagnostic-total ratio
 nor a coarse shared-key intersection establishes recall. Withhold an unsupported
 percentage; retain known valid subtotals and the precise missing evidence.
+When the denominator is established but some matching is pending, a conservative
+coverage interval is allowed only with separately justified minimum and maximum
+matches. Name it accurately: valid-key coverage is not operation-level recall.
 
-**Grouped difference** is complete valid Swagger groups minus complete valid
-TypeSpec groups, using Coverage's same populations. If either is `N/A`, their
-difference is `N/A`; subtracting partial subtotals does not establish a
-complete-population difference. **Raw difference** is Swagger occurrences minus
+**Grouped difference** is valid Swagger groups minus valid
+TypeSpec groups, using Coverage's same populations. For supported intervals
+`Smin..Smax` and `Tmin..Tmax`, the count-difference interval is
+`Smin - Tmax .. Smax - Tmin`; do not present a subtraction of lower bounds as an
+exact complete-population difference. State when the engines' group keys differ:
+their bookkeeping difference is not an independent-defect gap. **Raw difference**
+is Swagger occurrences minus
 TypeSpec occurrences under the declared inclusion/suppression policy. Label it
 separately and do not confuse it with valid grouped findings.
 
@@ -198,7 +242,7 @@ separately and do not confuse it with valid grouped findings.
   limits, not merely headings. Replace stale conclusions throughout.
 - Check the five Coverage metrics and project/file bases, exact seven-row order,
   glossary sentence, link-only PR fields, Notes placement, independent validity,
-  partial subtotals, one-sided totals, many-to-one deduplication, percentage basis
+  partial subtotals and bounds, one-sided totals, many-to-one deduplication, percentage basis
   and both signed differences. Review meaning as well as schema.
 - Run the shared report validator on filled reports, including members and
   committed relative links. It checks structure, tokens and links, not validity,
@@ -229,7 +273,7 @@ retrospectively adjudicate evidence or approve a universal formula.
 | False positive                    | Does not represent the applicable violation; retain evidence but exclude it from valid totals, differences and percentages.                             |
 | Additional valid TypeSpec finding | A confirmed extra violation, potentially at an intentionally stronger scope/path; does not automatically prove a Swagger defect.                        |
 | Intentional difference            | Deliberate divergence; it counts as valid only when the violation is established under the declared requirement.                                        |
-| Grouped difference                | Complete valid Swagger groups minus complete valid TypeSpec groups; `N/A` if either total is unknown.                                                   |
+| Grouped difference                | Valid Swagger groups minus valid TypeSpec groups under stated key domains/populations; use justified intervals for partial totals, not false exactness. |
 | Percentage                        | A named metric with a documented fraction, scope, validity and matching basis; not the ratio of linter totals.                                          |
 | Swagger baseline recall           | Fraction of valid baseline violations equivalently detected in comparable scope; `M / (M + S) x 100` is proposed, not universal.                        |
 | Valid-key overlap                 | A key-level measure requiring adjudicated validity; not operation/path/version-level recall.                                                            |
@@ -237,7 +281,10 @@ retrospectively adjudicate evidence or approve a universal formula.
 | Many-to-one migration             | Several Swagger rules map to one TypeSpec rule; retain member evidence and deduplicate overlaps before unique totals.                                   |
 | `-`                               | This comparison cell does not apply to that linter; not a measured zero.                                                                                |
 | `0`                               | A measured zero for an applicable count.                                                                                                                |
-| `N/A`                             | The measurement is not established; explain the missing evidence and useful known subtotals.                                                            |
+| Not assessed                      | The measurement still needs analysis; retain known counts and identify the remaining question.                                                          |
+| Unavailable                       | The required evidence could not be recovered; list the checked inputs and exact missing artifact.                                                       |
+| Not applicable                    | The measurement has no meaningful value in this scope, for example recall with no valid baseline violations.                                            |
+| `N/A`                             | Legacy ambiguous status; refresh to a precise status or supported complete/partial count instead of hiding known evidence.                              |
 
 Validity is separate from cause. For example, an existing HTTP collection GET
 can invalidate a missing-GET finding despite an authoring/registration issue;

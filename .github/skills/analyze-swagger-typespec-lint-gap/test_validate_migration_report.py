@@ -101,12 +101,18 @@ class ValidateMigrationReportTests(unittest.TestCase):
             "PUBLISHED_GUIDANCE_URL": "evidence-details.md",
             "VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY": "",
             "VERIFIED_SPECS_ENABLEMENT_PR_LINK_OR_EMPTY": "",
+            "SWAGGER_VALID_TOTAL_OR_PARTIAL_OR_STATUS": "5",
+            "TYPESPEC_VALID_TOTAL_OR_PARTIAL_OR_STATUS": "5 confirmed; 2 pending",
+            "PERCENTAGE_OR_BOUNDS_OR_STATUS": "80%-100% (valid-key coverage)",
+            "IMPACTED_TYPESPEC_PROJECTS_OR_STATUS": "6",
+            "ASSESSED_TYPESPEC_INPUT_FILES_OR_STATUS": "1,200",
         }
 
         def fill(match):
             token = match[1]
             return replacements.get(
-                token, "N/A" if token.endswith("_OR_NA") else "Recorded evidence"
+                token,
+                "Not assessed" if token.endswith(("_OR_NA", "_OR_STATUS")) else "Recorded evidence",
             )
 
         filled = re.sub(r"\{\{([^{}]+)\}\}", fill, template.read_text(encoding="utf-8"))
@@ -145,6 +151,56 @@ class ValidateMigrationReportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             errs = MODULE.validate_report(write_fixture(Path(tmp), bad_header))
             self.assertTrue(any("5-column" in e for e in errs), errs)
+
+    def test_independent_valid_totals_do_not_require_completed_matching(self):
+        report = VALID_REPORT.replace(
+            "| 5 | 7 | 100% | 6 | 1,200 |", "| 5 | 7 | Not assessed | 6 | 1,200 |"
+        ).replace(
+            "5 / (5 + 0) = 100%, with equivalent valid source witnesses.",
+            "Not assessed: independent validity is established, but cross-linter matching is pending.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_confirmed_pending_counts_and_ordered_bounds_pass(self):
+        for value in ["5 confirmed; 2 pending", "5-7", "1,005-1,007"]:
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace(
+                    "| 5 | 7 | 100% | 6 | 1,200 |", f"| 5 | {value} | 100% | 6 | 1,200 |"
+                )
+                self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_named_percentage_bounds_and_explicit_statuses_pass(self):
+        for percentage in [
+            "80%-100% (valid-key coverage)",
+            "100% (baseline recall)",
+            "Not assessed",
+            "Unavailable",
+            "Not applicable",
+        ]:
+            with self.subTest(percentage=percentage), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace(
+                    "| 5 | 7 | 100% | 6 | 1,200 |",
+                    f"| 5 | 7 | {percentage} | 6 | 1,200 |",
+                )
+                self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+        report = VALID_REPORT.replace(
+            "| 5 | 7 | 100% | 6 | 1,200 |", "| 5 | 7 | Not assessed | 6 | Unavailable |"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_inverted_or_unlabeled_partial_metrics_fail(self):
+        for row, expected in [
+            ("| 5 | 7-5 | 100% | 6 | 1,200 |", "TypeSpec valid grouped findings"),
+            ("| 5 | 5 + 2 | 100% | 6 | 1,200 |", "TypeSpec valid grouped findings"),
+            ("| 5 | 7 | 100%-80% | 6 | 1,200 |", "Percentage"),
+            ("| 5 | 7 | 80%-101% | 6 | 1,200 |", "Percentage"),
+        ]:
+            with self.subTest(row=row), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", row)
+                errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+                self.assertTrue(any(expected in error for error in errors), errors)
 
     def test_glossary_and_link_only_pr_fields(self):
         for old, new, expected in [
