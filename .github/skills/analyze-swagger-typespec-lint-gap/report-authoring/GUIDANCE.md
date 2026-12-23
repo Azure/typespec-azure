@@ -271,8 +271,9 @@ separately and do not confuse it with valid grouped findings.
   task-specific counts or approvals into general rules. State what changed, or
   why the existing skill already covers the feedback.
 - Run the shared report validator on filled reports, including members and
-  committed relative links. It checks structure, tokens and links, not validity,
-  semantic correspondence, arithmetic or acceptance. A passing schema cannot
+  committed relative links. It checks structure, count-cell syntax, shared-overlap
+  symmetry, tokens and links, not validity, semantic correspondence, full accounting
+  or acceptance. A passing schema cannot
   establish recall. Validate Markdown and `git diff --check` as required.
 - Use pinned public source links and clickable rule codes. Write external issues
   and PRs as `owner/repo#number`, using non-closing wording. Keep private evidence
