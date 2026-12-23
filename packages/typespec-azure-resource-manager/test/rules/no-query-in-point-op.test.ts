@@ -230,3 +230,184 @@ it("allows query parameters on providerless DELETE operations", async () => {
     )
     .toBeValid();
 });
+
+it("reports an extra query parameter once for a project operation template alias", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model ExtraParameters {
+          /*target*/@query("$expand") expand?: string;
+        }
+
+        @route("${pointPath}")
+        @get
+        op Read<Extra extends {}>(...ResourceInstanceParameters, ...Extra): void;
+
+        op getWidget is Read<ExtraParameters>;
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+      severity: "warning",
+      message:
+        "Query parameter '$expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("checks an exposed operation inherited from a generic interface", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model ExtraParameters {
+          /*target*/@query expand?: string;
+        }
+
+        interface Reads<Extra extends {}> {
+          @get read(...ResourceInstanceParameters, ...Extra): void;
+        }
+
+        @route("${pointPath}")
+        interface Widgets extends Reads<ExtraParameters> {}
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+      severity: "warning",
+      message:
+        "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("reports an extra query parameter once for an ArmResourceRead alias", async () => {
+  await tester
+    .expect(
+      `
+        @armProviderNamespace
+        namespace Microsoft.TestService;
+
+        model Widget is TrackedResource<WidgetProperties> {
+          ...ResourceNameParameter<Widget>;
+        }
+
+        model WidgetProperties {}
+
+        model ExtraReadParameters {
+          /*target*/@query expand?: string;
+        }
+
+        @armResourceOperations
+        interface Widgets {
+          get is ArmResourceRead<Widget, Parameters = ExtraReadParameters>;
+        }
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+      severity: "warning",
+      message:
+        "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("retains a diagnostic per direct endpoint sharing one query parameter", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model ExtraParameters {
+          /*target*/@query expand?: string;
+        }
+
+        @route("${pointPath}")
+        @get
+        op getWidget(...ResourceInstanceParameters, ...ExtraParameters): void;
+
+        @route("${pointPath}/gadgets/{gadgetName}")
+        @get
+        op getGadget(
+          ...ResourceInstanceParameters,
+          @path gadgetName: string,
+          ...ExtraParameters,
+        ): void;
+      `,
+    )
+    .toEmitDiagnostics((result) => [
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+        pos: result.pos.target.pos,
+      },
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+        pos: result.pos.target.pos,
+      },
+    ]);
+});
+
+it("retains a diagnostic per alias sharing one operation template instantiation", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        model ExtraParameters {
+          /*target*/@query expand?: string;
+        }
+
+        @route("${pointPath}")
+        @get
+        op Read<Extra extends {}>(...ResourceInstanceParameters, ...Extra): void;
+
+        @route("/first")
+        interface FirstWidgets {
+          read is Read<ExtraParameters>;
+        }
+
+        @route("/second")
+        interface SecondWidgets {
+          read is Read<ExtraParameters>;
+        }
+      `,
+    )
+    .toEmitDiagnostics((result) => [
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+        pos: result.pos.target.pos,
+      },
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/no-query-in-point-op",
+        message:
+          "Query parameter 'expand' should be removed. Point operation 'get' MUST not have query parameters other than api-version.",
+        pos: result.pos.target.pos,
+      },
+    ]);
+});
+
+it("allows a project operation template alias with only api-version", async () => {
+  await tester
+    .expect(
+      `
+        ${service}
+
+        @route("${pointPath}")
+        @get
+        op Read<Parameters extends {}>(...Parameters): void;
+
+        op getWidget is Read<ResourceInstanceParameters>;
+      `,
+    )
+    .toBeValid();
+});
