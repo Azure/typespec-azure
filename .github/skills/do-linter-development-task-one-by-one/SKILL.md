@@ -139,7 +139,10 @@ in both Equivalent cases columns and plain numbers in comparison count cells;
 put endpoint multiplicity, partial/pending qualifications and policy limits in
 Explanation. Independently establish
 validity before matching. Require bounded saved-evidence analysis before an
-unknown disposition, and display confirmed/pending counts or justified bounds
+unknown disposition. Nest one-sided mechanisms under aligned category parents;
+distinguish Swagger/TypeSpec functional responsibility from the side that
+emitted each finding. Keep pending ownership and scope exclusions separate.
+Display confirmed/pending counts or justified bounds
 when complete totals are unsupported. Distinguish Not assessed, Unavailable and
 Not applicable; matching gaps must not erase independently established totals.
 State impacted-project and assessed-input-file count bases.

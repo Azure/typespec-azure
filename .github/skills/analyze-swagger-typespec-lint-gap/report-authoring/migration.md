@@ -42,18 +42,22 @@ do not establish operation-level, path-level, or API-version-level parity.
 Grouping by {{GROUPING_KEY}} produces **{{SWAGGER_ONLY_GROUPS_OR_STATUS}} Swagger-only**
 and **{{TYPESPEC_ONLY_GROUPS_OR_STATUS}} TypeSpec-only** observed cases alongside
 **{{SHARED_KEYS_OR_STATUS}}** shared keys. These dispositions are not validity totals.
+Bold parent rows are category totals; indented rows explain those totals and
+must not be added again. The linter columns identify where findings were observed,
+while the category identifies the responsible engine or unresolved decision.
 
-| Disposition                                                                    |                                                     Swagger-only |                                                     TypeSpec-only |
-| ------------------------------------------------------------------------------ | ---------------------------------------------------------------: | ----------------------------------------------------------------: |
-| **Swagger false positive**                                                     |             {{SWAGGER_FP_COUNT_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |                         {{TYPESPEC_SIDE_COUNT_OR_ZERO_OR_STATUS}} |
-| &nbsp;&nbsp;{{PLAIN_ENGLISH_MECHANISM_REPEAT_FOR_NONZERO_SUBCATEGORIES}}       |             {{SWAGGER_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |             {{TYPESPEC_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **TypeSpec rule / resolver issue**                                             |          {{SWAGGER_RULE_ISSUES_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |          {{TYPESPEC_RULE_ISSUES_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **TypeSpec platform / policy gap**                                             |             {{SWAGGER_PLATFORM_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |             {{TYPESPEC_PLATFORM_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **TypeSpec spec authoring**                                                    |            {{SWAGGER_AUTHORING_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |            {{TYPESPEC_AUTHORING_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| &nbsp;&nbsp;{{MECHANISM_EXAMPLES_AND_NEXT_ACTION_WITH_VERIFIED_TRACKING_LINK}} |             {{SWAGGER_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |             {{TYPESPEC_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **Valid finding or intentional difference**                                    | {{SWAGGER_VALID_OR_INTENTIONAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} | {{TYPESPEC_VALID_OR_INTENTIONAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **Needs investigation**                                                        |         {{SWAGGER_UNCLASSIFIED_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |         {{TYPESPEC_UNCLASSIFIED_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
-| **Total (unique observed cases)**                                              |                            **{{SWAGGER_ONLY_GROUPS_OR_STATUS}}** |                            **{{TYPESPEC_ONLY_GROUPS_OR_STATUS}}** |
+| Disposition                                                                    |                                             Swagger-only |                                             TypeSpec-only |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------: | --------------------------------------------------------: |
+| **Swagger False positives**                                                    |     {{SWAGGER_FP_COUNT_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |                 {{TYPESPEC_SIDE_COUNT_OR_ZERO_OR_STATUS}} |
+| &nbsp;&nbsp;{{PLAIN_ENGLISH_MECHANISM_REPEAT_FOR_NONZERO_SUBCATEGORIES}}       |     {{SWAGGER_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |     {{TYPESPEC_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
+| **TypeSpec False Positives**                                                   |                 {{SWAGGER_SIDE_COUNT_OR_ZERO_OR_STATUS}} |                   {{TYPESPEC_FP_COUNT_OR_ZERO_OR_STATUS}} |
+| **Functional issues - Swagger**                                                |           {{SWAGGER_FUNCTIONAL_CASES_OR_ZERO_OR_STATUS}} |               {{TYPESPEC_COUNTERPARTS_OR_ZERO_OR_STATUS}} |
+| **Functional issues - TypeSpec**                                               |               {{SWAGGER_COUNTERPARTS_OR_ZERO_OR_STATUS}} |           {{TYPESPEC_FUNCTIONAL_CASES_OR_ZERO_OR_STATUS}} |
+| &nbsp;&nbsp;{{MECHANISM_EXAMPLES_AND_NEXT_ACTION_WITH_VERIFIED_TRACKING_LINK}} |     {{SWAGGER_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |     {{TYPESPEC_SUBTOTAL_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
+| **TypeSpec Improvements**                                                      |                 {{SWAGGER_SIDE_COUNT_OR_ZERO_OR_STATUS}} |          {{TYPESPEC_IMPROVEMENT_CASES_OR_ZERO_OR_STATUS}} |
+| **Needs investigation**                                                        | {{SWAGGER_UNCLASSIFIED_AND_CASE_LINK_OR_ZERO_OR_STATUS}} | {{TYPESPEC_UNCLASSIFIED_AND_CASE_LINK_OR_ZERO_OR_STATUS}} |
+| **Outside comparison scope**                                                   |        {{SWAGGER_OUTSIDE_SCOPE_CASES_OR_ZERO_OR_STATUS}} |        {{TYPESPEC_OUTSIDE_SCOPE_CASES_OR_ZERO_OR_STATUS}} |
+| **Total (unique observed cases)**                                              |                    **{{SWAGGER_ONLY_GROUPS_OR_STATUS}}** |                    **{{TYPESPEC_ONLY_GROUPS_OR_STATUS}}** |
 
 _Comparison limit (overlapping, not additional cases):_
 {{VERSION_SCOPE_LIMIT_COUNTS_OVERLAPS_TRACKING_AND_SUPPORTED_QUALIFICATION}}.

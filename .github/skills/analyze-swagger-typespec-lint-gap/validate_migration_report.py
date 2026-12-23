@@ -36,6 +36,15 @@ COMPARISON_ROWS = [
     "Grouped cases (all observations)",
     "Raw diagnostics",
 ]
+ONE_SIDED_CATEGORIES = [
+    "Swagger False positives",
+    "TypeSpec False Positives",
+    "Functional issues - Swagger",
+    "Functional issues - TypeSpec",
+    "TypeSpec Improvements",
+    "Needs investigation",
+    "Outside comparison scope",
+]
 NOTE_LABELS = [
     "Count basis",
     "TypeSpec impact and files",
@@ -254,6 +263,29 @@ def validate_report(
     )
     if not one_sided or _visible_cell(one_sided[-1][0]) != "Total (unique observed cases)":
         errors.append("One-sided cases must end with 'Total (unique observed cases)'.")
+    parents = []
+    current_category = None
+    for row in one_sided:
+        if len(row) != 3:
+            continue
+        label = _visible_cell(row[0])
+        if label == "Total (unique observed cases)":
+            continue
+        if row[0].lstrip().startswith("&nbsp;&nbsp;"):
+            if current_category is None:
+                errors.append("One-sided mechanisms must appear under a parent category.")
+        else:
+            parents.append(label)
+            current_category = label if label in ONE_SIDED_CATEGORIES else None
+            if current_category is None:
+                errors.append(
+                    "One-sided mechanisms must be indented under a parent category; "
+                    "functional parents must identify Swagger or TypeSpec responsibility."
+                )
+    if parents != ONE_SIDED_CATEGORIES:
+        errors.append(
+            f"One-sided cases must use aligned parent categories in order: {ONE_SIDED_CATEGORIES}."
+        )
     behavior = _table(
         sections.get("## Function-level coverage", ""),
         "Function-level coverage",

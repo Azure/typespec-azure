@@ -458,6 +458,9 @@ Omit a separate original-requirement link from Scope and omit the Enablement PR
 bullet unless a PR is verified. Functional issues counts affected cases from
 confirmed required-behavior gaps, not code bugs or unresolved policy decisions.
 Explicitly map one-sided causes to their comparison row or pending disposition.
+Group mechanisms beneath aligned one-sided category parents. Qualify Functional
+issues parents with Swagger or TypeSpec responsibility; the finding's observed
+side does not establish which engine is wrong. Keep pending ownership separate.
 
 Use **Swagger linter** and **TypeSpec linter** in reader-facing prose, not
 "validator" and "native"; preserve identifiers, package names, filenames and

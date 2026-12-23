@@ -192,6 +192,23 @@ tracking links beside the mechanisms. Adapt causes to the actual rule, not the
 example's resource-specific classifications. Preserve useful primary categories
 with plain `0`; remove zero-only mechanism rows.
 
+Use the template's aligned bold parent categories, in order:
+**Swagger False positives**, **TypeSpec False Positives**,
+**Functional issues - Swagger**, **Functional issues - TypeSpec**,
+**TypeSpec Improvements**, **Needs investigation**, and **Outside comparison scope**.
+Place specific mechanisms as `&nbsp;&nbsp;` child rows under their parent,
+not as unrelated top-level categories. Sum parent totals only; child rows are
+breakdowns, not additional cases. Keep measured zero parent categories visible.
+
+The columns identify which linter emitted a finding; the category identifies
+the cause/responsibility. A Swagger-only finding is not automatically a Swagger
+bug: a missing TypeSpec predicate belongs under Functional issues - TypeSpec.
+A Swagger false positive belongs under Swagger False positives. A confirmed
+Swagger functional defect, when present, belongs under Functional issues - Swagger.
+Do not silently assign unknown exception/ownership decisions to either engine;
+keep them under Needs investigation until resolved. Scope exclusions are not
+automatically false positives.
+
 Use one primary cause per observed key so the one-sided totals reconcile.
 Map each primary cause explicitly to its Why diagnostic counts differ row,
 using the same cause name and a direct link or exact subtotal. If a cause is

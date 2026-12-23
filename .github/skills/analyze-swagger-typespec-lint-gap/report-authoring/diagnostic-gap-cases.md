@@ -95,6 +95,13 @@ positives, not Functional issues. The reachable external pricing case remains
 an exception-policy decision and must not inflate confirmed functional cases.
 Use exact matching cause names/subtotals between the difference table and
 One-sided cases. Keep an unresolved decision distinct from a missing check.
+Nest each mechanism under an aligned category parent. The unreferenced Compute
+mechanism belongs under Swagger False positives; the missing literal-name
+predicate belongs under Functional issues - TypeSpec, even though its observed
+unmatched findings are Swagger-only. A true Swagger functional defect belongs
+under Functional issues - Swagger. External-reference approval remains under
+Needs investigation, without inventing an engine owner. Parent totals and child
+breakdowns are not additive.
 
 ## Feed the lesson back into the skill
 

@@ -49,7 +49,14 @@ do not establish operation-level, path-level, or API-version-level parity.
 
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
-| Valid source-only declarations | 0 | [2](evidence-details.md#cases) |
+| **Swagger False positives** | 0 | 0 |
+| **TypeSpec False Positives** | 0 | 0 |
+| **Functional issues - Swagger** | 0 | 0 |
+| **Functional issues - TypeSpec** | 0 | 0 |
+| **TypeSpec Improvements** | 0 | [2](evidence-details.md#cases) |
+| &nbsp;&nbsp;Valid source-only declarations | 0 | 2 |
+| **Needs investigation** | 0 | 0 |
+| **Outside comparison scope** | 0 | 0 |
 | **Total (unique observed cases)** | **0** | **2** |
 
 ## Function-level coverage
@@ -339,6 +346,36 @@ class ValidateMigrationReportTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_one_sided_requires_aligned_parent_categories(self):
+        report = VALID_REPORT.replace("**Swagger False positives**", "**Shared dependency definitions**")
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("aligned parent categories" in error for error in errors), errors)
+
+    def test_one_sided_mechanisms_must_be_indented_under_a_category(self):
+        report = VALID_REPORT.replace(
+            "&nbsp;&nbsp;Valid source-only declarations", "Valid source-only declarations"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("under a parent category" in error for error in errors), errors)
+
+    def test_one_sided_child_cannot_precede_its_parent(self):
+        report = VALID_REPORT.replace(
+            "| **Swagger False positives**",
+            "| &nbsp;&nbsp;Orphan mechanism | 0 | 0 |\n| **Swagger False positives**",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("under a parent category" in error for error in errors), errors)
+
+    def test_one_sided_functional_categories_identify_the_responsible_engine(self):
+        report = VALID_REPORT.replace("**Functional issues - TypeSpec**", "**Functional issues**")
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("aligned parent categories" in error for error in errors), errors)
 
     def test_old_headings_and_missing_one_sided_table_fail(self):
         bad = VALID_REPORT.replace("## Scope", "## 1. Scope").replace(
