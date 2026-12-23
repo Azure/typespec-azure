@@ -61,6 +61,10 @@ similar property name as sufficient evidence by itself.
 The [pinned `PostResponseCodes` assessment](https://github.com/msyyc/typespec-azure/blob/c944ef8997e5aa302516b9457fd11f02ca62d44e/migration-evidence/tasks/no-empty-post-response/migration.md)
 measured a selected synchronous-body slice, not the whole TypeSpec collection.
 Use it to distinguish that narrower result from a proposed combined assessment.
+The [executed three-rule field test](https://github.com/msyyc/typespec-azure/blob/321c9e0ccf3e1895140edd3729db73caf416070f/migration-evidence/tasks/no-empty-post-response/combined-assessment/README.md)
+and [captured code-backed cases](https://github.com/msyyc/typespec-azure/blob/321c9e0ccf3e1895140edd3729db73caf416070f/migration-evidence/tasks/no-empty-post-response/combined-assessment/cases.md)
+retain actual callback/retention, final-result, policy, scope and public-replay
+evidence. Reuse the method and controls, not its counts or adjudications.
 The [original Swagger function](https://github.com/Azure/azure-openapi-validator/blob/6243cb01c16c7535cd3b8df6f45fbeb3c095ed7f/packages/rulesets/src/spectral/functions/post-response-codes.ts)
 has several checks. Candidate responsibilities at assessed source
 `55820832e75f11c63c12a12469c6d4a15b561b47` are:
