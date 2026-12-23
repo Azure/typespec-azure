@@ -134,6 +134,11 @@ source-policy validity separate from approval to retire a frozen Swagger check.
 When the native requirement and its source witness establish validity, retain
 that independent result even if the common comparison contract still needs a
 decision. Unresolved policy alignment does not make every native count unknown.
+If the documents themselves conflict and their authority is unresolved, do not
+promote source-code compliance into confirmed validity. Keep the known
+confirmed/pending groups visible, independently of complete execution and
+pairing evidence. Preserve immutable captured data, but version the reviewed
+adjudication and its expected replay metrics separately from a bundled draft.
 
 Also distinguish selected HTTP metadata from actual emitted inventory.
 [DeploymentStacks' C#-scoped operation](https://github.com/Azure/azure-rest-api-specs/blob/6eeeaa99a3a7dea8eef4592a6a238fe2c6c129cc/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/client.tsp#L20-L55)
