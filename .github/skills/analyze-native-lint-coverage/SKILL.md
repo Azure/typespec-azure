@@ -47,9 +47,13 @@ It is not the AutoRest production configuration or a native-engine staging run.
 Use an explicit mapping per analyzer invocation. Record validator IDs, native IDs,
 semantic checks supplied by each native rule, audience, rule options, alignment
 profile, and supporting violating/compliant tests in the migration evidence.
-This is a reviewable mapping record, not a new CLI manifest format. Groups need
-the queue's [per-member intake and admission](../do-linter-development-task-one-by-one/native-first.md#input-and-group-admission)
-even when this skill runs independently.
+This is a reviewable mapping record, not a new CLI manifest format. Many-to-one
+groups need the queue's
+[per-member intake and admission](../do-linter-development-task-one-by-one/native-first.md#input-and-group-admission)
+even when this skill runs independently. One-to-many evidence assessments use the
+[check-to-owner procedure](../do-linter-development-task-one-by-one/native-first.md#one-to-many-gap-assessments),
+not the requirement that an implementation group have one coherent native owner.
+Do not merge released native rules merely to fit an implementation task.
 
 | Mapping                                    | Procedure                                                                                                                                                                 |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -62,6 +66,16 @@ Repeated distinct `--validator-rule` values are supported; duplicate IDs and
 multiple validators combined with multiple native rules are rejected. Separate
 historical member comparisons remain scoped evidence; do not add their shared
 native counts together.
+
+For one-to-many mappings, capture the whole selected native set at one pinned
+candidate/closure over the same population. Keep each rule's configured,
+suppressed and attributed contribution, plus distinct overlapping warnings.
+One original check can have several owning warnings; the tool's combined raw
+count is not a proven count of equivalent checks. Filter mixed-rule checks,
+prove any shared overlap grouping, and investigate checks with no native owner.
+Explicit acceptance in native code is not approval to retire a different
+original requirement. Do not infer full coverage from a smaller rule's matched
+slice or from the presence of several plausible rule IDs.
 
 For already-merged rules that share the exact same candidate, frozen specs
 commit, and pinned shared Swagger baseline, pass `--batch-manifest <json-path>`
@@ -91,8 +105,8 @@ full-population source/Swagger observations and the existing acceptance gates.
 Native finding counts and comparison metrics are not applicable, not zero or
 equivalent. Successful compilation alone does not prove native enforcement.
 
-For many-to-one comparisons, a shared native rule can report checks unrelated
-to the selected Swagger rule. Matching project sets can therefore hide a missing
+For either multi-rule mapping, a native rule can report checks unrelated
+to the selected Swagger checks. Matching project sets can therefore hide a missing
 check. Verify each validator's material checks with discriminating violating and
 compliant fixtures, inspect the relevant native findings, and explain broader
 native behavior. First follow the shared

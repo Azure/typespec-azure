@@ -1,12 +1,12 @@
 ---
 name: analyze-swagger-typespec-lint-gap
-description: Investigate coverage or diagnostic-count gaps between a Swagger validator rule and its migrated TypeSpec lint rule, determine functional equivalence, and document the evidence. Use when reports disagree, project coverage differs, or Swagger and TypeSpec diagnostic totals do not match.
+description: Investigate coverage or diagnostic-count gaps between Swagger rules and mapped TypeSpec lint rules, including one Swagger rule split across several TypeSpec rules. Determine check-level coverage and document the evidence when reports or diagnostic totals disagree.
 ---
 
 # Analyze Swagger and TypeSpec Lint Gaps
 
-Investigate differences between a Swagger validator rule and its migrated
-TypeSpec lint rule without assuming that raw diagnostic counts must be equal.
+Investigate differences between Swagger rules and their mapped TypeSpec lint
+rules without assuming that raw diagnostic counts must be equal.
 Produce reproducible evidence, assess coverage, then recommend the smallest
 justified action through **Gap analysis and decision**. Analysis does not
 authorize production edits; keep report-only tasks report-only.
@@ -20,7 +20,7 @@ with an explicit cost/budget. Old findings cannot validate changed rule code.
 
 For official-package runs, prefer the immutable baseline and candidate receipts
 from [/analyze-native-lint-coverage](../analyze-native-lint-coverage/SKILL.md).
-For explicit many-to-one tasks, apply the
+For one-to-many and admitted many-to-one assessments, apply the
 [combined-count policy](../do-linter-development-task-one-by-one/native-first.md#counts-completeness-and-correspondence):
 comparable diagnostic counts per project are primary; project sets remain
 population/regression guards and per-member tests prove completeness. Preserve
@@ -41,7 +41,7 @@ questions or execution failures still block the relevant conclusion.
 Collect or identify:
 
 - Swagger validator rule ID.
-- Mapped TypeSpec lint rule ID.
+- Every assessed TypeSpec lint rule ID and the checks supplied by each.
 - Spec repo or lint-diff worktree.
 - For native runs: completed baseline identity, actual specs/closure, candidate
   source/artifacts, comparison profile and successful/failed project inventory.
@@ -56,6 +56,19 @@ Collect or identify:
 
 If a report provides only aggregate counts, explicitly record that individual
 unmatched projects cannot be reconstructed from it.
+
+For one Swagger rule split across several existing TypeSpec rules, follow the
+[one-to-many assessment procedure](../do-linter-development-task-one-by-one/native-first.md#one-to-many-gap-assessments).
+Keep one original-rule requirement inventory and a check-to-owner/control matrix.
+Preserve actual traversal, source-target retention, activation, suppressions and
+the assessed closure for every owner. A related owning predicate is not measured
+coverage; a suppressed warning needs execution evidence; a different allowed set
+is not automatically approved policy. Do not leave all broader checks unassessed
+solely because the selected implementation PR changes only one owner, or credit
+the other owners without inspecting and measuring them. Fresh execution remains
+subject to authorization, the declared cost/budget and full-population gates.
+Keep narrower selected-rule results separately scoped; general many-to-many
+assessment remains deferred.
 
 ## Workflow
 
