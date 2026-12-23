@@ -168,11 +168,6 @@ If you'd like to contribute to this library, please read the [contributing guide
 [defaultazurecredential]: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/identity/identity#defaultazurecredential
 `;
 
-const apiReferenceTemplate = `{{#if apiRefURL}}
-- [API reference documentation]({{ apiRefURL }})
-{{/if}}
-`;
-
 /**
  * Meta data information about the service, the package, and the client.
  */
@@ -227,34 +222,6 @@ export function hasClientNameChanged(model: ClientModel, existingReadmeContent: 
   }
 }
 
-export function updateReadmeFile(
-  model: ClientModel,
-  existingReadmeContent: string,
-): { path: string; content: string } | undefined {
-  try {
-    const metadata = createMetadata(model) ?? {};
-
-    const newApiRefLink = renderTemplate(
-      apiReferenceTemplate,
-      metadata as Record<string, unknown>,
-    ).trim();
-
-    if (!newApiRefLink) {
-      return { path: "README.md", content: existingReadmeContent };
-    }
-
-    const apiRefRegex =
-      /^- \[API reference documentation\]\(https:\/\/learn\.microsoft\.com\/javascript\/api\/[^)]+\)$/m;
-    const updatedContent = existingReadmeContent.replace(apiRefRegex, (match) =>
-      match ? newApiRefLink : match,
-    );
-
-    return { path: "README.md", content: updatedContent };
-  } catch {
-    return;
-  }
-}
-
 /**
  * Returns meta data information about the service, the package, and the client.
  * @param codeModel - include the client details
@@ -264,7 +231,6 @@ function createMetadata(model: ClientModel): Metadata | undefined {
   if (!model.options || !model.options.packageDetails) {
     return;
   }
-  // const packageDetails = model.options.packageDetails;
   const { packageDetails, azureOutputDirectory, serviceInfo } = model.options;
 
   const repoURL = "https://github.com/Azure/azure-sdk-for-js";
@@ -273,19 +239,9 @@ function createMetadata(model: ClientModel): Metadata | undefined {
     relativePackageSourcePath && `${repoURL}/tree/main/${relativePackageSourcePath}`;
 
   const clientPackageName = packageDetails?.name;
+  const encodedPackageName = clientPackageName ? encodeURIComponent(clientPackageName) : undefined;
   const clientClassName = getClientName(model);
   const serviceName = getServiceName(model);
-  let apiRefUrlQueryParameter: string = "";
-  if (!packageDetails?.version && model.apiVersionInfo?.defaultValue) {
-    if (model.apiVersionInfo?.defaultValue?.toLowerCase().includes("preview")) {
-      apiRefUrlQueryParameter = "?view=azure-node-preview";
-    }
-  } else {
-    const packageVersion = packageDetails.version ?? "1.0.0-beta.1";
-    if (packageVersion.includes("beta")) {
-      apiRefUrlQueryParameter = "?view=azure-node-preview";
-    }
-  }
 
   return {
     serviceName,
@@ -294,10 +250,14 @@ function createMetadata(model: ClientModel): Metadata | undefined {
     clientDescriptiveName: `${serviceName} client`,
     description: serviceInfo?.description ?? packageDetails.description,
     packageSourceURL: packageSourceURL,
-    packageNPMURL: `https://www.npmjs.com/package/${clientPackageName}`,
+    packageNPMURL: encodedPackageName
+      ? `https://www.npmjs.com/search?q=${encodedPackageName}`
+      : undefined,
     samplesURL:
       model.options.generateSample && packageSourceURL ? `${packageSourceURL}/samples` : undefined,
-    apiRefURL: `https://learn.microsoft.com/javascript/api/${clientPackageName}${apiRefUrlQueryParameter}`,
+    apiRefURL: encodedPackageName
+      ? `https://learn.microsoft.com/javascript/api/?term=${encodedPackageName}`
+      : undefined,
     azureArm: Boolean(model.options.azureArm),
     addCredentials: model.options.addCredentials,
     generateTest: model.options.generateTest,

@@ -42,6 +42,8 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/lro-response-mismatch`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/lro-response-mismatch)                                         | Ensure that the final result of a long-running operation matches the response.                                                                                                                                                                        |
 | [`@azure-tools/typespec-azure-resource-manager/missing-error-response`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/missing-error-response)                                       | ARM operations must include a generic @error response for otherwise undeclared failure status codes.                                                                                                                                                  |
 | [`@azure-tools/typespec-azure-resource-manager/use-standard-error`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-standard-error)                                               | Non-HEAD operations must define a response marked with @error and use ErrorResponse from ARM common types for marked error payloads.                                                                                                                  |
+| [`@azure-tools/typespec-azure-resource-manager/use-standard-operations-response`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-standard-operations-response)                   | Provider operations endpoints must return the standard Azure.ResourceManager.CommonTypes.OperationListResult model.                                                                                                                                   |
+| [`@azure-tools/typespec-azure-resource-manager/arm-resource-action-attachment`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-action-attachment)                       | Resource actions should be attached to the resource identified by the full operation path.                                                                                                                                                            |
 | [`@azure-tools/typespec-azure-resource-manager/arm-resource-action-no-segment`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-action-no-segment)                       | `@armResourceAction` should not be used with `@segment`.                                                                                                                                                                                              |
 | [`@azure-tools/typespec-azure-resource-manager/arm-resource-duplicate-property`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-duplicate-property)                     | Warn about duplicate properties in resources.                                                                                                                                                                                                         |
 | [`@azure-tools/typespec-azure-resource-manager/arm-resource-invalid-envelope-property`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-invalid-envelope-property)       | Check for invalid resource envelope properties.                                                                                                                                                                                                       |
@@ -52,6 +54,7 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/use-api-version`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-api-version)                                                     | Validate ARM Resource operations include the api-version parameter referencing Azure.ResourceManager.CommonTypes.ApiVersionParameter.                                                                                                                 |
 | [`@azure-tools/typespec-azure-resource-manager/use-application-json-content-type`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-application-json-content-type)                 | ARM operations must only use application/json content types in request and response bodies.                                                                                                                                                           |
 | [`@azure-tools/typespec-azure-resource-manager/use-operation-decorator`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-operation-decorator)                                     | Validate ARM Resource operations use the correct decorator for the HTTP verb.                                                                                                                                                                         |
+| [`@azure-tools/typespec-azure-resource-manager/use-provider-operation-verb`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-provider-operation-verb)                             | Require GET or POST for ARM provider operations.                                                                                                                                                                                                      |
 | [`@azure-tools/typespec-azure-resource-manager/arm-resource-path-segment-invalid-chars`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-path-segment-invalid-chars)     | Arm resource name must contain only alphanumeric characters.                                                                                                                                                                                          |
 | [`@azure-tools/typespec-azure-resource-manager/arm-resource-provisioning-state`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-provisioning-state)                     | Check for properly configured provisioningState property.                                                                                                                                                                                             |
 | [`@azure-tools/typespec-azure-resource-manager/version-progression`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/version-progression)                                             | Validate that ARM service versions all use unique dates and are declared in strictly increasing chronological order.                                                                                                                                  |
@@ -100,6 +103,10 @@ Available ruleSets:
 | [`@azure-tools/typespec-azure-resource-manager/no-resource-name-conflict`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-name-conflict)                                 | ARM resources must have unique logical resource names.                                                                                                                                                                                                |
 | [`@azure-tools/typespec-azure-resource-manager/no-resource-duplicates`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-resource-duplicates)                                       | ARM resource instances must resolve to a single resource per resource type and instance path.                                                                                                                                                         |
 | [`@azure-tools/typespec-azure-resource-manager/require-error-decorator`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/require-error-decorator)                                     | Require @error on 4xx and 5xx response models, except HEAD 404 responses.                                                                                                                                                                             |
+| [`@azure-tools/typespec-azure-resource-manager/tracked-resource-required-operations`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/tracked-resource-required-operations)           | Tracked ARM resources must define PUT and PATCH lifecycle operations.                                                                                                                                                                                 |
+| [`@azure-tools/typespec-azure-resource-manager/resource-missing-list`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/resource-missing-list)                                         | ARM resources must have a list operation at their containing or parent scope.                                                                                                                                                                         |
+| [`@azure-tools/typespec-azure-resource-manager/model-as-resource`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/model-as-resource)                                                 | Model resource-shaped ARM operations as resource operations.                                                                                                                                                                                          |
+| [`@azure-tools/typespec-azure-resource-manager/provider-or-resource-operation`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/provider-or-resource-operation)                       | Ensure ARM operations are associated with registered resources or explicitly marked as provider operations.                                                                                                                                           |
 
 ## Decorators
 
@@ -125,6 +132,7 @@ Available ruleSets:
 - [`@featureFiles`](#@featurefiles)
 - [`@identifiers`](#@identifiers)
 - [`@locationResource`](#@locationresource)
+- [`@providerOperation`](#@provideroperation)
 - [`@resourceBaseType`](#@resourcebasetype)
 - [`@resourceGroupResource`](#@resourcegroupresource)
 - [`@singleton`](#@singleton)
@@ -572,6 +580,24 @@ See more details on [different Azure Resource Manager resource type here.](https
 
 None
 
+#### `@providerOperation`
+
+Marks an operation as a provider operation rather than an operation on a resource.
+Standard provider action and operations list templates apply this decorator automatically.
+Use resource operation templates or decorators for operations on registered resource models.
+
+```typespec
+@Azure.ResourceManager.providerOperation
+```
+
+##### Target
+
+`Operation`
+
+##### Parameters
+
+None
+
 #### `@resourceBaseType`
 
 This decorator sets the base type of the given resource, indicating where in the
@@ -750,6 +776,8 @@ model ContosoApplianceAgent is TrackedResource<ContosoApplianceProperties> {
 - [`@feature`](#@feature)
 - [`@featureOptions`](#@featureoptions)
 - [`@features`](#@features)
+- [`@nonStandardResource`](#@nonstandardresource)
+- [`@nonStandardResourceOperation`](#@nonstandardresourceoperation)
 - [`@renamePathParameter`](#@renamepathparameter)
 
 #### `@armExternalType`
@@ -882,6 +910,72 @@ The service namespace
 | Name     | Type   | Description                         |
 | -------- | ------ | ----------------------------------- |
 | features | `Enum` | The enum that contains the features |
+
+#### `@nonStandardResource`
+
+Registers a model as an Azure Resource Manager resource without requiring the model to follow
+the standard resource shape. The model's properties, the visibility of its `name` property
+and its emitted schema are left unchanged.
+
+ARM operation templates can use a decorated model without requiring it to extend a
+standard resource model. Other template requirements still apply.
+
+This decorator should only be used to describe existing stable APIs whose resource models
+cannot be expressed using the standard resource templates without a breaking change.
+New resources should use `TrackedResource`, `ProxyResource` or `ExtensionResource`.
+
+If the model has a `name` property with `@key` and `@segment` decorators, those are used as the
+resource name parameter and resource type segment. Otherwise, this information comes from the
+resource operations associated with the model.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(options?: valueof Azure.ResourceManager.Legacy.NonStandardResourceOptions)
+```
+
+##### Target
+
+The model to register as a resource
+`Model`
+
+##### Parameters
+
+| Name    | Type                                                                | Description                                          |
+| ------- | ------------------------------------------------------------------- | ---------------------------------------------------- |
+| options | [valueof `NonStandardResourceOptions`](#nonstandardresourceoptions) | Options for customizing the behavior of the resource |
+
+##### Examples
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResource(#{ isAzureResource: true })
+model Widget {
+  @key("widgetName")
+  @segment("widgets")
+  @path
+  name: string;
+
+  properties?: WidgetProperties;
+}
+```
+
+#### `@nonStandardResourceOperation`
+
+Overrides the ARM resource metadata associated with an operation.
+
+```typespec
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(resourceType: Model, options: valueof Azure.ResourceManager.Legacy.NonStandardResourceOperationOptions)
+```
+
+##### Target
+
+The operation to associate with the resource.
+`Operation`
+
+##### Parameters
+
+| Name         | Type                                                                                  | Description                      |
+| ------------ | ------------------------------------------------------------------------------------- | -------------------------------- |
+| resourceType | `Model`                                                                               | The associated resource model.   |
+| options      | [valueof `NonStandardResourceOperationOptions`](#nonstandardresourceoperationoptions) | ARM resource operation metadata. |
 
 #### `@renamePathParameter`
 

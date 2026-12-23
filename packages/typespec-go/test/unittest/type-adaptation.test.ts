@@ -290,19 +290,6 @@ describe("Recursive type adaptation", () => {
     expect(child).toContain("ElementID *string");
   });
 
-  it("rejects a discriminated base type as a union variant", async () => {
-    await expect(
-      emitGoFor(`
-        @service namespace Test;
-        @discriminator("kind")
-        model Fish { kind: string; }
-        model Shark extends Fish { kind: "shark"; }
-        model Tank { resident: Fish | string; }
-        @route("/tank") @get op getTank(): Tank;
-      `),
-    ).rejects.toThrow("discriminated base type Fish is not supported as a union variant");
-  });
-
   it("adapts a discriminated hierarchy without JSON usage", async () => {
     const files = await emitGoFor(`
       @service namespace Test;
@@ -460,6 +447,80 @@ describe("Recursive type adaptation", () => {
       `),
     ).rejects.toThrow(
       /the Go variable CloudSovereignCloud for service configuration "sovereign_cloud" collides with another declaration in the package/,
+    );
+
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        model PublicAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/public/token";
+          scopes: ["https://public.example.com/.default"];
+        }]>;
+        model SovereignAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/sovereign/token";
+          scopes: ["https://sovereign.example.org/.default"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "https://public.example.com",
+            authentication: typeref(PublicAuth),
+          },
+          sovereign_cloud: #{
+            endpoint: "https://sovereign.example.org",
+            authentication: typeref(SovereignAuth),
+          },
+        };
+
+        @@clientServiceAudience(Test, #{ members: #{ sovereign_cloud: exact("ServiceName") } }, "go");
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /the Go variable ServiceName for service configuration "sovereign_cloud" collides with another declaration in the package/,
+    );
+  });
+
+  it("rejects @clientServiceAudience member overrides when TCGC does not synthesize the audience", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        model PublicAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/public/token";
+          scopes: ["https://public.example.com/user_impersonation"];
+        }]>;
+        model SovereignAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/sovereign/token";
+          scopes: ["https://sovereign.example.org/user_impersonation"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "https://public.example.com",
+            authentication: typeref(PublicAuth),
+          },
+          sovereign_cloud: #{
+            endpoint: "https://sovereign.example.org",
+            authentication: typeref(SovereignAuth),
+          },
+        };
+
+        @@clientServiceAudience(Test, #{ members: #{ sovereign_cloud: exact("MySovereign") } }, "go");
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /@clientServiceAudience member override for service configuration "sovereign_cloud" requires every service configuration's OAuth2 scope to have the form "<audience>\/\.default"/,
     );
   });
 
