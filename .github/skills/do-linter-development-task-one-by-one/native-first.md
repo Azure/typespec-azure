@@ -286,7 +286,7 @@ enabled in `azure-rest-api-specs`** (no native implementation edits required):
   `<user>/typespec-azure` under `migration-evidence/tasks/<task-id>/`. For `M:1`
   rules whose TypeSpec target already has a published shared evidence branch for
   sibling Swagger rules, refresh and expand that existing shared `migration.md`
-  and per-member notes coherently as a whole under the four-section report
+  and per-member notes coherently as a whole under the six-section report
   contract. Keep dashboard updates (such as `swagger-linter-status`) strictly
   out of scope unless explicitly requested; when dashboard link updates are
   requested (or when a report transitions from a commit SHA to an `evidence/*`

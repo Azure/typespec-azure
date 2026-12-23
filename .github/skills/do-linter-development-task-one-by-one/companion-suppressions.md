@@ -201,7 +201,7 @@ add its verified PR URL in a peer `## Companion suppression PR` section
 after Migration report using the
 [description contract](../shared/migration-pr-description.md), preserving the
 original headings, source links and report URL. Link back in the companion's
-description and update report NOTES, subject to the private disclosure boundary.
+description and update report Notes, subject to the private disclosure boundary.
 For a private companion, the PR URL may be public, but its report and diagnostic
 evidence remain private. Verify actual pushed heads, file scope,
 descriptions and links; do not treat source/diff inspection as compilation proof.

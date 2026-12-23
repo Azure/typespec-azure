@@ -117,20 +117,44 @@ Treat full coverage as an expensive, justified checkpoint after coherent edits
 stabilize, not a per-edit debugger. Preserve all final verification/review gates.
 
 Both flows must create or refresh `migration.md` under the shared
-[four-section report plus NOTES contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
+[six-section report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
+Before authoring, read its [guide and glossary](../analyze-swagger-typespec-lint-gap/report-authoring/GUIDANCE.md),
+[template](../analyze-swagger-typespec-lint-gap/report-authoring/migration.md)
+and pinned [worked example](https://github.com/msyyc/lint-migration-skills/blob/78469e90caf617a1684db981fa762f9c589cb758/migration-evidence/tasks/resource-missing-list-6356/migration.md).
+Before diagnostic-gap analysis, read the
+[reusable source/emission cases](../analyze-swagger-typespec-lint-gap/report-authoring/diagnostic-gap-cases.md).
+For every user feedback item, apply the
+[feedback-to-skill review](../shared/analysis-first-lint-migration.md#learn-from-workflow-feedback)
+and update coupled guidance/checks when the lesson is reusable.
+Pass these contract paths and their hashes to phase owners and reviewers.
 Apply its whole-report refresh/read gate to the main report and all member notes,
 and its [assessment/publication gate](../analyze-swagger-typespec-lint-gap/SKILL.md#assessment-and-publication-gate)
 before making current-source claims. Preserve all investigation/acceptance gates;
 **Gap analysis and decision** separates coverage from recommended action.
-Require the shared contract's explicit **Assessed coverage** summary in
-section 2, with scoped quantitative evidence and honest unassessed limits;
-a raw-diagnostic scorecard alone is not an assessment.
+Use Scope, Coverage, Why diagnostic counts differ, One-sided cases,
+Function-level coverage and Notes, in that order. Require the template's five
+Coverage metrics and exact seven-row comparison order. Separate complete valid
+grouped findings from observed keys/raw diagnostics. Use one shared overlap count
+in both Equivalent cases columns and plain numbers in comparison count cells;
+put endpoint multiplicity, partial/pending qualifications and policy limits in
+Explanation. Independently establish
+validity before matching. Require bounded saved-evidence analysis before an
+unknown disposition. Nest one-sided mechanisms under aligned category parents;
+distinguish Swagger/TypeSpec functional responsibility from the side that
+emitted each finding. Keep pending ownership and scope exclusions separate.
+Display confirmed/pending counts or justified bounds
+when complete totals are unsupported. Distinguish Not assessed, Unavailable and
+Not applicable; matching gaps must not erase independently established totals.
+State impacted-project and assessed-input-file count bases.
+A raw-diagnostic scorecard or shared-key overlap alone is not an assessment.
 
 On every refresh, rewrite `migration.md` as a coherent whole for human readers,
-not an append-only update to the original. Rework all four sections and NOTES
+not an append-only update to the original. Rework all six sections
 from the reconciled assessment; replace stale or duplicated explanations, not
 just the newest numbers. Preserve required evidence and honest limitations, with
 one consistent account of coverage, remaining gaps and recommended actions.
+Preserve substantive explanations, case mechanisms, examples, tracking links and
+overlapping comparison limits; concise Coverage does not mean abbreviated analysis.
 
 All rule PR descriptions follow the shared
 [PR body contract](../shared/migration-pr-description.md): original Swagger

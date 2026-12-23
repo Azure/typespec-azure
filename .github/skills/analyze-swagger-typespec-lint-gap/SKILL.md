@@ -59,6 +59,12 @@ unmatched projects cannot be reconstructed from it.
 
 ## Workflow
 
+Before investigating count or owner gaps, read the
+[reusable diagnostic-gap cases](report-authoring/diagnostic-gap-cases.md).
+They provide hypotheses and verified counterexamples, not automatic classifications.
+Apply the shared [feedback-to-skill review](../shared/analysis-first-lint-migration.md#learn-from-workflow-feedback)
+on every user feedback item.
+
 ### 1. Reconcile the two coverage reports
 
 When historical coverage reports underpin the disputed claim, examine both
@@ -188,7 +194,7 @@ compliant control. Run the owning native package's tests and injected-package
 controls for official runs. For legacy fixture runs, use the repository's
 validation command and `audit:noise` to find incidental or unmapped diagnostics.
 
-For every behavior row in section 4, verify the claimed predicate, exemption,
+For every Function-level coverage row, verify the claimed predicate, exemption,
 and test coverage directly in the actual Swagger and TypeSpec rule source/test
 files (`file:line`), rather than summarizing from memory or prior reports.
 When genuine Swagger corpus violations are zero (or `< 5`, including baselines
@@ -209,9 +215,10 @@ counts per project are the primary numerical signal. Define and justify the
 comparison unit, then investigate directional and absolute/relative gaps.
 
 Keep the original configured totals in machine-readable evidence. For the
-reader-facing comparison, count individual diagnostics within the original
+raw-diagnostic comparison, count individual diagnostics within the original
 Swagger rules' assessed policy and population, including corresponding captured
-suppressed diagnostics. Filter a mixed TypeSpec rule by its actual checks, not
+suppressed diagnostics. Keep these raw observations separate from the report's
+valid grouped totals. Filter a mixed TypeSpec rule by its actual checks, not
 its rule ID alone. Preserve the inclusion/exclusion ledger and distinguish this
 scoped observed total from the unfiltered configured total. Do not exclude an
 in-scope TypeSpec-only finding merely because Swagger did not report it.
@@ -423,217 +430,69 @@ python -X utf8 .github\skills\analyze-swagger-typespec-lint-gap\validate_migrati
   <path-to-migration.md> --check-members --git-repo <evidence-worktree> --git-ref HEAD
 ```
 
-Fix every reported heading, table-schema, terminology, boilerplate-stub, or
-missing/uncommitted relative-link error before pushing.
+Fix every reported heading, table-schema, terminology, unresolved-token,
+boilerplate-stub, or missing/uncommitted relative-link error before pushing.
+The validator checks presentation and links, not validity, correspondence,
+arithmetic, coverage acceptance or the required execution gates.
 
 ### Reader-facing report
 
-Keep `migration.md` concise and focused on reviewer-facing analysis. Use
-**Swagger linter** and **TypeSpec linter** in reader-facing prose, not
-"validator" and "native". Preserve actual package names, source identifiers,
-receipt fields, filenames and quoted diagnostics unchanged.
+Before writing or refreshing a report, read the
+[authoring guide and shared glossary](report-authoring/GUIDANCE.md),
+[copyable template](report-authoring/migration.md), and pinned
+[`resource-missing-list` example](https://github.com/msyyc/lint-migration-skills/blob/78469e90caf617a1684db981fa762f9c589cb758/migration-evidence/tasks/resource-missing-list-6356/migration.md).
+The guide and template define the report presentation; the example demonstrates
+analytical depth, not reusable counts or approved policy.
 
-On an assessment refresh, first reconcile one underlying assessment, then
-rewrite the complete main report and all member notes together for human readers. Treat the whole
-document as editable, not as an original narrative to preserve with appended
-updates. Rework all four sections and NOTES into a single current explanation;
-do not only add corrections, patch newly changed findings or replace a few
-counts. Replace superseded tables, classifications and summaries, and remove
-stale or duplicated prose so readers do not have to reconcile old and new
-conclusions.
-Reader-appropriate aggregations may differ while remaining traceable to that
-assessment; do not impose one rule's grouping or data constants on other rules.
-Preserve all audit, recovery and semantic evidence through direct links, without
-repeating provenance/accounting or introducing competing taxonomies.
-An editorial-only cleanup may retain unchanged sections after verifying that
-their counts, scopes and linked evidence remain consistent.
+Use six unnumbered sections, in order: **Scope**, **Coverage**,
+**Why diagnostic counts differ**, **One-sided cases**, **Function-level coverage**,
+**Notes**. Coverage has one five-column row of valid grouped totals, a supported
+percentage, impacted TypeSpec projects and assessed TypeSpec input files.
+The seven-row difference table keeps observed grouped cases and raw diagnostics
+separate from validity. Equivalent cases repeats one proven common overlap
+count in both linter columns, not different engine endpoint totals. Use plain
+numbers in measured comparison cells and put units, pending/subtotal qualifiers
+and policy limits in Explanation. Do not use the retired four-section/raw-only scorecard
+or require its old `Assessed coverage`/`Analysis` boilerplate.
+Omit a separate original-requirement link from Scope and omit the Enablement PR
+bullet unless a PR is verified. Functional issues counts affected cases from
+confirmed required-behavior gaps, not code bugs or unresolved policy decisions.
+Explicitly map one-sided causes to their comparison row or pending disposition.
+Group mechanisms beneath aligned one-sided category parents. Qualify Functional
+issues parents with Swagger or TypeSpec responsibility; the finding's observed
+side does not establish which engine is wrong. Keep pending ownership separate.
 
-Use exactly four numbered sections followed by an unnumbered `NOTES` section:
+Use **Swagger linter** and **TypeSpec linter** in reader-facing prose, not
+"validator" and "native"; preserve identifiers, package names, filenames and
+quoted diagnostics. Keep the report concise without removing useful analytical
+prose, cause subcategories, examples, tracking links or overlapping scope limits.
+On a refresh, reconcile one underlying assessment and rewrite all six sections
+and member reports as a coherent whole. Replace stale conclusions throughout;
+do not append corrections or only patch the newest numbers.
 
-1. **Scope.** Name the TypeSpec linter and hyperlink every original Swagger
-   linter ID to verified documentation or implementation. Add the original
-   migration linter PR link when one exists. Include only that mapping and PR
-   link: no equivalence verdict, validation history, counts or proposed actions.
-2. **Coverage.** State the assessed project population and any failed or
-   unassessed projects. Use a three-column table: **Count**, **Swagger linter**,
-   **TypeSpec linter**, containing only **Reported diagnostics**. These are
-   individual diagnostic occurrences within the stated comparison scope, not
-   projects, routes, grouped checks or equivalent defects. Do not add a grouped
-   count row or silently substitute normalized values.
+Establish each linter's validity independently before matching across linters.
+Missing correspondence limits equivalent-case and recall claims, not otherwise
+established valid totals. Complete bounded saved-evidence analysis and inventory
+recovery before declaring a metric unknown. Coverage may show exact counts,
+confirmed/pending counts or justified bounds; comparison cells keep numeric
+subtotals with qualifications in Explanation. Distinguish Not assessed,
+Unavailable and Not applicable instead of hiding known subtotals behind `N/A`.
+Explain the precise remaining evidence or decision in Notes. Retain configured/scoped raw counts,
+captured suppressions, exclusions and complete signed reconciliation in linked
+evidence. The new presentation does not waive any investigation, acceptance,
+validation, review, recovery or replay requirement.
 
-   Include captured suppressed diagnostics attributed to the original Swagger
-   checks, whether emitted by the selected rule or an existing owning rule.
-   Count each distinct diagnostic once across members; do not collapse different
-   diagnostics for the same check. Source inspection or predicted findings are
-   not captured diagnostics. State the configured, excluded and suppressed
-   components and preserve their identities in linked evidence. If suppression
-   inspection covers only an affected subset, label the total as observed in
-   that subset; never claim an exhaustive suppression-inclusive corpus count.
+Before publication, read the whole main report, all member reports and linked
+conclusions together. Verify the table units, project/file bases, same-scope
+signed differences, suppressed callbacks, excluded checks and evidence-backed
+coverage/action decisions. Keep remaining gaps and pending approvals visible,
+without declaring blanket equivalence or migration acceptance.
 
-   For a mixed TypeSpec rule, exclude checks outside the original rules' assessed
-   policy or population, not all unmatched warnings. Retain in-scope
-   TypeSpec-only findings and investigate them. Missing attribution is
-   **unassessed**, not evidence that a finding is out of scope or compliant.
-   Keep unfiltered totals and exclusion reasons in the appendix.
-
-   For a mixed `production` + `stagingOnly` many-to-one group where the latest
-   frozen production baseline has no staging supplement, keep the three-column
-   section 2 scorecard strictly production-scoped on the latest baseline, note
-   the separate immutable staging supplement scope in section 2 prose, and keep
-   staging reconciliation in the `stagingOnly` member report without summing
-   overlapping production and staging counts.
-
-   Follow the table with a brief **Analysis:** describing the quantified
-   observed coverage, material missing/deferred behavior and limitations,
-   without declaring migration acceptance. If grouped check contexts are used,
-   define their identity and distinguish them from diagnostic counts. A context
-   with no TypeSpec diagnostic may be a false positive, policy difference or
-   missing check; do not label all such contexts implementation gaps.
-   Unsupported comparable-defect totals and coverage percentages stay
-   unassessed. Link to
-   `[Why diagnostic counts differ](#3-why-diagnostic-counts-differ)`.
-
-3. **Why diagnostic counts differ.** Explain differing projects or diagnostic
-   groups, including count-only differences for already-diagnosed behavior.
-   Use **Difference (with evidence)**, **Swagger diagnostics (raw / grouped)**,
-   **TypeSpec diagnostics for the same check**, and **analysis** as table
-   headings. Use **Swagger diagnostics** instead when no grouping is needed.
-   Define any grouping identity and keep compact cells such as `53 / 25`.
-   Grouping retains distinct checks and does not establish equivalent defects.
-   Both linters' columns must use the section 2 inclusion and suppression policy;
-   never show zero solely because a captured finding was suppressed.
-
-   State the evidenced cause, coverage status and proposed action with a direct
-   link to its grouped appendix entry. Distinguish confirmed bugs, suspected
-   causes, code inspection and captured execution. Preserve unresolved causes,
-   pending approvals and required gates. Present analysis and proposals, not
-   claims that an action is inherently rational or an approved decision.
-   Keep excluded mixed-rule diagnostics out of the difference table and totals;
-   retain their audit trail in linked supporting evidence.
-
-   Make the entire raw-count difference calculable from this section. Show a
-   signed reconciliation of **Swagger total - TypeSpec total**, including
-   source/emission multiplicity, several member checks sharing one diagnostic,
-   and distinct owning diagnostics overlapping the same check. A concise
-   count-only explanation may replace a table row for already-diagnosed
-   behavior, but its contribution to the gap must remain explicit. Do not
-   confuse suppressed findings with missing coverage or hide a count difference
-   merely because the behavior is covered. Retain opposing project differences
-   in linked evidence; their cancellation does not establish correspondence.
-   If a residual cannot be explained, quantify it as unresolved rather than
-   inventing a balancing category. Matching controls belong in supporting
-   evidence, not routine difference rows.
-
-4. **Function-level coverage.** Use **Behavior**, **Result**, and **analysis**
-   to show material checks and compliant controls. The result states the
-   evidence-backed coverage status; the analysis explains it with direct
-   supporting links and scope limits. Distinguish covered, missing,
-   compiler-prevented, approved retirement and unassessed behavior.
-   Keep pending policy decisions and core gaps visible. Test-case percentages
-   do not establish production prevalence or exhaustive rule coverage.
-
-**NOTES** is a short reference, not a second assessment or a change log.
-Keep only:
-
-- Assessed source/specs/closure identities, material API-version or execution
-  limits, and whether this is a report-only reuse rather than a new run.
-- Counting or suppression limitations not already explained in sections 2 and
-  3, with direct links to the original configured observations, scoped accounting,
-  exclusion ledger and per-member evidence.
-- Validation status at the assessed revision, especially failed or unrun
-  required checks; link the detailed test inventory, recovery and CI receipts.
-- Verified follow-up PRs and their relevance, clearly separated from frozen
-  counts and from validated outcomes.
-
-Prefer a few compact labeled bullets. Move member matrices, repeated
-definitions/arithmetic, test inventories, runtime details and repair chronology
-to existing linked evidence. Preserve any information not already present there
-before removing it from NOTES. Label historical CI results by the assessed
-revision; do not present them as current PR status. Do not carry forward stale
-counts, superseded conclusions or repeated disclaimers. Material coverage
-limits and semantic gaps remain visible in sections 2-4, not only NOTES.
-
-Do not add a fifth numbered section or a standalone examples/actions section.
-Keep code-backed examples, complete investigations, coverage/action decisions,
-fixture mappings and reproduction commands in the directly linked appendix.
-Removing the standalone example section does not remove any required evidence.
-
-Use this outline, replacing placeholders with verified observations:
-
-```markdown
-# <Swagger rule ID> migration
-
-## 1. Scope
-
-The TypeSpec linter `<TypeSpec rule ID>` is assessed against Swagger linter rule
-[`<Swagger rule ID>`](<verified original rule documentation or implementation URL>).
-Original migration linter PR: [<owner/repo#number>](<verified PR URL>).
-
-## 2. Coverage
-
-<Assessed projects and failures/unassessed projects.>
-Reported diagnostics are individual findings for the original Swagger checks,
-including corresponding captured suppressed findings. State exclusions and
-whether suppression capture is exhaustive or limited to an inspected subset.
-
-| Count                | Swagger linter     | TypeSpec linter    |
-| -------------------- | ------------------ | ------------------ |
-| Reported diagnostics | <scoped raw total> | <scoped raw total> |
-
-**Analysis:** <Quantified observed behavior, missing/deferred checks and
-unassessed scope. Define any check-context counts; do not declare acceptance
-or infer an equivalent-defect coverage percentage from raw totals.>
-
-See [Why diagnostic counts differ](#3-why-diagnostic-counts-differ).
-
-## 3. Why diagnostic counts differ
-
-<Define any grouping identity and the assessed TypeSpec rule/message scope.
-Use the same diagnostic inclusion/suppression policy as section 2.>
-
-| Difference (with evidence)        | Swagger diagnostics (raw / grouped)         | TypeSpec diagnostics for the same check | analysis                                                          |
-| --------------------------------- | ------------------------------------------- | --------------------------------------- | ----------------------------------------------------------------- |
-| <Cause and grouped-evidence link> | <Raw count> / <Grouped count or unassessed> | <Observed count or unassessed>          | <Evidence, coverage status, proposed action and pending approval> |
-
-**Raw-count reconciliation:** <Swagger total> - <TypeSpec total> =
-<signed sum of all difference contributions, including count-only differences>.
-<Link the corresponding evidence; quantify any unexplained residual.>
-
-## 4. Function-level coverage
-
-| Behavior                               | Result            | analysis                                                   |
-| -------------------------------------- | ----------------- | ---------------------------------------------------------- |
-| <Material check and compliant control> | <Verified status> | <Evidence, scope limits and proposed action if applicable> |
-
-## NOTES
-
-- **Inputs:** <Assessed identities, execution/version limits and provenance link.>
-- **Counting evidence:** <Only necessary limits and direct accounting/member links.>
-- **Validation:** <Assessed results, failed/unrun checks and detailed receipt link.>
-- **Follow-ups:** <Separate verified PR links; not credited without evidence.>
-```
-
-Omit inapplicable placeholders and PR links rather than guessing them. Do not
-add a grouped/common-unit row to the coverage scorecard. When exact comparable
-counts or attribution are unsupported, mark that comparison unassessed and
-retain the known scoped observations; do not invent normalization.
-
-Before publishing or refreshing, read the entire main report, all member notes
-and linked grouped conclusions together, not just sections 1 and 2. Can the
-reviewer determine the supported policy and remaining gaps, what the numbers
-count, how the complete gap reconciles, and which actions still need approval?
-Verify the scorecard filters, suppressed callbacks, excluded checks and signed
-reconciliation against the same underlying assessment. Keep known observed data
-and limitations visible without a blanket verdict. Check that behavior tables,
-proposals and linked evidence use consistent scopes. Remove repeated
-accounting/provenance without discarding evidence or hiding failed gates.
-
-For many-to-one tasks, name and link every original Swagger linter in Scope.
-Put the member status matrix in directly linked member evidence, not NOTES;
-keep combined scoped raw counts in the scorecard. Retain every
-member's semantic evidence and unresolved result. Do not invent per-member
-TypeSpec counts when attribution is unavailable. Use the same outline for member
-notes without duplicating shared baseline data.
+For many-to-one tasks, link every original Swagger rule in Scope and retain
+each member's behavior, controls and unresolved result. Keep the member matrix
+in directly linked evidence. Deduplicate overlapping member observations before
+combined totals; never invent per-member TypeSpec attribution. Use the same
+template for member reports without duplicating shared baseline data.
 
 ### Grouped supporting differences
 
