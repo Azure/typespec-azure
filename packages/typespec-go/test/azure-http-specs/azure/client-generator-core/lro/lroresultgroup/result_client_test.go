@@ -81,3 +81,37 @@ func TestResultClient_BeginCreateWithClientLroResultFake(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, "completed", *resp.Value)
 }
+
+func TestResultClient_BeginCreateDefaultFailure(t *testing.T) {
+	client, err := lroresultgroup.NewResultClientWithNoCredential("http://localhost:3000", nil)
+	require.NoError(t, err)
+
+	poller, err := client.BeginCreateDefaultFailure(context.Background(), "default-failure", lroresultgroup.Job{
+		Status: to.Ptr(lroresultgroup.JobStatusRunning),
+	}, nil)
+	require.NoError(t, err)
+
+	resp, err := poller.PollUntilDone(context.Background(), &runtime.PollUntilDoneOptions{
+		Frequency: time.Second,
+	})
+	var respErr *azcore.ResponseError
+	require.ErrorAs(t, err, &respErr)
+	require.Zero(t, resp)
+}
+
+func TestResultClient_BeginCreateClientResultFailure(t *testing.T) {
+	client, err := lroresultgroup.NewResultClientWithNoCredential("http://localhost:3000", nil)
+	require.NoError(t, err)
+
+	poller, err := client.BeginCreateClientResultFailure(context.Background(), "client-result-failure", lroresultgroup.Job{
+		Status: to.Ptr(lroresultgroup.JobStatusRunning),
+	}, nil)
+	require.NoError(t, err)
+
+	resp, err := poller.PollUntilDone(context.Background(), &runtime.PollUntilDoneOptions{
+		Frequency: time.Second,
+	})
+	var respErr *azcore.ResponseError
+	require.ErrorAs(t, err, &respErr)
+	require.Zero(t, resp)
+}

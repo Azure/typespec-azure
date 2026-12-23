@@ -33,6 +33,8 @@ export class TypeAdapter {
   private unionUsage?: Map<tcgc.SdkUnionType | tcgc.SdkEnumType, UnionUsage>;
 
   private readonly unionInterfaces = new Map<tcgc.SdkUnionType, go.Interface>();
+  // ids shared by model fields adapted from the same base-most property
+  private readonly propertyIds = new Map<tcgc.SdkModelPropertyType, number>();
 
   // maps a Go type name to the tcgc type it was created from
   private readonly typeNameSources = new Map<
@@ -122,7 +124,16 @@ export class TypeAdapter {
       }
     }
 
-    for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
+    // a nullable union (e.g. string | Foo[] | null) is listed as a nullable wrapping the union.
+    // a named union can also be listed directly, so each union is only adapted once.
+    const sdkUnions = new Set<tcgc.SdkUnionType>();
+    for (const sdkType of this.ctx.sdkPackage.unions) {
+      const unwrapped = sdkType.kind === "nullable" ? sdkType.type : sdkType;
+      if (unwrapped.kind === "union") {
+        sdkUnions.add(unwrapped);
+      }
+    }
+    for (const sdkUnion of sdkUnions) {
       if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
         continue;
       } else if (isExternalOnly(sdkUnion)) {
@@ -185,7 +196,7 @@ export class TypeAdapter {
       }
     }
 
-    for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
+    for (const sdkUnion of sdkUnions) {
       if (
         sdkUnion.discriminatedOptions &&
         !this.getSseMetadata(sdkUnion) &&
@@ -389,6 +400,7 @@ export class TypeAdapter {
       case "uint32":
       case "uint64":
       case "unknown":
+      case "integer":
       case "safeint":
       case "plainDate":
       case "plainTime":
@@ -725,6 +737,7 @@ export class TypeAdapter {
         this.types.set(keyName, intType);
         return intType;
       }
+      case "integer":
       case "safeint": {
         const safeintkey = type.encode === "string" ? "int64-string" : "int64";
         let int64 = this.types.get(safeintkey);
@@ -937,11 +950,15 @@ export class TypeAdapter {
 
     let discriminatorField: string | undefined;
     switch (src.kind) {
-      case "model":
-        discriminatorField = src.properties.find(
+      case "model": {
+        const discriminatorProp = src.properties.find(
           (prop) => prop.kind === "property" && prop.discriminator,
-        )?.serializationOptions.json?.name;
+        );
+        // types used only in SSE payloads (e.g. @@usage without JSON) have no JSON options
+        discriminatorField =
+          discriminatorProp?.serializationOptions.json?.name ?? discriminatorProp?.serializedName;
         break;
+      }
       case "union": {
         if (!src.discriminatedOptions) {
           throw new AdapterError(
@@ -1204,7 +1221,17 @@ export class TypeAdapter {
 
   private getModelFields(model: tcgc.SdkModelType): Array<go.ModelField> {
     const content = helpers.aggregateProperties(this.ctx, model);
-    const fields = content.props.map((prop) => this.getModelField(prop, model));
+    const fields = content.props.map((prop) => {
+      const field = this.getModelField(prop, model);
+      const origin = content.origins.get(prop) ?? prop;
+      let propertyId = this.propertyIds.get(origin);
+      if (propertyId === undefined) {
+        propertyId = this.propertyIds.size;
+        this.propertyIds.set(origin, propertyId);
+      }
+      field.propertyId = propertyId;
+      return field;
+    });
     if (content.addlProps) {
       const annotations = new go.ModelFieldAnnotations(false, false, true, false);
       const addlPropsType = new go.Map(this.getMapValueType(content.addlProps, false, false));
@@ -1653,11 +1680,19 @@ export class TypeAdapter {
         : sseMetadata!.events.map((event) => event.type);
     const fieldNames = new Set<string>();
     for (const [index, variant] of variants.entries()) {
-      const type = this.getWireType(variant, elementTypeByValue, false);
+      // a discriminated base held by value would drop the fields of its subtypes.
+      // substituting its interface also applies to the elements of slices and maps.
+      const type = this.getWireType(variant, elementTypeByValue, true);
       if (type.kind === "externalType") {
         throw new AdapterError(
           "UnsupportedTsp",
           `external type ${type.importPath}.${type.name} is not supported as a union variant`,
+          variant.__raw?.node,
+        );
+      } else if (sseMetadata && isDiscriminatedVariant(type)) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `discriminated type ${recursiveVariantFieldName(type)} is not supported as an SSE event`,
           variant.__raw?.node,
         );
       } else if (!go.isUnionVariantType(type)) {
@@ -1948,6 +1983,9 @@ function getPrimitiveType(
     case "int64":
     case "string":
       return type.kind;
+    case "integer":
+    case "safeint":
+      return "int64";
     default:
       throw new AdapterError(
         "UnsupportedTsp",
@@ -2031,11 +2069,33 @@ function recursiveKeyName(
   }
 }
 
+/**
+ * returns true if the variant is a discriminated type or a slice/map of them
+ *
+ * @param type the variant type to inspect
+ * @returns true if the variant holds an interface
+ */
+function isDiscriminatedVariant(type: go.WireType): boolean {
+  switch (type.kind) {
+    case "interface":
+      return true;
+    case "map":
+    case "slice":
+      return isDiscriminatedVariant(type.itemType);
+    default:
+      return false;
+  }
+}
+
 function recursiveVariantFieldName(type: go.WireType): string {
   switch (type.kind) {
     case "constant":
     case "model":
+    case "polymorphicModel":
       return type.name;
+    case "interface":
+      // name the field after the hierarchy's base type, not its interface
+      return type.rootType?.name ?? type.name;
     case "encodedBytes":
       return "Bytes";
     case "literal":

@@ -138,6 +138,54 @@ export function getPackageName(pkg: FakePackage | PackageContent | TestPackage):
   }
 }
 
+/** returns the name of the generated function that decodes SSE frames into the specified union */
+export function getSseDecoderName(union: type.UnionStruct): string {
+  return `decode${union.name}`;
+}
+
+/** returns the name of the generated fake function that encodes the specified union as SSE frames */
+export function getSseEncoderName(union: type.UnionStruct): string {
+  return `encode${union.name}`;
+}
+
+/** returns the names of the package-level declarations generated for the package's content */
+export function getPackageSymbols(pkg: PackageContent): Set<string> {
+  const symbols = new Set<string>();
+  for (const union of pkg.unions) {
+    if (union.usage & type.UnionStructFlags.SseType) {
+      symbols.add(getSseDecoderName(union));
+    }
+  }
+  for (const constant of pkg.constants) {
+    symbols.add(constant.name);
+    symbols.add(constant.valuesFuncName);
+    for (const value of constant.values) {
+      symbols.add(value.name);
+    }
+  }
+  for (const declaration of [
+    ...pkg.models,
+    ...pkg.interfaces,
+    ...pkg.unions,
+    ...pkg.paramGroups,
+    ...pkg.responseEnvelopes,
+  ]) {
+    symbols.add(declaration.name);
+  }
+  for (const client of pkg.clients) {
+    symbols.add(client.name);
+    if (client.instance?.kind === "constructable") {
+      if (client.instance.options.kind === "clientOptions") {
+        symbols.add(client.instance.options.name);
+      }
+      for (const constructor of client.instance.constructors) {
+        symbols.add(constructor.name);
+      }
+    }
+  }
+  return symbols;
+}
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // base types
 ///////////////////////////////////////////////////////////////////////////////////////////////////

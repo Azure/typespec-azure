@@ -48,9 +48,8 @@ public class LroResultTests {
 
     @Test
     public void clientResultReturnsSelectedPropertyAsync() {
-        AsyncPollResponse<Job, JobResult> response = asyncClient
-            .beginCreateWithClientLroResult("client-result", new Job(JobStatus.RUNNING))
-            .blockLast();
+        AsyncPollResponse<Job, JobResult> response
+            = asyncClient.beginCreateWithClientLroResult("client-result", new Job(JobStatus.RUNNING)).blockLast();
         JobResult result = response.getFinalResult().block();
 
         Assertions.assertEquals("completed", result.getValue());
@@ -58,8 +57,7 @@ public class LroResultTests {
 
     @Test
     public void defaultResultWithFailure() {
-        SyncPoller<Job, Job> poller
-            = client.beginCreateDefaultFailure("default-failure", new Job(JobStatus.RUNNING));
+        SyncPoller<Job, Job> poller = client.beginCreateDefaultFailure("default-failure", new Job(JobStatus.RUNNING));
 
         PollResponse<Job> response = poller.waitForCompletion();
         Assertions.assertEquals(LongRunningOperationStatus.FAILED, response.getStatus());
@@ -82,9 +80,8 @@ public class LroResultTests {
 
     @Test
     public void defaultResultWithFailureAsync() {
-        AsyncPollResponse<Job, Job> response = asyncClient
-            .beginCreateDefaultFailure("default-failure", new Job(JobStatus.RUNNING))
-            .blockLast();
+        AsyncPollResponse<Job, Job> response
+            = asyncClient.beginCreateDefaultFailure("default-failure", new Job(JobStatus.RUNNING)).blockLast();
 
         Assertions.assertEquals(LongRunningOperationStatus.FAILED, response.getStatus());
         Assertions.assertEquals(JobStatus.FAILED, response.getValue().getStatus());
@@ -93,9 +90,9 @@ public class LroResultTests {
 
     @Test
     public void clientResultWithFailureAsync() {
-        AsyncPollResponse<Job, JobResult> response = asyncClient
-            .beginCreateClientResultFailure("client-result-failure", new Job(JobStatus.RUNNING))
-            .blockLast();
+        AsyncPollResponse<Job, JobResult> response
+            = asyncClient.beginCreateClientResultFailure("client-result-failure", new Job(JobStatus.RUNNING))
+                .blockLast();
 
         Assertions.assertEquals(LongRunningOperationStatus.FAILED, response.getStatus());
         Assertions.assertEquals(JobStatus.FAILED, response.getValue().getStatus());
