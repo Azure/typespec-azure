@@ -47,6 +47,12 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
   description:
     "ARM PATCH request bodies should use partial resource shapes with compatible types, optional fields, no immutable properties, and no defaults.",
   severity: "warning",
+  optionSchema: {
+    type: "object",
+    properties: {
+      strictArmPatch: { type: "boolean", default: false },
+    },
+  },
   messages: {
     missing: paramMessage`The property '${"propertyName"}' in the request body either does not appear in the resource model or is nested at the wrong level.`,
     incompatibleType: paramMessage`The type of PATCH property '${"propertyName"}' must be compatible with the resource property.`,
@@ -61,6 +67,8 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
   },
   create(context) {
     const { program } = context;
+    const options: Readonly<Record<string, unknown>> = context.options;
+    const strictArmPatch = options.strictArmPatch === true;
     const metadata = createMetadataInfo(program);
     const typekit = $(program);
     const lifecycle = getLifecycleVisibilityEnum(program);
@@ -169,6 +177,7 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
       const associated = getResourceOperation(program, operation)?.resourceType;
       const isArmResourcePatch =
         associated !== undefined && getArmResource(program, associated) !== undefined;
+      const strictArmResourcePatch = strictArmPatch && isArmResourcePatch;
       const patchBody = http.parameters.body;
       if (patchBody === undefined || isVoidType(patchBody.type)) {
         if (isArmResourcePatch) {
@@ -276,6 +285,21 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
           return false;
         }
 
+        if (
+          strictArmResourcePatch &&
+          state.safety &&
+          !(state.visibility & Visibility.Item) &&
+          isRecordModelType(model)
+        ) {
+          // Extend keyed-value safety without changing collection type/layout compatibility.
+          visit(model.indexer.value, {
+            ...state,
+            path: [...state.path, "*"],
+            resource: counterpart?.indexer?.value,
+            shape: false,
+          });
+        }
+
         const resourceProperties = new Map<string, ModelProperty | undefined>();
         if (counterpart !== undefined) {
           for (const [name, property] of propertiesOf(
@@ -313,7 +337,9 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
           if (safety) {
             if (
               !(state.visibility & Visibility.Item) &&
-              !metadata.isOptional(property, state.visibility)
+              !(strictArmResourcePatch
+                ? property.optional
+                : metadata.isOptional(property, state.visibility))
             ) {
               report("required", target, path);
             }
@@ -372,7 +398,16 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
               visit(property.type, {
                 path,
                 visibility: state.visibility,
-                resource: undefined,
+                resource:
+                  strictArmResourcePatch &&
+                  safety &&
+                  !(state.visibility & Visibility.Item) &&
+                  patchModel !== undefined &&
+                  resourceModel !== undefined &&
+                  isRecordModelType(patchModel) &&
+                  isRecordModelType(resourceModel)
+                    ? resourceProperty.type
+                    : undefined,
                 shape: false,
                 safety,
                 target,
