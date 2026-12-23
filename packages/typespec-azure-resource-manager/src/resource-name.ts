@@ -1,6 +1,7 @@
 import type { Model, Operation } from "@typespec/compiler";
 import { useStateMap } from "@typespec/compiler/utils";
 import { pascalCase } from "change-case";
+import pluralize from "pluralize";
 import { parseArmResourceInstancePath } from "./resource.js";
 import { ArmStateKeys } from "./state.js";
 
@@ -75,6 +76,10 @@ export function getResourceNameExpressionModels(
   }
 }
 
+function formatLegacyResourceSegment(segment: string): string {
+  return pascalCase(pluralize.singular(segment));
+}
+
 export function getDefaultLegacyExtensionResourceName(path: string, resourceName: string): string {
   const providerIndex = path.lastIndexOf("/providers");
   if (providerIndex > -1 && providerIndex < path.length - 1) {
@@ -82,7 +87,9 @@ export function getDefaultLegacyExtensionResourceName(path: string, resourceName
     const extensionPath = path.slice(providerIndex);
     const extensionInfo = parseArmResourceInstancePath(extensionPath);
     if (!extensionInfo) return resourceName;
-    const extensionName = extensionInfo.resourceType.types.flatMap((t) => pascalCase(t)).join("");
+    const extensionName = extensionInfo.resourceType.types
+      .map(formatLegacyResourceSegment)
+      .join("");
     if (targetPath.length === 0) {
       return extensionName;
     }
@@ -92,7 +99,7 @@ export function getDefaultLegacyExtensionResourceName(path: string, resourceName
     const targetInfo = parseArmResourceInstancePath(targetPath);
     if (!targetInfo || targetInfo.resourceType.types.length === 0) return resourceName;
     const types = targetInfo.resourceType.types;
-    return `${pascalCase(types[types.length - 1])}${extensionName}`;
+    return `${formatLegacyResourceSegment(types[types.length - 1])}${extensionName}`;
   }
   return resourceName;
 }
@@ -104,7 +111,7 @@ export function getDefaultLegacyResourceName(resourceModelName: string, httpOp: 
     if (types.length > 1) {
       types = types.slice(types.length - 2);
     }
-    return types.flatMap((t) => pascalCase(t)).join("");
+    return types.map(formatLegacyResourceSegment).join("");
   }
   return resourceModelName;
 }
