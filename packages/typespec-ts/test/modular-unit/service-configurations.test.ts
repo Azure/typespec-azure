@@ -158,8 +158,51 @@ describe("serviceConfigurations modular generation", () => {
       contextText,
       "const endpointUrl = options.endpoint ?? selectedConfiguration.endpoint;",
     );
-    assert.include(contextText, '[`${options.audience.replace(/\\/+$/, "")}/.default`]');
+    assert.include(contextText, 'options.audience.endsWith("/.default")');
+    assert.include(contextText, '`${options.audience.replace(/\\/+$/, "")}/.default`');
     assert.include(contextText, ": selectedConfiguration.scopes)");
+
+    // Runtime verification: audience handles plain resource URL, trailing slash, and /.default without doubling,
+    // while explicit options.credentials.scopes takes highest precedence.
+    const mod = evaluateContextModule(contextText);
+    const captureScope = async (options: Record<string, any>) => {
+      const requestedScopes: (string | string[])[] = [];
+      const client = mod.createConfigurations(
+        {
+          getToken: async (scopes: string | string[]) => {
+            requestedScopes.push(scopes);
+            return { token: "tok", expiresOnTimestamp: Date.now() + 60_000 };
+          },
+        },
+        {
+          ...options,
+          httpClient: {
+            sendRequest: async (request: PipelineRequest) => ({
+              request,
+              status: 204,
+              headers: createHttpHeaders(),
+            }),
+          },
+        },
+      );
+      await client.pathUnchecked("/query").get();
+      return requestedScopes;
+    };
+    expect(await captureScope({ audience: "https://api.loganalytics.us" })).toEqual([
+      ["https://api.loganalytics.us/.default"],
+    ]);
+    expect(await captureScope({ audience: "https://api.loganalytics.us/" })).toEqual([
+      ["https://api.loganalytics.us/.default"],
+    ]);
+    expect(await captureScope({ audience: "https://api.loganalytics.us/.default" })).toEqual([
+      ["https://api.loganalytics.us/.default"],
+    ]);
+    expect(
+      await captureScope({
+        audience: "https://api.loganalytics.us",
+        credentials: { scopes: ["https://override.example.com/.default"] },
+      }),
+    ).toEqual([["https://override.example.com/.default"]]);
     assert.include(
       classicalText,
       'export { KnownConfigurationsAudience } from "./api/configurationsContext.js";',
