@@ -124,7 +124,16 @@ export class TypeAdapter {
       }
     }
 
-    for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
+    // a nullable union (e.g. string | Foo[] | null) is listed as a nullable wrapping the union.
+    // a named union can also be listed directly, so each union is only adapted once.
+    const sdkUnions = new Set<tcgc.SdkUnionType>();
+    for (const sdkType of this.ctx.sdkPackage.unions) {
+      const unwrapped = sdkType.kind === "nullable" ? sdkType.type : sdkType;
+      if (unwrapped.kind === "union") {
+        sdkUnions.add(unwrapped);
+      }
+    }
+    for (const sdkUnion of sdkUnions) {
       if (sdkUnion.discriminatedOptions && !this.getSseMetadata(sdkUnion)) {
         continue;
       } else if (isExternalOnly(sdkUnion)) {
@@ -187,7 +196,7 @@ export class TypeAdapter {
       }
     }
 
-    for (const sdkUnion of this.ctx.sdkPackage.unions.filter((u) => u.kind === "union")) {
+    for (const sdkUnion of sdkUnions) {
       if (
         sdkUnion.discriminatedOptions &&
         !this.getSseMetadata(sdkUnion) &&
@@ -391,6 +400,7 @@ export class TypeAdapter {
       case "uint32":
       case "uint64":
       case "unknown":
+      case "integer":
       case "safeint":
       case "plainDate":
       case "plainTime":
@@ -727,6 +737,7 @@ export class TypeAdapter {
         this.types.set(keyName, intType);
         return intType;
       }
+      case "integer":
       case "safeint": {
         const safeintkey = type.encode === "string" ? "int64-string" : "int64";
         let int64 = this.types.get(safeintkey);
@@ -1669,18 +1680,19 @@ export class TypeAdapter {
         : sseMetadata!.events.map((event) => event.type);
     const fieldNames = new Set<string>();
     for (const [index, variant] of variants.entries()) {
-      const type = this.getWireType(variant, elementTypeByValue, false);
+      // a discriminated base held by value would drop the fields of its subtypes.
+      // substituting its interface also applies to the elements of slices and maps.
+      const type = this.getWireType(variant, elementTypeByValue, true);
       if (type.kind === "externalType") {
         throw new AdapterError(
           "UnsupportedTsp",
           `external type ${type.importPath}.${type.name} is not supported as a union variant`,
           variant.__raw?.node,
         );
-      } else if (type.kind === "polymorphicModel" && type.interface.rootType === type) {
-        // a discriminated base held by value would drop the fields of its subtypes
+      } else if (sseMetadata && isDiscriminatedVariant(type)) {
         throw new AdapterError(
           "UnsupportedTsp",
-          `discriminated base type ${type.name} is not supported as a union variant`,
+          `discriminated type ${recursiveVariantFieldName(type)} is not supported as an SSE event`,
           variant.__raw?.node,
         );
       } else if (!go.isUnionVariantType(type)) {
@@ -1971,6 +1983,9 @@ function getPrimitiveType(
     case "int64":
     case "string":
       return type.kind;
+    case "integer":
+    case "safeint":
+      return "int64";
     default:
       throw new AdapterError(
         "UnsupportedTsp",
@@ -2054,12 +2069,33 @@ function recursiveKeyName(
   }
 }
 
+/**
+ * returns true if the variant is a discriminated type or a slice/map of them
+ *
+ * @param type the variant type to inspect
+ * @returns true if the variant holds an interface
+ */
+function isDiscriminatedVariant(type: go.WireType): boolean {
+  switch (type.kind) {
+    case "interface":
+      return true;
+    case "map":
+    case "slice":
+      return isDiscriminatedVariant(type.itemType);
+    default:
+      return false;
+  }
+}
+
 function recursiveVariantFieldName(type: go.WireType): string {
   switch (type.kind) {
     case "constant":
     case "model":
     case "polymorphicModel":
       return type.name;
+    case "interface":
+      // name the field after the hierarchy's base type, not its interface
+      return type.rootType?.name ?? type.name;
     case "encodedBytes":
       return "Bytes";
     case "literal":
