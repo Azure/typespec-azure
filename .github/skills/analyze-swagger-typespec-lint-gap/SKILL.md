@@ -59,6 +59,12 @@ unmatched projects cannot be reconstructed from it.
 
 ## Workflow
 
+Before investigating count or owner gaps, read the
+[reusable diagnostic-gap cases](report-authoring/diagnostic-gap-cases.md).
+They provide hypotheses and verified counterexamples, not automatic classifications.
+Apply the shared [feedback-to-skill review](../shared/analysis-first-lint-migration.md#learn-from-workflow-feedback)
+on every user feedback item.
+
 ### 1. Reconcile the two coverage reports
 
 When historical coverage reports underpin the disputed claim, examine both
@@ -443,7 +449,10 @@ Use six unnumbered sections, in order: **Scope**, **Coverage**,
 **Notes**. Coverage has one five-column row of valid grouped totals, a supported
 percentage, impacted TypeSpec projects and assessed TypeSpec input files.
 The seven-row difference table keeps observed grouped cases and raw diagnostics
-separate from validity. Do not use the retired four-section/raw-only scorecard
+separate from validity. Equivalent cases repeats one proven common overlap
+count in both linter columns, not different engine endpoint totals. Use plain
+numbers in measured comparison cells and put units, pending/subtotal qualifiers
+and policy limits in Explanation. Do not use the retired four-section/raw-only scorecard
 or require its old `Assessed coverage`/`Analysis` boilerplate.
 
 Use **Swagger linter** and **TypeSpec linter** in reader-facing prose, not
@@ -457,8 +466,9 @@ do not append corrections or only patch the newest numbers.
 Establish each linter's validity independently before matching across linters.
 Missing correspondence limits equivalent-case and recall claims, not otherwise
 established valid totals. Complete bounded saved-evidence analysis and inventory
-recovery before declaring a metric unknown. Show exact counts, confirmed/pending
-counts or justified bounds in the main table; distinguish Not assessed,
+recovery before declaring a metric unknown. Coverage may show exact counts,
+confirmed/pending counts or justified bounds; comparison cells keep numeric
+subtotals with qualifications in Explanation. Distinguish Not assessed,
 Unavailable and Not applicable instead of hiding known subtotals behind `N/A`.
 Explain the precise remaining evidence or decision in Notes. Retain configured/scoped raw counts,
 captured suppressions, exclusions and complete signed reconciliation in linked

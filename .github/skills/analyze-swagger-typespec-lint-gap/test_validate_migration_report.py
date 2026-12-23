@@ -129,7 +129,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
         partial = (
             VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", "| N/A | N/A | N/A | 6 | N/A |")
             .replace("| Equivalent cases | 5 | 5 |", "| Equivalent cases | N/A | N/A |")
-            .replace("| TypeSpec Improvements | - | 2 |", "| TypeSpec Improvements | - | 2 (known subtotal) |")
+            .replace("Two valid source-only groups;", "Known subtotal of two valid source-only groups; remaining cases need assessment;")
             .replace("5 - 7 = -2", "N/A because complete validity is unresolved")
             .replace("5 / (5 + 0) = 100%", "N/A because matching is unresolved")
         )
@@ -263,6 +263,50 @@ class ValidateMigrationReportTests(unittest.TestCase):
             with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
                 errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
                 self.assertTrue(any(expected in e for e in errs), errs)
+
+    def test_equivalent_cases_require_the_same_shared_count(self):
+        for swagger, typespec in [("5", "4"), ("5", "Not assessed")]:
+            with self.subTest(swagger=swagger, typespec=typespec), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace(
+                    "| Equivalent cases | 5 | 5 |",
+                    f"| Equivalent cases | {swagger} | {typespec} |",
+                )
+                errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+                self.assertTrue(any("same shared overlap" in error for error in errors), errors)
+
+    def test_comparison_count_qualifiers_belong_in_explanation(self):
+        for label, old, new in [
+            ("Equivalent cases", "5 | 5", "5 paired keys | 5 paired keys"),
+            ("Swagger False positives", "0 | -", "0 confirmed | -"),
+            ("TypeSpec False Positives", "- | 0", "- | 0 confirmed; 4 pending"),
+            ("Functional issues", "0 | 0", "0 issue groups | 0"),
+            ("TypeSpec Improvements", "- | 2", "- | 2 (known subtotal)"),
+            ("Grouped cases (all observations)", "5 | 7", "5 keys | 7"),
+            ("Raw diagnostics", "10 | 12", "10 occurrences | 12"),
+        ]:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace(f"| {label} | {old} |", f"| {label} | {new} |")
+                errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+                self.assertTrue(any("plain count" in error for error in errors), errors)
+
+    def test_shared_overlap_count_can_differ_from_engine_endpoint_counts(self):
+        report = VALID_REPORT.replace(
+            "Source witnesses confirm the same valid violations.",
+            "Five shared correspondence groups contain six Swagger keys and five TypeSpec keys; "
+            "engine-specific multiplicity is not the common overlap unit.",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_matching_unassessed_overlap_and_numeric_link_pass(self):
+        report = VALID_REPORT.replace(
+            "| Equivalent cases | 5 | 5 |", "| Equivalent cases | Not assessed | Not assessed |"
+        ).replace(
+            "| TypeSpec Improvements | - | 2 |",
+            "| TypeSpec Improvements | - | [2](evidence-details.md#cases) |",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
 
     def test_old_headings_and_missing_one_sided_table_fail(self):
         bad = VALID_REPORT.replace("## Scope", "## 1. Scope").replace(

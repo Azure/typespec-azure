@@ -141,7 +141,7 @@ def validate_report(
     git_repo: Path | None = None,
     git_ref: str | None = None,
 ) -> list[str]:
-    """Check structure and links, not evidence validity, arithmetic or acceptance."""
+    """Check presentation, shared-overlap symmetry and links, not semantic validity."""
     errors: list[str] = []
     if not md_path.exists():
         return [f"File does not exist: {md_path}"]
@@ -209,11 +209,32 @@ def validate_report(
     }
     for row in comparison:
         if len(row) == 4:
-            col = inapplicable.get(_visible_cell(row[0]))
+            label = _visible_cell(row[0])
+            col = inapplicable.get(label)
             if col is not None and row[col] != "-":
                 errors.append(
                     f"'{row[0]}' inapplicable linter cell must be '-', not {row[col]!r}."
                 )
+            for index in (1, 2):
+                if index == col:
+                    continue
+                value = _visible_cell(row[index])
+                if not NUMBER_RE.fullmatch(value) and value not in METRIC_STATUSES:
+                    errors.append(
+                        f"'{label}' linter cells must contain a plain count or explicit unknown "
+                        f"status; put qualifiers in Explanation, got {row[index]!r}."
+                    )
+            if label == "Equivalent cases":
+                values = [_visible_cell(cell) for cell in row[1:3]]
+                comparable = [
+                    int(value.replace(",", "")) if NUMBER_RE.fullmatch(value) else value
+                    for value in values
+                ]
+                if comparable[0] != comparable[1]:
+                    errors.append(
+                        "Equivalent cases must show the same shared overlap count or status "
+                        "in both linter columns, not separate engine endpoint totals."
+                    )
 
     one_sided = _table(
         sections.get("## One-sided cases", ""),

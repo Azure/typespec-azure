@@ -25,6 +25,16 @@ use a supported representative compile or targeted reproduction. Record its
 question and limits. Do not invent runner flags or filtered baseline reuse;
 a reduced population never substitutes for required full-population evidence.
 
+## Learn from workflow feedback
+
+For every user feedback item, inspect the owning skill and its coupled guides,
+templates, validators, tests and case references. Correct the immediate artifact
+and update the skill when a reusable gap is established. Do not leave a durable
+lesson only in chat or personal notes. Preserve task-specific counts, policy
+approvals and evidence as examples, not universal rules. Report the skill change,
+or explain why no skill update is needed. This review does not authorize new
+corpus runs, production fixes, policy retirement or unrelated workflow changes.
+
 ## Expensive coverage checkpoints
 
 Run coverage when the stable candidate is ready for its required final gate,

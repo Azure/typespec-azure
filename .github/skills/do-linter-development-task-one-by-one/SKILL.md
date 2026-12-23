@@ -121,6 +121,11 @@ Both flows must create or refresh `migration.md` under the shared
 Before authoring, read its [guide and glossary](../analyze-swagger-typespec-lint-gap/report-authoring/GUIDANCE.md),
 [template](../analyze-swagger-typespec-lint-gap/report-authoring/migration.md)
 and pinned [worked example](https://github.com/msyyc/lint-migration-skills/blob/78469e90caf617a1684db981fa762f9c589cb758/migration-evidence/tasks/resource-missing-list-6356/migration.md).
+Before diagnostic-gap analysis, read the
+[reusable source/emission cases](../analyze-swagger-typespec-lint-gap/report-authoring/diagnostic-gap-cases.md).
+For every user feedback item, apply the
+[feedback-to-skill review](../shared/analysis-first-lint-migration.md#learn-from-workflow-feedback)
+and update coupled guidance/checks when the lesson is reusable.
 Pass these contract paths and their hashes to phase owners and reviewers.
 Apply its whole-report refresh/read gate to the main report and all member notes,
 and its [assessment/publication gate](../analyze-swagger-typespec-lint-gap/SKILL.md#assessment-and-publication-gate)
@@ -129,7 +134,10 @@ before making current-source claims. Preserve all investigation/acceptance gates
 Use Scope, Coverage, Why diagnostic counts differ, One-sided cases,
 Function-level coverage and Notes, in that order. Require the template's five
 Coverage metrics and exact seven-row comparison order. Separate complete valid
-grouped findings from observed keys/raw diagnostics, independently establish
+grouped findings from observed keys/raw diagnostics. Use one shared overlap count
+in both Equivalent cases columns and plain numbers in comparison count cells;
+put endpoint multiplicity, partial/pending qualifications and policy limits in
+Explanation. Independently establish
 validity before matching. Require bounded saved-evidence analysis before an
 unknown disposition, and display confirmed/pending counts or justified bounds
 when complete totals are unsupported. Distinguish Not assessed, Unavailable and

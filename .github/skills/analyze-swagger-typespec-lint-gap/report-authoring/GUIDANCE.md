@@ -10,6 +10,8 @@ depth of analysis, not reusable counts, classifications, grouping keys or approv
 The example's percentage method remains a proposal, not a universal formula.
 
 Use the [shared assessment and publication gate](../SKILL.md#assessment-and-publication-gate).
+For diagnostic-count or ownership questions, also read the
+[reusable gap cases](diagnostic-gap-cases.md) before requesting new execution.
 This guide changes presentation, not investigation, validation, acceptance,
 replay, publication ownership or confidentiality requirements. An editorial
 request does not authorize corpus runs, implementation changes, issue creation
@@ -132,12 +134,30 @@ Use the template's four columns and exactly these seven rows, in this order:
 7. Raw diagnostics.
 
 The first six rows use declared grouped-case units; only the last uses emitted
-occurrences. Equivalent cases require equivalent **valid** violations, not just
-shared keys. Keep known false-positive/improvement subtotals labeled as partial,
-and functional cause counts labeled as observations. `0 confirmed` is not a
-claim that the complete population has zero findings: state pending cases and
-the assessed scope. Explain overlapping rows;
-the first five are not an additive partition or independent defect totals.
+occurrences. **Equivalent cases is one common overlap count, repeated in both
+linter columns.** Define and prove the shared grouping unit before counting.
+Do not put the two engines' different endpoint-key totals in that row. Explain
+their source/emission multiplicity separately and preserve both endpoint sets
+and raw occurrences in supporting evidence. Never copy a number, choose the
+minimum or collapse distinct checks merely to make the row symmetric.
+
+Equivalent cases require equivalent **valid** checks, not just shared names.
+For an already proven correspondence graph, a reviewed same-check relation
+group can be the shared unit. Preserve its exact members and existing edges;
+grouping does not create missing cross-pairs or prove all members are one
+actionable defect. An unresolved many-to-many relation remains unresolved.
+If no common unit is supported, show the same explicit status on both sides
+and retain independently established per-engine valid totals in Coverage.
+
+Put **plain numbers only** in measured count cells: `3`, not
+`3 dependency-only keys`; `0`, not `0 confirmed; 4 pending`.
+Put all units, known-subtotal qualifications, pending counts and policy
+decisions in **Explanation**. A partial numeric subtotal must be identified
+there; a bare `0` must not hide an unknown total. For a wholly unknown
+measurement use an explicit status, never an invented zero. Coverage's
+separate confirmed/pending and range formats remain supported.
+Functional-cause counts are observations, not automatically valid findings.
+The first five rows can overlap and are not an additive partition.
 
 Use `-` in the other linter's cell for linter-specific rows. Use `0` only for
 measured applicable zeroes. Keep substantive explanations and exact evidence
@@ -241,9 +261,15 @@ separately and do not confuse it with valid grouped findings.
   source. Preserve analysis, examples, cause mechanisms, issues and overlapping
   limits, not merely headings. Replace stale conclusions throughout.
 - Check the five Coverage metrics and project/file bases, exact seven-row order,
-  glossary sentence, link-only PR fields, Notes placement, independent validity,
+  symmetric common overlap, plain comparison count cells, glossary sentence,
+  link-only PR fields, Notes placement, independent validity,
   partial subtotals and bounds, one-sided totals, many-to-one deduplication, percentage basis
   and both signed differences. Review meaning as well as schema.
+- On every user feedback item, inspect the owning skill and its coupled guide,
+  template, validator, tests and case references. Fix reusable guidance gaps with
+  the report instead of saving the lesson only in session notes. Do not copy
+  task-specific counts or approvals into general rules. State what changed, or
+  why the existing skill already covers the feedback.
 - Run the shared report validator on filled reports, including members and
   committed relative links. It checks structure, tokens and links, not validity,
   semantic correspondence, arithmetic or acceptance. A passing schema cannot
@@ -267,7 +293,8 @@ retrospectively adjudicate evidence or approve a universal formula.
 | Observed grouped cases            | Distinct emitted keys before validity filtering; not confirmed valid totals or a recall denominator.                                                    |
 | Valid grouped finding             | A key with at least one evidence-backed violation of the applicable requirement; exclude keys supported only by false positives or unresolved validity. |
 | Known valid subtotal              | Confirmed valid groups within incomplete assessment; a lower bound, not a complete total.                                                               |
-| Shared group                      | Observed on both sides under the key; does not establish validity or equivalent violations.                                                             |
+| Shared group                      | Observed on both sides under a declared common unit; observation alone does not establish validity or equivalent checks.                                |
+| Equivalent overlap group          | A proven same-check correspondence group counted once in each linter column; preserve different engine endpoint counts and raw occurrences separately.  |
 | Equivalent valid finding          | Source witnesses prove the same valid violation under comparable behavior, path/target, scope and version; different model keys can still match.        |
 | One-sided finding                 | Observed on one side under the grouping key; observation does not determine correctness or cause.                                                       |
 | False positive                    | Does not represent the applicable violation; retain evidence but exclude it from valid totals, differences and percentages.                             |
