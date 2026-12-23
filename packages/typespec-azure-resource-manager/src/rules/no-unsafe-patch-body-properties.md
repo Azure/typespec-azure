@@ -10,7 +10,20 @@ PATCH request bodies should allow partial updates: provide an updatable object p
 - Make PATCH fields optional and remove default values, including `false`, `0`, and `""`.
 - Exclude properties that cannot be updated. Properties exposed in PATCH input must use default visibility or explicitly include `Lifecycle.Update`.
 
-Required fields inside replacement array elements are allowed. Top-level `identity` fields need only match the resource layout and compatible property types. Operations using legacy `@patch(#{ implicitOptionality: true })` do not emit required-property warnings from this rule.
+Required fields inside replacement array elements are allowed. Top-level `identity` fields need only match the resource layout and compatible property types. By default, operations using legacy `@patch(#{ implicitOptionality: true })` retain their effective HTTP optionality behavior.
+
+## Stricter ARM partial-update checks
+
+Set `strictArmPatch: true` to require explicitly optional fields in ARM resource PATCH models, including operations inherited from legacy templates. This also checks required fields, defaults, and resource Update visibility inside permitted keyed values such as `Record<T>`. Existing configurations using `true` keep their current behavior.
+
+```yaml
+linter:
+  enable:
+    "@azure-tools/typespec-azure-resource-manager/no-unsafe-patch-body-properties":
+      strictArmPatch: true
+```
+
+Use `ArmCustomPatchSync` or `ArmCustomPatchAsync` with an explicit update model rather than relying on implicit optionality. The existing identity and replacement-sequence exceptions remain in place, and non-ARM behavior does not change. Enable the option only after reviewing existing published contracts; do not make a breaking service-definition change solely to silence a warning.
 
 ## ❌ Incorrect
 
@@ -70,8 +83,6 @@ interface Widgets {
 - [UnSupportedPatchProperties](https://github.com/Azure/azure-openapi-validator/blob/main/docs/un-supported-patch-properties.md)
 - [PatchBodyParametersSchema](https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-body-parameters-schema.md)
 - [PatchPropertiesCorrespondToPutProperties](https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-properties-correspond-to-put-properties.md)
-
-For ARM operations, `arm-resource-patch` provides the native partial-update contract, including explicitly optional fields, full `identity` safety checks, and keyed-value recursion. When both rules are configured, it owns ARM PATCH diagnostics to avoid duplicate warnings. This rule retains the standalone compatibility policies described above and continues checking non-ARM PATCH bodies.
 
 ## Impact
 

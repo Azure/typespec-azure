@@ -53,12 +53,6 @@ Of course, in this case, the best resolution would be to follow the advice in th
 
 ## Evaluating Rule Violations
 
-### PATCH validation ownership
-
-`arm-resource-patch` owns the native ARM partial-update checks for resource layout, type compatibility, explicit optionality, defaults, and Update visibility. It includes `identity` and recursively checks permitted keyed values, but does not impose partial-object safety on array or tuple elements. When `no-unsafe-patch-body-properties` is also configured, it does not duplicate these ARM findings; its standalone compatibility behavior and non-ARM coverage remain available.
-
-PUT request-to-resource validation remains owned by `arm-resource-operation-response`. Do not diagnose a valid PATCH merely because a custom PUT request uses the wrong model.
-
 The tables below provide guidance to rule authors and ARM reviewers on how to evaluate violations of TypeSpec ARM rules. Rules are grouped by the library that defines them and listed alphabetically by name. For each rule, the tables give a link to its reference documentation, the corresponding LintDiff rule (if any), and the impact of a violation, including the area it affects.
 | [`arm-resource-operation-response`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/arm-resource-operation-response/) | [R3007](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/openapi-authoring-automated-guidelines.md#r3007) (also covers `list`), [`PutRequestResponseSchemeArm`][put-request-response]; complementary coverage for [`ConsistentResponseSchemaForPut`][put-response-consistency] and [`XmsResourceInPutResponse`][put-resource-response] with `use-operation-decorator` (registered-resource scope, not arbitrary Swagger body equivalence) | **API, SDK.** Registered resource response and PUT input consistency. |
 | [`lro-missing-polling-metadata`](https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/lro-missing-polling-metadata/) | [`LroExtension`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/lro-extension.md) (partial), [`XMSLongRunningOperationProperty`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/xms-long-running-operation-property.md) | **API, SDK.** Require native polling metadata for PATCH/provider/collection POST `202` responses or PUT/PATCH/POST/DELETE `200`/`201`/`202`/`204` responses with polling headers. Disabled in the central resource-manager ruleset; included in ARM library `all`. |
