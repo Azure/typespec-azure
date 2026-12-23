@@ -1,16 +1,10 @@
 import { getAllProperties } from "@azure-tools/typespec-azure-core";
-import {
-  createRule,
-  fileRef,
-  paramMessage,
-  type DiagnosticTarget,
-  type Model,
-} from "@typespec/compiler";
+import { fileRef, paramMessage, type DiagnosticTarget, type Model } from "@typespec/compiler";
 import type { ArmResourceOperation } from "../operations.js";
-import { resolveArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { isInternalTypeSpec } from "./utils.js";
 
-export const trackedResourceRequiredOperationsRule = createRule({
+export const trackedResourceRequiredOperationsRule = createArmRule({
   name: "tracked-resource-required-operations",
   description: "Tracked ARM resources must define PUT and PATCH lifecycle operations.",
   severity: "warning",
@@ -22,10 +16,8 @@ export const trackedResourceRequiredOperationsRule = createRule({
   },
   create(context) {
     return {
-      exitNamespace(namespace) {
-        if (namespace !== context.program.getGlobalNamespaceType()) return;
+      armProvider(provider) {
         const program = context.program;
-        const provider = resolveArmResources(program);
         const resources = provider.resources ?? [];
         const verbsByPath = new Map<string, Set<string>>();
 

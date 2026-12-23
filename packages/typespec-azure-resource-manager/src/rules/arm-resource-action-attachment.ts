@@ -1,9 +1,9 @@
-import { createRule, fileRef, paramMessage, type Operation } from "@typespec/compiler";
+import { fileRef, paramMessage, type Operation } from "@typespec/compiler";
 import type { ArmResourceOperation } from "../operations.js";
-import { resolveArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { isInternalTypeSpec } from "./utils.js";
 
-export const armResourceActionAttachmentRule = createRule({
+export const armResourceActionAttachmentRule = createArmRule({
   name: "arm-resource-action-attachment",
   description:
     "Resource actions should be attached to the resource identified by the full operation path.",
@@ -15,15 +15,14 @@ export const armResourceActionAttachmentRule = createRule({
   },
   create(context) {
     return {
-      exitNamespace(namespace) {
-        if (namespace !== context.program.getGlobalNamespaceType()) return;
+      armProvider(provider) {
         const program = context.program;
         const actions = new Map<
           Operation,
           { action: ArmResourceOperation; instancePath: string; resourceName: string }
         >();
 
-        for (const resource of resolveArmResources(program).resources ?? []) {
+        for (const resource of provider.resources ?? []) {
           const instancePath = resource.resourceInstancePath;
           for (const action of resource.operations.actions) {
             if (action.httpOperation.verb !== "post") continue;

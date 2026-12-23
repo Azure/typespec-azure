@@ -1,5 +1,5 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getLocationContext,
   getNamespaceFullName,
@@ -9,12 +9,11 @@ import {
   type Program,
   type Type,
 } from "@typespec/compiler";
-import { getAllHttpServices } from "@typespec/http";
 import { containsStatusCode } from "./http-response-utils.js";
 
 const OPERATIONS_API_PATH_REGEX = /^\/providers\/[^/]+\/operations$/i;
 
-export const useStandardOperationsResponseRule = createRule({
+export const useStandardOperationsResponseRule = createHttpRule({
   name: "use-standard-operations-response",
   docs: fileRef.fromPackageRoot("src/rules/use-standard-operations-response.md"),
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-standard-operations-response",
@@ -27,50 +26,40 @@ export const useStandardOperationsResponseRule = createRule({
   },
   create(context) {
     const program = context.program;
+    const reported = new Set<DiagnosticTarget | Operation["node"]>();
 
     return {
-      root: () => {
-        const reported = new Set<DiagnosticTarget | Operation["node"]>();
-        const [services] = getAllHttpServices(program);
+      httpOperation(httpOperation) {
+        if (httpOperation.verb !== "get" || !OPERATIONS_API_PATH_REGEX.test(httpOperation.path)) {
+          return;
+        }
 
-        for (const service of services) {
-          for (const httpOperation of service.operations) {
-            if (
-              httpOperation.verb !== "get" ||
-              !OPERATIONS_API_PATH_REGEX.test(httpOperation.path)
-            ) {
-              continue;
-            }
+        const target = getDiagnosticTarget(program, httpOperation.operation);
+        const source = "node" in target && target.node ? target.node : target;
+        if (reported.has(source)) {
+          return;
+        }
 
-            const target = getDiagnosticTarget(program, httpOperation.operation);
-            const source = "node" in target && target.node ? target.node : target;
-            if (reported.has(source)) {
-              continue;
-            }
+        const okResponses = httpOperation.responses.filter(
+          (response) =>
+            containsStatusCode(response.statusCodes, 200) && !isErrorModel(program, response.type),
+        );
+        const hasValidResponse =
+          okResponses.length > 0 &&
+          okResponses.every(
+            (response) =>
+              response.responses.length > 0 &&
+              response.responses.every(
+                ({ body }) =>
+                  body !== undefined &&
+                  body.bodyKind === "single" &&
+                  isStandardOperationListResult(body.type),
+              ),
+          );
 
-            const okResponses = httpOperation.responses.filter(
-              (response) =>
-                containsStatusCode(response.statusCodes, 200) &&
-                !isErrorModel(program, response.type),
-            );
-            const hasValidResponse =
-              okResponses.length > 0 &&
-              okResponses.every(
-                (response) =>
-                  response.responses.length > 0 &&
-                  response.responses.every(
-                    ({ body }) =>
-                      body !== undefined &&
-                      body.bodyKind === "single" &&
-                      isStandardOperationListResult(body.type),
-                  ),
-              );
-
-            if (!hasValidResponse) {
-              context.reportDiagnostic({ target });
-              reported.add(source);
-            }
-          }
+        if (!hasValidResponse) {
+          context.reportDiagnostic({ target });
+          reported.add(source);
         }
       },
     };
