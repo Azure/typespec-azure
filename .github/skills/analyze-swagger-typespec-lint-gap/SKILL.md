@@ -454,6 +454,10 @@ count in both linter columns, not different engine endpoint totals. Use plain
 numbers in measured comparison cells and put units, pending/subtotal qualifiers
 and policy limits in Explanation. Do not use the retired four-section/raw-only scorecard
 or require its old `Assessed coverage`/`Analysis` boilerplate.
+Omit a separate original-requirement link from Scope and omit the Enablement PR
+bullet unless a PR is verified. Functional issues counts affected cases from
+confirmed required-behavior gaps, not code bugs or unresolved policy decisions.
+Explicitly map one-sided causes to their comparison row or pending disposition.
 
 Use **Swagger linter** and **TypeSpec linter** in reader-facing prose, not
 "validator" and "native"; preserve identifiers, package names, filenames and

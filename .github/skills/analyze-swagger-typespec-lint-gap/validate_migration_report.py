@@ -167,6 +167,11 @@ def validate_report(
         errors.append("Scope must start with the italic shared glossary sentence.")
     for label in ["Implementation PR", "Enablement PR"]:
         field = re.search(rf"^- \*\*{label}:\*\*[ \t]*(.*)$", scope, re.MULTILINE)
+        if label == "Enablement PR" and field is None:
+            continue
+        if label == "Enablement PR" and not field[1]:
+            errors.append("Omit Scope 'Enablement PR' when no verified PR exists; do not leave it empty.")
+            continue
         if field is None or (
             field[1]
             and not re.fullmatch(
@@ -174,7 +179,12 @@ def validate_report(
                 field[1],
             )
         ):
-            errors.append(f"Scope '{label}' field must contain only a verified PR link or be empty.")
+            if label == "Enablement PR":
+                errors.append("Scope 'Enablement PR' must contain only a verified PR link; omit it when none exists.")
+            else:
+                errors.append(f"Scope '{label}' field must contain only a verified PR link or be empty.")
+    if re.search(r"\boriginal requirement\b", _strip_non_prose(scope), re.IGNORECASE):
+        errors.append("Scope must omit a separate 'original requirement' link; retain evidence in behavior analysis.")
 
     coverage = sections.get("## Coverage", "")
     if re.search(r"^### ", coverage, re.MULTILINE):

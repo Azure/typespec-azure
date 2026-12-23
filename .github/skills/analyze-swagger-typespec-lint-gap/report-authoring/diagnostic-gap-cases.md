@@ -81,6 +81,21 @@ Count-cell labels such as `paired keys`, `dependency-only`, `confirmed` or
 with their incompleteness stated there. Do not turn unavailable evidence into
 zero, and do not replace Coverage's independent valid totals with overlap groups.
 
+## Make categories traceable
+
+The Functional issues row counts grouped findings affected by a confirmed
+required-behavior mismatch, not the number of bugs in the engine named above
+the column. In the worked case, nine literal-name checks expose one predicate
+that TypeSpec does not independently enforce. A zero counterpart count does
+not mean that TypeSpec has no coverage gap, and a value-type warning on the
+same field is not an independent literal-name check.
+
+The three unreferenced Compute dependency keys belong to Swagger False
+positives, not Functional issues. The reachable external pricing case remains
+an exception-policy decision and must not inflate confirmed functional cases.
+Use exact matching cause names/subtotals between the difference table and
+One-sided cases. Keep an unresolved decision distinct from a missing check.
+
 ## Feed the lesson back into the skill
 
 On every feedback item, check this catalog, the owning skill, authoring guide,

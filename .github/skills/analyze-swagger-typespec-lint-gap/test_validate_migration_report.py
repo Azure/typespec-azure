@@ -21,7 +21,6 @@ _If any terminology in this report is unfamiliar, refer to the [shared glossary]
 - **Swagger rules:** [`ExampleRule / R1234`](https://github.com/Azure/azure-openapi-validator/blob/main/docs/example-rule.md).
 - **TypeSpec rule:** [`example-rule`](https://github.com/Azure/typespec-azure/blob/main/example-rule.ts).
 - **Implementation PR:** [Azure/typespec-azure#1234](https://github.com/Azure/typespec-azure/pull/1234)
-- **Enablement PR:**
 
 ## Coverage
 
@@ -100,7 +99,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
             "TYPESPEC_RULE": "example-rule",
             "PUBLISHED_GUIDANCE_URL": "evidence-details.md",
             "VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY": "",
-            "VERIFIED_SPECS_ENABLEMENT_PR_LINK_OR_EMPTY": "",
+            "OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT": "",
             "SWAGGER_VALID_TOTAL_OR_PARTIAL_OR_STATUS": "5",
             "TYPESPEC_VALID_TOTAL_OR_PARTIAL_OR_STATUS": "5 confirmed; 2 pending",
             "PERCENTAGE_OR_BOUNDS_OR_STATUS": "80%-100% (valid-key coverage)",
@@ -205,12 +204,45 @@ class ValidateMigrationReportTests(unittest.TestCase):
     def test_glossary_and_link_only_pr_fields(self):
         for old, new, expected in [
             ("_If any terminology", "If any terminology", "glossary"),
-            ("- **Enablement PR:**", "- **Enablement PR:** not approved yet", "Enablement PR"),
+            ("## Coverage", "- **Enablement PR:** not approved yet\n\n## Coverage", "Enablement PR"),
             ("/pull/1234)", "/issues/1234)", "Implementation PR"),
         ]:
             with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
                 errs = MODULE.validate_report(write_fixture(Path(tmp), VALID_REPORT.replace(old, new)))
                 self.assertTrue(any(expected in e for e in errs), errs)
+
+    def test_scope_enablement_is_optional(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp))), [])
+
+    def test_scope_enablement_requires_a_nonempty_pr_link_when_present(self):
+        for value in ["", "not found", "[Issue](https://github.com/Azure/specs/issues/42)"]:
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                report = VALID_REPORT.replace(
+                    "## Coverage", f"- **Enablement PR:** {value}\n\n## Coverage", 1
+                )
+                errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+                self.assertTrue(any("Enablement PR" in error for error in errors), errors)
+        report = VALID_REPORT.replace(
+            "## Coverage",
+            "- **Enablement PR:** [Azure/specs#42](https://github.com/Azure/specs/pull/42)\n\n## Coverage",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_scope_omits_a_separate_original_requirement_link(self):
+        report = VALID_REPORT.replace(
+            "- **Swagger rules:**",
+            "- [original requirement](https://github.com/Azure/rules/blob/main/rule.md)\n\n- **Swagger rules:**",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("original requirement" in error for error in errors), errors)
+        report = VALID_REPORT.replace("Flag violating pattern", "Original requirement: flag violating pattern")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
 
     def test_required_notes_and_unresolved_tokens_fail(self):
         bad = VALID_REPORT.replace("**Percentage:**", "**Metric:**").replace(

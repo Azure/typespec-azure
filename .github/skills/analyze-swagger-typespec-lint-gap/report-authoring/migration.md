@@ -7,7 +7,7 @@ _If any terminology in this report is unfamiliar, refer to the [shared glossary]
 - **Swagger rules:** {{LINK_EVERY_ORIGINAL_RULE_NAME_AND_CODE_TO_PINNED_SOURCE}}.
 - **TypeSpec rule:** [{{TYPESPEC_RULE}}]({{PINNED_TYPESPEC_SOURCE_URL}}).
 - **Implementation PR:** {{VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY}}
-- **Enablement PR:** {{VERIFIED_SPECS_ENABLEMENT_PR_LINK_OR_EMPTY}}
+{{OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT}}
 
 ## Coverage
 
@@ -24,15 +24,15 @@ can overlap; do not sum the first five rows. Use plain numbers in count cells;
 put units, partial/pending qualifications and policy limits in Explanation.
 Wholly unknown measurements need an explicit status, not a fabricated zero.
 
-| Comparison                       |                                     Swagger |                                    TypeSpec | Explanation                                                                                      |
-| -------------------------------- | ------------------------------------------: | ------------------------------------------: | ------------------------------------------------------------------------------------------------ |
-| Equivalent cases                 | {{SHARED_EQUIVALENT_GROUP_COUNT_OR_STATUS}} | {{SHARED_EQUIVALENT_GROUP_COUNT_OR_STATUS}} | {{SHARED_UNIT_VALID_MATCHING_BASIS_ENGINE_MULTIPLICITY_OR_PRECISE_MISSING_EVIDENCE}}.            |
-| Swagger False positives          |              {{SWAGGER_FP_COUNT_OR_STATUS}} |                                           - | {{LINKED_FALSE_POSITIVES_PARTIAL_SUBTOTAL_IF_NEEDED_AND_UNADJUDICATED_SCOPE}}.                   |
-| TypeSpec False Positives         |                                           - |             {{TYPESPEC_FP_COUNT_OR_STATUS}} | {{LINKED_FALSE_POSITIVES_PARTIAL_SUBTOTAL_IF_NEEDED_AND_UNADJUDICATED_SCOPE}}.                   |
-| Functional issues                |     {{SWAGGER_FUNCTIONAL_GROUPS_OR_STATUS}} |    {{TYPESPEC_FUNCTIONAL_GROUPS_OR_STATUS}} | {{LINKED_RULE_PLATFORM_AUTHORING_CAUSES_TRACKING_AND_NONADDITIVE_OVERLAPS_NOT_VALIDITY_TOTALS}}. |
-| TypeSpec Improvements            |                                           - |    {{TYPESPEC_IMPROVEMENT_COUNT_OR_STATUS}} | {{LINKED_ADDITIONAL_VALID_COVERAGE_PARTIAL_SUBTOTAL_IF_NEEDED_SCOPE_AND_LIMITS}}.                |
-| Grouped cases (all observations) |            {{ALL_SWAGGER_GROUPS_OR_STATUS}} |           {{ALL_TYPESPEC_GROUPS_OR_STATUS}} | {{GROUPING_EXPLANATION_AND_SHARED_PLUS_ONE_SIDED_RECONCILIATION_FOR_EACH_LINTER}}.               |
-| Raw diagnostics                  |       {{RAW_SWAGGER_DIAGNOSTICS_OR_STATUS}} |      {{RAW_TYPESPEC_DIAGNOSTICS_OR_STATUS}} | {{PER_LINTER_MULTIPLICITY_SUPPRESSION_ATTRIBUTION_AND_DEDUPLICATION_POLICY}}.                    |
+| Comparison                       |                                     Swagger |                                    TypeSpec | Explanation                                                                                                                   |
+| -------------------------------- | ------------------------------------------: | ------------------------------------------: | ----------------------------------------------------------------------------------------------------------------------------- |
+| Equivalent cases                 | {{SHARED_EQUIVALENT_GROUP_COUNT_OR_STATUS}} | {{SHARED_EQUIVALENT_GROUP_COUNT_OR_STATUS}} | {{SHARED_UNIT_VALID_MATCHING_BASIS_ENGINE_MULTIPLICITY_OR_PRECISE_MISSING_EVIDENCE}}.                                         |
+| Swagger False positives          |              {{SWAGGER_FP_COUNT_OR_STATUS}} |                                           - | {{LINKED_FALSE_POSITIVES_PARTIAL_SUBTOTAL_IF_NEEDED_AND_UNADJUDICATED_SCOPE}}.                                                |
+| TypeSpec False Positives         |                                           - |             {{TYPESPEC_FP_COUNT_OR_STATUS}} | {{LINKED_FALSE_POSITIVES_PARTIAL_SUBTOTAL_IF_NEEDED_AND_UNADJUDICATED_SCOPE}}.                                                |
+| Functional issues                |     {{SWAGGER_FUNCTIONAL_GROUPS_OR_STATUS}} |    {{TYPESPEC_FUNCTIONAL_GROUPS_OR_STATUS}} | {{CONFIRMED_REQUIRED_BEHAVIOR_GAPS_AFFECTED_CASES_NOT_BUG_TOTALS_OWNER_DIRECTION_AND_LINKED_CAUSES_PENDING_POLICY_SEPARATE}}. |
+| TypeSpec Improvements            |                                           - |    {{TYPESPEC_IMPROVEMENT_COUNT_OR_STATUS}} | {{LINKED_ADDITIONAL_VALID_COVERAGE_PARTIAL_SUBTOTAL_IF_NEEDED_SCOPE_AND_LIMITS}}.                                             |
+| Grouped cases (all observations) |            {{ALL_SWAGGER_GROUPS_OR_STATUS}} |           {{ALL_TYPESPEC_GROUPS_OR_STATUS}} | {{GROUPING_EXPLANATION_AND_SHARED_PLUS_ONE_SIDED_RECONCILIATION_FOR_EACH_LINTER}}.                                            |
+| Raw diagnostics                  |       {{RAW_SWAGGER_DIAGNOSTICS_OR_STATUS}} |      {{RAW_TYPESPEC_DIAGNOSTICS_OR_STATUS}} | {{PER_LINTER_MULTIPLICITY_SUPPRESSION_ATTRIBUTION_AND_DEDUPLICATION_POLICY}}.                                                 |
 
 Matching grouped totals do not imply individual diagnostics pair, and shared keys
 do not establish operation-level, path-level, or API-version-level parity.

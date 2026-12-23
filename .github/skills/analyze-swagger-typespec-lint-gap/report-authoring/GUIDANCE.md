@@ -79,9 +79,12 @@ Start with the template's italic glossary sentence and link to
 is not published beside the evidence; do not link to an author's local checkout.
 
 Name and hyperlink every original Swagger rule/code and the assessed TypeSpec
-rule. **Implementation PR** contains only an actual implementation PR link;
-**Enablement PR** contains only a specs enablement PR link. Leave a field empty
-when no verified PR exists. A tracking issue is not an implementation PR.
+rule. Do not add a separate `original requirement` link in Scope; retain
+requirement citations where the behavior is analyzed.
+**Implementation PR** contains only an actual implementation PR link or stays
+empty when none is verified. Include the entire **Enablement PR** bullet only
+when a specs enablement PR is verified; otherwise omit it, rather than leaving
+an empty field. A tracking issue is not an implementation PR.
 Material release, availability, merge or enablement qualifications go in Notes.
 
 ### Coverage
@@ -156,7 +159,18 @@ decisions in **Explanation**. A partial numeric subtotal must be identified
 there; a bare `0` must not hide an unknown total. For a wholly unknown
 measurement use an explicit status, never an invented zero. Coverage's
 separate confirmed/pending and range formats remain supported.
-Functional-cause counts are observations, not automatically valid findings.
+**Functional issues** means confirmed mismatches in required lint behavior after
+scope, version and exceptions are aligned, such as a missing predicate or wrong
+traversal. Its columns count **affected grouped findings observed by each
+linter**, not code bugs attributed to that linter. State the gap's owner/direction
+and distinguish the number of affected cases from the number of underlying
+predicate defects in Explanation. A `9 / 0` missing-check row can mean nine
+Swagger cases expose one missing TypeSpec predicate; it does not mean nine
+Swagger bugs and no TypeSpec defect.
+Do not count pending exception/ownership decisions as confirmed functional
+issues. Keep them in One-sided cases/Notes with their precise decision owner.
+False positives and additional source enforcement have their own rows; do not
+put every unmatched finding into Functional issues.
 The first five rows can overlap and are not an additive partition.
 
 Use `-` in the other linter's cell for linter-specific rows. Use `0` only for
@@ -179,6 +193,11 @@ example's resource-specific classifications. Preserve useful primary categories
 with plain `0`; remove zero-only mechanism rows.
 
 Use one primary cause per observed key so the one-sided totals reconcile.
+Map each primary cause explicitly to its Why diagnostic counts differ row,
+using the same cause name and a direct link or exact subtotal. If a cause is
+pending or excluded rather than a confirmed comparison category, say so instead
+of hiding it in a confirmed subtotal. A reader must be able to locate each
+one-sided count without reverse-engineering a mixed aggregate.
 Keep overlapping version/scope tags separate and non-additive. Historical
 disposition counts remain observed keys, not confirmed valid totals. Explain
 validity independently, including false positives from either linter and
@@ -262,9 +281,11 @@ separately and do not confuse it with valid grouped findings.
   limits, not merely headings. Replace stale conclusions throughout.
 - Check the five Coverage metrics and project/file bases, exact seven-row order,
   symmetric common overlap, plain comparison count cells, glossary sentence,
-  link-only PR fields, Notes placement, independent validity,
+  link-only present PR fields, omission of empty Enablement PR, Notes placement, independent validity,
   partial subtotals and bounds, one-sided totals, many-to-one deduplication, percentage basis
   and both signed differences. Review meaning as well as schema.
+  Trace every one-sided primary cause to a comparison row or explicit pending/
+  excluded disposition; do not combine confirmed gaps with policy decisions.
 - On every user feedback item, inspect the owning skill and its coupled guide,
   template, validator, tests and case references. Fix reusable guidance gaps with
   the report instead of saving the lesson only in session notes. Do not copy
