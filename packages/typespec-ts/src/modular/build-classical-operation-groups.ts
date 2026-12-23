@@ -7,7 +7,7 @@ import { useContext } from "../context-manager.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap } from "../utils/operation-util.js";
 import { getClassicalOperation } from "./helpers/classical-operation-helpers.js";
 import { getClassicalLayerPrefix } from "./helpers/naming-helpers.js";
 import type { ModularEmitterOptions } from "./interfaces.js";
@@ -22,7 +22,7 @@ export function buildClassicOperationFiles(
   const [_hierarchy, client] = clientMap;
   const { subfolder } = getClientModuleInfo(clientMap);
   const classicOperationFiles: Map<string, SourceFile> = new Map<string, SourceFile>();
-  const methodMap = getMethodHierarchiesMap(dpgContext, client);
+  const methodMap = getPublicMethodHierarchiesMap(dpgContext, client);
   for (const [prefixes, operations] of methodMap) {
     if (prefixes.length > 0) {
       const classicOperationFileName =

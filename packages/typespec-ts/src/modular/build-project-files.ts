@@ -3,7 +3,7 @@ import { useContext } from "../context-manager.js";
 import { getClientHierarchyMap, getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap } from "../utils/operation-util.js";
 import { getClassicalLayerPrefix } from "./helpers/naming-helpers.js";
 import type { ModularEmitterOptions } from "./interfaces.js";
 
@@ -37,7 +37,7 @@ function buildExportsForMultiClient(
   const clientMap = getClientHierarchyMap(context);
   let hasTopLevelClient = false;
   for (const [hierarchy, client] of clientMap) {
-    const methodMap = getMethodHierarchiesMap(context, client);
+    const methodMap = getPublicMethodHierarchiesMap(context, client);
     if (hierarchy.length === 0) {
       hasTopLevelClient = true;
     }
@@ -55,7 +55,7 @@ function buildExportsForMultiClient(
     for (const flattenedClient of clientMap) {
       const { subfolder } = getClientModuleInfo(flattenedClient);
       const client = flattenedClient[1];
-      const methodMap = getMethodHierarchiesMap(context, client);
+      const methodMap = getPublicMethodHierarchiesMap(context, client);
       for (const [prefixes, _] of methodMap) {
         if (prefixes.length === 0) {
           continue;
@@ -66,7 +66,6 @@ function buildExportsForMultiClient(
           `${srcPrefix}/${subfolder ? subfolder + "/" : ""}${subApiPath}/index.ts`;
       }
     }
-    delete packageInfo.exports["./models"];
     const modelSubpaths = getModelSubpaths(emitterOptions);
     for (const modelSubpath of modelSubpaths) {
       packageInfo.exports[`./${modelSubpath.replace("/index.ts", "")}`] =
@@ -79,13 +78,19 @@ function buildExportsForMultiClient(
 
 export function getModuleExports(context: SdkContext, emitterOptions: ModularEmitterOptions) {
   const srcPrefix = getSourceRootPrefix(emitterOptions, context);
-  const exports: Record<string, any> = {
+  const { sourceRoot } = emitterOptions.modularOptions;
+  const exports: { exports: Record<string, string> } = {
     exports: {
       ".": `${srcPrefix}/index.ts`,
-      "./models": `${srcPrefix}/models/index.ts`,
     },
   };
-  exports["exports"]["./api"] = `${srcPrefix}/api/index.ts`;
+  if (
+    !emitterOptions.options.hierarchyClient &&
+    useContext("outputProject").getSourceFile(joinPaths(sourceRoot, "models", "index.ts"))
+  ) {
+    exports.exports["./models"] = `${srcPrefix}/models/index.ts`;
+  }
+  exports.exports["./api"] = `${srcPrefix}/api/index.ts`;
 
   return buildExportsForMultiClient(context, emitterOptions, exports);
 }

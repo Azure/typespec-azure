@@ -27,6 +27,7 @@ import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName, normalizeSdkName, type SdkName } from "../utils/name-utils.js";
 import {
   getMethodHierarchiesMap,
+  getPublicMethodHierarchiesMap,
   hasDualFormatSupport,
   type ServiceOperation,
 } from "../utils/operation-util.js";
@@ -98,7 +99,9 @@ export function buildOperationFiles(
       }
 
       operationGroupFile.addFunctions(functionsToAdd);
-      addDeclaration(operationGroupFile, operationDeclaration, refkey(op, "api"));
+      addDeclaration(operationGroupFile, operationDeclaration, refkey(op, "api"), {
+        isInternal: op.access === "internal",
+      });
     });
 
     const indexPathPrefix = "../".repeat(prefixes.length) || "./";
@@ -191,7 +194,9 @@ export function buildOperationOptions(
     ),
     docs: [`Optional parameters.`],
   };
-  addDeclaration(sourceFile, operationOptionsInterface, refkey(method[1], "operationOptions"));
+  addDeclaration(sourceFile, operationOptionsInterface, refkey(method[1], "operationOptions"), {
+    isInternal: operation.access === "internal",
+  });
 }
 
 /**
@@ -203,7 +208,7 @@ export function buildLroDeserDetailMap(
 ) {
   const map = new Map<string, OperationPathAndDeserDetails[]>();
   const existingNames = new Set<string>();
-  const methodMap = getMethodHierarchiesMap(context, client);
+  const methodMap = getPublicMethodHierarchiesMap(context, client);
   for (const [prefixes, operations] of methodMap) {
     const lroOperations = operations.filter((o) => isLroOnlyOperation(o));
     // skip this operation group if it has no LRO operations

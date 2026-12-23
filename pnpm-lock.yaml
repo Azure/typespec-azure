@@ -303,9 +303,6 @@ catalogs:
     ecmarkup:
       specifier: ^23.0.2
       version: 23.0.2
-    env-paths:
-      specifier: ^4.0.0
-      version: 4.0.0
     es-module-shims:
       specifier: ^2.8.4
       version: 2.8.4
@@ -893,9 +890,6 @@ importers:
       change-case:
         specifier: 'catalog:'
         version: 5.4.4
-      env-paths:
-        specifier: 'catalog:'
-        version: 4.0.0
       is-unicode-supported:
         specifier: 'catalog:'
         version: 2.1.0
@@ -6748,6 +6742,7 @@ packages:
   '@koa/router@15.7.0':
     resolution: {integrity: sha512-WaAlk4TOl/O0rhTpOR0l052gz03syPMmI6Pe2gd7v3ubjfv5UcSGcnb0Y/J5NNC/ln+5FiUqPJTc/a15I+XqAA==}
     engines: {node: '>= 20'}
+    deprecated: 'Security: before 15.7.2, middleware added with router.use() (such as an auth check) can be skipped by a router prefix, a route path, or the case or percent-encoding of a request, and a nested router ignores its host option. Upgrade to 15.7.2 or later: https://github.com/koajs/router/security/advisories'
     peerDependencies:
       koa: ^2.0.0 || ^3.0.0
 

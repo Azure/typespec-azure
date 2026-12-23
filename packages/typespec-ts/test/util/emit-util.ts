@@ -165,7 +165,16 @@ export async function emitRootIndexFromTypeSpec(
     dpgContext.sdkPackage.clients[0]
   ) {
     const clientMap = Array.from(getClientHierarchyMap(dpgContext));
-    buildRootIndex(dpgContext, modularEmitterOptions, rootIndexFile, clientMap[0]!);
+    const client = clientMap[0]!;
+    buildApiOptions(dpgContext, client, modularEmitterOptions);
+    buildOperationFiles(dpgContext, client, modularEmitterOptions);
+    buildClientContext(dpgContext, client, modularEmitterOptions);
+    buildSubpathIndexFile(modularEmitterOptions, "api", client, {
+      recursive: true,
+      exportIndex: true,
+    });
+    buildClassicalClient(dpgContext, client, modularEmitterOptions);
+    buildRootIndex(dpgContext, modularEmitterOptions, rootIndexFile, client);
 
     if (options.mustEmptyDiagnostic && dpgContext.program.diagnostics.length > 0) {
       throw dpgContext.program.diagnostics;

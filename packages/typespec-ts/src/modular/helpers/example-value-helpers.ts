@@ -25,7 +25,10 @@ import {
   normalizeSdkPropertyName,
   type SdkName,
 } from "../../utils/name-utils.js";
-import { getMethodHierarchiesMap, type ServiceOperation } from "../../utils/operation-util.js";
+import {
+  getPublicMethodHierarchiesMap,
+  type ServiceOperation,
+} from "../../utils/operation-util.js";
 import { AzureIdentityDependencies, AzureTestDependencies } from "../external-dependencies.js";
 import { getClientParametersDeclaration } from "./client-helpers.js";
 import { getClassicalClientName } from "./naming-helpers.js";
@@ -482,7 +485,7 @@ export function iterateClientsAndMethods(
   const clients = dpgContext.sdkPackage.clients;
 
   for (const client of clients) {
-    const methodMap = getMethodHierarchiesMap(dpgContext, client);
+    const methodMap = getPublicMethodHierarchiesMap(dpgContext, client);
     for (const [hierarchies, methods] of methodMap) {
       const prefix = hierarchies
         .map((name) => {

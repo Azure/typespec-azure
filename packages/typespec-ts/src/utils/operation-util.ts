@@ -724,6 +724,21 @@ export function getMethodHierarchiesMap(
   return operationHierarchiesMap;
 }
 
+export function getPublicMethodHierarchiesMap(
+  context: SdkContext,
+  client: SdkClientType<SdkServiceOperation>,
+): Map<SdkName[], ServiceOperation[]> {
+  const methodMap = getMethodHierarchiesMap(context, client);
+  const publicMap = new Map<SdkName[], ServiceOperation[]>();
+  for (const [prefixKey, operations] of methodMap) {
+    const publicOps = operations.filter((op) => op.access !== "internal");
+    if (publicOps.length > 0) {
+      publicMap.set(prefixKey, publicOps);
+    }
+  }
+  return publicMap;
+}
+
 export function isTenantLevelOperation(
   operation: ServiceOperation,
   client: SdkClientType<SdkServiceOperation>,
