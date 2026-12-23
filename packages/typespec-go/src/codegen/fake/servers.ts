@@ -915,7 +915,12 @@ function dispatchForOperationBody(
       caseContent += `${indent.get()}${partContent}, ${err} = io.ReadAll(${part})\n`;
       caseContent += `${indent.get()}if ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
       let assignedValue: string | undefined;
-      if (isModelType(helpers.recursiveUnwrapMapSlice(type))) {
+      const elementType = helpers.recursiveUnwrapMapSlice(type);
+      if (
+        isModelType(elementType) ||
+        // an interface can't be the target of json.Unmarshal
+        (helpers.isMultipartJSONPart(type) && elementType.kind !== "interface")
+      ) {
         imports.add("encoding/json");
         caseContent += `${indent.get()}if ${err} = json.Unmarshal(${partContent}, &${paramVar}); ${err} != nil {\n${indent.push().get()}return nil, ${err}\n${indent.pop().get()}}\n`;
       } else if (type.kind === "readSeekCloser") {
