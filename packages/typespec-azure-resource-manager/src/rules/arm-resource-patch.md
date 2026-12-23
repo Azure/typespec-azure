@@ -22,6 +22,7 @@ import "@azure-tools/typespec-azure-resource-manager";
 using Azure.ResourceManager;
 
 @armProviderNamespace
+@service
 namespace Microsoft.Contoso;
 
 model Widget
@@ -56,6 +57,7 @@ import "@azure-tools/typespec-azure-resource-manager";
 using Azure.ResourceManager;
 
 @armProviderNamespace
+@service
 namespace Microsoft.Contoso;
 
 model Widget
