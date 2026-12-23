@@ -3,7 +3,9 @@ as query parameters. Keeping POST inputs in the payload gives SDKs a stable
 request shape and keeps ARM APIs consistent with Azure Resource Manager RPC
 guidelines.
 
-Only the standard `api-version` query parameter is allowed.
+Only the query parameter named exactly `api-version` is allowed. The name is
+case-sensitive; `API-Version` is not exempt. This applies to both resource actions
+and other POST operations in ARM provider namespaces.
 
 ## Impact
 
