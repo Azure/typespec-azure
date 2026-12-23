@@ -1,17 +1,42 @@
 import { assert, beforeEach, describe, it } from "vitest";
 
+import {
+  createAccess,
+  type AccessContext,
+} from "./generated/azure/client-generator-core/access/src/api/accessContext.js";
+import {
+  discriminator,
+  internal,
+  internalDecoratorInInternal,
+  noDecoratorInInternal,
+  operation,
+  publicDecoratorInInternal,
+} from "./generated/azure/client-generator-core/access/src/api/operations.js";
 import { AccessClient } from "./generated/azure/client-generator-core/access/src/index.js";
+
 describe("Azure ClientGeneratorCore Access Client", () => {
   let client: AccessClient;
+  let context: AccessContext;
 
   beforeEach(() => {
-    client = new AccessClient({
+    const options = {
       endpoint: "http://localhost:3002",
       allowInsecureConnection: true,
       retryOptions: {
         maxRetries: 0,
       },
-    });
+    };
+    client = new AccessClient(options);
+    context = createAccess(options);
+  });
+
+  it("should not expose internal operations on AccessClient", () => {
+    assert.isUndefined((client as any).noDecoratorInInternal);
+    assert.isUndefined((client as any).internalDecoratorInInternal);
+    assert.isUndefined((client as any).publicDecoratorInInternal);
+    assert.isUndefined((client as any).internal);
+    assert.isUndefined((client as any).operation);
+    assert.isUndefined((client as any).discriminator);
   });
 
   it("should get no decorator in public operation", async () => {
@@ -25,17 +50,17 @@ describe("Azure ClientGeneratorCore Access Client", () => {
   });
 
   it("should get no decorator in internal operation", async () => {
-    const result = await client.noDecoratorInInternal("sample");
+    const result = await noDecoratorInInternal(context, "sample");
     assert.equal(result.name, "sample");
   });
 
   it("should get internal decorator in internal operation", async () => {
-    const result = await client.internalDecoratorInInternal("sample");
+    const result = await internalDecoratorInInternal(context, "sample");
     assert.equal(result.name, "sample");
   });
 
   it("should get public decorator in internal operation", async () => {
-    const result = await client.publicDecoratorInInternal("sample");
+    const result = await publicDecoratorInInternal(context, "sample");
     assert.equal(result.name, "sample");
   });
 
@@ -45,18 +70,18 @@ describe("Azure ClientGeneratorCore Access Client", () => {
   });
 
   it("should get internal shared model in operation", async () => {
-    const result = await client.internal("sample");
+    const result = await internal(context, "sample");
     assert.equal(result.name, "sample");
   });
 
   it("should get relative model in operation", async () => {
-    const result = await client.operation("Madge");
+    const result = await operation(context, "Madge");
     assert.equal(result.name, "Madge");
     assert.equal(result.inner.name, "Madge");
   });
 
   it("should get relative model in discriminator", async () => {
-    const result = await client.discriminator("real");
+    const result = await discriminator(context, "real");
     assert.equal(result.name, "Madge");
     assert.equal(result.kind, "real");
   });
