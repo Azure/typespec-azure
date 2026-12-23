@@ -291,6 +291,11 @@ original requirement scope distinct from a selected-native-rule-only slice.
    `--capture-suppressed true`, an explicit cost/budget and all required controls.
    Preserve failures/unassessed projects. Target-only execution does not prove
    ordinary/default activation. A bounded pilot cannot certify the full mapping.
+   When the runtime is already prepared, the
+   [verified worker backend](../analyze-native-lint-coverage/SKILL.md#prepared-runtime-full-population-capture)
+   can avoid another dataset copy without skipping identity, inventory,
+   suppression, control or recovery checks. Capture needed semantic metadata in
+   that pass where possible, not through an automatic second full compile.
 4. **Investigate at the exact check and source target.** Retain configured and
    captured suppressed diagnostics and their multiset reconciliation. A
    `#suppress` directive alone is not a captured finding. If a saved zero needs
@@ -298,6 +303,9 @@ original requirement scope distinct from a selected-native-rule-only slice.
    suppression-only overlay must preserve source coordinates and unchanged
    HTTP metadata. Project-wide unrelated warnings are not target counterparts.
    Never credit an unexecuted sibling merely because it has a related predicate.
+   A predicate/report callback can execute but its library-owned target can be
+   filtered out; that is neither a retained finding nor an authored suppression.
+   Shared messages need check-level provenance, not message/count-only pairing.
 5. **Account for overlaps without losing warnings.** Filter each mixed rule to
    the original checks, retaining in-scope TypeSpec-only findings. Preserve
    distinct actual diagnostics and per-rule groups. Two native rules can
@@ -320,6 +328,11 @@ original requirement scope distinct from a selected-native-rule-only slice.
    decisions still needed. Do not declare the original rule covered by the
    collection while required checks remain missing or unassessed. Report refresh
    does not authorize production fixes, consumer suppressions or dashboard work.
+   Recovery must consume the complete declared result and semantic inventories,
+   including separately archived metadata. A `complete` header or successful
+   unzip cannot justify silently skipping missing files and reporting zero.
+   Reject incomplete replay and compare regenerated metrics with the published
+   expected assessment; retain a missing-payload negative control.
 
 For example, `PostResponseCodes` has candidate responsibilities in
 `no-empty-post-response`, `arm-post-operation-response-codes` and
