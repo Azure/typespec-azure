@@ -1,8 +1,8 @@
-import { createRule, fileRef, isList, paramMessage } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, isList, paramMessage } from "@typespec/compiler";
 import { isApiVersionParameterName, isCollectionPath } from "./utils.js";
 
-export const noQueryInCollectionRule = createRule({
+export const noQueryInCollectionRule = createHttpRule({
   name: "no-query-in-collection",
   docs: fileRef.fromPackageRoot("src/rules/no-query-in-collection.md"),
   description:
@@ -16,10 +16,9 @@ export const noQueryInCollectionRule = createRule({
     const reportedParameters = new Set<object>();
 
     return {
-      operation: (operation) => {
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         if (
-          !isList(context.program, operation) &&
+          !isList(context.program, httpOperation.operation) &&
           (httpOperation.verb !== "get" || !isCollectionPath(httpOperation.path))
         ) {
           return;

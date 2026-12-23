@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   paramMessage,
   type Model,
@@ -7,11 +6,11 @@ import {
   type Program,
 } from "@typespec/compiler";
 import { isArmLibraryNamespace, isArmProviderNamespace } from "../namespace.js";
-import { resolveArmResources } from "../resource.js";
 import { normalizeArmResourcePath } from "../utils.js";
+import { createArmRule } from "./arm-rule.js";
 import { isInternalTypeSpec } from "./utils.js";
 
-export const resourceMissingListRule = createRule({
+export const resourceMissingListRule = createArmRule({
   name: "resource-missing-list",
   description: "ARM resources must have a list operation at their containing or parent scope.",
   severity: "warning",
@@ -22,12 +21,13 @@ export const resourceMissingListRule = createRule({
   },
   create(context) {
     return {
-      root(program) {
+      armProvider(provider) {
+        const program = context.program;
         const collectionsByModel = new Map<
           Model,
           Map<string, { path: string; hasList: boolean }>
         >();
-        for (const resource of resolveArmResources(program).resources ?? []) {
+        for (const resource of provider.resources ?? []) {
           const { read, createOrUpdate } = resource.operations.lifecycle;
           if (
             resource.resourceType.types.length === 0 ||

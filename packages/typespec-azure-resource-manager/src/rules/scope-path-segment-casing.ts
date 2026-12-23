@@ -1,9 +1,9 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 
 const canonicalSegments = ["resourceGroups", "subscriptions"] as const;
 
-export const scopePathSegmentCasingRule = createRule({
+export const scopePathSegmentCasingRule = createHttpRule({
   name: "scope-path-segment-casing",
   docs: fileRef.fromPackageRoot("src/rules/scope-path-segment-casing.md"),
   severity: "warning",
@@ -14,11 +14,10 @@ export const scopePathSegmentCasingRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         for (const mismatch of getSegmentCasingMismatches(httpOperation.path)) {
           context.reportDiagnostic({
-            target: operation,
+            target: httpOperation.operation,
             format: mismatch,
           });
         }

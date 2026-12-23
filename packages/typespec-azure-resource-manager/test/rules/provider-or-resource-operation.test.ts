@@ -373,7 +373,7 @@ describe("provider templates and scope", () => {
         create(context) {
           resolveArmResources(context.program, { version: "2025-01-01" });
           resolveArmResources(context.program, { version: "2026-01-01" });
-          return { operation: providerOrResourceOperationRule.create(context).operation };
+          return providerOrResourceOperationRule.create(context);
         },
       },
       "@azure-tools/typespec-azure-resource-manager",

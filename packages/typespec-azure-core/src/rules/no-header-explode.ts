@@ -1,7 +1,7 @@
-import { createRule, fileRef, ignoreDiagnostics, type Operation } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 
-export const noHeaderExplodeRule = createRule({
+export const noHeaderExplodeRule = createHttpRule({
   name: "no-header-explode",
   docs: fileRef.fromPackageRoot("src/rules/no-header-explode.md"),
   description: "It is recommended to serialize header parameter without explode: true",
@@ -12,8 +12,7 @@ export const noHeaderExplodeRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation: Operation) => {
-        const httpOperation = ignoreDiagnostics(getHttpOperation(context.program, operation));
+      httpOperation: (httpOperation) => {
         for (const prop of httpOperation.parameters.properties.filter((x) => x.kind === "header")) {
           if (prop.options.explode === true) {
             context.reportDiagnostic({
