@@ -555,6 +555,7 @@ describe("serviceConfigurations modular generation", () => {
     `);
 
     assert.include(contextText, "region?: string;");
+    assert.notInclude(contextText, "endpointParam");
     assert.include(
       contextText,
       'Required parameter "region" must be provided in options for serviceConfiguration "government".',
@@ -566,6 +567,10 @@ describe("serviceConfigurations modular generation", () => {
     };
     const defaultClient = mod.createHybridCloud(tokenCred);
     expect(defaultClient).toBeDefined();
+
+    expect(() => mod.createHybridCloud(tokenCred, { serviceConfiguration: "toString" })).toThrow(
+      'Unsupported serviceConfiguration "toString".',
+    );
 
     expect(() => mod.createHybridCloud(tokenCred, { serviceConfiguration: "government" })).toThrow(
       'Required parameter "region" must be provided in options for serviceConfiguration "government".',

@@ -177,7 +177,9 @@ export function buildClientContext(
       (p) =>
         getClientParameterName(p) !== "endpoint" &&
         !(
-          serviceConfigs?.endpointMode === "fixed" && getClientParameterName(p) === "endpointParam"
+          serviceConfigs &&
+          serviceConfigs.endpointMode !== "caller-supplied" &&
+          getClientParameterName(p) === "endpointParam"
         ),
     )
     .map((p) => {
@@ -303,7 +305,7 @@ export function buildClientContext(
       : JSON.stringify(serviceConfigs.defaultConfiguration);
     factoryFunction.addStatements([
       `const selectedConfigurationName = ${configSelectorExpr};`,
-      `const selectedConfiguration = serviceConfigurations[selectedConfigurationName];`,
+      `const selectedConfiguration = Object.prototype.hasOwnProperty.call(serviceConfigurations, selectedConfigurationName) ? serviceConfigurations[selectedConfigurationName] : undefined;`,
       `if (!selectedConfiguration) {
         throw new Error(\`Unsupported serviceConfiguration "\${String(selectedConfigurationName)}".\`);
       }`,
