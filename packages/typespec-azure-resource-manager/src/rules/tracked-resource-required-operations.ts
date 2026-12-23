@@ -5,7 +5,9 @@ import {
   paramMessage,
   type DiagnosticTarget,
   type Model,
+  type Program,
 } from "@typespec/compiler";
+import { isHeader, isPathParam, isQueryParam } from "@typespec/http";
 import type { ArmResourceOperation } from "../operations.js";
 import { resolveArmResources } from "../resource.js";
 import { isInternalTypeSpec } from "./utils.js";
@@ -45,7 +47,7 @@ export const trackedResourceRequiredOperationsRule = createRule({
           const readOperations = resource.operations.lifecycle.read;
           if (
             isInternalTypeSpec(program, model) ||
-            !hasLocationProperty(model) ||
+            !hasLocationProperty(program, model) ||
             !readOperations?.length
           ) {
             continue;
@@ -97,8 +99,14 @@ export const trackedResourceRequiredOperationsRule = createRule({
   },
 });
 
-function hasLocationProperty(model: Model): boolean {
-  return getAllProperties(model).has("location");
+function hasLocationProperty(program: Program, model: Model): boolean {
+  const location = getAllProperties(model).get("location");
+  return (
+    location !== undefined &&
+    !isPathParam(program, location) &&
+    !isQueryParam(program, location) &&
+    !isHeader(program, location)
+  );
 }
 
 function isPrivateEndpointProxyPath(path: string): boolean {
