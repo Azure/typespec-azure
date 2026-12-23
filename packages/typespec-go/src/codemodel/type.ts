@@ -230,6 +230,12 @@ export interface ModelField extends StructField {
 
   /** contains XML-specific serde info */
   xmlKind?: XMLKind;
+
+  /**
+   * identifies the base-most property this field was adapted from.
+   * fields that inherit or override the same property within a model hierarchy share the value.
+   */
+  propertyId?: number;
 }
 
 /** additional settings for a model type */
@@ -519,14 +525,15 @@ export enum UnionStructFlags {
 /**
  * the subset of WireType kinds that can appear as a variant within a non-discriminated union.
  * pointer-capable variants are stored pointer-to-type.
+ * discriminated types are stored as their interface so the fields of any subtype are retained.
  */
-export type UnionVariantType = Map | Slice | Ptr<UnionVariantPtrType>;
+export type UnionVariantType = Interface | Map | Slice | Ptr<UnionVariantPtrType>;
 
 /** the pointer-capable wire types that can be a union variant */
-export type UnionVariantPtrType = Constant | Literal | Model | Scalar | String;
+export type UnionVariantPtrType = Constant | Literal | Model | PolymorphicModel | Scalar | String;
 
 /** the wire types accepted as a union variant, prior to pointer-wrapping */
-export type UnionVariantWireType = Map | Slice | UnionVariantPtrType;
+export type UnionVariantWireType = Interface | Map | Slice | UnionVariantPtrType;
 
 /** bit flags indicating how a model/polymorphic type is used */
 export enum UsageFlags {
@@ -807,9 +814,11 @@ export function isSlice<
 export function isUnionVariantType(type: Exclude<WireType, Ptr>): type is UnionVariantWireType {
   switch (type.kind) {
     case "constant":
+    case "interface":
     case "literal":
     case "map":
     case "model":
+    case "polymorphicModel":
     case "scalar":
     case "slice":
     case "string":

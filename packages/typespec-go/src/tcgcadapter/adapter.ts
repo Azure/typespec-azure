@@ -110,7 +110,12 @@ export class Adapter {
         ? this.codeModel.root.package.name
         : naming.packageNameFromOutputFolder(this.ctx.emitContext.emitterOutputDir);
 
-    fixStutteringTypeNames(this.ctx.sdkPackage, packageName, this.options);
+    fixStutteringTypeNames(
+      this.ctx.sdkPackage,
+      packageName,
+      this.options,
+      this.codeModel.type !== "azure-arm",
+    );
 
     const ta = new TypeAdapter(this.ctx, this.codeModel);
     ta.adaptTypes();
@@ -128,11 +133,13 @@ export class Adapter {
  * @param sdkPackage the tcgc data model
  * @param packageName the package name used to remove stuttering
  * @param options the Go emitter options
+ * @param hierarchicalClientNames true when child client names are prefixed with their parent's name
  */
 function fixStutteringTypeNames(
   sdkPackage: tcgc.SdkPackage<tcgc.SdkHttpOperation>,
   packageName: string,
   options: GoEmitterOptions,
+  hierarchicalClientNames: boolean,
 ): void {
   let stutteringPrefix = packageName;
 
@@ -150,18 +157,26 @@ function fixStutteringTypeNames(
 
   // ensure that enum, client, and struct type names don't stutter
 
-  const recursiveWalkClients = function (client: tcgc.SdkClientType<tcgc.SdkHttpOperation>): void {
+  const recursiveWalkClients = function (
+    client: tcgc.SdkClientType<tcgc.SdkHttpOperation>,
+    isChild: boolean,
+  ): void {
     // NOTE: we MUST do this before calling trimPackagePrefix to properly handle
     // the case where the client name is the same as the package name.
     if (!client.name.match(/Client$/)) {
       client.name += "Client";
     }
-    client.name = naming.trimPackagePrefix(stutteringPrefix, client.name);
+    const trimmedName = naming.trimPackagePrefix(stutteringPrefix, client.name);
+    // a hierarchical child client trimmed to just "Client" would end up with
+    // the same name as its parent once the parent's name is prepended to it.
+    if (!(isChild && hierarchicalClientNames && trimmedName === "Client")) {
+      client.name = trimmedName;
+    }
 
     // fix up the synthesized type names for page responses
     if (client.children && client.children.length > 0) {
       for (const child of client.children) {
-        recursiveWalkClients(child);
+        recursiveWalkClients(child, true);
       }
     }
     for (const sdkMethod of client.methods) {
@@ -180,7 +195,7 @@ function fixStutteringTypeNames(
   };
 
   for (const sdkClient of sdkPackage.clients) {
-    recursiveWalkClients(sdkClient);
+    recursiveWalkClients(sdkClient, false);
   }
 
   // check if the name collides with an existing name. we only do

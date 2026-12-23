@@ -1,7 +1,7 @@
 import type { ExampleDiagnostic } from "../types.js";
 import { buildLineages, type CollectedExample } from "./dedup.js";
 import { planFiles, type EmittedFile, type OperationEntry } from "./emit.js";
-import { normalizeApiVersion } from "./normalize.js";
+import { normalizeLegacyExample } from "./normalize.js";
 import { deriveOperationKey } from "./operation-key.js";
 import { crawlExamples } from "./swagger.js";
 import { transformExample } from "./transform.js";
@@ -72,7 +72,7 @@ export async function migrate(root: string, options: MigrateOptions = {}): Promi
     if (allowedVersions !== undefined && !allowedVersions.has(crawled.version)) continue;
     const operationKey = deriveOperationKey(crawled.operationId);
     operationIds.set(operationKey, crawled.operationId);
-    const variant = normalizeApiVersion(
+    const variant = normalizeLegacyExample(
       transformExample(crawled.doc, crawled.paramLocations),
       crawled.version,
     );

@@ -93,6 +93,7 @@ export interface TCGCContext {
   __namingContextPath: ContextNode[]; // Stack tracking the current traversal position for naming anonymous types.
   __orphanTypesCache?: (Model | Enum | Union)[]; // cached result of listOrphanTypes to avoid repeated namespace traversals
   __serviceToVersionsSdkEnum?: Map<Namespace, SdkEnumType>; // the SDK enum type for the versions enum (for each service).
+  __serviceAudienceEnumCache: Map<Namespace, SdkEnumType | undefined>; // cached service-level extensible audience enum per service namespace.
   __mutatedGlobalNamespace?: Namespace; // the root of all tsp namespaces for this instance. Starting point for traversal, so we don't call mutation multiple times
   __mutatedRealm?: unsafe_Realm; // the realm that contains all mutated types for this instance
   __packageVersions?: Map<Namespace, string[]>; // the package versions (for each service) from the service versioning config and api version setting in tspconfig.
@@ -196,6 +197,11 @@ export enum InitializedByFlags {
 export interface ClientInitializationOptions {
   parameters?: Model;
   initializedBy?: InitializedByFlags;
+}
+
+export interface ClientServiceAudienceOptions {
+  name?: string;
+  members?: Record<string, string>;
 }
 
 // Types for TCGC specific type  graph
@@ -631,6 +637,8 @@ export interface SdkClientInitializationType extends SdkTypeBase {
   serviceConfigurations?: {
     defaultConfiguration: string;
     configurations: SdkServiceConfiguration[];
+    /** Shared service-level extensible audience enum synthesized from OAuth2 `<audience>/.default` scopes. */
+    audience?: SdkEnumType;
   };
   /** How to initialize a client. */
   initializedBy: InitializedByFlags;
