@@ -811,12 +811,13 @@ function emitBody(
   } else if (partialBodyParams.length > 0) {
     // partial body params are discrete params that are all fields within an internal struct.
     // define and instantiate an instance of the wire type, using the values from each param.
+    const fieldNames = getPartialBodyFieldNames(partialBodyParams);
     const body = scope.declare("body");
     text += `${indent.get()}${body} := struct {\n`;
     indent.push();
     for (const partialBodyParam of partialBodyParams) {
       imports.addForType(partialBodyParam.type);
-      text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
+      text += `${indent.get()}${fieldNames.get(partialBodyParam)} ${go.getTypeDeclaration(partialBodyParam.type, method.receiver.type.pkg)} \`${partialBodyParam.format.toLowerCase()}:"${partialBodyParam.serializedName}"\`\n`;
     }
     indent.pop();
     text += `${indent.get()}}{\n`;
@@ -824,7 +825,7 @@ function emitBody(
     // required params are emitted as initializers in the struct literal
     for (const partialBodyParam of partialBodyParams) {
       if (go.isRequiredParameter(partialBodyParam.style)) {
-        text += `${indent.get()}${naming.capitalize(partialBodyParam.serializedName)}: ${naming.uncapitalize(partialBodyParam.name)},\n`;
+        text += `${indent.get()}${fieldNames.get(partialBodyParam)}: ${naming.uncapitalize(partialBodyParam.name)},\n`;
       }
     }
     indent.pop();
@@ -833,7 +834,7 @@ function emitBody(
     for (const partialBodyParam of partialBodyParams) {
       if (!go.isRequiredParameter(partialBodyParam.style)) {
         text += emitParamGroupCheck(partialBodyParam, indent);
-        text += `${indent.push().get()}${body}.${naming.capitalize(partialBodyParam.serializedName)} = ${getGroupedParamField(partialBodyParam)}\n`;
+        text += `${indent.push().get()}${body}.${fieldNames.get(partialBodyParam)} = ${getGroupedParamField(partialBodyParam)}\n`;
         text += `${indent.pop().get()}}\n`;
       }
     }
@@ -849,14 +850,12 @@ function emitBody(
     // emit content type setters for direct MultipartContent params with a fixed content type.
     // this handles the case where the param itself is a MultipartContent or a slice of them
     // (i.e. not wrapped in a model struct with toMultipartFormData()).
-    // note that tsp only allows homogeneous content types, which is why it's safe
-    // to unwrap the first param's type and check its contentType field.
-    text += emitMultipartContentTypeSetter(
-      multipartBodyParams[0].name,
-      multipartBodyParams[0].type,
-      indent,
-      scope,
-    );
+    // optional params are handled when they're added to the form data.
+    for (const param of multipartBodyParams) {
+      if (go.isRequiredParameter(param.style)) {
+        text += emitMultipartContentTypeSetter(param.name, param.type, indent, scope);
+      }
+    }
     const formData = scope.declare("formData");
     if (
       multipartBodyParams.length === 1 &&
@@ -881,12 +880,53 @@ function emitBody(
     } else {
       text += `${indent.get()}${formData} := map[string]any{}\n`;
       for (const param of multipartBodyParams) {
-        const setter = `${formData}[${helpers.formatGoStringLiteral(param.partName)}] = ${helpers.getParamName(param)}`;
+        const partName = helpers.formatGoStringLiteral(param.partName);
+        if (go.isLiteralParameter(param.style)) {
+          if (param.type.kind !== "literal") {
+            throw new CodegenError(
+              "InternalError",
+              `unexpected type ${param.type.kind} for literal multipart parameter ${param.name}`,
+            );
+          }
+          // raw string literals must be escaped to preserve their exact value
+          const literalValue =
+            param.type.type.kind === "string"
+              ? helpers.formatGoStringLiteral(String(param.type.literal))
+              : helpers.formatLiteralValue(param.type, true);
+          text += `${indent.get()}${formData}[${partName}] = ${literalValue}\n`;
+          continue;
+        }
+        const emitPart = (indent: helpers.Indentation): string => {
+          let partText = "";
+          let value = helpers.getParamName(param);
+          const valueType = go.unwrapPtr(param.type);
+          if (!go.isRequiredParameter(param.style)) {
+            // set any fixed content type on a copy so the caller's value isn't modified
+            const setter = emitMultipartContentTypeSetter(value, valueType, indent, scope);
+            if (setter && param.type.kind === "ptr") {
+              const local = scope.declare(naming.uncapitalize(param.name));
+              partText += `${indent.get()}${local} := ${value}\n`;
+              value = local;
+            }
+            partText += emitMultipartContentTypeSetter(value, valueType, indent, scope);
+          }
+          if (helpers.isMultipartJSONPart(valueType)) {
+            // JSON parts are sent as a []byte which is written with an application/json content type
+            imports.add("encoding/json");
+            const data = scope.declare(`${naming.uncapitalize(param.name)}JSON`);
+            partText += `${indent.get()}${data}, ${vars.err} := json.Marshal(${value})\n`;
+            partText += `${indent.get()}if ${vars.err} != nil {\n`;
+            partText += `${indent.push().get()}return nil, ${vars.err}\n`;
+            partText += `${indent.pop().get()}}\n`;
+            value = data;
+          }
+          return `${partText}${indent.get()}${formData}[${partName}] = ${value}\n`;
+        };
         if (go.isRequiredParameter(param.style)) {
-          text += `${indent.get()}${setter}\n`;
+          text += emitPart(indent);
         } else {
           text += emitParamGroupCheck(param, indent);
-          text += `${indent.push().get()}${setter}\n`;
+          text += emitPart(indent.push());
           text += `${indent.pop().get()}}\n`;
         }
       }
@@ -1301,6 +1341,37 @@ function getGroupedParamField(param: go.MethodParameter): string {
     throw new CodegenError("InternalError", `parameter ${param.name} isn't grouped`);
   }
   return `${naming.uncapitalize(param.group.name)}.${naming.capitalize(param.name)}`;
+}
+
+/**
+ * returns the field names for the anonymous struct used to marshal partial body params.
+ * the wire name is in the struct tag, so the fields are named after the params. the names must
+ * be exported or the JSON marshaler ignores the fields (e.g. a param with an exact name of _foo).
+ * formal params and options fields are named independently (e.g. a required type param escaped
+ * to typeParam and an optional typeParam field), so a numeric suffix is added as required to
+ * make them unique.
+ *
+ * @param params the partial body params
+ * @returns the struct field name for each param
+ */
+function getPartialBodyFieldNames(
+  params: Array<go.PartialBodyParameter>,
+): Map<go.PartialBodyParameter, string> {
+  const fieldNames = new Map<go.PartialBodyParameter, string>();
+  const used = new Set<string>();
+  for (const param of params) {
+    let baseName = naming.capitalize(param.name.replace(/^[^\p{L}]+/u, ""));
+    if (!/^\p{Lu}/u.test(baseName)) {
+      baseName = `Field${baseName}`;
+    }
+    let fieldName = baseName;
+    for (let suffix = 1; used.has(fieldName); ++suffix) {
+      fieldName = `${baseName}${suffix}`;
+    }
+    fieldNames.set(param, fieldName);
+    used.add(fieldName);
+  }
+  return fieldNames;
 }
 
 /**

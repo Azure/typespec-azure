@@ -22,7 +22,7 @@ import { refkey } from "../framework/refkey.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName, normalizeSdkName } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap, isTenantLevelOperation } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap, isTenantLevelOperation } from "../utils/operation-util.js";
 import { AzurePollingDependencies } from "./external-dependencies.js";
 import { getPagingLROMethodName } from "./helpers/classical-operation-helpers.js";
 import { getDocsFromDescription } from "./helpers/docs-helpers.js";
@@ -268,7 +268,7 @@ function buildClientOperationGroups(
   clientClass: ClassDeclaration,
 ) {
   const [_hierarchy, client] = clientMap;
-  const methodMap = getMethodHierarchiesMap(dpgContext, client);
+  const methodMap = getPublicMethodHierarchiesMap(dpgContext, client);
   for (const [prefixKey, operations] of methodMap) {
     const prefixes = prefixKey.split("/");
     const layer = 0;
@@ -344,7 +344,7 @@ function hasTenantLevelOperations(
   client: SdkClientType<SdkServiceOperation>,
   dpgContext: SdkContext,
 ): boolean {
-  const methodMap = getMethodHierarchiesMap(dpgContext, client);
+  const methodMap = getPublicMethodHierarchiesMap(dpgContext, client);
 
   for (const [_, operations] of methodMap) {
     for (const op of operations) {

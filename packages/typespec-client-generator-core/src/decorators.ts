@@ -41,6 +41,7 @@ import type {
   ClientNameDecorator,
   ClientNamespaceDecorator,
   ClientOptionDecorator,
+  ClientServiceAudienceDecorator,
   ConvenientAPIDecorator,
   DeserializeEmptyStringAsNullDecorator,
   DynamicModelDecorator,
@@ -65,6 +66,7 @@ import type {
 import {
   type AccessFlags,
   type ClientInitializationOptions,
+  type ClientServiceAudienceOptions,
   type DecoratorOptions,
   type ExternalTypeInfo,
   InitializedByFlags,
@@ -141,6 +143,60 @@ export function getLroOperationIdDecorator(
   target: ModelProperty,
 ): { target: DiagnosticTarget } | undefined {
   return getScopedDecoratorData(context, lroOperationIdKey, target);
+}
+
+const clientServiceAudienceNameKey = createStateSymbol("clientServiceAudienceName");
+const clientServiceAudienceMembersKey = createStateSymbol("clientServiceAudienceMembers");
+
+export const $clientServiceAudience: ClientServiceAudienceDecorator = (
+  context: DecoratorContext,
+  target: Namespace,
+  options: ClientServiceAudienceOptions,
+  scope?: LanguageScopes | DecoratorOptions,
+) => {
+  if (options.name !== undefined) {
+    setScopedDecoratorData(
+      context,
+      $clientServiceAudience,
+      clientServiceAudienceNameKey,
+      target,
+      options.name,
+      scope,
+    );
+  }
+  if (options.members !== undefined) {
+    setScopedDecoratorData(
+      context,
+      $clientServiceAudience,
+      clientServiceAudienceMembersKey,
+      target,
+      options.members,
+      scope,
+    );
+  }
+};
+
+export function getClientServiceAudienceOptions(
+  context: TCGCContext,
+  target: Namespace,
+): ClientServiceAudienceOptions | undefined {
+  const name: string | undefined = getScopedDecoratorData(
+    context,
+    clientServiceAudienceNameKey,
+    target,
+  );
+  const members: Record<string, string> | undefined = getScopedDecoratorData(
+    context,
+    clientServiceAudienceMembersKey,
+    target,
+  );
+  if (name === undefined && members === undefined) {
+    return undefined;
+  }
+  return {
+    ...(name !== undefined && { name }),
+    ...(members !== undefined && { members }),
+  };
 }
 
 /**
