@@ -1,0 +1,1107 @@
+{
+  "schemaVersion": 1,
+  "id": "f67100c3-61ec-4141-a083-7e1e65d56f85",
+  "observedAt": "2026-12-16T22:07:32.023Z",
+  "identity": "dotnet:azure.security.keyvault.secrets:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Security.KeyVault.Secrets",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/keyvault/Azure.Security.KeyVault.Secrets"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "7bf097180a0bffe85c0d262b49204e71d052ebef"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 110,
+    "eligibleFiles": 73,
+    "capturedFiles": 10,
+    "skipped": [
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClient.cs",
+        "reason": "Review budget; only lines 1-376 sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientBuilderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientHostExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretContentType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretModelFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretProperties.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Custom/Models/AzureSecurityKeyVaultSecretsContext.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\nusing Azure.Security.KeyVault.Secrets.Models;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    // TODO: Remove this buildable model once https://github.com/Azure/azure-sdk-for-net/issues/63576 is fixed.\n    [ModelReaderWriterBuildable(typeof(SecretBundle))]\n    public partial class AzureSecurityKeyVaultSecretsContext\n    {\n    }\n}\n",
+      "contentHash": "ded215a8643963a41103b416464e14f49ef3e1ce978c005b321e9c5727df402a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Custom/Models/AzureSecurityKeyVaultSecretsContext.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "kind": "handwritten-marker",
+      "id": "e451fa02c7fdffeba7b0d3caae7acaf9c2704dda66e6c3b72d36b57fa04207f3"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeletedSecret.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Text.Json;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// Represents a Key Vault secret that has been deleted, allowing it to be recovered, if needed.\n    /// </summary>\n    public class DeletedSecret : KeyVaultSecret\n    {\n        private const string RecoveryIdPropertyName = \"recoveryId\";\n        private const string DeletedOnPropertyName = \"deletedDate\";\n        private const string ScheduledPurgeDatePropertyName = \"scheduledPurgeDate\";\n\n        private static readonly JsonEncodedText s_recoveryIdPropertyNameBytes = JsonEncodedText.Encode(RecoveryIdPropertyName);\n        private static readonly JsonEncodedText s_deletedOnPropertyNameBytes = JsonEncodedText.Encode(DeletedOnPropertyName);\n        private static readonly JsonEncodedText s_scheduledPurgeDatePropertyNameBytes = JsonEncodedText.Encode(ScheduledPurgeDatePropertyName);\n\n        private string _recoveryId;\n\n        internal DeletedSecret(SecretProperties properties = null) : base(properties)\n        {\n        }\n\n        /// <summary>\n        /// Gets a <see cref=\"Uri\"/> of the deleted secret that can be used to recover it.\n        /// </summary>\n        public Uri RecoveryId\n        {\n            get => _recoveryId is null ? null : new Uri(_recoveryId);\n            internal set => _recoveryId = value?.AbsoluteUri;\n        }\n\n        /// <summary>\n        /// Gets a <see cref=\"DateTimeOffset\"/> indicating when the secret was deleted.\n        /// </summary>\n        public DateTimeOffset? DeletedOn { get; internal set; }\n\n        /// <summary>\n        /// Gets a <see cref=\"DateTimeOffset\"/> for when the deleted secret will be purged.\n        /// </summary>\n        public DateTimeOffset? ScheduledPurgeDate { get; internal set; }\n\n        internal override void ReadProperty(JsonProperty prop)\n        {\n            switch (prop.Name)\n            {\n                case RecoveryIdPropertyName:\n                    _recoveryId = prop.Value.GetString();\n                    break;\n\n                case DeletedOnPropertyName:\n                    DeletedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                    break;\n\n                case ScheduledPurgeDatePropertyName:\n                    ScheduledPurgeDate = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                    break;\n\n                default:\n                    base.ReadProperty(prop);\n                    break;\n            }\n        }\n\n        internal override void WriteProperties(Utf8JsonWriter json)\n        {\n            base.WriteProperties(json);\n\n            if (RecoveryId != null)\n            {\n                json.WriteString(s_recoveryIdPropertyNameBytes, RecoveryId.AbsoluteUri);\n            }\n\n            if (DeletedOn.HasValue)\n            {\n                json.WriteNumber(s_deletedOnPropertyNameBytes, DeletedOn.Value.ToUnixTimeSeconds());\n            }\n\n            if (ScheduledPurgeDate.HasValue)\n            {\n                json.WriteNumber(s_scheduledPurgeDatePropertyNameBytes, ScheduledPurgeDate.Value.ToUnixTimeSeconds());\n            }\n        }\n    }\n}\n",
+      "contentHash": "d43aff405e11977443f8a424eb033fa954bd44ab7ca61e8b1b4a9e70c91f01ab",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeletedSecret.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "kind": "unknown",
+      "id": "e9a50173cf06d03f935ef35372457f8ef3f20a933cbd5fae9d73a0ba9ed2f949"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeleteSecretOperation.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// A long-running operation for <see cref=\"SecretClient.StartDeleteSecret(string, CancellationToken)\"/> or <see cref=\"SecretClient.StartDeleteSecretAsync(string, CancellationToken)\"/>.\n    /// </summary>\n    public class DeleteSecretOperation : Operation<DeletedSecret>, IOperation\n    {\n        private static readonly TimeSpan s_defaultPollingInterval = TimeSpan.FromSeconds(2);\n\n        private readonly KeyVaultSecretsClient _generated;\n        private readonly OperationInternal _operationInternal;\n        private readonly DeletedSecret _value;\n\n        internal DeleteSecretOperation(KeyVaultSecretsClient generated, ClientDiagnostics diagnostics, Response<DeletedSecret> response)\n        {\n            _generated = generated ?? throw new ArgumentNullException(nameof(generated));\n            _value = response.Value ?? throw new InvalidOperationException(\"The response does not contain a value.\");\n\n            // RecoveryId is only returned when soft-delete is enabled. Without it the\n            // service performs an immediate delete and there is nothing to poll for.\n            if (_value.RecoveryId is null)\n            {\n                _operationInternal = OperationInternal.Succeeded(response.GetRawResponse());\n            }\n            else\n            {\n                _operationInternal = new(this, diagnostics, response.GetRawResponse(), nameof(DeleteSecretOperation), new[] { new KeyValuePair<string, string>(\"secret\", _value.Name) });\n            }\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"DeleteSecretOperation\" /> for mocking. </summary>\n        protected DeleteSecretOperation() {}\n\n        /// <inheritdoc/>\n        public override string Id => _value.Id?.AbsoluteUri ?? string.Empty;\n\n        /// <summary>\n        /// Gets the <see cref=\"DeletedSecret\"/>.\n        /// You should await <see cref=\"WaitForCompletionAsync(CancellationToken)\"/> before attempting to purge or recover a secret in this pending state.\n        /// </summary>\n        /// <remarks>\n        /// Azure Key Vault will return a <see cref=\"DeletedSecret\"/> immediately but may take time to actually delete the secret if soft-delete is enabled.\n        /// </remarks>\n        public override DeletedSecret Value => _value;\n\n        /// <inheritdoc/>\n        public override bool HasCompleted => _operationInternal.HasCompleted;\n\n        /// <inheritdoc/>\n        /// <remarks>\n        /// Always returns <see langword=\"true\"/>. The DELETE call against Key Vault returns the\n        /// <see cref=\"DeletedSecret\"/> immediately (the value is populated from that response),\n        /// even when soft-delete polling has not yet completed. Callers should still await\n        /// <see cref=\"WaitForCompletionAsync(CancellationToken)\"/> before purging or recovering\n        /// the secret if soft-delete is enabled.\n        /// </remarks>\n        public override bool HasValue => true;\n\n        /// <inheritdoc/>\n        public override Response GetRawResponse() => _operationInternal.RawResponse;\n\n        /// <inheritdoc/>\n        public override Response UpdateStatus(CancellationToken cancellationToken = default)\n            => HasCompleted ? GetRawResponse() : _operationInternal.UpdateStatus(cancellationToken);\n\n        /// <inheritdoc/>\n        public override async ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default)\n            => HasCompleted ? GetRawResponse() : await _operationInternal.UpdateStatusAsync(cancellationToken).ConfigureAwait(false);\n\n        /// <inheritdoc />\n        public override ValueTask<Response<DeletedSecret>> WaitForCompletionAsync(CancellationToken cancellationToken = default) =>\n            this.DefaultWaitForCompletionAsync(s_defaultPollingInterval, cancellationToken);\n\n        /// <inheritdoc />\n        public override ValueTask<Response<DeletedSecret>> WaitForCompletionAsync(TimeSpan pollingInterval, CancellationToken cancellationToken) =>\n            this.DefaultWaitForCompletionAsync(pollingInterval, cancellationToken);\n\n        async ValueTask<OperationState> IOperation.UpdateStateAsync(bool async, CancellationToken cancellationToken)\n        {\n            // Soft-delete semantics: 404 -> still pending, 200 -> deleted.\n            // Use ErrorOptions.NoThrow so the protocol overload surfaces the raw Response\n            // on 404 rather than raising — the LRO maps it back to Pending below.\n            var ctx = new RequestContext { CancellationToken = cancellationToken, ErrorOptions = ErrorOptions.NoThrow };\n            Response response = async\n                ? await _generated.GetDeletedSecretAsync(_value.Name, ctx).ConfigureAwait(false)\n                : _generated.GetDeletedSecret(_value.Name, ctx);\n\n            return response.Status switch\n            {\n                200 or 403 => OperationState.Success(response), // 403 == access denied, but proves the secret is deleted.\n                404        => OperationState.Pending(response),\n                _          => OperationState.Failure(response, new RequestFailedException(response)),\n            };\n        }\n\n        RehydrationToken IOperation.GetRehydrationToken() =>\n            throw new NotSupportedException($\"{nameof(GetRehydrationToken)} is not supported.\");\n    }\n}\n",
+      "contentHash": "5ebddc73db7e0cbfff6f5e970275475e6a534985b1f9b7954b214ac675143364",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeleteSecretOperation.cs",
+      "startLine": 1,
+      "endLine": 109,
+      "kind": "unknown",
+      "id": "dcdf0f7c7f43bee60e3604c0c76a737ba1b60212599a69e59e0970f223e681d6"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/KeyVaultSecretsClient.Customizations.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    // Customization partial for the generated KeyVaultSecretsClient. Adds a\n    // ctor that accepts a pre-built HttpPipeline (and matching diagnostics +\n    // api-version), so the hand-written SecretClient can pass through the\n    // customer's full SecretClientOptions configuration — AddPolicy entries,\n    // custom Retry, Diagnostics allow-lists, custom Transport, etc. The\n    // legacy hand-written SecretClient built its pipeline directly from\n    // ClientOptions in exactly this way; preserving that path is what makes\n    // the transport swap a no-op for existing customers.\n    internal partial class KeyVaultSecretsClient\n    {\n        internal KeyVaultSecretsClient(\n            Uri endpoint,\n            string apiVersion,\n            HttpPipeline pipeline,\n            ClientDiagnostics diagnostics)\n        {\n            Argument.AssertNotNull(endpoint,    nameof(endpoint));\n            Argument.AssertNotNull(apiVersion,  nameof(apiVersion));\n            Argument.AssertNotNull(pipeline,    nameof(pipeline));\n            Argument.AssertNotNull(diagnostics, nameof(diagnostics));\n\n            _endpoint         = endpoint;\n            _apiVersion       = apiVersion;\n            Pipeline          = pipeline;\n            ClientDiagnostics = diagnostics;\n        }\n    }\n}\n",
+      "contentHash": "a66d77d3ca25aebe6471637fc8caa6991b35fb964a8b14684eb42657b7b94f85",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/KeyVaultSecretsClient.Customizations.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "kind": "unknown",
+      "id": "48feadbfbdbee74c5fa1476e0fff6257b4f7a332e1f8cf9abdceb817285f28bc"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/SecretMapper.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing Azure.Security.KeyVault.Secrets.Models;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    // Translates between the generated wire models (under Models/) and the\n    // hand-written customer-facing types (KeyVaultSecret, SecretProperties,\n    // DeletedSecret, etc). Pure functions, no I/O. Mirrors the layering Java's\n    // SecretAsyncClient/secretImpl uses and Python's _generated <-> public\n    // model adapter.\n    internal static class SecretMapper\n    {\n        // ---------- generated -> public ----------\n\n        public static KeyVaultSecret ToKeyVaultSecret(SecretBundle bundle)\n        {\n            if (bundle is null) return null;\n\n            var props = new SecretProperties();\n            PopulateProperties(props, bundle.Id, bundle.ContentType, bundle.Kid,\n                               bundle.Managed, bundle.PreviousVersion, bundle.Attributes, bundle.Tags);\n\n            return new KeyVaultSecret(props) { Value = bundle.Value };\n        }\n\n        public static DeletedSecret ToDeletedSecret(DeletedSecretBundle bundle)\n        {\n            if (bundle is null) return null;\n\n            var props = new SecretProperties();\n            PopulateProperties(props, bundle.Id, bundle.ContentType, bundle.Kid,\n                               bundle.Managed, bundle.PreviousVersion, bundle.Attributes, bundle.Tags);\n\n            var deleted = new DeletedSecret(props)\n            {\n                DeletedOn = bundle.DeletedOn,\n                ScheduledPurgeDate = bundle.ScheduledPurgeOn,\n            };\n            deleted.Value = bundle.Value;\n            if (!string.IsNullOrEmpty(bundle.RecoveryId))\n            {\n                deleted.RecoveryId = new Uri(bundle.RecoveryId);\n            }\n            return deleted;\n        }\n\n        public static SecretProperties ToSecretProperties(SecretItem item)\n        {\n            if (item is null) return null;\n\n            var props = new SecretProperties();\n            PopulateProperties(props, item.Id, item.ContentType, kid: null,\n                               managed: item.Managed, previousVersion: null,\n                               attrs: item.Attributes, tags: item.Tags);\n            return props;\n        }\n\n        public static DeletedSecret ToDeletedSecret(DeletedSecretItem item)\n        {\n            if (item is null) return null;\n\n            var props = new SecretProperties();\n            PopulateProperties(props, item.Id, item.ContentType, kid: null,\n                               managed: item.Managed, previousVersion: null,\n                               attrs: item.Attributes, tags: item.Tags);\n\n            var deleted = new DeletedSecret(props)\n            {\n                DeletedOn = item.DeletedOn,\n                ScheduledPurgeDate = item.ScheduledPurgeOn,\n            };\n            if (!string.IsNullOrEmpty(item.RecoveryId))\n            {\n                deleted.RecoveryId = new Uri(item.RecoveryId);\n            }\n            return deleted;\n        }\n\n        public static byte[] ToBackupBytes(BackupSecretResult backup)\n            => backup?.Value?.ToArray();\n\n        // ---------- public -> generated ----------\n\n        public static SecretSetParameters ToSetParameters(KeyVaultSecret secret)\n        {\n            if (secret is null) throw new ArgumentNullException(nameof(secret));\n\n            // A null `Value` cannot reach this path via the public surface:\n            // KeyVaultSecret(string name, string value) throws ArgumentNullException\n            // when `value` is null (see KeyVaultSecret.cs), and the `Value` setter\n            // on KeyVaultSecret is internal. The generated SecretSetParameters\n            // constructor itself does NOT validate `value`, so we rely on the\n            // public-surface guard above.\n            var p = secret.Properties;\n            var setParams = new SecretSetParameters(secret.Value)\n            {\n                ContentType = p?.ContentType,\n                SecretAttributes = ToWireAttributes(p),\n            };\n            CopyTags(p?.Tags, setParams.Tags);\n            return setParams;\n        }\n\n        // Build the JSON body the service expects for PATCH. We pass through\n        // exactly the fields the customer may have changed (enabled / nbf /\n        // exp / contentType / tags) — the same fields the hand-written\n        // SecretClient writes. Read-only fields are deliberately omitted to\n        // avoid the service rejecting the request.\n        public static System.IO.Stream WriteUpdateBody(SecretProperties properties)\n        {\n            if (properties is null) throw new ArgumentNullException(nameof(properties));\n\n            var ms = new System.IO.MemoryStream();\n            using (var writer = new System.Text.Json.Utf8JsonWriter(ms))\n            {\n                writer.WriteStartObject();\n\n                if (properties.ContentType != null)\n                {\n                    writer.WriteString(\"contentType\", properties.ContentType);\n                }\n\n                bool hasEnabled  = properties.Enabled.HasValue;\n                bool hasNbf      = properties.NotBefore.HasValue;\n                bool hasExp      = properties.ExpiresOn.HasValue;\n                if (hasEnabled || hasNbf || hasExp)\n                {\n                    writer.WriteStartObject(\"attributes\");\n                    if (hasEnabled) writer.WriteBoolean(\"enabled\", properties.Enabled.Value);\n                    if (hasNbf)     writer.WriteNumber(\"nbf\", properties.NotBefore.Value.ToUnixTimeSeconds());\n                    if (hasExp)     writer.WriteNumber(\"exp\", properties.ExpiresOn.Value.ToUnixTimeSeconds());\n                    writer.WriteEndObject();\n                }\n\n                // Match the legacy SecretClient PATCH body exactly: emit a \"tags\" object\n                // only if the customer touched the dictionary (non-null backing store)\n                // *and* it has at least one entry. This avoids replacing the server's\n                // tags with an empty bag when the caller didn't intend to change them.\n                IDictionary<string, string> existingTags = properties.TagsIfSet;\n                if (existingTags is { Count: > 0 })\n                {\n                    writer.WriteStartObject(\"tags\");\n                    foreach (var kvp in existingTags)\n                    {\n                        writer.WriteString(kvp.Key, kvp.Value);\n                    }\n                    writer.WriteEndObject();\n                }\n\n                writer.WriteEndObject();\n            }\n            ms.Position = 0;\n            return ms;\n        }\n\n        public static SecretRestoreParameters ToRestoreParameters(byte[] backup)\n        {\n            if (backup is null) throw new ArgumentNullException(nameof(backup));\n            return new SecretRestoreParameters(BinaryData.FromBytes(backup));\n        }\n\n        // ---------- helpers ----------\n\n        private static void PopulateProperties(SecretProperties props,\n                                               string id,\n                                               string contentType,\n                                               string kid,\n                                               bool? managed,\n                                               string previousVersion,\n                                               SecretAttributesBundle attrs,\n                                               IDictionary<string, string> tags)\n        {\n            if (!string.IsNullOrEmpty(id))\n            {\n                props.Id = new Uri(id);\n                props.ParseId(props.Id);\n            }\n            props.ContentType     = contentType;\n            if (!string.IsNullOrEmpty(kid)) props.KeyId = new Uri(kid);\n            props.Managed         = managed ?? false;\n            props.PreviousVersion = previousVersion;\n\n            if (attrs != null)\n            {\n                props.Enabled         = attrs.Enabled;\n                props.NotBefore       = attrs.NotBefore;\n                props.ExpiresOn       = attrs.Expires;\n                props.CreatedOn       = attrs.Created;\n                props.UpdatedOn       = attrs.Updated;\n                props.RecoverableDays = attrs.RecoverableDays;\n                props.RecoveryLevel   = attrs.RecoveryLevel?.ToString();\n            }\n\n            if (tags != null && tags.Count > 0)\n            {\n                foreach (var kvp in tags)\n                {\n                    props.Tags[kvp.Key] = kvp.Value;\n                }\n            }\n        }\n\n        private static SecretAttributesBundle ToWireAttributes(SecretProperties p)\n        {\n            if (p is null) return null;\n            if (!p.Enabled.HasValue && !p.NotBefore.HasValue && !p.ExpiresOn.HasValue) return null;\n\n            // ctor on generated SecretAttributesBundle accepts only enabled/notBefore/expires\n            // at the \"write\" path; the rest are read-only and never echoed back to the service.\n            return new SecretAttributesBundle\n            {\n                Enabled   = p.Enabled,\n                NotBefore = p.NotBefore,\n                Expires   = p.ExpiresOn,\n            };\n        }\n\n        private static void CopyTags(IDictionary<string, string> source, IDictionary<string, string> dest)\n        {\n            if (source is null || dest is null) return;\n            foreach (var kvp in source)\n            {\n                dest[kvp.Key] = kvp.Value;\n            }\n        }\n    }\n}\n",
+      "contentHash": "63a01a1fdaa9e7a878d99136183a9625e79ba3317855606eccbfa522cef13be1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/SecretMapper.cs",
+      "startLine": 1,
+      "endLine": 231,
+      "kind": "unknown",
+      "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecret.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Text.Json;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// <see cref=\"KeyVaultSecret\"/> is the resource consisting of a value and its <see cref=\"Properties\"/>.\n    /// </summary>\n    public class KeyVaultSecret : IJsonDeserializable, IJsonSerializable\n    {\n        private const string ValuePropertyName = \"value\";\n\n        private static readonly JsonEncodedText s_valuePropertyNameBytes = JsonEncodedText.Encode(ValuePropertyName);\n\n        internal KeyVaultSecret(SecretProperties properties = null)\n        {\n            Properties = properties ?? new SecretProperties();\n        }\n\n        /// <summary>\n        /// Initializes a new instance of the <see cref=\"KeyVaultSecret\"/> class.\n        /// </summary>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"value\">The value of the secret.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> or <paramref name=\"value\"/> is null.</exception>\n        public KeyVaultSecret(string name, string value)\n        {\n            Properties = new SecretProperties(name);\n            Value = value ?? throw new ArgumentNullException(nameof(value));\n        }\n\n        /// <summary>\n        /// Gets the secret identifier.\n        /// </summary>\n        public Uri Id => Properties.Id;\n\n        /// <summary>\n        /// Gets the the name of the secret.\n        /// </summary>\n        public string Name => Properties.Name;\n\n        /// <summary>\n        /// Gets additional properties of the <see cref=\"KeyVaultSecret\"/>.\n        /// </summary>\n        public SecretProperties Properties { get; }\n\n        /// <summary>\n        /// Gets the value of the secret.\n        /// </summary>\n        /// <value>This property is always null for <see cref=\"DeletedSecret\"/>.</value>\n        public string Value { get; internal set; }\n\n        internal virtual void ReadProperty(JsonProperty prop)\n        {\n            switch (prop.Name)\n            {\n                case ValuePropertyName:\n                    Value = prop.Value.GetString();\n                    break;\n\n                default:\n                    Properties.ReadProperty(prop);\n                    break;\n            }\n        }\n\n        internal virtual void WriteProperties(Utf8JsonWriter json)\n        {\n            if (Value != null)\n            {\n                json.WriteString(s_valuePropertyNameBytes, Value);\n            }\n\n            Properties.WriteProperties(json);\n        }\n\n        void IJsonDeserializable.ReadProperties(JsonElement json)\n        {\n            foreach (JsonProperty prop in json.EnumerateObject())\n            {\n                ReadProperty(prop);\n            }\n        }\n\n        void IJsonSerializable.WriteProperties(Utf8JsonWriter json) => WriteProperties(json);\n    }\n}\n",
+      "contentHash": "5b59f69dcdfd538cbc5ee2e022900c1875fa24f1856fea4cfebb2e44a69b9fa2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecret.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "kind": "unknown",
+      "id": "4ee4f4f38da1028112c8d036805cbe26d915a2a307bd96fbf5e575b1b9fc54b5"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecretIdentifier.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Core;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// Information about a <see cref=\"KeyVaultSecret\"/> parsed from a <see cref=\"Uri\"/>.\n    /// You can use this information when calling methods of a <see cref=\"SecretClient\"/>.\n    /// </summary>\n    public readonly struct KeyVaultSecretIdentifier : IEquatable<KeyVaultSecretIdentifier>\n    {\n        /// <summary>\n        /// Creates a new instance of the <see cref=\"KeyVaultSecretIdentifier\"/> class.\n        /// </summary>\n        /// <param name=\"id\">The <see cref=\"Uri\"/> to a secret or deleted secret.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"id\"/> is not a valid Key Vault secret ID.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"id\"/> is null.</exception>\n        /// <remarks>\n        /// Successfully parsing the given <see cref=\"Uri\"/> does not guarantee that the <paramref name=\"id\"/> is a valid Key Vault secret identifier:\n        /// only that it contains the necessary number of path parts that look like a Key Vault secret identifier. If the <see cref=\"VaultUri\"/> references\n        /// a valid Key Vault, the service will return an error if the <see cref=\"Name\"/> and <see cref=\"Version\"/> do not specify a valid secret.\n        /// </remarks>\n        public KeyVaultSecretIdentifier(Uri id)\n        {\n            Argument.AssertNotNull(id, nameof(id));\n\n            if (KeyVaultIdentifier.TryParse(id, out KeyVaultIdentifier identifier))\n            {\n                SourceId = id;\n                VaultUri = identifier.VaultUri;\n                Name = identifier.Name;\n                Version = identifier.Version;\n            }\n            else\n            {\n                throw new ArgumentException($\"{id} is not a valid secret ID\", nameof(id));\n            }\n        }\n\n        private KeyVaultSecretIdentifier(Uri sourceId, Uri vaultUri, string name, string version)\n        {\n            SourceId = sourceId;\n            VaultUri = vaultUri;\n            Name = name;\n            Version = version;\n        }\n\n        /// <summary>\n        /// Gets the source <see cref=\"Uri\"/> passed to <see cref=\"KeyVaultSecretIdentifier(Uri)\"/>.\n        /// </summary>\n        public Uri SourceId { get; }\n\n        /// <summary>\n        /// Gets the <see cref=\"Uri\"/> of the Key Vault.\n        /// </summary>\n        public Uri VaultUri { get; }\n\n        /// <summary>\n        /// Gets the name of the secret.\n        /// </summary>\n        public string Name { get; }\n\n        /// <summary>\n        /// Gets the optional version of the secret.\n        /// </summary>\n        public string Version { get; }\n\n        /// <summary>\n        /// Tries to create a new instance of the <see cref=\"KeyVaultSecretIdentifier\"/> from the given <paramref name=\"id\"/>.\n        /// </summary>\n        /// <param name=\"id\">A <see cref=\"Uri\"/> to a Key Vault secret with or without a version.</param>\n        /// <param name=\"identifier\">A <see cref=\"KeyVaultSecretIdentifier\"/> from the given <paramref name=\"id\"/> if valid; otherwise, an empty structure if invalid.</param>\n        /// <returns>True if the <see cref=\"Uri\"/> contains a <see cref=\"VaultUri\"/>, <see cref=\"Name\"/>, and optional <see cref=\"Version\"/>; otherwise, false.</returns>\n        /// <remarks>\n        /// Successfully parsing the given <see cref=\"Uri\"/> does not guarantee that the <paramref name=\"id\"/> is a valid Key Vault secret identifier:\n        /// only that it contains the necessary number of path parts that look like a Key Vault secret identifier. If the <see cref=\"VaultUri\"/> references\n        /// a valid Key Vault, the service will return an error if the <see cref=\"Name\"/> and <see cref=\"Version\"/> do not specify a valid secret.\n        /// </remarks>\n        public static bool TryCreate(Uri id, out KeyVaultSecretIdentifier identifier)\n        {\n            if (KeyVaultIdentifier.TryParse(id, out KeyVaultIdentifier value))\n            {\n                identifier = new KeyVaultSecretIdentifier(value.Id, value.VaultUri, value.Name, value.Version);\n                return true;\n            }\n\n            identifier = default;\n            return false;\n        }\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override bool Equals(object obj) =>\n            obj is KeyVaultSecretIdentifier other && Equals(other);\n\n        /// <inheritdoc/>\n        public bool Equals(KeyVaultSecretIdentifier other) =>\n            SourceId == other.SourceId;\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override int GetHashCode() =>\n            SourceId?.GetHashCode() ?? 0;\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override string ToString() =>\n            base.ToString();\n    }\n}\n",
+      "contentHash": "0b53349afec2a898235cfe16eebd9917b6843156ef68bdad74d4c5eb2b447018",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecretIdentifier.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "kind": "unknown",
+      "id": "5fc4206de601e1398425923af29fd627ab41b58480f779b5d2a782839c8d6317"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/RecoverDeletedSecretOperation.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// A long-running operation for <see cref=\"SecretClient.StartRecoverDeletedSecret(string, CancellationToken)\"/> or <see cref=\"SecretClient.StartRecoverDeletedSecretAsync(string, CancellationToken)\"/>.\n    /// </summary>\n    public class RecoverDeletedSecretOperation : Operation<SecretProperties>, IOperation\n    {\n        private static readonly TimeSpan s_defaultPollingInterval = TimeSpan.FromSeconds(2);\n\n        private readonly KeyVaultSecretsClient _generated;\n        private readonly OperationInternal _operationInternal;\n        private readonly SecretProperties _value;\n\n        internal RecoverDeletedSecretOperation(KeyVaultSecretsClient generated, ClientDiagnostics diagnostics, Response<SecretProperties> response)\n        {\n            _generated = generated ?? throw new ArgumentNullException(nameof(generated));\n            _value = response.Value ?? throw new InvalidOperationException(\"The response does not contain a value.\");\n            _operationInternal = new(this, diagnostics, response.GetRawResponse(), nameof(RecoverDeletedSecretOperation), new[] { new KeyValuePair<string, string>(\"secret\", _value.Name) });\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"RecoverDeletedSecretOperation\" /> for mocking. </summary>\n        protected RecoverDeletedSecretOperation() {}\n\n        /// <inheritdoc/>\n        public override string Id => _value.Id?.AbsoluteUri ?? string.Empty;\n\n        /// <summary>\n        /// Gets the <see cref=\"SecretProperties\"/> of the secret being recovered.\n        /// You should await <see cref=\"WaitForCompletionAsync(CancellationToken)\"/> before attempting to use a secret in this pending state.\n        /// </summary>\n        /// <remarks>\n        /// Azure Key Vault will return a <see cref=\"SecretProperties\"/> immediately but may take time to actually recover the deleted secret if soft-delete is enabled.\n        /// </remarks>\n        public override SecretProperties Value => _value;\n\n        /// <inheritdoc/>\n        public override bool HasCompleted => _operationInternal.HasCompleted;\n\n        /// <inheritdoc/>\n        /// <remarks>\n        /// Always returns <see langword=\"true\"/>. The recover call returns the\n        /// <see cref=\"SecretProperties\"/> immediately (the value is populated from that response),\n        /// even when soft-delete polling has not yet completed. Callers should still await\n        /// <see cref=\"WaitForCompletionAsync(CancellationToken)\"/> before using the recovered\n        /// secret if soft-delete is enabled.\n        /// </remarks>\n        public override bool HasValue => true;\n\n        /// <inheritdoc/>\n        public override Response GetRawResponse() => _operationInternal.RawResponse;\n\n        /// <inheritdoc/>\n        public override Response UpdateStatus(CancellationToken cancellationToken = default)\n            => HasCompleted ? GetRawResponse() : _operationInternal.UpdateStatus(cancellationToken);\n\n        /// <inheritdoc/>\n        public override async ValueTask<Response> UpdateStatusAsync(CancellationToken cancellationToken = default)\n            => HasCompleted ? GetRawResponse() : await _operationInternal.UpdateStatusAsync(cancellationToken).ConfigureAwait(false);\n\n        /// <inheritdoc />\n        public override ValueTask<Response<SecretProperties>> WaitForCompletionAsync(CancellationToken cancellationToken = default) =>\n            this.DefaultWaitForCompletionAsync(s_defaultPollingInterval, cancellationToken);\n\n        /// <inheritdoc />\n        public override ValueTask<Response<SecretProperties>> WaitForCompletionAsync(TimeSpan pollingInterval, CancellationToken cancellationToken) =>\n            this.DefaultWaitForCompletionAsync(pollingInterval, cancellationToken);\n\n        async ValueTask<OperationState> IOperation.UpdateStateAsync(bool async, CancellationToken cancellationToken)\n        {\n            var ctx = new RequestContext { CancellationToken = cancellationToken, ErrorOptions = ErrorOptions.NoThrow };\n            Response response = async\n                ? await _generated.GetSecretAsync(_value.Name, secretVersion: null, outContentType: default, context: ctx).ConfigureAwait(false)\n                : _generated.GetSecret(_value.Name, secretVersion: null, outContentType: default, context: ctx);\n\n            return response.Status switch\n            {\n                200 or 403 => OperationState.Success(response), // 403 == access denied, but proves the secret was recovered.\n                404        => OperationState.Pending(response),\n                _          => OperationState.Failure(response, new RequestFailedException(response)),\n            };\n        }\n\n        RehydrationToken IOperation.GetRehydrationToken() =>\n            throw new NotSupportedException($\"{nameof(GetRehydrationToken)} is not supported.\");\n    }\n}\n",
+      "contentHash": "e3c99a1265ed6421ee7c316e786b99272c962d26290e324e3994b355cf2cadf3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/RecoverDeletedSecretOperation.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "kind": "unknown",
+      "id": "460ca9221872ff8609256efe5db57079a6dd833d408f0a529610ee059a0421a7"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretAttributes.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Text.Json;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    internal struct SecretAttributes\n    {\n        private const string EnabledPropertyName = \"enabled\";\n        private const string NotBeforePropertyName = \"nbf\";\n        private const string ExpiresPropertyName = \"exp\";\n        private const string CreatedPropertyName = \"created\";\n        private const string UpdatedPropertyName = \"updated\";\n        private const string RecoverableDaysPropertyName = \"recoverableDays\";\n        private const string RecoveryLevelPropertyName = \"recoveryLevel\";\n\n        private static readonly JsonEncodedText s_enabledPropertyNameBytes = JsonEncodedText.Encode(EnabledPropertyName);\n        private static readonly JsonEncodedText s_notBeforePropertyNameBytes = JsonEncodedText.Encode(NotBeforePropertyName);\n        private static readonly JsonEncodedText s_expiresPropertyNameBytes = JsonEncodedText.Encode(ExpiresPropertyName);\n\n        public bool? Enabled { get; set; }\n\n        public DateTimeOffset? NotBefore { get; set; }\n\n        public DateTimeOffset? ExpiresOn { get; set; }\n\n        public DateTimeOffset? CreatedOn { get; internal set; }\n\n        public DateTimeOffset? UpdatedOn { get; internal set; }\n\n        public int? RecoverableDays { get; internal set; }\n\n        public string RecoveryLevel { get; internal set; }\n\n        internal void ReadProperties(JsonElement json)\n        {\n            foreach (JsonProperty prop in json.EnumerateObject())\n            {\n                switch (prop.Name)\n                {\n                    case EnabledPropertyName:\n                        Enabled = prop.Value.GetBoolean();\n                        break;\n\n                    case NotBeforePropertyName:\n                        NotBefore = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                        break;\n\n                    case ExpiresPropertyName:\n                        ExpiresOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                        break;\n\n                    case CreatedPropertyName:\n                        CreatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                        break;\n\n                    case UpdatedPropertyName:\n                        UpdatedOn = DateTimeOffset.FromUnixTimeSeconds(prop.Value.GetInt64());\n                        break;\n\n                    case RecoverableDaysPropertyName:\n                        RecoverableDays = prop.Value.GetInt32();\n                        break;\n\n                    case RecoveryLevelPropertyName:\n                        RecoveryLevel = prop.Value.GetString();\n                        break;\n                }\n            }\n        }\n\n        internal void WriteProperties(Utf8JsonWriter json)\n        {\n            if (Enabled.HasValue)\n            {\n                json.WriteBoolean(s_enabledPropertyNameBytes, Enabled.Value);\n            }\n\n            if (NotBefore.HasValue)\n            {\n                json.WriteNumber(s_notBeforePropertyNameBytes, NotBefore.Value.ToUnixTimeSeconds());\n            }\n\n            if (ExpiresOn.HasValue)\n            {\n                json.WriteNumber(s_expiresPropertyNameBytes, ExpiresOn.Value.ToUnixTimeSeconds());\n            }\n\n            // Created is read-only don't serialize\n            // Updated is read-only don't serialize\n            // RecoverableDays is read-only don't serialize\n            // RecoveryLevel is read-only don't serialize\n        }\n    }\n}\n",
+      "contentHash": "1d5763f7cd23a5aa2c9043460ccaa0e9c2ab1164937233946bc821686718f59b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretAttributes.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "kind": "unknown",
+      "id": "a9cf704529ba77da1503578c95d64db63eb986e054a50dc9b2f6be3506ae4c2f"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.Security.KeyVault.Secrets.Models;\n\nnamespace Azure.Security.KeyVault.Secrets\n{\n    /// <summary>\n    /// The SecretClient provides synchronous and asynchronous methods to manage <see cref=\"KeyVaultSecret\"/> in the Azure Key Vault. The client\n    /// supports creating, retrieving, updating, deleting, purging, backing up, restoring, and listing <see cref=\"KeyVaultSecret\"/>.\n    /// The client also supports listing <see cref=\"DeletedSecret\"/> for a soft-delete enabled Azure Key Vault.\n    /// </summary>\n    /// <remarks>\n    /// Internally, all transport — request building, response parsing, paging, model\n    /// (de)serialization, and LRO polling — is delegated to the TypeSpec-generated\n    /// <c>KeyVaultSecretsClient</c> (internal). Public method signatures, return\n    /// types, exception contracts and recorded HTTP traffic match every previously\n    /// shipped version of this package. Reuse clients and call <see cref=\"Dispose\"/>\n    /// when their lifetime ends. The legacy hand-written transport (KeyVaultPipeline,\n    /// SecretBackup, JSON read/write methods on the model classes) is no longer\n    /// invoked.\n    /// </remarks>\n    [CallerShouldAudit(\"https://aka.ms/azsdk/callershouldaudit/security-keyvault-secrets\")]\n    public class SecretClient : IDisposable\n    {\n        private const string OTelSecretNameKey = \"az.keyvault.secret.name\";\n        private const string OTelSecretVersionKey = \"az.keyvault.secret.version\";\n\n        private readonly Uri _vaultUri;\n        private readonly KeyVaultSecretsClient _generated;\n        private readonly ClientDiagnostics _diagnostics;\n        private DisposableHttpPipeline _ownedPipeline;\n\n        /// <summary>For mocking.</summary>\n        protected SecretClient() { }\n\n        /// <summary>Initializes a new instance of the <see cref=\"SecretClient\"/> class.</summary>\n        public SecretClient(Uri vaultUri, TokenCredential credential)\n            : this(vaultUri, credential, null) { }\n\n        /// <summary>Initializes a new instance of the <see cref=\"SecretClient\"/> class.</summary>\n        public SecretClient(Uri vaultUri, TokenCredential credential, SecretClientOptions options)\n        {\n            Argument.AssertNotNull(vaultUri, nameof(vaultUri));\n            Argument.AssertNotNull(credential, nameof(credential));\n\n            options ??= new SecretClientOptions();\n            _vaultUri = vaultUri;\n            _diagnostics = new ClientDiagnostics(options);\n\n            // Build the HttpPipeline directly from the customer's SecretClientOptions\n            // (which extends ClientOptions). This is the legacy SecretClient construction\n            // path. Doing it this way picks up *everything* the customer configured —\n            // AddPolicy entries (per-call + per-retry), custom RetryPolicy / RetryOptions,\n            // Transport, Diagnostics.LoggedHeaderNames + LoggedQueryParameters,\n            // ApplicationId — automatically. None of those need explicit copy code, and\n            // future fields added to ClientOptions are picked up for free.\n            //\n            // The challenge-based auth policy is the same one the legacy SecretClient\n            // used so recordings remain byte-identical.\n            var authPolicy = new ChallengeBasedAuthenticationPolicy(\n                credential, options.DisableChallengeResourceVerification);\n\n            _ownedPipeline = HttpPipelineBuilder.Build(\n                options,\n                perCallPolicies: Array.Empty<HttpPipelinePolicy>(),\n                perRetryPolicies: [authPolicy],\n                transportOptions: new HttpPipelineTransportOptions(),\n                responseClassifier: null);\n\n            _generated = new KeyVaultSecretsClient(\n                vaultUri,\n                MapApiVersion(options.Version),\n                _ownedPipeline,\n                _diagnostics);\n        }\n\n        /// <summary>Initializes a new instance of the <see cref=\"SecretClient\"/> class from settings.</summary>\n        [Experimental(\"SCME0002\")]\n        public SecretClient(SecretClientSettings settings)\n            : this(\n                (settings ?? throw new ArgumentNullException(nameof(settings))).VaultUri,\n                settings.CredentialProvider as TokenCredential,\n                settings.Options)\n        { }\n\n        /// <summary>The vault URI used to construct this client.</summary>\n        public virtual Uri VaultUri => _vaultUri;\n\n        /// <summary>\n        /// Releases the HTTP pipeline resources owned by this client.\n        /// </summary>\n        /// <remarks>\n        /// Reuse the client for its intended lifetime and dispose it after its operations, including long-running\n        /// operations and pageable enumeration, have completed. Caller-provided transports and credentials are not disposed.\n        /// </remarks>\n        public virtual void Dispose()\n        {\n            Interlocked.Exchange(ref _ownedPipeline, null)?.Dispose();\n            GC.SuppressFinalize(this);\n        }\n\n#pragma warning disable AZC0002 // Client method should have Optional CancellationToken.\n        /// <summary>\n        /// Get a specified secret from a given key vault.\n        /// </summary>\n        /// <remarks>\n        /// The get operation is applicable to any secret stored in Azure Key Vault.\n        /// This operation requires the secrets/get permission.\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"version\">The version of the secret.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<KeyVaultSecret>> GetSecretAsync(string name, string version, CancellationToken cancellationToken) =>\n            await GetSecretAsync(name, version, null, cancellationToken).ConfigureAwait(false);\n#pragma warning restore AZC0002\n\n        /// <summary>\n        /// Get a specified secret from a given key vault.\n        /// </summary>\n        /// <remarks>\n        /// The get operation is applicable to any secret stored in Azure Key Vault.\n        /// This operation requires the secrets/get permission.\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"version\">The version of the secret.</param>\n        /// <param name=\"outContentType\">The content type in which the certificate will be returned. If a supported format is specified, the certificate content is converted to the requested format.\n        /// Currently, only PFX to PEM conversion is supported. If an unsupported format is specified, the request is rejected. If not specified, the certificate is returned in its original\n        /// format without conversion.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual async Task<Response<KeyVaultSecret>> GetSecretAsync(string name, string version = null, SecretContentType? outContentType = null, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(name, nameof(name));\n            using DiagnosticScope scope = _diagnostics.CreateScope($\"{nameof(SecretClient)}.{nameof(GetSecret)}\");\n            scope.AddAttribute(OTelSecretNameKey, name);\n            scope.AddAttribute(OTelSecretVersionKey, version);\n            scope.Start();\n            try\n            {\n                Response raw = await _generated.GetSecretAsync(name, version, outContentType?.ToString(),\n                    new RequestContext { CancellationToken = cancellationToken }).ConfigureAwait(false);\n                return Response.FromValue(DeserializeKeyVaultSecret(raw), raw);\n            }\n            catch (Exception e) { scope.Failed(e); throw; }\n        }\n\n#pragma warning disable AZC0002 // Client method should have an optional CancellationToken.\n        /// <summary>\n        /// Get a specified secret from a given key vault.\n        /// </summary>\n        /// <remarks>\n        /// The get operation is applicable to any secret stored in Azure Key Vault.\n        /// This operation requires the secrets/get permission.\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"version\">The version of the secret.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<KeyVaultSecret> GetSecret(string name, string version, CancellationToken cancellationToken) =>\n            GetSecret(name, version, null, cancellationToken);\n#pragma warning restore AZC0002\n\n        /// <summary>\n        /// Get a specified secret from a given key vault.\n        /// </summary>\n        /// <remarks>\n        /// The get operation is applicable to any secret stored in Azure Key Vault.\n        /// This operation requires the secrets/get permission.\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"version\">The version of the secret.</param>\n        /// <param name=\"outContentType\">The content type in which the certificate will be returned. If a supported format is specified, the certificate content is converted to the requested format.\n        /// Currently, only PFX to PEM conversion is supported. If an unsupported format is specified, the request is rejected. If not specified, the certificate is returned in its original\n        /// format without conversion.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual Response<KeyVaultSecret> GetSecret(string name, string version = null, SecretContentType? outContentType = null, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(name, nameof(name));\n            using DiagnosticScope scope = _diagnostics.CreateScope($\"{nameof(SecretClient)}.{nameof(GetSecret)}\");\n            scope.AddAttribute(OTelSecretNameKey, name);\n            scope.AddAttribute(OTelSecretVersionKey, version);\n            scope.Start();\n            try\n            {\n                Response raw = _generated.GetSecret(name, version, outContentType?.ToString(),\n                    new RequestContext { CancellationToken = cancellationToken });\n                return Response.FromValue(DeserializeKeyVaultSecret(raw), raw);\n            }\n            catch (Exception e) { scope.Failed(e); throw; }\n        }\n\n        /// <summary>\n        /// Lists the properties of all enabled and disabled versions of the specified secret. You can use the returned <see cref=\"SecretProperties.Name\"/> and <see cref=\"SecretProperties.Version\"/> in subsequent calls to <see cref=\"GetSecretAsync(string, string, SecretContentType?, CancellationToken)\"/>.\n        /// </summary>\n        /// <remarks>\n        /// <para>\n        /// The full secret identifier and attributes are provided in the response. No\n        /// values are returned for the secrets. This operations requires the\n        /// secrets/list permission.\n        /// </para>\n        /// <para>\n        /// Managed secrets may also be listed. They contain the certificate and private key for certificates stored in Key Vault.\n        /// </para>\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual AsyncPageable<SecretProperties> GetPropertiesOfSecretVersionsAsync(string name, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(name, nameof(name));\n            return MapAsyncPageable(\n                _generated.GetSecretVersionsAsync(name, maxresults: default, cancellationToken: cancellationToken),\n                SecretMapper.ToSecretProperties,\n                $\"{nameof(SecretClient)}.{nameof(GetPropertiesOfSecretVersions)}\");\n        }\n\n        /// <summary>\n        /// Lists the properties of all enabled and disabled versions of the specified secret. You can use the returned <see cref=\"SecretProperties.Name\"/> and <see cref=\"SecretProperties.Version\"/> in subsequent calls to <see cref=\"GetSecret(string, string, SecretContentType?, CancellationToken)\"/>.\n        /// </summary>\n        /// <remarks>\n        /// <para>\n        /// The full secret identifier and attributes are provided in the response. No\n        /// values are returned for the secrets. This operations requires the\n        /// secrets/list permission.\n        /// </para>\n        /// <para>\n        /// Managed secrets may also be listed. They contain the certificate and private key for certificates stored in Key Vault.\n        /// </para>\n        /// </remarks>\n        /// <param name=\"name\">The name of the secret.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentException\"><paramref name=\"name\"/> is an empty string.</exception>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual Pageable<SecretProperties> GetPropertiesOfSecretVersions(string name, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(name, nameof(name));\n            return MapPageable(\n                _generated.GetSecretVersions(name, maxresults: default, cancellationToken: cancellationToken),\n                SecretMapper.ToSecretProperties,\n                $\"{nameof(SecretClient)}.{nameof(GetPropertiesOfSecretVersions)}\");\n        }\n\n        /// <summary>\n        /// Lists the properties of all enabled and disabled secrets in the specified vault. You can use the returned <see cref=\"SecretProperties.Name\"/> in subsequent calls to <see cref=\"GetSecretAsync(string, string, SecretContentType?, CancellationToken)\"/>.\n        /// </summary>\n        /// <remarks>\n        /// The Get Secrets operation is applicable to the entire vault. However, only\n        /// the base secret identifier and its attributes are provided in the response.\n        /// Individual secret versions are not listed in the response. This operation\n        /// requires the secrets/list permission.\n        /// </remarks>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual AsyncPageable<SecretProperties> GetPropertiesOfSecretsAsync(CancellationToken cancellationToken = default)\n            => MapAsyncPageable(\n                _generated.GetSecretsAsync(maxresults: default, cancellationToken: cancellationToken),\n                SecretMapper.ToSecretProperties,\n                $\"{nameof(SecretClient)}.{nameof(GetPropertiesOfSecrets)}\");\n\n        /// <summary>\n        /// Lists the properties of all enabled and disabled secrets in the specified vault. You can use the returned <see cref=\"SecretProperties.Name\"/> in subsequent calls to <see cref=\"GetSecret(string, string, SecretContentType?, CancellationToken)\"/>.\n        /// </summary>\n        /// <remarks>\n        /// The Get Secrets operation is applicable to the entire vault. However, only\n        /// the base secret identifier and its attributes are provided in the response.\n        /// Individual secret versions are not listed in the response. This operation\n        /// requires the secrets/list permission.\n        /// </remarks>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual Pageable<SecretProperties> GetPropertiesOfSecrets(CancellationToken cancellationToken = default)\n            => MapPageable(\n                _generated.GetSecrets(maxresults: default, cancellationToken: cancellationToken),\n                SecretMapper.ToSecretProperties,\n                $\"{nameof(SecretClient)}.{nameof(GetPropertiesOfSecrets)}\");\n\n        /// <summary>\n        /// Updates the attributes associated with a specified secret.\n        /// </summary>\n        /// <remarks>\n        /// The update operation changes specified attributes of an existing stored\n        /// secret. Attributes that are not specified in the request are left\n        /// unchanged. The value of a secret itself cannot be changed. This operation\n        /// requires the secrets/set permission.\n        /// </remarks>\n        /// <param name=\"properties\">The secret object with updated properties.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"properties\"/> or <see cref=\"SecretProperties.Version\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual async Task<Response<SecretProperties>> UpdateSecretPropertiesAsync(SecretProperties properties, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(properties, nameof(properties));\n            // Match the legacy behavior: a SecretProperties without a Version (e.g. one\n            // constructed via the (string name) ctor instead of received from the server)\n            // surfaces the same ArgumentNullException the hand-written pipeline used to\n            // produce when AppendPath(null) ran. Legacy ParamName was \"Version\", not\n            // \"properties.Version\" — preserve the exact contract.\n            Argument.AssertNotNull(properties.Version, nameof(properties.Version));\n\n            using DiagnosticScope scope = _diagnostics.CreateScope($\"{nameof(SecretClient)}.{nameof(UpdateSecretProperties)}\");\n            scope.AddAttribute(OTelSecretNameKey, properties.Name);\n            scope.AddAttribute(OTelSecretVersionKey, properties.Version);\n            scope.Start();\n            try\n            {\n                using RequestContent content = RequestContent.Create(SecretMapper.WriteUpdateBody(properties));\n                Response raw = await _generated.UpdateSecretAsync(properties.Name, content, properties.Version,\n                    new RequestContext { CancellationToken = cancellationToken }).ConfigureAwait(false);\n                return Response.FromValue(DeserializeSecretProperties(raw), raw);\n            }\n            catch (Exception e) { scope.Failed(e); throw; }\n        }\n\n        /// <summary>\n        /// Updates the attributes associated with a specified secret.\n        /// </summary>\n        /// <remarks>\n        /// The update operation changes specified attributes of an existing stored\n        /// secret. Attributes that are not specified in the request are left\n        /// unchanged. The value of a secret itself cannot be changed. This operation\n        /// requires the secrets/set permission.\n        /// </remarks>\n        /// <param name=\"properties\">The secret object with updated properties.</param>\n        /// <param name=\"cancellationToken\">A <see cref=\"CancellationToken\"/> controlling the request lifetime.</param>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"properties\"/> or <see cref=\"SecretProperties.Version\"/> is null.</exception>\n        /// <exception cref=\"RequestFailedException\">The server returned an error. See <see cref=\"Exception.Message\"/> for details returned from the server.</exception>\n        public virtual Response<SecretProperties> UpdateSecretProperties(SecretProperties properties, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(properties, nameof(properties));\n            Argument.AssertNotNull(properties.Version, nameof(properties.Version));\n\n            using DiagnosticScope scope = _diagnostics.CreateScope($\"{nameof(SecretClient)}.{nameof(UpdateSecretProperties)}\");\n            scope.AddAttribute(OTelSecretNameKey, properties.Name);\n            scope.AddAttribute(OTelSecretVersionKey, properties.Version);\n            scope.Start();\n            try\n            {\n                using RequestContent content = RequestContent.Create(SecretMapper.WriteUpdateBody(properties));\n                Response raw = _generated.UpdateSecret(properties.Name, content, properties.Version,\n                    new RequestContext { CancellationToken = cancellationToken });\n                return Response.FromValue(DeserializeSecretProperties(raw), raw);\n            }\n            catch (Exception e) { scope.Failed(e); throw; }\n        }\n\n        /// <summary>\n        /// Sets a secret in a specified key vault.\n        /// </summary>\n        /// <remarks>\n        /// The set operation adds a secret to the Azure Key Vault. If the named secret\n        /// already exists, Azure Key Vault creates a new version of that secret. This\n        /// operation requires the secrets/set permission.\n        /// </remarks>",
+      "contentHash": "d1d8bcbabc60d94c68be5f96e96c3fc4b441bbd98cd729919b1cf6c30d91a5cc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClient.cs",
+      "startLine": 1,
+      "endLine": 376,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/perf/Azure.Security.KeyVault.Secrets.Perf.csproj",
+      "text": "﻿<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"System.Linq.AsyncEnumerable\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <ProjectReference Include=\"..\\src\\Azure.Security.KeyVault.Secrets.csproj\" />\n    <ProjectReference Include=\"..\\..\\..\\..\\common\\Perf\\Azure.Test.Perf\\Azure.Test.Perf.csproj\" />\n    <ProjectReference Include=\"..\\..\\..\\core\\Azure.Core.TestFramework\\src\\Azure.Core.TestFramework.csproj\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <Compile Include=\"..\\..\\Azure.Security.KeyVault.Shared\\tests\\KeyVaultTestEnvironment.cs\" LinkBase=\"Shared\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "36f9dd7b119401ffbbe26c2567c5799024786f9eda0aef629487bdfc47d22f83",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/perf/Azure.Security.KeyVault.Secrets.Perf.csproj"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Azure.Security.KeyVault.Secrets.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Microsoft Azure Key Vault Secrets client library</Description>\n    <AssemblyTitle>Microsoft Azure.Security.KeyVault.Secrets client library</AssemblyTitle>\n    <Version>4.13.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>4.12.0</ApiCompatVersion>\n    <PackageTags>Microsoft Azure Key Vault Secrets;$(PackageCommonTags)</PackageTags>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n    <IncludeOperationsSharedSource>true</IncludeOperationsSharedSource>\n    <TypespecAdditionalOptions>api-version=2026-04-01</TypespecAdditionalOptions>\n  </PropertyGroup>\n  <Import Project=\"..\\..\\Azure.Security.KeyVault.Shared\\src\\Azure.Security.KeyVault.Shared.projitems\" Label=\"Shared\" />\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared\\Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureEventSource.cs\" LinkBase=\"Shared\\Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ArrayBufferWriter.cs\" LinkBase=\"Shared\\Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)CallerShouldAuditAttribute.cs\" LinkBase=\"Shared\\Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared\\Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)Argument.cs\" LinkBase=\"Shared\\Core\" />\n  </ItemGroup>\n</Project>",
+      "contentHash": "92e8dcafd858750fb9bd07065b979886ab9a6b508ea88b3b3e9ecd6956da816e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Azure.Security.KeyVault.Secrets.csproj"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/tsp-location.yaml",
+      "text": "directory: specification/keyvault/data-plane/Secrets\ncommit: 569464e8c8b02ebd1b4d939f899508467528c696\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n- specification/keyvault/data-plane/Secrets/common\n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json",
+      "contentHash": "03576fd5fcd734cfe6a5f00c741c5c93d3558993295ecd6cb1dc9bbfc0d89325",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/keyvault/Azure.Security.KeyVault.Secrets/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "1285ae8af772798a501c1dba329c60fdf9862b57c09797f4ef875f69555cea38",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "90ce850b4fb94505df00074d5edf6de9d1405e85f277d3f530415f14e716e77b",
+        "category": "Serialization",
+        "subtype": "Additional buildable model registration",
+        "explanation": "Registers SecretBundle as a buildable model on the public serialization context.",
+        "pattern": "model-reader-writer-registration",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The registration attribute is in src/Custom/Models, outside Generated; the partial has meaningful metadata despite its empty body.",
+        "symbols": [
+          "AzureSecurityKeyVaultSecretsContext"
+        ],
+        "evidence": [
+          {
+            "id": "e451fa02c7fdffeba7b0d3caae7acaf9c2704dda66e6c3b72d36b57fa04207f3",
+            "startLine": 10,
+            "endLine": 13
+          }
+        ]
+      },
+      {
+        "key": "3189d6b98d0cf3b5e2986e0b11c803b346db0a2448875c89cd0c24c1e27cbf6d",
+        "category": "Model overrides",
+        "subtype": "URI property over string storage",
+        "explanation": "RecoveryId exposes a nullable Uri while retaining its absolute string in the backing field.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "DeletedSecret.cs is directly under src outside Generated, which the supplied .NET rule identifies as handwritten despite the unknown evidence kind.",
+        "symbols": [
+          "DeletedSecret.RecoveryId"
+        ],
+        "evidence": [
+          {
+            "id": "e9a50173cf06d03f935ef35372457f8ef3f20a933cbd5fae9d73a0ba9ed2f949",
+            "startLine": 31,
+            "endLine": 35
+          }
+        ]
+      },
+      {
+        "key": "2fef4baee43e2f8d15ec3b10c2937ac2ad0ccad8fcba8d6d104021f688c32533",
+        "category": "Serialization",
+        "subtype": "Deleted-secret JSON extension",
+        "explanation": "Reads recoveryId and Unix-second deletion/purge dates, delegates other fields to the base model, and writes present deletion fields after the base fields.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit reader and writer live in src/DeletedSecret.cs outside Generated.",
+        "symbols": [
+          "DeletedSecret.ReadProperty",
+          "DeletedSecret.WriteProperties"
+        ],
+        "evidence": [
+          {
+            "id": "e9a50173cf06d03f935ef35372457f8ef3f20a933cbd5fae9d73a0ba9ed2f949",
+            "startLine": 47,
+            "endLine": 86
+          }
+        ]
+      },
+      {
+        "key": "a7feee44cec4d73603875d5bf9a00dec96ce68de99eb291c0272b9e9721dfe8e",
+        "category": "LRO / polling",
+        "subtype": "Resource-read completion and immediate-result operation",
+        "explanation": "DeleteSecretOperation retains the initial DeletedSecret, exposes its URI as Id and HasValue immediately, completes immediately without RecoveryId, otherwise polls GetDeletedSecret with NoThrow: 200/403 succeed, 404 remains pending, other statuses fail. Default waits use two seconds; rehydration is unsupported.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The operation implementation is in src/DeleteSecretOperation.cs outside Generated; this is not a generated poller.",
+        "symbols": [
+          "DeleteSecretOperation"
+        ],
+        "evidence": [
+          {
+            "id": "dcdf0f7c7f43bee60e3604c0c76a737ba1b60212599a69e59e0970f223e681d6",
+            "startLine": 18,
+            "endLine": 38
+          },
+          {
+            "id": "dcdf0f7c7f43bee60e3604c0c76a737ba1b60212599a69e59e0970f223e681d6",
+            "startLine": 45,
+            "endLine": 105
+          }
+        ]
+      },
+      {
+        "key": "c403a3d10bf622a432308442b0f674618bca480c266269d828f5a13d8c809288",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Adds an internal constructor accepting endpoint, API version, pipeline and diagnostics, retaining the already-built customer-configured pipeline rather than constructing another one; the supplied partial identifies preservation of the earlier client's configuration path as its purpose.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This partial constructor is in src/Internal outside Generated and directly assigns the generated client's fields.",
+        "symbols": [
+          "KeyVaultSecretsClient.KeyVaultSecretsClient(Uri,string,HttpPipeline,ClientDiagnostics)"
+        ],
+        "evidence": [
+          {
+            "id": "48feadbfbdbee74c5fa1476e0fff6257b4f7a332e1f8cf9abdceb817285f28bc",
+            "startLine": 9,
+            "endLine": 33
+          }
+        ]
+      },
+      {
+        "key": "d376fae17333c9e7c1320e8e80818d3e0f942d2092cc86a34d11b67a464de810",
+        "category": "Serialization",
+        "subtype": "Wire bundles and items to public models",
+        "explanation": "Maps wire secret bundles and list items to KeyVaultSecret, DeletedSecret and SecretProperties, parsing identifiers, projecting attributes, defaulting nullable Managed to false, copying tags and mapping purge-date names.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "SecretMapper.cs is under src/Internal outside Generated; these are explicit object and field mappings.",
+        "symbols": [
+          "SecretMapper.ToKeyVaultSecret",
+          "SecretMapper.ToDeletedSecret",
+          "SecretMapper.ToSecretProperties",
+          "SecretMapper.PopulateProperties"
+        ],
+        "evidence": [
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 19,
+            "endLine": 81
+          },
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 168,
+            "endLine": 205
+          }
+        ]
+      },
+      {
+        "key": "6a8d37ba957f61cea80dd19796226e6f2281e93a4f5c7f641bdb83b048996612",
+        "category": "Serialization",
+        "subtype": "Backup payload to byte array",
+        "explanation": "Returns the generated backup result's binary value as a byte array, propagating null.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The conversion is implemented in src/Internal/SecretMapper.cs outside Generated.",
+        "symbols": [
+          "SecretMapper.ToBackupBytes"
+        ],
+        "evidence": [
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 83,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "464fccc3a49272d7996bdc0e618c1077c0d220140fdf3712d6bf8819c293895a",
+        "category": "Serialization",
+        "subtype": "Public secret to writable wire fields",
+        "explanation": "Builds SecretSetParameters from the public secret's value, content type, writable attributes and copied tags; omits the attributes model when no writable attributes are set.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit request mapping and supporting attribute/tag helpers are outside Generated in src/Internal.",
+        "symbols": [
+          "SecretMapper.ToSetParameters",
+          "SecretMapper.ToWireAttributes",
+          "SecretMapper.CopyTags"
+        ],
+        "evidence": [
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 88,
+            "endLine": 106
+          },
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 207,
+            "endLine": 229
+          }
+        ]
+      },
+      {
+        "key": "f9f853a23365ba3af71268af25032da0a8e053087502084e821e70600282a9e6",
+        "category": "Serialization",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the legacy PATCH representation: writes contentType and writable Unix-second attributes only when present and tags only when the backing dictionary was set and is nonempty, then rewinds the resulting stream.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "WriteUpdateBody explicitly implements the stated legacy body contract in src/Internal outside Generated.",
+        "symbols": [
+          "SecretMapper.WriteUpdateBody"
+        ],
+        "evidence": [
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 108,
+            "endLine": 158
+          }
+        ]
+      },
+      {
+        "key": "1540f8efdef78222fe0e9f70a043ede87c72eda8ac445ca61b10e5b7253cc222",
+        "category": "Serialization",
+        "subtype": "Byte array to restore wire model",
+        "explanation": "Validates the backup byte array and wraps it as BinaryData in SecretRestoreParameters.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This argument conversion is in src/Internal/SecretMapper.cs outside Generated.",
+        "symbols": [
+          "SecretMapper.ToRestoreParameters"
+        ],
+        "evidence": [
+          {
+            "id": "21174cb0c17cceadf0e873cda301d1fbd89a1739f137980a2a7f7a72c87237c5",
+            "startLine": 160,
+            "endLine": 164
+          }
+        ]
+      },
+      {
+        "key": "834f1e2255145e79c1d76635ecd74760aa1493ead5224a4cd66ec696ef2796e1",
+        "category": "Model overrides",
+        "subtype": "Public name/value and internal properties constructors",
+        "explanation": "Builds a KeyVaultSecret from a name and nonnull value; internal construction uses a supplied properties object or creates one.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both constructor bodies are in src/KeyVaultSecret.cs outside Generated.",
+        "symbols": [
+          "KeyVaultSecret.KeyVaultSecret"
+        ],
+        "evidence": [
+          {
+            "id": "4ee4f4f38da1028112c8d036805cbe26d915a2a307bd96fbf5e575b1b9fc54b5",
+            "startLine": 18,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "55b7622afff658616498a58ef70449853951bfc694e58016790c91ed758226a0",
+        "category": "Model overrides",
+        "subtype": "Top-level identity accessors",
+        "explanation": "Exposes Id and Name by forwarding to the secret's Properties object.",
+        "pattern": "flattened-property-accessor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These expression-bodied properties are defined directly in src/KeyVaultSecret.cs outside Generated.",
+        "symbols": [
+          "KeyVaultSecret.Id",
+          "KeyVaultSecret.Name"
+        ],
+        "evidence": [
+          {
+            "id": "4ee4f4f38da1028112c8d036805cbe26d915a2a307bd96fbf5e575b1b9fc54b5",
+            "startLine": 39,
+            "endLine": 49
+          }
+        ]
+      },
+      {
+        "key": "fb4b1d1fc852b47c0f03615959bb8ad5ea64e2dc0778c810332c30ab9815aa06",
+        "category": "Serialization",
+        "subtype": "Value and properties JSON composition",
+        "explanation": "Reads the value field locally and delegates other fields to Properties; writes nonnull value and delegates property writing, with explicit JSON-interface entry points.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The JSON implementation is outside Generated in src/KeyVaultSecret.cs.",
+        "symbols": [
+          "KeyVaultSecret.ReadProperty",
+          "KeyVaultSecret.WriteProperties",
+          "KeyVaultSecret.IJsonDeserializable.ReadProperties",
+          "KeyVaultSecret.IJsonSerializable.WriteProperties"
+        ],
+        "evidence": [
+          {
+            "id": "4ee4f4f38da1028112c8d036805cbe26d915a2a307bd96fbf5e575b1b9fc54b5",
+            "startLine": 57,
+            "endLine": 89
+          }
+        ]
+      },
+      {
+        "key": "659653b7274ba04d3f323ab7d1a164d2885a78d0efaeab1fbca41ded7e966142",
+        "category": "Model overrides",
+        "subtype": "Parsed secret identity value",
+        "explanation": "Constructs a secret identifier exposing source URI, vault URI, name and version through KeyVaultIdentifier.TryParse; construction throws for invalid input while TryCreate returns false and a default value.",
+        "pattern": "resource-identifier-parser",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The value type and parsing adapters are implemented in src/KeyVaultSecretIdentifier.cs outside Generated.",
+        "symbols": [
+          "KeyVaultSecretIdentifier.KeyVaultSecretIdentifier",
+          "KeyVaultSecretIdentifier.TryCreate"
+        ],
+        "evidence": [
+          {
+            "id": "5fc4206de601e1398425923af29fd627ab41b58480f779b5d2a782839c8d6317",
+            "startLine": 27,
+            "endLine": 70
+          },
+          {
+            "id": "5fc4206de601e1398425923af29fd627ab41b58480f779b5d2a782839c8d6317",
+            "startLine": 83,
+            "endLine": 93
+          }
+        ]
+      },
+      {
+        "key": "ec2ca517982f0ae0188f661f61d4042cde4292f45acf4f5523a71e848c8af45c",
+        "category": "Model overrides",
+        "subtype": "Source-URI value equality",
+        "explanation": "Compares secret identifiers by SourceId and derives the hash code from that URI, using zero for null.",
+        "pattern": "model-value-equality",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The equality overrides are outside Generated in src/KeyVaultSecretIdentifier.cs.",
+        "symbols": [
+          "KeyVaultSecretIdentifier.Equals",
+          "KeyVaultSecretIdentifier.GetHashCode"
+        ],
+        "evidence": [
+          {
+            "id": "5fc4206de601e1398425923af29fd627ab41b58480f779b5d2a782839c8d6317",
+            "startLine": 95,
+            "endLine": 107
+          }
+        ]
+      },
+      {
+        "key": "bae908be199911a4af87e1ca2d412d1ad8a0554927e0afe3446508b1110f90c2",
+        "category": "LRO / polling",
+        "subtype": "Resource-read recovery completion",
+        "explanation": "Retains the initial SecretProperties and immediate HasValue, exposes the secret URI as Id, and polls GetSecret with NoThrow: 200/403 succeed, 404 remains pending and other statuses fail. Default waits use two seconds and rehydration is unsupported.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "RecoverDeletedSecretOperation.cs is outside Generated under src and implements the operation itself.",
+        "symbols": [
+          "RecoverDeletedSecretOperation"
+        ],
+        "evidence": [
+          {
+            "id": "460ca9221872ff8609256efe5db57079a6dd833d408f0a529610ee059a0421a7",
+            "startLine": 18,
+            "endLine": 35
+          },
+          {
+            "id": "460ca9221872ff8609256efe5db57079a6dd833d408f0a529610ee059a0421a7",
+            "startLine": 44,
+            "endLine": 94
+          }
+        ]
+      },
+      {
+        "key": "784dfa362fedc2355f48c3cddb18b436bb73d14b4e0108f4b3fcd1df4b62dcf3",
+        "category": "Serialization",
+        "subtype": "Attribute JSON codec with writable-field filtering",
+        "explanation": "Reads enabled, Unix-second timestamps and recovery metadata; writes only present enabled/not-before/expiry values, leaving created, updated and recovery metadata out of the request.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "SecretAttributes.cs is directly under src outside Generated, with explicit field-by-field reading and writing.",
+        "symbols": [
+          "SecretAttributes.ReadProperties",
+          "SecretAttributes.WriteProperties"
+        ],
+        "evidence": [
+          {
+            "id": "a9cf704529ba77da1503578c95d64db63eb986e054a50dc9b2f6be3506ae4c2f",
+            "startLine": 37,
+            "endLine": 95
+          }
+        ]
+      },
+      {
+        "key": "6d51849347e020a9d7ee6161337af8b27ad58365df067b00ba99fc2f0db4c119",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Keeps the earlier client-construction path by building a disposable pipeline directly from SecretClientOptions, installing challenge authentication with the resource-verification option, and supplying that pipeline and diagnostics to the internal client.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The constructor body is in src/SecretClient.cs outside Generated; its compatibility purpose is stated alongside the implemented pipeline pass-through.",
+        "symbols": [
+          "SecretClient.SecretClient(Uri,TokenCredential)",
+          "SecretClient.SecretClient(Uri,TokenCredential,SecretClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 45,
+            "endLine": 83
+          }
+        ]
+      },
+      {
+        "key": "d06baa10f28e2737a2555adf5baa87f5014926708633180f79cb44bdf2865523",
+        "category": "Convenience methods",
+        "subtype": "Experimental settings-based construction",
+        "explanation": "Adds an experimental constructor that reads vault URI, token credential and options from SecretClientSettings and forwards to the main constructor.",
+        "pattern": "client-constructor-signature",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The settings overload and its Experimental attribute are explicitly declared in src/SecretClient.cs outside Generated.",
+        "symbols": [
+          "SecretClient.SecretClient(SecretClientSettings)"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 85,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "8b71699a95325049f9e09a525973434ece36134f4f654db85d166d95a2bdc3d9",
+        "category": "Model overrides",
+        "subtype": "Client endpoint property",
+        "explanation": "Exposes the vault URI retained when constructing the client.",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "VaultUri is declared directly in src/SecretClient.cs outside Generated.",
+        "symbols": [
+          "SecretClient.VaultUri"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 94,
+            "endLine": 95
+          }
+        ]
+      },
+      {
+        "key": "3ef7d4d0f39859bf9c33de8f1798606ff62fffa7f8d5110afe4dd6252a630176",
+        "category": "Other",
+        "subtype": "Once-only owned pipeline disposal",
+        "explanation": "Atomically clears and disposes the owned pipeline and suppresses finalization.",
+        "pattern": "owned-resource-disposal",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Dispose has an explicit body in src/SecretClient.cs outside Generated.",
+        "symbols": [
+          "SecretClient.Dispose"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 104,
+            "endLine": 108
+          }
+        ]
+      },
+      {
+        "key": "443b9b27d01c918012eb2e2afb0c0312b765aa549e7111da22021a86b3c21ed1",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Retains hidden three-argument GetSecret/GetSecretAsync overloads, forwarding the existing name/version/cancellation shape to the overloads with a null output-content-type argument.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These hidden overload bodies outside Generated preserve the older call shape alongside the new optional content-type argument.",
+        "symbols": [
+          "SecretClient.GetSecret(string,string,CancellationToken)",
+          "SecretClient.GetSecretAsync(string,string,CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 124,
+            "endLine": 127
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 175,
+            "endLine": 178
+          }
+        ]
+      },
+      {
+        "key": "6526f634d5d275ca2748175fcda38844a3da9e9dc987fb5bcdec6c7f49a8bd72",
+        "category": "Serialization",
+        "subtype": "Protocol response mapped to public secret",
+        "explanation": "The content-type-aware get overloads validate names, convert the optional content type to its string, call the protocol client with cancellation context, and return a deserialized KeyVaultSecret with the raw response. They create named diagnostic scopes carrying secret name/version and record failures.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These public overload implementations are in src/SecretClient.cs outside Generated rather than in the internal transport.",
+        "symbols": [
+          "SecretClient.GetSecret(string,string,SecretContentType?,CancellationToken)",
+          "SecretClient.GetSecretAsync(string,string,SecretContentType?,CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 145,
+            "endLine": 159
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 196,
+            "endLine": 210
+          }
+        ]
+      },
+      {
+        "key": "94fa69e5c52b115b2e45f97ee3e6cb32dd1192a44caf99e8958fc02f65ab2ff2",
+        "category": "Pagination",
+        "subtype": "Version items to public properties",
+        "explanation": "Adapts generated secret-version pageables through SecretMapper.ToSecretProperties, omits the generated maxresults argument from the public API, and passes the public operation's diagnostic name to the mapping helper.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The sync/async pageable adaptation is implemented outside Generated in src/SecretClient.cs.",
+        "symbols": [
+          "SecretClient.GetPropertiesOfSecretVersions",
+          "SecretClient.GetPropertiesOfSecretVersionsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 230,
+            "endLine": 237
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 257,
+            "endLine": 264
+          }
+        ]
+      },
+      {
+        "key": "4f96bf6022cf6df268f7f428726629633db7c9498d1129c13a47d5b09cc1651e",
+        "category": "Pagination",
+        "subtype": "Secret items to public properties",
+        "explanation": "Adapts generated secret-list pageables through SecretMapper.ToSecretProperties, leaving maxresults at its default and supplying the public operation's diagnostic name.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The two pageable forwarding expressions are outside Generated in src/SecretClient.cs.",
+        "symbols": [
+          "SecretClient.GetPropertiesOfSecrets",
+          "SecretClient.GetPropertiesOfSecretsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 277,
+            "endLine": 281
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 294,
+            "endLine": 298
+          }
+        ]
+      },
+      {
+        "key": "a94633fe89018d72e100a49d6de942965f627393f5299753c558434f80392d22",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the earlier null-Version exception contract with the exact Version parameter name before sending the legacy PATCH body, projecting the response to SecretProperties and recording name/version diagnostic scopes and failures.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The public update implementations outside Generated explicitly retain the earlier exception contract; related adaptation on the same methods is combined here.",
+        "symbols": [
+          "SecretClient.UpdateSecretProperties",
+          "SecretClient.UpdateSecretPropertiesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 313,
+            "endLine": 335
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 350,
+            "endLine": 367
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "90ce850b4fb94505df00074d5edf6de9d1405e85f277d3f530415f14e716e77b",
+        "status": "accepted",
+        "reason": "The attribute on the partial context registers SecretBundle for model reading/writing; this is substantive metadata in src/Custom/Models outside Generated, not empty scaffolding."
+      },
+      {
+        "key": "3189d6b98d0cf3b5e2986e0b11c803b346db0a2448875c89cd0c24c1e27cbf6d",
+        "status": "accepted",
+        "reason": "DeletedSecret.RecoveryId converts between a public Uri and a string backing value at the cited lines in src outside Generated."
+      },
+      {
+        "key": "2fef4baee43e2f8d15ec3b10c2937ac2ad0ccad8fcba8d6d104021f688c32533",
+        "status": "accepted",
+        "reason": "The cited handwritten overrides explicitly read and write deletion metadata, convert timestamps to and from Unix seconds, and delegate other properties to the base implementation."
+      },
+      {
+        "key": "a7feee44cec4d73603875d5bf9a00dec96ce68de99eb291c0272b9e9721dfe8e",
+        "status": "accepted",
+        "reason": "This src-level operation is not under Generated: it retains the initial result, short-circuits without RecoveryId, and maps subsequent GetDeletedSecret response statuses to completion states. The status mapping is the specific reusable shape; the claimed service semantics in comments need not be independently assumed."
+      },
+      {
+        "key": "c403a3d10bf622a432308442b0f674618bca480c266269d828f5a13d8c809288",
+        "status": "accepted",
+        "reason": "The internal handwritten constructor assigns the supplied pipeline, diagnostics, endpoint and API version to the generated client's fields; the surrounding client passes its already-configured pipeline. Backcompat uses the backward-compatibility-shim pattern and no addressability judgment. The exact history of earlier releases is not independently supplied."
+      },
+      {
+        "key": "d376fae17333c9e7c1320e8e80818d3e0f942d2092cc86a34d11b67a464de810",
+        "status": "accepted",
+        "reason": "The src/Internal mapper explicitly constructs customer-facing models from wire bundles/items and maps identifiers, attributes, nullable managed flags and tags; citations include both entry points and their shared property mapper."
+      },
+      {
+        "key": "6a8d37ba957f61cea80dd19796226e6f2281e93a4f5c7f641bdb83b048996612",
+        "status": "accepted",
+        "reason": "ToBackupBytes explicitly changes the generated backup result's BinaryData value into a nullable byte[] result in handwritten src/Internal code."
+      },
+      {
+        "key": "464fccc3a49272d7996bdc0e618c1077c0d220140fdf3712d6bf8819c293895a",
+        "status": "accepted",
+        "reason": "ToSetParameters builds a generated request from the public secret, including writable attributes and copied tags; its cited helpers show the field selection."
+      },
+      {
+        "key": "f9f853a23365ba3af71268af25032da0a8e053087502084e821e70600282a9e6",
+        "status": "accepted",
+        "reason": "The handwritten writer explicitly emits only present writable fields and nonempty set tags and rewinds its stream. Its legacy-body purpose is stated in source; the Backcompat pattern and no addressability judgment fit that purpose, although earlier releases were not supplied for comparison."
+      },
+      {
+        "key": "1540f8efdef78222fe0e9f70a043ede87c72eda8ac445ca61b10e5b7253cc222",
+        "status": "accepted",
+        "reason": "ToRestoreParameters validates byte[] input, wraps it in BinaryData and constructs the generated SecretRestoreParameters; the handwritten source supports this input-model adaptation."
+      },
+      {
+        "key": "834f1e2255145e79c1d76635ecd74760aa1493ead5224a4cd66ec696ef2796e1",
+        "status": "accepted",
+        "reason": "The cited constructors create public KeyVaultSecret objects from a properties bag or name/value pair, including a null-value guard, in src outside Generated."
+      },
+      {
+        "key": "55b7622afff658616498a58ef70449853951bfc694e58016790c91ed758226a0",
+        "status": "accepted",
+        "reason": "The two public accessors forward through Properties.Id and Properties.Name, making identity fields available directly on the handwritten model."
+      },
+      {
+        "key": "fb4b1d1fc852b47c0f03615959bb8ad5ea64e2dc0778c810332c30ab9815aa06",
+        "status": "accepted",
+        "reason": "The handwritten KeyVaultSecret reader and writer explicitly handle value, delegate other fields to Properties, and implement both JSON entry points."
+      },
+      {
+        "key": "659653b7274ba04d3f323ab7d1a164d2885a78d0efaeab1fbca41ded7e966142",
+        "status": "accepted",
+        "reason": "The public identifier type adapts the result of KeyVaultIdentifier.TryParse into source/vault/name/version fields, with throwing and TryCreate forms. It is a handwritten identifier wrapper, not evidence that the underlying parser itself was customized."
+      },
+      {
+        "key": "ec2ca517982f0ae0188f661f61d4042cde4292f45acf4f5523a71e848c8af45c",
+        "status": "accepted",
+        "reason": "The handwritten struct compares SourceId for equality and derives its hash code from that same URI, with zero for null."
+      },
+      {
+        "key": "bae908be199911a4af87e1ca2d412d1ad8a0554927e0afe3446508b1110f90c2",
+        "status": "accepted",
+        "reason": "RecoverDeletedSecretOperation implements an src-level operation with an immediate value, a two-second default wait, and an explicit GetSecret response-status mapping; it is not merely a generated LRO poller."
+      },
+      {
+        "key": "784dfa362fedc2355f48c3cddb18b436bb73d14b4e0108f4b3fcd1df4b62dcf3",
+        "status": "accepted",
+        "reason": "The handwritten SecretAttributes codec reads named JSON fields and writes the selected writable fields; its switch and writer are both shown in the cited range."
+      },
+      {
+        "key": "6d51849347e020a9d7ee6161337af8b27ad58365df067b00ba99fc2f0db4c119",
+        "status": "accepted",
+        "reason": "The public handwritten constructor builds a pipeline from SecretClientOptions, installs challenge authentication and supplies that pipeline to the internal client. Its compatibility motivation is stated in comments rather than proved by earlier versions, but the code directly supports the described behavior and the Backcompat/no classification."
+      },
+      {
+        "key": "d06baa10f28e2737a2555adf5baa87f5014926708633180f79cb44bdf2865523",
+        "status": "accepted",
+        "reason": "The experimental settings overload visibly forwards settings-derived URI, credential and options to the main constructor; the settings type's internal behavior is not needed for this finding."
+      },
+      {
+        "key": "8b71699a95325049f9e09a525973434ece36134f4f654db85d166d95a2bdc3d9",
+        "status": "revised",
+        "reason": "The property is on a client, not a model: classify this client-context accessor as Other rather than Model overrides. Keep the same path and symbol identity.",
+        "finding": {
+          "key": "8b71699a95325049f9e09a525973434ece36134f4f654db85d166d95a2bdc3d9",
+          "category": "Other",
+          "subtype": "Exposed client vault URI",
+          "explanation": "SecretClient exposes its stored vault URI through a virtual public property.",
+          "pattern": "client-context-property",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "VaultUri is declared on the handwritten src/SecretClient.cs client outside Generated.",
+          "symbols": [
+            "SecretClient.VaultUri"
+          ],
+          "evidence": [
+            {
+              "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+              "startLine": 94,
+              "endLine": 95
+            }
+          ]
+        }
+      },
+      {
+        "key": "3ef7d4d0f39859bf9c33de8f1798606ff62fffa7f8d5110afe4dd6252a630176",
+        "status": "accepted",
+        "reason": "Dispose atomically nulls and disposes the owned pipeline and suppresses finalization in src outside Generated; the claim does not require that a finalizer exists."
+      },
+      {
+        "key": "443b9b27d01c918012eb2e2afb0c0312b765aa549e7111da22021a86b3c21ed1",
+        "status": "accepted",
+        "reason": "Both handwritten hidden overloads forward the older name/version/cancellation signatures with a null content-type argument. The Backcompat pattern and no addressability judgment apply to these preserved signatures."
+      },
+      {
+        "key": "6526f634d5d275ca2748175fcda38844a3da9e9dc987fb5bcdec6c7f49a8bd72",
+        "status": "revised",
+        "reason": "The calls show a protocol response passed to DeserializeKeyVaultSecret and wrapped as a typed response; the deserializer implementation itself is not supplied. Narrow the explanation to visible behavior and leave tracing to a distinct omission.",
+        "finding": {
+          "key": "6526f634d5d275ca2748175fcda38844a3da9e9dc987fb5bcdec6c7f49a8bd72",
+          "category": "Serialization",
+          "subtype": "Protocol secret response to public result",
+          "explanation": "The synchronous and asynchronous get overloads pass the optional output-content-type string and cancellation context to the internal protocol client, invoke DeserializeKeyVaultSecret on the raw response, and wrap the result as Response<KeyVaultSecret>.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both get overloads are implemented in src/SecretClient.cs outside Generated and visibly bridge the protocol response to a public result.",
+          "symbols": [
+            "SecretClient.GetSecret(string,string,SecretContentType?,CancellationToken)",
+            "SecretClient.GetSecretAsync(string,string,SecretContentType?,CancellationToken)"
+          ],
+          "evidence": [
+            {
+              "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+              "startLine": 145,
+              "endLine": 159
+            },
+            {
+              "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+              "startLine": 196,
+              "endLine": 210
+            }
+          ]
+        }
+      },
+      {
+        "key": "94fa69e5c52b115b2e45f97ee3e6cb32dd1192a44caf99e8958fc02f65ab2ff2",
+        "status": "accepted",
+        "reason": "Both public version-list methods supply a generated pageable to a mapping helper with ToSecretProperties and leave maxresults at its default; no claim about the helper's unshown internals is needed."
+      },
+      {
+        "key": "4f96bf6022cf6df268f7f428726629633db7c9498d1129c13a47d5b09cc1651e",
+        "status": "accepted",
+        "reason": "Both handwritten secret-list methods call their generated pageables and pass ToSecretProperties as the item projection, with default maxresults."
+      },
+      {
+        "key": "a94633fe89018d72e100a49d6de942965f627393f5299753c558434f80392d22",
+        "status": "accepted",
+        "reason": "The two handwritten update methods explicitly check properties.Version using nameof(properties.Version), then call the generated update with the handwritten PATCH body and project the response. The earlier contract is stated locally; the Backcompat pattern and no addressability judgment match the compatibility guard."
+      }
+    ],
+    "omissions": [
+      {
+        "key": "a23e36a69ef54ff713f6b7fe85363f1d0fead166c2fbb4df8fe98657f8874996",
+        "category": "Tracing / telemetry",
+        "subtype": "Diagnostic scopes for public secret operations",
+        "explanation": "The public get and update operations open named diagnostic scopes, attach secret name and version attributes, start the scopes, and mark caught exceptions as failures before rethrowing.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The scope and failure-handling statements are in src/SecretClient.cs outside Generated; they are distinct from the protocol-result and PATCH/compatibility adaptations.",
+        "symbols": [
+          "SecretClient.GetSecretAsync",
+          "SecretClient.GetSecret",
+          "SecretClient.UpdateSecretPropertiesAsync",
+          "SecretClient.UpdateSecretProperties"
+        ],
+        "evidence": [
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 147,
+            "endLine": 159
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 198,
+            "endLine": 210
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 319,
+            "endLine": 335
+          },
+          {
+            "id": "248d21f48356ac3a392181855440b8b02e048620b830e3333bcbc381ec4f2d1c",
+            "startLine": 354,
+            "endLine": 367
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Partial capture: 10 of 73 eligible files from 110 discovered files; SecretClient ends at line 376 and eight named files were not sent. Findings are not an exhaustive library inventory.",
+      "Evidence kinds marked unknown are treated as handwritten only because their supplied paths are source files outside Generated under the explicit .NET folder rule.",
+      "SecretProperties, the shared challenge policy, generated client, deserialization helpers and pageable mapping helper bodies are not supplied. Their internal algorithms are not assessed.",
+      "The SecretClient remarks describe the model JSON methods as no longer invoked; their supplied implementations are reported without claiming current transport use. Remarks also attribute polling to generated transport, whereas the supplied operation classes implement resource-read status mapping themselves.",
+      "Earlier-release comparisons rely only on supplied compatibility comments and forwarding code; no historical release or external source was consulted.",
+      "Only 10 of 73 eligible source files were captured, and SecretClient.cs is truncated after line 376; the skipped and uncaptured files may contain additional behaviors. No absence conclusion applies to the library.",
+      "Generated implementations and the bodies of invoked helpers such as DeserializeKeyVaultSecret, MapPageable and MapApiVersion are not supplied; method calls establish wiring but not their internal behavior.",
+      "Earlier release source and API surfaces are not supplied, so compatibility motivation and exact historical equivalence stated in comments cannot be independently established; accepted Backcompat findings rely on the visible forwarding, guard, pipeline or body behavior.",
+      "The generated poller and model sources are not included for comparison; the .NET guideline locates generated C# under Generated, and the cited operation and model code is outside it. A yes addressability judgment is a plausible generalization, not proof of an existing generator feature."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Custom/Models/AzureSecurityKeyVaultSecretsContext.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ded215a8643963a41103b416464e14f49ef3e1ce978c005b321e9c5727df402a"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeleteSecretOperation.cs",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5ebddc73db7e0cbfff6f5e970275475e6a534985b1f9b7954b214ac675143364"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/DeletedSecret.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d43aff405e11977443f8a424eb033fa954bd44ab7ca61e8b1b4a9e70c91f01ab"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/KeyVaultSecretsClient.Customizations.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a66d77d3ca25aebe6471637fc8caa6991b35fb964a8b14684eb42657b7b94f85"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/Internal/SecretMapper.cs",
+      "startLine": 1,
+      "endLine": 231,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "63a01a1fdaa9e7a878d99136183a9625e79ba3317855606eccbfa522cef13be1"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecret.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b59f69dcdfd538cbc5ee2e022900c1875fa24f1856fea4cfebb2e44a69b9fa2"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/KeyVaultSecretIdentifier.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0b53349afec2a898235cfe16eebd9917b6843156ef68bdad74d4c5eb2b447018"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/RecoverDeletedSecretOperation.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e3c99a1265ed6421ee7c316e786b99272c962d26290e324e3994b355cf2cadf3"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretAttributes.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1d5763f7cd23a5aa2c9043460ccaa0e9c2ab1164937233946bc821686718f59b"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClient.cs",
+      "startLine": 1,
+      "endLine": 936,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e702866fa29d9d60772bfa8821af7e3d2a7c82a295b95f5cbd006a7d8341fe55"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4b0f38bbdfde3c14bb925eb740c1180e40dd42b1c85eb5b6223bb54864385045"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientHostExtensions.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d54626796f305d771bcb1f41c61a15184a6aa69408ef5880ca18c655fc804a2"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientOptions.cs",
+      "startLine": 1,
+      "endLine": 116,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "93077e18cbdeaac9c6146e69742903b68ea57eddc325aa8f13500b32958242a9"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretClientSettings.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1ca3fdf9df2a8f879bc18609a24d4959042f1f8f256475bb198bf5c84e4c7f6c"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretContentType.cs",
+      "startLine": 1,
+      "endLine": 71,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1cf1e0a6ecf30e7c916faeecb67a9dca5ed3dc1fffee1ba299aa9761eb0895b9"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretModelFactory.cs",
+      "startLine": 1,
+      "endLine": 159,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7d5bac29c7c5087d57cbbeadc6149a6139d6867fe99a75809116bd5d9342d746"
+    },
+    {
+      "path": "sdk/keyvault/Azure.Security.KeyVault.Secrets/src/SecretProperties.cs",
+      "startLine": 1,
+      "endLine": 257,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d8e5b48f2df3315038bde8aa9cc7e23e98f4a836e27673b8a75e851afbf70a56"
+    }
+  ]
+}

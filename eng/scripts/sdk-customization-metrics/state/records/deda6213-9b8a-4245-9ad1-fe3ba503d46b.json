@@ -1,0 +1,1092 @@
+{
+  "schemaVersion": 1,
+  "id": "deda6213-9b8a-4245-9ad1-fe3ba503d46b",
+  "observedAt": "2026-12-16T20:08:43.139Z",
+  "identity": "java:azure-ai-documentintelligence:module-v1",
+  "target": {
+    "language": "java",
+    "package": "azure-ai-documentintelligence",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-java",
+    "root": "sdk/documentintelligence/azure-ai-documentintelligence"
+  },
+  "commit": "f80910027302ec5a286a9abd2722ad7d194abbcf",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "c902308ca3270de3c3bdaaded2c1838a98d0c066"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 235,
+    "eligibleFiles": 94,
+    "capturedFiles": 47,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/customization/src/main/java/DocumentIntelligenceCustomizations.java",
+      "text": "import com.azure.autorest.customization.ClassCustomization;\nimport com.azure.autorest.customization.Customization;\nimport com.azure.autorest.customization.LibraryCustomization;\nimport com.azure.autorest.customization.PackageCustomization;\nimport com.github.javaparser.StaticJavaParser;\nimport com.github.javaparser.ast.Modifier;\nimport com.github.javaparser.ast.Node;\nimport com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;\nimport com.github.javaparser.ast.body.InitializerDeclaration;\nimport com.github.javaparser.ast.nodeTypes.NodeWithModifiers;\nimport com.github.javaparser.javadoc.Javadoc;\nimport com.github.javaparser.javadoc.description.JavadocDescription;\nimport org.slf4j.Logger;\n\n\n/**\n * This class contains the customization code to customize the AutoRest generated code for OpenAI.\n */\npublic class DocumentIntelligenceCustomizations extends Customization {\n    private static final String MODELS_PACKAGE = \"com.azure.ai.documentintelligence.models\";\n\n    @Override\n    public void customize(LibraryCustomization customization, Logger logger) {\n        customizeAnalyzeOperation(customization, logger);\n        customizePollingStrategy(customization, logger);\n        customizePollingUtils(customization, logger);\n        customizeMethodImplForOverload(customization, logger);\n        customizeAnalyzeDocumentOptions(customization);\n        customizeAnalyzeBatchDocumentOptions(customization);\n        customizeClassifyDocumentOptions(customization);\n        customizeSamplesForOverload(customization, logger);\n        addStaticAccessorForOperationId(customization, logger);\n    }\n\n    private void addStaticAccessorForOperationId(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Customizing to add static operationnId accessor setter methods\");\n        customization.getClass(MODELS_PACKAGE, \"AnalyzeOperationDetails\").customizeAst(ast -> {\n            ast.addImport(\"com.azure.ai.documentintelligence.implementation.AnalyzeOperationDetailsHelper\");\n            ast.getClassByName(\"AnalyzeOperationDetails\").ifPresent(clazz -> clazz.getMembers()\n                .add(0, new InitializerDeclaration(true, StaticJavaParser.parseBlock(\"{\"\n                    + \"AnalyzeOperationDetailsHelper.setAccessor(new AnalyzeOperationDetailsHelper.AnalyzeOperationDetailsAccessor() {\"\n                    + \"    @Override\"\n                    + \"    public void setOperationId(AnalyzeOperationDetails analyzeOperation, String operationId) {\"\n                    + \"        analyzeOperation.setOperationId(operationId);\"\n                    + \"    }\"\n                    + \"}); }\"))));\n        });\n    }\n\n    private void customizeSamplesForOverload(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Removing samples using old overloads\");\n        customization.getRawEditor().removeFile(\"src/samples/java/com/azure/ai/documentintelligence/generated/AnalyzeBatchDocuments.java\");\n        customization.getRawEditor().removeFile(\"src/samples/java/com/azure/ai/documentintelligence/generated/AnalyzeDocumentFromBase64.java\");\n        customization.getRawEditor().removeFile(\"src/samples/java/com/azure/ai/documentintelligence/generated/AnalyzeDocumentFromUrl.java\");\n        customization.getRawEditor().removeFile(\"src/samples/java/com/azure/ai/documentintelligence/generated/ClassifyDocumentFromUrl.java\");\n    }\n\n    private void customizeMethodImplForOverload(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Customizing to call internal method implementation\");\n        customizeImpl(customization.getClass(\"com.azure.ai.documentintelligence\", \"DocumentIntelligenceClient\"));\n        customizeImpl(customization.getClass(\"com.azure.ai.documentintelligence\", \"DocumentIntelligenceAsyncClient\"));\n    }\n\n    private static void customizeImpl(ClassCustomization customization) {\n        customization.customizeAst(ast -> ast.getClassByName(customization.getClassName()).ifPresent(clazz -> {\n            clazz.getMethodsByName(\"beginAnalyzeDocument\").forEach(methodDeclaration -> {\n                if (methodDeclaration.getParameters().size() == 2) {\n                    methodDeclaration.getParameterByName(\"analyzeRequest\").ifPresent(param -> param.setName(\"analyzeDocumentOptions\"));\n                    methodDeclaration.setBody(StaticJavaParser.parseBlock(\"{ Objects.requireNonNull(analyzeDocumentOptions, \\\"'analyzeDocumentOptions' cannot be null.\\\");\"\n                            + \"return this.beginAnalyzeDocument(modelId, analyzeDocumentOptions, analyzeDocumentOptions.getPages() != null ?\"\n                            + \"CoreUtils.stringJoin(\\\",\\\", analyzeDocumentOptions.getPages()) : null, analyzeDocumentOptions.getLocale(), \"\n                            + \"analyzeDocumentOptions.getStringIndexType(), analyzeDocumentOptions.getDocumentAnalysisFeatures(), \"\n                            + \"analyzeDocumentOptions.getQueryFields(), analyzeDocumentOptions.getOutputContentFormat(), \"\n                            + \"analyzeDocumentOptions.getOutput()); }\"))\n                        .setJavadocComment(new Javadoc(JavadocDescription.parseText(\"Analyzes document with document model.\"))\n                            .addBlockTag(\"param\", \"modelId\", \"Unique document model name.\")\n                            .addBlockTag(\"param\", \"analyzeDocumentOptions\", \"Analyze request parameters.\")\n                            .addBlockTag(\"throws\", \"IllegalArgumentException\", \"thrown if parameters fail the validation.\")\n                            .addBlockTag(\"throws\", \"HttpResponseException\", \"thrown if the request is rejected by server.\")\n                            .addBlockTag(\"throws\", \"ClientAuthenticationException\", \"thrown if the request is rejected by server on status code 401.\")\n                            .addBlockTag(\"throws\", \"ResourceNotFoundException\", \"thrown if the request is rejected by server on status code 404.\")\n                            .addBlockTag(\"throws\", \"ResourceModifiedException\", \"thrown if the request is rejected by server on status code 409.\")\n                            .addBlockTag(\"throws\", \"RuntimeException\", \"all other wrapped checked exceptions if the request fails to be sent.\")\n                            .addBlockTag(\"return\", \"the {@link SyncPoller} for polling of long-running operation.\"));\n                }\n\n                if (methodDeclaration.getParameterByName(\"outputContentFormat\").isPresent()) {\n                    methodDeclaration.removeModifier(Modifier.Keyword.PUBLIC);\n                }\n            });\n\n            clazz.getMethodsByName(\"beginAnalyzeBatchDocuments\").forEach(methodDeclaration -> {\n                if (methodDeclaration.getParameters().size() == 2) {\n                    methodDeclaration.getParameterByName(\"analyzeBatchRequest\").ifPresent(param -> param.setName(\"analyzeBatchDocumentOptions\"));\n                    methodDeclaration.setBody(StaticJavaParser.parseBlock(\"{ Objects.requireNonNull(analyzeBatchDocumentOptions, \\\"'analyzeBatchDocumentOptions' cannot be null.\\\");\"\n                        + \"return this.beginAnalyzeBatchDocuments(modelId, analyzeBatchDocumentOptions, analyzeBatchDocumentOptions.getPages() != null ?\"\n                        + \" CoreUtils.stringJoin(\\\",\\\", analyzeBatchDocumentOptions.getPages()) : null, analyzeBatchDocumentOptions.getLocale(), \"\n                        + \"analyzeBatchDocumentOptions.getStringIndexType(), analyzeBatchDocumentOptions.getDocumentAnalysisFeatures(), \"\n                        + \"analyzeBatchDocumentOptions.getQueryFields(), analyzeBatchDocumentOptions.getOutputContentFormat(), \"\n                        + \"analyzeBatchDocumentOptions.getOutput()); }\"))\n                        .setJavadocComment(new Javadoc(JavadocDescription.parseText(\"Analyzes batch documents with document model.\"))\n                            .addBlockTag(\"param\", \"modelId\", \"Unique document model name.\")\n                            .addBlockTag(\"param\", \"analyzeBatchDocumentOptions\", \"Analyze batch request parameters.\")\n                            .addBlockTag(\"throws\", \"IllegalArgumentException\", \"thrown if parameters fail the validation.\")\n                            .addBlockTag(\"throws\", \"HttpResponseException\", \"thrown if the request is rejected by server.\")\n                            .addBlockTag(\"throws\", \"ClientAuthenticationException\", \"thrown if the request is rejected by server on status code 401.\")\n                            .addBlockTag(\"throws\", \"ResourceNotFoundException\", \"thrown if the request is rejected by server on status code 404.\")\n                            .addBlockTag(\"throws\", \"ResourceModifiedException\", \"thrown if the request is rejected by server on status code 409.\")\n                            .addBlockTag(\"throws\", \"RuntimeException\", \"all other wrapped checked exceptions if the request fails to be sent.\")\n                            .addBlockTag(\"return\", \"the {@link SyncPoller} for polling of long-running operation.\"));\n\n                }\n\n                if (methodDeclaration.getParameterByName(\"outputContentFormat\").isPresent()) {\n                    methodDeclaration.removeModifier(Modifier.Keyword.PUBLIC);\n                }\n            });\n\n            clazz.getMethodsByName(\"beginClassifyDocument\").forEach(methodDeclaration -> {\n                if (methodDeclaration.getParameters().size() == 2) {\n                    methodDeclaration.getParameterByName(\"classifyRequest\").ifPresent(param -> param.setName(\"classifyDocumentOptions\"));\n                    methodDeclaration.setBody(StaticJavaParser.parseBlock(\"{ Objects.requireNonNull(classifyDocumentOptions, \\\"'classifyDocumentOptions' cannot be null.\\\");\"\n                        + \"return this.beginClassifyDocument(classifierId, classifyDocumentOptions, classifyDocumentOptions.getStringIndexType(), \"\n                        + \"classifyDocumentOptions.getSplit(), classifyDocumentOptions.getPages() != null ? CoreUtils.stringJoin(\\\",\\\", classifyDocumentOptions.getPages()) : null); }\"))\n                        .setJavadocComment(new Javadoc(JavadocDescription.parseText(\"Classifies document with document classifier.\"))\n                            .addBlockTag(\"param\", \"classifierId\", \"Unique document classifier name.\")\n                            .addBlockTag(\"param\", \"classifyDocumentOptions\", \"Classify request parameters.\")\n                            .addBlockTag(\"throws\", \"IllegalArgumentException\", \"thrown if parameters fail the validation.\")\n                            .addBlockTag(\"throws\", \"HttpResponseException\", \"thrown if the request is rejected by server.\")\n                            .addBlockTag(\"throws\", \"ClientAuthenticationException\", \"thrown if the request is rejected by server on status code 401.\")\n                            .addBlockTag(\"throws\", \"ResourceNotFoundException\", \"thrown if the request is rejected by server on status code 404.\")\n                            .addBlockTag(\"throws\", \"ResourceModifiedException\", \"thrown if the request is rejected by server on status code 409.\")\n                            .addBlockTag(\"throws\", \"RuntimeException\", \"all other wrapped checked exceptions if the request fails to be sent.\")\n                            .addBlockTag(\"return\", \"the {@link SyncPoller} for polling of long-running operation.\"));\n                }\n\n                if (methodDeclaration.getParameterByName(\"split\").isPresent()) {\n                    methodDeclaration.removeModifier(Modifier.Keyword.PUBLIC);\n                }\n            });\n        }));\n    }\n\n    private void customizeAnalyzeDocumentOptions(LibraryCustomization customization) {\n        customization.getClass(MODELS_PACKAGE, \"AnalyzeDocumentOptions\").customizeAst(ast ->\n            ast.getClassByName(\"AnalyzeDocumentOptions\").ifPresent(clazz -> {\n                clazz.getDefaultConstructor().ifPresent(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setUrlSource\").forEach(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setBytesSource\").forEach(NodeWithModifiers::setModifiers);\n            }));\n    }\n\n    private void customizeAnalyzeBatchDocumentOptions(LibraryCustomization customization) {\n        customization.getClass(MODELS_PACKAGE, \"AnalyzeBatchDocumentsOptions\").customizeAst(ast ->\n            ast.getClassByName(\"AnalyzeBatchDocumentsOptions\").ifPresent(clazz -> {\n                clazz.getConstructorByParameterTypes(String.class).ifPresent(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setAzureBlobSource\").forEach(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setAzureBlobFileListSource\").forEach(NodeWithModifiers::setModifiers);\n            }));\n    }\n\n    private void customizeClassifyDocumentOptions(LibraryCustomization customization) {\n        customization.getClass(MODELS_PACKAGE, \"ClassifyDocumentOptions\").customizeAst(ast ->\n            ast.getClassByName(\"ClassifyDocumentOptions\").ifPresent(clazz -> {\n                clazz.getDefaultConstructor().ifPresent(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setUrlSource\").forEach(NodeWithModifiers::setModifiers);\n                clazz.getMethodsByName(\"setBytesSource\").forEach(NodeWithModifiers::setModifiers);\n            }));\n    }\n\n    private void customizeAnalyzeOperation(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Customizing the AnalyzeOperationDetails class\");\n        customization.getClass(\"com.azure.ai.documentintelligence.models\", \"AnalyzeOperationDetails\")\n            .customizeAst(ast -> ast.getClassByName(\"AnalyzeOperationDetails\").ifPresent(clazz -> {\n                clazz.getAnnotationByName(\"Immutable\").ifPresent(Node::remove);\n\n                clazz.addField(\"String\", \"operationId\", Modifier.Keyword.PRIVATE);\n\n                clazz.addMethod(\"getResultId\", Modifier.Keyword.PUBLIC)\n                    .setType(\"String\")\n                    .setJavadocComment(new Javadoc(JavadocDescription.parseText(\"Gets the operationId property: Operation ID.\"))\n                        .addBlockTag(\"return\", \"the operationId value.\"))\n                    .setBody(StaticJavaParser.parseBlock(\"{ return operationId; }\"));\n\n                clazz.addMethod(\"setOperationId\", Modifier.Keyword.PRIVATE)\n                    .setType(\"void\")\n                    .addParameter(\"String\", \"operationId\")\n                    .setJavadocComment(new Javadoc(JavadocDescription.parseText(\"Sets the operationId property: Operation ID.\"))\n                        .addBlockTag(\"param\", \"operationId the operationId value to set.\"))\n                    .setBody(StaticJavaParser.parseBlock(\"{ this.operationId = operationId; }\"));\n            }));\n    }\n\n    private void customizePollingUtils(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Customizing the PollingUtils class\");\n        customization.getClass(\"com.azure.ai.documentintelligence.implementation\", \"PollingUtils\").customizeAst(ast -> {\n            ast.addImport(\"java.util.regex.Matcher\");\n            ast.addImport(\"java.util.regex.Pattern\");\n            ast.getClassByName(\"PollingUtils\").ifPresent(clazz -> {\n                clazz.addFieldWithInitializer(\"Pattern\", \"PATTERN\",\n                    StaticJavaParser.parseExpression(\"Pattern.compile(\\\"[^:]+://[^/]+/documentintelligence/.+/([^?/]+)\\\")\"),\n                    Modifier.Keyword.PRIVATE, Modifier.Keyword.STATIC, Modifier.Keyword.FINAL);\n\n                clazz.addMethod(\"parseOperationId\", Modifier.Keyword.PRIVATE)\n                    .setType(\"String\")\n                    .setModifiers(Modifier.Keyword.STATIC)\n                    .addParameter(\"String\", \"operationLocationHeader\")\n                    .setBody(StaticJavaParser.parseBlock(\"{ \"\n                        + \"if (CoreUtils.isNullOrEmpty(operationLocationHeader)) { return null; }\"\n                        + \"Matcher matcher = PATTERN.matcher(operationLocationHeader);\"\n                        + \"if (matcher.find() && matcher.group(1) != null) { return matcher.group(1); }\"\n                        + \"return null; }\"));\n            });\n        });\n    }\n\n    private void customizePollingStrategy(LibraryCustomization customization, Logger logger) {\n        logger.info(\"Customizing the SyncOperationLocationPollingStrategy class\");\n        PackageCustomization packageCustomization = customization.getPackage(\"com.azure.ai.documentintelligence.implementation\");\n        packageCustomization.getClass(\"SyncOperationLocationPollingStrategy\").customizeAst(ast ->\n            ast.addImport(\"com.azure.ai.documentintelligence.models.AnalyzeOperationDetails\")\n                .getClassByName(\"SyncOperationLocationPollingStrategy\").ifPresent(this::addSyncPollOverrideMethod));\n\n        logger.info(\"Customizing the OperationLocationPollingStrategy class\");\n        packageCustomization.getClass(\"OperationLocationPollingStrategy\").customizeAst(ast ->\n            ast.addImport(\"com.azure.ai.documentintelligence.models.AnalyzeOperationDetails\")\n                .getClassByName(\"OperationLocationPollingStrategy\").ifPresent(this::addAsyncPollOverrideMethod));\n    }\n\n    private void addAsyncPollOverrideMethod(ClassOrInterfaceDeclaration clazz) {\n        clazz.addMethod(\"poll\", Modifier.Keyword.PUBLIC)\n            .setType(\"Mono<PollResponse<T>>\")\n            .addParameter(\"PollingContext<T>\", \"pollingContext\")\n            .addParameter(\"TypeReference<T>\", \"pollResponseType\")\n            .addMarkerAnnotation(Override.class)\n            .setBody(StaticJavaParser.parseBlock(\"{ return super.poll(pollingContext, pollResponseType)\"\n                + \".map(pollResponse -> {\"\n                + \"    String operationLocationHeader = pollingContext.getData(String.valueOf(PollingUtils.OPERATION_LOCATION_HEADER));\"\n                + \"    String operationId = null;\"\n                + \"    if (operationLocationHeader != null) {\"\n                + \"        operationId = PollingUtils.parseOperationId(operationLocationHeader);\"\n                + \"    }\"\n                + \"    if (pollResponse.getValue() instanceof AnalyzeOperationDetails) {\"\n                + \"        AnalyzeOperationDetails operation = (AnalyzeOperationDetails) pollResponse.getValue();\"\n                + \"        AnalyzeOperationDetailsHelper.setOperationId(operation, operationId);\"\n                + \"    }\"\n                + \"    return pollResponse;\"\n                + \"}); }\"));\n    }\n\n    private void addSyncPollOverrideMethod(ClassOrInterfaceDeclaration clazz) {\n        clazz.addMethod(\"poll\", Modifier.Keyword.PUBLIC)\n            .setType(\"PollResponse<T>\")\n            .addParameter(\"PollingContext<T>\", \"pollingContext\")\n            .addParameter(\"TypeReference<T>\", \"pollResponseType\")\n            .addMarkerAnnotation(Override.class)\n            .setBody(StaticJavaParser.parseBlock(\"{ PollResponse<T> pollResponse = super.poll(pollingContext, pollResponseType);\"\n                + \"String operationLocationHeader = pollingContext.getData(String.valueOf(PollingUtils.OPERATION_LOCATION_HEADER));\"\n                + \"String operationId = null;\"\n                + \"if (operationLocationHeader != null) {\"\n                + \"    operationId = PollingUtils.parseOperationId(operationLocationHeader);\"\n                + \"}\"\n                + \"if (pollResponse.getValue() instanceof AnalyzeOperationDetails) {\"\n                + \"    AnalyzeOperationDetails operation = (AnalyzeOperationDetails) pollResponse.getValue();\"\n                + \"    AnalyzeOperationDetailsHelper.setOperationId(operation, operationId);\"\n                + \"}\"\n                + \"return pollResponse; }\"));\n    }\n}\n",
+      "contentHash": "407a012d34f2781ef7012f7cf5c02371b03ec815268087b5030e02076d5a31f4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/customization/src/main/java/DocumentIntelligenceCustomizations.java",
+      "startLine": 1,
+      "endLine": 269,
+      "kind": "handwritten-marker",
+      "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Creates an instance of AnalyzeBatchDocumentsOptions with the specified Azure Blob source and result container\n     * URL.\n     *\n     * @param azureBlobSource the Azure Blob Storage location containing the batch documents. Cannot be null.\n     * @param resultContainerUrl the Azure Blob Storage container URL where analyze result files will be stored. Cannot\n     * be null.\n     */\n    public AnalyzeBatchDocumentsOptions(AzureBlobContentSource azureBlobSource, String resultContainerUrl) {\n        Objects.requireNonNull(azureBlobSource, \"'azureBlobSource' cannot be null\");\n        Objects.requireNonNull(resultContainerUrl, \"'resultContainerUrl' cannot be null\");\n        this.azureBlobSource = azureBlobSource;\n        this.resultContainerUrl = resultContainerUrl;\n    }",
+      "contentHash": "3270077c808b0d56657909f76faa4d9df63d48df898cc26465a5cec1a514311b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 69,
+      "endLine": 82,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4dfa296d84f69f3ca3d15609cc28cca06d7d386092e5f79fc06c24902333ed0c"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Creates an instance of AnalyzeBatchDocumentsOptions with the specified result container URL and Azure Blob file\n     * list source.\n     *\n     * @param azureBlobFileListSource the Azure Blob Storage file list specifying the batch documents. Cannot be null.\n     * @param resultContainerUrl the Azure Blob Storage container URL where analyze result files will be stored. Cannot\n     * be null.\n     */\n    public AnalyzeBatchDocumentsOptions(AzureBlobFileListContentSource azureBlobFileListSource,\n        String resultContainerUrl) {\n        Objects.requireNonNull(azureBlobFileListSource, \"'azureBlobFileListSource' cannot be null\");\n        Objects.requireNonNull(resultContainerUrl, \"'resultContainerUrl' cannot be null\");\n        this.resultContainerUrl = resultContainerUrl;\n        this.azureBlobFileListSource = azureBlobFileListSource;\n    }",
+      "contentHash": "72bc15c97acb27e94de60ba9b07f84e35cdfd2e176db2060f21f8d44c07a653b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 84,
+      "endLine": 98,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c036db7f771be9163e3502881e60aefaa5ad30e721dd3d1dcb648b86d8062ab7"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Gets the list of additional fields to include in the result.\n     *\n     * @return the list of additional fields to include in the result.\n     */\n    public List<String> getQueryFields() {\n        return queryFields;\n    }",
+      "contentHash": "b5472893e3956c7df01a877e5eb48118ddec6a380b2ff9b7b3502aa15e6cf576",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 245,
+      "endLine": 252,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b63831186493c9147121c28e375edfaadad987d5b199a0c338c9f2169745ed24"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Sets the list of additional fields to include in the result.\n     *\n     * @param queryFields the list of additional fields to include in the result.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setQueryFields(List<String> queryFields) {\n        this.queryFields = queryFields;\n        return this;\n    }",
+      "contentHash": "ac575b0154ac4fa4181926816764dc7a5ca0d434970471166acdc072b6cf62fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 254,
+      "endLine": 263,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "17d8a64716541edbd49dd40f80a4efb1ede39bc07f63ab0ce51941c0c403b330"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Gets the output content format.\n     *\n     * @return the output content format.\n     */\n    public DocumentContentFormat getOutputContentFormat() {\n        return outputContentFormat;\n    }",
+      "contentHash": "dc2bdd92b5f4d934d372b775cb7aa9d12a1139f21d97ba9fb4c89aaa055f73d0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 265,
+      "endLine": 272,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "58a75fb4074518bafce64213bb82b45cfc5c250469d70d11a29bebf73ad06e1c"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Sets the output content format.\n     *\n     * @param outputContentFormat the output content format to set.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setOutputContentFormat(DocumentContentFormat outputContentFormat) {\n        this.outputContentFormat = outputContentFormat;\n        return this;\n    }",
+      "contentHash": "274a9487df35a467d7f6de9464a3b03b229b7116b553545c69917e0bd8fd048c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 274,
+      "endLine": 283,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9a86102cf5fb00a5f3c1f13ba160e42b252291ca00ecd56f5810476a68c13ed0"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Gets the list of output formats.\n     *\n     * @return the list of output formats.\n     */\n    public List<AnalyzeOutputFormat> getOutput() {\n        return output;\n    }",
+      "contentHash": "819e7619174546e8de65b6bb3302a4ea72f48a6cbc2146f8284aa235b2b53071",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 285,
+      "endLine": 292,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "10e4133c0e53f573060c6977a920cf95270d3ef3285ce3b72243dbd74c84a710"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Sets the list of output formats.\n     *\n     * @param output the list of output formats to set.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setOutput(List<AnalyzeOutputFormat> output) {\n        this.output = output;\n        return this;\n    }",
+      "contentHash": "0ebad255618dfc6936356ee715b5e0076f710eda2c915e4246e391e133fcf287",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 294,
+      "endLine": 303,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "d91625bfa94729e2f0280d9fe8d7845f315b63789dc549b00255cb8a37eceafb"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Gets the string index type.\n     *\n     * @return the string index type.\n     */\n    public StringIndexType getStringIndexType() {\n        return stringIndexType;\n    }",
+      "contentHash": "4f34bfbedfcbeb300c35ab1d9b23445cce725fef2d93caf0ab0403451622e84d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 305,
+      "endLine": 312,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "dfa0f7f7bb315bf748e058c8a44adda9aefbbfac24e6ac1a326de39746024bc9"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Sets the string index type.\n     *\n     * @param stringIndexType the string index type to set.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setStringIndexType(StringIndexType stringIndexType) {\n        this.stringIndexType = stringIndexType;\n        return this;\n    }",
+      "contentHash": "ebe01e308f0f48f9607c218ceb78ee86796263d14892d05666346a1ec7733145",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 314,
+      "endLine": 323,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "736eacb284b372e21250f760a9d8f3e2bde116596f2295945434979453a209e2"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Get the custom page numbers for multipage documents(PDF/TIFF). Input the number of the\n     * pages you want to get the recognized result for.\n     * <p>For a range of pages, use a hyphen, ex - [\"1-3\"]. Separate each page or a page\n     * range with a comma, ex - [\"1-3\", 4].</p>\n     *\n     * @return the list of custom page numbers for a multipage document.\n     */\n    public List<String> getPages() {\n        return pages;\n    }",
+      "contentHash": "3423235ca9d43b20aebbf3b463157df081c1180b73c4003fa45e7768d037dfbd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 325,
+      "endLine": 335,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "db85c061c82b2f9addf1e85cc76ddb476bf1ec0a2888add8a938b5556616e6da"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Set the custom page numbers for multipage documents(PDF/TIFF). Input the number of the\n     * pages you want to get the recognized result for.\n     * <p>For a range of pages, use a hyphen, ex - [\"1-3\"]. Separate each page or a page\n     * range with a comma, ex - [\"1-3\", 4].</p>\n     *\n     * @param pages the custom page numbers value to set.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setPages(List<String> pages) {\n        this.pages = pages;\n        return this;\n    }",
+      "contentHash": "fad5ac81cb6b3881de26dc04764a647206ee9a14a808a3d89e05f6be474bbd51",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 337,
+      "endLine": 349,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ab21cb215a84226ccbfb092b1ff289bcba8a859dd6581369baacca9603ba1b41"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Get the locale hint for text recognition and document analysis.\n     * Value may contain only the language code (ex. \\\"en\\\", \\\"fr\\\") or BCP 47 language tag (ex. \\\"en-US\\\").\n     *\n     * @return the locale value.\n     */\n    public String getLocale() {\n        return locale;\n    }",
+      "contentHash": "5d4f7193f615d14753f24c424df72f378cac9ae7a5315bacfd67e5dd5b2291e6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 351,
+      "endLine": 359,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "49849c389bcdc2dc49f9621571398dc642abe4cb878b2d00134ae4313ece12a6"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Set the locale value.\n     * Supported locales include: en-AU, en-CA, en-GB, en-IN, en-US.\n     *\n     * @param locale the locale value to set.\n     * @return the updated {@code AnalyzeBatchDocumentsOptions} value.\n     */\n    public AnalyzeBatchDocumentsOptions setLocale(String locale) {\n        this.locale = locale;\n        return this;\n    }",
+      "contentHash": "1e35af2b20cc2d0e97451fc818a9ce897d2a8e1c765b2c28793f442494bec0e9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 361,
+      "endLine": 371,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ac9577c60eb122e321b9590a7ca36abb456d974268b8fc09a59cff869d310655"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "text": "    /**\n     * Get the list of optional analysis features.\n     *\n     * @return List of optional analysis features.\n     */\n    public List<DocumentAnalysisFeature> getDocumentAnalysisFeatures() {\n        return documentAnalysisFeatures;\n    }",
+      "contentHash": "29fa7752973e72ac0e2530b36695642cdaf04b831501cb93ff935ff82dccbee5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 373,
+      "endLine": 380,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8e3fd0ec595eb3b977f878664dad7baf7f0f6633002489690009719c26365e74"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of AnalyzeDocumentOptions with the specified URL source.\n     *\n     * @param urlSource the URL of the document to analyze.\n     */\n    public AnalyzeDocumentOptions(String urlSource) {\n        this.urlSource = urlSource;\n    }",
+      "contentHash": "da08d3a4d78b56551a9a1a0e094b7777ed46ff6a976a0c5f7f191c39a52602f7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 57,
+      "endLine": 64,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7169ecf907dd2338af9a8da954d3038ef562a0c71abebf1001ac122a99f10009"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of AnalyzeDocumentOptions with the specified bytes of the document.\n     *\n     * @param bytesSource the bytes of the document to analyze.\n     */\n    public AnalyzeDocumentOptions(byte[] bytesSource) {\n        this.bytesSource = bytesSource;\n    }",
+      "contentHash": "4e46d039942228c3a8cea47dbe0e0b997c3b01d73be32ed5b515135378bb5be0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 66,
+      "endLine": 73,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "19ce4421cad685b9cb83af15ffdff0c755a5df9868609b05ee90434446ff3455"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of AnalyzeDocumentOptions with the specified BinaryData source.\n     *\n     * @param binaryData the document to analyze.\n     */\n    public AnalyzeDocumentOptions(BinaryData binaryData) {\n        if (binaryData != null) {\n            this.bytesSource = binaryData.toBytes();\n        }\n    }",
+      "contentHash": "5832ad7dd53bad142dd5eb99aa26d62da095fa2c71b951af2e11c1ed7db96d43",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 75,
+      "endLine": 84,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "de38117dbec9eebf36098b17275eec2a42398452844ca7f92c0fa9a39686b2d5"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Gets the list of additional fields to include in the result.\n     *\n     * @return the list of additional fields to include in the result.\n     */\n    public List<String> getQueryFields() {\n        return queryFields;\n    }",
+      "contentHash": "b5472893e3956c7df01a877e5eb48118ddec6a380b2ff9b7b3502aa15e6cf576",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 166,
+      "endLine": 173,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "090d1270fdc6e2f678ea12fd530392b2304cf534da64decbe36b5d53e312e629"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Sets the list of additional fields to include in the result.\n     *\n     * @param queryFields the list of additional fields to include in the result.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setQueryFields(List<String> queryFields) {\n        this.queryFields = queryFields;\n        return this;\n    }",
+      "contentHash": "5ab80542609d51a9535db7e7988566917bd1ac838eaec04975b19930b75ceae7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 175,
+      "endLine": 184,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5f98648c7930148275379fa4b3f32595d548147c8e3a484dcf681e9ab6f8ed3f"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Gets the output content format.\n     *\n     * @return the output content format.\n     */\n    public DocumentContentFormat getOutputContentFormat() {\n        return outputContentFormat;\n    }",
+      "contentHash": "dc2bdd92b5f4d934d372b775cb7aa9d12a1139f21d97ba9fb4c89aaa055f73d0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 186,
+      "endLine": 193,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e5ef9727f2e5a4a8d0e7471d84e86e30fdad47aefe053a08c67936e44dbcb0fd"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Sets the output content format.\n     *\n     * @param outputContentFormat the output content format to set.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setOutputContentFormat(DocumentContentFormat outputContentFormat) {\n        this.outputContentFormat = outputContentFormat;\n        return this;\n    }",
+      "contentHash": "083206407cb98d86c4f04a095a4fd2d9ed764b45b8465f701a87a37df70ed53d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 195,
+      "endLine": 204,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7bde698cbcc1fba31a5768fab0650b3e58aaf625d784c6b0af2b417b980385ef"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Gets the list of output formats.\n     *\n     * @return the list of output formats.\n     */\n    public List<AnalyzeOutputFormat> getOutput() {\n        return output;\n    }",
+      "contentHash": "819e7619174546e8de65b6bb3302a4ea72f48a6cbc2146f8284aa235b2b53071",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 206,
+      "endLine": 213,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4c5856273031027f6af633a6a5a59181816c6187d81b4f63ed5551cb4e5a675f"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Sets the list of output formats.\n     *\n     * @param output the list of output formats to set.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setOutput(List<AnalyzeOutputFormat> output) {\n        this.output = output;\n        return this;\n    }",
+      "contentHash": "898782edff5aff9309c954cec37acb60f7067e1bf07ea749fba28e5aecbb181c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 215,
+      "endLine": 224,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "fce3f20c547a9b6983df6ea1ec15f36206ef826d48d0676522f4ad007ad0f883"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Gets the string index type.\n     *\n     * @return the string index type.\n     */\n    public StringIndexType getStringIndexType() {\n        return stringIndexType;\n    }",
+      "contentHash": "4f34bfbedfcbeb300c35ab1d9b23445cce725fef2d93caf0ab0403451622e84d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 226,
+      "endLine": 233,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "32d85e81a09a3bde9f546dcbe9b8a3f732f251c6a1874469806e4d8642f79728"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Sets the string index type.\n     *\n     * @param stringIndexType the string index type to set.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setStringIndexType(StringIndexType stringIndexType) {\n        this.stringIndexType = stringIndexType;\n        return this;\n    }",
+      "contentHash": "1527dcb882c4bfc66a3931c5e19eec624ec90e5c300958f171e2421444b45139",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 235,
+      "endLine": 244,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "27d0eeee6b40409c28d7dea34ea81b01a2fc2458cced7e61242e01d6f94f7804"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Get the custom page numbers for multipage documents(PDF/TIFF). Input the number of the\n     * pages you want to get the recognized result for.\n     * <p>For a range of pages, use a hyphen, ex - [\"1-3\"]. Separate each page or a page\n     * range with a comma, ex - [\"1-3\", 4].</p>\n     *\n     * @return the list of custom page numbers for a multipage document.\n     */\n    public List<String> getPages() {\n        return pages;\n    }",
+      "contentHash": "3423235ca9d43b20aebbf3b463157df081c1180b73c4003fa45e7768d037dfbd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 246,
+      "endLine": 256,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "85d03767d0f05c2d00f44273020cebe1698958422eb63bd9b174f3be0d9c87a7"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Set the custom page numbers for multipage documents(PDF/TIFF). Input the number of the\n     * pages you want to get the recognized result for.\n     * <p>For a range of pages, use a hyphen, ex - [\"1-3\"]. Separate each page or a page\n     * range with a comma, ex - [\"1-3\", 4].</p>\n     *\n     * @param pages the custom page numbers value to set.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setPages(List<String> pages) {\n        this.pages = pages;\n        return this;\n    }",
+      "contentHash": "7f9e7d420329e8f4aca10ec91eda326bd510a31706665a43baaaf165718aed42",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 258,
+      "endLine": 270,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5b56da1a2a3d813ce2d2d1080ff4922d9eed0ca5e39fc3030925abfb9ef45506"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Get the locale hint for text recognition and document analysis.\n     * Value may contain only the language code (ex. \\\"en\\\", \\\"fr\\\") or BCP 47 language tag (ex. \\\"en-US\\\").\n     *\n     * @return the locale value.\n     */\n    public String getLocale() {\n        return locale;\n    }",
+      "contentHash": "5d4f7193f615d14753f24c424df72f378cac9ae7a5315bacfd67e5dd5b2291e6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 272,
+      "endLine": 280,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "a8c84b2d85444bee2d80d481908144e55c6130d4a20c6e285d7c29357e7dd0b5"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Set the locale value.\n     * Supported locales include: en-AU, en-CA, en-GB, en-IN, en-US.\n     *\n     * @param locale the locale value to set.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setLocale(String locale) {\n        this.locale = locale;\n        return this;\n    }",
+      "contentHash": "fbb563c49863b39e8c55a23f631304b52d7445870b5eda2f853a13502607795a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 282,
+      "endLine": 292,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b066effd690bd4697846001aa6f3723193b944b8c1410e5c2305821758c8f8c9"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Get the list of optional analysis features.\n     *\n     * @return List of optional analysis features.\n     */\n    public List<DocumentAnalysisFeature> getDocumentAnalysisFeatures() {\n        return documentAnalysisFeatures;\n    }",
+      "contentHash": "29fa7752973e72ac0e2530b36695642cdaf04b831501cb93ff935ff82dccbee5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 294,
+      "endLine": 301,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "886ffb04665f67ac2d22fdf753893f8d3b39be60097b335af752e30811a0e78c"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Set the list of optional analysis features.\n     *\n     * @param documentAnalysisFeatures List of optional analysis features.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setDocumentAnalysisFeatures(List<DocumentAnalysisFeature> documentAnalysisFeatures) {\n        this.documentAnalysisFeatures = documentAnalysisFeatures;\n        return this;\n    }",
+      "contentHash": "b0a55ba40847c61cc61dc6a7672d74b2a3a61780292aca52c1873e02ffebd1d6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 303,
+      "endLine": 312,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "f4971092186750b5fa63622403428627eb2c9a7538ff97401ee75255762e9ef2"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "text": "    /**\n     * Set optional analysis features.\n     *\n     * @param documentAnalysisFeatures List of optional analysis features.\n     * @return the updated {@code AnalyzeDocumentOptions} value.\n     */\n    public AnalyzeDocumentOptions setDocumentAnalysisFeatures(DocumentAnalysisFeature... documentAnalysisFeatures) {\n        if (documentAnalysisFeatures != null) {\n            this.documentAnalysisFeatures = Arrays.asList(documentAnalysisFeatures);\n        }\n        return this;\n    }",
+      "contentHash": "aa23992558dc7c017aafa9d4072b249cc917f6591cb18b830662a35eacc628d1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 314,
+      "endLine": 325,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "06c38ba02453465ec10529ca9c760fe6de49d9d2041c9ecd5767f2bf468e9728"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "text": "            @Override\n            public void setOperationId(AnalyzeOperationDetails analyzeOperation, String operationId) {\n                analyzeOperation.setOperationId(operationId);\n            }",
+      "contentHash": "a625950edf32c33955af929bf27e800fb1544bc94ca974c84fea5d50dc8fa22d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "startLine": 183,
+      "endLine": 186,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "82d704de4598d7d87f8538d59be5c44edb7ed1bbe156d3e83ae4c454bde2a617"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "text": "    /**\n     * Gets the operationId property: Operation ID.\n     *\n     * @return the operationId value.\n     */\n    public String getResultId() {\n        return operationId;\n    }",
+      "contentHash": "2f27543c9e8599fa31090f7decc0aaf967255dbbcc65bec2482e122733462cdd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "startLine": 190,
+      "endLine": 197,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cde236fd4703be01adf07a8d1bee7994a8c32bde5a371a1e972b11bf9f43a151"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "text": "    /**\n     * Sets the operationId property: Operation ID.\n     *\n     * @param operationId the operationId value to set.\n     */\n    private void setOperationId(String operationId) {\n        this.operationId = operationId;\n    }",
+      "contentHash": "0ee9474684454258ecdf34a885a6dd1e2dff9522c97f46617c8a820e898c2462",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "startLine": 199,
+      "endLine": 206,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "43506b9512a114a0e32c5ae092f378633fcc13a98075cf9e88b913ef889445a4"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of ClassifyDocumentOptions with the specified URL source.\n     *\n     * @param urlSource the URL of the document to classify.\n     */\n    public ClassifyDocumentOptions(String urlSource) {\n        this.urlSource = urlSource;\n    }",
+      "contentHash": "d489a9154db1026a3fbcbe5f3dad0316db982919995b4932c8696425404d7c7f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 48,
+      "endLine": 55,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "db0c8a6c87566dec49f5b1e7800b9c902425dc14decb9e0b70945ef3223dc78f"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of ClassifyDocumentOptions with the specified bytes of the document.\n     *\n     * @param bytesSource the encoded bytes of the document to classify.\n     */\n    public ClassifyDocumentOptions(byte[] bytesSource) {\n        this.bytesSource = bytesSource;\n    }",
+      "contentHash": "f126fadcb35bc67ba1de57cf7f972eb33999da4d138205dd64ba363c734cf748",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 57,
+      "endLine": 64,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "dbf5de62768aa7e7b1bccc5eadf0d6cc66866002244bcdd1c574339b21c59459"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Creates an instance of ClassifyDocumentOptions with the specified BinaryData source.\n     *\n     * @param binaryData the document to analyze.\n     */\n    public ClassifyDocumentOptions(BinaryData binaryData) {\n        if (binaryData != null) {\n            this.bytesSource = binaryData.toBytes();\n        }\n    }",
+      "contentHash": "ebd9f6ccf965cc4152f93d9c86fa8d7bb162a75fc804d2d371940360b18f6785",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 66,
+      "endLine": 75,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "77ead31faf6859c615b2747802c13b6f5f2c4bd20df39e272122cb11a8c1a418"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Gets the string index type.\n     *\n     * @return the string index type.\n     */\n    public StringIndexType getStringIndexType() {\n        return stringIndexType;\n    }",
+      "contentHash": "4f34bfbedfcbeb300c35ab1d9b23445cce725fef2d93caf0ab0403451622e84d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 132,
+      "endLine": 139,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e6b912d310e813a768ff461b64855e37290687f2da1d243f966bc7322cd6a3a5"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Sets the string index type.\n     *\n     * @param stringIndexType the string index type to set.\n     * @return the updated {@code ClassifyDocumentOptions} value.\n     */\n    public ClassifyDocumentOptions setStringIndexType(StringIndexType stringIndexType) {\n        this.stringIndexType = stringIndexType;\n        return this;\n    }",
+      "contentHash": "fcbe052412163ff5cefb41d8d4413f52fd2b06d4b228998dc91ff6038d9b6082",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 141,
+      "endLine": 150,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5d199764cf7f117f8c96fd9ba990aea6d939f15acbd985af0a61683868fdb6f7"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Gets the split mode.\n     *\n     * @return the split mode.\n     */\n    public SplitMode getSplit() {\n        return split;\n    }",
+      "contentHash": "4038c28e0e548b5e89f22e28081076b3907f7c112c6aa55017a616a8d49cfc2a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 152,
+      "endLine": 159,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "492049460b4f6c2ce3f1fb9e501731f866c5ff227cef2630cf1a1a96baafa4e1"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Sets the split mode.\n     *\n     * @param split the split mode to set.\n     * @return the updated {@code ClassifyDocumentOptions} value.\n     */\n    public ClassifyDocumentOptions setSplit(SplitMode split) {\n        this.split = split;\n        return this;\n    }",
+      "contentHash": "49a4ccac556b8dabcf13a182c4a290960c36ba6415b35c6d11e710f08aa41cb1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 161,
+      "endLine": 170,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c85b4ea5bff4a607a5cbd76d96cbab2ff6f624a0e5b22054b9e58dbf469c3918"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Gets the pages.\n     *\n     * @return the pages.\n     */\n    public List<String> getPages() {\n        return pages;\n    }",
+      "contentHash": "d8d4c943e0338d2656d9c43b5b6dd5703742ac82403e4d4cfaa496c8a233b88c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 172,
+      "endLine": 179,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5945457c8617a719774b22994306594ac078699374f9814974c70499d05a5218"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "text": "    /**\n     * Sets the pages.\n     *\n     * @param pages the pages to set.\n     * @return the updated {@code ClassifyDocumentOptions} value.\n     */\n    public ClassifyDocumentOptions setPages(List<String> pages) {\n        this.pages = pages;\n        return this;\n    }",
+      "contentHash": "2fab9e7bf03cc3fd868c4ba495e518a7987d1d7980ba958806cc783b4acb69c1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 181,
+      "endLine": 190,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5eb51388fee56e3d2fdbf07a4f70991463b897ecf4639325272dac422c9210a2"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/implementation/AnalyzeOperationDetailsHelper.java",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\npackage com.azure.ai.documentintelligence.implementation;\n\nimport com.azure.ai.documentintelligence.models.AnalyzeOperationDetails;\n\n/**\n * The helper class to set the non-public properties of an {@link AnalyzeOperationDetails} instance.\n */\npublic final class AnalyzeOperationDetailsHelper {\n\n    private static AnalyzeOperationDetailsAccessor accessor;\n\n    private AnalyzeOperationDetailsHelper() {\n    }\n\n    /**\n     * Type defining the methods to set the non-public properties of an {@link AnalyzeOperationDetails} instance.\n     */\n    public interface AnalyzeOperationDetailsAccessor {\n        /**\n         * Sets the operationId property of an {@link AnalyzeOperationDetails} instance.\n         * @param analyzeOperation The AnalyzeOperationDetails instance.\n         * @param operationId The operationId value to set.\n         */\n        void setOperationId(AnalyzeOperationDetails analyzeOperation, String operationId);\n    }\n\n    /**\n     * The method called from {@link AnalyzeOperationDetails} to set it's accessor.\n     *\n     * @param analyzeOperationAccessor The accessor.\n     */\n    public static void setAccessor(final AnalyzeOperationDetailsAccessor analyzeOperationAccessor) {\n        accessor = analyzeOperationAccessor;\n    }\n\n    /**\n     * Sets the operationId property of an {@link AnalyzeOperationDetails} instance.\n     * @param analyzeOperation The AnalyzeOperationDetails instance.\n     * @param operationId The operationId value to set.\n     */\n    public static void setOperationId(AnalyzeOperationDetails analyzeOperation, String operationId) {\n        accessor.setOperationId(analyzeOperation, operationId);\n    }\n}\n",
+      "contentHash": "0b64a55d244284de7e09b0cb669d52eeed216a0f0493fc984d63de24ae806e72",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/implementation/AnalyzeOperationDetailsHelper.java",
+      "startLine": 1,
+      "endLine": 47,
+      "kind": "unknown",
+      "id": "661d176e45e78ce0ece7f85e2627c7303014888f88a0e761186dd32ab2a48d25"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/customization/pom.xml",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-code-customization-parent</artifactId>\n    <version>1.0.0-beta.1</version> <!-- {x-version-update;com.azure:azure-code-customization-parent;current} -->\n    <relativePath>../../../parents/azure-code-customization-parent</relativePath>\n  </parent>\n\n  <name>Microsoft Azure Document Intelligence client for Java</name>\n  <description>This package contains client customization for Microsoft Azure Document Intelligence</description>\n\n  <groupId>com.azure.tools</groupId>\n  <artifactId>azure-documentintelligence-customization</artifactId>\n  <version>1.0.0-beta.1</version>\n  <packaging>jar</packaging>\n</project>\n",
+      "contentHash": "3d2d51311f942a228d4d9430f01688caa0360e8a6353b00889e9d1084c865250",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/customization/pom.xml"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/pom.xml",
+      "text": "<!-- Copyright (c) Microsoft Corporation. All rights reserved.\n     Licensed under the MIT License. -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-client-sdk-parent</artifactId>\n    <version>1.7.0</version> <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->\n    <relativePath>../../parents/azure-client-sdk-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure</groupId>\n  <artifactId>azure-ai-documentintelligence</artifactId>\n  <version>1.2.0-beta.1</version> <!-- {x-version-update;com.azure:azure-ai-documentintelligence;current} -->\n\n  <name>Microsoft Azure client library for Document Intelligence</name>\n  <description>This package contains the Microsoft Azure AI Document Intelligence SDK.</description>\n  <url>https://github.com/Azure/azure-sdk-for-java</url>\n\n  <distributionManagement>\n    <site>\n      <id>azure-java-build-docs</id>\n      <url>${site.url}/site/${project.artifactId}</url>\n    </site>\n  </distributionManagement>\n\n  <scm>\n    <url>scm:git:https://github.com/Azure/azure-sdk-for-java</url>\n    <connection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</connection>\n    <tag>HEAD</tag>\n  </scm>\n\n  <properties>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    <!-- Configures the Java 9+ run to perform the required module exports, opens, and reads that are necessary for testing but shouldn't be part of the module-info. -->\n    <javaModulesSurefireArgLine>\n      --add-opens com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n      --add-opens com.azure.ai.documentintelligence/com.azure.ai.documentintelligence=ALL-UNNAMED\n    </javaModulesSurefireArgLine>\n    <graalvm.disable>false</graalvm.disable>\n\n    <spotbugs.skip>false</spotbugs.skip>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core</artifactId>\n      <version>1.62.0</version> <!-- {x-version-update;com.azure:azure-core;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-netty</artifactId>\n      <version>1.18.0</version> <!-- {x-version-update;com.azure:azure-core-http-netty;dependency} -->\n    </dependency>\n\n    <!-- Test Dependencies -->\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-test</artifactId>\n      <version>1.27.0-beta.21</version> <!-- {x-version-update;com.azure:azure-core-test;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-identity</artifactId>\n      <version>1.19.1</version> <!-- {x-version-update;com.azure:azure-identity;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-storage-blob</artifactId>\n      <version>12.37.3</version> <!-- {x-version-update;com.azure:azure-storage-blob;dependency} -->\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n</project>\n",
+      "contentHash": "31043579a3341ebc6790a0f0cfa8b5b8d445be4e335fe0f4961c832e0d68ecb0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/pom.xml"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/tsp-location.yaml",
+      "text": "directory: specification/ai/DocumentIntelligence\ncommit: 6267b64842af3d744c5b092a3f3beef49729ad6d\nrepo: Azure/azure-rest-api-specs\n",
+      "contentHash": "d32b289fa2b8874619a6fe79bc9fb6f2e1a3b66f9194b9a0c9b822889f9e05af",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/documentintelligence/azure-ai-documentintelligence/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "e5d0498dded42ff6029f78fa87066832c9f1ec5967d86e332313ebd55a63595b",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "9e5fb9e3e56c038e83f38027858386ed11cdbafe368d1f5a32a3b7513a9cf05b",
+        "category": "Convenience methods",
+        "subtype": "Analyze options unpacked into internal overload",
+        "explanation": "The customization rewrites the two-parameter beginAnalyzeDocument method on both clients to reject null options, join page selections with commas and forward locale, indexing, features, query fields and output settings to the longer overload; it also updates the method documentation.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "DocumentIntelligenceCustomizations extends Customization and explicitly replaces the selected method bodies through AST edits.",
+        "symbols": [
+          "DocumentIntelligenceClient.beginAnalyzeDocument",
+          "DocumentIntelligenceAsyncClient.beginAnalyzeDocument"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 19,
+            "endLine": 20
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 59,
+            "endLine": 61
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 64,
+            "endLine": 85
+          }
+        ]
+      },
+      {
+        "key": "0ae1e44a40dfd6271d6d49f2739e10444c46c72589da9e3e24f37eff120440a8",
+        "category": "Convenience methods",
+        "subtype": "Batch analyze options unpacked into internal overload",
+        "explanation": "The customization rewrites each client's two-parameter beginAnalyzeBatchDocuments method to reject null options, comma-join pages and forward the remaining analysis and output settings to the longer overload, with corresponding parameter and return documentation.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied Customization subclass explicitly selects beginAnalyzeBatchDocuments and assigns its replacement method body and Javadoc.",
+        "symbols": [
+          "DocumentIntelligenceClient.beginAnalyzeBatchDocuments",
+          "DocumentIntelligenceAsyncClient.beginAnalyzeBatchDocuments"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 59,
+            "endLine": 61
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 92,
+            "endLine": 110
+          }
+        ]
+      },
+      {
+        "key": "99aa5f02908841c0a802fcb26018db0026ff01120cf13c874c4f7f8126e6d969",
+        "category": "Convenience methods",
+        "subtype": "Classification options unpacked into internal overload",
+        "explanation": "The customization rewrites the two-parameter beginClassifyDocument method on both clients to reject null options and forward the options, string index type, split mode and comma-joined pages to the longer overload, updating its documentation.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The Customization subclass explicitly replaces the beginClassifyDocument body instead of relying on generated LRO behavior.",
+        "symbols": [
+          "DocumentIntelligenceClient.beginClassifyDocument",
+          "DocumentIntelligenceAsyncClient.beginClassifyDocument"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 59,
+            "endLine": 61
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 119,
+            "endLine": 135
+          }
+        ]
+      },
+      {
+        "key": "8dc752f7824eb0b5058f6d1017d17b2150c49b883159334598b04fe866c4df8b",
+        "category": "Other",
+        "subtype": "Expanded operation overloads made package-private",
+        "explanation": "For both clients, the script removes public visibility from analysis and batch-analysis overloads containing outputContentFormat and classification overloads containing split, leaving those expanded parameter forms outside the public surface.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The affirmative removeModifier(PUBLIC) AST edits target operation overloads; this is a concrete public API restriction rather than wiring to an unsupplied replacement client.",
+        "symbols": [
+          "DocumentIntelligenceClient.beginAnalyzeDocument",
+          "DocumentIntelligenceAsyncClient.beginAnalyzeDocument",
+          "DocumentIntelligenceClient.beginAnalyzeBatchDocuments",
+          "DocumentIntelligenceAsyncClient.beginAnalyzeBatchDocuments",
+          "DocumentIntelligenceClient.beginClassifyDocument",
+          "DocumentIntelligenceAsyncClient.beginClassifyDocument"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 59,
+            "endLine": 61
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 87,
+            "endLine": 90
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 114,
+            "endLine": 117
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 137,
+            "endLine": 140
+          }
+        ]
+      },
+      {
+        "key": "09f867bc7cd9fe5f26a9dd53e01c6c858f626cd85fdec00bcba9d8d171b86923",
+        "category": "Model overrides",
+        "subtype": "Analyze source setters and default constructor made package-private",
+        "explanation": "The script clears modifiers from AnalyzeDocumentOptions' default constructor and its URL and byte source setters, removing those generated entry points from the public construction and mutation surface.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The Customization subclass explicitly changes the selected constructor and setters through NodeWithModifiers.setModifiers.",
+        "symbols": [
+          "AnalyzeDocumentOptions.AnalyzeDocumentOptions()",
+          "AnalyzeDocumentOptions.setUrlSource",
+          "AnalyzeDocumentOptions.setBytesSource"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 144,
+            "endLine": 151
+          }
+        ]
+      },
+      {
+        "key": "fe22f12e89bf179d4be3eb94fe29e95e8bfa2c0b4da2a42f48e64fe389739a41",
+        "category": "Model overrides",
+        "subtype": "Batch source setters and single-string constructor made package-private",
+        "explanation": "The script clears modifiers from the single-String AnalyzeBatchDocumentsOptions constructor and the Azure Blob source and file-list source setters.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied Customization subclass identifies these constructor and setter declarations and explicitly changes their modifiers.",
+        "symbols": [
+          "AnalyzeBatchDocumentsOptions.AnalyzeBatchDocumentsOptions(String)",
+          "AnalyzeBatchDocumentsOptions.setAzureBlobSource",
+          "AnalyzeBatchDocumentsOptions.setAzureBlobFileListSource"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 153,
+            "endLine": 160
+          }
+        ]
+      },
+      {
+        "key": "72cc048e86c4852b94b6ada38c15b3835b39b6f89c310c387acdf9037273c0a6",
+        "category": "Model overrides",
+        "subtype": "Classify source setters and default constructor made package-private",
+        "explanation": "The script clears modifiers from ClassifyDocumentOptions' default constructor and its URL and byte source setters.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These are affirmative AST modifier edits in the supplied Customization subclass, not assumptions from an unannotated file.",
+        "symbols": [
+          "ClassifyDocumentOptions.ClassifyDocumentOptions()",
+          "ClassifyDocumentOptions.setUrlSource",
+          "ClassifyDocumentOptions.setBytesSource"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 162,
+            "endLine": 169
+          }
+        ]
+      },
+      {
+        "key": "eadd0727e9ed69d759af009346dd1a988510f79112b8eb639ef5a8f81a44c8ef",
+        "category": "Model overrides",
+        "subtype": "Required source and result-container constructor alternatives",
+        "explanation": "AnalyzeBatchDocumentsOptions offers constructors for either an AzureBlobContentSource or an AzureBlobFileListContentSource together with resultContainerUrl; both reject null source and result-container inputs and assign the selected source.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied constructor bodies lack @Generated and implement source-specific alternatives in the same model whose generated single-String constructor and source setters are explicitly restricted by the customization script.",
+        "symbols": [
+          "AnalyzeBatchDocumentsOptions.AnalyzeBatchDocumentsOptions(AzureBlobContentSource, String)",
+          "AnalyzeBatchDocumentsOptions.AnalyzeBatchDocumentsOptions(AzureBlobFileListContentSource, String)"
+        ],
+        "evidence": [
+          {
+            "id": "4dfa296d84f69f3ca3d15609cc28cca06d7d386092e5f79fc06c24902333ed0c",
+            "startLine": 77,
+            "endLine": 82
+          },
+          {
+            "id": "c036db7f771be9163e3502881e60aefaa5ad30e721dd3d1dcb648b86d8062ab7",
+            "startLine": 92,
+            "endLine": 98
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 153,
+            "endLine": 160
+          }
+        ]
+      },
+      {
+        "key": "4e1c9ad46415235afb981194fe7a34b9d8406bd74f90dadb961316c4c977306e",
+        "category": "Model overrides",
+        "subtype": "URL, byte-array and BinaryData analyze inputs",
+        "explanation": "AnalyzeDocumentOptions exposes constructors accepting a URL string, byte array or BinaryData; the BinaryData form converts non-null data to the underlying byte array.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These constructor excerpts lack @Generated and provide explicit alternative source initialization, paired with script edits that hide the model's generated default constructor and source setters.",
+        "symbols": [
+          "AnalyzeDocumentOptions.AnalyzeDocumentOptions(String)",
+          "AnalyzeDocumentOptions.AnalyzeDocumentOptions(byte[])",
+          "AnalyzeDocumentOptions.AnalyzeDocumentOptions(BinaryData)"
+        ],
+        "evidence": [
+          {
+            "id": "7169ecf907dd2338af9a8da954d3038ef562a0c71abebf1001ac122a99f10009",
+            "startLine": 62,
+            "endLine": 64
+          },
+          {
+            "id": "19ce4421cad685b9cb83af15ffdff0c755a5df9868609b05ee90434446ff3455",
+            "startLine": 71,
+            "endLine": 73
+          },
+          {
+            "id": "de38117dbec9eebf36098b17275eec2a42398452844ca7f92c0fa9a39686b2d5",
+            "startLine": 80,
+            "endLine": 84
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 144,
+            "endLine": 151
+          }
+        ]
+      },
+      {
+        "key": "7743c02bd93f9b6b4a25bc99eaa9f0daa4fe61c27df2936d837b72b9aa5bd06e",
+        "category": "Model overrides",
+        "subtype": "URL, byte-array and BinaryData classify inputs",
+        "explanation": "ClassifyDocumentOptions exposes URL string, byte-array and BinaryData constructor alternatives, converting non-null BinaryData into the underlying byte source.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The unannotated constructor excerpts supply the source alternatives for the same model whose default constructor and source setters the affirmative customization script makes package-private.",
+        "symbols": [
+          "ClassifyDocumentOptions.ClassifyDocumentOptions(String)",
+          "ClassifyDocumentOptions.ClassifyDocumentOptions(byte[])",
+          "ClassifyDocumentOptions.ClassifyDocumentOptions(BinaryData)"
+        ],
+        "evidence": [
+          {
+            "id": "db0c8a6c87566dec49f5b1e7800b9c902425dc14decb9e0b70945ef3223dc78f",
+            "startLine": 53,
+            "endLine": 55
+          },
+          {
+            "id": "dbf5de62768aa7e7b1bccc5eadf0d6cc66866002244bcdd1c574339b21c59459",
+            "startLine": 62,
+            "endLine": 64
+          },
+          {
+            "id": "77ead31faf6859c615b2747802c13b6f5f2c4bd20df39e272122cb11a8c1a418",
+            "startLine": 71,
+            "endLine": 75
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 162,
+            "endLine": 169
+          }
+        ]
+      },
+      {
+        "key": "06ce9e1389588bf60f7b6cc7cc39c677a03798cca9f3a5c57230514e5bce37bc",
+        "category": "Convenience methods",
+        "subtype": "Varargs model-property input",
+        "explanation": "AnalyzeDocumentOptions adds a varargs setDocumentAnalysisFeatures overload that stores Arrays.asList for non-null input and otherwise leaves the current list unchanged.",
+        "pattern": "alternative-input-forms",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Alongside the supplied List setter, the unannotated varargs overload supplies an additional input form and non-null conversion body rather than another ordinary single-property accessor.",
+        "symbols": [
+          "AnalyzeDocumentOptions.setDocumentAnalysisFeatures(DocumentAnalysisFeature...)"
+        ],
+        "evidence": [
+          {
+            "id": "f4971092186750b5fa63622403428627eb2c9a7538ff97401ee75255762e9ef2",
+            "startLine": 309,
+            "endLine": 312
+          },
+          {
+            "id": "06c38ba02453465ec10529ca9c760fe6de49d9d2041c9ecd5767f2bf468e9728",
+            "startLine": 320,
+            "endLine": 325
+          }
+        ]
+      },
+      {
+        "key": "3734263da199806e27c3f392fb6b2f0aaf2e1028f07b0178e4cb4ebeb74a211b",
+        "category": "LRO / polling",
+        "subtype": "Operation-Location ID added to polling details",
+        "explanation": "The script adds synchronous and asynchronous poll overrides that call the base strategy, parse an operation ID from the saved Operation-Location URL and set it on AnalyzeOperationDetails through an internal accessor. It adds private ID storage and a public getResultId accessor on that model.",
+        "pattern": "lro-operation-id",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied Customization subclass explicitly adds the parser, poll override bodies and model field/accessors; the finding is for those additions, not the underlying generated pollers. The supplied model getter corroborates the public result.",
+        "symbols": [
+          "OperationLocationPollingStrategy.poll",
+          "SyncOperationLocationPollingStrategy.poll",
+          "PollingUtils.parseOperationId",
+          "AnalyzeOperationDetails.operationId",
+          "AnalyzeOperationDetails.getResultId",
+          "AnalyzeOperationDetails.setOperationId",
+          "AnalyzeOperationDetailsHelper.setOperationId"
+        ],
+        "evidence": [
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 35,
+            "endLine": 47
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 177,
+            "endLine": 177
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 179,
+            "endLine": 183
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 185,
+            "endLine": 191
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 200,
+            "endLine": 202
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 204,
+            "endLine": 212
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 230,
+            "endLine": 249
+          },
+          {
+            "id": "e516bcf7b5546475b0b9e27626aade908a436c5c339576c5913872ea35f78f6e",
+            "startLine": 251,
+            "endLine": 268
+          },
+          {
+            "id": "cde236fd4703be01adf07a8d1bee7994a8c32bde5a371a1e972b11bf9f43a151",
+            "startLine": 195,
+            "endLine": 197
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "9e5fb9e3e56c038e83f38027858386ed11cdbafe368d1f5a32a3b7513a9cf05b",
+        "status": "accepted",
+        "reason": "The customization script targets the two-parameter beginAnalyzeDocument method in both client classes and replaces its body with null validation, page joining, and forwarding of options to the longer overload. The proposed options-reshaping pattern and location match the supplied AST edits; this is not a finding about the generated poller."
+      },
+      {
+        "key": "0ae1e44a40dfd6271d6d49f2739e10444c46c72589da9e3e24f37eff120440a8",
+        "status": "accepted",
+        "reason": "The script selects the two-parameter beginAnalyzeBatchDocuments method on each client, substitutes a body that validates and unpacks the options into the longer overload, and rewrites its Javadoc. The cited lines identify the behavior and handwritten AST modification."
+      },
+      {
+        "key": "99aa5f02908841c0a802fcb26018db0026ff01120cf13c874c4f7f8126e6d969",
+        "status": "accepted",
+        "reason": "The script replaces the two-parameter beginClassifyDocument body on both clients with null validation and forwarding of the options, indexing, split mode, and joined pages to the longer overload. The proposed category and options-reshaping pattern describe the evidenced change."
+      },
+      {
+        "key": "8dc752f7824eb0b5058f6d1017d17b2150c49b883159334598b04fe866c4df8b",
+        "status": "accepted",
+        "reason": "The same customization routine runs against both client classes and explicitly removes PUBLIC from analyze and batch overloads with outputContentFormat and classify overloads with split. These are concrete API-surface visibility edits, rather than a claim about unsupplied client wiring."
+      },
+      {
+        "key": "09f867bc7cd9fe5f26a9dd53e01c6c858f626cd85fdec00bcba9d8d171b86923",
+        "status": "accepted",
+        "reason": "The script clears modifiers on the default AnalyzeDocumentOptions constructor and both named source setters. This directly supports the model-visibility finding, irrespective of how those members were originally generated."
+      },
+      {
+        "key": "fe22f12e89bf179d4be3eb94fe29e95e8bfa2c0b4da2a42f48e64fe389739a41",
+        "status": "accepted",
+        "reason": "The script selects the single-String AnalyzeBatchDocumentsOptions constructor and both Azure Blob source setters, then clears their modifiers. The cited AST edits substantiate the specific model API restriction."
+      },
+      {
+        "key": "72cc048e86c4852b94b6ada38c15b3835b39b6f89c310c387acdf9037273c0a6",
+        "status": "accepted",
+        "reason": "The ClassifyDocumentOptions edits explicitly clear modifiers on the default constructor and URL and byte source setters, supporting the stated model API restriction and cited symbols."
+      },
+      {
+        "key": "eadd0727e9ed69d759af009346dd1a988510f79112b8eb639ef5a8f81a44c8ef",
+        "status": "accepted",
+        "reason": "The two supplied constructor bodies require either Blob source variant plus a result-container URL and initialize the corresponding fields. Their unannotated declarations and the script's restriction of a different constructor and source setters support treating the alternative public construction surface as handwritten; the pattern describes a reusable constructor shape."
+      },
+      {
+        "key": "4e1c9ad46415235afb981194fe7a34b9d8406bd74f90dadb961316c4c977306e",
+        "status": "accepted",
+        "reason": "The three supplied AnalyzeDocumentOptions constructors initialize distinct URL, byte-array, and BinaryData input forms, with BinaryData converted to bytes. They lack @Generated in their declarations, and the customization script restricts the default constructor and source setters, corroborating the alternative construction surface."
+      },
+      {
+        "key": "7743c02bd93f9b6b4a25bc99eaa9f0daa4fe61c27df2936d837b72b9aa5bd06e",
+        "status": "accepted",
+        "reason": "The supplied ClassifyDocumentOptions constructors implement distinct URL, byte-array, and BinaryData input forms without @Generated on their declarations; the script also restricts its default constructor and source setters. The cited lines show the alternative public construction behavior."
+      },
+      {
+        "key": "06ce9e1389588bf60f7b6cc7cc39c677a03798cca9f3a5c57230514e5bce37bc",
+        "status": "revised",
+        "reason": "The additional varargs setter modifies a model's property-input API rather than wrapping or dispatching a client operation. The proposed alternative-input-forms pattern describes operation dispatch, so Model overrides and a model-setter-specific pattern better describe these exact lines.",
+        "finding": {
+          "key": "06ce9e1389588bf60f7b6cc7cc39c677a03798cca9f3a5c57230514e5bce37bc",
+          "category": "Model overrides",
+          "subtype": "Varargs overload for an analysis-feature property",
+          "explanation": "AnalyzeDocumentOptions provides a varargs setDocumentAnalysisFeatures overload alongside the List setter; non-null inputs become an Arrays.asList value, while null leaves the current property unchanged.",
+          "pattern": "model-varargs-setter",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The unannotated varargs setter has an explicit conversion body and appears alongside a separate List setter in the supplied model excerpts.",
+          "symbols": [
+            "AnalyzeDocumentOptions.setDocumentAnalysisFeatures(DocumentAnalysisFeature...)"
+          ],
+          "evidence": [
+            {
+              "id": "f4971092186750b5fa63622403428627eb2c9a7538ff97401ee75255762e9ef2",
+              "startLine": 309,
+              "endLine": 312
+            },
+            {
+              "id": "06c38ba02453465ec10529ca9c760fe6de49d9d2041c9ecd5767f2bf468e9728",
+              "startLine": 320,
+              "endLine": 325
+            }
+          ]
+        }
+      },
+      {
+        "key": "3734263da199806e27c3f392fb6b2f0aaf2e1028f07b0178e4cb4ebeb74a211b",
+        "status": "accepted",
+        "reason": "The script adds the URL ID parser, synchronous and asynchronous poll overrides, ID storage, accessor installation, and public getResultId. The separate helper supplies the internal setter bridge for this same ID-exposure behavior. This is a customization of polling details, not a finding about the generated base poller."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: the request reports 47 captured excerpts/files from 94 eligible files and 235 discovered files. Most model evidence is isolated member excerpts, not complete classes; no uncaptured client or generated polling implementation was inspected.",
+      "Ordinary option getters and setters are not each counted from their missing @Generated annotations alone: the supplied excerpts omit neighboring generated members, field declarations and serializers needed to establish an additional model-shape change. Alternative constructors and the varargs overload have explicit input-form behavior; constructor findings also cite affirmative script edits to the corresponding construction surface.",
+      "The script's sample-file removals are excluded because samples are not customization findings. Its reference to old overloads does not establish a retained earlier-release SDK API, so no Backcompat finding is inferred from that log message.",
+      "The internal accessor registration and helper are part of the single operation-ID exposure behavior, not separate findings for wiring; ordinary generated polling is not counted.",
+      "Operation-ID parsing is reported as implemented by the supplied regex, without claiming support for all endpoint shapes. No root cause or measured generator deficiency is inferred.",
+      "All pattern IDs reuse supplied knownPatterns. These are analyst proposals, not reviewed or human-verified findings.",
+      "Coverage is partial: 47 of 94 eligible files were captured within the configured package root, so no absence conclusion follows for uncaptured code.",
+      "Most option-model excerpts omit surrounding declarations and annotation context; the affirmative customization script corroborates restricted members, but the complete generated and handwritten model context is not supplied.",
+      "The generated client methods and complete polling implementations are not supplied, so precise runtime effects beyond the quoted AST edits cannot be independently established; sample removals and ordinary model property accessors do not establish distinct supported customizations."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/customization/src/main/java/DocumentIntelligenceCustomizations.java",
+      "startLine": 1,
+      "endLine": 269,
+      "provenance": "Java customization script",
+      "contentHash": "407a012d34f2781ef7012f7cf5c02371b03ec815268087b5030e02076d5a31f4"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/implementation/AnalyzeOperationDetailsHelper.java",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "Java handwritten source",
+      "contentHash": "0b64a55d244284de7e09b0cb669d52eeed216a0f0493fc984d63de24ae806e72"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeBatchDocumentsOptions.java",
+      "startLine": 77,
+      "endLine": 378,
+      "provenance": "Java members without @Generated: AnalyzeBatchDocumentsOptions, getQueryFields, setQueryFields, getOutputContentFormat, setOutputContentFormat, getOutput, +8 more",
+      "contentHash": "77dfcbf1e0dc12a0d6c0b015382a1b193f09223218d0dd25bddcef176f9fc27f"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeDocumentOptions.java",
+      "startLine": 62,
+      "endLine": 320,
+      "provenance": "Java members without @Generated: AnalyzeDocumentOptions, getQueryFields, setQueryFields, getOutputContentFormat, setOutputContentFormat, getOutput, +9 more",
+      "contentHash": "f9e684060e833fb190030d6831345fa195f7a3282281db87a72ad48aa7044955"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/AnalyzeOperationDetails.java",
+      "startLine": 184,
+      "endLine": 204,
+      "provenance": "Java members without @Generated: setOperationId, getResultId",
+      "contentHash": "7c0d15c1b52099e6866e947527dc08e82e26fe390caaf80476f4fd6b0e6eb9e8"
+    },
+    {
+      "path": "sdk/documentintelligence/azure-ai-documentintelligence/src/main/java/com/azure/ai/documentintelligence/models/ClassifyDocumentOptions.java",
+      "startLine": 53,
+      "endLine": 187,
+      "provenance": "Java members without @Generated: ClassifyDocumentOptions, getStringIndexType, setStringIndexType, getSplit, setSplit, getPages, +1 more",
+      "contentHash": "763152ad68936934be49a840fa71d2db0faf1282f2551404e76a5c17ae551491"
+    }
+  ]
+}

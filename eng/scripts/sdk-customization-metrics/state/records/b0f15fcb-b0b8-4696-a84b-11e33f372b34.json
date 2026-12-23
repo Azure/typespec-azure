@@ -1,0 +1,1362 @@
+{
+  "schemaVersion": 1,
+  "id": "b0f15fcb-b0b8-4696-a84b-11e33f372b34",
+  "observedAt": "2026-12-16T20:44:25.748Z",
+  "identity": "java:azure-ai-projects:module-v1",
+  "target": {
+    "language": "java",
+    "package": "azure-ai-projects",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-java",
+    "root": "sdk/ai/azure-ai-projects"
+  },
+  "commit": "f80910027302ec5a286a9abd2722ad7d194abbcf",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "fafe5bc7fb84a3a42935e7aa0e33797ae013e509"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 462,
+    "eligibleFiles": 364,
+    "capturedFiles": 33,
+    "skipped": [
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/ConnectionsAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/ConnectionsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/DatasetsAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/DatasetsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AgentInsightPriorities.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AIProjectIndex.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ApiError.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AzureAIAgentTarget.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/CodeBasedEvaluatorDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/CronTrigger.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/DatasetVersion.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/Dimension.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/EmbeddingConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/EvaluatorGenerationInputs.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/FieldMapping.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ModelSamplingParams.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/OneTimeTrigger.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RecurrenceTrigger.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RedTeamSeedPromptsItemGenerationParameters.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RedTeamTaxonomyItemGenerationParameters.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ResponseRetrievalItemGenerationParameters.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/SimulationSeedDataGenerationJobConfiguration.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/SyntheticDataGenerationItemGenerationParameters.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/TargetCompletionEvaluationRunDataSource.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateAgentInsightMonitorOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateAgentInsightOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateModelVersionInput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/WeeklyRecurrenceSchedule.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/SkillsAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/SkillsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/EvaluationsHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/AzureHttpResponseAdapter.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/FoundryPolicyHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/HttpClientHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/OpenAIJsonHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/ProjectsServicePollUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/utils/Beta.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/DatasetEvaluationSource.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/TraceEvaluationSource.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UserConversationSimulationSource.java",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/azure-ai-projects/customizations/src/main/java/ProjectsCustomizations.java",
+      "text": "import com.azure.autorest.customization.ClassCustomization;\nimport com.azure.autorest.customization.Customization;\nimport com.azure.autorest.customization.LibraryCustomization;\nimport com.github.javaparser.StaticJavaParser;\nimport com.github.javaparser.ast.Modifier;\nimport com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;\nimport com.github.javaparser.ast.body.FieldDeclaration;\nimport com.github.javaparser.ast.body.MethodDeclaration;\nimport com.github.javaparser.ast.body.TypeDeclaration;\nimport com.github.javaparser.ast.expr.AnnotationExpr;\nimport com.github.javaparser.ast.expr.NormalAnnotationExpr;\nimport com.github.javaparser.ast.expr.StringLiteralExpr;\nimport java.io.IOException;\nimport java.io.UncheckedIOException;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.nio.file.Paths;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.List;\nimport org.slf4j.Logger;\n\n/**\n * This class contains the customization code to customize the AutoRest generated code for the Projects Client library\n * Reference: https://github.com/Azure/autorest.java/blob/main/customization-base/README.md\n */\npublic class ProjectsCustomizations extends Customization {\n\n    @Override\n    public void customize(LibraryCustomization libraryCustomization, Logger logger) {\n        modifyPollingStrategies(libraryCustomization);\n        stopPagingWhenHasMoreIsFalse(libraryCustomization, logger);\n        protectPolymorphicBaseConstructors(libraryCustomization);\n        annotateBetaClients(libraryCustomization, logger);\n        annotateBetaFields(libraryCustomization, loadBetaAnnotations(logger), logger);\n    }\n\n    private void modifyPollingStrategies(LibraryCustomization customization) {\n        customization.getClass(\"com.azure.ai.projects.implementation\", \"OperationLocationPollingStrategy\")\n            .customizeAst(ast -> {\n                ClassOrInterfaceDeclaration clazz = ast.getClassByName(\"OperationLocationPollingStrategy\")\n                    .orElseThrow(\n                        () -> new IllegalStateException(\"OperationLocationPollingStrategy was not generated.\"));\n                clazz.getMethodsByName(\"poll\").forEach(MethodDeclaration::remove);\n                clazz.addMember(StaticJavaParser.parseMethodDeclaration(\"/** {@inheritDoc} */\\n\"\n                    + \"@Override public Mono<PollResponse<T>> poll(PollingContext<T> pollingContext, \"\n                    + \"TypeReference<T> pollResponseType) {\\n\"\n                    + \"    return super.poll(pollingContext, pollResponseType)\"\n                    + \".map(ProjectsServicePollUtils::remapStatus);\\n\" + \"}\"));\n            });\n\n        customization.getClass(\"com.azure.ai.projects.implementation\", \"SyncOperationLocationPollingStrategy\")\n            .customizeAst(ast -> {\n                ClassOrInterfaceDeclaration clazz = ast.getClassByName(\"SyncOperationLocationPollingStrategy\")\n                    .orElseThrow(\n                        () -> new IllegalStateException(\"SyncOperationLocationPollingStrategy was not generated.\"));\n                clazz.getMethodsByName(\"poll\").forEach(MethodDeclaration::remove);\n                clazz.addMember(StaticJavaParser.parseMethodDeclaration(\"/** {@inheritDoc} */\\n\"\n                    + \"@Override public PollResponse<T> poll(PollingContext<T> pollingContext, \"\n                    + \"TypeReference<T> pollResponseType) {\\n\"\n                    + \"    return ProjectsServicePollUtils.remapStatus(super.poll(pollingContext, pollResponseType));\\n\"\n                    + \"}\"));\n            });\n    }\n\n    private void stopPagingWhenHasMoreIsFalse(LibraryCustomization customization, Logger logger) {\n        int[] customizedMethods = new int[1];\n        customization.getPackage(\"com.azure.ai.projects.implementation\").listClasses().forEach(classCustomization ->\n            classCustomization.customizeAst(ast -> ast.getClassByName(classCustomization.getClassName())\n                .ifPresent(clazz -> clazz.getMethodsByName(\"getNextLink\").forEach(method -> {\n                    method.setBody(StaticJavaParser.parseBlock(\"{\\n\"\n                        + \"    try {\\n\"\n                        + \"        Object value = binaryData.toObject(Map.class);\\n\"\n                        + \"        if (Boolean.FALSE.equals(((Map<?, ?>) value).get(\\\"has_more\\\"))) {\\n\"\n                        + \"            return null;\\n\"\n                        + \"        }\\n\"\n                        + \"        for (String segment : path) {\\n\"\n                        + \"            value = ((Map<?, ?>) value).get(segment);\\n\"\n                        + \"        }\\n\"\n                        + \"        return (String) value;\\n\"\n                        + \"    } catch (RuntimeException e) {\\n\"\n                        + \"        return null;\\n\"\n                        + \"    }\\n\"\n                        + \"}\"));\n                    customizedMethods[0]++;\n                }))));\n\n        if (customizedMethods[0] == 0) {\n            throw new IllegalStateException(\"No generated getNextLink methods were found.\");\n        }\n        logger.info(\"Customized {} paging continuation methods to honor has_more.\", customizedMethods[0]);\n    }\n\n    private void protectPolymorphicBaseConstructors(LibraryCustomization customization) {\n        List<String> classNames = Arrays.asList(\"DataGenerationJobInputs\", \"DataGenerationJobConfiguration\",\n            \"DataGenerationJobSource\", \"EvaluationRunDataSource\", \"EvaluationTaxonomyInput\", \"EvaluatorDefinition\",\n            \"EvaluatorGenerationJobSource\", \"InsightRequest\", \"ItemGenerationParameters\", \"RecurrenceSchedule\",\n            \"RoutineAction\", \"RoutineDispatchPayload\", \"RoutineTrigger\", \"ScheduleTask\", \"TargetConfig\", \"TraceSource\",\n            \"Trigger\");\n        for (String className : classNames) {\n            customization.getClass(\"com.azure.ai.projects.models\", className)\n                .customizeAst(ast -> ast.getClassByName(className)\n                    .orElseThrow(() -> new IllegalStateException(className + \" was not generated\"))\n                    .getConstructors()\n                    .stream()\n                    .filter(constructor -> constructor.isPublic())\n                    .forEach(constructor -> constructor.setModifiers(Modifier.Keyword.PROTECTED)));\n        }\n    }\n\n    private void annotateBetaClients(LibraryCustomization customization, Logger logger) {\n        customization.getPackage(\"com.azure.ai.projects\")\n            .listClasses()\n            .stream()\n            .filter(cc -> cc.getClassName().startsWith(\"Beta\") && cc.getClassName().endsWith(\"Client\"))\n            .forEach(classCustomization -> {\n                String simpleName = classCustomization.getClassName();\n                logger.info(\"Annotating {} with @Beta\", simpleName);\n                classCustomization.customizeAst(ast -> ast.getClassByName(simpleName).ifPresent(clazz -> {\n                    ast.addImport(\"com.azure.ai.projects.implementation.utils.Beta\");\n                    clazz.addAnnotation(betaAnnotation(\"This class is in preview and may change in future releases.\"));\n                }));\n            });\n    }\n\n    private void annotateBetaFields(LibraryCustomization customization, List<String[]> betaAnnotations,\n                                    Logger logger) {\n        for (String[] entry : betaAnnotations) {\n            String className = entry[0];\n            String member = entry[1];\n            String description = entry[2];\n            int lastDot = className.lastIndexOf('.');\n            String packageName = className.substring(0, lastDot);\n            String simpleName = className.substring(lastDot + 1);\n\n            logger.info(\"Annotating {}{} with @Beta\", className, member == null ? \"\" : \"#\" + member);\n\n            ClassCustomization classCustomization = null;\n            try {\n                classCustomization = customization.getClass(packageName, simpleName);\n            } catch (IllegalArgumentException ex) {\n                logger.info(packageName + simpleName + \" does not exit.\");\n                continue;\n            }\n\n            classCustomization.customizeAst(ast -> ast.getTypes().stream()\n                .filter(type -> type.getNameAsString().equals(simpleName))\n                .findFirst()\n                .ifPresent(type -> {\n                    ast.addImport(\"com.azure.ai.projects.implementation.utils.Beta\");\n                    if (member == null) {\n                        type.addAnnotation(betaAnnotation(description));\n                    } else {\n                        annotateMember(type, member, description, logger);\n                    }\n                }));\n        }\n    }\n\n    private void annotateMember(TypeDeclaration<?> type, String member, String description, Logger logger) {\n        String fieldName = toCamelCase(member);\n        boolean found = false;\n\n        for (FieldDeclaration field : type.getFields()) {\n            if (field.getVariables().stream().anyMatch(v -> v.getNameAsString().equals(fieldName))) {\n                field.addAnnotation(betaAnnotation(description));\n                found = true;\n            }\n        }\n\n        if (!found) {\n            logger.error(\"Could not find field '{}' on type {}\", fieldName, type.getNameAsString());\n            throw new IllegalStateException(\n                \"Could not find field '\" + fieldName + \"' on type \" + type.getNameAsString() + \".\");\n        }\n\n        String capitalized = Character.toUpperCase(fieldName.charAt(0)) + fieldName.substring(1);\n        for (String accessor : new String[] { \"get\" + capitalized, \"is\" + capitalized, \"set\" + capitalized }) {\n            for (MethodDeclaration method : type.getMethodsByName(accessor)) {\n                method.addAnnotation(betaAnnotation(description));\n            }\n        }\n    }\n\n    private static AnnotationExpr betaAnnotation(String description) {\n        StringLiteralExpr warningText = new StringLiteralExpr();\n        warningText.setString(description);\n        NormalAnnotationExpr annotation = new NormalAnnotationExpr();\n        annotation.setName(\"Beta\");\n        annotation.addPair(\"warningText\", warningText);\n        return annotation;\n    }\n\n    private static String toCamelCase(String name) {\n        if (name.indexOf('_') < 0) {\n            return name;\n        }\n        StringBuilder sb = new StringBuilder(name.length());\n        boolean upperNext = false;\n        for (int i = 0; i < name.length(); i++) {\n            char c = name.charAt(i);\n            if (c == '_') {\n                upperNext = true;\n            } else {\n                sb.append(upperNext ? Character.toUpperCase(c) : c);\n                upperNext = false;\n            }\n        }\n        return sb.toString();\n    }\n\n    private static final String CSV_FILE_NAME = \"beta-annotations.csv\";\n\n    /**\n     * Loads the {@code @Beta} annotation entries from {@code beta-annotations.csv}. This file is the single source of\n     * truth and is produced/updated by external tooling.\n     * <p>\n     * Format: a header row followed by {@code ;}-separated entries of\n     * {@code type;class_name;annotation_description;member_name}. {@code type} is {@code class} (no member) or\n     * {@code field} (member required). Blank lines and lines starting with {@code #} are ignored.\n     */\n    private List<String[]> loadBetaAnnotations(Logger logger) {\n        Path csvPath = locateBetaCsv(logger);\n        if (csvPath == null) {\n            return new ArrayList<>();\n        }\n        logger.info(\"Loading @Beta annotations from {}\", csvPath);\n\n        List<String> lines;\n        try {\n            lines = Files.readAllLines(csvPath, StandardCharsets.UTF_8);\n        } catch (IOException ex) {\n            logger.error(\"Failed to read @Beta annotations from {}\", csvPath, ex);\n            throw new UncheckedIOException(\"Failed to read @Beta annotations from \" + csvPath, ex);\n        }\n\n        List<String[]> annotations = new ArrayList<>();\n        int lineNumber = 0;\n        for (String line : lines) {\n            lineNumber++;\n            String trimmed = line.trim();\n            if (trimmed.isEmpty() || trimmed.charAt(0) == '#') {\n                continue;\n            }\n\n            // Skip the header row (type;class_name;annotation_description;member_name).\n            if (lineNumber == 1) {\n                continue;\n            }\n\n            String[] columns = line.split(\";\", 4);\n            if (columns.length < 3) {\n                logger.error(\"Line {} of {} must have ';'-separated columns\"\n                    + \" (type;class_name;annotation_description;member_name): {}\", lineNumber, CSV_FILE_NAME, line);\n                throw new IllegalStateException(\"Line \" + lineNumber + \" of \" + CSV_FILE_NAME\n                    + \" must have ';'-separated columns (type;class_name;annotation_description;member_name): \"\n                    + line);\n            }\n\n            String type = columns[0].trim();\n            String className = columns[1].trim();\n            String description = columns[2];\n            String member = columns.length >= 4 ? columns[3].trim() : \"\";\n            if (className.isEmpty() || description.isEmpty()) {\n                logger.error(\"Line {} of {} requires a class_name and an annotation_description: {}\", lineNumber,\n                    CSV_FILE_NAME, line);\n                throw new IllegalStateException(\"Line \" + lineNumber + \" of \" + CSV_FILE_NAME\n                    + \" requires a class_name and an annotation_description: \" + line);\n            }\n            if (\"field\".equals(type) && member.isEmpty()) {\n                logger.error(\"Line {} of {} is a field entry but has no member_name: {}\", lineNumber, CSV_FILE_NAME,\n                    line);\n                throw new IllegalStateException(\"Line \" + lineNumber + \" of \" + CSV_FILE_NAME\n                    + \" is a field entry but has no member_name: \" + line);\n            }\n\n            annotations.add(new String[] { className, member.isEmpty() ? null : member, description });\n        }\n\n        logger.info(\"Loaded {} @Beta annotation entries\", annotations.size());\n        return annotations;\n    }\n\n    /**\n     * Resolves the {@code beta-annotations.csv} path. {@code tsp-client update} launches the customization with its\n     * working directory set to the library module (so the file lives at {@code <module>/customizations/...}), while\n     * spec SDK-generation launches from the repo root; both locations are checked. Returns {@code null} (rather than\n     * failing) when the file cannot be found, in which case {@code @Beta} annotations are skipped.\n     */\n    private Path locateBetaCsv(Logger logger) {\n        // tsp-client update launches the customization from the module folder (user.dir = module).\n        Path modulePath = Paths.get(System.getProperty(\"user.dir\"), \"customizations\", CSV_FILE_NAME).toAbsolutePath();\n        if (Files.isRegularFile(modulePath)) {\n            return modulePath;\n        }\n        // spec SDK-generation (spec-gen-sdk) launches from the repo root (user.dir = repo root).\n        Path repoRootPath = Paths\n            .get(System.getProperty(\"user.dir\"), \"sdk\", \"ai\", \"azure-ai-projects\", \"customizations\", CSV_FILE_NAME)\n            .toAbsolutePath();\n        if (Files.isRegularFile(repoRootPath)) {\n            return repoRootPath;\n        }\n        logger.warn(\"Could not locate {} at {} or {} (user.dir={}); skipping @Beta annotations.\", CSV_FILE_NAME,\n            modulePath, repoRootPath, System.getProperty(\"user.dir\"));\n        return null;\n    }\n}\n",
+      "contentHash": "cb4f8529dfdf3776e3a7083f3db0aa21bae2e004b2d2f79c1759240debe81b30",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/customizations/src/main/java/ProjectsCustomizations.java",
+      "startLine": 1,
+      "endLine": 308,
+      "kind": "handwritten-marker",
+      "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsAsyncClient.java",
+      "text": "    /**\n     * List Agent Insights runs for a monitor.\n     *\n     * @param options The monitor identifier and optional filters for listing runs.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response data for a requested list of items as paginated response with {@link PagedFlux}.\n     */\n    @ServiceMethod(returns = ReturnType.COLLECTION)\n    public PagedFlux<AgentInsightRun> listAgentInsightRuns(ListAgentInsightRunsOptions options) {\n        RequestOptions requestOptions = new RequestOptions();\n        String monitorId = options.getMonitorId();\n        String after = options.getAfter();\n        String before = options.getBefore();\n        Integer limit = options.getLimit();\n        PageOrder order = options.getOrder();\n        JobStatus status = options.getStatus();\n        AgentInsightRunTrigger trigger = options.getTrigger();\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (status != null) {\n            requestOptions.addQueryParam(\"status\", status.toString(), false);\n        }\n        if (trigger != null) {\n            requestOptions.addQueryParam(\"trigger\", trigger.toString(), false);\n        }\n        PagedFlux<BinaryData> pagedFluxResponse\n            = serviceClient.listAgentInsightRunsAsync(after, monitorId, requestOptions);\n        return PagedFlux.create(() -> (continuationTokenParam, pageSizeParam) -> {\n            Flux<PagedResponse<BinaryData>> flux;\n            if (pageSizeParam == null) {\n                flux = (continuationTokenParam == null)\n                    ? pagedFluxResponse.byPage().take(1)\n                    : pagedFluxResponse.byPage(continuationTokenParam).take(1);\n            } else {\n                flux = (continuationTokenParam == null)\n                    ? pagedFluxResponse.byPage(pageSizeParam).take(1)\n                    : pagedFluxResponse.byPage(continuationTokenParam, pageSizeParam).take(1);\n            }\n            return flux.map(pagedResponse -> new PagedResponseBase<Void, AgentInsightRun>(pagedResponse.getRequest(),\n                pagedResponse.getStatusCode(), pagedResponse.getHeaders(),\n                pagedResponse.getValue()\n                    .stream()\n                    .map(protocolMethodData -> protocolMethodData.toObject(AgentInsightRun.class))\n                    .collect(Collectors.toList()),\n                pagedResponse.getContinuationToken(), null));\n        });\n    }",
+      "contentHash": "40676dcbd6655625d21c39bf704395bcab2d29b44704096d4d7d49a6f78451b1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsAsyncClient.java",
+      "startLine": 1405,
+      "endLine": 1463,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "0fc6580f3e6c9b092f7c7d6c025a5457aedcb6897b6c25e1c61f9827f61cb448"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsAsyncClient.java",
+      "text": "    /**\n     * List current insights for a monitor. Filter types combine with AND; values within each list combine with OR.\n     *\n     * @param options The monitor identifier and optional filters for listing insights.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response data for a requested list of items as paginated response with {@link PagedFlux}.\n     */\n    @ServiceMethod(returns = ReturnType.COLLECTION)\n    public PagedFlux<AgentInsight> listAgentInsights(ListAgentInsightsOptions options) {\n        RequestOptions requestOptions = new RequestOptions();\n        String monitorId = options.getMonitorId();\n        String after = options.getAfter();\n        String before = options.getBefore();\n        Integer limit = options.getLimit();\n        PageOrder order = options.getOrder();\n        List<String> categories = options.getCategories();\n        List<AgentInsightSeverity> severities = options.getSeverities();\n        List<AgentInsightStatus> statuses = options.getStatuses();\n        Boolean includeDetails = options.isIncludeDetails();\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (categories != null) {\n            requestOptions.addQueryParam(\"categories\",\n                categories.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (severities != null) {\n            requestOptions.addQueryParam(\"severities\",\n                severities.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (statuses != null) {\n            requestOptions.addQueryParam(\"statuses\",\n                statuses.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (includeDetails != null) {\n            requestOptions.addQueryParam(\"include_details\", String.valueOf(includeDetails), false);\n        }\n        PagedFlux<BinaryData> pagedFluxResponse\n            = serviceClient.listAgentInsightsAsync(after, monitorId, requestOptions);\n        return PagedFlux.create(() -> (continuationTokenParam, pageSizeParam) -> {\n            Flux<PagedResponse<BinaryData>> flux;\n            if (pageSizeParam == null) {\n                flux = (continuationTokenParam == null)\n                    ? pagedFluxResponse.byPage().take(1)\n                    : pagedFluxResponse.byPage(continuationTokenParam).take(1);\n            } else {\n                flux = (continuationTokenParam == null)\n                    ? pagedFluxResponse.byPage(pageSizeParam).take(1)\n                    : pagedFluxResponse.byPage(continuationTokenParam, pageSizeParam).take(1);\n            }\n            return flux.map(pagedResponse -> new PagedResponseBase<Void, AgentInsight>(pagedResponse.getRequest(),\n                pagedResponse.getStatusCode(), pagedResponse.getHeaders(),\n                pagedResponse.getValue()\n                    .stream()\n                    .map(protocolMethodData -> protocolMethodData.toObject(AgentInsight.class))\n                    .collect(Collectors.toList()),\n                pagedResponse.getContinuationToken(), null));\n        });\n    }",
+      "contentHash": "c9d5c7d936cf9b2ffe6f00e978426f57e86a7f3851939de5d3fe5114768a3bff",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsAsyncClient.java",
+      "startLine": 1465,
+      "endLine": 1543,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "48fe2cf930c96b3ba723651916441dac0a871ba8382ba611e8dfa6399779a4df"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsClient.java",
+      "text": "    /**\n     * List Agent Insights runs for a monitor.\n     *\n     * @param options The monitor identifier and optional filters for listing runs.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response data for a requested list of items as paginated response with {@link PagedIterable}.\n     */\n    @ServiceMethod(returns = ReturnType.COLLECTION)\n    public PagedIterable<AgentInsightRun> listAgentInsightRuns(ListAgentInsightRunsOptions options) {\n        RequestOptions requestOptions = new RequestOptions();\n        String monitorId = options.getMonitorId();\n        String after = options.getAfter();\n        String before = options.getBefore();\n        Integer limit = options.getLimit();\n        PageOrder order = options.getOrder();\n        JobStatus status = options.getStatus();\n        AgentInsightRunTrigger trigger = options.getTrigger();\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (status != null) {\n            requestOptions.addQueryParam(\"status\", status.toString(), false);\n        }\n        if (trigger != null) {\n            requestOptions.addQueryParam(\"trigger\", trigger.toString(), false);\n        }\n        return serviceClient.listAgentInsightRuns(after, monitorId, requestOptions)\n            .mapPage(bodyItemValue -> bodyItemValue.toObject(AgentInsightRun.class));\n    }",
+      "contentHash": "a0b522869991a148957bbd783db59e55038c9a687a9aa719c3717adcfcc3e131",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsClient.java",
+      "startLine": 1354,
+      "endLine": 1393,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b8e2752017436e495d407d085faa5655cf808ed33196475398187b2c6f189506"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsClient.java",
+      "text": "    /**\n     * List current insights for a monitor. Filter types combine with AND; values within each list combine with OR.\n     *\n     * @param options The monitor identifier and optional filters for listing insights.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return the response data for a requested list of items as paginated response with {@link PagedIterable}.\n     */\n    @ServiceMethod(returns = ReturnType.COLLECTION)\n    public PagedIterable<AgentInsight> listAgentInsights(ListAgentInsightsOptions options) {\n        RequestOptions requestOptions = new RequestOptions();\n        String monitorId = options.getMonitorId();\n        String after = options.getAfter();\n        String before = options.getBefore();\n        Integer limit = options.getLimit();\n        PageOrder order = options.getOrder();\n        List<String> categories = options.getCategories();\n        List<AgentInsightSeverity> severities = options.getSeverities();\n        List<AgentInsightStatus> statuses = options.getStatuses();\n        Boolean includeDetails = options.isIncludeDetails();\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (categories != null) {\n            requestOptions.addQueryParam(\"categories\",\n                categories.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (severities != null) {\n            requestOptions.addQueryParam(\"severities\",\n                severities.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (statuses != null) {\n            requestOptions.addQueryParam(\"statuses\",\n                statuses.stream()\n                    .map(paramItemValue -> Objects.toString(paramItemValue, \"\"))\n                    .collect(Collectors.joining(\",\")),\n                false);\n        }\n        if (includeDetails != null) {\n            requestOptions.addQueryParam(\"include_details\", String.valueOf(includeDetails), false);\n        }\n        return serviceClient.listAgentInsights(after, monitorId, requestOptions)\n            .mapPage(bodyItemValue -> bodyItemValue.toObject(AgentInsight.class));\n    }",
+      "contentHash": "7caa26c138ae05b1da04c490ed168786e4122697dd0d286bdfe16fde7898f7ae",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsClient.java",
+      "startLine": 1395,
+      "endLine": 1454,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3a034e58dd8aa42d125bad0ddc839759c37e3ab8ef76a0079c9a8ce899976dfe"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Enables or disables preview feature headers for non-beta preview APIs.\n     * <p>\n     * Beta clients always add their required {@code Foundry-Features} header.\n     *\n     * @param allowPreview {@code true} to automatically add the appropriate {@code Foundry-Features} header to\n     * supported non-beta preview requests.\n     * @return the AIProjectClientBuilder.\n     */\n    public AIProjectClientBuilder allowPreview(boolean allowPreview) {\n        this.allowPreview = allowPreview;\n        return this;\n    }",
+      "contentHash": "c185209de5a2433b3909cbcc59f1f66c32ef6bfa4c5c5c9e9a56ab168ad3c7fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 133,
+      "endLine": 145,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6dcd637678e4848e0dedf151082526008cc0f03614be4421abbfdd944d9f1955"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private AIProjectClientImpl buildInnerClient(String previewFeatures) {\n        this.validateClient();\n        if (CoreUtils.isNullOrEmpty(previewFeatures)) {\n            return buildInnerClient();\n        }\n        HttpPipeline localPipeline = resolvePipeline(previewFeatures);\n        AIProjectsServiceVersion localServiceVersion\n            = (serviceVersion != null) ? serviceVersion : AIProjectsServiceVersion.getLatest();\n        AIProjectClientImpl client = new AIProjectClientImpl(localPipeline,\n            JacksonAdapter.createDefaultSerializerAdapter(), this.endpoint, localServiceVersion);\n        return client;\n    }",
+      "contentHash": "7f0c142b1fa309b30af6acb93f9dcd8e426b09e3472846fae31a7badb96533fe",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 341,
+      "endLine": 352,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6895fff41f4c48ae70d57773fd4adbee1b4f97321133bde4933ea29397f304db"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private HttpPipeline resolvePipeline(String foundryFeatures) {\n        HttpPipeline localPipeline = pipeline != null ? pipeline : createHttpPipeline();\n        HttpPipelinePolicy foundryFeaturesPolicy = FoundryPolicyHelper.createFoundryFeaturesPolicy(foundryFeatures);\n        return FoundryPolicyHelper.prependPolicy(localPipeline, foundryFeaturesPolicy);\n    }",
+      "contentHash": "f39045b34bbd7def912fac47a34fb0b770c71c68a6636dd639f42e6c94e82908",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 399,
+      "endLine": 403,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "508b85d0e6a056e5198f52937f04cba64631077857b9d86b77aa8d66bf6e0715"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private com.openai.core.http.HttpClient createOpenAIHttpClient(String foundryFeatures) {\n        HttpPipeline localPipeline = resolvePipeline(foundryFeatures);\n        if (pipeline != null && tokenCredential != null) {\n            localPipeline = FoundryPolicyHelper.prependPolicy(localPipeline,\n                new BearerTokenAuthenticationPolicy(tokenCredential, DEFAULT_SCOPES));\n        }\n        return HttpClientHelper.mapToOpenAIHttpClient(localPipeline);\n    }",
+      "contentHash": "95c616debecae67452dfc7941fda4bf532d1b46001fd8952ff4fff526580189c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 405,
+      "endLine": 412,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8fca8af17090feb08840d7aad10f6b0c4ca267a78503a5a0ea58057db6afc058"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of DatasetsAsyncClient class.\n     * <p>\n     * Preview data generation features require {@link #allowPreview(boolean) allowPreview(true)}. By default, the\n     * client does not add a {@code Foundry-Features} header.\n     *\n     * @return an instance of DatasetsAsyncClient.\n     */\n    public DatasetsAsyncClient buildDatasetsAsyncClient() {\n        return new DatasetsAsyncClient(\n            buildInnerClient(allowPreview ? DATA_GENERATION_JOBS_PREVIEW_FEATURES : null).getDatasets());\n    }",
+      "contentHash": "fdfa396a650dc5875cfd49c7522f590f66e83bcf440061bb733b1a5006e929c7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 424,
+      "endLine": 435,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "af869aa646f4ec5e84b44fe5f37f6e2b7f7dd9c0e266a953065eef23ecdc754c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of EvaluationRulesAsyncClient class.\n     *\n     * @return an instance of EvaluationRulesAsyncClient.\n     */\n    public EvaluationRulesAsyncClient buildEvaluationRulesAsyncClient() {\n        return new EvaluationRulesAsyncClient(\n            buildInnerClient(allowPreview ? EVALUATIONS_PREVIEW_FEATURES : null).getEvaluationRules());\n    }",
+      "contentHash": "6f1222647e78685d24b742d0ab16bb3d02842ce3c042c058e07559437dc54dbf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 457,
+      "endLine": 465,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "bdfbab28597e100662dfdf8e370a1b4fded061a169f2a1a48acba065be9997e5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of DatasetsClient class.\n     * <p>\n     * Preview data generation features require {@link #allowPreview(boolean) allowPreview(true)}. By default, the\n     * client does not add a {@code Foundry-Features} header.\n     *\n     * @return an instance of DatasetsClient.\n     */\n    public DatasetsClient buildDatasetsClient() {\n        return new DatasetsClient(\n            buildInnerClient(allowPreview ? DATA_GENERATION_JOBS_PREVIEW_FEATURES : null).getDatasets());\n    }",
+      "contentHash": "a361bfbdf1b2d512396e402f8a8b22f7daba83980c3772a41a749e9ec558c0f1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 477,
+      "endLine": 488,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "830f1e938d68d2f75857b1f772642d08d4b93ff5ea18e8716f25d3bacef244b4"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of EvaluationRulesClient class.\n     *\n     * @return an instance of EvaluationRulesClient.\n     */\n    public EvaluationRulesClient buildEvaluationRulesClient() {\n        return new EvaluationRulesClient(\n            buildInnerClient(allowPreview ? EVALUATIONS_PREVIEW_FEATURES : null).getEvaluationRules());\n    }",
+      "contentHash": "8fc4f22cfbf6eb5ceaab83986be1433dee5d5479c4e39c5ea9cfc9c72d010eb5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 510,
+      "endLine": 518,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "791a5e374a88da02556416ecaf2591349cb8ea047cb555773fe628abc54fab51"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of OpenAIClient class with a default setup for OpenAI.\n     * The base URL is set to {@code {endpoint}/openai/v1}.\n     *\n     * @return an instance of OpenAIClient\n     */\n    public OpenAIClient buildOpenAIClient() {\n        return getOpenAIClientBuilder(null).build()\n            .withOptions(optionBuilder -> optionBuilder.httpClient(createOpenAIHttpClient(null)));\n    }",
+      "contentHash": "faae1d7d16a0aeb8f91834fafa6bf911461445e09b9ebd74ddabc3d6c5019171",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 520,
+      "endLine": 529,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "77fa3405f04a6954930cad61d7d5225b955938b09ba2f5400dfdb5d6a787e020"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of OpenAIClient class configured to use the specified agent's endpoint.\n     * The base URL is set to {@code {endpoint}/agents/{agentName}/endpoint/protocols/openai}.\n     *\n     * @param agentName the name of the agent whose endpoint to target. Must not be null or empty.\n     * @return an instance of OpenAIClient\n     * @throws IllegalArgumentException if agentName is null or empty.\n     */\n    public OpenAIClient buildAgentScopedOpenAIClient(String agentName) {\n        if (CoreUtils.isNullOrEmpty(agentName)) {\n            throw LOGGER.logExceptionAsError(new IllegalArgumentException(\"'agentName' cannot be empty.\"));\n        }\n        return getOpenAIClientBuilder(agentName).build()\n            .withOptions(optionBuilder -> optionBuilder.httpClient(createOpenAIHttpClient(null)));\n    }",
+      "contentHash": "32a474d7a84b5131def4b362f463f23bcba3aeeefb5590f2be120cd91d7f366b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 531,
+      "endLine": 545,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "2fe92325b66fe26c84bb19e1414085e922460e3969420e66222db5907e15abcf"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of OpenAIAsyncClient class with a default setup for OpenAI.\n     * The base URL is set to {@code {endpoint}/openai/v1}.\n     *\n     * @return an instance of OpenAIAsyncClient\n     */\n    public OpenAIClientAsync buildOpenAIAsyncClient() {\n        return getOpenAIAsyncClientBuilder(null).build()\n            .withOptions(optionBuilder -> optionBuilder.httpClient(createOpenAIHttpClient(null)));\n    }",
+      "contentHash": "78fb376310edfb08f20472ce4e536548aa6a219e7b76b63caa42c8099ab60cce",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 547,
+      "endLine": 556,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e5cd00caf9d277fd5bd17e31b01b034ec5c01f5ffe7f92937ae120e1e829f354"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of OpenAIAsyncClient class configured to use the specified agent's endpoint.\n     * The base URL is set to {@code {endpoint}/agents/{agentName}/endpoint/protocols/openai}.\n     *\n     * @param agentName the name of the agent whose endpoint to target. Must not be null or empty.\n     * @return an instance of OpenAIAsyncClient\n     * @throws IllegalArgumentException if agentName is null or empty.\n     */\n    public OpenAIClientAsync buildAgentScopedOpenAIAsyncClient(String agentName) {\n        if (CoreUtils.isNullOrEmpty(agentName)) {\n            throw LOGGER.logExceptionAsError(new IllegalArgumentException(\"'agentName' cannot be empty.\"));\n        }\n        return getOpenAIAsyncClientBuilder(agentName).build()\n            .withOptions(optionBuilder -> optionBuilder.httpClient(createOpenAIHttpClient(null)));\n    }",
+      "contentHash": "18a7868209961a20b3185c6bed7a9b402fc747087a1f63961cdac602c99edc55",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 558,
+      "endLine": 572,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4d4e05ca6236762df52285788766b00c496113c3fa444d485af9207035455256"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private String getDefaultBaseUrl() {\n        return this.endpoint + (this.endpoint.endsWith(\"/\") ? \"openai/v1\" : \"/openai/v1\");\n    }",
+      "contentHash": "97901fa96ec0c108569863d3d9c091c0b7259a4e1f74bc47533a4d7e2fc45453",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 574,
+      "endLine": 576,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "a5410adb58fbbc749648b9d3229f43446899790f8401cede355ca86f948c2f0e"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private String getAgentEndpointBaseUrl(String agentName) {\n        String base\n            = this.endpoint.endsWith(\"/\") ? this.endpoint.substring(0, this.endpoint.length() - 1) : this.endpoint;\n        return base + \"/agents/\" + agentName + \"/endpoint/protocols/openai\";\n    }",
+      "contentHash": "5cf1c3ce5551b0386b92aebfca21b472a4e0b24941110fcefeb58004091f782f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 578,
+      "endLine": 582,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5f7893b271157328c7cc021c0d466775e4069a658c1dc7225bce5b8c3b7a3e75"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private OpenAIOkHttpClient.Builder getOpenAIClientBuilder(String agentName) {\n        OpenAIOkHttpClient.Builder builder = OpenAIOkHttpClient.builder()\n            .credential(BearerTokenCredential.create(PIPELINE_AUTHENTICATION_PLACEHOLDER));\n        builder.baseUrl(CoreUtils.isNullOrEmpty(agentName) ? getDefaultBaseUrl() : getAgentEndpointBaseUrl(agentName));\n        // We set the builder retries to 0 to avoid conflicts with the retry policy added through the HttpPipeline.\n        builder.maxRetries(0);\n        return builder;\n    }",
+      "contentHash": "0653778071d0a63b5f98db698c97717b2704a51d4bdf0c4fb278881dd959b13f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 584,
+      "endLine": 591,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "0143472f1ce65a64ceaac88037632021cc72021be9848be79e9d0e6827c4a9ea"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    private OpenAIOkHttpClientAsync.Builder getOpenAIAsyncClientBuilder(String agentName) {\n        OpenAIOkHttpClientAsync.Builder builder = OpenAIOkHttpClientAsync.builder()\n            .credential(BearerTokenCredential.create(PIPELINE_AUTHENTICATION_PLACEHOLDER));\n        builder.baseUrl(CoreUtils.isNullOrEmpty(agentName) ? getDefaultBaseUrl() : getAgentEndpointBaseUrl(agentName));\n        // We set the builder retries to 0 to avoid conflicts with the retry policy added through the HttpPipeline.\n        builder.maxRetries(0);\n        return builder;\n    }",
+      "contentHash": "3f2ed19701cbf4641923fb97f73918e05e93276bc8ece19cf7fff9f2238bae93",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 593,
+      "endLine": 600,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cf7970d699f8e95b301e07d73768109a98704d493e0d0ec57bcf3103ac084502"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaModelsAsyncClient class.\n     *\n     * @return an instance of BetaModelsAsyncClient.\n     */\n    private BetaModelsAsyncClient buildBetaModelsAsyncClient() {\n        return new BetaModelsAsyncClient(buildInnerClient(MODELS_PREVIEW_FEATURES).getBetaModels());\n    }",
+      "contentHash": "fdeab2a24472f36568ee537a83fc9ec3fd1d3937a426e4d14e25549deceb3d20",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 604,
+      "endLine": 611,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "0bc9752335a46027dc5db6a849085937eb00ee137c91c4e0faee445797b51515"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaRedTeamsAsyncClient class.\n     *\n     * @return an instance of BetaRedTeamsAsyncClient.\n     */\n    private BetaRedTeamsAsyncClient buildBetaRedTeamsAsyncClient() {\n        return new BetaRedTeamsAsyncClient(buildInnerClient(RED_TEAMS_PREVIEW_FEATURES).getBetaRedTeams());\n    }",
+      "contentHash": "fb273c28db759fe4a7fe25c512820dfdb7e076537c858ebb17688940ad607189",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 613,
+      "endLine": 620,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6832d664cd5b8e22a3c76a290a35b716f1df5b4d714dcdf5aa61bd48d77c6ef9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaEvaluationTaxonomiesAsyncClient class.\n     *\n     * @return an instance of BetaEvaluationTaxonomiesAsyncClient.\n     */\n    private BetaEvaluationTaxonomiesAsyncClient buildBetaEvaluationTaxonomiesAsyncClient() {\n        return new BetaEvaluationTaxonomiesAsyncClient(\n            buildInnerClient(EVALUATIONS_PREVIEW_FEATURES).getBetaEvaluationTaxonomies());\n    }",
+      "contentHash": "6eda473d201d0372899ca095261f45c3948e66f13bef57894df78a00e4a8b599",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 622,
+      "endLine": 630,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "dcb169da09da1ebaa1b8190c51e83f25605a6600b1a2efb17af34f9cd2e574c5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaEvaluatorsAsyncClient class.\n     *\n     * @return an instance of BetaEvaluatorsAsyncClient.\n     */\n    private BetaEvaluatorsAsyncClient buildBetaEvaluatorsAsyncClient() {\n        return new BetaEvaluatorsAsyncClient(buildInnerClient(EVALUATIONS_PREVIEW_FEATURES).getBetaEvaluators());\n    }",
+      "contentHash": "6959851a577bb757f0007bac972d9220a40af9d5a6cdb82f8b01c4a3536cf931",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 632,
+      "endLine": 639,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cf66052ad2621a500403668be5549906cf70a2f170ed9bf71a371848ac996c26"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaInsightsAsyncClient class.\n     *\n     * @return an instance of BetaInsightsAsyncClient.\n     */\n    private BetaInsightsAsyncClient buildBetaInsightsAsyncClient() {\n        return new BetaInsightsAsyncClient(buildInnerClient(INSIGHTS_PREVIEW_FEATURES).getBetaInsights());\n    }",
+      "contentHash": "5f6e3f8c401735caeedd64a38ebfacca6a840f3ad456bdff87ad4177e9190f5d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 641,
+      "endLine": 648,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ffc5f3bce2598fb8b090d90bc9fc8e9acd104ad1ef652b7c4faad92324fb755b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaSchedulesAsyncClient class.\n     *\n     * @return an instance of BetaSchedulesAsyncClient.\n     */\n    private BetaSchedulesAsyncClient buildBetaSchedulesAsyncClient() {\n        return new BetaSchedulesAsyncClient(buildInnerClient(SCHEDULES_PREVIEW_FEATURES).getBetaSchedules());\n    }",
+      "contentHash": "280104e4ef70f7fad49e0dec551e23474b3e41cf8ad2c565357826005e1c41d6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 650,
+      "endLine": 657,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8d1087e1abd903e837606a1f4ddde9e4bfb29efad31700928dd92085b7fbde26"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaRoutinesAsyncClient class.\n     *\n     * @return an instance of BetaRoutinesAsyncClient.\n     */\n    private BetaRoutinesAsyncClient buildBetaRoutinesAsyncClient() {\n        return new BetaRoutinesAsyncClient(buildInnerClient(ROUTINES_PREVIEW_FEATURES).getBetaRoutines());\n    }",
+      "contentHash": "56914c45701fda45b50d649dc23326ffcb8b3c9a6d80cf29944ee1e197987e74",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 659,
+      "endLine": 666,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4296d2406dbe91ee526339a4296d36f3a8ca54287e2acde1c9b7903eef916e33"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaModelsClient class.\n     *\n     * @return an instance of BetaModelsClient.\n     */\n    private BetaModelsClient buildBetaModelsClient() {\n        return new BetaModelsClient(buildInnerClient(MODELS_PREVIEW_FEATURES).getBetaModels());\n    }",
+      "contentHash": "98dd7f1895fd2eeb32081e873d7165913a3ffa62882d170d65f7422f340211b0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 668,
+      "endLine": 675,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b59b83988ee9768a15449cd554eb73968be5d0ba37f56b5a0df6b831fdf1a5a7"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaRedTeamsClient class.\n     *\n     * @return an instance of BetaRedTeamsClient.\n     */\n    private BetaRedTeamsClient buildBetaRedTeamsClient() {\n        return new BetaRedTeamsClient(buildInnerClient(RED_TEAMS_PREVIEW_FEATURES).getBetaRedTeams());\n    }",
+      "contentHash": "9e51a487a1d8d8e21f0ba992361622cf7452fecebe5ac009cbc24aee1ff4fbdf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 677,
+      "endLine": 684,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "2989dad4ba2f3f6050ba1fed93b840485d50090c2fb484ecd62f6d2788e30e8f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaEvaluationTaxonomiesClient class.\n     *\n     * @return an instance of BetaEvaluationTaxonomiesClient.\n     */\n    private BetaEvaluationTaxonomiesClient buildBetaEvaluationTaxonomiesClient() {\n        return new BetaEvaluationTaxonomiesClient(\n            buildInnerClient(EVALUATIONS_PREVIEW_FEATURES).getBetaEvaluationTaxonomies());\n    }",
+      "contentHash": "b2e795bf83b3d5156d2062251d9223fa4edf193fecc4d4f63cda4591ccec4581",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 686,
+      "endLine": 694,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1e7163627a546a1f69c5b24678e07fde073bce73465c7caeb0c8fbf9993a7769"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaEvaluatorsClient class.\n     *\n     * @return an instance of BetaEvaluatorsClient.\n     */\n    private BetaEvaluatorsClient buildBetaEvaluatorsClient() {\n        return new BetaEvaluatorsClient(buildInnerClient(EVALUATIONS_PREVIEW_FEATURES).getBetaEvaluators());\n    }",
+      "contentHash": "6e606145a5caf24a345920f247d8cb2215e1cbd64ba4541acd0cc9a45eb28758",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 696,
+      "endLine": 703,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cf0a29ce66653fc5b53bf13b652b51da73d07f67cc328ddd117bb6a448646c1f"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "text": "    /**\n     * Builds an instance of BetaInsightsClient class.\n     *\n     * @return an instance of BetaInsightsClient.\n     */\n    private BetaInsightsClient buildBetaInsightsClient() {\n        return new BetaInsightsClient(buildInnerClient(INSIGHTS_PREVIEW_FEATURES).getBetaInsights());\n    }",
+      "contentHash": "846030e15fd167962e45cba95c4ee2887b18a600ed56b9eb4240283abf9d0a60",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 705,
+      "endLine": 712,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "a311ea8d19a9d11ff9e7c27fb3a158ab5f6aa2f87c192e6e23ef069d080e868f"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/azure-ai-projects/customizations/pom.xml",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-code-customization-parent</artifactId>\n    <version>1.0.0-beta.1</version> <!-- {x-version-update;com.azure:azure-code-customization-parent;current} -->\n    <relativePath>../../../parents/azure-code-customization-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure.tools</groupId>\n  <artifactId>azure-ai-projects-customizations</artifactId>\n  <version>1.2.0-beta.1</version>\n  <packaging>jar</packaging>\n</project>",
+      "contentHash": "9dbbd1ee57fa4405081581667e3a91b937d71f63817c9fcad7dc3bab52438e21",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/customizations/pom.xml"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/pom.xml",
+      "text": "<!--\n ~ Copyright (c) Microsoft Corporation. All rights reserved.\nLicensed under the MIT License.\nCode generated by Microsoft (R) TypeSpec Code Generator.\n -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-client-sdk-parent</artifactId>\n    <version>1.7.0</version> <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->\n    <relativePath>../../parents/azure-client-sdk-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure</groupId>\n  <artifactId>azure-ai-projects</artifactId>\n  <version>2.12.0-beta.1</version> <!-- {x-version-update;com.azure:azure-ai-projects;current} -->\n  <packaging>jar</packaging>\n\n  <name>Microsoft Azure SDK for Projects</name>\n  <description>This package contains Microsoft Azure Projects client library.</description>\n  <url>https://github.com/Azure/azure-sdk-for-java</url>\n\n  <licenses>\n    <license>\n      <name>The MIT License (MIT)</name>\n      <url>http://opensource.org/licenses/MIT</url>\n      <distribution>repo</distribution>\n    </license>\n  </licenses>\n\n  <scm>\n    <url>https://github.com/Azure/azure-sdk-for-java</url>\n    <connection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</connection>\n    <developerConnection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</developerConnection>\n    <tag>HEAD</tag>\n  </scm>\n  <developers>\n    <developer>\n      <id>microsoft</id>\n      <name>Microsoft</name>\n    </developer>\n  </developers>\n\n\n  <properties>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n\n    <jacoco.min.linecoverage>0.0</jacoco.min.linecoverage>\n    <jacoco.min.branchcoverage>0.0</jacoco.min.branchcoverage>\n    <javaModulesSurefireArgLine>\n      --add-exports com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n      --add-opens com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n    </javaModulesSurefireArgLine>\n    <surefire.useModulePath>false</surefire.useModulePath>\n  </properties>\n  <dependencies>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core</artifactId>\n      <version>1.62.0</version> <!-- {x-version-update;com.azure:azure-core;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-netty</artifactId>\n      <version>1.18.0</version> <!-- {x-version-update;com.azure:azure-core-http-netty;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-storage-blob</artifactId>\n      <version>12.37.3</version> <!-- {x-version-update;com.azure:azure-storage-blob;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-ai-agents</artifactId>\n      <version>2.12.0-beta.1</version>  <!-- {x-version-update;com.azure:azure-ai-agents;current} -->\n    </dependency>\n    <dependency>\n      <groupId>com.openai</groupId>\n      <artifactId>openai-java</artifactId>\n      <version>4.119.0</version> <!-- {x-version-update;com.openai:openai-java;external_dependency} -->\n    </dependency>\n\n    <!-- test Dependencies -->\n\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-identity</artifactId>\n      <version>1.19.1</version> <!-- {x-version-update;com.azure:azure-identity;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-test</artifactId>\n      <version>1.27.0-beta.21</version> <!-- {x-version-update;com.azure:azure-core-test;dependency} -->\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <testResources>\n      <testResource>\n        <directory>src/test/resources</directory>\n      </testResource>\n      <testResource>\n        <directory>src/samples/resources</directory>\n      </testResource>\n    </testResources>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-enforcer-plugin</artifactId>\n        <version>3.6.3</version> <!-- {x-version-update;org.apache.maven.plugins:maven-enforcer-plugin;external_dependency} -->\n        <configuration>\n          <rules>\n            <bannedDependencies>\n              <includes>\n                <include>com.openai:openai-java:[4.119.0]</include> <!-- {x-include-update;com.openai:openai-java;external_dependency} -->\n              </includes>\n            </bannedDependencies>\n          </rules>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.revapi</groupId>\n        <artifactId>revapi-maven-plugin</artifactId>\n        <version>0.15.1</version> <!-- {x-version-update;org.revapi:revapi-maven-plugin;external_dependency} -->\n        <configuration>\n          <pipelineConfiguration>\n            <filters>\n              <include combine.children=\"append\">\n                <item>revapi.filter</item>\n              </include>\n            </filters>\n          </pipelineConfiguration>\n        </configuration>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n",
+      "contentHash": "5c4f48721d0e818101107d301587ef994c2529027b258050ca423989ed856854",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/pom.xml"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-java-azure-ai-projects\ncommit: 4cc015901d05fa33f72a4c24f0fcd6b1ba441e64\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/sdk-common\n- specification/ai-foundry/data-plane/Foundry/src/agent-insights\n- specification/ai-foundry/data-plane/Foundry/src/agents-session-files\n- specification/ai-foundry/data-plane/Foundry/src/common\n- specification/ai-foundry/data-plane/Foundry/src/connections\n- specification/ai-foundry/data-plane/Foundry/src/data_generation_jobs\n- specification/ai-foundry/data-plane/Foundry/src/datasets\n- specification/ai-foundry/data-plane/Foundry/src/deployments\n- specification/ai-foundry/data-plane/Foundry/src/evaluation-rules\n- specification/ai-foundry/data-plane/Foundry/src/evaluation-taxonomies\n- specification/ai-foundry/data-plane/Foundry/src/evaluators\n- specification/ai-foundry/data-plane/Foundry/src/indexes\n- specification/ai-foundry/data-plane/Foundry/src/insights\n- specification/ai-foundry/data-plane/Foundry/src/memory-stores\n- specification/ai-foundry/data-plane/Foundry/src/models\n- specification/ai-foundry/data-plane/Foundry/src/openai\n- specification/ai-foundry/data-plane/Foundry/src/red-teams\n- specification/ai-foundry/data-plane/Foundry/src/routines\n- specification/ai-foundry/data-plane/Foundry/src/schedules\n- specification/ai-foundry/data-plane/Foundry/src/skills\n- specification/ai-foundry/data-plane/Foundry/src/toolboxes\n- specification/ai-foundry/data-plane/Foundry/src/tools\n",
+      "contentHash": "e0af0a597ab715a57dcef15a256c6e03f658715babe544a8305d988a24ee9c4d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/ai/azure-ai-projects/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "b925a1603dd790954c2716e7588f92cc7fc7d96c6034f8b05f85d7c6a6e01607",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "2cd8c7a66103689a13f70b72789437841ca5778105466a463434a82126a73f02",
+        "category": "LRO / polling",
+        "subtype": "Operation status adapter",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "explanation": "Replaces sync/async Operation-Location poll overrides so each delegates to the base poller and passes the result through ProjectsServicePollUtils.remapStatus.",
+        "handwrittenRationale": "ProjectsCustomizations extends Customization and explicitly removes and adds the poll method bodies.",
+        "symbols": [
+          "OperationLocationPollingStrategy.poll",
+          "SyncOperationLocationPollingStrategy.poll"
+        ],
+        "evidence": [
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 39,
+            "endLine": 64
+          }
+        ]
+      },
+      {
+        "key": "ec6cd9dce4601493e7d3e7a5f82ba83cba4efada8bb5a3f0ce3a8c2d9e4e2409",
+        "category": "Pagination",
+        "subtype": "Explicit has_more termination",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "explanation": "Replaces generated getNextLink bodies to stop when top-level has_more is false, otherwise traverse the provided path; a RuntimeException also produces no next link.",
+        "handwrittenRationale": "The customization explicitly sets generated continuation-method bodies and requires at least one match.",
+        "symbols": [
+          "ProjectsCustomizations.stopPagingWhenHasMoreIsFalse"
+        ],
+        "evidence": [
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 67,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "f63bdb089833e234355254c25b2b1c16ed58fb7268325a10fcb95ebdb1212725",
+        "category": "Model overrides",
+        "subtype": "Protected base constructors",
+        "pattern": "polymorphic-base-type-override",
+        "generatorAddressable": "yes",
+        "explanation": "Changes public constructors on seventeen named polymorphic base models to protected.",
+        "handwrittenRationale": "The script explicitly enumerates the models, selects public constructors and changes their modifiers.",
+        "symbols": [
+          "ProjectsCustomizations.protectPolymorphicBaseConstructors"
+        ],
+        "evidence": [
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 95,
+            "endLine": 109
+          }
+        ]
+      },
+      {
+        "key": "abc88119d77a4791abf7d07aed552e78f4cade6ac757f5bb4f12a426682a47f4",
+        "category": "Other",
+        "subtype": "Preview annotations by client name",
+        "pattern": "preview-api-annotation",
+        "generatorAddressable": "yes",
+        "explanation": "Adds Beta annotations with preview warning text to generated package classes whose names begin with Beta and end with Client.",
+        "handwrittenRationale": "The script adds the import and annotation through AST edits.",
+        "symbols": [
+          "ProjectsCustomizations.annotateBetaClients"
+        ],
+        "evidence": [
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 112,
+            "endLine": 124
+          }
+        ]
+      },
+      {
+        "key": "3601041fe78113d92db0876ea07e1b6a4acc95bf0e7a309c82c93cbeaba09eb9",
+        "category": "Other",
+        "subtype": "Preview annotations from metadata",
+        "pattern": "preview-api-annotation",
+        "generatorAddressable": "yes",
+        "explanation": "Loads semicolon-separated beta metadata and annotates matching types or fields and their get/is/set accessors, translating underscore names to camel case; missing classes are skipped and missing requested fields fail customization.",
+        "handwrittenRationale": "The customization explicitly reads annotation metadata and adds annotations to generated AST nodes.",
+        "symbols": [
+          "ProjectsCustomizations.annotateBetaFields",
+          "ProjectsCustomizations.annotateMember",
+          "ProjectsCustomizations.loadBetaAnnotations"
+        ],
+        "evidence": [
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 127,
+            "endLine": 183
+          },
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 195,
+            "endLine": 210
+          },
+          {
+            "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+            "startLine": 223,
+            "endLine": 282
+          }
+        ]
+      },
+      {
+        "key": "0e01293f3cf765469fda0adc01bdfacfe1f5a4af496b076c9447a3f8cd873445",
+        "category": "Other",
+        "subtype": "Opt-in preview request headers",
+        "pattern": "prefer-header-options",
+        "generatorAddressable": "yes",
+        "explanation": "Adds allowPreview-controlled dataset/evaluation-rule client construction using feature identifiers; nonempty features select a pipeline prepended with the Foundry feature policy.",
+        "handwrittenRationale": "The unannotated builder excerpts contain explicit service feature gating and policy composition, not merely ordinary generated sub-client forwarding.",
+        "symbols": [
+          "AIProjectClientBuilder.allowPreview",
+          "AIProjectClientBuilder.buildInnerClient(String)",
+          "AIProjectClientBuilder.resolvePipeline",
+          "AIProjectClientBuilder.buildDatasetsClient",
+          "AIProjectClientBuilder.buildDatasetsAsyncClient",
+          "AIProjectClientBuilder.buildEvaluationRulesClient",
+          "AIProjectClientBuilder.buildEvaluationRulesAsyncClient"
+        ],
+        "evidence": [
+          {
+            "id": "6dcd637678e4848e0dedf151082526008cc0f03614be4421abbfdd944d9f1955",
+            "startLine": 133,
+            "endLine": 145
+          },
+          {
+            "id": "6895fff41f4c48ae70d57773fd4adbee1b4f97321133bde4933ea29397f304db",
+            "startLine": 341,
+            "endLine": 351
+          },
+          {
+            "id": "508b85d0e6a056e5198f52937f04cba64631077857b9d86b77aa8d66bf6e0715",
+            "startLine": 399,
+            "endLine": 403
+          },
+          {
+            "id": "af869aa646f4ec5e84b44fe5f37f6e2b7f7dd9c0e266a953065eef23ecdc754c",
+            "startLine": 432,
+            "endLine": 435
+          },
+          {
+            "id": "bdfbab28597e100662dfdf8e370a1b4fded061a169f2a1a48acba065be9997e5",
+            "startLine": 462,
+            "endLine": 465
+          },
+          {
+            "id": "830f1e938d68d2f75857b1f772642d08d4b93ff5ea18e8716f25d3bacef244b4",
+            "startLine": 485,
+            "endLine": 488
+          },
+          {
+            "id": "791a5e374a88da02556416ecaf2591349cb8ea047cb555773fe628abc54fab51",
+            "startLine": 515,
+            "endLine": 518
+          }
+        ]
+      },
+      {
+        "key": "2f7359941cd47e1082cf48b3c6ad51f58fd032f1547eb130664268572c896da4",
+        "category": "Other",
+        "subtype": "Mandatory beta request-feature selection",
+        "pattern": "prefer-header-options",
+        "generatorAddressable": "yes",
+        "explanation": "Private beta-client factories always pass feature constants for models, red teams, evaluation taxonomies, evaluators and insights, and for async schedules/routines, without consulting allowPreview.",
+        "handwrittenRationale": "These unannotated builder methods explicitly select service preview features before constructing each client; the shared feature-policy implementation is supplied.",
+        "symbols": [
+          "AIProjectClientBuilder.buildBetaModelsAsyncClient",
+          "AIProjectClientBuilder.buildBetaRedTeamsAsyncClient",
+          "AIProjectClientBuilder.buildBetaEvaluationTaxonomiesAsyncClient",
+          "AIProjectClientBuilder.buildBetaEvaluatorsAsyncClient",
+          "AIProjectClientBuilder.buildBetaInsightsAsyncClient",
+          "AIProjectClientBuilder.buildBetaSchedulesAsyncClient",
+          "AIProjectClientBuilder.buildBetaRoutinesAsyncClient",
+          "AIProjectClientBuilder.buildBetaModelsClient",
+          "AIProjectClientBuilder.buildBetaRedTeamsClient",
+          "AIProjectClientBuilder.buildBetaEvaluationTaxonomiesClient",
+          "AIProjectClientBuilder.buildBetaEvaluatorsClient",
+          "AIProjectClientBuilder.buildBetaInsightsClient"
+        ],
+        "evidence": [
+          {
+            "id": "508b85d0e6a056e5198f52937f04cba64631077857b9d86b77aa8d66bf6e0715",
+            "startLine": 399,
+            "endLine": 403
+          },
+          {
+            "id": "0bc9752335a46027dc5db6a849085937eb00ee137c91c4e0faee445797b51515",
+            "startLine": 609,
+            "endLine": 611
+          },
+          {
+            "id": "6832d664cd5b8e22a3c76a290a35b716f1df5b4d714dcdf5aa61bd48d77c6ef9",
+            "startLine": 618,
+            "endLine": 620
+          },
+          {
+            "id": "dcb169da09da1ebaa1b8190c51e83f25605a6600b1a2efb17af34f9cd2e574c5",
+            "startLine": 627,
+            "endLine": 630
+          },
+          {
+            "id": "cf66052ad2621a500403668be5549906cf70a2f170ed9bf71a371848ac996c26",
+            "startLine": 637,
+            "endLine": 639
+          },
+          {
+            "id": "ffc5f3bce2598fb8b090d90bc9fc8e9acd104ad1ef652b7c4faad92324fb755b",
+            "startLine": 646,
+            "endLine": 648
+          },
+          {
+            "id": "8d1087e1abd903e837606a1f4ddde9e4bfb29efad31700928dd92085b7fbde26",
+            "startLine": 655,
+            "endLine": 657
+          },
+          {
+            "id": "4296d2406dbe91ee526339a4296d36f3a8ca54287e2acde1c9b7903eef916e33",
+            "startLine": 664,
+            "endLine": 666
+          },
+          {
+            "id": "b59b83988ee9768a15449cd554eb73968be5d0ba37f56b5a0df6b831fdf1a5a7",
+            "startLine": 673,
+            "endLine": 675
+          },
+          {
+            "id": "2989dad4ba2f3f6050ba1fed93b840485d50090c2fb484ecd62f6d2788e30e8f",
+            "startLine": 682,
+            "endLine": 684
+          },
+          {
+            "id": "1e7163627a546a1f69c5b24678e07fde073bce73465c7caeb0c8fbf9993a7769",
+            "startLine": 691,
+            "endLine": 694
+          },
+          {
+            "id": "cf0a29ce66653fc5b53bf13b652b51da73d07f67cc328ddd117bb6a448646c1f",
+            "startLine": 701,
+            "endLine": 703
+          },
+          {
+            "id": "a311ea8d19a9d11ff9e7c27fb3a158ab5f6aa2f87c192e6e23ef069d080e868f",
+            "startLine": 710,
+            "endLine": 712
+          }
+        ]
+      },
+      {
+        "key": "df64e78bea9879877cc4301d18fa06e13f6ccd0a2d6c08ecc005b75a18bf5354",
+        "category": "Auth",
+        "subtype": "Azure pipeline authentication for OpenAI transport",
+        "pattern": "credential-auth-policy",
+        "generatorAddressable": "yes",
+        "explanation": "Maps the resolved Azure pipeline into an OpenAI HTTP client and prepends bearer authentication using DEFAULT_SCOPES when both a user pipeline and token credential are supplied.",
+        "handwrittenRationale": "The unannotated method explicitly bridges an external OpenAI HTTP client to Azure pipeline/authentication infrastructure rather than a generated service operation.",
+        "symbols": [
+          "AIProjectClientBuilder.createOpenAIHttpClient"
+        ],
+        "evidence": [
+          {
+            "id": "8fca8af17090feb08840d7aad10f6b0c4ca267a78503a5a0ea58057db6afc058",
+            "startLine": 405,
+            "endLine": 412
+          }
+        ]
+      },
+      {
+        "key": "dec6bb3dbbb5827b5e9ac51b1ac7438fcbd62fd12ea7ff8529d2596b8e312eab",
+        "category": "Convenience methods",
+        "subtype": "OpenAI client factories",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "explanation": "Constructs sync/async OpenAI clients for the default project scope and replaces their HTTP client with the Azure-pipeline adapter.",
+        "handwrittenRationale": "The unannotated factory methods implement external-client integration rather than normal generated REST client construction.",
+        "symbols": [
+          "AIProjectClientBuilder.buildOpenAIClient",
+          "AIProjectClientBuilder.buildOpenAIAsyncClient"
+        ],
+        "evidence": [
+          {
+            "id": "77fa3405f04a6954930cad61d7d5225b955938b09ba2f5400dfdb5d6a787e020",
+            "startLine": 526,
+            "endLine": 529
+          },
+          {
+            "id": "e5cd00caf9d277fd5bd17e31b01b034ec5c01f5ffe7f92937ae120e1e829f354",
+            "startLine": 553,
+            "endLine": 556
+          }
+        ]
+      },
+      {
+        "key": "6802793bec037ec42a81a9d8e6908d568a72ee9ed3fb5d70c27d953c92eb8d03",
+        "category": "Convenience methods",
+        "subtype": "Agent-scoped OpenAI clients",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "explanation": "Adds agent-scoped sync/async OpenAI factories that reject empty agent names, select the agent-specific builder and install the Azure-pipeline HTTP adapter.",
+        "handwrittenRationale": "The unannotated external-client factory methods contain explicit agent validation and transport integration.",
+        "symbols": [
+          "AIProjectClientBuilder.buildAgentScopedOpenAIClient",
+          "AIProjectClientBuilder.buildAgentScopedOpenAIAsyncClient"
+        ],
+        "evidence": [
+          {
+            "id": "2fe92325b66fe26c84bb19e1414085e922460e3969420e66222db5907e15abcf",
+            "startLine": 539,
+            "endLine": 545
+          },
+          {
+            "id": "4d4e05ca6236762df52285788766b00c496113c3fa444d485af9207035455256",
+            "startLine": 566,
+            "endLine": 572
+          }
+        ]
+      },
+      {
+        "key": "b05f169a59a47acdd719f14d35b93dc99f0d46bc7cfbe4d6f32fa6c74d1c80c4",
+        "category": "Other",
+        "subtype": "External-client endpoint derivation",
+        "pattern": "client-endpoint-normalization",
+        "generatorAddressable": "yes",
+        "explanation": "Derives a default openai/v1 base URL or an agents/{agentName}/endpoint/protocols/openai base URL, handling an existing trailing slash.",
+        "handwrittenRationale": "The unannotated builder helpers explicitly derive non-generated external-client endpoint paths.",
+        "symbols": [
+          "AIProjectClientBuilder.getDefaultBaseUrl",
+          "AIProjectClientBuilder.getAgentEndpointBaseUrl"
+        ],
+        "evidence": [
+          {
+            "id": "a5410adb58fbbc749648b9d3229f43446899790f8401cede355ca86f948c2f0e",
+            "startLine": 574,
+            "endLine": 576
+          },
+          {
+            "id": "5f7893b271157328c7cc021c0d466775e4069a658c1dc7225bce5b8c3b7a3e75",
+            "startLine": 578,
+            "endLine": 582
+          }
+        ]
+      },
+      {
+        "key": "afc556ddd3c53d4c86d44b2c944c0b99722b1638abb8dfdbf32878f6b4b62a80",
+        "category": "Retry / error handling",
+        "subtype": "Pipeline-owned retries and authentication placeholder",
+        "pattern": "retry-policy-tuning",
+        "generatorAddressable": "yes",
+        "explanation": "Builds sync/async OpenAI builders with a pipeline-authentication placeholder, selects default or agent base URLs and disables OpenAI retries to avoid duplicating Azure pipeline retry behavior.",
+        "handwrittenRationale": "The unannotated external-client builder helpers explicitly set maxRetries(0) and substitute a placeholder credential.",
+        "symbols": [
+          "AIProjectClientBuilder.getOpenAIClientBuilder",
+          "AIProjectClientBuilder.getOpenAIAsyncClientBuilder"
+        ],
+        "evidence": [
+          {
+            "id": "0143472f1ce65a64ceaac88037632021cc72021be9848be79e9d0e6827c4a9ea",
+            "startLine": 584,
+            "endLine": 591
+          },
+          {
+            "id": "cf7970d699f8e95b301e07d73768109a98704d493e0d0ec57bcf3103ac084502",
+            "startLine": 593,
+            "endLine": 600
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "2cd8c7a66103689a13f70b72789437841ca5778105466a463434a82126a73f02",
+        "status": "revised",
+        "reason": "The customization script replaces both poll methods and calls remapStatus on the base poll result (lines 39-64), but the helper body is not supplied. Neither a nonstandard status field nor a particular status mapping is established, so the status-field-selection pattern is too specific.",
+        "finding": {
+          "key": "2cd8c7a66103689a13f70b72789437841ca5778105466a463434a82126a73f02",
+          "category": "LRO / polling",
+          "subtype": "Polling result remapping",
+          "explanation": "Replaces the asynchronous and synchronous Operation-Location poll overrides with methods that delegate to the base poller and pass each poll result through ProjectsServicePollUtils.remapStatus; the remapping implementation is not supplied.",
+          "pattern": "lro-poller",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "ProjectsCustomizations extends Customization and explicitly removes the existing poll methods and adds replacement AST members.",
+          "symbols": [
+            "OperationLocationPollingStrategy.poll",
+            "SyncOperationLocationPollingStrategy.poll"
+          ],
+          "evidence": [
+            {
+              "id": "9175db19f8f9a919cf0053b9ff52878a67ae9b9d72055bcc42fd8fc4c534ac13",
+              "startLine": 39,
+              "endLine": 64
+            }
+          ]
+        }
+      },
+      {
+        "key": "ec6cd9dce4601493e7d3e7a5f82ba83cba4efada8bb5a3f0ce3a8c2d9e4e2409",
+        "status": "accepted",
+        "reason": "Lines 67-92 replace generated getNextLink bodies with an explicit has_more=false stop condition and path traversal, with null on runtime exceptions. This is a concrete paging behavior in the customization script, not a generated pager alone."
+      },
+      {
+        "key": "f63bdb089833e234355254c25b2b1c16ed58fb7268325a10fcb95ebdb1212725",
+        "status": "accepted",
+        "reason": "Lines 95-109 enumerate seventeen model names and explicitly change public constructors to protected via AST edits; the model-inheritance pattern includes protected base constructors."
+      },
+      {
+        "key": "abc88119d77a4791abf7d07aed552e78f4cade6ac757f5bb4f12a426682a47f4",
+        "status": "accepted",
+        "reason": "Lines 112-124 show the customization script selecting Beta-prefixed client classes and adding a Beta annotation with preview warning text, a distinct annotation edit."
+      },
+      {
+        "key": "3601041fe78113d92db0876ea07e1b6a4acc95bf0e7a309c82c93cbeaba09eb9",
+        "status": "accepted",
+        "reason": "Lines 127-183 and 223-282 show metadata-driven class or field annotations, including accessors, with underscore-to-camel-case handling in lines 195-210. This is a separate preview-annotation mechanism from the Beta client-name rule; the metadata file itself is not supplied."
+      },
+      {
+        "key": "0e01293f3cf765469fda0adc01bdfacfe1f5a4af496b076c9447a3f8cd873445",
+        "status": "inconclusive",
+        "reason": "Builder excerpts show allowPreview selecting feature constants and resolvePipeline prepending a policy (lines 133-145, 341-351, 399-403, 432-435, 462-465, 485-488, 515-518), but all builder snippets have unknown provenance. No neighboring @Generated contrast or customization-script edit establishes that these builder members are handwritten; the policy helper body is also absent."
+      },
+      {
+        "key": "2f7359941cd47e1082cf48b3c6ad51f58fd032f1547eb130664268572c896da4",
+        "status": "inconclusive",
+        "reason": "The private beta factories pass feature constants to buildInnerClient (lines 609-712) and resolvePipeline prepends a feature policy (lines 399-403), but every cited builder snippet has unknown provenance. The source does not establish these factory methods as handwritten rather than generated, nor supply the feature policy implementation."
+      },
+      {
+        "key": "df64e78bea9879877cc4301d18fa06e13f6ccd0a2d6c08ecc005b75a18bf5354",
+        "status": "inconclusive",
+        "reason": "Lines 405-412 show a conditional bearer policy and OpenAI transport mapping, but this builder excerpt is classified unknown, without adjacent generation markers or a script edit establishing handwritten provenance; the mapping helper implementation is not supplied."
+      },
+      {
+        "key": "dec6bb3dbbb5827b5e9ac51b1ac7438fcbd62fd12ea7ff8529d2596b8e312eab",
+        "status": "inconclusive",
+        "reason": "Lines 526-529 and 553-556 show sync and async OpenAI factories installing an adapted HTTP client. Both builder excerpts have unknown provenance, and no supplied source proves the factories were handwritten rather than emitted."
+      },
+      {
+        "key": "6802793bec037ec42a81a9d8e6908d568a72ee9ed3fb5d70c27d953c92eb8d03",
+        "status": "inconclusive",
+        "reason": "Lines 539-545 and 566-572 show agent-name validation and agent-scoped OpenAI client factories, but their builder excerpts have unknown provenance and no supplied generated-versus-handwritten comparison."
+      },
+      {
+        "key": "b05f169a59a47acdd719f14d35b93dc99f0d46bc7cfbe4d6f32fa6c74d1c80c4",
+        "status": "inconclusive",
+        "reason": "Lines 574-582 derive two endpoint suffixes and handle trailing slashes, but both snippets are from an unknown-provenance builder. No supplied marker contrast or customization-script edit shows these helpers were handwritten."
+      },
+      {
+        "key": "afc556ddd3c53d4c86d44b2c944c0b99722b1638abb8dfdbf32878f6b4b62a80",
+        "status": "inconclusive",
+        "reason": "Lines 584-600 explicitly set maxRetries(0) on both OpenAI builders and configure a placeholder credential, but the snippets have unknown provenance. The comment's rationale for avoiding duplicate pipeline retries is not independent proof of handwritten customization, and the pipeline retry configuration is not supplied."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only 33 evidence records from 364 eligible files are supplied; most are disjoint excerpts of one builder. No claims are made for the numerous named skipped files.",
+      "The four monitor-list method excerpts unpack options and convert BinaryData page items, but their unknown provenance, absence of neighboring Generated annotations in the excerpts, and lack of an identifying script edit do not establish that this ordinary generated-style wrapper code is handwritten; those candidates are omitted.",
+      "The builder excerpts have unknown labels too, but their explicit Foundry preview-policy modifications and external OpenAI/Azure transport integration provide stronger behavioral evidence of customization than ordinary generated forwarding alone.",
+      "ProjectsServicePollUtils.remapStatus is called but not supplied, so no particular service status mapping is inferred. Actual affected getNextLink classes are discovered by the script and not enumerated in the evidence.",
+      "The beta metadata CSV is not supplied; no specific field/type annotation targets are invented. The script skips CSV-driven annotations if no CSV is found.",
+      "FoundryPolicyHelper and HttpClientHelper bodies are skipped, so policy construction and HTTP adaptation are described only at their visible call sites; request header values and actual transport guarantees are not inferred.",
+      "Coverage is partial: 33 captured files among 364 eligible files, with 40 listed as skipped for review budget. Findings and omissions apply only to supplied evidence, not to the full SDK.",
+      "The builder excerpts and monitor-client excerpts have unknown provenance. No surrounding class markers or generation history is supplied to distinguish their methods from generated output; the monitor list methods therefore are not promoted to omissions.",
+      "ProjectsServicePollUtils.remapStatus, FoundryPolicyHelper, HttpClientHelper, and beta-annotations.csv are not supplied. The status mapping, feature-header policy behavior, transport mapping, and concrete metadata targets cannot be independently checked from these snippets.",
+      "No earlier-release API evidence is supplied; none of these snippets establishes a backward-compatibility shim."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/azure-ai-projects/customizations/src/main/java/ProjectsCustomizations.java",
+      "startLine": 1,
+      "endLine": 308,
+      "provenance": "Java customization script",
+      "contentHash": "cb4f8529dfdf3776e3a7083f3db0aa21bae2e004b2d2f79c1759240debe81b30"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AIProjectClientBuilder.java",
+      "startLine": 142,
+      "endLine": 1011,
+      "provenance": "Java members without @Generated: allowPreview, buildInnerClient, resolvePipeline, createOpenAIHttpClient, buildDatasetsAsyncClient, buildEvaluationRulesAsyncClient, +28 more",
+      "contentHash": "29667ba0d878fd52229d5731860db1148f4add4ec05dec6aaed631ed9191b230"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsAsyncClient.java",
+      "startLine": 1418,
+      "endLine": 1478,
+      "provenance": "Java members without @Generated: listAgentInsightRuns, listAgentInsights",
+      "contentHash": "d4acfcaec671df67a8df52c673ef40efc27fc7c5b2e636a36eec3097a27ddec5"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/AgentInsightMonitorsClient.java",
+      "startLine": 1367,
+      "endLine": 1408,
+      "provenance": "Java members without @Generated: listAgentInsightRuns, listAgentInsights",
+      "contentHash": "973486e1f26d3eed2f2f0ccfac08cde31f02503407b83b65da709112f0f1f7ce"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/ConnectionsAsyncClient.java",
+      "startLine": 158,
+      "endLine": 388,
+      "provenance": "Java members without @Generated: getConnectionWithResponse, getConnection, getDefaultConnection",
+      "contentHash": "fcf86c1bea6de52f80ce8625362643b5055088aabb34aa5837f46fc6909eec16"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/ConnectionsClient.java",
+      "startLine": 154,
+      "endLine": 345,
+      "provenance": "Java members without @Generated: getConnectionWithResponse, getConnection, getDefaultConnection",
+      "contentHash": "a3acad1808b5785237ec8275260cdd4b89e6c0e3905bec105ad043199eb0d133"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/DatasetsAsyncClient.java",
+      "startLine": 145,
+      "endLine": 307,
+      "provenance": "Java members without @Generated: createDatasetWithFile, createDatasetWithFileWithResponse, createDatasetWithFolder, createDatasetWithFolderWithResponse",
+      "contentHash": "f6aa9a441dbbafdebb7cfc0488d9126f11a797e5cdded415ee652b6b0652b01b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/DatasetsClient.java",
+      "startLine": 139,
+      "endLine": 295,
+      "provenance": "Java members without @Generated: createDatasetWithFile, createDatasetWithFileWithResponse, createDatasetWithFolder, createDatasetWithFolderWithResponse",
+      "contentHash": "6dbd9843220374ac0a9d16858656e2288b89541eea80cf513fe2ecdd1d84449b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/EvaluationsHelper.java",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "Java handwritten source",
+      "contentHash": "6df77415aa957f2fd3dcfa9546e7dfd9cc1c8747b8ebf876e5cf6774c452f3c0"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/SkillsAsyncClient.java",
+      "startLine": 902,
+      "endLine": 961,
+      "provenance": "Java members without @Generated: deleteSkillWithResponse, deleteSkill, deleteSkillVersionWithResponse, deleteSkillVersion",
+      "contentHash": "9315ed9377121d2b134d98d946ce260f86523731bf14e931c66adeb5d6b2751b"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/SkillsClient.java",
+      "startLine": 821,
+      "endLine": 875,
+      "provenance": "Java members without @Generated: deleteSkillWithResponse, deleteSkill, deleteSkillVersionWithResponse, deleteSkillVersion",
+      "contentHash": "12dfc8a443eb413ccd494b287f8fe0bc215cd609c7f2edc9292c5d1f2d2af5a6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/OpenAIJsonHelper.java",
+      "startLine": 1,
+      "endLine": 123,
+      "provenance": "Java handwritten source",
+      "contentHash": "b37c1ea4c1baa4cbab36b094af8c6846734c3707f71a4ca96b282658a352ca1e"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/ProjectsServicePollUtils.java",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "Java handwritten source",
+      "contentHash": "ee9144e212d4bed5cee413ee809e31077cbda564afbe8c11de928a17dbf31812"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/AzureHttpResponseAdapter.java",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "Java handwritten source",
+      "contentHash": "b1799e2bb4db7106dc0a1c3ed9913b8b0a7a5fa9862e9c613dbb432d3f995a82"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/FoundryPolicyHelper.java",
+      "startLine": 1,
+      "endLine": 85,
+      "provenance": "Java handwritten source",
+      "contentHash": "60f57e1ff1eb9b9412cf7dc33b056a47560a1d990c1fcbbf4859ecd218809480"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/http/HttpClientHelper.java",
+      "startLine": 1,
+      "endLine": 257,
+      "provenance": "Java handwritten source",
+      "contentHash": "b64df59442118a13dcb696febd029bfece40d307ade26e9a97ed863c0ef5606d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/implementation/utils/Beta.java",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "Java handwritten source",
+      "contentHash": "9d44e8df5eb2531715cfda9737c626f03af94a6c701db5733affde1cd1a0d1e6"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AIProjectIndex.java",
+      "startLine": 78,
+      "endLine": 109,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch, setId, setName, setVersion, setDescription, +1 more",
+      "contentHash": "70e9df4b8dc13a27fb9b2098107bccc264097da70d4f8429d2ce080f3a10a5db"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AgentInsightPriorities.java",
+      "startLine": 55,
+      "endLine": 62,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "8c958dab763d72697fa546614c30b0bc1bf4c3e4c12f189fba5eacd7711740fe"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ApiError.java",
+      "startLine": 153,
+      "endLine": 193,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "b68874c93b55f3a4eb81ba8c8770ac7cc63db7952152b1a12cf3eb20e3e7876c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/AzureAIAgentTarget.java",
+      "startLine": 213,
+      "endLine": 224,
+      "provenance": "Java members without @Generated: getToolsAsOpenAITools, setToolsAsOpenAITools",
+      "contentHash": "8d35d2b93421ed06cbc9ea9cf26532f9f73923ad3cd7fb1ae3055aaec77f72cf"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/CodeBasedEvaluatorDefinition.java",
+      "startLine": 175,
+      "endLine": 175,
+      "provenance": "Java members without @Generated: CodeBasedEvaluatorDefinition",
+      "contentHash": "2cd60e3f9dac03564febfb71109276d86bf6f29524a7d45a8895f6313f4153e8"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/CronTrigger.java",
+      "startLine": 77,
+      "endLine": 146,
+      "provenance": "Java members without @Generated: toJson, fromJson, parseTimeZone",
+      "contentHash": "e1121ffb562953c1f0d2f18564d3cbf31c37542f7d5f24610cbceed37746bb3d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/DatasetEvaluationSource.java",
+      "startLine": 1,
+      "endLine": 208,
+      "provenance": "Java handwritten source",
+      "contentHash": "7c4c553f18244aabd67c3504980c09f90969d32b42fd04e515fd61094d1a62bd"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/DatasetVersion.java",
+      "startLine": 92,
+      "endLine": 138,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch, setDataUrl, setIsReference, setConnectionName, setId, +4 more",
+      "contentHash": "f495896651af613be76ca0a2e798032fb16c03e94174aad118136e0d504e6c01"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/Dimension.java",
+      "startLine": 64,
+      "endLine": 75,
+      "provenance": "Java members without @Generated: getWeight, Dimension",
+      "contentHash": "945f01cf98201167e2c438a7780579318f75cb79c0dabf8d227ae2292dd0b104"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/EmbeddingConfiguration.java",
+      "startLine": 55,
+      "endLine": 62,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "56e89bfcf5527135b150966e2beaab0abe93e14075b883138f84051f4e1c1f21"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/EvaluatorGenerationInputs.java",
+      "startLine": 295,
+      "endLine": 295,
+      "provenance": "Java members without @Generated: EvaluatorGenerationInputs",
+      "contentHash": "d71035b05bc7e28161b81256d9b472deb90a0913e2a12d45bd37840ca2906e54"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/FieldMapping.java",
+      "startLine": 78,
+      "endLine": 84,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "cf45933859024507e991f696a61909c8b21b101e72a8290d53e8437b211108e3"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ModelSamplingParams.java",
+      "startLine": 138,
+      "endLine": 138,
+      "provenance": "Java members without @Generated: ModelSamplingParams",
+      "contentHash": "a56114dc4222d5688a7ab5019cff5d7938ed3ec3000f0734e6d08cfc0c0cc8db"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/OneTimeTrigger.java",
+      "startLine": 76,
+      "endLine": 145,
+      "provenance": "Java members without @Generated: toJson, fromJson, parseTimeZone",
+      "contentHash": "944a51220dd6777a5e03d41eb17023151db484e24678db74f2d3b6192db34450"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RecurrenceTrigger.java",
+      "startLine": 92,
+      "endLine": 186,
+      "provenance": "Java members without @Generated: toJson, fromJson, parseTimeZone",
+      "contentHash": "681bb653a7181d3f88db572cf36223da58ec0be5d0e58db926e29005ccf41f7d"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RedTeamSeedPromptsItemGenerationParameters.java",
+      "startLine": 77,
+      "endLine": 103,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "6b20630e5487434825704c4c40905c9741006201521c92983295f03eddf164b9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/RedTeamTaxonomyItemGenerationParameters.java",
+      "startLine": 77,
+      "endLine": 103,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "32146a2f45c85f70a0a02a976bd7f0a11c81b5ceb478b4a34f750b211d00cb4e"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/ResponseRetrievalItemGenerationParameters.java",
+      "startLine": 104,
+      "endLine": 127,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "efa59e274c472329df2629e424b127bcace33ca9cbd5cfa6c90f65a516850679"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/SimulationSeedDataGenerationJobConfiguration.java",
+      "startLine": 125,
+      "endLine": 155,
+      "provenance": "Java members without @Generated: SimulationSeedDataGenerationJobConfiguration, setMaxSamples",
+      "contentHash": "39620090137469863bbfeb115af852fddecfb8bb78968f05f14705f8d5e24f5e"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/SyntheticDataGenerationItemGenerationParameters.java",
+      "startLine": 188,
+      "endLine": 216,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "a5aece599400eb40a800fe5c2de1c7d78f28d7327ac6092ab2720e4461418052"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/TargetCompletionEvaluationRunDataSource.java",
+      "startLine": 95,
+      "endLine": 126,
+      "provenance": "Java members without @Generated: toJson, fromJson",
+      "contentHash": "087378c144863a1c435f5ffcacee533cc24a79ca4d3ca416adec8ed1f8b0bc21"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/TraceEvaluationSource.java",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "Java handwritten source",
+      "contentHash": "6481829189048490132c9b4e6bf473cfb0e051eb81abd7fe6a8fdb413dc171de"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateAgentInsightMonitorOptions.java",
+      "startLine": 67,
+      "endLine": 74,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "9f29e2d59333db24cfae5559e8579637891f437928e10e1b9155ca7d37cced42"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateAgentInsightOptions.java",
+      "startLine": 48,
+      "endLine": 55,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "bf6ef634039847c92e448af6d82f92da7fd5cd58a03bde89f1e7442f34fdf5a9"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UpdateModelVersionInput.java",
+      "startLine": 57,
+      "endLine": 64,
+      "provenance": "Java members without @Generated: prepareModelForJsonMergePatch, isJsonMergePatch",
+      "contentHash": "654a9b10af6ca2ecdd5b45bf796f501fed8be714ac8fb481e7307325a0099896"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/UserConversationSimulationSource.java",
+      "startLine": 1,
+      "endLine": 137,
+      "provenance": "Java handwritten source",
+      "contentHash": "b6fff3975a6b3cab900adb07627f84f107cefdd052c757e6ce34214829c80453"
+    },
+    {
+      "path": "sdk/ai/azure-ai-projects/src/main/java/com/azure/ai/projects/models/WeeklyRecurrenceSchedule.java",
+      "startLine": 59,
+      "endLine": 111,
+      "provenance": "Java members without @Generated: toJson, fromJson, toPascalCase",
+      "contentHash": "38fddf83bfb1018be67c6b233cc36b00a6fd21b6169ee8719e8078588379eed2"
+    }
+  ]
+}

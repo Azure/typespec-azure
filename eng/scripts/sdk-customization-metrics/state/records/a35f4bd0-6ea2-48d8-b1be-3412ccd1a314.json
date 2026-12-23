@@ -1,0 +1,1290 @@
+{
+  "schemaVersion": 1,
+  "id": "a35f4bd0-6ea2-48d8-b1be-3412ccd1a314",
+  "observedAt": "2026-12-16T17:41:01.364Z",
+  "identity": "dotnet:azure.ai.extensions.openai:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.AI.Extensions.OpenAI",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/ai/Azure.AI.Extensions.OpenAI"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "98f3cc54f5a2f01d8a7e6858303624681b50e8d9"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 456,
+    "eligibleFiles": 319,
+    "capturedFiles": 14,
+    "skipped": [
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CaptureStructuredOutputsTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.Projects.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.Tools.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CreateResponseOptionsExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricDataAgentToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricDataAgentToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewToolRequireApprovalChoice.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewToolRequireApprovalChoice.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetDefaultConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetPreview.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/CancellationTokenExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ClientPipelineExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ClientResultExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/GenericActionPipelinePolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalItemParam.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIAsyncCollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAICollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAICollectionResultOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIPaginatedListResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIResponsesClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/PipelinePolicyHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ResponseItemHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/TelemetryDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/TelemetryObjectSerialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryCommandToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryCommandToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryOutputItem.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemorySearchPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemorySearchToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetDefaultConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetPreview.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftFabricPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OAuthConsentRequestResponseItem.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AgentAttributionExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AutomaticCodeInterpreterToolContainerConfigurationExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureAIExtensionsOpenAIContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureResponseItemTypeBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureResponseToolTypeBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ClientConnectionProviderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/FoundryOpenAIError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/JsonPatchExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/NormalizingStreamingResultProcessor.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectConversationsClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectConversationsClient.RestClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectFilesClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClientSettings.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectResponsesClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectResponsesClient.RestClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectVectorStoresClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindModel.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindTypeBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindModel.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindTypeBuilder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ToolChoiceAllowedMode.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/UnknownAzureResponseItem.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/UnknownAzureResponseTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiAuthenticationDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ProjectResponsesClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponseItemExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponseResultExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Responses.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponsesAzureAISearchTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointGroundingToolCall.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointGroundingToolCallOutput.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ToolCallStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewToolRequireApprovalChoice.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewToolRequireApprovalChoice.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WorkIQPreviewTool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Telemetry/OpenTelemetryResponseScope.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Telemetry/StreamingTelemetryContext.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCall.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class A2AToolCall\n{\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCall\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the A2A agent card being called. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public A2AToolCall(string callId, string name, string arguments, ToolCallStatus status) : base(ResponseItemKind.A2APreviewCall)\n    {\n        CallId = callId;\n        Name = name;\n        Arguments = arguments;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCall\"/> for deserialization. </summary>\n    internal A2AToolCall() : base(ResponseItemKind.A2APreviewCall)\n    {\n    }\n\n    //// Custom: the generated constructor passed (id, agentReference, responseId) to the\n    //// OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    //// CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCall\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the A2A agent card being called. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal A2AToolCall(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string name, string arguments, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Name = name;\n        Arguments = arguments;\n        Status = status;\n    }\n}\n",
+      "contentHash": "7fbd0c230071d00783fb5a494736c29afb6766055d4d4d3f66846afe495622e5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCall.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "kind": "handwritten-marker",
+      "id": "86d2c7a604dfa2d7d99f23949968edb061159329df07b933b17ca1356e6c5d38"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCallOutput.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class A2AToolCallOutput\n{\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCallOutput\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the A2A agent card that was called. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public A2AToolCallOutput(string callId, string name, ToolCallStatus status) : base(ResponseItemKind.A2APreviewCallOutput)\n    {\n        CallId = callId;\n        Name = name;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCallOutput\"/> for deserialization. </summary>\n    internal A2AToolCallOutput() : base(ResponseItemKind.A2APreviewCallOutput)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"A2AToolCallOutput\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the A2A agent card that was called. </param>\n    /// <param name=\"output\"> The output from the A2A tool call. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal A2AToolCallOutput(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string name, BinaryData output, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Name = name;\n        Output = output;\n        Status = status;\n    }\n}\n",
+      "contentHash": "2b12a53498b7affc6e22494ed518c348d7c96497d22a9901095c94d0867b06ca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "kind": "handwritten-marker",
+      "id": "496a7ffa153ed0bb45cae4be0d49810aeb9480264ee3864384b7ebcc1f92270e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentReference.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenType(\"AgentReference\")]\n[CodeGenSuppress(nameof(AgentReference), typeof(string))]\npublic partial class AgentReference\n{\n    /// <summary> The version identifier of the agent. </summary>\n    [CodeGenMember(\"Version\")]\n    public string Version { get; }\n\n    /// <summary> Initializes a new instance of <see cref=\"AgentReference\"/>. </summary>\n    /// <param name=\"name\"> The name of the agent. </param>\n    /// <param name=\"version\"> The optional version identifier of the agent. </param>\n    public AgentReference(string name, string version = null)\n    {\n        Name = name;\n        Version = version;\n    }\n\n    /// <summary> Converts a string assistant or agent identifier into an <see cref=\"AgentReference\"/>. </summary>\n    /// <param name=\"agentName\"> The assistant or agent identifier. </param>\n    /// <returns> The agent reference created from the supplied identifier. </returns>\n    public static implicit operator AgentReference(string agentName) => new(agentName);\n}\n",
+      "contentHash": "b5018169eda6e72d095699549ee24472d1f7c0efd56c138b1b239203a900b5b0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentReference.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "kind": "handwritten-marker",
+      "id": "259c459ab23f703a09a3b6b835cbd1ded71311d1902b8db90ab82dc3f5bb1fd5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentStructuredOutputsResponseItem.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenType(\"StructuredOutputsOutputItem\")]\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AgentStructuredOutputsResponseItem\n{\n    /// <summary> Initializes a new instance of <see cref=\"AgentStructuredOutputsResponseItem\"/>. </summary>\n    /// <param name=\"output\"> The structured output data. </param>\n    public AgentStructuredOutputsResponseItem(BinaryData output)\n        : base(ResponseItemKind.StructuredOutputs)\n    {\n        Id = null;\n        Output = output;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AgentStructuredOutputsResponseItem\"/> for deserialization. </summary>\n    internal AgentStructuredOutputsResponseItem() : base(ResponseItemKind.StructuredOutputs)\n    {\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AgentStructuredOutputsResponseItem\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"output\"> The structured output captured during the response. </param>\n    /// <param name=\"patch\"></param>\n    internal AgentStructuredOutputsResponseItem(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, BinaryData output, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        Output = output;\n    }\n}\n",
+      "contentHash": "9ce7ce7babfc1b0c6120301c2c526bb3464d8a1df1d11c9207b8f02eca753428",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentStructuredOutputsResponseItem.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "kind": "handwritten-marker",
+      "id": "b547d619dada57b429dafdf4f93628925b3d8f945a38ba4da369fdc1ee7b15af"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentWorkflowPreviewActionResponseItem.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenType(\"WorkflowActionOutputItem\")]\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AgentWorkflowPreviewActionResponseItem\n{\n    /// <summary> Gets the status of the workflow preview action. </summary>\n    [CodeGenMember(\"Status\")]\n    public AgentWorkflowPreviewActionStatus? Status { get; }\n\n    /// <summary> Initializes a new instance of <see cref=\"AgentWorkflowPreviewActionResponseItem\"/>. </summary>\n    /// <param name=\"kind\"> The kind of CSDL action (e.g., 'SetVariable', 'InvokeAzureAgent'). </param>\n    /// <param name=\"actionId\"> Unique identifier for the action. </param>\n    /// <param name=\"status\"> Status of the action (e.g., 'in_progress', 'completed', 'failed', 'cancelled'). </param>\n    public AgentWorkflowPreviewActionResponseItem(string kind, string actionId, AgentWorkflowPreviewActionStatus? status) : base(ResponseItemKind.WorkflowAction)\n    {\n        CSDLActionKind = kind;\n        ActionId = actionId;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AgentWorkflowPreviewActionResponseItem\"/> for deserialization. </summary>\n    internal AgentWorkflowPreviewActionResponseItem() : base(ResponseItemKind.WorkflowAction)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"AgentWorkflowPreviewActionResponseItem\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"csdlActionKind\"> The kind of CSDL action (e.g., 'SetVariable', 'InvokeAzureAgent'). </param>\n    /// <param name=\"actionId\"> Unique identifier for the action. </param>\n    /// <param name=\"parentActionId\"> ID of the parent action if this is a nested action. </param>\n    /// <param name=\"previousActionId\"> ID of the previous action if this action follows another. </param>\n    /// <param name=\"status\"> Status of the action (e.g., 'in_progress', 'completed', 'failed', 'cancelled'). </param>\n    /// <param name=\"patch\"></param>\n    internal AgentWorkflowPreviewActionResponseItem(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string csdlActionKind, string actionId, string parentActionId, string previousActionId, AgentWorkflowPreviewActionStatus? status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CSDLActionKind = csdlActionKind;\n        ActionId = actionId;\n        ParentActionId = parentActionId;\n        PreviousActionId = previousActionId;\n        Status = status;\n    }\n}\n",
+      "contentHash": "851e5b75854efcc3b73ec6cd133a403a2f8431640eb32339ae7ce3c74b198f9d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentWorkflowPreviewActionResponseItem.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "kind": "handwritten-marker",
+      "id": "fe5305e35cf9befeb980915f0a5b1d9f04e84099b69266a47bd63ca85aec29b5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAIExtensions.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.IO;\nusing System.Text;\nusing System.Text.Json;\nusing System.Text.Json.Nodes;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing OpenAI.Conversations;\nusing OpenAI.Files;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n/// <summary>\n/// The class containing various extension methods.\n/// </summary>\npublic static partial class AzureAIExtensions\n{\n    // ResponseItem\n    /// <summary> Converts an OpenAI response item into an agent response item. </summary>\n    /// <param name=\"responseItem\"> The OpenAI response item to convert. </param>\n    /// <returns> The agent response item representation. </returns>\n    [Experimental(\"OPENAI001\")]\n    internal static ResponseItem AsAgentResponseItem(this ResponseItem responseItem)\n    {\n        BinaryData serializedResponseItem = ModelReaderWriter.Write(responseItem, ModelSerializationExtensions.WireOptions, AzureAIExtensionsOpenAIContext.Default);\n        return ModelReaderWriter.Read<ResponseItem>(serializedResponseItem, ModelSerializationExtensions.WireOptions, AzureAIExtensionsOpenAIContext.Default);\n    }\n\n    // Whether an already-materialized item still needs client-side normalization: its discriminator is one this\n    // package can strongly type (per UnknownAzureResponseItem's dispatch table) and it is not already that concrete\n    // type. Keying off the known-discriminator set — rather than matching OpenAI's internal opaque type name — means\n    // an upstream rename of that fallback cannot silently disable normalization, and it is naturally idempotent.\n    [Experimental(\"AAIP001\")]\n    private static bool NeedsAgentItemNormalization(ResponseItem item)\n        => item is not null\n            && UnknownAzureResponseItem.TryGetAzureItemType(item.Kind, out Type azureType)\n            && !azureType.IsInstanceOfType(item);\n\n    // Returns the strongly-typed Azure subtype for an item that needs it, or the item unchanged otherwise.\n    [Experimental(\"AAIP001\")]\n    private static ResponseItem NormalizeAgentResponseItem(ResponseItem item)\n        => NeedsAgentItemNormalization(item) ? item.AsAgentResponseItem() : item;\n\n    // Round-trips a tool through the Azure context so a tool that OpenAI could not strongly type re-dispatches\n    // to its concrete Azure subtype, mirroring AsAgentResponseItem for the tool axis.\n    [Experimental(\"OPENAI001\")]\n    private static ResponseTool AsAgentResponseTool(ResponseTool responseTool)\n    {\n        BinaryData serializedTool = ModelReaderWriter.Write(responseTool, ModelSerializationExtensions.WireOptions, AzureAIExtensionsOpenAIContext.Default);\n        return ModelReaderWriter.Read<ResponseTool>(serializedTool, ModelSerializationExtensions.WireOptions, AzureAIExtensionsOpenAIContext.Default);\n    }\n\n    // Whether an already-materialized tool still needs client-side normalization, keyed off the known Azure tool\n    // discriminator set (see NeedsAgentItemNormalization for the rationale).\n    [Experimental(\"OPENAI001\")]\n    private static bool NeedsAgentToolNormalization(ResponseTool tool)\n        => tool is not null\n            && UnknownAzureResponseTool.TryGetAzureToolType(tool.Kind, out Type azureType)\n            && !azureType.IsInstanceOfType(tool);\n\n    // Returns the strongly-typed Azure subtype for a tool that needs it, or the tool unchanged otherwise.\n    [Experimental(\"OPENAI001\")]\n    private static ResponseTool NormalizeAgentResponseTool(ResponseTool tool)\n        => NeedsAgentToolNormalization(tool) ? AsAgentResponseTool(tool) : tool;\n\n    /// <summary>\n    /// Re-dispatches any opaque (unrecognized) items in a response's output through the Azure\n    /// context so callers receive strongly-typed Azure subtypes without invoking\n    /// <see cref=\"AsAgentResponseItem(ResponseItem)\"/> themselves. Mutates the output list in\n    /// place. Non-Azure unknowns round-trip back to the same opaque type, so this is a no-op for\n    /// them. This is a temporary client-side bridge until nested-item deserialization is handled\n    /// by the serialization proxy.\n    /// </summary>\n    [Experimental(\"AAIP001\")]\n    internal static void NormalizeAgentOutputItems(ResponseResult response)\n    {\n        if (response is null)\n        {\n            return;\n        }\n\n        IList<ResponseItem> items = response.OutputItems;\n        if (items is null || items.IsReadOnly)\n        {\n            return;\n        }\n\n        for (int i = 0; i < items.Count; i++)\n        {\n            ResponseItem item = items[i];\n            if (NeedsAgentItemNormalization(item))\n            {\n                items[i] = item.AsAgentResponseItem();\n            }\n        }\n    }\n\n    /// <summary>\n    /// Re-dispatches any opaque (unrecognized) tool definitions echoed on a response through the\n    /// Azure context so callers receive strongly-typed Azure tool subtypes (e.g.\n    /// <c>BingGroundingTool</c>) rather than OpenAI's opaque unknown-tool fallback. Mutates the\n    /// tool list in place. Non-Azure unknowns round-trip back to the same opaque type, so this is a\n    /// no-op for them. Temporary client-side bridge, mirroring <see cref=\"NormalizeAgentOutputItems\"/>.\n    /// </summary>\n    [Experimental(\"OPENAI001\")]\n    internal static void NormalizeAgentTools(ResponseResult response)\n    {\n        if (response is null)\n        {\n            return;\n        }\n\n        IList<ResponseTool> tools = response.Tools;\n        if (tools is null || tools.IsReadOnly)\n        {\n            return;\n        }\n\n        for (int i = 0; i < tools.Count; i++)\n        {\n            ResponseTool tool = tools[i];\n            if (NeedsAgentToolNormalization(tool))\n            {\n                tools[i] = AsAgentResponseTool(tool);\n            }\n        }\n    }\n\n    /// <summary>\n    /// Normalizes both the output items and the echoed tool definitions of a response, so callers\n    /// receive strongly-typed Azure subtypes across the whole result. Null-safe.\n    /// </summary>\n    [Experimental(\"AAIP001\")]\n    internal static void NormalizeAgentResponse(ResponseResult response)\n    {\n        NormalizeAgentOutputItems(response);\n        NormalizeAgentTools(response);\n    }\n\n    /// <summary>\n    /// Re-dispatches opaque response items and tools carried by a streaming update into their\n    /// strongly-typed Azure subtypes, mutating the update in place. Incremental item updates carry a\n    /// single <c>ResponseItem</c>; every lifecycle update\n    /// (created/in&#8209;progress/queued/incomplete/failed/completed) carries a snapshot\n    /// <see cref=\"ResponseResult\"/> whose output items and tools are normalized via\n    /// <see cref=\"NormalizeAgentResponse(ResponseResult)\"/> — a consumer inspecting the response on,\n    /// say, a failed update must still see typed items. Other update kinds pass through unchanged.\n    /// Temporary client-side bridge, mirroring <see cref=\"NormalizeAgentResponse\"/>.\n    /// </summary>\n    [Experimental(\"AAIP001\")]\n    internal static StreamingResponseUpdate NormalizeStreamingUpdate(StreamingResponseUpdate update)\n    {\n        switch (update)\n        {\n            case StreamingResponseOutputItemAddedUpdate added:\n                added.Item = NormalizeAgentResponseItem(added.Item);\n                break;\n            case StreamingResponseOutputItemDoneUpdate done:\n                done.Item = NormalizeAgentResponseItem(done.Item);\n                break;\n            case StreamingResponseCompletedUpdate completed:\n                NormalizeAgentResponse(completed.Response);\n                break;\n            case StreamingResponseCreatedUpdate created:\n                NormalizeAgentResponse(created.Response);\n                break;\n            case StreamingResponseInProgressUpdate inProgress:\n                NormalizeAgentResponse(inProgress.Response);\n                break;\n            case StreamingResponseQueuedUpdate queued:\n                NormalizeAgentResponse(queued.Response);\n                break;\n            case StreamingResponseIncompleteUpdate incomplete:\n                NormalizeAgentResponse(incomplete.Response);\n                break;\n            case StreamingResponseFailedUpdate failed:\n                NormalizeAgentResponse(failed.Response);\n                break;\n        }\n\n        return update;\n    }\n\n    // ResponsesClient\n    /// <summary> Creates a response for an existing project conversation and agent. </summary>\n    /// <param name=\"responseClient\"> The response client used to send the request. </param>\n    /// <param name=\"conversation\"> The project conversation to continue. </param>\n    /// <param name=\"agentRef\"> The agent that should create the response. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <returns> The created response result. </returns>\n    [Experimental(\"AAIP001\")]\n    public static ClientResult<ResponseResult> CreateResponse(this ResponsesClient responseClient, ConversationResource conversation, AgentReference agentRef, CancellationToken cancellationToken = default)\n    {\n        using BinaryContent content = RemoveItems(conversation: conversation, agentRef: agentRef);\n        ClientResult protocolResult = responseClient.CreateResponse(\n            content,\n            cancellationToken.ToRequestOptions() ?? new RequestOptions()\n        );\n        ResponseResult convenienceValue = (ResponseResult)protocolResult;\n        NormalizeAgentResponse(convenienceValue);\n        return ClientResult.FromValue(convenienceValue, protocolResult.GetRawResponse());\n    }\n\n    /// <summary> Asynchronously creates a response for an existing project conversation and agent. </summary>\n    /// <param name=\"responseClient\"> The response client used to send the request. </param>\n    /// <param name=\"conversation\"> The project conversation to continue. </param>\n    /// <param name=\"agentRef\"> The agent that should create the response. </param>\n    /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n    /// <returns> The created response result. </returns>\n    [Experimental(\"AAIP001\")]\n    public static async Task<ClientResult<ResponseResult>> CreateResponseAsync(this ResponsesClient responseClient, ConversationResource conversation, AgentReference agentRef, CancellationToken cancellationToken = default)\n    {\n        using BinaryContent content = RemoveItems(conversation: conversation, agentRef: agentRef);\n        ClientResult protocolResult = await responseClient.CreateResponseAsync(\n            content,\n            cancellationToken.ToRequestOptions() ?? new RequestOptions()\n        ).ConfigureAwait(false);\n        ResponseResult convenienceValue = (ResponseResult)protocolResult;\n        NormalizeAgentResponse(convenienceValue);\n        return ClientResult.FromValue(convenienceValue, protocolResult.GetRawResponse());\n    }\n\n    [Experimental(\"OPENAI001\")]\n    private static BinaryContent RemoveItems(ConversationResource conversation, AgentReference agentRef)\n    {\n        CreateResponseOptions responseOptions = new()\n        {\n            Agent = agentRef,\n            AgentConversationId = conversation.Id,\n        };\n        using BinaryContent contentBytes = BinaryContent.Create(responseOptions, ModelSerializationExtensions.WireOptions);\n        using var stream = new MemoryStream();\n        contentBytes.WriteTo(stream);\n        string json = Encoding.UTF8.GetString(stream.ToArray());\n        JsonObject options = JsonObject.Parse(json).AsObject();\n        options.Remove(\"input\");\n        return BinaryContent.CreateJson(options.ToJsonString());\n    }\n\n    /// <summary> Gets the Azure file status value recorded on an OpenAI file. </summary>\n    /// <param name=\"file\"> The OpenAI file to inspect. </param>\n    /// <returns> The Azure file status, or null when no status is available. </returns>\n    public static string GetAzureFileStatus(this OpenAIFile file)\n    {\n        using BinaryContent contentBytes = BinaryContent.Create(file, ModelSerializationExtensions.WireOptions);\n        using var stream = new MemoryStream();\n        contentBytes.WriteTo(stream);\n        string json = Encoding.UTF8.GetString(stream.ToArray());\n        JsonDocument doc = JsonDocument.Parse(json);\n        if (doc.RootElement.TryGetProperty(\"_sdk_status\", out JsonElement extraStatusElement))\n        {\n            string extraStatusValue = extraStatusElement.GetString();\n            if (!string.IsNullOrEmpty(extraStatusValue))\n            {\n                return extraStatusValue;\n            }\n        }\n        return null;\n    }\n}\n",
+      "contentHash": "f6143aaec3e14423f7fbd81f012f78d39d72d56b4ef1a0b9550177879027d1d9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAIExtensions.cs",
+      "startLine": 1,
+      "endLine": 268,
+      "kind": "handwritten-marker",
+      "id": "47d1f3d21cae53e6e3dea4b9c6f4ff73760db5d1b13307e57133ae24ec1a7122"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCall.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AzureAISearchToolCall\n{\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCall\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public AzureAISearchToolCall(string callId, string arguments, ToolCallStatus status) : base(ResponseItemKind.AzureAISearchCall)\n    {\n        CallId = callId;\n        Arguments = arguments;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCall\"/> for deserialization. </summary>\n    internal AzureAISearchToolCall() : base(ResponseItemKind.AzureAISearchCall)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCall\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal AzureAISearchToolCall(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string arguments, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Arguments = arguments;\n        Status = status;\n    }\n}\n",
+      "contentHash": "50a7cecc0e9a67b5b3ab78463187664673f99fd991f862fe4a013dc75a8eacdb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "kind": "handwritten-marker",
+      "id": "02c6d93b793c67c0f4f9fa2b6f0f1ed26384ab59211c4ff01ec72ce0e96e7740"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCallOutput.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AzureAISearchToolCallOutput\n{\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCallOutput\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public AzureAISearchToolCallOutput(string callId, ToolCallStatus status) : base(ResponseItemKind.AzureAISearchCallOutput)\n    {\n        CallId = callId;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCallOutput\"/> for deserialization. </summary>\n    internal AzureAISearchToolCallOutput() : base(ResponseItemKind.AzureAISearchCallOutput)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"AzureAISearchToolCallOutput\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"output\"> The output from the Azure AI Search tool call. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal AzureAISearchToolCallOutput(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, BinaryData output, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Output = output;\n        Status = status;\n    }\n}\n",
+      "contentHash": "9a0623ea7ec14855a717a2be464c6053b12aeeffb967158a99df490bb91145aa",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "kind": "handwritten-marker",
+      "id": "460f7a9383c5874dd3a091a4476749e53ae2f236995b7b1f6ff81322fedba248"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionTool.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI\n{\n    public partial class AzureFunctionTool : ResponseTool, IJsonModel<AzureFunctionTool>\n    {\n        // The generated parameterless deserialization constructor did not chain to the required\n        // base ResponseTool(ResponseToolKind) constructor (ResponseTool has no parameterless\n        // constructor). We add the chain here and supply the \"azure_function\" discriminator so\n        // the tool kind is set correctly during deserialization.\n        /// <summary> Initializes a new instance of <see cref=\"AzureFunctionTool\"/> for deserialization. </summary>\n        internal AzureFunctionTool() : base(ResponseToolKind.AzureFunction)\n        {\n        }\n    }\n}\n",
+      "contentHash": "b59bb7c3378037c37e8b4f2a7e9467ef4a611bc37c21104e03293c1395dbca97",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "3b529e723a1d9ee4d633a9186c57f6a32c5119aba36cec58c16af8db0125b181"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCall.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AzureFunctionToolCall\n{\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCall\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the Azure Function being called. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public AzureFunctionToolCall(string callId, string name, string arguments, ToolCallStatus status) : base(ResponseItemKind.AzureFunctionCall)\n    {\n        CallId = callId;\n        Name = name;\n        Arguments = arguments;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCall\"/> for deserialization. </summary>\n    internal AzureFunctionToolCall() : base(ResponseItemKind.AzureFunctionCall)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCall\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the Azure Function being called. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal AzureFunctionToolCall(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string name, string arguments, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Name = name;\n        Arguments = arguments;\n        Status = status;\n    }\n}\n",
+      "contentHash": "0ba7d8c90587f4128f0d8a7d5c84d8c5bdbc5d1551d8cb659f8e054d480346b7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCall.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "kind": "handwritten-marker",
+      "id": "e192f5cc874236621559ad194de7a09283f435d87b8901b69cc70aa2c1bc3955"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCallOutput.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class AzureFunctionToolCallOutput\n{\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCallOutput\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the Azure Function that was called. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public AzureFunctionToolCallOutput(string callId, string name, ToolCallStatus status) : base(ResponseItemKind.AzureFunctionCallOutput)\n    {\n        CallId = callId;\n        Name = name;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCallOutput\"/> for deserialization. </summary>\n    internal AzureFunctionToolCallOutput() : base(ResponseItemKind.AzureFunctionCallOutput)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"AzureFunctionToolCallOutput\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"name\"> The name of the Azure Function that was called. </param>\n    /// <param name=\"output\"> The output from the Azure Function tool call. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal AzureFunctionToolCallOutput(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string name, BinaryData output, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Name = name;\n        Output = output;\n        Status = status;\n    }\n}\n",
+      "contentHash": "a5220b01003391402ffa0f7f534ba0f4098b0a0497011c3f87e0a22039591c2d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "kind": "handwritten-marker",
+      "id": "68aad0fbecd086993f9525de5e96871c4e32eabead1ae0940fc967e63f55f08e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchPreviewTool.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI\n{\n    public partial class BingCustomSearchPreviewTool : ResponseTool, IJsonModel<BingCustomSearchPreviewTool>\n    {\n        // The generated parameterless deserialization constructor did not chain to the required\n        // base ResponseTool(ResponseToolKind) constructor (ResponseTool has no parameterless\n        // constructor). We add the chain here and supply the \"bing_custom_search_preview\"\n        // discriminator so the tool kind is set correctly during deserialization.\n        /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchPreviewTool\"/> for deserialization. </summary>\n        internal BingCustomSearchPreviewTool() : base(ResponseToolKind.BingCustomSearchPreview)\n        {\n        }\n    }\n}\n",
+      "contentHash": "ec0b1154201f719138e7023a9b7c64334ea32dc44cd4efff8f77cf371cfab5da",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "6874eb1e913c88cd128568b9682dd5aeec37b3473f0c1e8e003e5ee6c8be54d8"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCall.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class BingCustomSearchToolCall\n{\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCall\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public BingCustomSearchToolCall(string callId, string arguments, ToolCallStatus status) : base(ResponseItemKind.BingCustomSearchPreviewCall)\n    {\n        CallId = callId;\n        Arguments = arguments;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCall\"/> for deserialization. </summary>\n    internal BingCustomSearchToolCall() : base(ResponseItemKind.BingCustomSearchPreviewCall)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCall\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"arguments\"> A JSON string of the arguments to pass to the tool. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal BingCustomSearchToolCall(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, string arguments, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Arguments = arguments;\n        Status = status;\n    }\n}\n",
+      "contentHash": "139a75fffe9375b6c4f05856ce559922638e965e10014d8eff7b096af7a0052c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "kind": "handwritten-marker",
+      "id": "77f0193f599e0d32c3d895ac33d4fdb2e3caed135e34b83b966d0d89b9d75156"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCallOutput.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing OpenAI.Responses;\n\nnamespace Azure.AI.Extensions.OpenAI;\n\n[CodeGenSuppress(\"Patch\")]\n[CodeGenSuppress(\"_patch\")]\npublic partial class BingCustomSearchToolCallOutput\n{\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCallOutput\"/>. </summary>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    public BingCustomSearchToolCallOutput(string callId, ToolCallStatus status) : base(ResponseItemKind.BingCustomSearchPreviewCallOutput)\n    {\n        CallId = callId;\n        Status = status;\n    }\n\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCallOutput\"/> for deserialization. </summary>\n    internal BingCustomSearchToolCallOutput() : base(ResponseItemKind.BingCustomSearchPreviewCallOutput)\n    {\n    }\n\n    // Custom: the generated constructor passed (id, agentReference, responseId) to the\n    // OpenAI ResponseItem base type, which only exposes a constructor taking the kind, causing\n    // CS1729. Relocated here from the generated model and changed to call base(@type) only.\n    /// <summary> Initializes a new instance of <see cref=\"BingCustomSearchToolCallOutput\"/>. </summary>\n    /// <param name=\"type\"></param>\n    /// <param name=\"id\"></param>\n    /// <param name=\"agentReference\"> The agent that created the item. </param>\n    /// <param name=\"responseId\"> The response on which the item is created. </param>\n    /// <param name=\"callId\"> The unique ID of the tool call generated by the model. </param>\n    /// <param name=\"output\"> The output from the Bing custom search tool call. </param>\n    /// <param name=\"status\"> The status of the tool call. </param>\n    /// <param name=\"patch\"></param>\n    internal BingCustomSearchToolCallOutput(ResponseItemKind @type, string id, AgentReference agentReference, string responseId, string callId, BinaryData output, ToolCallStatus status, in JsonPatch patch) : base(@type)\n    {\n        Patch = patch;\n        this.ApplyAgentAttribution(agentReference, responseId, null);\n        Id = id;\n        CallId = callId;\n        Output = output;\n        Status = status;\n    }\n}\n",
+      "contentHash": "fa97e4e91fc875cf51dbf62fb77ce15ca2456a100da0005ba7bf6fbff532d309",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "kind": "handwritten-marker",
+      "id": "8d10c4bbc2bc1c8aac7e83b020693fa96cd93ecf1eaa0acb7dc3675f2fedfefb"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Azure.AI.Extensions.OpenAI.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>\n      The official .NET library for extended OpenAI API capabilities in Microsoft Foundry, including those used by the Foundry Agents Service.\n\n      This library features derived clients, new compatible types, and a variety of extension elements that facilitate easier use of new Microsoft\n      Foundry API surfaces. It depends on and builds from the official OpenAI library for .NET to maintain rapid upstream feature propagation and\n      ongoing forward compatibility.\n    </Description>\n    <AssemblyTitle>Microsoft Foundry OpenAI .NET Extensions</AssemblyTitle>\n    <Version>3.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>3.0.0</ApiCompatVersion>\n    <PackageTags>Azure.AI.Extensions.OpenAI</PackageTags>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <LangVersion>latest</LangVersion>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n  </PropertyGroup>\n\n  <PropertyGroup>\n    <IncludeSystemClientModelSharedSourceForTracing>true</IncludeSystemClientModelSharedSourceForTracing>\n  </PropertyGroup>\n  \n  <ItemGroup>\n    <PackageReference Include=\"OpenAI\" />\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "83aab384541b81f95cd921db4f4eac952c371f047d53ae230ee2927b964edf50",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/src/Azure.AI.Extensions.OpenAI.csproj"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-csharp-azure-ai-extensions-openai\ncommit: ead2f13b747475e8ad58d078bcda66a66d3eb476\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/common\n- specification/ai-foundry/data-plane/Foundry/src/memory-stores\n- specification/ai-foundry/data-plane/Foundry/src/openai\n- specification/ai-foundry/data-plane/Foundry/src/openai/conversations\n- specification/ai-foundry/data-plane/Foundry/src/openai/responses\n- specification/ai-foundry/data-plane/Foundry/src/tools\n- specification/ai-foundry/data-plane/Foundry/src/sdk-common\n- specification/ai-foundry/data-plane/Foundry/src/toolboxes\n- specification/ai-foundry/data-plane/Foundry/src/agents\n- specification/ai-foundry/data-plane/Foundry/src/skills\n\nemitterPackageJsonPath: eng/http-client-csharp-emitter-package.json\n",
+      "contentHash": "0740472ba3e00cb7c4d7fb5c8089fa6b3389d5958730bb151bf92353828a6f01",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/ai/Azure.AI.Extensions.OpenAI/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCall.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7fbd0c230071d00783fb5a494736c29afb6766055d4d4d3f66846afe495622e5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/A2AToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2b12a53498b7affc6e22494ed518c348d7c96497d22a9901095c94d0867b06ca"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentReference.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5018169eda6e72d095699549ee24472d1f7c0efd56c138b1b239203a900b5b0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentStructuredOutputsResponseItem.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9ce7ce7babfc1b0c6120301c2c526bb3464d8a1df1d11c9207b8f02eca753428"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AgentWorkflowPreviewActionResponseItem.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "851e5b75854efcc3b73ec6cd133a403a2f8431640eb32339ae7ce3c74b198f9d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAIExtensions.cs",
+      "startLine": 1,
+      "endLine": 268,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f6143aaec3e14423f7fbd81f012f78d39d72d56b4ef1a0b9550177879027d1d9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "50a7cecc0e9a67b5b3ab78463187664673f99fd991f862fe4a013dc75a8eacdb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureAISearchToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9a0623ea7ec14855a717a2be464c6053b12aeeffb967158a99df490bb91145aa"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b59bb7c3378037c37e8b4f2a7e9467ef4a611bc37c21104e03293c1395dbca97"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCall.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0ba7d8c90587f4128f0d8a7d5c84d8c5bdbc5d1551d8cb659f8e054d480346b7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/AzureFunctionToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a5220b01003391402ffa0f7f534ba0f4098b0a0497011c3f87e0a22039591c2d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ec0b1154201f719138e7023a9b7c64334ea32dc44cd4efff8f77cf371cfab5da"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "139a75fffe9375b6c4f05856ce559922638e965e10014d8eff7b096af7a0052c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingCustomSearchToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa97e4e91fc875cf51dbf62fb77ce15ca2456a100da0005ba7bf6fbff532d309"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "831186af0c7f98a5d92946c55b1db799ae5db9bcede4dd0504853589c8cbf865"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f7dd58ba6c3e0b7f9c783c313d6a40d176c2d68c07c22538e4cb3bd00ec30dd5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BingGroundingToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "62def2c65f03cdcc6d32b352e4bd58024d83e9871eb90a852bdf86fe641cd353"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "26554e4cf301bdad55d16c8c7dd675603e8cf0f85a845a8c83f2e1d67c3c6ac2"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationTool.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "edd84fb7131eecfc1ec410f22e968a1977df68e543113030307a8a124d2473c0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationToolCall.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2971e867830ecc4fea5cfe34f82b7faf192cb995adc3445e6db4a379d40c8f83"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/BrowserAutomationToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4dd130e0387e08aa76f6c707487415d9194764e42e296051cb33594d0658e5d7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CaptureStructuredOutputsTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9282b8bbe60e46e01ffea92bfbed377a5e91b80e4cf42becc954f83709ad2b69"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.Projects.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a67db1977230738a17b1a6e2171699188ffb58e3dc26ff95d32fb146050befed"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.Tools.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c70f9e556cdf6785740ea1ca343650491373f3ac20616daf6e51e3e94a589fc1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CodeGenStubs.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "80bef051d73af79244fca9f7baeb664ed4fa505b76fbab0b10e221464ce7cfdc"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/CreateResponseOptionsExtensions.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa636a0f87b29f4a012711b6ac27ebdf477bd7e2240016896f1722764a6ce4fa"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricDataAgentToolCall.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "87a09c3256e6aee54a063e6fd3746dc00cd58e38cfb70df296cc1c610539f6dc"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricDataAgentToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "92e2d57bd29d9664b02265609ca0ba8264c4edcc1d69e8ee300296b96f09dc30"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a98a10cd6e38e0a8ef0b3766a48b9d862b82752ae41c990456125be01b53111e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewToolRequireApprovalChoice.Serialization.cs",
+      "startLine": 1,
+      "endLine": 79,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "706ca2db099b6a6b5c5ad09f72c0f38840bfcecb8fb45543eb440da95bc4d12b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/FabricIQPreviewToolRequireApprovalChoice.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7854f2b248815cffa0361f61d8877813b6d6e0a6b2e15663837e0f8b2fc19fd1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetConfig.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "330f4e0b1a5baa54aac2d13b0f4647374ee77b094ac429020a2b5321d6b5986a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetDefaultConfig.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5dc4110e9b9b30a24e6a1d9f6f6c85d0e994513cd3b21382c3ec02fe5f31a892"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/GitHubCopilotToolsetPreview.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f0a50c9cd3724b8078bed2b49ea5534b49026fa23057bd832785faea55392490"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/CancellationTokenExtensions.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cfc3c74033dc17c1b5a3a24bfb0577a20afe854c69eb4ad9a7a50a9aba5843fe"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ClientPipelineExtensions.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "56f5fcfb0f6f1b4e0bbd47bb393367825ccddb7304e63e76e68ed0cfa1296597"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ClientResultExtensions.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "739e900b6bead0a1a58a6305e8f66be766cd690dd8c8f781af7328d38c56a65c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/GenericActionPipelinePolicy.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d2db9291d9233090f75eb323632b812ff2d973f332f255ba5ad80f9d2a3f086d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalItemParam.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e9e4e17c54250d95d02aed2afc951f09886db7034f9d09d91c8959f1b487af31"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 94,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ba4a0513ffc20f7db591e2beb997ba09668276d3fc2d8141ff274fd35aca1613"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAICollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d09ce272e910f9fa4bb22c7683f9558135501c094c11d2c023cdcf8094046ab9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAICollectionResultOptions.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "378592ad41a9297c2c6647077fa64fefc19aaa24fd3970c575e15de7aaed4d87"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIPaginatedListResultOfT.cs",
+      "startLine": 1,
+      "endLine": 85,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2ce7c1f568a8513c925b253b8d8119a08ae20d61fe8870b646707ef518149845"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/InternalOpenAIResponsesClient.cs",
+      "startLine": 1,
+      "endLine": 8,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "efae47a8683a9ecd439ac86d5e68720838eb3417ec837dcb693b83a790d1a818"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/PipelinePolicyHelpers.cs",
+      "startLine": 1,
+      "endLine": 284,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f74916c81e79a43978b1b89f7d366a9fa964fde038eb8e5da94ced008edcfe0f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/ResponseItemHelpers.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97072364c2da39a14771dc3be3193d7e5a2f01e42a21ca4139fd1b839f8effce"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/TelemetryDetails.cs",
+      "startLine": 1,
+      "endLine": 197,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "400c1ffb77c264681fa9a7c9a50debce14bb35d7bae5db03606a91eaf06bcb60"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Internal/TelemetryObjectSerialization.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "49f615c4ce8497c558fc575ee84215e5c261085fad44c933bfba257ddf17640e"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryCommandToolCall.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b3dfeee9dba1cf0ce9a478d55571cc6d58d5054518eb40459fd09e21f659e29f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryCommandToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e006fe23374d2edf434a314c7b13e2504b95e70c03fbd3f87ff4c430c1550d5c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemoryOutputItem.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aa6d913b2d5a5641f0f50fdf941e20652ccfff10c2085ae05907ee9dd26983a9"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemorySearchPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b85a626f0975a574917c8336721846ef9a4abb8c5a2c2c2c2ddbaf019310ce95"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MemorySearchToolCall.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a2d5b71ad6bb43e3ba7bf61a70a3d13b59c9516279f508b7e6eb2e514a85ffe0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetConfig.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "020644b7b03e40cf50867b5baab595a001c0b4ad4a1046017d7995d126ae45f6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetDefaultConfig.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "50fa36d41672bb008be08da081848d75a398676204611220b42058f696046efe"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftCopilotToolsetPreview.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61910f2ae1a00697cc93d5033515667e0f50f11e84b76aeea585dad1c4dfedb0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/MicrosoftFabricPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e9db413e66d70dae78eda8594944ed8071b65c4a85ab77f9aea0f3d45ad05df4"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OAuthConsentRequestResponseItem.cs",
+      "startLine": 1,
+      "endLine": 54,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fba44c2945006afca9fac05c01c7fbc5be4cc0248f35990a068ea52814faf10a"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AgentAttributionExtensions.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6fc3c5cdde5597ad2b1add61c21fe55806f618f187fa9fef6a1908465c33fa54"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AutomaticCodeInterpreterToolContainerConfigurationExtensions.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a9fe6c625903e41135d1fa6cb2163efdc00aba391f4e0b015f93e3eba39b1653"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureAIExtensionsOpenAIContext.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8a342873c69c64a809a56f4f1c0f9ac1f6f5dcbee5ae5c0c7fc1b435e7298d03"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureResponseItemTypeBuilder.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8d0bd3d037d3ccadcd7f3d22ccdb7e0fba34e10e9b6fb4aa72ceb3629b65bb70"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/AzureResponseToolTypeBuilder.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f2d51f39c74bcda4f3dd3de27a1bc8aed6cb021df00daa42de86248b36df7275"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ClientConnectionProviderExtensions.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ed57d4c42acb27227f225dda54a4ea5df19e5addba4afb2ac79bcb8469220cbc"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/FoundryOpenAIError.cs",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "74f6bf4309c932dc9bb723d4e06c177dc0d53e67b1940e7180f9abd425d7d06b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/JsonPatchExtensions.cs",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "76b6f651da5130a8324de6ce38babc9b151f55d4c3526fbd77136bdcff161fc1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/NormalizingStreamingResultProcessor.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "937695d477d7bd9143b958ead12de2e49ff1505ad3af5b2908d977d9b73122b1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectConversationsClient.RestClient.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2c73dde06ae4d8d14db5b214aa73b4a8c7ce7fe2318fc4f3b7d674d7b22ee157"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectConversationsClient.cs",
+      "startLine": 1,
+      "endLine": 388,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "44df1b1dc95df48a2a517246f7d6e667d14ad72ed7719223d53b12fffaeb41b2"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectFilesClient.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0631e41855aea9f68ea089ecce49d4ae4d82533057e77c7e59c9909e6900bee0"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClient.cs",
+      "startLine": 1,
+      "endLine": 256,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8060c70c3d5892affde72003acea9d81909eca9731b64e42a7017fd534a4f410"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClientOptions.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bd8c71e644cdb9865dbd28a45c3adb5da392e90726e2fdb1d0a6f19ae4a9f5b8"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectOpenAIClientSettings.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ec0f5e17ee6887e10b520690821dbdcd95960b6b57e0095fb7bcde48106e4c5c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectResponsesClient.RestClient.cs",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3f54349c2ba3d0680f688f08bcadb2b49a0961cdce50f20897a057b1037e97d1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectResponsesClient.cs",
+      "startLine": 1,
+      "endLine": 677,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "92ef7d91472cb2fa6016fd4003df55ac4b12cb5e078fe3fab41ad63d6a4840e1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ProjectVectorStoresClient.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "73cd565fef92b69fe51469b4da5235d977ae93894c7c8dc2041d23a63ca48ac4"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindExtensions.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5787bd1ffbcff498b0a0e1c7c50582aa57ba1628eca41f91374435398946c050"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindModel.cs",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f88f00d265ac730f72b11230703f1e727cf2e4abb19b72ecae837747af336bd1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseItemKindTypeBuilder.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e809b48175d714f5cbe5e78ffc851026f27e0087153f058a1c91892990b2b838"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindExtensions.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ede3316f9619e126059521b113a5732954bf1be976567a134a7d8861c2d5276d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindModel.cs",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e719e65272e1952d527c787ff762bcea99441c3750ee97bb56f7413e0143f478"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ResponseToolKindTypeBuilder.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "58446fbb86b989ebdd7dd800a504314e0779c37f1b16e78dc2556a39a0b5264d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/ToolChoiceAllowedMode.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a6e77243263013563716b0dc85d04150411b0024932e94256ae8713dab18c5f1"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/UnknownAzureResponseItem.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "99f56b395c5bd6aae1df1ffce4c3d0ea8402d56c7c8e78e702bc2f87b171bbe5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenAI/UnknownAzureResponseTool.cs",
+      "startLine": 1,
+      "endLine": 106,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c01143d8ac791d86559b3603b34f2fa657eed0387542373634a5c81769eda810"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiAuthenticationDetails.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "527cd362c4a0b446e9434bb9cbce9ee0290bf137706eebbfc02464ac729aa6d7"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fe6cb320b9a921009816070db8c52b32482286a34b89d3f0e1a14937d85cb034"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiToolCall.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1d0fdd764e67a798949786fdcb96cf8e39c07458dc8cf2770d7705c9cc341ead"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/OpenApiToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d7ed65ccf39f57b2e1144bbb7b64aa846cd6ac95e0169045802e469610f49d0d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ProjectResponsesClientOptions.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6c9c38e43c88638082d41f1a7a7690fbbcd45dab9f2a935435ce8c9e0decea9d"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponseItemExtensions.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cfbddd2ba9b80923b5f5f2e07aa17c39b7389e30078eee288761d71677ca760f"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponseResultExtensions.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a02023f7a08ea21fdd73ef555032ccdf34caef91de11d04b6495cbb1c5e973d8"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/Responses.cs",
+      "startLine": 1,
+      "endLine": 271,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a4122796c195ef273fd649ec996eec8219e36b863dcd097e5b14b7a0b5df0dbb"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ResponsesAzureAISearchTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d871c935ac572acbb9b0365e1424ca496ca5b9c359d26d384533b11442c7139c"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointGroundingToolCall.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1895e44593a6c7d3a9f5c0e10454c242424fcc8f4adcd04ed45c4508a2c70587"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointGroundingToolCallOutput.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fd72d6f8a476b08075fe7bf9b4ad6a2755de8b9dd8516efdd0fa7b51cd149196"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/SharePointPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c91b2389273f7fb9c8fccf0107966a2be4a608be9064a45393850bdf98ceb457"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/ToolCallStatus.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f7657b9fb74b360e8f0eae358e0d5b90a60276260121a14f977b3a204dd3a3ee"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b35b380c64d6f4c04fa5ac7ab3d465a199de1033df032a464f0ab7d8673aed6"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewToolRequireApprovalChoice.Serialization.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0d8ccfb319e92943d87d07736b0d237d750a2f8c08f7c63ff3d2186a3d2693b5"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WebIQPreviewToolRequireApprovalChoice.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "10fb6dc1eaa438f4c4f6a0f103ce8f6e260b653f2833fdbfdf53a137ef819713"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Custom/WorkIQPreviewTool.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a35815f4ab5a3682a84c76e10de0c42eba95524f350ec79a955b15c181c9ca64"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Telemetry/OpenTelemetryResponseScope.cs",
+      "startLine": 1,
+      "endLine": 1172,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd4bd9a4377ed54367edeb3ffa5e29c01f094fd22278616027d19ebb0c6f6f2b"
+    },
+    {
+      "path": "sdk/ai/Azure.AI.Extensions.OpenAI/src/Telemetry/StreamingTelemetryContext.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa05c2aac8e954dc294feb4cf5bc114e17540f1501e453b84cd940a1f281aca6"
+    }
+  ]
+}

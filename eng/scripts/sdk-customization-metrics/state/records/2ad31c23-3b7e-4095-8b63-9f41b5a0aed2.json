@@ -1,0 +1,1305 @@
+{
+  "schemaVersion": 1,
+  "id": "2ad31c23-3b7e-4095-8b63-9f41b5a0aed2",
+  "observedAt": "2026-12-16T17:41:57.019Z",
+  "identity": "dotnet:azure.provisioning.appservice:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.AppService",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/websites/Azure.Provisioning.AppService"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "93b1e2d56ea12f3bc0f7f5e24881a036c7cace6f"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 591,
+    "eligibleFiles": 581,
+    "capturedFiles": 10,
+    "skipped": [
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/KubeEnvironment.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/LogsSiteConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/LogsSiteSlotConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceApiDefinitionInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceEnvironmentProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceVirtualNetworkRoute.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AseV3NetworkingConfigurationData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/CertificateProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/CustomDnsSuffixConfigurationData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/FunctionsScaleAndConcurrencyTriggersHttp.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/MSDeployStatusProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/RemotePrivateEndpointConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/SiteConfigProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/SiteProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteCustomDomainOverviewARMResourceProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteUserProvidedFunctionAppData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceCertificateOrder.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceDomain.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/DomainOwnershipIdentifier.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateDetails.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateNotRenewableReason.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceDnsType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceDomainStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceHostName.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateOrderContact.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateOrderStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateProductType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/DomainNotRenewableReason.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/DomainPurchaseConsent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/RegistrationAddressInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/RegistrationContactInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/PublishingUser.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/ScmSiteBasicPublishingCredentialsPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/ScmSiteSlotBasicPublishingCredentialsPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteAuthSettingsV2.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteContainer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteDeployment.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteDomainOwnershipIdentifier.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteFunction.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteHostNameBinding.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteInstanceExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteNetworkConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SitePrivateEndpointConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SitePublicCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotDeployment.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotDomainOwnershipIdentifier.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotFunction.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotHostNameBinding.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotInstanceExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotNetworkConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotPrivateEndpointConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotSiteContainer.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotVirtualNetworkConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotVirtualNetworkConnectionGateway.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteVirtualNetworkConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteVirtualNetworkConnectionGateway.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SlotConfigNames.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSite.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBasicAuthName.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBasicAuthProperty.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildDatabaseConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildLinkedBackend.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildUserProvidedFunctionApp.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteCustomDomainOverview.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteDatabaseConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteLinkedBackend.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSitePrivateEndpointConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteUserProvidedFunctionApp.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSite.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteFtpPublishingCredentialsPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteHybridConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSitePremierAddon.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSitePrivateAccess.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlot.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotFtpPublishingCredentialsPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotHybridConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPremierAddOn.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPrivateAccess.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPublicCertificate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotSourceControl.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSourceControl.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppAlwaysReadyConfig.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppScaleAndConcurrency.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppStorage.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/ProcessInfoProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/websites/Azure.Provisioning.AppService/src/SlotConfigNames.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppCertificate.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Provisioning;\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class AppCertificate\n{\n    // Preserve the property name shipped before generator naming normalization.\n\n    /// <summary> Certificate expiration date. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsolete and will be removed in a future release. Please use ExpiresOn instead.\", false)]\n    public BicepValue<DateTimeOffset> ExpireOn => ExpiresOn;\n\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "f498a51c8184a0a930f67f94fedf02f6419b7a847940db1008f0d33897a96faf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/AppCertificate.cs",
+      "startLine": 1,
+      "endLine": 79,
+      "kind": "handwritten-marker",
+      "id": "79bddc8263b04012d6c61efb197e33cd82764b79d0c1e84619b7f7d0467749af"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceEnvironment.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class AppServiceEnvironment\n{\n    /// <summary>\n    /// Full view of the custom domain suffix configuration for ASEv3.\n    /// </summary>\n    [CodeGenMember(\"CustomDnsSuffixConfiguration\")]\n    public CustomDnsSuffixConfiguration CustomDnsSuffixConfig\n    {\n        get\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            return Properties.CustomDnsSuffixConfiguration;\n        }\n        set\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            Properties.CustomDnsSuffixConfiguration = value;\n        }\n    }\n\n    /// <summary>\n    /// Full view of the custom domain suffix configuration for ASEv3.\n    ///\n    /// This property is obsoleted and will be removed in future versions. Please use\n    /// <see cref=\"AppServiceEnvironment.CustomDnsSuffixConfig\"/> instead.\"/>\n    /// </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is deprecated and it will be removed in a future version. Please use CustomDnsSuffixConfig instead.\")]\n    public CustomDnsSuffixConfigurationData CustomDnsSuffixConfiguration\n    {\n        get\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            return Properties.CustomDnsSuffixConfigurationData;\n        }\n        set\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            Properties.CustomDnsSuffixConfigurationData = value;\n        }\n    }\n\n    /// <summary>\n    /// Full view of networking configuration for an ASE.\n    /// </summary>\n    [CodeGenMember(\"NetworkingConfiguration\")]\n    public AseV3NetworkingConfiguration NetworkingConfig\n    {\n        get\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            return Properties.NetworkingConfiguration;\n        }\n        set\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            Properties.NetworkingConfiguration = value;\n        }\n    }\n\n    /// <summary>\n    /// Full view of networking configuration for an ASE.\n    ///\n    /// This property is obsoleted and will be removed in future versions. Please use\n    /// <see cref=\"AppServiceEnvironment.NetworkingConfig\"/> instead.\"/>\n    /// </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is deprecated and it will be removed in a future version. Please use NetworkingConfig instead.\")]\n    public AseV3NetworkingConfigurationData NetworkingConfiguration\n    {\n        get\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            return Properties.NetworkingConfigurationData;\n        }\n        set\n        {\n            if (Properties is null)\n            {\n                Properties = new AppServiceEnvironmentProperties();\n            }\n            Properties.NetworkingConfigurationData = value;\n        }\n    }\n\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2019-01-01\". </summary>\n        public static readonly string V2019_01_01 = \"2019-01-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "60c734767c2d7020dabb2de83d9777341a8d74c81c91bfdac3d1031957b2aca3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceEnvironment.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "kind": "handwritten-marker",
+      "id": "8a326fba593c5c13f77d51f4bbe9bda1cde7092c1188e47dcc1e0f2f8ea78746"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServicePlan.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Provisioning;\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class AppServicePlan\n{\n    // Preserve property names shipped before generator naming normalization.\n\n    /// <summary> The expiration time of the free offer. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsolete and will be removed in a future release. Please use FreeOfferExpiresOn instead.\", false)]\n    public BicepValue<DateTimeOffset> FreeOfferExpireOn\n    {\n        get => FreeOfferExpiresOn;\n        set => FreeOfferExpiresOn = value;\n    }\n\n    /// <summary> The expiration time of the spot offer. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsolete and will be removed in a future release. Please use SpotExpiresOn instead.\", false)]\n    public BicepValue<DateTimeOffset> SpotExpireOn\n    {\n        get => SpotExpiresOn;\n        set => SpotExpiresOn = value;\n    }\n\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "40010117c71433e48170ea140c5d394b8ce2320ea486be4b943e60770deebb78",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServicePlan.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "kind": "handwritten-marker",
+      "id": "0167bfd90266c6e630bc2777ac6bb34d6602f888d4610743a2fcdb6212f0a12d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceSourceControl.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Provisioning;\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class AppServiceSourceControl\n{\n    // Preserve the property name shipped before generator naming normalization.\n\n    /// <summary> OAuth token expiration. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsolete and will be removed in a future release. Please use ExpiresOn instead.\", false)]\n    public BicepValue<DateTimeOffset> ExpireOn\n    {\n        get => ExpiresOn;\n        set => ExpiresOn = value;\n    }\n\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "e6b8f06daf59f7d80ee2f09e5208be63397962180689ef1e775581e75d977662",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceSourceControl.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "kind": "handwritten-marker",
+      "id": "2bfa611ee7837c17a3f34d18c92ac06c62b1304f117e80769b532806365d457d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AseV3NetworkingConfiguration.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class AseV3NetworkingConfiguration\n{\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2019-01-01\". </summary>\n        public static readonly string V2019_01_01 = \"2019-01-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "b7e6251105aa5a4f133878273ff575ee3b09a17f627e18aa5f33d48a5e71e146",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/AseV3NetworkingConfiguration.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "kind": "handwritten-marker",
+      "id": "d81a092a193387a57872c74e7ddb80d1607dd3ee0a02f522006fae458ad7796e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/CustomDnsSuffixConfiguration.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class CustomDnsSuffixConfiguration\n{\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2019-01-01\". </summary>\n        public static readonly string V2019_01_01 = \"2019-01-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "8e5201ac17a7e552ab6aaeea473ea6b115c0a5bf015f016cfd73d9e6dd719f0e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/CustomDnsSuffixConfiguration.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "kind": "handwritten-marker",
+      "id": "cf0e16e40d354bcfa5ffc459edfa9bf167d9bb0f8153f6b9a7bbd81a09a76ec9"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/EnumValueCustomizations.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\n// Preserve enum ordinals shipped by the reflection-based provisioning generator.\n[assembly: CodeGenEnumValue(\"KeyVaultSecretStatus\", \"Unknown\", 0)]\n[assembly: CodeGenEnumValue(\"PublicCertificateLocation\", \"Unknown\", 0)]\n[assembly: CodeGenEnumValue(\n    \"AppServiceSupportedTlsVersion\",\n    \"Tls1_3\",\n    3,\n    WireName = \"1.3\")]\n[assembly: CodeGenEnumValue(\n    \"AppServiceSupportedTlsVersion\",\n    \"One3\",\n    3,\n    WireName = \"1.3\",\n    EditorBrowsableNever = true,\n    ObsoleteMessage = \"Use Tls1_3 instead.\")]\n",
+      "contentHash": "3ec42418391aaad3108f21d2781e0cdcaefdc76602210244dcfab24135529ce6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/EnumValueCustomizations.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "84f087543104796c9fa99885cb94c771f96159650b358fd0a2f09f72af10583c"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentMultiRolePool.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class HostingEnvironmentMultiRolePool\n{\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "ef75e2782df179378f89d8e507dae93e913999d2fcd15f462cbe48c07b0babdb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentMultiRolePool.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "kind": "handwritten-marker",
+      "id": "ca9ec266148317a29409b00080d5c92069b4e3c7a34fbcc2195b27879579c9ea"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentPrivateEndpointConnection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class HostingEnvironmentPrivateEndpointConnection\n{\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2019-01-01\". </summary>\n        public static readonly string V2019_01_01 = \"2019-01-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "b8b67d55b312a690d9418c0d3f9586215cb2adc5b639f4daf62ad0c867747768",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentPrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "kind": "handwritten-marker",
+      "id": "2ee30852081b6d7f47a105a94a70807c66fe5455a3296c3a8710c761c5c49fd1"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentWorkerPool.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.AppService;\n\npublic partial class HostingEnvironmentWorkerPool\n{\n    public static partial class ResourceVersions\n    {\n        // Preserve historical API versions that shipped from the reflection-based provisioning generator.\n        /// <summary> API version \"2024-11-01\". </summary>\n        public static readonly string V2024_11_01 = \"2024-11-01\";\n        /// <summary> API version \"2024-04-01\". </summary>\n        public static readonly string V2024_04_01 = \"2024-04-01\";\n        /// <summary> API version \"2023-12-01\". </summary>\n        public static readonly string V2023_12_01 = \"2023-12-01\";\n        /// <summary> API version \"2023-01-01\". </summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary> API version \"2022-09-01\". </summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary> API version \"2022-03-01\". </summary>\n        public static readonly string V2022_03_01 = \"2022-03-01\";\n        /// <summary> API version \"2021-03-01\". </summary>\n        public static readonly string V2021_03_01 = \"2021-03-01\";\n        /// <summary> API version \"2021-02-01\". </summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary> API version \"2021-01-15\". </summary>\n        public static readonly string V2021_01_15 = \"2021-01-15\";\n        /// <summary> API version \"2021-01-01\". </summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary> API version \"2020-12-01\". </summary>\n        public static readonly string V2020_12_01 = \"2020-12-01\";\n        /// <summary> API version \"2020-10-01\". </summary>\n        public static readonly string V2020_10_01 = \"2020-10-01\";\n        /// <summary> API version \"2020-09-01\". </summary>\n        public static readonly string V2020_09_01 = \"2020-09-01\";\n        /// <summary> API version \"2020-06-01\". </summary>\n        public static readonly string V2020_06_01 = \"2020-06-01\";\n        /// <summary> API version \"2019-08-01\". </summary>\n        public static readonly string V2019_08_01 = \"2019-08-01\";\n        /// <summary> API version \"2019-02-01\". </summary>\n        public static readonly string V2019_02_01 = \"2019-02-01\";\n        /// <summary> API version \"2018-11-01\". </summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary> API version \"2018-08-01\". </summary>\n        public static readonly string V2018_08_01 = \"2018-08-01\";\n        /// <summary> API version \"2018-02-01\". </summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary> API version \"2017-08-01\". </summary>\n        public static readonly string V2017_08_01 = \"2017-08-01\";\n        /// <summary> API version \"2016-09-01\". </summary>\n        public static readonly string V2016_09_01 = \"2016-09-01\";\n        /// <summary> API version \"2016-03-01\". </summary>\n        public static readonly string V2016_03_01 = \"2016-03-01\";\n        /// <summary> API version \"2015-08-01\". </summary>\n        public static readonly string V2015_08_01 = \"2015-08-01\";\n        /// <summary> API version \"2015-07-01\". </summary>\n        public static readonly string V2015_07_01 = \"2015-07-01\";\n        /// <summary> API version \"2015-06-01\". </summary>\n        public static readonly string V2015_06_01 = \"2015-06-01\";\n        /// <summary> API version \"2015-05-01\". </summary>\n        public static readonly string V2015_05_01 = \"2015-05-01\";\n        /// <summary> API version \"2015-04-01\". </summary>\n        public static readonly string V2015_04_01 = \"2015-04-01\";\n        /// <summary> API version \"2015-02-01\". </summary>\n        public static readonly string V2015_02_01 = \"2015-02-01\";\n        /// <summary> API version \"2014-11-01\". </summary>\n        public static readonly string V2014_11_01 = \"2014-11-01\";\n        /// <summary> API version \"2014-06-01\". </summary>\n        public static readonly string V2014_06_01 = \"2014-06-01\";\n        /// <summary> API version \"2014-04-01\". </summary>\n        public static readonly string V2014_04_01 = \"2014-04-01\";\n    }\n}\n",
+      "contentHash": "96cf78a4378c9038e3cee4248f83e299dc42d7376ce7d8c41fb026778448ef27",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentWorkerPool.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "kind": "handwritten-marker",
+      "id": "5c534492e487d82d43aa007567f592b95cf265f6f724ee61eaa877b1bd22949c"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/README.md",
+      "text": "# Azure Provisioning AppService client library for .NET\n\nAzure.Provisioning.AppService simplifies declarative resource provisioning in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/ ):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.AppService\n```\n\n### Prerequisites\n\n> You must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\n## Key concepts\n\nThis library allows you to specify your infrastructure in a declarative style using dotnet.  You can then use azd to deploy your infrastructure to Azure directly without needing to write or maintain bicep or arm templates.\n\n## Examples\n\n### Create a Basic Function App\n\nThis example demonstrates how to create a Function App with required dependencies including storage account and application insights, based on the [Azure quickstart template](https://github.com/Azure/azure-quickstart-templates/blob/master/quickstarts/microsoft.web/function-app-create-dynamic/main.bicep).\n\n```C# Snippet:AppServiceBasic\nInfrastructure infra = new();\n\nStorageAccount storage =\n    new(nameof(storage), StorageAccount.ResourceVersions.V2024_01_01)\n    {\n        Sku = new StorageSku { Name = StorageSkuName.StandardLrs },\n        Kind = StorageKind.Storage,\n        EnableHttpsTrafficOnly = true,\n        IsDefaultToOAuthAuthentication = true\n    };\ninfra.Add(storage);\n\nAppServicePlan hostingPlan =\n    new(nameof(hostingPlan), \"2021-03-01\")\n    {\n        Sku =\n            new AppServiceSkuDescription\n            {\n                Tier = \"Dynamic\",\n                Name = \"Y1\"\n            }\n    };\ninfra.Add(hostingPlan);\n\nApplicationInsightsComponent appInsights =\n    new(nameof(appInsights))\n    {\n        Kind = \"web\",\n        ApplicationType = ApplicationInsightsApplicationType.Web,\n        RequestSource = ComponentRequestSource.Rest\n    };\ninfra.Add(appInsights);\n\nProvisioningVariable funcAppName =\n    new(nameof(funcAppName), typeof(string))\n    {\n        Value = BicepFunction.Concat(\"functionApp-\", BicepFunction.GetUniqueString(BicepFunction.GetResourceGroup().Id))\n    };\ninfra.Add(funcAppName);\n\nWebSite functionApp =\n    new(nameof(functionApp), WebSite.ResourceVersions.V2023_12_01)\n    {\n        Name = funcAppName,\n        Kind = \"functionapp\",\n        Identity = new ManagedServiceIdentity { ManagedServiceIdentityType = ManagedServiceIdentityType.SystemAssigned },\n        AppServicePlanId = hostingPlan.Id,\n        IsHttpsOnly = true,\n        SiteConfig =\n            new SiteConfigProperties\n            {\n                FtpsState = AppServiceFtpsState.FtpsOnly,\n                MinTlsVersion = AppServiceSupportedTlsVersion.Tls1_2,\n                AppSettings =\n                {\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"AzureWebJobsStorage\",\n                        Value = BicepFunction.Interpolate($\"DefaultEndpointsProtocol=https;AccountName={storage.Name};EndpointSuffix=core.windows.net;AccountKey={storage.GetKeys()[0].Unwrap().Value}\")\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"WEBSITE_CONTENTAZUREFILECONNECTIONSTRING\",\n                        Value = BicepFunction.Interpolate($\"DefaultEndpointsProtocol=https;AccountName={storage.Name};EndpointSuffix=core.windows.net;AccountKey={storage.GetKeys()[0].Unwrap().Value}\")\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"WEBSITE_CONTENTSHARE\",\n                        Value = BicepFunction.ToLower(funcAppName)\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"FUNCTIONS_EXTENSION_VERSION\",\n                        Value = \"~4\"\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"WEBSITE_NODE_DEFAULT_VERSION\",\n                        Value = \"~14\"\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"FUNCTIONS_WORKER_RUNTIME\",\n                        Value = \"dotnet\"\n                    },\n                    new AppServiceNameValuePair\n                    {\n                        Name = \"APPINSIGHTS_INSTRUMENTATIONKEY\",\n                        Value = appInsights.InstrumentationKey\n                    }\n                }\n            }\n    };\ninfra.Add(functionApp);\n```\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "607237e0e1b80ae4f3f8931593b7c7dec07b149b6b1e0619fb4de3092e917964",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/README.md"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Azure.Provisioning.AppService.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.AppService simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.4.0-beta.4</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.3.1</ApiCompatVersion>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "3957822814eb2cc65439f437a35850f72d0e537b43eb7b9c993e7ae492300cb1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/src/Azure.Provisioning.AppService.csproj"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/tsp-location.yaml",
+      "text": "directory: specification/web/resource-manager/Microsoft.Web/AppService\ncommit: a61a447dd6ecb9063b7ec7da5b9cd74c4d4b4e6a\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\"\n",
+      "contentHash": "2c0ee9736683938dc97e7ab9f4e17f16e7ef2f5b30a68e0c589ddc86b73424d3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/websites/Azure.Provisioning.AppService/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppCertificate.cs",
+      "startLine": 1,
+      "endLine": 79,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f498a51c8184a0a930f67f94fedf02f6419b7a847940db1008f0d33897a96faf"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceEnvironment.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "60c734767c2d7020dabb2de83d9777341a8d74c81c91bfdac3d1031957b2aca3"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServicePlan.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "40010117c71433e48170ea140c5d394b8ce2320ea486be4b943e60770deebb78"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AppServiceSourceControl.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e6b8f06daf59f7d80ee2f09e5208be63397962180689ef1e775581e75d977662"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/AseV3NetworkingConfiguration.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b7e6251105aa5a4f133878273ff575ee3b09a17f627e18aa5f33d48a5e71e146"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/CustomDnsSuffixConfiguration.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8e5201ac17a7e552ab6aaeea473ea6b115c0a5bf015f016cfd73d9e6dd719f0e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/EnumValueCustomizations.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3ec42418391aaad3108f21d2781e0cdcaefdc76602210244dcfab24135529ce6"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentMultiRolePool.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ef75e2782df179378f89d8e507dae93e913999d2fcd15f462cbe48c07b0babdb"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentPrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8b67d55b312a690d9418c0d3f9586215cb2adc5b639f4daf62ad0c867747768"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/HostingEnvironmentWorkerPool.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "96cf78a4378c9038e3cee4248f83e299dc42d7376ce7d8c41fb026778448ef27"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/KubeEnvironment.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ee61dde75ab9342cd0f463377d432a08019d7cba4e15e2ccf288febb3d555bdf"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/LogsSiteConfig.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "75a35f9070feceece24a5d37107e5c2ba722bfc1ecfb7f007f726a2414005f74"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/LogsSiteSlotConfig.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ab7cd90ed821a194b0d0814169eb38082b26ae17c8829b4002140c5d3defde50"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceApiDefinitionInfo.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "53968eb03a2422f7f1014e81d1bca7577070ede8c272b427e726bb3a07f5de6b"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceEnvironmentProperties.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "679b3539ca43ecec96e63eb16ebd13e285666eb5b8f7667046c067bd6abf7e4b"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AppServiceVirtualNetworkRoute.cs",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "369410efc674eaf9cf4496b9365cfacda3fca8921841fc3c0d0ee91297005e79"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/AseV3NetworkingConfigurationData.cs",
+      "startLine": 1,
+      "endLine": 163,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8d837124e9f002af7a8b866644c6dca08d18cc8f0f8262a7f20b8e2beaf6e8af"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/CertificateProperties.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d9fcba9799ec08e45d346ea6a0ac65060e7a9f05e1da02622e2d2926d39f6060"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/CustomDnsSuffixConfigurationData.cs",
+      "startLine": 1,
+      "endLine": 136,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fb44f78688b1ea15d5bbdbd5e5aa5acdd56f1f7785368a35c416933d560bcc86"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/FunctionsScaleAndConcurrencyTriggersHttp.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d06fb9fcbf442275bf295fa3ecb98e5ca9ad3143255e99fc8fb179a2feb2279d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/MSDeployStatusProperties.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ff21ff54a7382696bd813f4e709e50361f1636efb63134f15049b2379cdb3e48"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/RemotePrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "21acbe8a2bc7d4a4ffa8005cb44bf29c67a901089737f4edc5931d16b12a88b9"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/SiteConfigProperties.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c6c3d37ca9c35b1066a69efe96fb936394a6330b918cb1016777f2e4e2e84abe"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/SiteProperties.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0c9a01f3e56840bd6859a975e90a4390b4cfffa6310c5361af9f20a44a877f3d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteCustomDomainOverviewARMResourceProperties.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "284ae33bdb441120574f397a1cfd8925d409fecef6723067d06e648335cc62b5"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteProperties.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c989d9d0cc339c2b074e0e8f85a0edcf8255740093b000345f38c771c8119297"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/Models/StaticSiteUserProvidedFunctionAppData.cs",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d01c2f03ffddacd307be70ca42485e4a9855a39679c2c2532f9f16a6cafe92bd"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceCertificate.cs",
+      "startLine": 1,
+      "endLine": 259,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "832c5c46e29c076b31e8a0bd00f46cca2411492aed64069c0f5c1fc8b134b04e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceCertificateOrder.cs",
+      "startLine": 1,
+      "endLine": 427,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "66fc8ee7fac27b3c4c529f5ccad61c3b99a198a7ca2c9bcd44ef709fe3198bd1"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/AppServiceDomain.cs",
+      "startLine": 1,
+      "endLine": 437,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ed69cd6adcaaa0bf1236e2c57d2d8cb0e8d0f27350094c61de5475161d20d6a8"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/DomainOwnershipIdentifier.cs",
+      "startLine": 1,
+      "endLine": 217,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "56ccfc7a67fd5a05202cc8223186fbbfb2ebbc8e7bd219f6c95931095c574cd6"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateDetails.cs",
+      "startLine": 1,
+      "endLine": 124,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "500350318f91f2f720651050189d0659f94de69c0b8bc13ed57dce355d49e4b2"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateNotRenewableReason.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b2fe31b165f0e9a1564251f1860291c1ccc57b748ae2d1e5d56795c3df6ab6ee"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceCertificateProperties.cs",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "97b898d314514f6104ded35a000f9fda765b65809a1035a04fe212c27df2316f"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceDnsType.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a0a960a9a6c1141b306d08efba7065abe644e4f73fc731996c5336f9ae351a74"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceDomainStatus.cs",
+      "startLine": 1,
+      "endLine": 120,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b122b773bce22bc374dd2813ced1a83c29b79c67906898881842c8584235a30"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/AppServiceHostName.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "06b6b2ca3d7439cab6e17b72a084b8543f7fb136fdce15a32a8cfa4d15d739c3"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateOrderContact.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "79fbb84f225a47ba2bc5c3e81aa4f426f743b91ccec02a603c7d6b7f2fc711d2"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateOrderStatus.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ef0949e9c113091b8ca28ede2eac7ae36575a1e6c7fcd3f433353a2a85a63857"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/CertificateProductType.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "831fbbc6fc5adeb3184fbb9f553db85da5c6ec1ab6bb630384fb949c4f898b2c"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/DomainNotRenewableReason.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f43f8ff7766d864b73a616c66efd58a98459bc84846c60f6793ed22de62d34fd"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/DomainPurchaseConsent.cs",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b9bffbbcd9391cca15be37733371258c0189e6ee7fc94cd036d9a0913df3bf66"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/RegistrationAddressInfo.cs",
+      "startLine": 1,
+      "endLine": 99,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "87c0f3619dbe9a8125d5de407ff96205061f749f09513ff90e947883a6f9886e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/OtherResourceProviders/Models/RegistrationContactInfo.cs",
+      "startLine": 1,
+      "endLine": 135,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6e130324d133aaf8212b1f668a9dfa362232e7d9f4236c4559506c3720043687"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/PublishingUser.cs",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3da11610976e6b8768100d20ba252067f406f8d69650c4ba9a2965e08f7d9ffd"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/ScmSiteBasicPublishingCredentialsPolicy.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6e4a216fc51bad097368cc48853b3f098583a3817b19966f39c671b78c7d01bd"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/ScmSiteSlotBasicPublishingCredentialsPolicy.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "166ad79b2dda060a378c1125e537d408922f73ca0f9e57a544f832829131f760"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteAuthSettingsV2.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1b0ed8736e3f9c6f8d25f1645d8ca9141fe30d969667a5bdb9bd30f7a9150697"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteCertificate.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "511142add37414b0c623209eb8d6bef518e25211a7bed81e874c1212d56a102c"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteContainer.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5e0e28be970fac349e9732c72849213922e0db2adada94b45660b60cb6a4a375"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteDeployment.cs",
+      "startLine": 1,
+      "endLine": 102,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "877b0481f5db4cd7804ac554145a1c4e1886fc2edf9d5861906a11ba90754d1a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteDomainOwnershipIdentifier.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4dabca5ee7d92b209b19df035e0c8c26f0d13a6d6388321e4fa15dd6944462e5"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteExtension.cs",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8d040b65df192f2c054c0cbbe890ba3d0d53c42e3c74dca8eb768f3ffd59bc32"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteFunction.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2430ca5fa570204273521e407cc1ef08ed061ca8db3e8c1d6db88913eaf15a1a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteHostNameBinding.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "68d1e5e786912764920cb58ec4eb275a756502387482c939d48fc20623c28f30"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteInstanceExtension.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "edad5bd385cbd887c41e069a8100307919ba642a47f22060d191c40e2f23a315"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteNetworkConfig.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "af30186fe43883825aa8124289859c69c2e92726e32c5280bde05916c209bf97"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SitePrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0953be0d8299f56dd401f4f5d68705aec81cb92782f8682221196890ee171427"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SitePublicCertificate.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1540d0f510bbcb9c7e61e7f51bb3b41c4842753363e95328633f686c0d39be89"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotCertificate.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1d7fbffda224b58f1d14abdd93ab8df8c045df3711fb36bf13df39b2c2326bfe"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotDeployment.cs",
+      "startLine": 1,
+      "endLine": 102,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "27227affc87e1b649d989241c51086dafd56f9d7628402c62a96d6f799096ebc"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotDomainOwnershipIdentifier.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6d577982c726b52005872bc49ff73e534e195261e0cea1dd8f657a24858472c0"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotExtension.cs",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "57da8505705251fb315d8e7ac8f337b2ed180542672862f530c581a1cc141b0a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotFunction.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8356c86d98ae05f39e5f86d2b1edb451d00426cae487a6d5cec914b5500c054a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotHostNameBinding.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d0725c536345805d01113d989ac70fd0ab0199c69f9218b2a75d201a585591c3"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotInstanceExtension.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "96bbb6fdec3849150ef9df90890bbf37da280b05b1de08bbf877153ddd1e6c21"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotNetworkConfig.cs",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7905e905fe3250530c491ed45c17fcdbf4ece688e86f77e50ce76640fa7820e2"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotPrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b3c3e1bcbbc15d00df6ea0938bb3f80a6c7a22b6576895e90ae82ceb9de964ce"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotSiteContainer.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "665b14117a72c3bcbb8304e02192fb04e0d984b0dc0a73862db0fd8b53afd569"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotVirtualNetworkConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ff1c36814b4619eb99e063836459fb771239662c84b9b7ad262f9005aac61cac"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteSlotVirtualNetworkConnectionGateway.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "66e92415598279efca49c9bba5a98ba4703bca18711357fa5ed9139c68c6e3b7"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteVirtualNetworkConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "db7e2fd1a3a86371bec07e08baa7c7fadca39e4853e3a8d51042a8523c75890a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SiteVirtualNetworkConnectionGateway.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2b5ddbce67281ad5a4b2b2162abc88ce0ac3528b95cdc88d26936caf80ce640d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/SlotConfigNames.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d1c323636f748f0f2154d59a2e748a1751df0e30c6220798afe486ac815617b2"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSite.cs",
+      "startLine": 1,
+      "endLine": 81,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ac37ea25355b719565bb0b19d7554ee1e35a3794f4ea25565e67e5f39d1c4ec4"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBasicAuthName.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "add62ab3e467dc9af0ac62586fbc2921c8b0a48968aa71ee360d72d4d35fad89"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBasicAuthProperty.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7ce92c86e58658fd4d425eaec9903b5ccc48f1f9f517a957f182d8ab2f714e28"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildDatabaseConnection.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3857786caf8781a89cbcb53e21b98da5727bdffbf4bca31e1934b6b4436d0753"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildLinkedBackend.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "12eafbc02dfc7c772fab3a733fb7f8f31f2b7abf309400264175ba821326c9be"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteBuildUserProvidedFunctionApp.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "09a23d372b3881454f7801f39cf6058eb77d4c7b7f242e7d99e5be11f20e3ba1"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteCustomDomainOverview.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6be0a7e9fb454906bba8e41c1d629701f798fd33340c94669639919056446ce5"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteDatabaseConnection.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "105448e9c948a71b7b2783af9f3222ba7a453ee65bde9b8d8fe40a5317c2b883"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteLinkedBackend.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9981f97662742c994a7187333a1f7fa0cd2055b787e51c404a946dda25638c6f"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSitePrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "808636edf1ec230733aad77c94d3d317bd88f8bae291c762e32a02b838849c4c"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/StaticSiteUserProvidedFunctionApp.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3422eecfd0bebabf25a30a541a85dec4d369c48a47ecd5de3d60331b5cbe1674"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSite.cs",
+      "startLine": 1,
+      "endLine": 155,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a4a5148e10fabe461d0b98c69dc34b7b2acb1eec1a2520fa532f370e6f441363"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteConfig.cs",
+      "startLine": 1,
+      "endLine": 111,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "86dd939df01384a135e1da26c20ff2499ee631a147ab214f8694466ef957e89b"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteExtension.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ddfaf286bc653a2cdb7d8a98dc69f176aeb9960e780991b00736b3f20b73e88f"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteFtpPublishingCredentialsPolicy.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "134cc26adb14382f2e6121d32d90eda01dfd45ae3609c6613173c5b40da4c8de"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteHybridConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "09f22f6b2a7101762cd6c661e0fa64494741f5d227e3a363fb6a4d5c3a618006"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSitePremierAddon.cs",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "813932f202c56d85335b75301b50f6e3559cb822de7877530fecae4dd41bba3d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSitePrivateAccess.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "21e3a7bbe2aa506164af820ef0725af0c0cbfcb4e8581406fafdd6d50ca66f11"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlot.cs",
+      "startLine": 1,
+      "endLine": 155,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a31acb810b288b3bac16ffe1a74a19d9124f68bf3d722955e53b4ff927e19a1d"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotConfig.cs",
+      "startLine": 1,
+      "endLine": 111,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "67a8277c7b35e579d800439ddefd77107f5669ecc7ff6fcf09ad13a4c2a96452"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotExtension.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9972fae401480c1a6af079309815bb263546afffe8fb5f32978d8966e0193035"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotFtpPublishingCredentialsPolicy.cs",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ac910f7c2b982365ac40aa9d14056acb57038f48ec839244c8995c7e28741045"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotHybridConnection.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4c4e6bcde542702293eee22f769188b1ab1676dc76bb6e7464d3d329efbf094a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPremierAddOn.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "02853a6643ec56dc34093517f2fa28b0d7f181d2e23ba753b34af24f2a18210f"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPrivateAccess.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b8ab35f2670c90a99bd2b0ec8ab1d6b7ea67324099d573d44d8a3082a6e7fde4"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotPublicCertificate.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "95643417144eb0d0cb914c058074f6b5a4099415cc93e53234e51a1c31150b6a"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSlotSourceControl.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "de296daa08543f5d42125bf7a175543996e3f00877b15af344937a88c9c99457"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/Custom/WebSiteSourceControl.cs",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b295ce5a3121dfdeaaff876b332b57014de06f74c3dc434df4e6526c5130a4f0"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppAlwaysReadyConfig.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b89a7e1d2b410ce6b5f6221338687525be7a3998f208def4db49c2d90dbffc3f"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppScaleAndConcurrency.cs",
+      "startLine": 1,
+      "endLine": 90,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "59f1155331032d1bb526f5a80c5f679b8a4a9e59e627ed039d80b82bb768d36e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/FunctionAppStorage.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e264409720f8d8ff911f638553df911b76c0b1f5f7049c0f661453e4d249b504"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/ProcessInfoProperties.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4da5c6d06b619418fc6fcc40604f3c913dffe3192f55d1bfb5cb7be33733119e"
+    },
+    {
+      "path": "sdk/websites/Azure.Provisioning.AppService/src/SlotConfigNames.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f868b049595fb7bafb1d01469844352f1881f5c4c05f39a65f934f070911129b"
+    }
+  ]
+}

@@ -1,0 +1,1037 @@
+{
+  "schemaVersion": 1,
+  "id": "7a093e3c-cb93-44c1-a1f1-d8558bbcc82a",
+  "observedAt": "2026-12-16T22:07:32.034Z",
+  "identity": "javascript:@azure/monitor-opentelemetry-exporter:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/monitor-opentelemetry-exporter",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/monitor/monitor-opentelemetry-exporter"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "4087563d430e3911b94a7569b2c8e58b524f3418",
+    "jsLayout": "wrapper"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 164,
+    "eligibleFiles": 71,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/featureEvaluation.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/utils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/config.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Constants.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Contracts/Constants.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Contracts/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/base.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/log.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/metric.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/longIntervalStatsbeatMetrics.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/networkStatsbeatMetrics.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatExporter.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatManager.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatMetrics.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/types.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/trace.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/baseSender.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/constants.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/context/context.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/context/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/gzipHttpClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/httpSender.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileAccessControl.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileSystemHelpers.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileSystemPersist.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/routingSender.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/percentageSampler.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/rateLimitedSampler.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/samplingUtils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/types.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/breezeUtils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/common.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/connectionStringParser.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/constants/applicationinsights.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/constants/span/azAttributes.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/eventhub.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/logUtils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/metricUtils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/redirectUtils.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/routing.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/routingDiagnostics.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/spanUtils.ts",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStats.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { BatchObservableResult, Meter, ObservableGauge } from \"@opentelemetry/api\";\nimport type { PeriodicExportingMetricReaderOptions } from \"@opentelemetry/sdk-metrics\";\nimport { MeterProvider, PeriodicExportingMetricReader } from \"@opentelemetry/sdk-metrics\";\nimport * as ai from \"../../utils/constants/applicationinsights.js\";\nimport type { AzureMonitorStatsbeatExporter } from \"./statsbeatExporter.js\";\nimport type { CustomerSDKStatsProperties, StatsbeatOptions } from \"./types.js\";\nimport {\n  CustomerSDKStats,\n  DropCode,\n  RetryCode,\n  ExceptionType,\n  DropReason,\n  RetryReason,\n} from \"./types.js\";\nimport { CustomSDKStatsCounter, STATSBEAT_LANGUAGE, TelemetryType } from \"./types.js\";\nimport { getAttachType } from \"../../utils/metricUtils.js\";\nimport { BreezePerformanceCounterNames } from \"../../types.js\";\nimport type { MetricsData, RemoteDependencyData, RequestData } from \"../../generated/index.js\";\nimport type { TelemetryItem as Envelope } from \"../../generated/index.js\";\n\n/**\n * Class that handles customer-facing SDK Stats metrics\n * These metrics are sent to the customer's breeze endpoint\n *\n * Implements a singleton pattern to ensure only one set of customer SDK Stats metrics\n * is exported every 15 minutes, regardless of the number of exporters or senders.\n */\nexport class CustomerSDKStatsMetrics {\n  private static _instance: CustomerSDKStatsMetrics | undefined;\n\n  private statsCollectionInterval: number = 900000; // 15 minutes\n  private customerSDKStatsMeter: Meter;\n  private customerSDKStatsMeterProvider: MeterProvider;\n  private customerSDKStatsExporter: AzureMonitorStatsbeatExporter;\n  private customerSDKStatsCounter: CustomerSDKStats;\n  private customerSDKStatsMetricReader: PeriodicExportingMetricReader;\n\n  // Custom dimensions\n  private language: string;\n  private version: string;\n  private attach: string = getAttachType();\n\n  // Observable Gauges\n  private itemSuccessCountGauge: ObservableGauge;\n  private itemDropCountGauge: ObservableGauge;\n  private itemRetryCountGauge: ObservableGauge;\n\n  // Customer SDK Stats properties\n  private customerProperties: CustomerSDKStatsProperties;\n\n  private constructor(options: StatsbeatOptions, exporter: AzureMonitorStatsbeatExporter) {\n    this.customerSDKStatsExporter = exporter;\n    // Exports Customer SDK Stats every 15 minutes\n    const customerMetricReaderOptions: PeriodicExportingMetricReaderOptions = {\n      exporter: this.customerSDKStatsExporter,\n      exportIntervalMillis: options.networkCollectionInterval || this.statsCollectionInterval,\n    };\n    this.customerSDKStatsMetricReader = new PeriodicExportingMetricReader(\n      customerMetricReaderOptions,\n    );\n    this.customerSDKStatsMeterProvider = new MeterProvider({\n      readers: [this.customerSDKStatsMetricReader],\n    });\n\n    this.customerSDKStatsMeter = this.customerSDKStatsMeterProvider.getMeter(\n      \"Azure Monitor Customer SDK Stats\",\n    );\n\n    this.language = STATSBEAT_LANGUAGE;\n    this.version = ai.packageVersion;\n\n    this.itemSuccessCountGauge = this.customerSDKStatsMeter.createObservableGauge(\n      CustomSDKStatsCounter.ITEM_SUCCESS_COUNT,\n    );\n    this.itemDropCountGauge = this.customerSDKStatsMeter.createObservableGauge(\n      CustomSDKStatsCounter.ITEM_DROP_COUNT,\n    );\n    this.itemRetryCountGauge = this.customerSDKStatsMeter.createObservableGauge(\n      CustomSDKStatsCounter.ITEM_RETRY_COUNT,\n    );\n\n    // Initialize the single customer SDK Stats counter\n    this.customerSDKStatsCounter = new CustomerSDKStats();\n\n    this.customerProperties = {\n      language: this.language,\n      version: this.version,\n      computeType: this.attach,\n    };\n\n    this.customerSDKStatsMeter.addBatchObservableCallback(this.itemSuccessCallback.bind(this), [\n      this.itemSuccessCountGauge,\n    ]);\n    this.customerSDKStatsMeter.addBatchObservableCallback(this.itemDropCallback.bind(this), [\n      this.itemDropCountGauge,\n    ]);\n    this.customerSDKStatsMeter.addBatchObservableCallback(this.itemRetryCallback.bind(this), [\n      this.itemRetryCountGauge,\n    ]);\n  }\n\n  /**\n   * Get singleton instance of CustomerSDKStatsMetrics\n   * @param options - Configuration options for customer SDK Stats metrics\n   * @returns Promise of the singleton instance\n   */\n  public static async getInstance(options: StatsbeatOptions): Promise<CustomerSDKStatsMetrics> {\n    if (!CustomerSDKStatsMetrics._instance) {\n      // Use dynamic import to break circular dependency\n      const { AzureMonitorStatsbeatExporter } = await import(\"./statsbeatExporter.js\");\n      if (!CustomerSDKStatsMetrics._instance) {\n        const customerStatsExporterConfig = {\n          connectionString: `InstrumentationKey=${options.instrumentationKey};IngestionEndpoint=${options.endpointUrl}`,\n          disableOfflineStorage: options.disableOfflineStorage,\n        };\n        const exporter = new AzureMonitorStatsbeatExporter(customerStatsExporterConfig);\n        CustomerSDKStatsMetrics._instance = new CustomerSDKStatsMetrics(options, exporter);\n      }\n    }\n    return CustomerSDKStatsMetrics._instance;\n  }\n\n  /**\n   * Shutdown the singleton instance\n   * Used for cleanup and complete shutdown\n   */\n  public static shutdown(): Promise<void> | undefined {\n    return CustomerSDKStatsMetrics._instance?.shutdown();\n  }\n\n  /**\n   * Shuts down the customer SDK Stats metrics provider\n   * @returns Promise<void>\n   */\n  public async shutdown(): Promise<void> {\n    await this.customerSDKStatsMeterProvider.shutdown();\n    if (CustomerSDKStatsMetrics._instance === this) {\n      CustomerSDKStatsMetrics._instance = undefined;\n    }\n  }\n\n  // Observable gauge callbacks\n  private itemSuccessCallback(observableResult: BatchObservableResult): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    const attributes = { ...this.customerProperties, telemetryType: TelemetryType.UNKNOWN };\n\n    // For each { telemetryType -> count } mapping, call observe, passing the count and attributes that include the telemetryType\n    for (const [telemetryType, count] of counter.totalItemSuccessCount.entries()) {\n      // Only send metrics if count is greater than zero\n      if (count > 0) {\n        attributes.telemetryType = telemetryType;\n        observableResult.observe(this.itemSuccessCountGauge, count, {\n          ...attributes,\n        });\n        counter.totalItemSuccessCount.set(telemetryType, 0);\n      }\n    }\n  }\n\n  private itemDropCallback(observableResult: BatchObservableResult): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    type DropAttributes = CustomerSDKStatsProperties & {\n      dropCode: DropCode | number;\n      telemetryType: TelemetryType;\n      dropReason?: string;\n      telemetrySuccess?: boolean;\n    };\n    const baseAttributes: DropAttributes = {\n      ...this.customerProperties,\n      dropCode: DropCode.UNKNOWN,\n      telemetryType: TelemetryType.UNKNOWN,\n    };\n\n    // Iterate through the nested Map structure: telemetryType -> dropCode -> reason -> telemetrySuccess -> count\n    for (const [telemetryType, dropCodeMap] of counter.totalItemDropCount.entries()) {\n      for (const [dropCode, reasonMap] of dropCodeMap.entries()) {\n        for (const [reason, successMap] of reasonMap.entries()) {\n          for (const [success, count] of successMap.entries()) {\n            const attributes: DropAttributes = { ...baseAttributes };\n            attributes.telemetryType = telemetryType;\n            attributes.dropCode = dropCode;\n\n            // Include dropReason for all cases\n            if (reason) {\n              attributes.dropReason = reason;\n            }\n\n            // Include telemetrySuccess only for request/dependency telemetry when success is not null\n            if (\n              (telemetryType === TelemetryType.REQUEST ||\n                telemetryType === TelemetryType.DEPENDENCY) &&\n              success !== null\n            ) {\n              attributes.telemetrySuccess = success;\n            }\n\n            // Only send metrics if count is greater than zero\n            if (count > 0) {\n              observableResult.observe(this.itemDropCountGauge, count, {\n                ...attributes,\n              });\n            }\n\n            // Reset the count to 0\n            successMap.set(success, 0);\n          }\n        }\n      }\n    }\n  }\n\n  private itemRetryCallback(observableResult: BatchObservableResult): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    type RetryAttributes = CustomerSDKStatsProperties & {\n      retryCode: RetryCode | number;\n      telemetryType: TelemetryType;\n      retryReason?: string;\n    };\n    const baseAttributes: RetryAttributes = {\n      ...this.customerProperties,\n      retryCode: RetryCode.UNKNOWN,\n      telemetryType: TelemetryType.UNKNOWN,\n    };\n\n    // Iterate through the nested Map structure: telemetryType -> retryCode -> reason -> count\n    for (const [telemetryType, retryCodeMap] of counter.totalItemRetryCount.entries()) {\n      for (const [retryCode, reasonMap] of retryCodeMap.entries()) {\n        for (const [reason, count] of reasonMap.entries()) {\n          const attributes: RetryAttributes = { ...baseAttributes };\n          attributes.telemetryType = telemetryType;\n          attributes.retryCode = retryCode;\n\n          // Include retryReason for all cases\n          if (reason) {\n            attributes.retryReason = reason;\n          }\n\n          // Only send metrics if count is greater than zero\n          if (count > 0) {\n            observableResult.observe(this.itemRetryCountGauge, count, {\n              ...attributes,\n            });\n          }\n\n          // Reset the count to 0\n          reasonMap.set(reason, 0);\n        }\n      }\n    }\n  }\n\n  // Public methods to track metrics\n  /**\n   * Tracks succcessful items\n   * @param envelopes - Number of successful envelopes\n   * @param telemetryType - The type of telemetry being tracked\n   */\n  public countSuccessfulItems(envelopes: Envelope[]): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    let telemetryType: TelemetryType;\n\n    // Get the current count for this telemetry type, or 0 if it doesn't exist\n    for (const envelope of envelopes) {\n      telemetryType = this.getTelemetryTypeFromEnvelope(envelope);\n      const currentCount = counter.totalItemSuccessCount.get(telemetryType) || 0;\n      counter.totalItemSuccessCount.set(telemetryType, currentCount + 1);\n    }\n  }\n\n  /**\n   * Tracks dropped items\n   * @param envelopes - Array of envelopes dropped\n   * @param dropCode - The drop code indicating the reason for drop\n   * @param exceptionMessage - Optional exception message when dropCode is CLIENT_EXCEPTION\n   * @param exceptionType - Optional explicit exception type override when dropCode is CLIENT_EXCEPTION\n   */\n  public countDroppedItems(\n    envelopes: Envelope[],\n    dropCode: DropCode | number,\n    exceptionMessage?: string,\n    exceptionType?: ExceptionType,\n  ): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    let telemetryType: TelemetryType;\n\n    for (const envelope of envelopes) {\n      telemetryType = this.getTelemetryTypeFromEnvelope(envelope);\n\n      let dropCodeMap = counter.totalItemDropCount.get(telemetryType);\n      if (!dropCodeMap) {\n        dropCodeMap = new Map<DropCode | number, Map<string, Map<boolean | null, number>>>();\n        counter.totalItemDropCount.set(telemetryType, dropCodeMap);\n      }\n\n      // Get or create the reason map for this dropCode\n      let reasonMap = dropCodeMap.get(dropCode);\n      if (!reasonMap) {\n        reasonMap = new Map<string, Map<boolean | null, number>>();\n        dropCodeMap.set(dropCode, reasonMap);\n      }\n\n      // Generate a low-cardinality, informative reason description\n      const reason = this.getDropReason(dropCode, exceptionMessage, exceptionType);\n\n      // Get or create the success map for this reason\n      let successMap = reasonMap.get(reason);\n      if (!successMap) {\n        successMap = new Map<boolean | null, number>();\n        reasonMap.set(reason, successMap);\n      }\n\n      // For non-request/dependency telemetry or when success is not provided, use null as the success key\n      const individualTelemetrySuccess = this.getTelemetrySuccessFromEnvelope(envelope);\n      const successKey =\n        (telemetryType === TelemetryType.REQUEST || telemetryType === TelemetryType.DEPENDENCY) &&\n        individualTelemetrySuccess !== undefined\n          ? individualTelemetrySuccess\n          : null;\n\n      // Update the count for this reason and success combination\n      const currentCount = successMap.get(successKey) || 0;\n      successMap.set(successKey, currentCount + 1);\n    }\n  }\n\n  /**\n   * Generates a low-cardinality, informative description for drop reasons\n   * @param dropCode - The drop code (enum value or status code number)\n   * @param exceptionMessage - Optional exception message for CLIENT_EXCEPTION\n   * @param exceptionType - Optional explicit exception type override for CLIENT_EXCEPTION\n   * @returns A descriptive reason string with low cardinality\n   */\n  private getDropReason(\n    dropCode: DropCode | number,\n    exceptionMessage?: string,\n    exceptionType?: ExceptionType,\n  ): string {\n    if (dropCode === DropCode.CLIENT_EXCEPTION) {\n      // If an explicit exception type is provided, use it\n      if (exceptionType) {\n        return exceptionType;\n      }\n      // For client exceptions, derive a well-known exception category from the exception message\n      if (exceptionMessage) {\n        return this.categorizeExceptionMessage(exceptionMessage);\n      }\n      return ExceptionType.CLIENT_EXCEPTION; // Default to \"Client exception\" if no message provided\n    }\n\n    // Handle status code drop codes (numeric values)\n    if (typeof dropCode === \"number\") {\n      return this.categorizeStatusCode(dropCode);\n    }\n\n    // Handle other enum drop codes\n    switch (dropCode) {\n      case DropCode.CLIENT_READONLY:\n        return DropReason.CLIENT_READONLY;\n      case DropCode.CLIENT_PERSISTENCE_CAPACITY:\n        return DropReason.CLIENT_PERSISTENCE_CAPACITY;\n      case DropCode.CLIENT_STORAGE_DISABLED:\n        return DropReason.CLIENT_STORAGE_DISABLED;\n      case DropCode.UNKNOWN:\n      default:\n        return DropReason.UNKNOWN;\n    }\n  }\n\n  /**\n   * Categorizes exception messages into well-known exception categories\n   * @param exceptionMessage - The exception message to categorize\n   * @returns A well-known exception category string\n   */\n  private categorizeExceptionMessage(exceptionMessage: string): ExceptionType {\n    const message = exceptionMessage.toLowerCase();\n\n    if (message.includes(\"timeout\") || message.includes(\"timed out\")) {\n      return ExceptionType.TIMEOUT_EXCEPTION;\n    }\n    if (\n      message.includes(\"network\") ||\n      message.includes(\"connection\") ||\n      message.includes(\"dns\") ||\n      message.includes(\"socket\")\n    ) {\n      return ExceptionType.NETWORK_EXCEPTION;\n    }\n    if (\n      message.includes(\"disk\") ||\n      message.includes(\"storage\") ||\n      message.includes(\"file\") ||\n      message.includes(\"persist\")\n    ) {\n      return ExceptionType.STORAGE_EXCEPTION;\n    }\n\n    // Default to Client exception for any other cases\n    return ExceptionType.CLIENT_EXCEPTION;\n  }\n\n  /**\n   * Categorizes HTTP status codes into informative descriptions\n   * @param statusCode - The HTTP status code\n   * @returns A descriptive category string\n   */\n  private categorizeStatusCode(statusCode: number): string {\n    if (statusCode >= 400 && statusCode < 500) {\n      switch (statusCode) {\n        case 400:\n          return \"Bad request\";\n        case 401:\n          return \"Unauthorized\";\n        case 403:\n          return \"Forbidden\";\n        case 404:\n          return \"Not found\";\n        case 408:\n          return \"Request timeout\";\n        case 413:\n          return \"Payload too large\";\n        case 429:\n          return \"Too many requests\";\n        default:\n          return \"Client error 4xx\";\n      }\n    }\n\n    if (statusCode >= 500 && statusCode < 600) {\n      switch (statusCode) {\n        case 500:\n          return \"Internal server error\";\n        case 502:\n          return \"Bad gateway\";\n        case 503:\n          return \"Service unavailable\";\n        case 504:\n          return \"Gateway timeout\";\n        default:\n          return \"Server error 5xx\";\n      }\n    }\n\n    return `status_${statusCode}`;\n  }\n  /**\n   * Tracks retried envelopes\n   * @param envelopes - Number of envelopes retried\n   * @param retryCode - The retry code indicating the reason for retry\n   * @param exceptionMessage - Optional exception message when retryCode is CLIENT_EXCEPTION\n   * @param exceptionType - Optional explicit exception type override when retryCode is CLIENT_EXCEPTION\n   */\n  public countRetryItems(\n    envelopes: Envelope[],\n    retryCode: RetryCode | number,\n    exceptionMessage?: string,\n    exceptionType?: ExceptionType,\n  ): void {\n    const counter: CustomerSDKStats = this.customerSDKStatsCounter;\n    let telemetryType: TelemetryType;\n\n    for (const envelope of envelopes) {\n      telemetryType = this.getTelemetryTypeFromEnvelope(envelope);\n      // Get or create the retryCode map for this telemetryType\n      let retryCodeMap = counter.totalItemRetryCount.get(telemetryType);\n      if (!retryCodeMap) {\n        retryCodeMap = new Map<RetryCode | number, Map<string, number>>();\n        counter.totalItemRetryCount.set(telemetryType, retryCodeMap);\n      }\n\n      // Get or create the reason map for this retryCode\n      let reasonMap = retryCodeMap.get(retryCode);\n      if (!reasonMap) {\n        reasonMap = new Map<string, number>();\n        retryCodeMap.set(retryCode, reasonMap);\n      }\n\n      // Generate a low-cardinality, informative reason description\n      const reason = this.getRetryReason(retryCode, exceptionMessage, exceptionType);\n\n      // Update the count for this reason\n      const currentCount = reasonMap.get(reason) || 0;\n      reasonMap.set(reason, currentCount + 1);\n    }\n  }\n\n  /**\n   * Generates a low-cardinality, informative description for retry reasons\n   * @param retryCode - The retry code (enum value or status code number)\n   * @param exceptionMessage - Optional exception message for CLIENT_EXCEPTION\n   * @param exceptionType - Optional explicit exception type override for CLIENT_EXCEPTION\n   * @returns A descriptive reason string with low cardinality\n   */\n  private getRetryReason(\n    retryCode: RetryCode | number,\n    exceptionMessage?: string,\n    exceptionType?: ExceptionType,\n  ): string {\n    if (retryCode === RetryCode.CLIENT_EXCEPTION) {\n      // If an explicit exception type is provided, use it\n      if (exceptionType) {\n        return exceptionType;\n      }\n      // For client exceptions, derive a low-cardinality reason from the exception message\n      if (exceptionMessage) {\n        return this.categorizeExceptionMessage(exceptionMessage);\n      }\n      return ExceptionType.CLIENT_EXCEPTION;\n    }\n\n    // Handle status code retry codes (numeric values)\n    if (typeof retryCode === \"number\") {\n      return this.categorizeStatusCode(retryCode);\n    }\n\n    // Handle other enum retry codes\n    switch (retryCode) {\n      case RetryCode.CLIENT_TIMEOUT:\n        return RetryReason.CLIENT_TIMEOUT;\n      case RetryCode.UNKNOWN:\n      default:\n        return RetryReason.UNKNOWN;\n    }\n  }\n\n  /**\n   * Check if a metric name corresponds to a performance counter\n   * @param metricName - The name of the metric to check\n   * @returns true if the metric name is a performance counter, false otherwise\n   */\n  private isPerformanceCounterMetric(metricName: string): boolean {\n    return Object.values(BreezePerformanceCounterNames).includes(\n      metricName as BreezePerformanceCounterNames,\n    );\n  }\n\n  /**\n   * Extract telemetry type from an envelope based on its baseType\n   * @param envelope - The envelope to extract telemetry type from\n   * @returns The corresponding telemetry type\n   */\n  public getTelemetryTypeFromEnvelope(envelope: Envelope): TelemetryType {\n    if (envelope.data && envelope.data.baseType) {\n      switch (envelope.data.baseType) {\n        case \"MessageData\":\n          return TelemetryType.TRACE;\n        case \"AvailabilityData\":\n          return TelemetryType.AVAILABILITY;\n        case \"TelemetryEventData\":\n          return TelemetryType.CUSTOM_EVENT;\n        case \"TelemetryExceptionData\":\n          return TelemetryType.EXCEPTION;\n        case \"PageViewData\":\n          return TelemetryType.PAGE_VIEW;\n        case \"RemoteDependencyData\":\n          return TelemetryType.DEPENDENCY;\n        case \"RequestData\":\n          return TelemetryType.REQUEST;\n        case \"MetricData\": {\n          const metricsData = envelope.data.baseData as MetricsData;\n          if (metricsData && metricsData.metrics && metricsData.metrics.length > 0) {\n            // Check if any of the metrics are performance counters\n            const hasPerformanceCounter = metricsData.metrics.some((metric) =>\n              this.isPerformanceCounterMetric(metric.name),\n            );\n            return hasPerformanceCounter\n              ? TelemetryType.PERFORMANCE_COUNTER\n              : TelemetryType.CUSTOM_METRIC;\n          }\n          return TelemetryType.CUSTOM_METRIC;\n        }\n        default:\n          return TelemetryType.UNKNOWN;\n      }\n    }\n    return TelemetryType.UNKNOWN;\n  }\n\n  /**\n   * Extract telemetry success value from an envelope for REQUEST and DEPENDENCY telemetry types\n   * @param envelope - The envelope to extract success value from\n   * @returns The success value if available, undefined otherwise\n   */\n  public getTelemetrySuccessFromEnvelope(envelope: Envelope): boolean | undefined {\n    if (!envelope.data || !envelope.data.baseData) {\n      return undefined;\n    }\n\n    const baseType = envelope.data.baseType;\n    if (baseType === \"RequestData\") {\n      const requestData = envelope.data.baseData as RequestData;\n      return requestData.success;\n    } else if (baseType === \"RemoteDependencyData\") {\n      const dependencyData = envelope.data.baseData as RemoteDependencyData;\n      return dependencyData.success;\n    }\n\n    return undefined;\n  }\n\n  /**\n   * Checks if the given error is a timeout-related error\n   * @param error - The error to check\n   * @returns true if the error is timeout-related, false otherwise\n   */\n  public isTimeoutError(error: { code?: string; message?: string }): boolean {\n    // Check for various timeout error codes that indicate client timeouts\n    const timeoutErrorCodes = [\n      \"ETIMEDOUT\", // Connection timed out\n      \"ESOCKETTIMEDOUT\", // Socket timeout\n      \"ECONNRESET\", // Connection reset (often due to timeout)\n      \"ENOTFOUND\", // DNS lookup failed/timeout\n    ];\n\n    if (error && error.code && timeoutErrorCodes.includes(error.code)) {\n      return true;\n    }\n\n    // Also check if the error message contains timeout-related keywords\n    if (error && error.message) {\n      const timeoutKeywords = [\"timeout\", \"timed out\", \"connection reset\"];\n      const errorMessage = error.message.toLowerCase();\n      return timeoutKeywords.some((keyword) => errorMessage.includes(keyword));\n    }\n\n    return false;\n  }\n}\n",
+      "contentHash": "e8218ad53e1b739b9c9f9e4f4118b4e2ee14d26f49f54a181424e107641813db",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStats.ts",
+      "startLine": 1,
+      "endLine": 630,
+      "kind": "unknown",
+      "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStatsManager.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport {\n  ENV_DISABLE_SDKSTATS,\n  LEGACY_ENV_DISABLE_STATSBEAT,\n  ONE_SETTINGS_FEATURE_CUSTOMER_SDK_STATS,\n} from \"../../Declarations/Constants.js\";\nimport { ConfigurationManager } from \"../../_configuration/configurationManager.js\";\nimport type { ConfigurationChangeCallback } from \"../../_configuration/configurationManager.js\";\nimport { evaluateFeature } from \"../../_configuration/featureEvaluation.js\";\nimport { CustomerSDKStatsMetrics } from \"./customerSDKStats.js\";\nimport type { StatsbeatOptions } from \"./types.js\";\n\n/**\n * Coordinates process-wide customer SDK Stats independently of internal Statsbeat.\n * Missing or invalid remote settings preserve the last state, which defaults to enabled.\n * @internal\n */\nexport class CustomerSDKStatsManager {\n  private static instance: CustomerSDKStatsManager | undefined;\n  private options: StatsbeatOptions | undefined;\n  private metrics: CustomerSDKStatsMetrics | undefined;\n  private transition: Promise<void> = Promise.resolve();\n  private stopping = false;\n  private shouldBeRunning = false;\n  private oneSettingsEnabled = true;\n  private configurationCallbackRegistered = false;\n  private readonly configurationCallback: ConfigurationChangeCallback = (settings) => {\n    if (!Object.hasOwn(settings, ONE_SETTINGS_FEATURE_CUSTOMER_SDK_STATS)) {\n      return;\n    }\n    const enabled = evaluateFeature(ONE_SETTINGS_FEATURE_CUSTOMER_SDK_STATS, settings);\n    if (typeof enabled !== \"boolean\") {\n      return;\n    }\n    this.oneSettingsEnabled = enabled;\n    this.shouldBeRunning = this.canStart();\n    return this.update();\n  };\n\n  private constructor() {}\n\n  public static getInstance(): CustomerSDKStatsManager {\n    if (!CustomerSDKStatsManager.instance) {\n      CustomerSDKStatsManager.instance = new CustomerSDKStatsManager();\n    }\n    return CustomerSDKStatsManager.instance;\n  }\n\n  public initialize(options: StatsbeatOptions): Promise<void> {\n    this.options ??= { ...options };\n    if (!this.configurationCallbackRegistered) {\n      this.configurationCallbackRegistered = true;\n      ConfigurationManager.getInstance().registerCallback(this.configurationCallback);\n    }\n    this.shouldBeRunning = this.canStart();\n    return this.update();\n  }\n\n  public shutdown(): Promise<void> {\n    this.shouldBeRunning = false;\n    return this.update();\n  }\n\n  public get customerSDKStatsMetrics(): CustomerSDKStatsMetrics | undefined {\n    return this.shouldBeRunning && !this.stopping ? this.metrics : undefined;\n  }\n\n  private canStart(): boolean {\n    return (\n      !!this.options &&\n      this.oneSettingsEnabled &&\n      !process.env[ENV_DISABLE_SDKSTATS] &&\n      !process.env[LEGACY_ENV_DISABLE_STATSBEAT]\n    );\n  }\n\n  private update(): Promise<void> {\n    // Serialize async creation and shutdown. A later request may retry a failed transition.\n    this.transition = this.transition.then(\n      () => this.applyState(),\n      () => this.applyState(),\n    );\n    return this.transition;\n  }\n\n  private async applyState(): Promise<void> {\n    if (!this.shouldBeRunning || this.stopping) {\n      await this.stop();\n    }\n    if (this.shouldBeRunning && !this.metrics && this.options) {\n      this.metrics = await CustomerSDKStatsMetrics.getInstance(this.options);\n      if (!this.shouldBeRunning) {\n        await this.stop();\n      }\n    }\n  }\n\n  private async stop(): Promise<void> {\n    if (!this.metrics) {\n      return;\n    }\n    this.stopping = true;\n    await this.metrics.shutdown();\n    this.metrics = undefined;\n    this.stopping = false;\n  }\n}\n",
+      "contentHash": "68a7a7e18e33824868669cede769d533b4d04385d619af2ecbc835e4fffb5d23",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStatsManager.ts",
+      "startLine": 1,
+      "endLine": 109,
+      "kind": "unknown",
+      "id": "1f7ffc5f5341a59a3a0309ac36b807a3ab4e6478a37909a75da28369fa8a74ad"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationManager.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport { diag } from \"@opentelemetry/api\";\nimport {\n  ENV_AZURE_MONITOR_DISTRO_VERSION,\n  ENV_MICROSOFT_OPENTELEMETRY_VERSION,\n  ONE_SETTINGS_BACKOFF_BASE_MS,\n  ONE_SETTINGS_CHANGE_URL,\n  ONE_SETTINGS_CONFIG_URL,\n  ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_MS,\n  ONE_SETTINGS_MAX_REFRESH_INTERVAL_MS,\n  ONE_SETTINGS_NODEJS_TARGETING,\n  ONE_SETTINGS_RETRYABLE_STATUS_CODES,\n} from \"../Declarations/Constants.js\";\nimport type { OneSettingsResponse } from \"./utils.js\";\nimport { makeOneSettingsRequest } from \"./utils.js\";\nimport { ConfigurationWorker } from \"./configurationWorker.js\";\nimport type { ConfigurationProfileValues } from \"./configurationProfile.js\";\nimport { ConfigurationProfile } from \"./configurationProfile.js\";\n\ninterface ConfigurationState {\n  etag?: string;\n  refreshIntervalMs: number;\n  settings: Readonly<Record<string, unknown>>;\n}\n\nfunction createInitialState(): ConfigurationState {\n  return {\n    refreshIntervalMs: ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_MS,\n    settings: {},\n  };\n}\n\n/**\n * Callback invoked with the latest settings whenever OneSettings reports a configuration change.\n * The settings argument is read-only: callbacks must not mutate it, since the same object is\n * shared across all callbacks and the manager's cached payload.\n *\n * Callbacks may be synchronous or async; a rejected promise is caught and logged like a thrown error.\n * @internal\n */\nexport type ConfigurationChangeCallback = (\n  settings: Readonly<Record<string, unknown>>,\n) => void | Promise<void>;\n\n/**\n * Singleton that owns the OneSettings control-plane state and change-detection logic.\n *\n * It holds the list of registered change callbacks, the last ETag, and cached settings. Use\n * {@link ConfigurationManager.getInstance} rather than constructing this directly.\n * @internal\n */\nexport class ConfigurationManager {\n  private static instance: ConfigurationManager | undefined;\n  private callbacks: ConfigurationChangeCallback[] = [];\n  private worker: ConfigurationWorker | undefined;\n  private state = createInitialState();\n  private backoffAttempts = 0;\n\n  /**\n   * Use {@link ConfigurationManager.getInstance} to obtain the singleton instance.\n   */\n  private constructor() {}\n\n  /**\n   * Return the process-wide singleton, creating it on first use.\n   */\n  public static getInstance(): ConfigurationManager {\n    if (!ConfigurationManager.instance) {\n      ConfigurationManager.instance = new ConfigurationManager();\n    }\n    return ConfigurationManager.instance;\n  }\n\n  /**\n   * Start the OneSettings polling worker. Idempotent: safe to call from every exporter\n   * constructor, since only the first call has any effect.\n   *\n   * @param profile - Running SDK attributes contributed by the caller. Existing profile fields\n   * remain unchanged. When a supported distro version environment variable is present, its\n   * component and version take precedence over the caller's values.\n   */\n  public initialize(profile: Partial<ConfigurationProfileValues> = {}): void {\n    const microsoftDistroVersion = process.env[ENV_MICROSOFT_OPENTELEMETRY_VERSION];\n    const azureMonitorDistroVersion = process.env[ENV_AZURE_MONITOR_DISTRO_VERSION];\n    const distroProfile: Partial<ConfigurationProfileValues> = microsoftDistroVersion\n      ? { component: \"mot\", version: microsoftDistroVersion }\n      : azureMonitorDistroVersion\n        ? { component: \"dst\", version: azureMonitorDistroVersion }\n        : {};\n    ConfigurationProfile.getInstance().fill({\n      ...profile,\n      ...distroProfile,\n    });\n    if (this.worker) {\n      return;\n    }\n    this.worker = new ConfigurationWorker((abortSignal) =>\n      this.getConfigurationAndRefreshInterval(abortSignal),\n    );\n  }\n\n  /**\n   * Stop OneSettings polling and release registered callbacks. Idempotent and safe to restart with\n   * a later {@link initialize} call.\n   */\n  public shutdown(): void {\n    this.worker?.shutdown();\n    this.worker = undefined;\n    this.callbacks = [];\n  }\n\n  /**\n   * Register a callback to be invoked whenever OneSettings reports a configuration change.\n   * If settings are already cached, they are replayed immediately to the new callback.\n   * @returns A function that unregisters this subscription.\n   */\n  public registerCallback(callback: ConfigurationChangeCallback): () => void {\n    // Wrap each registration so it can be unregistered independently, even for the same callback.\n    const subscription: ConfigurationChangeCallback = (settings) => callback(settings);\n    this.callbacks.push(subscription);\n    if (Object.keys(this.state.settings).length > 0) {\n      // A callback may register after the last configuration change, so replay the cache now rather\n      // than leaving the consumer stale until another change occurs (which may never happen).\n      this.invokeCallback(subscription, this.state.settings);\n    }\n    // Return a cleanup function that unregisters this callback subscription.\n    return () => {\n      const index = this.callbacks.indexOf(subscription);\n      if (index !== -1) {\n        this.callbacks.splice(index, 1);\n      }\n    };\n  }\n\n  /**\n   * Invoke every registered callback with the latest settings, isolating callback failures.\n   * Both synchronous throws and rejected promises from async callbacks are caught and logged.\n   */\n  protected notifyCallbacks(settings: Readonly<Record<string, unknown>>): void {\n    for (const callback of [...this.callbacks]) {\n      this.invokeCallback(callback, settings);\n    }\n  }\n\n  /**\n   * Poll OneSettings once (change detection + optional config fetch), update the cached state,\n   * notify callbacks on change, and return the next refresh interval in milliseconds.\n   */\n  public async getConfigurationAndRefreshInterval(abortSignal?: AbortSignal): Promise<number> {\n    const headers: Record<string, string> = {\n      \"x-ms-onesetinterval\": String(Math.floor(this.state.refreshIntervalMs / (60 * 1000))),\n    };\n    if (this.state.etag) {\n      headers[\"If-None-Match\"] = this.state.etag;\n    }\n\n    const changeResponse = await makeOneSettingsRequest(\n      ONE_SETTINGS_CHANGE_URL,\n      ONE_SETTINGS_NODEJS_TARGETING,\n      headers,\n      abortSignal,\n    );\n    if (abortSignal?.aborted) {\n      return this.state.refreshIntervalMs;\n    }\n\n    if (this.isTransientError(changeResponse)) {\n      this.backoffAttempts += 1;\n      const backoffIntervalMs = Math.min(\n        ONE_SETTINGS_BACKOFF_BASE_MS * 2 ** (this.backoffAttempts - 1),\n        ONE_SETTINGS_MAX_REFRESH_INTERVAL_MS,\n      );\n      diag.debug(\n        `OneSettings change detection failed transiently; retrying in ${backoffIntervalMs}ms`,\n      );\n      return backoffIntervalMs;\n    }\n\n    this.backoffAttempts = 0;\n\n    if (changeResponse.statusCode === 304) {\n      this.state = {\n        ...this.state,\n        etag: changeResponse.etag ?? this.state.etag,\n        refreshIntervalMs: changeResponse.refreshIntervalMs,\n      };\n      return this.state.refreshIntervalMs;\n    }\n\n    if (changeResponse.statusCode !== 200) {\n      diag.debug(\n        `OneSettings change detection returned non-retryable status ${changeResponse.statusCode}`,\n      );\n      return ONE_SETTINGS_MAX_REFRESH_INTERVAL_MS;\n    }\n\n    const configResponse = await makeOneSettingsRequest(\n      ONE_SETTINGS_CONFIG_URL,\n      ONE_SETTINGS_NODEJS_TARGETING,\n      {},\n      abortSignal,\n    );\n    if (abortSignal?.aborted) {\n      return this.state.refreshIntervalMs;\n    }\n    if (configResponse.statusCode !== 200 || Object.keys(configResponse.settings).length === 0) {\n      diag.debug(\n        `OneSettings configuration fetch did not return settings (status ${configResponse.statusCode})`,\n      );\n      this.state = {\n        ...this.state,\n        refreshIntervalMs: changeResponse.refreshIntervalMs,\n      };\n      return this.state.refreshIntervalMs;\n    }\n\n    const settings = Object.freeze({ ...configResponse.settings });\n    this.state = {\n      etag: changeResponse.etag ?? this.state.etag,\n      refreshIntervalMs: changeResponse.refreshIntervalMs,\n      settings,\n    };\n    this.notifyCallbacks(settings);\n    return this.state.refreshIntervalMs;\n  }\n\n  /**\n   * Return a snapshot of the currently cached settings.\n   */\n  public getSettings(): Readonly<Record<string, unknown>> {\n    return { ...this.state.settings };\n  }\n\n  /**\n   * Reset cached state and callbacks. Intended for test isolation.\n   */\n  public reset(): void {\n    this.shutdown();\n    this.state = createInitialState();\n    this.backoffAttempts = 0;\n  }\n\n  private isTransientError(response: OneSettingsResponse): boolean {\n    return (\n      response.hasException || ONE_SETTINGS_RETRYABLE_STATUS_CODES.includes(response.statusCode)\n    );\n  }\n\n  private invokeCallback(\n    callback: ConfigurationChangeCallback,\n    settings: Readonly<Record<string, unknown>>,\n  ): void {\n    try {\n      // `try/catch` handles synchronous throws; `.catch` handles rejections from async callbacks.\n      Promise.resolve(callback(settings)).catch(() => {\n        diag.debug(\"OneSettings configuration callback failed.\");\n      });\n    } catch {\n      diag.debug(\"OneSettings configuration callback failed.\");\n    }\n  }\n}\n",
+      "contentHash": "c747e441f4523375c4166907923ed7b9598d85f9c77fe117d2e3b75d83f43e7d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationManager.ts",
+      "startLine": 1,
+      "endLine": 264,
+      "kind": "unknown",
+      "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationProfile.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\n/**\n * Attributes describing the running SDK, matched against OneSettings feature override rules to\n * decide whether a feature is enabled for this process. Every field defaults to an empty string\n * until populated via {@link ConfigurationProfile.fill}.\n * @internal\n */\nexport interface ConfigurationProfileValues {\n  /** Operating system, e.g. `windows`, `linux`, `darwin`. */\n  os: string;\n  /** Resource provider, e.g. `appsvc`, `fn`, `aks`. */\n  rp: string;\n  /** Attach type, e.g. `manual`, `integratedauto`. */\n  attach: string;\n  /** SDK version string, e.g. `1.0.0-beta.45`. */\n  version: string;\n  /** Component type: `dst` (distro), `ext` (exporter), or `mot` (Microsoft distro). */\n  component: string;\n  /** Azure region, e.g. `eastus`. */\n  region: string;\n  /** Instrumentation key (GUID). */\n  ikey: string;\n}\n\nfunction emptyProfile(): ConfigurationProfileValues {\n  return { os: \"\", rp: \"\", attach: \"\", version: \"\", component: \"\", region: \"\", ikey: \"\" };\n}\n\n/**\n * Process-wide, write-once profile of the running SDK.\n *\n * {@link ConfigurationProfile.fill} sets each field only the first time it is provided, so the\n * first component to initialize (distro or exporter) wins and later initializers cannot clobber an\n * already-established value. The profile is read by OneSettings feature evaluation. Use\n * {@link ConfigurationProfile.getInstance} rather than constructing this directly.\n * @internal\n */\nexport class ConfigurationProfile {\n  private static instance: ConfigurationProfile | undefined;\n  private values: ConfigurationProfileValues = emptyProfile();\n\n  /**\n   * Use {@link ConfigurationProfile.getInstance} to obtain the singleton instance.\n   */\n  private constructor() {}\n\n  /**\n   * Return the process-wide singleton, creating it on first use.\n   */\n  public static getInstance(): ConfigurationProfile {\n    if (!ConfigurationProfile.instance) {\n      ConfigurationProfile.instance = new ConfigurationProfile();\n    }\n    return ConfigurationProfile.instance;\n  }\n\n  /**\n   * Set profile fields that have not been set yet. Fields already holding a non-empty value, and\n   * fields omitted from `values`, are left unchanged so the first writer wins.\n   */\n  public fill(values: Partial<ConfigurationProfileValues>): void {\n    for (const key of Object.keys(this.values) as (keyof ConfigurationProfileValues)[]) {\n      const incoming = values[key];\n      if (incoming !== undefined && this.values[key] === \"\") {\n        this.values[key] = incoming;\n      }\n    }\n  }\n\n  /**\n   * Return a read-only snapshot of the current profile values.\n   */\n  public snapshot(): Readonly<ConfigurationProfileValues> {\n    return { ...this.values };\n  }\n\n  /**\n   * Reset every field to its empty default. Primarily intended for tests that need to establish a\n   * known profile, since {@link ConfigurationProfile.fill} otherwise never overwrites a set value.\n   */\n  public reset(): void {\n    this.values = emptyProfile();\n  }\n}\n",
+      "contentHash": "5153cce902b36fc0d57ace9fa3a629cd7f9fa4b2ba60b8ac548595caf8337f58",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationProfile.ts",
+      "startLine": 1,
+      "endLine": 86,
+      "kind": "unknown",
+      "id": "28f881f6d993a24735940bd8a2d5251083023a93181f7aa94eb26421e0657e04"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationWorker.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport { diag } from \"@opentelemetry/api\";\nimport {\n  ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_MS,\n  ONE_SETTINGS_MAX_REFRESH_INTERVAL_MS,\n} from \"../Declarations/Constants.js\";\n\nconst STARTUP_DELAY_MIN_MS = 5_000;\nconst STARTUP_DELAY_MAX_MS = 15_000;\n\n/**\n * Runs OneSettings polls sequentially using a recursive timer.\n * @internal\n */\nexport class ConfigurationWorker {\n  private timer: NodeJS.Timeout | undefined;\n  private abortController: AbortController | undefined;\n  private running = true;\n  private refreshIntervalMs = ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_MS;\n\n  public constructor(private readonly poll: (abortSignal: AbortSignal) => Promise<number>) {\n    const startupDelayMs =\n      STARTUP_DELAY_MIN_MS + Math.random() * (STARTUP_DELAY_MAX_MS - STARTUP_DELAY_MIN_MS);\n    this.schedule(startupDelayMs);\n  }\n\n  /**\n   * Stop the worker and cancel any pending startup or refresh timer.\n   */\n  public shutdown(): void {\n    if (!this.running) {\n      return;\n    }\n\n    this.running = false;\n    this.abortController?.abort();\n    this.abortController = undefined;\n    if (this.timer) {\n      clearTimeout(this.timer);\n      this.timer = undefined;\n    }\n  }\n\n  private schedule(delayMs: number): void {\n    this.timer = setTimeout(() => {\n      this.timer = undefined;\n      void this.pollAndReschedule();\n    }, delayMs);\n    this.timer.unref();\n  }\n\n  private async pollAndReschedule(): Promise<void> {\n    if (!this.running) {\n      return;\n    }\n\n    const abortController = new AbortController();\n    this.abortController = abortController;\n    try {\n      const refreshIntervalMs = await this.poll(abortController.signal);\n      if (Number.isFinite(refreshIntervalMs) && refreshIntervalMs > 0) {\n        this.refreshIntervalMs = Math.min(refreshIntervalMs, ONE_SETTINGS_MAX_REFRESH_INTERVAL_MS);\n      } else {\n        diag.debug(\"OneSettings returned an invalid refresh interval.\");\n      }\n    } catch {\n      diag.debug(\"OneSettings configuration refresh failed.\");\n    } finally {\n      if (this.abortController === abortController) {\n        this.abortController = undefined;\n      }\n    }\n\n    if (this.running) {\n      this.schedule(this.refreshIntervalMs);\n    }\n  }\n}\n",
+      "contentHash": "709ce3e88a8c2d2921fe6f161630b6b840b3c2e8d254c22aa28be94cbe2a2541",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationWorker.ts",
+      "startLine": 1,
+      "endLine": 80,
+      "kind": "unknown",
+      "id": "9ea3ecc6e80ab43849bba8d0b02f438c4862cfcb8eba3d9b90cdd7b56b858141"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/package.json",
+      "text": "{\n  \"name\": \"@azure/monitor-opentelemetry-exporter\",\n  \"author\": \"Microsoft Corporation\",\n  \"sdk-type\": \"client\",\n  \"version\": \"1.0.0-beta.49\",\n  \"description\": \"Application Insights exporter for the OpenTelemetry JavaScript (Node.js) SDK\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"scripts\": {\n    \"benchmark:routing\": \"vitest bench --run --execArgv=--expose-gc multiEndpointRouting.bench.ts\",\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"tsc -p tsconfig.samples.json\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\" \\\"samples-dev/**/*.ts\\\" \\\"*.{js,json}\\\"\",\n    \"clean\": \"rimraf --glob dist-esm types dist\",\n    \"execute:samples\": \"dev-tool samples run samples-dev\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"test/**/*.ts\\\" \\\"samples-dev/**/*.ts\\\" \\\"*.{js,json}\\\"\",\n    \"generate:client\": \"tsp-client update -d && npm run format\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"report\": \"nyc report --reporter=json\",\n    \"test\": \"npm run test:node && npm run test:browser\",\n    \"test-opentelemetry-versions\": \"node test-opentelemetry-versions.js 2>&1\",\n    \"test:browser\": \"echo skipped\",\n    \"test:node\": \"dev-tool run build-test --no-browser-test && dev-tool run test:vitest\",\n    \"test:node:live\": \"dev-tool run test:vitest --no-test-proxy -- -c vitest.integration.config.ts\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"engines\": {\n    \"node\": \">=22.15.0\"\n  },\n  \"files\": [\n    \"dist/\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"license\": \"MIT\",\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/monitor/monitor-opentelemetry-exporter/README.md\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/monitor/monitor-opentelemetry-exporter\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"prettier\": \"@azure/eslint-plugin-azure-sdk/prettier.json\",\n  \"//metadata\": {\n    \"constantPaths\": [\n      {\n        \"path\": \"src/utils/constants/applicationinsights.ts\",\n        \"prefix\": \"packageVersion\"\n      }\n    ]\n  },\n  \"//sampleConfiguration\": {\n    \"productName\": \"Azure Monitor Trace Exporter\",\n    \"productSlugs\": [\n      \"azure-monitor\"\n    ],\n    \"requiredResources\": {\n      \"Azure Application Insights workspace instance\": \"https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview\"\n    }\n  },\n  \"devDependencies\": {\n    \"@azure-tools/test-utils-vitest\": \"workspace:^\",\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@azure/logger\": \"^1.1.4\",\n    \"@opentelemetry/context-async-hooks\": \"^3.0.0\",\n    \"@opentelemetry/instrumentation\": \"^0.300.0\",\n    \"@opentelemetry/instrumentation-http\": \"^0.300.0\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"cross-env\": \"catalog:\",\n    \"dotenv\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"nock\": \"catalog:testing\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  },\n  \"dependencies\": {\n    \"@azure-rest/core-client\": \"^2.5.2\",\n    \"@azure/core-auth\": \"^1.9.0\",\n    \"@azure/core-process\": \"^1.0.0\",\n    \"@azure/core-rest-pipeline\": \"^1.19.0\",\n    \"@opentelemetry/api\": \"^1.10.0\",\n    \"@opentelemetry/core\": \"^3.0.0\",\n    \"@opentelemetry/resource-detector-azure\": \"^0.32.0\",\n    \"@opentelemetry/resources\": \"^3.0.0\",\n    \"@opentelemetry/sdk-logs\": \"^3.0.0\",\n    \"@opentelemetry/sdk-metrics\": \"^3.0.0\",\n    \"@opentelemetry/sdk-trace\": \"^3.0.0\",\n    \"@opentelemetry/semantic-conventions\": \"^1.43.0\",\n    \"tslib\": \"^2.8.1\",\n    \"@azure/core-util\": \"^1.11.0\"\n  },\n  \"sideEffects\": false,\n  \"keywords\": [\n    \"node\",\n    \"azure\",\n    \"monitor\",\n    \"javascript\",\n    \"applicationinsights\",\n    \"opentelemetry\",\n    \"exporter\",\n    \"cloud\"\n  ],\n  \"type\": \"module\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./_configuration\": {\n      \"import\": {\n        \"types\": \"./dist/esm/_configuration/index.d.ts\",\n        \"default\": \"./dist/esm/_configuration/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/_configuration/index.d.ts\",\n        \"default\": \"./dist/commonjs/_configuration/index.js\"\n      }\n    }\n  },\n  \"imports\": {\n    \"#platform/*\": {\n      \"default\": \"./src/*.ts\"\n    }\n  }\n}\n",
+      "contentHash": "2389726aa8b16a9ad904e3efef960b2e0814ae63b4eb30faa9999f049fe8698f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/package.json"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/swagger/README.md",
+      "text": "# Azure Monitor Generated OpenTelemetry Exporter Client\n\n> see <https://aka.ms/autorest>\n\n## Instructions\n\nFrom `swagger/`:\n\n```zsh\nrm -rf ../src/generated\nautorest swagger/README.md\n```\n\n## Configuration\n\n```yaml\npackage-name: \"@azure/monitor-opentelemetry-exporter\"\ntitle: ApplicationInsightsClient\ndescription: Application Insights Client\ngenerate-metadata: false\nlicense-header: MICROSOFT_MIT_NO_VERSION\noutput-folder: ../\nsource-code-folder-path: ./src/generated\ninput-file: https://github.com/Azure/azure-rest-api-specs/blob/main/specification/applicationinsights/data-plane/Monitor.Exporters/preview/v2.1/swagger.json\nadd-credentials: false\nuse-extension:\n  \"@autorest/typescript\": \"6.0.34\"\npackage-version: 1.0.0-beta.25\ntypescript: true\nv3: true\nmodule-kind: esm\n```\n",
+      "contentHash": "7c5a88092f37e85e57f966378d38dfdfd84feac4109ea7a6a0fa10c74b2e6a9b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/swagger/README.md"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/tsp-location.yaml",
+      "text": "directory: specification/applicationinsights/ApplicationInsights.Monitor.Exporters\ncommit: f06f8e459f7215245fb79f1a70952e4ee9d8eaba\nrepo: Azure/azure-rest-api-specs/\nadditionalDirectories: \n",
+      "contentHash": "60303feefb4589a9ac8efdf5dddc1222e1f3c8962eb9eff81586e726baebecd1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/monitor/monitor-opentelemetry-exporter/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f3dde9157b1133ee49f32fcccacc17de99a6958296e088e281f5b7e75bb19842",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "d64d163560c505c367927df6fca159e5786875e5c9213e9466a0729717d88b19",
+        "category": "Tracing / telemetry",
+        "subtype": "Telemetry delivery outcome aggregation",
+        "explanation": "CustomerSDKStatsMetrics counts successful, dropped, and retried envelopes by telemetry type, includes drop/retry codes and categorized reasons, and adds request/dependency success dimensions to dropped items. Observable callbacks emit positive counts and reset them. Helpers classify envelope types, performance counters, HTTP statuses, exception messages, and timeout errors.",
+        "pattern": "telemetry-outcome-counters",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This is complete wrapper code outside src/generated, importing generated telemetry envelopes and implementing customer-facing aggregation and dimensional classification. The generated-folder imports and supplied swagger output layout establish the full-wrapper split.",
+        "symbols": [
+          "CustomerSDKStatsMetrics.itemSuccessCallback",
+          "CustomerSDKStatsMetrics.itemDropCallback",
+          "CustomerSDKStatsMetrics.itemRetryCallback",
+          "CustomerSDKStatsMetrics.countSuccessfulItems",
+          "CustomerSDKStatsMetrics.countDroppedItems",
+          "CustomerSDKStatsMetrics.countRetryItems",
+          "CustomerSDKStatsMetrics.getDropReason",
+          "CustomerSDKStatsMetrics.getRetryReason",
+          "CustomerSDKStatsMetrics.categorizeExceptionMessage",
+          "CustomerSDKStatsMetrics.categorizeStatusCode",
+          "CustomerSDKStatsMetrics.getTelemetryTypeFromEnvelope",
+          "CustomerSDKStatsMetrics.getTelemetrySuccessFromEnvelope",
+          "CustomerSDKStatsMetrics.isPerformanceCounterMetric",
+          "CustomerSDKStatsMetrics.isTimeoutError"
+        ],
+        "evidence": [
+          {
+            "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1",
+            "startLine": 21,
+            "endLine": 22
+          },
+          {
+            "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1",
+            "startLine": 145,
+            "endLine": 327
+          },
+          {
+            "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1",
+            "startLine": 336,
+            "endLine": 447
+          },
+          {
+            "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1",
+            "startLine": 455,
+            "endLine": 628
+          }
+        ]
+      },
+      {
+        "key": "724d5a496dc8aa7ac4fdd75bedf700bff6dc838946db509526d50d6a7c5c427e",
+        "category": "Tracing / telemetry",
+        "subtype": "Remotely gated singleton metrics pipeline",
+        "explanation": "The wrapper creates one process-wide customer stats exporter and MeterProvider with three gauges and a default 15-minute export interval. Its manager preserves the first options, defaults the remote gate to enabled, ignores missing or invalid gate updates, honors both disable environment variables, and serializes asynchronous creation/shutdown transitions while hiding stopping metrics.",
+        "pattern": "telemetry-metrics-pipeline-lifecycle",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These full-wrapper files outside src/generated construct an OpenTelemetry metrics pipeline and implement its runtime gating/state transitions; they do not merely forward generated transport methods.",
+        "symbols": [
+          "CustomerSDKStatsMetrics.constructor",
+          "CustomerSDKStatsMetrics.getInstance",
+          "CustomerSDKStatsMetrics.shutdown",
+          "CustomerSDKStatsManager.configurationCallback",
+          "CustomerSDKStatsManager.initialize",
+          "CustomerSDKStatsManager.shutdown",
+          "CustomerSDKStatsManager.customerSDKStatsMetrics",
+          "CustomerSDKStatsManager.canStart",
+          "CustomerSDKStatsManager.update",
+          "CustomerSDKStatsManager.applyState",
+          "CustomerSDKStatsManager.stop"
+        ],
+        "evidence": [
+          {
+            "id": "2f4066f1034ba4adc1b1010a2db050dd609f6b2f1d5935ac9e0574d293c148f1",
+            "startLine": 31,
+            "endLine": 143
+          },
+          {
+            "id": "1f7ffc5f5341a59a3a0309ac36b807a3ab4e6478a37909a75da28369fa8a74ad",
+            "startLine": 20,
+            "endLine": 107
+          }
+        ]
+      },
+      {
+        "key": "fe29a4750475ca3805c68c1f5ae9a7ceee3c1ce805f28bc67deb14a40b0dbee7",
+        "category": "Other",
+        "subtype": "ETag configuration polling with failure preservation",
+        "explanation": "ConfigurationManager sends If-None-Match and its current interval to a change endpoint, exponentially backs off transient failures with a cap, updates ETag/interval on 304, and fetches configuration only after a 200 change response. Aborted, failed, or empty configuration fetches preserve cached settings; successful settings are shallow-frozen, cached, and dispatched to subscribers.",
+        "pattern": "etag-configuration-refresh",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This wrapper module outside src/generated implements a two-endpoint control-plane refresh algorithm and state cache, rather than generated per-operation request plumbing.",
+        "symbols": [
+          "ConfigurationManager.getConfigurationAndRefreshInterval",
+          "ConfigurationManager.isTransientError"
+        ],
+        "evidence": [
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 151,
+            "endLine": 227
+          },
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 245,
+            "endLine": 249
+          }
+        ]
+      },
+      {
+        "key": "f5350ad4fb83341bfab5adb2b279b22502c9743d458f839a96d2a27423505bb0",
+        "category": "Other",
+        "subtype": "Independent subscriptions with cached replay and error isolation",
+        "explanation": "ConfigurationManager wraps each callback registration as an independent removable subscription, immediately replays nonempty cached settings, dispatches against a snapshot of subscribers, and catches both synchronous callback exceptions and asynchronous rejections.",
+        "pattern": "callback-subscription-with-replay",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Explicit callback storage, replay, independent unregistration, and error isolation live in the wrapper's configuration manager outside src/generated.",
+        "symbols": [
+          "ConfigurationManager.registerCallback",
+          "ConfigurationManager.notifyCallbacks",
+          "ConfigurationManager.invokeCallback"
+        ],
+        "evidence": [
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 119,
+            "endLine": 145
+          },
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 251,
+            "endLine": 263
+          }
+        ]
+      },
+      {
+        "key": "a930fea2fbcd91ef4166b972f281ea3e7e15bc2acb1f0d308815e04a828fafe2",
+        "category": "Other",
+        "subtype": "Write-once SDK targeting profile",
+        "explanation": "ConfigurationProfile holds a process-wide targeting profile whose fields are filled only while empty and are exposed through copied snapshots. ConfigurationManager contributes caller attributes but gives Microsoft distro-version environment metadata precedence over Azure distro-version metadata and caller component/version values before filling the profile.",
+        "pattern": "write-once-configuration-profile",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Full-wrapper modules outside src/generated implement process-level first-writer configuration and explicit environment precedence; this is not a generated wire model's default initialization.",
+        "symbols": [
+          "ConfigurationProfile.fill",
+          "ConfigurationProfile.snapshot",
+          "ConfigurationManager.initialize"
+        ],
+        "evidence": [
+          {
+            "id": "28f881f6d993a24735940bd8a2d5251083023a93181f7aa94eb26421e0657e04",
+            "startLine": 27,
+            "endLine": 28
+          },
+          {
+            "id": "28f881f6d993a24735940bd8a2d5251083023a93181f7aa94eb26421e0657e04",
+            "startLine": 40,
+            "endLine": 77
+          },
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 84,
+            "endLine": 95
+          }
+        ]
+      },
+      {
+        "key": "ef0fc59c64e40255189e0f72d2af9db71a9c6e3b7f53f0fabd35f4a6114b5d0b",
+        "category": "Other",
+        "subtype": "Jittered cancellable polling scheduler",
+        "explanation": "ConfigurationWorker starts after a random 5-to-15-second delay, unrefs its timer, and schedules each next poll only after the previous asynchronous poll finishes. It accepts finite positive refresh intervals capped at the maximum, retains the interval on failure or invalid results, and cancels both active polling and pending timers on shutdown. ConfigurationManager starts the worker idempotently and can shut it down for a later restart.",
+        "pattern": "background-polling-worker",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The full wrapper implements a recursive timer and cancellation lifecycle outside src/generated; this is background remote-settings work, not a generated service LRO poller.",
+        "symbols": [
+          "ConfigurationWorker.constructor",
+          "ConfigurationWorker.shutdown",
+          "ConfigurationWorker.schedule",
+          "ConfigurationWorker.pollAndReschedule",
+          "ConfigurationManager.initialize",
+          "ConfigurationManager.shutdown"
+        ],
+        "evidence": [
+          {
+            "id": "9ea3ecc6e80ab43849bba8d0b02f438c4862cfcb8eba3d9b90cdd7b56b858141",
+            "startLine": 10,
+            "endLine": 78
+          },
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 96,
+            "endLine": 112
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "d64d163560c505c367927df6fca159e5786875e5c9213e9466a0729717d88b19",
+        "status": "accepted",
+        "reason": "The cited wrapper uses generated envelope types but itself classifies telemetry, counts outcomes with drop/retry dimensions and emits/reset gauges. The separate timeout-classification method is evidenced, although its callers are not supplied; this finding does not establish that it participates in the counting path. The outcome-counter pattern describes the principal behavior, and this service-specific self-telemetry is not justified as generator-addressable."
+      },
+      {
+        "key": "724d5a496dc8aa7ac4fdd75bedf700bff6dc838946db509526d50d6a7c5c427e",
+        "status": "accepted",
+        "reason": "The cited wrapper constructs its own OpenTelemetry meter, periodic reader and exporter, and the manager gates and serializes their lifecycle. Boolean validation is visible in the callback, while the implementation of the imported feature evaluator is not supplied. This is separate from counting telemetry outcomes; the runtime pipeline is not a generated operation or a service LRO."
+      },
+      {
+        "key": "fe29a4750475ca3805c68c1f5ae9a7ceee3c1ce805f28bc67deb14a40b0dbee7",
+        "status": "revised",
+        "reason": "The two-request ETag refresh, transient backoff and cached-settings preservation are directly shown. However, the proposed 'yes' for generatorAddressable is not justified for a background, service-specific two-endpoint settings protocol; no general TypeSpec/generator contract is supplied, so the safer judgment is unclear. Also clarify that an unsuccessful nonempty configuration fetch may update the refresh interval while retaining the settings.",
+        "finding": {
+          "key": "fe29a4750475ca3805c68c1f5ae9a7ceee3c1ce805f28bc67deb14a40b0dbee7",
+          "category": "Other",
+          "subtype": "ETag configuration polling with cached-settings preservation",
+          "explanation": "ConfigurationManager sends its current interval and conditional ETag to a change endpoint, exponentially backs off on classified transient responses, updates ETag and interval on 304, and fetches settings only after a 200 change response. Aborts and unsuccessful or empty configuration responses retain the cached settings; a successful nonempty fetch shallow-freezes and stores settings and notifies subscribers.",
+          "pattern": "etag-configuration-refresh",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The supplied src/_configuration wrapper outside the specified src/generated output implements conditional polling and state transitions over two requests, rather than a generated per-operation request.",
+          "symbols": [
+            "ConfigurationManager.getConfigurationAndRefreshInterval",
+            "ConfigurationManager.isTransientError"
+          ],
+          "evidence": [
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 151,
+              "endLine": 227
+            },
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 245,
+              "endLine": 249
+            }
+          ]
+        }
+      },
+      {
+        "key": "f5350ad4fb83341bfab5adb2b279b22502c9743d458f839a96d2a27423505bb0",
+        "status": "revised",
+        "reason": "Independent callback registrations, cached replay, snapshot iteration and synchronous/asynchronous failure isolation are evidenced. A generated service operation does not imply a process-local callback registry; without a contract expressing this lifecycle, 'yes' on generatorAddressable is too certain. The reusable subscription pattern is appropriate.",
+        "finding": {
+          "key": "f5350ad4fb83341bfab5adb2b279b22502c9743d458f839a96d2a27423505bb0",
+          "category": "Other",
+          "subtype": "Independent subscriptions with cached replay and error isolation",
+          "explanation": "ConfigurationManager wraps each callback registration as an independently removable subscription, immediately replays nonempty cached settings, dispatches against a snapshot of subscribers and catches synchronous callback exceptions and asynchronous rejections.",
+          "pattern": "callback-subscription-with-replay",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "Explicit callback storage, replay, independent unregistration and error isolation live in the src/_configuration wrapper outside the specified src/generated output.",
+          "symbols": [
+            "ConfigurationManager.registerCallback",
+            "ConfigurationManager.notifyCallbacks",
+            "ConfigurationManager.invokeCallback"
+          ],
+          "evidence": [
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 119,
+              "endLine": 145
+            },
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 251,
+              "endLine": 263
+            }
+          ]
+        }
+      },
+      {
+        "key": "a930fea2fbcd91ef4166b972f281ea3e7e15bc2acb1f0d308815e04a828fafe2",
+        "status": "revised",
+        "reason": "First-nonempty-writer field retention, copied snapshots and environment-variable precedence are shown. The supplied code does not establish that generation could produce this process-global runtime targeting policy, so 'yes' is not supported. An incoming empty string leaves a field eligible for a later nonempty fill; the wording should not imply every first attempted write permanently wins.",
+        "finding": {
+          "key": "a930fea2fbcd91ef4166b972f281ea3e7e15bc2acb1f0d308815e04a828fafe2",
+          "category": "Other",
+          "subtype": "First-nonempty-writer SDK targeting profile",
+          "explanation": "ConfigurationProfile fills each process-wide targeting field only while its current value is empty and returns copied snapshots. ConfigurationManager overlays Microsoft distro-version metadata over Azure distro-version metadata and caller component/version values before filling the profile; an empty value may be filled again later.",
+          "pattern": "write-once-configuration-profile",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The src/_configuration modules outside the specified src/generated output implement process-level targeting state and environment precedence, rather than a generated wire model.",
+          "symbols": [
+            "ConfigurationProfile.fill",
+            "ConfigurationProfile.snapshot",
+            "ConfigurationManager.initialize"
+          ],
+          "evidence": [
+            {
+              "id": "28f881f6d993a24735940bd8a2d5251083023a93181f7aa94eb26421e0657e04",
+              "startLine": 27,
+              "endLine": 28
+            },
+            {
+              "id": "28f881f6d993a24735940bd8a2d5251083023a93181f7aa94eb26421e0657e04",
+              "startLine": 40,
+              "endLine": 77
+            },
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 84,
+              "endLine": 95
+            }
+          ]
+        }
+      },
+      {
+        "key": "ef0fc59c64e40255189e0f72d2af9db71a9c6e3b7f53f0fabd35f4a6114b5d0b",
+        "status": "revised",
+        "reason": "The timer, bounded startup jitter, interval validation, cancellation and manager start/stop behavior are evidenced. This is remote-configuration polling, not an LRO. Whether a TypeSpec feature could express this application-level scheduler is not established by the supplied source; 'unclear' is more defensible than 'yes'.",
+        "finding": {
+          "key": "ef0fc59c64e40255189e0f72d2af9db71a9c6e3b7f53f0fabd35f4a6114b5d0b",
+          "category": "Other",
+          "subtype": "Jittered cancellable polling scheduler",
+          "explanation": "ConfigurationWorker starts after a random five-to-fifteen-second delay, unrefs its timer and schedules each next poll after the prior asynchronous poll finishes. It accepts finite positive refresh intervals capped at the maximum, retains its prior interval on a failed or invalid poll and cancels active polling and pending timers on shutdown. ConfigurationManager starts the worker idempotently and can shut it down for a later restart.",
+          "pattern": "background-polling-worker",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The src/_configuration wrapper implements a recursive timer and cancellation lifecycle outside the specified src/generated output; this is background remote-settings work, not a generated service LRO poller.",
+          "symbols": [
+            "ConfigurationWorker.constructor",
+            "ConfigurationWorker.shutdown",
+            "ConfigurationWorker.schedule",
+            "ConfigurationWorker.pollAndReschedule",
+            "ConfigurationManager.initialize",
+            "ConfigurationManager.shutdown"
+          ],
+          "evidence": [
+            {
+              "id": "9ea3ecc6e80ab43849bba8d0b02f438c4862cfcb8eba3d9b90cdd7b56b858141",
+              "startLine": 10,
+              "endLine": 78
+            },
+            {
+              "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+              "startLine": 96,
+              "endLine": 112
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {
+        "key": "9accd56040c96c14fe135e1c4a2791d941289ce6c645113c3efbeed593bbd1a7",
+        "category": "Other",
+        "subtype": "Defensive snapshot of cached remote settings",
+        "explanation": "ConfigurationManager.getSettings exposes a new read API returning a shallow copy of the cached remote settings, so callers cannot replace top-level fields on the manager's cached object by writing to the returned record; this is distinct from the polling and update algorithm.",
+        "pattern": "cached-settings-snapshot",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "The method and defensive copy are implemented in src/_configuration/configurationManager.ts outside the specified src/generated output.",
+        "symbols": [
+          "ConfigurationManager.getSettings"
+        ],
+        "evidence": [
+          {
+            "id": "3932e510b27ce8273ac341ec71b056e129c6c8a70338aecfd64c15cd665105f9",
+            "startLine": 229,
+            "endLine": 234
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Coverage is partial: five of 71 eligible files were captured from 164 discovered files. Exporter, sender, persistence, feature-evaluation, request utility, and most other implementations were not supplied; no claims about those omitted behaviors or whole-library completeness are made.",
+      "This request supplies full-wrapper evidence, not merge-flow hunks: customerSDKStats.ts imports ../../generated/index.js and embedded swagger configuration targets src/generated. The reported behaviors are additions outside that folder, not claims of particular edits to generated counterparts.",
+      "No generated-versus-src merge comparison, newer generated-only helper, or parameter omission is supplied here; no missed merge is established or counted.",
+      "Evidence kinds are unknown, but the supplied generated-folder imports/output configuration and paths establish the layout-based attribution. Package dependencies, generation commands, generated models, and test-only reset methods are not counted as separate customizations.",
+      "Transient status membership and numeric refresh/backoff constants are imported but their definitions are omitted; the findings do not invent their values. Timeout recognition is visible as a predicate, not proof of an actual retry decision.",
+      "Generator-addressable judgments for telemetry outcome aggregation and the customer stats pipeline are no because the visible code implements the service's specialized customer SDK-statistics contract rather than a general API-client transport shape.",
+      "Coverage is partial: 5 of 71 eligible source files were captured from 164 discovered files; skipped exporter, transport, configuration helpers and generated files cannot be assessed. No library-wide absence conclusion follows.",
+      "The supplied swagger configuration specifies src/generated as output, and captured source imports generated models, but the generated source and package directory tree were not supplied for a direct layout comparison.",
+      "Imported makeOneSettingsRequest, evaluateFeature, constants, StatsbeatOptions and the Statsbeat exporter are uninspected; their runtime behavior, HTTP details and any additional customization are not established. Source comments are hints rather than independent proof.",
+      "The included package manifest and swagger settings refer to different generation commands and versions; neither establishes whether the current source was regenerated, merged or modified at the cited revision. No TypeSpec definition or generator feature inventory is supplied, so generatorAddressable judgments are necessarily conservative."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Constants.ts",
+      "startLine": 1,
+      "endLine": 371,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d1e5ff2dbb8e3abb32a595623e9fb8cd72ae96cd574c3a20039157a5897c84e5"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Contracts/Constants.ts",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "85e16404df55ac5b537bf3aa0f4dd0d16d1ec18643aedc3841ed9ddfbe8ddac4"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/Declarations/Contracts/index.ts",
+      "startLine": 1,
+      "endLine": 4,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e6dd9141cad96467eae948362e261f4554f03f0fd4c563779796f33ffb9a78aa"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationManager.ts",
+      "startLine": 1,
+      "endLine": 264,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "c747e441f4523375c4166907923ed7b9598d85f9c77fe117d2e3b75d83f43e7d"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationProfile.ts",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "5153cce902b36fc0d57ace9fa3a629cd7f9fa4b2ba60b8ac548595caf8337f58"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/configurationWorker.ts",
+      "startLine": 1,
+      "endLine": 80,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "709ce3e88a8c2d2921fe6f161630b6b840b3c2e8d254c22aa28be94cbe2a2541"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/featureEvaluation.ts",
+      "startLine": 1,
+      "endLine": 207,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "b34b2947204a023d025519634ad7ca1cfb9fb274a20e3754c5c621e349dc0cee"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/index.ts",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "1dce25e2a9ef59a0bcfdcbd3149b5816f6485d05c2ee6ec4ba0346159d15dd80"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/_configuration/utils.ts",
+      "startLine": 1,
+      "endLine": 152,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "77615759a52744f4d47350e11270b20e4734521c22d87997d75a1b709071c35e"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/config.ts",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "76e13397968b4a5148778ae3836a82f34d5bed837ce46e7ec51ffa7f39c9292d"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/base.ts",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "0585c3ee3b05ba2dcaaeaa115c7c08879ea5ee39853a8a34bcbf7343f286cb06"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/log.ts",
+      "startLine": 1,
+      "endLine": 105,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "5b1941e658bcbf0c3cc68272e84931dde86220274a00c4d46f3f075f9c12ac40"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/metric.ts",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "003db9541179d70c7ff95e37d9da9c6f4f2c74bbe2d5b83f7bb5c775f41109f8"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStats.ts",
+      "startLine": 1,
+      "endLine": 630,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e8218ad53e1b739b9c9f9e4f4118b4e2ee14d26f49f54a181424e107641813db"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/customerSDKStatsManager.ts",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "68a7a7e18e33824868669cede769d533b4d04385d619af2ecbc835e4fffb5d23"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/longIntervalStatsbeatMetrics.ts",
+      "startLine": 1,
+      "endLine": 256,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "9f4a0a03dc781313ce7bbe161ba3b6c9abd2b6d0b6e561d19fc6682064459442"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/networkStatsbeatMetrics.ts",
+      "startLine": 1,
+      "endLine": 499,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "6e0fbcd35feac7f9e3e5afb08a4af43547883bd316e8eedfd628d90ad2dbd6a5"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatExporter.ts",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "3fada85d4687558cf0f23262de5a50f3058b20901a82d111397e3068097a7d59"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatManager.ts",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "b64323c72b8879f2cd231764d12dee6577ff19f04e25fa4034c0aa517ddfaa00"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/statsbeatMetrics.ts",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d91527ca0fefc5c28a05a250e9ed276439ee6b597b28bc169295eb1b478f6b73"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/statsbeat/types.ts",
+      "startLine": 1,
+      "endLine": 262,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "901819510433e171000e4e1fb56fb4ccd1e98e6e3dd926d67fd55d8ac220b467"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/export/trace.ts",
+      "startLine": 1,
+      "endLine": 136,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "32ec41c3cd860e749de35182d6ecfc2f7b8e2378ea5893b8982c8c1ea3040c81"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/index.ts",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "496e8f26771f662fbbd3f881b62b70420245e9773890274e8ee521d3d61cdc30"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/index.ts",
+      "startLine": 1,
+      "endLine": 7,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e4466debba99fa452fad5f86be21c071fd8acdab212aa51cafca33bd7841f150"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/baseSender.ts",
+      "startLine": 1,
+      "endLine": 953,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "411730a0e40ea59d5c858ce9cf780f20de451a83f052ad8ad970867ab0eb7a5d"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/constants.ts",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "a52d87efcc0680040424b002941d6336894416507e6a42460202184077a39bad"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/context/context.ts",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "ae7192e94b08799def027b5c1111df1efd77bfcdd39a541084b5d4c8a805d366"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/context/index.ts",
+      "startLine": 1,
+      "endLine": 4,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "918633595234d32367f1997672ac2ac0908b9115205a1771efbe43d16e0c9086"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/gzipHttpClient.ts",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "007b1963c22a889d7472188769ee0e7780343cf73e030e5d65d278a1f97242a6"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/httpSender.ts",
+      "startLine": 1,
+      "endLine": 244,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "eaad40bd48f04ea3b71bdf8fba460694c5bc6c7e5265327f77845111260e912d"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/index.ts",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "2abde9f70aaed06a1984300bc89661f03ba8c1caa888557856741a41698fc1ba"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileAccessControl.ts",
+      "startLine": 1,
+      "endLine": 220,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "3a1e7eb557682467d365836146f0d94672f8dfd81955dc9eca597960db4d2fd5"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileSystemHelpers.ts",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "6319ff4e2f0a49f8f421fec71f7c9d4f99bc6c31cbb85b0d51020ef9021cca70"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/fileSystemPersist.ts",
+      "startLine": 1,
+      "endLine": 560,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "3025f2096e53bc8afa6db9337d89afb983931a9970b30024d13716dd84b1b0b1"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/persist/index.ts",
+      "startLine": 1,
+      "endLine": 4,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "9c816696457456ccbabc338d4cc043999be05315f7b4d8203f146381f031050e"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/platform/nodejs/routingSender.ts",
+      "startLine": 1,
+      "endLine": 187,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "7f85bee7ae7ca870b00ccc6add01713b0d947b955bad01942252bf570c671eb5"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/percentageSampler.ts",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "10a0522f066a27d4cd0e0506183d04ced34d990dc818f0816740ec0cc0953396"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/rateLimitedSampler.ts",
+      "startLine": 1,
+      "endLine": 139,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "12184f75d5be1fb98e0646f65480b59fe14a0b3725b2c8ada6e416fb45002976"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/sampling/samplingUtils.ts",
+      "startLine": 1,
+      "endLine": 103,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "05d3a19e26e679e3eebc1e2cc5be33410e42c7de2e42fad79a6b84c5fcf86838"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/types.ts",
+      "startLine": 1,
+      "endLine": 260,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "d502324cc0c87a4eaba4a418ed1fa92575e3efa770952d9f076faf5867938a28"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/breezeUtils.ts",
+      "startLine": 1,
+      "endLine": 115,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "33ea570ced0c9c18f46215e33cbca88548dd5ff872f891335e9a34e21f00bb41"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/common.ts",
+      "startLine": 1,
+      "endLine": 457,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "59d9f12e3eb464d7d9fe7b3549ff747d137e9d498a52ae3e5cfc107fcbcbe068"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/connectionStringParser.ts",
+      "startLine": 1,
+      "endLine": 94,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e382ef1f0b80bf8dc5f47141a5528140f9bcace0c53cec35c7cfe5a46d5efc00"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/constants/applicationinsights.ts",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "e9be7b87c8a017e391b93256b43b5beeac299c9c2f3ee212d5c72bae5e72b2f1"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/constants/span/azAttributes.ts",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "017d0644436d08e7d2633c0640d3851d96726fe846e2b87add37c060a91f5b72"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/eventhub.ts",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "0b0070b052bf10e96f31e8282eda2e352bfe0b5cd8e236526ee5039934255144"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/logUtils.ts",
+      "startLine": 1,
+      "endLine": 401,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "74ce1c8cd6c848b02284bd496752f5a68bd0bf9f75fdc92a19e3666fc7ca8f2f"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/metricUtils.ts",
+      "startLine": 1,
+      "endLine": 193,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "f3de045e5a90c942699ac3306edbee4b7d5fbf84acfece789cb37597ac99d25b"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/redirectUtils.ts",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "67ee01c7d7f216e1a44b2ab39d2d3e964b2eb8d40d48a125ceb8622f31b92213"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/routing.ts",
+      "startLine": 1,
+      "endLine": 126,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "f02226c741dd85235e257b15a39e1961acfc017efaed7d5201cdad0ec56eac43"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/routingDiagnostics.ts",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "adf8231aa5aa269e8c440940e93498935ad2a2f499c14a3d53ed9077bd6b3a44"
+    },
+    {
+      "path": "sdk/monitor/monitor-opentelemetry-exporter/src/utils/spanUtils.ts",
+      "startLine": 1,
+      "endLine": 690,
+      "provenance": "JavaScript wrapper source",
+      "contentHash": "aee6feda0a8f9c7b80cc435678198771125fdbef09f5f74814d0590e1d5a1889"
+    }
+  ]
+}

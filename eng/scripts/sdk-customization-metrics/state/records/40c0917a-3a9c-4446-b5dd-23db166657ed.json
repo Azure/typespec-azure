@@ -1,0 +1,1268 @@
+{
+  "schemaVersion": 1,
+  "id": "40c0917a-3a9c-4446-b5dd-23db166657ed",
+  "observedAt": "2026-12-16T22:31:59.648Z",
+  "identity": "dotnet:azure.compute.batch:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Compute.Batch",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/batch/Azure.Compute.Batch"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "42027841b041daf6ea025da7ea5d72e6490a59a6"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 538,
+    "eligibleFiles": 489,
+    "capturedFiles": 3,
+    "skipped": [
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientCustom.cs",
+        "reason": "Review budget; only lines 1-375 sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchNamedKeyCredentialPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsAsyncCollectionResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsAsyncCollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsCollectionResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsCollectionResultOfT.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchClientBuilderExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchModelFactory.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchModelFactory.UsageMetrics.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/AddTaskCollectionTerminatedException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchError.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchErrorCode.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchErrorDetailsParser.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/ParallelOperationsException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/RequestInformation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/RunOnceException.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeallocateNodeOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeleteJobOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeleteJobScheduleOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeletePoolOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DisableJobOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/EnableJobOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/RebootNodeOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/ReimageNodeOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/RemoveNodesOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/ResizePoolOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/StartNodeOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/StopPoolResizeOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/TerminateJobOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/TerminateJobScheduleOperation.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/AzureComputeBatchContext.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchFileProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchJobScheduleUpdateOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchJobUpdateOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNode.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeDeallocateOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeDeallocationOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeRebootKind.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeReimageOption.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolListUsageMetricsResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolListUsageMetricsResult.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolResourceStatistics.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolStatistics.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUpdateOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageMetrics.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageMetrics.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageStatistics.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageStatistics.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/ContainerRegistryReference.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/VirtualMachineSizeProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/ZonePlacement.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/Constants.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTaskResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTaskResultStatus.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTasksOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTasksResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/DefaultCreateTaskResultHandler.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/TaskResultHandler.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/TasksWorkflowManager.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchAudience.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\n\nnamespace Azure.Compute.Batch\n{\n    /// <summary> Microsoft Entra audiences available for Azure Batch. </summary>\n    public readonly struct BatchAudience : IEquatable<BatchAudience>\n    {\n        private const string AzurePublicCloudValue = \"https://batch.core.windows.net/\";\n        private readonly string _value;\n\n        /// <summary> Initializes a new instance of <see cref=\"BatchAudience\"/>. </summary>\n        /// <param name=\"value\"> The Microsoft Entra resource URI, including its trailing slash when required by the service. This value does not include the <c>/.default</c> scope suffix. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"value\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"value\"/> is empty. </exception>\n        public BatchAudience(string value)\n        {\n            Argument.AssertNotNullOrEmpty(value, nameof(value));\n            _value = value;\n        }\n\n        /// <summary> Gets the audience for Azure Public Cloud. This is also the default value of <see cref=\"BatchAudience\"/>. </summary>\n        public static BatchAudience AzurePublicCloud { get; } = new BatchAudience(AzurePublicCloudValue);\n\n        /// <summary> Gets the audience for Azure Government. </summary>\n        public static BatchAudience AzureGovernment { get; } = new BatchAudience(\"https://batch.core.usgovcloudapi.net/\");\n\n        /// <summary> Gets the audience for Azure China. </summary>\n        public static BatchAudience AzureChina { get; } = new BatchAudience(\"https://batch.chinacloudapi.cn/\");\n\n        /// <summary> Determines whether two audiences are equal. </summary>\n        public static bool operator ==(BatchAudience left, BatchAudience right) => left.Equals(right);\n\n        /// <summary> Determines whether two audiences are different. </summary>\n        public static bool operator !=(BatchAudience left, BatchAudience right) => !left.Equals(right);\n\n        /// <summary> Converts a resource URI to an audience. </summary>\n        public static implicit operator BatchAudience(string value) => new BatchAudience(value);\n\n        /// <inheritdoc/>\n        public bool Equals(BatchAudience other) => string.Equals(ToString(), other.ToString(), StringComparison.Ordinal);\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override bool Equals(object obj) => obj is BatchAudience other && Equals(other);\n\n        /// <inheritdoc/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override int GetHashCode() => StringComparer.Ordinal.GetHashCode(ToString());\n\n        /// <inheritdoc/>\n        public override string ToString() => _value ?? AzurePublicCloudValue;\n    }\n}\n",
+      "contentHash": "bb65eaad99dfee5db81c1748d9f4c920d9ecf4a97e74f726a1878587711ecc81",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/batch/Azure.Compute.Batch/src/Custom/BatchAudience.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "kind": "handwritten-marker",
+      "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClient.UsageMetrics.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Compute.Batch\n{\n    public partial class BatchClient\n    {\n        private void EnsureUsageMetricsSupported()\n        {\n            if (_apiVersion != \"2025-06-01\")\n            {\n                throw new NotSupportedException(\"Pool usage metrics require BatchClientOptions.ServiceVersion.V2025_06_01.\");\n            }\n        }\n\n        /// <summary>\n        /// [Protocol Method] If you do not specify a $filter clause including a poolId, the response\n        /// includes all Pools that existed in the Account in the time range of the\n        /// returned aggregation intervals. If you do not specify a $filter clause\n        /// including a startTime or endTime these filters default to the start and end\n        /// times of the last aggregation interval currently available; that is, only the\n        /// last aggregation interval is returned.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"maxResults\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"starttime\">\n        /// The earliest time from which to include metrics. This must be at least two and\n        /// a half hours before the current time. If not specified this defaults to the\n        /// start time of the last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"endtime\">\n        /// The latest time from which to include metrics. This must be at least two hours\n        /// before the current time. If not specified this defaults to the end time of the\n        /// last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"filter\">\n        /// An OData $filter clause. For more information on constructing this filter, see\n        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.\n        /// </param>\n        /// <param name=\"context\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <remarks> Requires <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>. </remarks>\n        /// <exception cref=\"NotSupportedException\"> The client uses a service version other than <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>, including the default service version. </exception>\n        /// <returns> The response returned from the service. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<BinaryData> GetPoolUsageMetrics(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)\n        {\n            EnsureUsageMetricsSupported();\n            return new BatchClientGetPoolUsageMetricsCollectionResult(\n                this,\n                timeout,\n                requestDate,\n                maxResults,\n                starttime,\n                endtime,\n                filter,\n                context,\n                \"BatchClient.GetPoolUsageMetrics\");\n        }\n\n        /// <summary>\n        /// [Protocol Method] If you do not specify a $filter clause including a poolId, the response\n        /// includes all Pools that existed in the Account in the time range of the\n        /// returned aggregation intervals. If you do not specify a $filter clause\n        /// including a startTime or endTime these filters default to the start and end\n        /// times of the last aggregation interval currently available; that is, only the\n        /// last aggregation interval is returned.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description> This <see href=\"https://aka.ms/azsdk/net/protocol-methods\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"maxResults\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"starttime\">\n        /// The earliest time from which to include metrics. This must be at least two and\n        /// a half hours before the current time. If not specified this defaults to the\n        /// start time of the last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"endtime\">\n        /// The latest time from which to include metrics. This must be at least two hours\n        /// before the current time. If not specified this defaults to the end time of the\n        /// last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"filter\">\n        /// An OData $filter clause. For more information on constructing this filter, see\n        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.\n        /// </param>\n        /// <param name=\"context\"> The request options, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <remarks> Requires <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>. </remarks>\n        /// <exception cref=\"NotSupportedException\"> The client uses a service version other than <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>, including the default service version. </exception>\n        /// <returns> The response returned from the service. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<BinaryData> GetPoolUsageMetricsAsync(TimeSpan? timeout, DateTimeOffset? requestDate, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)\n        {\n            EnsureUsageMetricsSupported();\n            return new BatchClientGetPoolUsageMetricsAsyncCollectionResult(\n                this,\n                timeout,\n                requestDate,\n                maxResults,\n                starttime,\n                endtime,\n                filter,\n                context,\n                \"BatchClient.GetPoolUsageMetrics\");\n        }\n\n        /// <summary>\n        /// If you do not specify a $filter clause including a poolId, the response\n        /// includes all Pools that existed in the Account in the time range of the\n        /// returned aggregation intervals. If you do not specify a $filter clause\n        /// including a startTime or endTime these filters default to the start and end\n        /// times of the last aggregation interval currently available; that is, only the\n        /// last aggregation interval is returned.\n        /// </summary>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"maxResults\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"starttime\">\n        /// The earliest time from which to include metrics. This must be at least two and\n        /// a half hours before the current time. If not specified this defaults to the\n        /// start time of the last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"endtime\">\n        /// The latest time from which to include metrics. This must be at least two hours\n        /// before the current time. If not specified this defaults to the end time of the\n        /// last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"filter\">\n        /// An OData $filter clause. For more information on constructing this filter, see\n        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.\n        /// </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <remarks> Requires <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>. </remarks>\n        /// <exception cref=\"NotSupportedException\"> The client uses a service version other than <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>, including the default service version. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<BatchPoolUsageMetrics> GetPoolUsageMetrics(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)\n        {\n            EnsureUsageMetricsSupported();\n            return new BatchClientGetPoolUsageMetricsCollectionResultOfT(\n                this,\n                timeout,\n                requestDate,\n                maxResults,\n                starttime,\n                endtime,\n                filter,\n                cancellationToken.ToRequestContext(),\n                \"BatchClient.GetPoolUsageMetrics\");\n        }\n\n        /// <summary>\n        /// If you do not specify a $filter clause including a poolId, the response\n        /// includes all Pools that existed in the Account in the time range of the\n        /// returned aggregation intervals. If you do not specify a $filter clause\n        /// including a startTime or endTime these filters default to the start and end\n        /// times of the last aggregation interval currently available; that is, only the\n        /// last aggregation interval is returned.\n        /// </summary>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"maxResults\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"starttime\">\n        /// The earliest time from which to include metrics. This must be at least two and\n        /// a half hours before the current time. If not specified this defaults to the\n        /// start time of the last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"endtime\">\n        /// The latest time from which to include metrics. This must be at least two hours\n        /// before the current time. If not specified this defaults to the end time of the\n        /// last aggregation interval currently available.\n        /// </param>\n        /// <param name=\"filter\">\n        /// An OData $filter clause. For more information on constructing this filter, see\n        /// https://learn.microsoft.com/rest/api/batchservice/odata-filters-in-batch#list-account-usage-metrics.\n        /// </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <remarks> Requires <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>. </remarks>\n        /// <exception cref=\"NotSupportedException\"> The client uses a service version other than <see cref=\"BatchClientOptions.ServiceVersion.V2025_06_01\"/>, including the default service version. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<BatchPoolUsageMetrics> GetPoolUsageMetricsAsync(TimeSpan? timeout = default, DateTimeOffset? requestDate = default, int? maxResults = default, DateTimeOffset? starttime = default, DateTimeOffset? endtime = default, string filter = default, CancellationToken cancellationToken = default)\n        {\n            EnsureUsageMetricsSupported();\n            return new BatchClientGetPoolUsageMetricsAsyncCollectionResultOfT(\n                this,\n                timeout,\n                requestDate,\n                maxResults,\n                starttime,\n                endtime,\n                filter,\n                cancellationToken.ToRequestContext(),\n                \"BatchClient.GetPoolUsageMetrics\");\n        }\n\n        internal HttpMessage CreateGetPoolUsageMetricsRequest(TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)\n        {\n            RawRequestUriBuilder uri = new RawRequestUriBuilder();\n            uri.Reset(_endpoint);\n            uri.AppendPath(\"/poolusagemetrics\", false);\n            if (_apiVersion != null)\n            {\n                uri.AppendQuery(\"api-version\", _apiVersion, true);\n            }\n            if (timeout != null)\n            {\n                uri.AppendQuery(\"timeOut\", TypeFormatters.ConvertToString(timeout, SerializationFormat.Duration_Seconds), true);\n            }\n            if (maxResults != null)\n            {\n                uri.AppendQuery(\"maxresults\", TypeFormatters.ConvertToString(maxResults), true);\n            }\n            if (starttime != null)\n            {\n                uri.AppendQuery(\"startTime\", TypeFormatters.ConvertToString(starttime, SerializationFormat.DateTime_RFC3339), true);\n            }\n            if (endtime != null)\n            {\n                uri.AppendQuery(\"endtime\", TypeFormatters.ConvertToString(endtime, SerializationFormat.DateTime_RFC3339), true);\n            }\n            if (filter != null)\n            {\n                uri.AppendQuery(\"$filter\", filter, true);\n            }\n            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);\n            Request request = message.Request;\n            request.Uri = uri;\n            request.Method = RequestMethod.Get;\n            if (requestOn != null)\n            {\n                request.Headers.SetValue(\"ocp-date\", TypeFormatters.ConvertToString(requestOn, SerializationFormat.DateTime_RFC7231));\n            }\n            request.Headers.SetValue(\"Accept\", \"application/json\");\n            request.Headers.SetValue(\"return-client-request-id\", \"true\");\n            request.Headers.SetValue(\"client-request-id\", request.ClientRequestId);\n            return message;\n        }\n\n        internal HttpMessage CreateNextGetPoolUsageMetricsRequest(Uri nextPage, TimeSpan? timeout, DateTimeOffset? requestOn, int? maxResults, DateTimeOffset? starttime, DateTimeOffset? endtime, string filter, RequestContext context)\n        {\n            RawRequestUriBuilder uri = new RawRequestUriBuilder();\n            if (nextPage.IsAbsoluteUri)\n            {\n                uri.Reset(nextPage);\n            }\n            else\n            {\n                uri.Reset(new Uri(_endpoint, nextPage));\n            }\n            if (_apiVersion != null)\n            {\n                uri.UpdateQuery(\"api-version\", _apiVersion);\n            }\n            HttpMessage message = Pipeline.CreateMessage(context, PipelineMessageClassifier200);\n            Request request = message.Request;\n            request.Uri = uri;\n            request.Method = RequestMethod.Get;\n            request.Headers.SetValue(\"Accept\", \"application/json\");\n            request.Headers.SetValue(\"return-client-request-id\", \"true\");\n            request.Headers.SetValue(\"client-request-id\", request.ClientRequestId);\n            return message;\n        }\n    }\n}\n",
+      "contentHash": "3cf537c35a6886a9da200dfe0c5fe0d64418e1b9e5f8dd07576ca694c8c5d8c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/batch/Azure.Compute.Batch/src/Custom/BatchClient.UsageMetrics.cs",
+      "startLine": 1,
+      "endLine": 312,
+      "kind": "handwritten-marker",
+      "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientCustom.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Diagnostics;\nusing System.Text;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Compute.Batch.Custom;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Microsoft.TypeSpec.Generator.Customizations;\nusing static Azure.Core.HttpPipelineExtensions;\n\nnamespace Azure.Compute.Batch\n{\n    public partial class BatchClient\n    {\n        private readonly AzureNamedKeyCredential _namedKeyCredential;\n\n        /// <summary> Initializes a new instance of BatchClient. </summary>\n        /// <param name=\"endpoint\"> Batch account endpoint (for example: https://batchaccount.eastus2.batch.azure.com). </param>\n        /// <param name=\"credential\"> A credential used to authenticate to an Azure Service. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"credential\"/> is null. </exception>\n        public BatchClient(Uri endpoint, AzureNamedKeyCredential credential) : this(endpoint, credential, new BatchClientOptions())\n        {\n        }\n\n        /// <summary> Initializes a new instance of BatchClient. </summary>\n        /// <param name=\"endpoint\"> Batch account endpoint (for example: https://batchaccount.eastus2.batch.azure.com). </param>\n        /// <param name=\"credential\"> A credential used to authenticate to an Azure Service. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"credential\"/> is null. </exception>\n        public BatchClient(Uri endpoint, AzureNamedKeyCredential credential, BatchClientOptions options)\n        {\n            Argument.AssertNotNull(credential, nameof(credential));\n            options ??= new BatchClientOptions();\n\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n            _namedKeyCredential = credential;\n            var pipelineOptions = new HttpPipelineOptions(options)\n            {\n                PerRetryPolicies = { new BatchNamedKeyCredentialPolicy(credential) },\n                ResponseClassifier = new ResponseClassifier(),\n                RequestFailedDetailsParser = new BatchErrorDetailsParser()\n            };\n            Pipeline = HttpPipelineBuilder.Build(pipelineOptions);\n\n            _endpoint = endpoint;\n            _apiVersion = options.Version;\n        }\n\n        /// <summary> Initializes a new instance of BatchClient. </summary>\n        /// <param name=\"endpoint\"> Batch account endpoint (for example: https://batchaccount.eastus2.batch.azure.com). </param>\n        /// <param name=\"credential\"> A credential used to authenticate to an Azure Service. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/> or <paramref name=\"credential\"/> is null. </exception>\n        public BatchClient(Uri endpoint, TokenCredential credential, BatchClientOptions options)\n        {\n            Argument.AssertNotNull(endpoint, nameof(endpoint));\n            Argument.AssertNotNull(credential, nameof(credential));\n            options ??= new BatchClientOptions();\n\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n            string scope = $\"{options.Audience ?? BatchAudience.AzurePublicCloud}/.default\";\n\n            var pipelineOptions = new HttpPipelineOptions(options)\n            {\n                PerRetryPolicies = { new BearerTokenAuthenticationPolicy(credential, scope) },\n                ResponseClassifier = new ResponseClassifier(),\n                RequestFailedDetailsParser = new BatchErrorDetailsParser()\n            };\n            Pipeline = HttpPipelineBuilder.Build(pipelineOptions);\n\n            _endpoint = endpoint;\n            _apiVersion = options.Version;\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Gets basic properties of a Pool.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"poolId\"> The ID of the Pool to get. </param>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"requestConditions\"> The content to send as the request conditions of the request. </param>\n        /// <param name=\"context\"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"poolId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"poolId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='PoolExistsAsync(string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual async Task<Response<bool>> PoolExistsAsync(string poolId, TimeSpan? timeout = null, DateTimeOffset? requestDate = null, RequestConditions requestConditions = null, RequestContext context = null)\n        {\n            Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));\n\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.PoolExists\");\n            scope.Start();\n            try\n            {\n                using HttpMessage message = CreatePoolExistsInternalRequest(poolId, timeout, requestDate, requestConditions, context);\n                return await Pipeline.ProcessHeadAsBoolMessageAsync(message, ClientDiagnostics, context).ConfigureAwait(false);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Gets basic properties of a Pool.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"poolId\"> The ID of the Pool to get. </param>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"requestDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"requestConditions\"> The content to send as the request conditions of the request. </param>\n        /// <param name=\"context\"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"poolId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"poolId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='PoolExists(string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual Response<bool> PoolExists(string poolId, TimeSpan? timeout = null, DateTimeOffset? requestDate = null, RequestConditions requestConditions = null, RequestContext context = null)\n        {\n            Argument.AssertNotNullOrEmpty(poolId, nameof(poolId));\n\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.PoolExists\");\n            scope.Start();\n            try\n            {\n                using HttpMessage message = CreatePoolExistsInternalRequest(poolId, timeout, requestDate, requestConditions, context);\n                return Pipeline.ProcessHeadAsBoolMessage(message, ClientDiagnostics, context);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Checks the specified Job Schedule exists.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobScheduleId\"> The ID of the Job Schedule which you want to check. </param>\n        /// <param name=\"timeOut\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"ocpDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"requestConditions\"> The content to send as the request conditions of the request. </param>\n        /// <param name=\"context\"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobScheduleId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobScheduleId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='JobScheduleExistsAsync(string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual async Task<Response<bool>> JobScheduleExistsAsync(string jobScheduleId, TimeSpan? timeOut = null, DateTimeOffset? ocpDate = null, RequestConditions requestConditions = null, RequestContext context = null)\n        {\n            Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));\n\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.JobScheduleExists\");\n            scope.Start();\n            try\n            {\n                using HttpMessage message = CreateJobScheduleExistsInternalRequest(jobScheduleId, timeOut, ocpDate, requestConditions, context);\n                return await Pipeline.ProcessHeadAsBoolMessageAsync(message, ClientDiagnostics, context).ConfigureAwait(false);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Checks the specified Job Schedule exists.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobScheduleId\"> The ID of the Job Schedule which you want to check. </param>\n        /// <param name=\"timeOut\">\n        /// The maximum number of items to return in the response. A maximum of 1000\n        /// applications can be returned.\n        /// </param>\n        /// <param name=\"ocpDate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"requestConditions\"> The content to send as the request conditions of the request. </param>\n        /// <param name=\"context\"> The request context, which can override default behaviors of the client pipeline on a per-call basis. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobScheduleId\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobScheduleId\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='JobScheduleExists(string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual Response<bool> JobScheduleExists(string jobScheduleId, TimeSpan? timeOut = null, DateTimeOffset? ocpDate = null, RequestConditions requestConditions = null, RequestContext context = null)\n        {\n            Argument.AssertNotNullOrEmpty(jobScheduleId, nameof(jobScheduleId));\n\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.JobScheduleExists\");\n            scope.Start();\n            try\n            {\n                using HttpMessage message = CreateJobScheduleExistsInternalRequest(jobScheduleId, timeOut, ocpDate, requestConditions, context);\n                return Pipeline.ProcessHeadAsBoolMessage(message, ClientDiagnostics, context);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Gets the properties of the specified Task file.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The ID of the Job that contains the Task. </param>\n        /// <param name=\"taskId\"> The ID of the Task whose file you want to retrieve. </param>\n        /// <param name=\"filePath\"> The path to the Task file that you want to get the content of. </param>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"ocpdate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/>, <paramref name=\"taskId\"/> or <paramref name=\"filePath\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/>, <paramref name=\"taskId\"/> or <paramref name=\"filePath\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='GetTaskFilePropertiesAsync(string,string,string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual async Task<Response<BatchFileProperties>> GetTaskFilePropertiesAsync(string jobId, string taskId, string filePath, TimeSpan? timeout = null, DateTimeOffset? ocpdate = null, CancellationToken cancellationToken = default)\n        {\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.GetTaskFileProperties\");\n            scope.Start();\n            try\n            {\n                Response response = await GetTaskFilePropertiesInternalAsync(jobId, taskId, filePath, timeout, ocpdate, null, new RequestContext { CancellationToken = cancellationToken }).ConfigureAwait(false);\n                return Response.FromValue(BatchFileProperties.FromResponse(response), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Gets the properties of the specified Task file.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"jobId\"> The ID of the Job that contains the Task. </param>\n        /// <param name=\"taskId\"> The ID of the Task whose file you want to retrieve. </param>\n        /// <param name=\"filePath\"> The path to the Task file that you want to get the content of. </param>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"ocpdate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"jobId\"/>, <paramref name=\"taskId\"/> or <paramref name=\"filePath\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"jobId\"/>, <paramref name=\"taskId\"/> or <paramref name=\"filePath\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        /// <include file=\"Docs/BatchClient.xml\" path=\"doc/members/member[@name='GetTaskFilePropertiesInternal(string,string,string,int?,DateTimeOffset?,RequestConditions,RequestContext)']/*\" />\n        public virtual Response<BatchFileProperties> GetTaskFileProperties(string jobId, string taskId, string filePath, TimeSpan? timeout = null, DateTimeOffset? ocpdate = null, CancellationToken cancellationToken = default)\n        {\n            using var scope = ClientDiagnostics.CreateScope(\"BatchClient.GetTaskFileProperties\");\n            scope.Start();\n            try\n            {\n                Response response = GetTaskFilePropertiesInternal(\n                    jobId,\n                    taskId,\n                    filePath,\n                    timeout,\n                    ocpdate,\n                    null,\n                    new RequestContext { CancellationToken = cancellationToken });\n                return Response.FromValue(BatchFileProperties.FromResponse(response), response);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        // The convenience method is omitted here because it has exactly the same parameter list as the corresponding protocol method\n        /// <summary>\n        /// [Protocol Method] Gets the properties of the specified Compute Node file.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <description>\n        /// This <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/ProtocolMethods.md\">protocol method</see> allows explicit creation of the request and processing of the response for advanced scenarios.\n        /// </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"poolId\"> The ID of the Pool that contains the Compute Node. </param>\n        /// <param name=\"nodeId\"> The ID of the Compute Node. </param>\n        /// <param name=\"filePath\"> The path to the file or directory. </param>\n        /// <param name=\"timeout\"> The maximum time that the server can spend processing the request, in seconds. The default is 30 seconds. If the value is larger than 30, the default will be used instead.\". </param>\n        /// <param name=\"ocpdate\">\n        /// The time the request was issued. Client libraries typically set this to the\n        /// current system clock time; set it explicitly if you are calling the REST API\n        /// directly.\n        /// </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"poolId\"/>, <paramref name=\"nodeId\"/> or <paramref name=\"filePath\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"poolId\"/>, <paramref name=\"nodeId\"/> or <paramref name=\"filePath\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n        /// <returns> The response returned from the service. </returns>\n        public virtual async Task<Response<BatchFileProperties>> GetNodeFilePropertiesAsync(string poolId, string nodeId, string filePath, TimeSpan? timeout = null, DateTimeOffset? ocpdate = null, CancellationToken cancellationToken = default)\n        {",
+      "contentHash": "504dab463d2e45006f8898a4f00b3625be93d5b7f4e65141173db12755f24184",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientCustom.cs",
+      "startLine": 1,
+      "endLine": 375,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Azure.Compute.Batch.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Azure.Compute.Batch client library, enabling the creation and management of Batch objects such as Pools, Jobs, and Tasks. For more information about Azure Batch, see https://learn.microsoft.com/azure/batch/batch-technical-overview </Description>\n    <AssemblyTitle>The Azure Batch client library</AssemblyTitle>\n    <Version>1.2.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.1.0</ApiCompatVersion>\n    <PackageTags>Azure.Compute.Batch</PackageTags>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <IncludeOperationsSharedSource>true</IncludeOperationsSharedSource>\n  </PropertyGroup>\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n  </ItemGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n</Project>",
+      "contentHash": "1acc33162d3596a25bf88a79d44d465473c0cdd24e14eb6913385a806a628995",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/batch/Azure.Compute.Batch/src/Azure.Compute.Batch.csproj"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/tsp-location.yaml",
+      "text": "directory: specification/batch/data-plane/Batch\ncommit: 0b01059c3d95a84bc84ff16a4bb0fd10f66f3abd\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json",
+      "contentHash": "d9eeda72aea387071c572c9bbcd62a3f58b9141c0e16865e829dc6f270c13b5e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/batch/Azure.Compute.Batch/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "dc8d50b19d2df05ce071f542299dfc466d7c74db857ff2cb9e1cbfa7a45ac9ab",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "3610555573d80142f73b10af75eee93872aea7849efd5078accc3575a82ea259",
+        "category": "Auth",
+        "subtype": "Cloud-specific token audiences",
+        "pattern": "auth-audience-option",
+        "generatorAddressable": "yes",
+        "explanation": "BatchAudience supplies named public, Government and China cloud audience values, each retaining the resource URI's trailing slash.",
+        "handwrittenRationale": "The concrete audience declarations are in handwritten-marker src/Custom evidence outside Generated/.",
+        "symbols": [
+          "BatchAudience.AzurePublicCloud",
+          "BatchAudience.AzureGovernment",
+          "BatchAudience.AzureChina"
+        ],
+        "evidence": [
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 12,
+            "endLine": 32
+          }
+        ]
+      },
+      {
+        "key": "34dfda8997a42e32b935da610164cd4e2ffb985427c9d2d1e8a60aa23607ab90",
+        "category": "Model overrides",
+        "subtype": "Audience construction from strings",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "explanation": "BatchAudience validates a nonempty string resource URI and supports implicit conversion from string through the same constructor.",
+        "handwrittenRationale": "The validation and conversion bodies are supplied in src/Custom outside Generated/.",
+        "symbols": [
+          "BatchAudience.BatchAudience",
+          "BatchAudience.implicit operator BatchAudience"
+        ],
+        "evidence": [
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 19,
+            "endLine": 23
+          },
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 40,
+            "endLine": 41
+          }
+        ]
+      },
+      {
+        "key": "04660d6d3ae5fcb48787ca6f1f28d12b5d4c146c800ad3d8e9cc04af2ca154c8",
+        "category": "Model overrides",
+        "subtype": "Ordinal audience equality",
+        "pattern": "model-value-equality",
+        "generatorAddressable": "yes",
+        "explanation": "Audience equality, inequality and hash codes operate on the effective string value using ordinal comparison.",
+        "handwrittenRationale": "The operators and Equals/GetHashCode implementations occur outside Generated/ in handwritten-marker evidence.",
+        "symbols": [
+          "BatchAudience.operator ==",
+          "BatchAudience.operator !=",
+          "BatchAudience.Equals",
+          "BatchAudience.GetHashCode"
+        ],
+        "evidence": [
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 34,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "c95980fc7fc9029c0c3a965177d13bfbbd13651c5d69ee0854b4540b862d7dd9",
+        "category": "Model overrides",
+        "subtype": "Default audience string representation",
+        "pattern": "model-to-string",
+        "generatorAddressable": "yes",
+        "explanation": "ToString returns the stored audience or the public-cloud audience when the struct has its default value.",
+        "handwrittenRationale": "The explicit ToString override is outside Generated/.",
+        "symbols": [
+          "BatchAudience.ToString"
+        ],
+        "evidence": [
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 12,
+            "endLine": 13
+          },
+          {
+            "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+            "startLine": 54,
+            "endLine": 55
+          }
+        ]
+      },
+      {
+        "key": "5dff67f10bbce26faf53e17359c1bc2c90bdbf04acd84b29ed4e4fe2d43a9fc8",
+        "category": "Other",
+        "subtype": "Usage metrics API-version guard",
+        "pattern": "api-version-validation",
+        "generatorAddressable": "yes",
+        "explanation": "EnsureUsageMetricsSupported rejects every configured API version except 2025-06-01 with NotSupportedException.",
+        "handwrittenRationale": "The guard is explicitly implemented in the usage-metrics partial under src/Custom.",
+        "symbols": [
+          "BatchClient.EnsureUsageMetricsSupported"
+        ],
+        "evidence": [
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 16,
+            "endLine": 22
+          }
+        ]
+      },
+      {
+        "key": "2ab4376c7e0bdd1b97d9c3a93360c67bc0d8592d89bed6ef5aa4a3943737fa53",
+        "category": "Model overrides",
+        "subtype": "Usage metrics typed and protocol collection results",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "explanation": "GetPoolUsageMetrics and GetPoolUsageMetricsAsync expose hidden protocol BinaryData and typed BatchPoolUsageMetrics pageable overloads, enforce the version guard, and initialize the corresponding collection-result classes with query arguments and request context.",
+        "handwrittenRationale": "All four overload bodies are implemented outside Generated/ in src/Custom; they explicitly expose the separate BatchPoolUsageMetrics model through typed collection results.",
+        "symbols": [
+          "BatchClient.GetPoolUsageMetrics",
+          "BatchClient.GetPoolUsageMetricsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 66,
+            "endLine": 80
+          },
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 124,
+            "endLine": 138
+          },
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 176,
+            "endLine": 190
+          },
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 228,
+            "endLine": 242
+          }
+        ]
+      },
+      {
+        "key": "f757bb14128e689dedf5fd9a518c452d1852cc1765a5dd418240b1b61e5dd3e5",
+        "category": "Other",
+        "subtype": "Usage metrics request construction",
+        "pattern": "direct-http-request",
+        "generatorAddressable": "yes",
+        "explanation": "CreateGetPoolUsageMetricsRequest builds GET /poolusagemetrics, conditionally encodes API version, timeout in seconds, page size, RFC3339 time bounds and filter, adds optional RFC7231 ocp-date and JSON/client-request-ID headers, and uses the 200 response classifier.",
+        "handwrittenRationale": "This request-building implementation is in handwritten-marker src/Custom evidence, not Generated/.",
+        "symbols": [
+          "BatchClient.CreateGetPoolUsageMetricsRequest"
+        ],
+        "evidence": [
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 244,
+            "endLine": 284
+          }
+        ]
+      },
+      {
+        "key": "935177678e9186c3bdeef9bee98208854c9253fc04867cc1f4f62a166b4bc994",
+        "category": "Pagination",
+        "subtype": "Continuation URL and API-version handling",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "explanation": "The next-page builder accepts an absolute URL or resolves a relative URL against the endpoint, replaces api-version with the client's version, and creates a GET with JSON/client-request-ID headers; its other query/date arguments are not reapplied.",
+        "handwrittenRationale": "The continuation request implementation is explicitly supplied outside Generated/.",
+        "symbols": [
+          "BatchClient.CreateNextGetPoolUsageMetricsRequest"
+        ],
+        "evidence": [
+          {
+            "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+            "startLine": 287,
+            "endLine": 309
+          }
+        ]
+      },
+      {
+        "key": "9afcd25bc4385c63495d963bcade969e4e2164074181a8edd7473a00e651df33",
+        "category": "Auth",
+        "subtype": "Named-key credential pipeline",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "Named-key constructors validate and retain AzureNamedKeyCredential and install BatchNamedKeyCredentialPolicy per retry while initializing endpoint, version and diagnostics.",
+        "handwrittenRationale": "The constructor bodies are supplied in the src/Custom client excerpt outside Generated/.",
+        "symbols": [
+          "BatchClient.BatchClient(Uri, AzureNamedKeyCredential)",
+          "BatchClient.BatchClient(Uri, AzureNamedKeyCredential, BatchClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 26,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "4ab9aecdc309a80f9e8ac62e9e712a22210fe2e5f0eefa86c9998d6173c3ff23",
+        "category": "Auth",
+        "subtype": "Bearer token scope from audience",
+        "pattern": "auth-audience-option",
+        "generatorAddressable": "yes",
+        "explanation": "The token constructor validates endpoint and credential, selects options.Audience or BatchAudience.AzurePublicCloud, appends /.default and installs BearerTokenAuthenticationPolicy with that scope.",
+        "handwrittenRationale": "Scope construction and pipeline configuration are implemented outside Generated/ in the supplied src/Custom excerpt.",
+        "symbols": [
+          "BatchClient.BatchClient(Uri, TokenCredential, BatchClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 59,
+            "endLine": 78
+          }
+        ]
+      },
+      {
+        "key": "2deabf059477f0c8017d6e5db2d298ff5e3f2b4325370ba7de03c2b89dec87c2",
+        "category": "Retry / error handling",
+        "subtype": "Batch error details parser registration",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "explanation": "Both options-bearing credential constructors configure HttpPipelineOptions.RequestFailedDetailsParser with BatchErrorDetailsParser.",
+        "handwrittenRationale": "The explicit service-parser registrations occur in the client constructor implementations outside Generated/.",
+        "symbols": [
+          "BatchClient.BatchClient(Uri, AzureNamedKeyCredential, BatchClientOptions)",
+          "BatchClient.BatchClient(Uri, TokenCredential, BatchClientOptions)"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 42,
+            "endLine": 48
+          },
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 68,
+            "endLine": 74
+          }
+        ]
+      },
+      {
+        "key": "ee4224abc9bce443b8936dc43141559282138b2a992451ac554a54f288d03b30",
+        "category": "Convenience methods",
+        "subtype": "Pool HEAD response as existence boolean",
+        "pattern": "http-status-to-exists-boolean",
+        "generatorAddressable": "yes",
+        "explanation": "PoolExists and PoolExistsAsync validate poolId, construct the internal HEAD request with conditions and context, and use ProcessHeadAsBoolMessage helpers to return Response<bool>, recording diagnostic failures.",
+        "handwrittenRationale": "The explicit synchronous and asynchronous implementations are outside Generated/ in src/Custom.",
+        "symbols": [
+          "BatchClient.PoolExists",
+          "BatchClient.PoolExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 105,
+            "endLine": 121
+          },
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 148,
+            "endLine": 164
+          }
+        ]
+      },
+      {
+        "key": "24e99a6397dbb100517789ea066e1a78abbcfab08f3fd915e0a949f7519a28f0",
+        "category": "Convenience methods",
+        "subtype": "Job schedule HEAD response as existence boolean",
+        "pattern": "http-status-to-exists-boolean",
+        "generatorAddressable": "yes",
+        "explanation": "JobScheduleExists and JobScheduleExistsAsync validate the ID, construct internal requests with timeout, date, conditions and context, and return HEAD-as-boolean responses with failure-reporting diagnostic scopes.",
+        "handwrittenRationale": "The method bodies occur in the handwritten-marker client excerpt outside Generated/.",
+        "symbols": [
+          "BatchClient.JobScheduleExists",
+          "BatchClient.JobScheduleExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 194,
+            "endLine": 210
+          },
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 240,
+            "endLine": 256
+          }
+        ]
+      },
+      {
+        "key": "781efe12d8dc3e97a8abb6bd11454124e63dd371ade3b75c72691ea833024068",
+        "category": "Model overrides",
+        "subtype": "Task file response mapped to public properties model",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "explanation": "GetTaskFileProperties and its async counterpart pass null request conditions and cancellation-bearing contexts to internal operations, then use BatchFileProperties.FromResponse to return typed responses inside diagnostic scopes.",
+        "handwrittenRationale": "The complete visible overload implementations bridge a separate public model outside Generated/ in src/Custom.",
+        "symbols": [
+          "BatchClient.GetTaskFileProperties",
+          "BatchClient.GetTaskFilePropertiesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 284,
+            "endLine": 298
+          },
+          {
+            "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+            "startLine": 326,
+            "endLine": 347
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "3610555573d80142f73b10af75eee93872aea7849efd5078accc3575a82ea259",
+        "status": "accepted",
+        "reason": "BatchAudience declares three named cloud audience values at lines 25-32 outside Generated/. Their use as selectable authentication audiences and the reusable audience-option pattern are supported by the token constructor at lines 65-69; general generation of named audiences is plausible, not demonstrated."
+      },
+      {
+        "key": "34dfda8997a42e32b935da610164cd4e2ffb985427c9d2d1e8a60aa23607ab90",
+        "status": "revised",
+        "reason": "The constructor and string conversion are handwritten and cited, but a single string constructor plus an implicit conversion is not a set of alternative constructors. This is the string-input aspect of an extensible string-backed audience value.",
+        "finding": {
+          "key": "34dfda8997a42e32b935da610164cd4e2ffb985427c9d2d1e8a60aa23607ab90",
+          "category": "Model overrides",
+          "subtype": "String input for an extensible audience value",
+          "explanation": "BatchAudience rejects null or empty string inputs in its constructor and accepts a string through an implicit conversion that invokes that constructor.",
+          "pattern": "extensible-string-enum",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The constructor and implicit conversion are implemented in src/Custom/BatchAudience.cs outside Generated/.",
+          "symbols": [
+            "BatchAudience.BatchAudience",
+            "BatchAudience.implicit operator BatchAudience"
+          ],
+          "evidence": [
+            {
+              "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+              "startLine": 19,
+              "endLine": 23
+            },
+            {
+              "id": "31377ba7c64171462f72602a332d508a822eef6ebdec4e0545d0da20ac04ca80",
+              "startLine": 40,
+              "endLine": 41
+            }
+          ]
+        }
+      },
+      {
+        "key": "04660d6d3ae5fcb48787ca6f1f28d12b5d4c146c800ad3d8e9cc04af2ca154c8",
+        "status": "accepted",
+        "reason": "The handwritten struct defines equality/inequality operators and ordinal-string equality and hashing at lines 35-52. The value-equality pattern accurately describes this independently of the audience constants; a generator could plausibly provide value semantics."
+      },
+      {
+        "key": "c95980fc7fc9029c0c3a965177d13bfbbd13651c5d69ee0854b4540b862d7dd9",
+        "status": "accepted",
+        "reason": "The handwritten override at line 55 returns the stored value or the public-cloud constant for a default struct. The cited constant at line 12 supports that default, and model-to-string is a reusable pattern a generator could plausibly provide."
+      },
+      {
+        "key": "5dff67f10bbce26faf53e17359c1bc2c90bdbf04acd84b29ed4e4fe2d43a9fc8",
+        "status": "accepted",
+        "reason": "The handwritten guard at lines 16-22 rejects configured versions other than 2025-06-01; the method calls show it gates the metrics API. Version-gated operation availability could plausibly be generated, although no versioned contract is supplied."
+      },
+      {
+        "key": "2ab4376c7e0bdd1b97d9c3a93360c67bc0d8592d89bed6ef5aa4a3943737fa53",
+        "status": "revised",
+        "reason": "All four handwritten pageable entry points and their typed versus BinaryData surfaces are visible, but this is paging API shaping, not a model override. The skipped collection-result implementations do not establish how items are converted; restrict the claim to the visible surface.",
+        "finding": {
+          "key": "2ab4376c7e0bdd1b97d9c3a93360c67bc0d8592d89bed6ef5aa4a3943737fa53",
+          "category": "Pagination",
+          "subtype": "Typed and raw usage-metrics pageable entry points",
+          "explanation": "GetPoolUsageMetrics and GetPoolUsageMetricsAsync each expose a BinaryData protocol pageable and a BatchPoolUsageMetrics typed pageable, check the selected API version, and construct the respective collection-result objects with the request arguments.",
+          "pattern": "paged-item-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The four pageable method implementations occur in src/Custom/BatchClient.UsageMetrics.cs outside Generated/; the page-item conversion bodies are not supplied.",
+          "symbols": [
+            "BatchClient.GetPoolUsageMetrics",
+            "BatchClient.GetPoolUsageMetricsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+              "startLine": 66,
+              "endLine": 80
+            },
+            {
+              "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+              "startLine": 124,
+              "endLine": 138
+            },
+            {
+              "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+              "startLine": 176,
+              "endLine": 190
+            },
+            {
+              "id": "536dfdde53eaf936556753597abdb9285c800f961bdf0a059ecea047de094501",
+              "startLine": 228,
+              "endLine": 242
+            }
+          ]
+        }
+      },
+      {
+        "key": "f757bb14128e689dedf5fd9a518c452d1852cc1765a5dd418240b1b61e5dd3e5",
+        "status": "accepted",
+        "reason": "Lines 244-284 explicitly construct the metrics GET message, query and headers in src/Custom. This is direct HTTP request construction, a shape the generator could plausibly produce; the referenced formatter is not itself claimed as handwritten."
+      },
+      {
+        "key": "935177678e9186c3bdeef9bee98208854c9253fc04867cc1f4f62a166b4bc994",
+        "status": "accepted",
+        "reason": "Lines 287-309 build a follow-up request from absolute or endpoint-relative next-page URLs and update the API-version query. The cited code supports continuation-request handling, not a claim that the unseen collection-result classes implement a page loop; that distinction does not negate this separate next-link handling."
+      },
+      {
+        "key": "9afcd25bc4385c63495d963bcade969e4e2164074181a8edd7473a00e651df33",
+        "status": "accepted",
+        "reason": "The two named-key constructors at lines 26-52 are handwritten, retain the credential and configure a per-retry named-key policy. Credential-specific construction is a plausible generator feature; the policy's signing implementation was not supplied."
+      },
+      {
+        "key": "4ab9aecdc309a80f9e8ac62e9e712a22210fe2e5f0eefa86c9998d6173c3ff23",
+        "status": "accepted",
+        "reason": "The handwritten token constructor at lines 59-78 chooses an options audience with a public-cloud fallback, builds a /.default scope and installs bearer-token authentication. Audience selection is a reusable generator-addressable shape, distinct from the named-key constructor."
+      },
+      {
+        "key": "2deabf059477f0c8017d6e5db2d298ff5e3f2b4325370ba7de03c2b89dec87c2",
+        "status": "accepted",
+        "reason": "Both handwritten pipeline constructors register BatchErrorDetailsParser at the cited lines. Registration of a service-specific parser is supported, though the parser implementation and exact errors it produces are outside the evidence; generator configuration of a parser is plausible."
+      },
+      {
+        "key": "ee4224abc9bce443b8936dc43141559282138b2a992451ac554a54f288d03b30",
+        "status": "accepted",
+        "reason": "Both PoolExists implementations at lines 105-121 and 148-164 construct HEAD requests and invoke HEAD-as-boolean pipeline helpers. The caller-facing existence result is a distinct handwritten convenience behavior, not a claim that the shared helper is handwritten."
+      },
+      {
+        "key": "24e99a6397dbb100517789ea066e1a78abbcfab08f3fd915e0a949f7519a28f0",
+        "status": "accepted",
+        "reason": "The synchronous and asynchronous JobScheduleExists bodies at lines 194-210 and 240-256 construct internal requests and return HEAD-as-boolean results. This is a separate operation instance of the same reusable pattern as PoolExists."
+      },
+      {
+        "key": "781efe12d8dc3e97a8abb6bd11454124e63dd371ade3b75c72691ea833024068",
+        "status": "revised",
+        "reason": "The cited client methods visibly turn raw responses into typed BatchFileProperties responses using FromResponse, but they are response projections rather than model-member overrides. The contents of the BatchFileProperties model and conversion are not supplied.",
+        "finding": {
+          "key": "781efe12d8dc3e97a8abb6bd11454124e63dd371ade3b75c72691ea833024068",
+          "category": "Serialization",
+          "subtype": "Task file response projected to properties",
+          "explanation": "GetTaskFileProperties and GetTaskFilePropertiesAsync invoke internal operations, pass their raw responses to BatchFileProperties.FromResponse, and return a Response<BatchFileProperties> containing the typed value and original response.",
+          "pattern": "response-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The response-to-model calls and typed response construction are in src/Custom/BatchClientCustom.cs outside Generated/; the FromResponse implementation is not shown.",
+          "symbols": [
+            "BatchClient.GetTaskFileProperties",
+            "BatchClient.GetTaskFilePropertiesAsync"
+          ],
+          "evidence": [
+            {
+              "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+              "startLine": 284,
+              "endLine": 298
+            },
+            {
+              "id": "899c2e94a27f78a29e841a8c6c5e3ea691baecec6ef49e29966943122b4ef5ff",
+              "startLine": 326,
+              "endLine": 347
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only three of 489 eligible files from 538 discovered files are supplied. BatchClientCustom.cs stops at line 375, and many customization files were explicitly skipped.",
+      "GetNodeFilePropertiesAsync is visible only through its signature and opening brace at the excerpt boundary; no implementation behavior is asserted for it.",
+      "The named-key policy, error parser, typed model serializers, collection-result implementations and LRO files are not supplied. Their names or skipped paths alone do not support findings about signing internals, error parsing rules, page loops or polling behavior.",
+      "Audience strings preserve trailing slashes and the constructor appends /.default literally; no normalization beyond the visible code is inferred.",
+      "The supplied project declares 1.2.0-beta.1 with ApiCompatVersion 1.1.0, while metadata latestRelease is 1.1.0; findings describe supplied source rather than verified released contents.",
+      "Only three source files were captured from 489 eligible files, and BatchClientCustom.cs ends mid-method at line 375; no conclusion about customization absence or the incomplete GetNodeFilePropertiesAsync body is possible.",
+      "The usage-metrics collection-result and model files, BatchFileProperties conversion, named-key policy and BatchErrorDetailsParser implementation are not supplied; only the visible call sites and declarations are assessed.",
+      "Both constructors assign a ResponseClassifier, but the supplied source does not establish a nondefault classification or a distinct response-classification behavior. The version guard is visible, but its underlying TypeSpec and service-version contracts are not.",
+      "Generator addressability is a plausibility judgment, not evidence that the current generator supports these behaviors or that the proposed patterns recur elsewhere."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchAudience.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bb65eaad99dfee5db81c1748d9f4c920d9ecf4a97e74f726a1878587711ecc81"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClient.UsageMetrics.cs",
+      "startLine": 1,
+      "endLine": 312,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3cf537c35a6886a9da200dfe0c5fe0d64418e1b9e5f8dd07576ca694c8c5d8c0"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientCustom.cs",
+      "startLine": 1,
+      "endLine": 1991,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6ddc22e3ff6de5ef52b802c644d91efbf0e8d65a857f9fb366735f6bf3f39fae"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchClientOptions.cs",
+      "startLine": 1,
+      "endLine": 16,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b0e5e9bf32432c58d489e07e18890f9e52aa8b44bef6a0718aed78cafd8dada"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/BatchNamedKeyCredentialPolicy.cs",
+      "startLine": 1,
+      "endLine": 213,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "064d31469b3970352d40b7ac06cbc48f40e29f1ad3f4f7c0bebaa2c953e10054"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsAsyncCollectionResult.cs",
+      "startLine": 1,
+      "endLine": 137,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3f88f69999e1acabca7b5b2f9342cc994951a545b0d10edb18c9eedb04a9f07e"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 131,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6b3459eb93bec8cefa3bdc52fc01f99682ccc6e7055b08b25a89bf972c2b2ffc"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsCollectionResult.cs",
+      "startLine": 1,
+      "endLine": 117,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bd32de0c27e4058ebdb4994e6d9350754f019d092514e1921022d8a718bcb5c3"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/CollectionResults/BatchClientGetPoolUsageMetricsCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 111,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ff23b55f6fafb3d3ee0a20b46c4817b756f68110402237ebbd30a9cfa0ad0c36"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "08a7138b53884c74144497552bd437fb50f4e9eb85e8b6e0c934334799981ab3"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchModelFactory.UsageMetrics.cs",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9e1d543d19fbbc3d98e3a49ea4a211acc9365d94994f173ee783fe45655aeeb8"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/ComputeBatchModelFactory.cs",
+      "startLine": 1,
+      "endLine": 370,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fdf0b8e42463f11f5340a8266391206fd6224b235451889487eb970c074bb464"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/AddTaskCollectionTerminatedException.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "739099bfc81888b3a18193de7b68363e1bfcc9fb58d17b21a7ab7cc388bfa874"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchError.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "91343b6636512464454fb4b8066597002babe03281fa7dabc5b6681dcc414e44"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchErrorCode.cs",
+      "startLine": 1,
+      "endLine": 1232,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f2236c45715c62a9566782e264feaa59548cec378255ea24595a4fc409d3e2f4"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchErrorDetailsParser.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1e46698e61727cd47ab06041b2baf6b6589e777e64aa423670ad9c8d50ba7df1"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/BatchException.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9a4aa935c2ed17de66d99f0e93f406ff8a74a06700f0e7c7500175a923cd6ec0"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/ParallelOperationsException.cs",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cb5fe528d027213f68c6eca31c0fd13b096330428d6bc0a9a4d219244eb7489d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/RequestInformation.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2b39938795ef4ad6895627d6ea9a65eea8be60749b656e5190630ce0eddd3d4c"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Exceptions/RunOnceException.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "87abe6e48d12c44400ae556819e53801229690dff4497d379ad1d961fabe844d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeallocateNodeOperation.cs",
+      "startLine": 1,
+      "endLine": 222,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "44cc08e3d3ada2d94b8430a22c65f6202e5dbdd9d64d871997cbfcc4f61f1ca9"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeleteJobOperation.cs",
+      "startLine": 1,
+      "endLine": 183,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1f55d722f1af82764f5812e47cd1e34c32e24d552dfe86582868a4c9e9074944"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeleteJobScheduleOperation.cs",
+      "startLine": 1,
+      "endLine": 183,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a14446fa52134a45b714246ab8cad78a88ec57fe70e1cd13241e88f8c7cb7b48"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DeletePoolOperation.cs",
+      "startLine": 1,
+      "endLine": 183,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0353cc948bf1648686304f906534f7ea39a3d662ed47814f2d9a3e8e3fd7c74a"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/DisableJobOperation.cs",
+      "startLine": 1,
+      "endLine": 169,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "bc8d8f050aa1e4979d137fbfcfa78916dd0bd8f32716e138270e966621f1b1d3"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/EnableJobOperation.cs",
+      "startLine": 1,
+      "endLine": 169,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c4b4645318a68a31c0ee7d182829b599349bcdeec553da09d1c50c07482dbcbe"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/RebootNodeOperation.cs",
+      "startLine": 1,
+      "endLine": 174,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "630f3898c01d32a23839dcc2d69daac2699ddc00d4310c96226020dd7c5c01d6"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/ReimageNodeOperation.cs",
+      "startLine": 1,
+      "endLine": 174,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "27f84dbec6e1634602234f3d64575b645b5c36a67a416c807eb6bcff25397610"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/RemoveNodesOperation.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b910407a9b835b4745a60028013fada4a040fffbcf53bf2afcc4aacdb5d4f892"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/ResizePoolOperation.cs",
+      "startLine": 1,
+      "endLine": 184,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2270bfc771b0be26ed47101d27e05b46c6c11ddf23e5b256375c824f47e0f91c"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/StartNodeOperation.cs",
+      "startLine": 1,
+      "endLine": 174,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "04e95b98b4612699e1d1fdd29ac91d04dd9d55b5e46eeb78e7fffa133ab3147d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/StopPoolResizeOperation.cs",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "63f052ef34e36cbb39d74cf4b19773ba646dc0adac9b90e7d9ef66334b9d3e67"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/TerminateJobOperation.cs",
+      "startLine": 1,
+      "endLine": 184,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "83f03af3c204fb1930805ccf893f23b0b5e5cc690eeedd2659a35b587c95a813"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/LongRunningOperations/TerminateJobScheduleOperation.cs",
+      "startLine": 1,
+      "endLine": 184,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fe25aa7f019d2f202a93f8a6325e3bfb8776ee16b7d845560e65bf6dff33b025"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/AzureComputeBatchContext.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c5b680c5c13be5c6a6e75f390e15af51a63bd356c54dc685916b0f92e1b39352"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchFileProperties.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a889f4db95f0e9eb3f96681ff280cb2c5d2809c7873cfb44fa594572ec65b7f9"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchJobScheduleUpdateOptions.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e371b57c1502c9f56b44b9f6195c7ddc95b256adc9eddfdfacd9c64068265f84"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchJobUpdateOptions.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45f1b4014af05e0d387a0094c888b0ff35be000aa893ff369549934dcb744039"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNode.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a2579a96c15cfad1cc9a0c7e383b986fb44c53497f31709ba1d77ef0a3cd3b8d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeDeallocateOption.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b0ced999f8cc8bd4da1d0af4d5afa442c176ff1c0585aa5aa266a5e84476696c"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeDeallocationOption.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "92b7e85cac9ae3d0634424cf6147376351a0aec54aad4e9dba48769a77403b84"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeRebootKind.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6500af06fcf52dc9b564dce14f30624ddb63175f395e47a2ee36805a2f45adfc"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchNodeReimageOption.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "96248273712d5d703ab294e7d4eaef1a58019292851e0168b2b1a16e0a2d45db"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolListUsageMetricsResult.Serialization.cs",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8ec401f7a61fb9c750172d058236bb4b9601cca1e0d04367246a80c6681daae0"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolListUsageMetricsResult.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "95560d08f550b31eff0e800538fa605fb2d42a36d95c77f1f2cb1d519d143f74"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolResourceStatistics.cs",
+      "startLine": 1,
+      "endLine": 21,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "924ac987063ae21efc246ef1e2feb40d3f4cf7279901130ed862dfbe3adf796d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolStatistics.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ce707f1351760dc03779a5dc20accbe354d1290d557cb9c8fa0b8897b34ab8f5"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUpdateOptions.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a1b3442a41ff125a693d097d5c097e0539b8b7c423071ea2bbf443173474ff7c"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageMetrics.Serialization.cs",
+      "startLine": 1,
+      "endLine": 178,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9724ca36a903a2955c146e42ff4af0eca0b0c3e5aae112bf20c80f3a5ba6ec09"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageMetrics.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "af7e59b5e69ff23f7c83e4fd17860df399c4dd4307e81ad31f4a81b0752de4f9"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageStatistics.Serialization.cs",
+      "startLine": 1,
+      "endLine": 156,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a7b93bf555a108df3872fbc3c851dd953230c1be9bc37f0572f07c9a53a8e59b"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/BatchPoolUsageStatistics.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "013e71e7e416f905fb4850b5efb49f4813f28d77fc6a69ac5dfea5d84c615f5c"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/ContainerRegistryReference.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "65af8d43876409a755079e5609511dfbd6d5865abbda9a980fde360258e8c838"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/VirtualMachineSizeProperties.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0b3a626638ea900c2d400e467b978558c6d9a6c8104b22472295929980b2f71d"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/Models/ZonePlacement.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "291ac5ef4cf315a8a9b1c062f58fca805f1e969774656c9de2423521e3bfc811"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/Constants.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2fd5aa29f14b1c5952c147441ad985277793afa94518eb6e10e2f5b390f62a83"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTaskResult.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d649726cc11d42d311bb96a31c0ecf47e7d3c907bcf788d55efd5bf5ad34004e"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTaskResultStatus.cs",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "863b823596433867e97ebe5df6a1de1a7ab2714d88abc287b74b7c9cae768c32"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTasksOptions.cs",
+      "startLine": 1,
+      "endLine": 100,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ac4b23e5b82e3585cdf5b23f38cd31e4f20e01bfd619c946ee49500fa186c6ef"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/CreateTasksResult.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7fd136e9263f3ee85013ecde722c4a566406e1a672c7f7eac89fa397efd9abce"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/DefaultCreateTaskResultHandler.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a49cab9322ae103b26814e17a9737021ef1ec42d4cf86767a981421bbc0d3ded"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/TaskResultHandler.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8691c593d81db6d02c5a15b701f8a42d5dad251f8f6dfa2d94257bfa9b4ad5ee"
+    },
+    {
+      "path": "sdk/batch/Azure.Compute.Batch/src/Custom/TaskManager/TasksWorkflowManager.cs",
+      "startLine": 1,
+      "endLine": 419,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45d7b30b611c4048b0dd37f0a86da6fd091c1bec8869e215523af5d48f3d0666"
+    }
+  ]
+}

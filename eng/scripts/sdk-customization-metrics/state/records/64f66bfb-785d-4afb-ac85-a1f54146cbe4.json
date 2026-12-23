@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "id": "64f66bfb-785d-4afb-ac85-a1f54146cbe4",
+  "observedAt": "2026-12-16T21:10:59.194Z",
+  "identity": "python:azure-health-deidentification:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-health-deidentification",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/healthdataaiservices/azure-health-deidentification"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "6a320ce7cda1e4dd44f0eddc60a19a262d0a49b0"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 75,
+    "eligibleFiles": 25,
+    "capturedFiles": 2,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/_patch.py",
+      "text": "# ------------------------------------\n# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n# ------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\nimport functools\nfrom typing import Any, Iterable, List\nfrom azure.core.tracing.decorator import distributed_trace\nfrom azure.health.deidentification.models import DeidentificationDocumentDetails, DeidentificationJob\nfrom ._client import DeidentificationClient as DeidentificationClientGenerated\nfrom ._utils import model_base as _model_base\n\n__all__: List[str] = [\n    \"DeidentificationClient\",\n]  # Add all objects you want publicly available to users at this package level\n\n\nclass DeidentificationClient(DeidentificationClientGenerated):\n\n    @distributed_trace\n    def list_jobs(self, **kwargs: Any) -> Iterable[DeidentificationJob]:\n        \"\"\"\n        List de-identification jobs.\n\n        :return: An iterator like instance of DeidentificationJob\n        :rtype: ~azure.core.paging.ItemPaged[~azure.health.deidentification.models.DeidentificationJob]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n        return super()._list_jobs_internal(continuation_token_parameter=None, **kwargs)\n\n    @distributed_trace\n    def list_job_documents(self, job_name: str, **kwargs: Any) -> Iterable[DeidentificationDocumentDetails]:\n        \"\"\"\n        List processed documents within a job.\n\n        :param job_name: The name of a job. Required.\n        :type job_name: str\n        :return: An iterator like instance of DocumentDetails\n        :rtype: ~azure.core.paging.ItemPaged[~azure.health.deidentification.models.DocumentDetails]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n        return super()._list_job_documents_internal(job_name=job_name, continuation_token_parameter=None, **kwargs)\n\n\n_MISSING = object()\n_IDENTITY_SHIM_MARKER = \"_deid_preserves_container_identity\"\n\n\ndef _preserve_container_identity() -> None:\n    \"\"\"Keep list/dict/set fields bound to one container across dict and property access.\n\n    The generated ``_RestField.__get__`` stores a newly deserialized container back into\n    ``_data``, detaching any container previously returned by ``model[\"field\"]``, so later\n    mutations through that reference are dropped on serialization. This wrapper copies the\n    new contents into the original container and keeps it in ``_data``.\n\n    TODO: remove once https://github.com/microsoft/typespec/pull/12359 fixes ``_RestField.__get__`` in the\n    http-client-python emitter's ``model_base.py.jinja2`` template.\n    \"\"\"\n    rest_field_cls = _model_base._RestField  # pylint: disable=protected-access\n    original_get: Any = rest_field_cls.__get__\n    if getattr(original_get, _IDENTITY_SHIM_MARKER, False):\n        return\n\n    @functools.wraps(original_get)\n    def __get__(self: Any, obj: Any, owner: Any = None) -> Any:\n        if obj is None:\n            return original_get(self, obj, owner)\n        data = obj._data  # pylint: disable=protected-access\n        name = self._rest_name  # pylint: disable=protected-access\n        before = data.get(name, _MISSING)\n        result = original_get(self, obj, owner)\n        after = data.get(name, _MISSING)\n        if before is after or result is not after:\n            return result\n        if isinstance(before, list) and isinstance(after, list):\n            before[:] = after\n        elif (isinstance(before, dict) and isinstance(after, dict)) or (\n            isinstance(before, set) and isinstance(after, set)\n        ):\n            before.clear()\n            before.update(after)\n        else:\n            return result\n        data[name] = before\n        return before\n\n    setattr(__get__, _IDENTITY_SHIM_MARKER, True)\n    setattr(rest_field_cls, \"__get__\", __get__)\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n    _preserve_container_identity()\n",
+      "contentHash": "11c9eba3aec52fc7fa864bf010562ad23af7d29c7c6c2527a704cb1854da8cc2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/_patch.py",
+      "startLine": 1,
+      "endLine": 102,
+      "kind": "handwritten-marker",
+      "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4"
+    },
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/aio/_patch.py",
+      "text": "# ------------------------------------\n# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n# ------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\nfrom typing import Any, AsyncIterable, List\n\nfrom azure.core.tracing.decorator import distributed_trace\nfrom azure.health.deidentification.models import DeidentificationDocumentDetails, DeidentificationJob\nfrom ._client import DeidentificationClient as DeidentificationClientGenerated\n\n__all__: List[str] = [\n    \"DeidentificationClient\",\n]  # Add all objects you want publicly available to users at this package level\n\n\nclass DeidentificationClient(DeidentificationClientGenerated):\n\n    @distributed_trace\n    def list_jobs(self, **kwargs: Any) -> AsyncIterable[DeidentificationJob]:\n        \"\"\"\n        List de-identification jobs.\n\n        :return: An iterator like instance of DeidentificationJob\n        :rtype: ~azure.core.paging.ItemPaged[~azure.health.deidentification.models.DeidentificationJob]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n        return super()._list_jobs_internal(continuation_token_parameter=None, **kwargs)\n\n    @distributed_trace\n    def list_job_documents(self, job_name: str, **kwargs: Any) -> AsyncIterable[DeidentificationDocumentDetails]:\n        \"\"\"\n        List processed documents within a job.\n\n        :param job_name: The name of a job. Required.\n        :type job_name: str\n        :return: An iterator like instance of DocumentDetails\n        :rtype: ~azure.core.paging.ItemPaged[~azure.health.deidentification.models.DocumentDetails]\n        :raises ~azure.core.exceptions.HttpResponseError:\n        \"\"\"\n        return super()._list_job_documents_internal(job_name=job_name, continuation_token_parameter=None, **kwargs)\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n",
+      "contentHash": "b0116eef33f1b04eceb97b7508507aa1ba28aca63c3e2188421a17c625961458",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/aio/_patch.py",
+      "startLine": 1,
+      "endLine": 53,
+      "kind": "handwritten-marker",
+      "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/pyproject.toml",
+      "text": "# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# Code generated by Microsoft (R) Python Code Generator.\n# Changes may cause incorrect behavior and will be lost if the code is regenerated.\n# --------------------------------------------------------------------------\n\n[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-health-deidentification\"\nauthors = [\n  { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Health Deidentification Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\"azure\", \"azure sdk\"]\n\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.37.0\",\n    \"typing-extensions>=4.6.0\",\n]\ndynamic = [\n\"version\", \"readme\"\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python\"\n\n[tool.setuptools.dynamic]\nversion = {attr = \"azure.health.deidentification._version.VERSION\"}\nreadme = {file = [\"README.md\", \"CHANGELOG.md\"], content-type = \"text/markdown\"}\n\n[tool.setuptools.packages.find]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n    \"azure.health\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\"py.typed\"]\n\n[tool.azure-sdk-build]\nblack = true\n\n[tool.azure-sdk-conda]\nin_bundle = false\n",
+      "contentHash": "6a0961fb2aa2854381f183554a03a883f8c00eef50b847e5dc687b6e24c53402",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/healthdataaiservices/azure-health-deidentification/pyproject.toml"
+    },
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/tsp-location.yaml",
+      "text": "directory: specification/healthdataaiservices/data-plane/HealthDataAIServices\ncommit: 6de384008f55f42ea97ee0654f237c74fb05ee89\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "3d40b87da1ba7cb727124b4cb684f786a6a5f4c1d5fc82acf17c10ba30cb9563",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/healthdataaiservices/azure-health-deidentification/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "b0f0d7ebdfe21211d109d90e4b182c847e31938f85e105b3d261d50745d85612",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "6492bb1726fd2c1f42f8ef1af762371bf128073a102e4996566a5a4045bcf09b",
+        "category": "Pagination",
+        "subtype": "Omit the internal continuation parameter",
+        "explanation": "The synchronous list_jobs wrapper exposes only keyword options, delegates to _list_jobs_internal with continuation_token_parameter=None and applies distributed_trace.",
+        "pattern": "page-size-option-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported DeidentificationClient subclass in _patch.py defines this non-empty wrapper over the generated client.",
+        "symbols": [
+          "DeidentificationClient.list_jobs"
+        ],
+        "evidence": [
+          {
+            "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+            "startLine": 13,
+            "endLine": 32
+          }
+        ]
+      },
+      {
+        "key": "cc448198efc47638a2a5d8527123a982fe0d3c5adb907605a88039bd0fe79930",
+        "category": "Pagination",
+        "subtype": "Hide the internal document-list continuation parameter",
+        "explanation": "The synchronous list_job_documents wrapper forwards job_name and keyword options to _list_job_documents_internal with continuation_token_parameter=None and applies distributed_trace.",
+        "pattern": "page-size-option-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This method has an executable body in the exported _patch.py subclass rather than generated operation code.",
+        "symbols": [
+          "DeidentificationClient.list_job_documents"
+        ],
+        "evidence": [
+          {
+            "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+            "startLine": 34,
+            "endLine": 45
+          }
+        ]
+      },
+      {
+        "key": "f63b741d08747f99fe2d88d3c33bd600c88b8759b32a997f3994121429204b0a",
+        "category": "Pagination",
+        "subtype": "Omit the internal async continuation parameter",
+        "explanation": "The aio list_jobs wrapper returns the generated _list_jobs_internal iterable with continuation_token_parameter=None and applies distributed_trace.",
+        "pattern": "page-size-option-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The aio _patch.py exports a subclass that supplies this executable wrapper.",
+        "symbols": [
+          "DeidentificationClient.list_jobs"
+        ],
+        "evidence": [
+          {
+            "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+            "startLine": 13,
+            "endLine": 31
+          }
+        ]
+      },
+      {
+        "key": "ff0decf62ce17742cef22972ea50b8cfb2f80de6f7c04d9a969c2480b8927617",
+        "category": "Pagination",
+        "subtype": "Hide the internal async document-list continuation parameter",
+        "explanation": "The aio list_job_documents wrapper forwards job_name and keyword options with continuation_token_parameter=None and applies distributed_trace.",
+        "pattern": "page-size-option-alias",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The exported aio _patch.py subclass defines this behavior outside the generated operation implementation.",
+        "symbols": [
+          "DeidentificationClient.list_job_documents"
+        ],
+        "evidence": [
+          {
+            "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+            "startLine": 33,
+            "endLine": 44
+          }
+        ]
+      },
+      {
+        "key": "2ffcddb41cbad8d19db6aed821aeff2f2d817ebad3aaa94ae35e6d22446e4553",
+        "category": "Model overrides",
+        "subtype": "Preserve container references across model property reads",
+        "explanation": "_preserve_container_identity replaces _RestField.__get__ once, using a marker. When the original getter replaces a stored list, dict or set and returns that replacement, the wrapper updates the prior container in place, restores it in _data and returns it; other cases delegate unchanged. patch_sdk installs the wrapper.",
+        "pattern": "model-container-identity-preservation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-empty patch_sdk hook calls a substantive _patch.py monkey patch that replaces the generated descriptor's getter.",
+        "symbols": [
+          "_preserve_container_identity",
+          "_preserve_container_identity.__get__",
+          "patch_sdk"
+        ],
+        "evidence": [
+          {
+            "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+            "startLine": 48,
+            "endLine": 92
+          },
+          {
+            "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+            "startLine": 95,
+            "endLine": 102
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "6492bb1726fd2c1f42f8ef1af762371bf128073a102e4996566a5a4045bcf09b",
+        "status": "revised",
+        "reason": "The exported synchronous wrapper does hide the continuation argument, but page-size-option-alias describes page-size or filter mapping, neither of which appears here. The existing fixed-argument-operation-helper pattern describes its fixed argument to a private operation.",
+        "finding": {
+          "key": "6492bb1726fd2c1f42f8ef1af762371bf128073a102e4996566a5a4045bcf09b",
+          "category": "Pagination",
+          "subtype": "Expose job pager without an internal continuation argument",
+          "explanation": "The synchronous list_jobs method delegates to _list_jobs_internal with continuation_token_parameter=None while forwarding keyword arguments, and decorates the public method with distributed_trace.",
+          "pattern": "fixed-argument-operation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The _patch.py file exports a DeidentificationClient subclass with this executable list_jobs method over the imported client.",
+          "symbols": [
+            "DeidentificationClient.list_jobs"
+          ],
+          "evidence": [
+            {
+              "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+              "startLine": 13,
+              "endLine": 32
+            }
+          ]
+        }
+      },
+      {
+        "key": "cc448198efc47638a2a5d8527123a982fe0d3c5adb907605a88039bd0fe79930",
+        "status": "revised",
+        "reason": "The documented public document-list wrapper and its call are present, but this fixes a hidden continuation argument rather than mapping a page-size or filter option. The cited method and export identify the handwritten wrapper.",
+        "finding": {
+          "key": "cc448198efc47638a2a5d8527123a982fe0d3c5adb907605a88039bd0fe79930",
+          "category": "Pagination",
+          "subtype": "Expose document pager without an internal continuation argument",
+          "explanation": "The synchronous list_job_documents method forwards job_name and keyword arguments to _list_job_documents_internal with continuation_token_parameter=None, and decorates the public method with distributed_trace.",
+          "pattern": "fixed-argument-operation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The _patch.py file exports the DeidentificationClient subclass, which defines this executable wrapper over the imported client.",
+          "symbols": [
+            "DeidentificationClient.list_job_documents"
+          ],
+          "evidence": [
+            {
+              "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+              "startLine": 13,
+              "endLine": 21
+            },
+            {
+              "id": "9e274589b4d482e3021ca32fba6e3705931c911e31f71b7e47ced81b33694da4",
+              "startLine": 34,
+              "endLine": 45
+            }
+          ]
+        }
+      },
+      {
+        "key": "f63b741d08747f99fe2d88d3c33bd600c88b8759b32a997f3994121429204b0a",
+        "status": "revised",
+        "reason": "The aio public wrapper fixes continuation_token_parameter to None, not a page-size or filter parameter. The existing fixed-argument-operation-helper pattern better describes this call into the internal operation.",
+        "finding": {
+          "key": "f63b741d08747f99fe2d88d3c33bd600c88b8759b32a997f3994121429204b0a",
+          "category": "Pagination",
+          "subtype": "Expose async job pager without an internal continuation argument",
+          "explanation": "The aio list_jobs method returns _list_jobs_internal with continuation_token_parameter=None while forwarding keyword arguments, and decorates the public method with distributed_trace.",
+          "pattern": "fixed-argument-operation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The aio _patch.py file exports a DeidentificationClient subclass with this executable wrapper over the imported client.",
+          "symbols": [
+            "DeidentificationClient.list_jobs"
+          ],
+          "evidence": [
+            {
+              "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+              "startLine": 13,
+              "endLine": 31
+            }
+          ]
+        }
+      },
+      {
+        "key": "ff0decf62ce17742cef22972ea50b8cfb2f80de6f7c04d9a969c2480b8927617",
+        "status": "revised",
+        "reason": "The aio method hides a continuation argument and forwards job_name, but no page-size or filter mapping appears. Reusing the existing fixed-argument-operation-helper pattern captures the actual fixed argument.",
+        "finding": {
+          "key": "ff0decf62ce17742cef22972ea50b8cfb2f80de6f7c04d9a969c2480b8927617",
+          "category": "Pagination",
+          "subtype": "Expose async document pager without an internal continuation argument",
+          "explanation": "The aio list_job_documents method returns _list_job_documents_internal with job_name, continuation_token_parameter=None and forwarded keyword arguments, and decorates the public method with distributed_trace.",
+          "pattern": "fixed-argument-operation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The aio _patch.py file exports a DeidentificationClient subclass with this executable wrapper over the imported client.",
+          "symbols": [
+            "DeidentificationClient.list_job_documents"
+          ],
+          "evidence": [
+            {
+              "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+              "startLine": 15,
+              "endLine": 20
+            },
+            {
+              "id": "1c172c56b285b327fc3789281706c90a5fbcb45d5d950d6ca0423bcfb6642d78",
+              "startLine": 33,
+              "endLine": 44
+            }
+          ]
+        }
+      },
+      {
+        "key": "2ffcddb41cbad8d19db6aed821aeff2f2d817ebad3aaa94ae35e6d22446e4553",
+        "status": "accepted",
+        "reason": "The synchronous nonempty patch_sdk invokes an idempotent replacement of _RestField.__get__; its branches mutate and restore the original list, dict or set only when the original getter swaps the stored container. The pattern specifically names this reusable descriptor behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only the two supplied patch files were assessed; coverage is partial, with two captured files from 25 eligible files.",
+      "The generated paging implementation and model descriptor are not supplied, so page-loop behavior and the underlying descriptor implementation are not independently assessed.",
+      "The aio patch_sdk is empty scaffolding and is not counted. The cited external pull request in the identity patch's docstring was not accessed or treated as proof of a root cause or resolution.",
+      "Only two _patch.py files were captured from 25 eligible files in a partial extraction; no conclusion about customization in uncaptured files follows.",
+      "The imported client internals and model_base descriptor implementation are not supplied, so the wrapper call sites and descriptor substitution are observable but the underlying generated pager behavior and reported descriptor failure cannot be independently confirmed from this evidence.",
+      "No earlier public API is supplied; these wrappers are not classified as backward-compatibility shims. The aio method signatures return AsyncIterable objects but do not themselves use async def."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/_patch.py",
+      "startLine": 1,
+      "endLine": 102,
+      "provenance": "Python patch",
+      "contentHash": "11c9eba3aec52fc7fa864bf010562ad23af7d29c7c6c2527a704cb1854da8cc2"
+    },
+    {
+      "path": "sdk/healthdataaiservices/azure-health-deidentification/azure/health/deidentification/aio/_patch.py",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "Python patch",
+      "contentHash": "b0116eef33f1b04eceb97b7508507aa1ba28aca63c3e2188421a17c625961458"
+    }
+  ]
+}

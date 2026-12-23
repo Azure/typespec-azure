@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "7fb268f9-585c-4497-9384-2f56eebd9da8",
+  "observedAt": "2026-12-16T17:22:49.804Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storagemover/armstoragemover/v2:module-v2",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storagemover/armstoragemover/v2",
+    "moduleMajor": 2,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/resourcemanager/storagemover/armstoragemover"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "9db3c96bab1ca800d1458f5564bc03ae7a677436"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 59,
+    "eligibleFiles": 27,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/resourcemanager/storagemover/armstoragemover/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storagemover/armstoragemover/v2\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/authorization/armauthorization/v3 v3.0.0-beta.3\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3 v3.2.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v9 v9.0.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage/v4 v4.3.0\n\tgithub.com/stretchr/testify v1.12.1\n)\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armdeployments v1.0.0 // indirect\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/resources/armresources/v3 v3.0.1 // indirect\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgo.yaml.in/yaml/v3 v3.0.6 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "93f16dbd7779a82abaa6e0aa161ecfe46c3274a1aae013382549f2b739bef703",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/storagemover/armstoragemover/go.mod"
+    },
+    {
+      "path": "sdk/resourcemanager/storagemover/armstoragemover/README.md",
+      "text": "# Azure Storage Mover Module for Go\n\nThe `armstoragemover` module provides operations for working with Azure Storage Mover.\n\n[Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/storagemover/armstoragemover)\n\n# Getting started\n\n## Prerequisites\n\n- an [Azure subscription](https://azure.microsoft.com/free/)\n- [Supported](https://aka.ms/azsdk/go/supported-versions) version of Go (You could download and install the latest version of Go from [here](https://go.dev/doc/install). It will replace the existing Go on your machine. If you want to install multiple Go versions on the same machine, you could refer this [doc](https://go.dev/doc/manage-install).)\n\n## Install the package\n\nThis project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.\n\nInstall the Azure Storage Mover module:\n\n```sh\ngo get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storagemover/armstoragemover/v2\n```\n\n## Authorization\n\nWhen creating a client, you will need to provide a credential for authenticating with Azure Storage Mover. The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.\n\n```go\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n```\n\nFor more information on authentication, please see the documentation for `azidentity` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity).\n\n## Client Factory\n\nAzure Storage Mover module consists of one or more clients. We provide a client factory which could be used to create any client in this module.\n\n```go\nclientFactory, err := armstoragemover.NewClientFactory(<subscription ID>, cred, nil)\n```\n\nYou can use `ClientOptions` in package `github.com/Azure/azure-sdk-for-go/sdk/azcore/arm` to set endpoint to connect with public and sovereign clouds as well as Azure Stack. For more information, please see the documentation for `azcore` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore).\n\n```go\noptions := arm.ClientOptions {\n    ClientOptions: azcore.ClientOptions {\n        Cloud: cloud.AzureChina,\n    },\n}\nclientFactory, err := armstoragemover.NewClientFactory(<subscription ID>, cred, &options)\n```\n\n## Clients\n\nA client groups a set of related APIs, providing access to its functionality. Create one or more clients to access the APIs you require using client factory.\n\n```go\nclient := clientFactory.NewAgentsClient()\n```\n\n## Fakes\n\nThe fake package contains types used for constructing in-memory fake servers used in unit tests.\nThis allows writing tests to cover various success/error conditions without the need for connecting to a live service.\n\nPlease see https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/samples/fakes for details and examples on how to use fakes.\n\n## Provide Feedback\n\nIf you encounter bugs or have suggestions, please\n[open an issue](https://github.com/Azure/azure-sdk-for-go/issues) and assign the `Storage Mover` label.\n\n# Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit [https://cla.microsoft.com](https://cla.microsoft.com).\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately (e.g., label,\ncomment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the\n[Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\nFor more information, see the\n[Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)\nor contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any\nadditional questions or comments.\n",
+      "contentHash": "1757fe3d6663b29f2382052924d3a5a6d237f78b3eccf21b0c07a0721de656cf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/storagemover/armstoragemover/README.md"
+    },
+    {
+      "path": "sdk/resourcemanager/storagemover/armstoragemover/tsp-location.yaml",
+      "text": "directory: specification/storagemover/resource-manager/Microsoft.StorageMover/StorageMover\ncommit: f398d14cf518231c3512b317db36c431794d1a83\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "69b5919ca1e9c4121f143f911d5f748c353bb4482f0dfbf02dfcd38df0f54dd3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/storagemover/armstoragemover/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

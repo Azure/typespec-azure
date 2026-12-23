@@ -1,0 +1,1924 @@
+{
+  "schemaVersion": 1,
+  "id": "b0763a0c-379f-4026-8153-329a2cfd8563",
+  "observedAt": "2026-12-16T23:01:30.778Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/storage/azblob:module-v1",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/storage/azblob"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "1b67ae1c481a1c48769970112d7d7c05c2e3a8a8"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 180,
+    "eligibleFiles": 99,
+    "capturedFiles": 4,
+    "skipped": [
+      {
+        "path": "sdk/storage/azblob/blob/client.go",
+        "reason": "Review budget; only lines 1-565 sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/layout.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/retry_reader.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blob/utils.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/bloberror/error_codes.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blockblob/chunkwriting.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blockblob/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blockblob/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blockblob/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/blockblob/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/common.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/container/batch_builder.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/container/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/container/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/container/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/container/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/arrow/arrow.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/base/clients.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/base/expect_continue.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/base/session_provider_container.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/access_conditions.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/access_policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/blob_batch.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/expect_continue.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/exported.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/session_policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/session.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/set_expiry.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/shared_key_credential.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/storage_response_format.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/transfer_validation_option.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/exported/user_delegation_credential.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/blob_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/container_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/options.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/pageblob_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/generated/service_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/batch_transfer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/buffer_manager.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/bytes_writer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/challenge_policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/mmf_js.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/mmf_unix.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/mmf_windows.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/section_writer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/shared.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/shared/structured_message.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/testcommon/clients_auth.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/testcommon/common.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/internal/testcommon/cpk.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/lease/blob_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/lease/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/lease/container_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/lease/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/lease/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/pageblob/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/pageblob/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/pageblob/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/pageblob/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/sas/account.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/sas/query_params.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/sas/service.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/sas/url_parts.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/service/batch_builder.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/service/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/service/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/service/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azblob/service/responses.go",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/azblob/appendblob/client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage appendblob\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"io\"\n\t\"os\"\n\t\"time\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blob\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/base\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/exported\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/shared\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/sas\"\n)\n\n// ClientOptions contains the optional parameters when creating a Client.\ntype ClientOptions base.ClientOptions\n\n// Client represents a client to an Azure Storage append blob;\ntype Client base.CompositeClient[generated.BlobClient, generated.AppendBlobClient]\n\n// NewClient creates an instance of Client with the specified values.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt\n//   - cred - an Azure AD credential, typically obtained via the azidentity module\n//   - options - client options; pass nil to accept the default values\nfunc NewClient(blobURL string, cred azcore.TokenCredential, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, cred, nil, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewAppendBlobClient(blobURL, azClient, nil)), nil\n}\n\n// NewClientWithNoCredential creates an instance of Client with the specified values.\n// This is used to anonymously access a blob or with a shared access signature (SAS) token.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt?<sas token>\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithNoCredential(blobURL string, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, nil, nil, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewAppendBlobClient(blobURL, azClient, nil)), nil\n}\n\n// NewClientWithSharedKeyCredential creates an instance of Client with the specified values.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt\n//   - cred - a SharedKeyCredential created with the matching blob's storage account and access key\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithSharedKeyCredential(blobURL string, cred *blob.SharedKeyCredential, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, nil, cred, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewAppendBlobClient(blobURL, azClient, cred)), nil\n}\n\n// NewClientFromConnectionString creates an instance of Client with the specified values.\n//   - connectionString - a connection string for the desired storage account\n//   - containerName - the name of the container within the storage account\n//   - blobName - the name of the blob within the container\n//   - options - client options; pass nil to accept the default values\nfunc NewClientFromConnectionString(connectionString, containerName, blobName string, options *ClientOptions) (*Client, error) {\n\tparsed, err := shared.ParseConnectionString(connectionString)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tparsed.ServiceURL = runtime.JoinPaths(parsed.ServiceURL, containerName, blobName)\n\n\tif parsed.AccountKey != \"\" && parsed.AccountName != \"\" {\n\t\tcredential, err := exported.NewSharedKeyCredential(parsed.AccountName, parsed.AccountKey)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn NewClientWithSharedKeyCredential(parsed.ServiceURL, credential, options)\n\t}\n\n\treturn NewClientWithNoCredential(parsed.ServiceURL, options)\n}\n\n// BlobClient returns the embedded blob client for this AppendBlob client.\nfunc (ab *Client) BlobClient() *blob.Client {\n\tinnerBlob, _ := base.InnerClients((*base.CompositeClient[generated.BlobClient, generated.AppendBlobClient])(ab))\n\treturn (*blob.Client)(innerBlob)\n}\n\nfunc (ab *Client) sharedKey() *blob.SharedKeyCredential {\n\treturn base.SharedKeyComposite((*base.CompositeClient[generated.BlobClient, generated.AppendBlobClient])(ab))\n}\n\nfunc (ab *Client) generated() *generated.AppendBlobClient {\n\t_, appendBlob := base.InnerClients((*base.CompositeClient[generated.BlobClient, generated.AppendBlobClient])(ab))\n\treturn appendBlob\n}\n\nfunc (ab *Client) innerBlobGenerated() *generated.BlobClient {\n\tb := ab.BlobClient()\n\treturn base.InnerClient((*base.Client[generated.BlobClient])(b))\n}\n\n// URL returns the URL endpoint used by the Client object.\nfunc (ab *Client) URL() string {\n\treturn ab.generated().Endpoint()\n}\n\n// WithSnapshot creates a new AppendBlobURL object identical to the source but with the specified snapshot timestamp.\n// Pass \"\" to remove the snapshot returning a URL to the base blob.\nfunc (ab *Client) WithSnapshot(snapshot string) (*Client, error) {\n\tp, err := blob.ParseURL(ab.URL())\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tp.Snapshot = snapshot\n\n\treturn (*Client)(base.NewAppendBlobClient(p.String(), ab.generated().InternalClient(), ab.sharedKey())), nil\n}\n\n// WithVersionID creates a new AppendBlobURL object identical to the source but with the specified version id.\n// Pass \"\" to remove the versionID returning a URL to the base blob.\nfunc (ab *Client) WithVersionID(versionID string) (*Client, error) {\n\tp, err := blob.ParseURL(ab.URL())\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tp.VersionID = versionID\n\n\treturn (*Client)(base.NewAppendBlobClient(p.String(), ab.generated().InternalClient(), ab.sharedKey())), nil\n}\n\n// Create creates a 0-size append blob. Call AppendBlock to append data to an append blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/put-blob.\nfunc (ab *Client) Create(ctx context.Context, o *CreateOptions) (CreateResponse, error) {\n\treturn ab.generated().Create(ctx, o.format())\n}\n\n// AppendBlock writes a stream to a new block of data to the end of the existing append blob.\n// This method panics if the stream is not at position 0.\n// Note that the http client closes the body stream after the request is sent to the service.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/append-block.\nfunc (ab *Client) AppendBlock(ctx context.Context, body io.ReadSeekCloser, o *AppendBlockOptions) (AppendBlockResponse, error) {\n\tcount, err := shared.ValidateSeekableStreamAt0AndGetCount(body)\n\tif err != nil {\n\t\treturn AppendBlockResponse{}, nil\n\t}\n\n\toptions := o.format()\n\n\tif o != nil && o.TransactionalValidation != nil {\n\t\tbody, err = o.TransactionalValidation.Apply(body, options)\n\t\tif err != nil {\n\t\t\treturn AppendBlockResponse{}, err\n\t\t}\n\t\tcount, err = shared.ValidateSeekableStreamAt0AndGetCount(body)\n\t\tif err != nil {\n\t\t\treturn AppendBlockResponse{}, err\n\t\t}\n\t}\n\n\treturn ab.generated().AppendBlock(ctx, body, count, options)\n}\n\n// AppendBlockFromURL copies a new block of data from source URL to the end of the existing append blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/append-block-from-url.\nfunc (ab *Client) AppendBlockFromURL(ctx context.Context, source string, o *AppendBlockFromURLOptions) (AppendBlockFromURLResponse, error) {\n\t// content length should be 0 on * from URL. always. It's a 400 if it isn't.\n\treturn ab.generated().AppendBlockFromURL(ctx, source, 0, o.format())\n}\n\n// Seal - The purpose of Append Blob Seal is to allow users and applications to seal append blobs, marking them as read only.\n// https://docs.microsoft.com/en-us/rest/api/storageservices/append-blob-seal\nfunc (ab *Client) Seal(ctx context.Context, o *SealOptions) (SealResponse, error) {\n\treturn ab.generated().Seal(ctx, o.format())\n}\n\n// Delete marks the specified blob or snapshot for deletion. The blob is later deleted during garbage collection.\n// Note that deleting a blob also deletes all its snapshots.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/delete-blob.\nfunc (ab *Client) Delete(ctx context.Context, o *blob.DeleteOptions) (blob.DeleteResponse, error) {\n\treturn ab.BlobClient().Delete(ctx, o)\n}\n\n// Undelete restores the contents and metadata of a soft-deleted blob and any associated soft-deleted snapshots.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/undelete-blob.\nfunc (ab *Client) Undelete(ctx context.Context, o *blob.UndeleteOptions) (blob.UndeleteResponse, error) {\n\treturn ab.BlobClient().Undelete(ctx, o)\n}\n\n// SetImmutabilityPolicy operation enables users to set the immutability policy on a blob.\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (ab *Client) SetImmutabilityPolicy(ctx context.Context, expiryTime time.Time, options *blob.SetImmutabilityPolicyOptions) (blob.SetImmutabilityPolicyResponse, error) {\n\treturn ab.BlobClient().SetImmutabilityPolicy(ctx, expiryTime, options)\n}\n\n// DeleteImmutabilityPolicy operation enables users to delete the immutability policy on a blob.\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (ab *Client) DeleteImmutabilityPolicy(ctx context.Context, options *blob.DeleteImmutabilityPolicyOptions) (blob.DeleteImmutabilityPolicyResponse, error) {\n\treturn ab.BlobClient().DeleteImmutabilityPolicy(ctx, options)\n}\n\n// SetLegalHold operation enables users to set legal hold on a blob.\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (ab *Client) SetLegalHold(ctx context.Context, legalHold bool, options *blob.SetLegalHoldOptions) (blob.SetLegalHoldResponse, error) {\n\treturn ab.BlobClient().SetLegalHold(ctx, legalHold, options)\n}\n\n// SetTier\n//\n// Deprecated:\n//\n// SetTier only works for page blob in premium storage account and block blob in blob storage account.\nfunc (ab *Client) SetTier(ctx context.Context, tier blob.AccessTier, o *blob.SetTierOptions) (blob.SetTierResponse, error) {\n\treturn blob.SetTierResponse{}, errors.New(\"operation will not work on this blob type. SetTier only works for page blob in premium storage account and block blob in blob storage account\")\n}\n\n// SetExpiry operation sets an expiry time on an existing blob. This operation is only allowed on Hierarchical Namespace enabled accounts.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/set-blob-expiry\nfunc (ab *Client) SetExpiry(ctx context.Context, expiryType ExpiryType, o *SetExpiryOptions) (SetExpiryResponse, error) {\n\tif expiryType == nil {\n\t\texpiryType = ExpiryTypeNever{}\n\t}\n\tet, opts := expiryType.Format(o)\n\tresp, err := ab.innerBlobGenerated().SetExpiry(ctx, et, opts)\n\treturn resp, err\n}\n\n// GetProperties returns the blob's properties.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/get-blob-properties.\nfunc (ab *Client) GetProperties(ctx context.Context, o *blob.GetPropertiesOptions) (blob.GetPropertiesResponse, error) {\n\treturn ab.BlobClient().GetProperties(ctx, o)\n}\n\n// GetAccountInfo provides account level information\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/get-account-information?tabs=shared-access-signatures.\nfunc (ab *Client) GetAccountInfo(ctx context.Context, o *blob.GetAccountInfoOptions) (blob.GetAccountInfoResponse, error) {\n\treturn ab.BlobClient().GetAccountInfo(ctx, o)\n}\n\n// SetHTTPHeaders changes a blob's HTTP headers.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/set-blob-properties.\nfunc (ab *Client) SetHTTPHeaders(ctx context.Context, httpHeaders blob.HTTPHeaders, o *blob.SetHTTPHeadersOptions) (blob.SetHTTPHeadersResponse, error) {\n\treturn ab.BlobClient().SetHTTPHeaders(ctx, httpHeaders, o)\n}\n\n// SetMetadata changes a blob's metadata.\n// https://docs.microsoft.com/rest/api/storageservices/set-blob-metadata.\nfunc (ab *Client) SetMetadata(ctx context.Context, metadata map[string]*string, o *blob.SetMetadataOptions) (blob.SetMetadataResponse, error) {\n\treturn ab.BlobClient().SetMetadata(ctx, metadata, o)\n}\n\n// CreateSnapshot creates a read-only snapshot of a blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/snapshot-blob.\nfunc (ab *Client) CreateSnapshot(ctx context.Context, o *blob.CreateSnapshotOptions) (blob.CreateSnapshotResponse, error) {\n\treturn ab.BlobClient().CreateSnapshot(ctx, o)\n}\n\n// StartCopyFromURL copies the data at the source URL to a blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/copy-blob.\nfunc (ab *Client) StartCopyFromURL(ctx context.Context, copySource string, o *blob.StartCopyFromURLOptions) (blob.StartCopyFromURLResponse, error) {\n\treturn ab.BlobClient().StartCopyFromURL(ctx, copySource, o)\n}\n\n// AbortCopyFromURL stops a pending copy that was previously started and leaves a destination blob with 0 length and metadata.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/abort-copy-blob.\nfunc (ab *Client) AbortCopyFromURL(ctx context.Context, copyID string, o *blob.AbortCopyFromURLOptions) (blob.AbortCopyFromURLResponse, error) {\n\treturn ab.BlobClient().AbortCopyFromURL(ctx, copyID, o)\n}\n\n// SetTags operation enables users to set tags on a blob or specific blob version, but not snapshot.\n// Each call to this operation replaces all existing tags attached to the blob.\n// To remove all tags from the blob, call this operation with no tags set.\n// https://docs.microsoft.com/en-us/rest/api/storageservices/set-blob-tags\nfunc (ab *Client) SetTags(ctx context.Context, tags map[string]string, o *blob.SetTagsOptions) (blob.SetTagsResponse, error) {\n\treturn ab.BlobClient().SetTags(ctx, tags, o)\n}\n\n// GetTags operation enables users to get tags on a blob or specific blob version, or snapshot.\n// https://docs.microsoft.com/en-us/rest/api/storageservices/get-blob-tags\nfunc (ab *Client) GetTags(ctx context.Context, o *blob.GetTagsOptions) (blob.GetTagsResponse, error) {\n\treturn ab.BlobClient().GetTags(ctx, o)\n}\n\n// CopyFromURL\n//\n// Deprecated:\n//\n// CopyFromURL works only with block blob\nfunc (ab *Client) CopyFromURL(ctx context.Context, copySource string, o *blob.CopyFromURLOptions) (blob.CopyFromURLResponse, error) {\n\treturn blob.CopyFromURLResponse{}, errors.New(\"operation will not work on this blob type. CopyFromURL works only with block blob\")\n}\n\n// GetSASURL is a convenience method for generating a SAS token for the currently pointed at append blob.\n// It can only be used if the credential supplied during creation was a SharedKeyCredential.\nfunc (ab *Client) GetSASURL(permissions sas.BlobPermissions, expiry time.Time, o *blob.GetSASURLOptions) (string, error) {\n\treturn ab.BlobClient().GetSASURL(permissions, expiry, o)\n}\n\n// Concurrent Download Functions -----------------------------------------------------------------------------------------\n\n// DownloadStream reads a range of bytes from a blob. The response also includes the blob's properties and metadata.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/get-blob.\nfunc (ab *Client) DownloadStream(ctx context.Context, o *blob.DownloadStreamOptions) (blob.DownloadStreamResponse, error) {\n\treturn ab.BlobClient().DownloadStream(ctx, o)\n}\n\n// DownloadBuffer downloads an Azure blob to a buffer with parallel.\nfunc (ab *Client) DownloadBuffer(ctx context.Context, buffer []byte, o *blob.DownloadBufferOptions) (int64, error) {\n\treturn ab.BlobClient().DownloadBuffer(ctx, shared.NewBytesWriter(buffer), o)\n}\n\n// DownloadFile downloads an Azure blob to a local file.\n// The file would be truncated if the size doesn't match.\nfunc (ab *Client) DownloadFile(ctx context.Context, file *os.File, o *blob.DownloadFileOptions) (int64, error) {\n\treturn ab.BlobClient().DownloadFile(ctx, file, o)\n}\n",
+      "contentHash": "df330ccd9960a4f628a01d5a52dca8389970dc4d8e32e795f8e38137530253bc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/appendblob/client.go",
+      "startLine": 1,
+      "endLine": 330,
+      "kind": "unknown",
+      "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a"
+    },
+    {
+      "path": "sdk/storage/azblob/appendblob/models.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage appendblob\n\nimport (\n\t\"time\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/blob\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/exported\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/shared\"\n)\n\n// Type Declarations ---------------------------------------------------------------------\n\n// AppendPositionAccessConditions contains a group of parameters for the Client.AppendBlock method.\ntype AppendPositionAccessConditions = generated.AppendPositionAccessConditions\n\n// Request Model Declaration -------------------------------------------------------------------------------------------\n\n// CreateOptions provides set of configurations for Create Append Blob operation\ntype CreateOptions struct {\n\t// Specifies the date time when the blobs immutability policy is set to expire.\n\tImmutabilityPolicyExpiry *time.Time\n\n\t// Specifies the immutability policy mode to set on the blob.\n\tImmutabilityPolicyMode *blob.ImmutabilityPolicySetting\n\n\t// Specified if a legal hold should be set on the blob.\n\tLegalHold *bool\n\n\tAccessConditions *blob.AccessConditions\n\n\tHTTPHeaders *blob.HTTPHeaders\n\n\tCPKInfo *blob.CPKInfo\n\n\tCPKScopeInfo *blob.CPKScopeInfo\n\n\t// Optional. Used to set blob tags in various blob operations.\n\tTags map[string]string\n\n\t// Optional. Specifies a user-defined name-value pair associated with the blob. If no name-value pairs are specified, the\n\t// operation will copy the metadata from the source blob or file to the destination blob. If one or more name-value pairs\n\t// are specified, the destination blob is created with the specified metadata, and metadata is not copied from the source\n\t// blob or file. Note that beginning with version 2009-09-19, metadata names must adhere to the naming rules for C# identifiers.\n\t// See Naming and Referencing Containers, Blobs, and Metadata for more information.\n\tMetadata map[string]*string\n}\n\nfunc (o *CreateOptions) format() *generated.AppendBlobClientCreateOptions {\n\tif o == nil {\n\t\treturn nil\n\t}\n\n\topts := &generated.AppendBlobClientCreateOptions{\n\t\tImmutabilityPolicyExpiry: o.ImmutabilityPolicyExpiry,\n\t\tImmutabilityPolicyMode:   o.ImmutabilityPolicyMode,\n\t\tLegalHold:                o.LegalHold,\n\t\tBlobTagsString:           shared.SerializeBlobTagsToStrPtr(o.Tags),\n\t\tMetadata:                 o.Metadata,\n\t}\n\tif o.AccessConditions != nil {\n\t\tif o.AccessConditions.LeaseAccessConditions != nil {\n\t\t\topts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID\n\t\t}\n\t\tif o.AccessConditions.ModifiedAccessConditions != nil {\n\t\t\topts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch\n\t\t\topts.IfModifiedSince = o.AccessConditions.ModifiedAccessConditions.IfModifiedSince\n\t\t\topts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch\n\t\t\topts.IfUnmodifiedSince = o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince\n\t\t\topts.IfTags = o.AccessConditions.ModifiedAccessConditions.IfTags\n\t\t}\n\t}\n\tif o.HTTPHeaders != nil {\n\t\topts.BlobCacheControl = o.HTTPHeaders.BlobCacheControl\n\t\topts.BlobContentDisposition = o.HTTPHeaders.BlobContentDisposition\n\t\topts.BlobContentEncoding = o.HTTPHeaders.BlobContentEncoding\n\t\topts.BlobContentLanguage = o.HTTPHeaders.BlobContentLanguage\n\t\topts.BlobContentMD5 = o.HTTPHeaders.BlobContentMD5\n\t\topts.BlobContentType = o.HTTPHeaders.BlobContentType\n\t}\n\tif o.CPKInfo != nil {\n\t\topts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm\n\t\topts.EncryptionKey = o.CPKInfo.EncryptionKey\n\t\topts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256\n\t}\n\tif o.CPKScopeInfo != nil {\n\t\topts.EncryptionScope = o.CPKScopeInfo.EncryptionScope\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// AppendBlockOptions contains the optional parameters for the Client.AppendBlock method.\ntype AppendBlockOptions struct {\n\t// TransactionalValidation specifies the transfer validation type to use.\n\t// The default is nil (no transfer validation).\n\tTransactionalValidation blob.TransferValidationType\n\n\tAppendPositionAccessConditions *AppendPositionAccessConditions\n\n\tCPKInfo *blob.CPKInfo\n\n\tCPKScopeInfo *blob.CPKScopeInfo\n\n\tAccessConditions *blob.AccessConditions\n}\n\nfunc (o *AppendBlockOptions) format() *generated.AppendBlobClientAppendBlockOptions {\n\tif o == nil {\n\t\treturn nil\n\t}\n\n\topts := &generated.AppendBlobClientAppendBlockOptions{}\n\tif o.AppendPositionAccessConditions != nil {\n\t\topts.AppendPosition = o.AppendPositionAccessConditions.AppendPosition\n\t\topts.MaxSize = o.AppendPositionAccessConditions.MaxSize\n\t}\n\tif o.AccessConditions != nil {\n\t\tif o.AccessConditions.LeaseAccessConditions != nil {\n\t\t\topts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID\n\t\t}\n\t\tif o.AccessConditions.ModifiedAccessConditions != nil {\n\t\t\topts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch\n\t\t\topts.IfModifiedSince = o.AccessConditions.ModifiedAccessConditions.IfModifiedSince\n\t\t\topts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch\n\t\t\topts.IfUnmodifiedSince = o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince\n\t\t\topts.IfTags = o.AccessConditions.ModifiedAccessConditions.IfTags\n\t\t}\n\t}\n\tif o.CPKInfo != nil {\n\t\topts.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm\n\t\topts.EncryptionKey = o.CPKInfo.EncryptionKey\n\t\topts.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256\n\t}\n\tif o.CPKScopeInfo != nil {\n\t\topts.EncryptionScope = o.CPKScopeInfo.EncryptionScope\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// AppendBlockFromURLOptions contains the optional parameters for the Client.AppendBlockFromURL method.\ntype AppendBlockFromURLOptions struct {\n\t// Only Bearer type is supported. Credentials should be a valid OAuth access token to copy source.\n\tCopySourceAuthorization *string\n\n\t// SourceContentValidation contains the validation mechanism used on the range of bytes read from the source.\n\tSourceContentValidation blob.SourceContentValidationType\n\n\tAppendPositionAccessConditions *AppendPositionAccessConditions\n\n\tCPKInfo *blob.CPKInfo\n\n\tCPKScopeInfo *blob.CPKScopeInfo\n\n\tFileRequestIntent *blob.FileRequestIntentType\n\n\tSourceModifiedAccessConditions *blob.SourceModifiedAccessConditions\n\n\tAccessConditions *blob.AccessConditions\n\n\t// Range specifies a range of bytes.  The default value is all bytes.\n\tRange blob.HTTPRange\n\n\t// Optional. Specifies the customer-provided encryption key to use to decrypt the source blob.\n\tSourceCustomerProvidedKey *blob.SourceCPKInfo\n}\n\nfunc (o *AppendBlockFromURLOptions) format() *generated.AppendBlobClientAppendBlockFromURLOptions {\n\tif o == nil {\n\t\treturn nil\n\t}\n\n\toptions := &generated.AppendBlobClientAppendBlockFromURLOptions{\n\t\tCopySourceAuthorization: o.CopySourceAuthorization,\n\t\tFileRequestIntent:       o.FileRequestIntent,\n\t\tSourceRange:             exported.FormatHTTPRange(o.Range),\n\t}\n\tif o.AppendPositionAccessConditions != nil {\n\t\toptions.AppendPosition = o.AppendPositionAccessConditions.AppendPosition\n\t\toptions.MaxSize = o.AppendPositionAccessConditions.MaxSize\n\t}\n\tif o.AccessConditions != nil {\n\t\tif o.AccessConditions.LeaseAccessConditions != nil {\n\t\t\toptions.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID\n\t\t}\n\t\tif o.AccessConditions.ModifiedAccessConditions != nil {\n\t\t\toptions.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch\n\t\t\toptions.IfModifiedSince = o.AccessConditions.ModifiedAccessConditions.IfModifiedSince\n\t\t\toptions.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch\n\t\t\toptions.IfUnmodifiedSince = o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince\n\t\t\toptions.IfTags = o.AccessConditions.ModifiedAccessConditions.IfTags\n\t\t}\n\t}\n\tif o.CPKInfo != nil {\n\t\toptions.EncryptionAlgorithm = o.CPKInfo.EncryptionAlgorithm\n\t\toptions.EncryptionKey = o.CPKInfo.EncryptionKey\n\t\toptions.EncryptionKeySHA256 = o.CPKInfo.EncryptionKeySHA256\n\t}\n\tif o.CPKScopeInfo != nil {\n\t\toptions.EncryptionScope = o.CPKScopeInfo.EncryptionScope\n\t}\n\tif o.SourceModifiedAccessConditions != nil {\n\t\toptions.SourceIfMatch = o.SourceModifiedAccessConditions.SourceIfMatch\n\t\toptions.SourceIfModifiedSince = o.SourceModifiedAccessConditions.SourceIfModifiedSince\n\t\toptions.SourceIfNoneMatch = o.SourceModifiedAccessConditions.SourceIfNoneMatch\n\t\toptions.SourceIfUnmodifiedSince = o.SourceModifiedAccessConditions.SourceIfUnmodifiedSince\n\t}\n\tif o.SourceCustomerProvidedKey != nil {\n\t\toptions.SourceEncryptionAlgorithm = o.SourceCustomerProvidedKey.SourceEncryptionAlgorithm\n\t\toptions.SourceEncryptionKey = o.SourceCustomerProvidedKey.SourceEncryptionKey\n\t\toptions.SourceEncryptionKeySHA256 = o.SourceCustomerProvidedKey.SourceEncryptionKeySHA256\n\t}\n\tif o.SourceContentValidation != nil {\n\t\to.SourceContentValidation.Apply(options)\n\t}\n\n\treturn options\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// SealOptions provides set of configurations for SealAppendBlob operation\ntype SealOptions struct {\n\tAccessConditions               *blob.AccessConditions\n\tAppendPositionAccessConditions *AppendPositionAccessConditions\n}\n\nfunc (o *SealOptions) format() *generated.AppendBlobClientSealOptions {\n\tif o == nil {\n\t\treturn nil\n\t}\n\t// MaxSize is intentionally not mapped: the Seal Append Blob API does not support a conditional MaxSize.\n\n\topts := &generated.AppendBlobClientSealOptions{}\n\tif o.AppendPositionAccessConditions != nil {\n\t\topts.AppendPosition = o.AppendPositionAccessConditions.AppendPosition\n\t}\n\tif o.AccessConditions != nil {\n\t\tif o.AccessConditions.LeaseAccessConditions != nil {\n\t\t\topts.LeaseID = o.AccessConditions.LeaseAccessConditions.LeaseID\n\t\t}\n\t\tif o.AccessConditions.ModifiedAccessConditions != nil {\n\t\t\topts.IfMatch = o.AccessConditions.ModifiedAccessConditions.IfMatch\n\t\t\topts.IfModifiedSince = o.AccessConditions.ModifiedAccessConditions.IfModifiedSince\n\t\t\topts.IfNoneMatch = o.AccessConditions.ModifiedAccessConditions.IfNoneMatch\n\t\t\topts.IfUnmodifiedSince = o.AccessConditions.ModifiedAccessConditions.IfUnmodifiedSince\n\t\t}\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// ExpiryType defines values for ExpiryType\ntype ExpiryType = exported.ExpiryType\n\n// ExpiryTypeAbsolute defines the absolute time for the blob expiry\ntype ExpiryTypeAbsolute = exported.ExpiryTypeAbsolute\n\n// ExpiryTypeRelativeToNow defines the duration relative to now for the blob expiry\ntype ExpiryTypeRelativeToNow = exported.ExpiryTypeRelativeToNow\n\n// ExpiryTypeRelativeToCreation defines the duration relative to creation for the blob expiry\ntype ExpiryTypeRelativeToCreation = exported.ExpiryTypeRelativeToCreation\n\n// ExpiryTypeNever defines that the blob will be set to never expire\ntype ExpiryTypeNever = exported.ExpiryTypeNever\n\n// SetExpiryOptions contains the optional parameters for the Client.SetExpiry method.\ntype SetExpiryOptions = exported.SetExpiryOptions\n",
+      "contentHash": "8e1f0d38eb02501cbecf74c16354f5a26e6424488bd5c9809d3578f049545ca1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/appendblob/models.go",
+      "startLine": 1,
+      "endLine": 279,
+      "kind": "unknown",
+      "id": "e414d10fda87c136429c0444af266b3e2870219644f3e9a9f9a2e43765ecaee2"
+    },
+    {
+      "path": "sdk/storage/azblob/appendblob/responses.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage appendblob\n\nimport (\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/generated\"\n)\n\n// CreateResponse contains the response from method Client.Create.\ntype CreateResponse = generated.AppendBlobClientCreateResponse\n\n// AppendBlockResponse contains the response from method Client.AppendBlock.\ntype AppendBlockResponse = generated.AppendBlobClientAppendBlockResponse\n\n// AppendBlockFromURLResponse contains the response from method Client.AppendBlockFromURL.\ntype AppendBlockFromURLResponse = generated.AppendBlobClientAppendBlockFromURLResponse\n\n// SealResponse contains the response from method Client.Seal.\ntype SealResponse = generated.AppendBlobClientSealResponse\n\n// SetExpiryResponse contains the response from method Client.SetExpiry.\ntype SetExpiryResponse = generated.BlobClientSetExpiryResponse\n",
+      "contentHash": "a287f490b452b6fe88aa11f07dd18e93c32fa9e23aa6b03fb0e8f0f84961799a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/appendblob/responses.go",
+      "startLine": 1,
+      "endLine": 23,
+      "kind": "unknown",
+      "id": "be0ff25ede6d91a76e42a1db0e0e56b3f548844fa5bb06b27fc3f3a46488ee61"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage blob\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"os\"\n\t\"sync\"\n\t\"sync/atomic\"\n\t\"time\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/bloberror\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/base\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/exported\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/internal/shared\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azblob/sas\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/internal/autorefresh\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/internal/locality\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/internal/sasurl\"\n)\n\n// ClientOptions contains the optional parameters when creating a Client.\ntype ClientOptions base.ClientOptions\n\n// Client represents a URL to an Azure Storage blob; the blob may be a block blob, append blob, or page blob.\ntype Client base.Client[generated.BlobClient]\n\n// NewClient creates an instance of Client with the specified values.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt\n//   - cred - an Azure AD credential, typically obtained via the azidentity module\n//   - options - client options; pass nil to accept the default values\nfunc NewClient(blobURL string, cred azcore.TokenCredential, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, cred, nil, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn (*Client)(base.NewBlobClient(blobURL, azClient, &cred, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientWithNoCredential creates an instance of Client with the specified values.\n// This is used to anonymously access a blob or with a shared access signature (SAS) token.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt?<sas token>\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithNoCredential(blobURL string, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, nil, nil, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn (*Client)(base.NewBlobClient(blobURL, azClient, nil, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientWithSharedKeyCredential creates an instance of Client with the specified values.\n//   - blobURL - the URL of the blob e.g. https://<account>.blob.core.windows.net/container/blob.txt\n//   - cred - a SharedKeyCredential created with the matching blob's storage account and access key\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithSharedKeyCredential(blobURL string, cred *SharedKeyCredential, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\n\tazClient, err := base.GetAzClient(blobURL, nil, cred, (*base.ClientOptions)(conOptions))\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn (*Client)(base.NewBlobClient(blobURL, azClient, cred, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientFromConnectionString creates an instance of Client with the specified values.\n//   - connectionString - a connection string for the desired storage account\n//   - containerName - the name of the container within the storage account\n//   - blobName - the name of the blob within the container\n//   - options - client options; pass nil to accept the default values\nfunc NewClientFromConnectionString(connectionString, containerName, blobName string, options *ClientOptions) (*Client, error) {\n\tparsed, err := shared.ParseConnectionString(connectionString)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tparsed.ServiceURL = runtime.JoinPaths(parsed.ServiceURL, containerName, blobName)\n\n\tif parsed.AccountKey != \"\" && parsed.AccountName != \"\" {\n\t\tcredential, err := exported.NewSharedKeyCredential(parsed.AccountName, parsed.AccountKey)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn NewClientWithSharedKeyCredential(parsed.ServiceURL, credential, options)\n\t}\n\n\treturn NewClientWithNoCredential(parsed.ServiceURL, options)\n}\n\nfunc (b *Client) generated() *generated.BlobClient {\n\treturn base.InnerClient((*base.Client[generated.BlobClient])(b))\n}\n\nfunc (b *Client) sharedKey() *SharedKeyCredential {\n\treturn base.SharedKey((*base.Client[generated.BlobClient])(b))\n}\n\nfunc (b *Client) credential() any {\n\treturn base.Credential((*base.Client[generated.BlobClient])(b))\n}\n\nfunc (b *Client) getClientOptions() *base.ClientOptions {\n\treturn base.GetClientOptions((*base.Client[generated.BlobClient])(b))\n}\n\n// URL returns the URL endpoint used by the Client object.\nfunc (b *Client) URL() string {\n\treturn b.generated().Endpoint()\n}\n\n// WithSnapshot creates a new Client object identical to the source but with the specified snapshot timestamp.\n// Pass \"\" to remove the snapshot returning a URL to the base blob.\nfunc (b *Client) WithSnapshot(snapshot string) (*Client, error) {\n\tp, err := ParseURL(b.URL())\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tp.Snapshot = snapshot\n\n\treturn (*Client)(base.NewBlobClient(p.String(), b.generated().InternalClient(), b.credential(), b.getClientOptions())), nil\n}\n\n// WithVersionID creates a new AppendBlobURL object identical to the source but with the specified version id.\n// Pass \"\" to remove the versionID returning a URL to the base blob.\nfunc (b *Client) WithVersionID(versionID string) (*Client, error) {\n\tp, err := ParseURL(b.URL())\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tp.VersionID = versionID\n\n\treturn (*Client)(base.NewBlobClient(p.String(), b.generated().InternalClient(), b.credential(), b.getClientOptions())), nil\n}\n\n// Delete marks the specified blob or snapshot for deletion. The blob is later deleted during garbage collection.\n// Note that deleting a blob also deletes all its snapshots.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/delete-blob.\nfunc (b *Client) Delete(ctx context.Context, o *DeleteOptions) (DeleteResponse, error) {\n\treturn b.generated().Delete(ctx, o.format())\n}\n\n// Undelete restores the contents and metadata of a soft-deleted blob and any associated soft-deleted snapshots.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/undelete-blob.\nfunc (b *Client) Undelete(ctx context.Context, o *UndeleteOptions) (UndeleteResponse, error) {\n\treturn b.generated().Undelete(ctx, o.format())\n}\n\n// SetTier operation sets the tier on a blob. The operation is allowed on a page\n// blob in a premium storage account and on a block blob in a blob storage account (locally\n// redundant storage only). A premium page blob's tier determines the allowed size, IOPs, and\n// bandwidth of the blob. A block blob's tier determines Hot/Cool/Archive storage type. This operation\n// does not update the blob's ETag.\n// For detailed information about block blob level tiers see https://docs.microsoft.com/en-us/azure/storage/blobs/storage-blob-storage-tiers.\nfunc (b *Client) SetTier(ctx context.Context, tier AccessTier, o *SetTierOptions) (SetTierResponse, error) {\n\treturn b.generated().SetTier(ctx, tier, o.format())\n}\n\n// GetProperties returns the blob's properties.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/get-blob-properties.\nfunc (b *Client) GetProperties(ctx context.Context, options *GetPropertiesOptions) (GetPropertiesResponse, error) {\n\treturn b.generated().GetProperties(ctx, options.format())\n}\n\n// SetHTTPHeaders changes a blob's HTTP headers.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/set-blob-properties.\nfunc (b *Client) SetHTTPHeaders(ctx context.Context, httpHeaders HTTPHeaders, o *SetHTTPHeadersOptions) (SetHTTPHeadersResponse, error) {\n\treturn b.generated().SetHTTPHeaders(ctx, o.format(httpHeaders))\n}\n\n// SetMetadata changes a blob's metadata.\n// https://docs.microsoft.com/rest/api/storageservices/set-blob-metadata.\nfunc (b *Client) SetMetadata(ctx context.Context, metadata map[string]*string, o *SetMetadataOptions) (SetMetadataResponse, error) {\n\treturn b.generated().SetMetadata(ctx, o.format(metadata))\n}\n\n// CreateSnapshot creates a read-only snapshot of a blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/snapshot-blob.\nfunc (b *Client) CreateSnapshot(ctx context.Context, options *CreateSnapshotOptions) (CreateSnapshotResponse, error) {\n\t// CreateSnapshot does NOT panic if the user tries to create a snapshot using a URL that already has a snapshot query parameter\n\t// because checking this would be a performance hit for a VERY unusual path, and we don't think the common case should suffer this\n\t// performance hit.\n\treturn b.generated().CreateSnapshot(ctx, options.format())\n}\n\n// StartCopyFromURL copies the data at the source URL to a blob.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/copy-blob.\nfunc (b *Client) StartCopyFromURL(ctx context.Context, copySource string, options *StartCopyFromURLOptions) (StartCopyFromURLResponse, error) {\n\treturn b.generated().StartCopyFromURL(ctx, copySource, options.format())\n}\n\n// AbortCopyFromURL stops a pending copy that was previously started and leaves a destination blob with 0 length and metadata.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/abort-copy-blob.\nfunc (b *Client) AbortCopyFromURL(ctx context.Context, copyID string, options *AbortCopyFromURLOptions) (AbortCopyFromURLResponse, error) {\n\treturn b.generated().AbortCopyFromURL(ctx, copyID, options.format())\n}\n\n// SetTags operation enables users to set tags on a blob or specific blob version, but not snapshot.\n// Each call to this operation replaces all existing tags attached to the blob.\n// To remove all tags from the blob, call this operation with no tags set.\n// https://docs.microsoft.com/en-us/rest/api/storageservices/set-blob-tags\nfunc (b *Client) SetTags(ctx context.Context, tags map[string]string, options *SetTagsOptions) (SetTagsResponse, error) {\n\tserializedTags := shared.SerializeBlobTags(tags)\n\treturn b.generated().SetTags(ctx, *serializedTags, options.format())\n}\n\n// GetTags operation enables users to get tags on a blob or specific blob version, or snapshot.\n// https://docs.microsoft.com/en-us/rest/api/storageservices/get-blob-tags\nfunc (b *Client) GetTags(ctx context.Context, options *GetTagsOptions) (GetTagsResponse, error) {\n\treturn b.generated().GetTags(ctx, options.format())\n}\n\n// SetImmutabilityPolicy operation enables users to set the immutability policy on a blob. Mode defaults to \"Unlocked\".\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (b *Client) SetImmutabilityPolicy(ctx context.Context, expiryTime time.Time, options *SetImmutabilityPolicyOptions) (SetImmutabilityPolicyResponse, error) {\n\treturn b.generated().SetImmutabilityPolicy(ctx, expiryTime, options.format())\n}\n\n// DeleteImmutabilityPolicy operation enables users to delete the immutability policy on a blob.\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (b *Client) DeleteImmutabilityPolicy(ctx context.Context, options *DeleteImmutabilityPolicyOptions) (DeleteImmutabilityPolicyResponse, error) {\n\treturn b.generated().DeleteImmutabilityPolicy(ctx, options.format())\n}\n\n// SetLegalHold operation enables users to set legal hold on a blob.\n// https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview\nfunc (b *Client) SetLegalHold(ctx context.Context, legalHold bool, options *SetLegalHoldOptions) (SetLegalHoldResponse, error) {\n\treturn b.generated().SetLegalHold(ctx, legalHold, options.format())\n}\n\n// CopyFromURL synchronously copies the data at the source URL to a block blob, with sizes up to 256 MB.\n// For more information, see https://docs.microsoft.com/en-us/rest/api/storageservices/copy-blob-from-url.\nfunc (b *Client) CopyFromURL(ctx context.Context, copySource string, options *CopyFromURLOptions) (CopyFromURLResponse, error) {\n\treturn b.generated().CopyFromURL(ctx, copySource, options.format())\n}\n\n// GetAccountInfo provides account level information\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/get-account-information?tabs=shared-access-signatures.\nfunc (b *Client) GetAccountInfo(ctx context.Context, o *GetAccountInfoOptions) (GetAccountInfoResponse, error) {\n\treturn b.generated().GetAccountInfo(ctx, o.format())\n}\n\n// GetSASURL is a convenience method for generating a SAS token for the currently pointed at blob.\n// It can only be used if the credential supplied during creation was a SharedKeyCredential.\nfunc (b *Client) GetSASURL(permissions sas.BlobPermissions, expiry time.Time, o *GetSASURLOptions) (string, error) {\n\tif b.sharedKey() == nil {\n\t\treturn \"\", bloberror.MissingSharedKeyCredential\n\t}\n\n\turlParts, err := ParseURL(b.URL())\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\n\t// An empty snapshot means a base blob (or version) SAS. A non-empty snapshot must parse to a\n\t// non-zero time; otherwise the SAS would silently be scoped to the base blob (sr=b) instead\n\t// of the snapshot (sr=bs).\n\tvar t time.Time\n\tif urlParts.Snapshot != \"\" {\n\t\tt, err = time.Parse(SnapshotTimeFormat, urlParts.Snapshot)\n\t\tif err != nil {\n\t\t\treturn \"\", fmt.Errorf(\"invalid snapshot %q: %s\", urlParts.Snapshot, err)\n\t\t}\n\t\tif t.IsZero() {\n\t\t\treturn \"\", fmt.Errorf(\"invalid snapshot %q: snapshot time must not be the zero time\", urlParts.Snapshot)\n\t\t}\n\t}\n\tst := o.format()\n\n\tqps, err := sas.BlobSignatureValues{\n\t\tContainerName: urlParts.ContainerName,\n\t\tBlobName:      urlParts.BlobName,\n\t\tSnapshotTime:  t,\n\t\tVersion:       sas.Version,\n\t\tPermissions:   permissions.String(),\n\t\tStartTime:     st,\n\t\tExpiryTime:    expiry.UTC(),\n\t\tBlobVersion:   urlParts.VersionID,\n\t}.SignWithSharedKey(b.sharedKey())\n\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\n\treturn sasurl.Append(b.URL(), qps.Encode()), nil\n}\n\n// Concurrent Download Functions -----------------------------------------------------------------------------------------\n\ntype downloadProgress struct {\n\tbyteCount     int64\n\tbyteCountLock sync.Mutex\n}\n\n// downloadBuffer downloads an Azure blob to a WriterAt in parallel.\n// It uses an initial GetBlob (GET) request instead of GetProperties (HEAD) to determine the blob size,\n// eliminating an extra round trip for small blobs where the entire content is returned in the initial response.\nfunc (b *Client) downloadBuffer(ctx context.Context, writer io.WriterAt, o downloadOptions) (int64, error) {\n\tif o.BlockSize == 0 {\n\t\to.BlockSize = DefaultDownloadBlockSize\n\t}\n\n\tcount := o.Range.Count\n\t// An explicit count with layout routing off has nothing for an initial read to discover,\n\t// so it goes straight to the parallel chunks and keeps main's request pattern unchanged.\n\t// With routing on, the initial read is still needed: it carries the download hint that\n\t// decides whether a layout applies, and the ETag that keeps the chunks consistent.\n\tif count != CountToEnd && !o.layoutAwareRoutingEnabled() {\n\t\treturn b.parallelDownload(ctx, writer, o, count)\n\t}\n\n\t// The initial read never asks for more than the caller wanted.\n\tinitialCount := o.BlockSize\n\tif count != CountToEnd {\n\t\tif count <= 0 {\n\t\t\treturn 0, nil\n\t\t}\n\t\tif count < initialCount {\n\t\t\tinitialCount = count\n\t\t}\n\t}\n\n\tdr, err := b.DownloadStream(ctx, o.getDownloadBlobOptions(HTTPRange{Offset: o.Range.Offset, Count: initialCount}, nil))\n\tif err != nil {\n\t\tif bloberror.HasCode(err, bloberror.InvalidRange) {\n\t\t\treturn 0, nil\n\t\t}\n\t\treturn 0, err\n\t}\n\n\tif dr.ContentRange == nil && dr.ContentLength == nil {\n\t\t// A 304 Not Modified response (from If-None-Match / If-Modified-Since conditions)\n\t\t// has no body or size headers. Close the body and surface as an error so callers\n\t\t// see the same behavior as the prior GetProperties path.\n\t\t_ = dr.Body.Close()\n\t\treturn 0, fmt.Errorf(\"response contained no content headers; this may indicate a 304 Not Modified due to access conditions\")\n\t}\n\n\t// The caller's count already bounds the download when they gave one; only a CountToEnd\n\t// download has to learn the size from the response.\n\tif count == CountToEnd {\n\t\tvar totalSize int64\n\t\tif dr.ContentRange != nil {\n\t\t\ttotalSize = parseContentRangeTotal(*dr.ContentRange)\n\t\t\tif totalSize <= 0 {\n\t\t\t\t_ = dr.Body.Close()\n\t\t\t\treturn 0, fmt.Errorf(\"unable to parse total size from Content-Range header: %s\", *dr.ContentRange)\n\t\t\t}\n\t\t} else {\n\t\t\ttotalSize = *dr.ContentLength + o.Range.Offset\n\t\t}\n\n\t\tcount = totalSize - o.Range.Offset\n\t\tif count <= 0 {\n\t\t\t_ = dr.Body.Close()\n\t\t\treturn 0, nil\n\t\t}\n\t}\n\n\tif dr.ETag != nil {\n\t\tac := &AccessConditions{}\n\t\tif o.AccessConditions != nil {\n\t\t\tclone := *o.AccessConditions\n\t\t\tac = &clone\n\t\t}\n\t\tmac := &ModifiedAccessConditions{}\n\t\tif ac.ModifiedAccessConditions != nil {\n\t\t\tmacClone := *ac.ModifiedAccessConditions\n\t\t\tmac = &macClone\n\t\t}\n\t\tmac.IfMatch = dr.ETag\n\t\tac.ModifiedAccessConditions = mac\n\t\to.AccessConditions = ac\n\t}\n\n\tvar initialChunkSize int64\n\tif dr.ContentRange != nil {\n\t\tinitialChunkSize = parseContentRangeLength(*dr.ContentRange)\n\t} else if dr.ContentLength != nil {\n\t\tinitialChunkSize = *dr.ContentLength\n\t}\n\tif initialChunkSize <= 0 {\n\t\t_ = dr.Body.Close()\n\t\treturn 0, nil\n\t}\n\n\t// The download hint has to be read off the response before the body is consumed. It is what\n\t// decides whether the remainder of this download is worth routing with the blob's layout.\n\tdownloadHint := dr.downloadHint\n\tprog := &downloadProgress{}\n\tvar body io.ReadCloser = dr.NewRetryReader(ctx, &o.RetryReaderOptionsPerBlock)\n\tif o.Progress != nil {\n\t\tbody = streaming.NewResponseProgress(body, func(bytesTransferred int64) {\n\t\t\tprog.byteCountLock.Lock()\n\t\t\tprog.byteCount = bytesTransferred\n\t\t\to.Progress(prog.byteCount)\n\t\t\tprog.byteCountLock.Unlock()\n\t\t})\n\t}\n\t_, err = io.Copy(shared.NewSectionWriter(writer, 0, initialChunkSize), body)\n\tif err != nil {\n\t\t_ = body.Close()\n\t\treturn 0, err\n\t}\n\tif err = body.Close(); err != nil {\n\t\treturn 0, err\n\t}\n\n\tinitialDataLen := initialChunkSize\n\tif dr.StructuredBodyType != nil && *dr.StructuredBodyType != \"\" && dr.ContentRange != nil {\n\t\tinitialDataLen = parseContentRangeLength(*dr.ContentRange)\n\t}\n\n\tif initialChunkSize >= count {\n\t\treturn initialDataLen, nil\n\t}\n\n\tremaining := count - initialChunkSize\n\n\t// More data remains. Layout aware routing applies only when the caller left it enabled and\n\t// the service asked for it via the download hint on the initial response.\n\tvar layoutCache *autorefresh.Cache[layout]\n\tif o.layoutAwareRoutingEnabled() && downloadHint != nil && *downloadHint == generated.DownloadHintLayout {\n\t\tlayoutCache, err = b.resolveLayout(ctx, o, initialChunkSize, remaining)\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t}\n\n\tremainingDownloaded, err := b.parallelDownloadFrom(ctx, writer, o, initialChunkSize, remaining, prog, layoutCache)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\treturn initialDataLen + remainingDownloaded, nil\n}\n\nfunc (b *Client) parallelDownload(ctx context.Context, writer io.WriterAt, o downloadOptions, count int64) (int64, error) {\n\tdataDownloaded := int64(0)\n\tprog := &downloadProgress{}\n\n\terr := shared.DoBatchTransfer(ctx, &shared.BatchTransferOptions{\n\t\tOperationName: \"downloadBlobToWriterAt\",\n\t\tTransferSize:  count,\n\t\tChunkSize:     o.BlockSize,\n\t\tNumChunks:     uint64(((count - 1) / o.BlockSize) + 1),\n\t\tConcurrency:   o.Concurrency,\n\t\tOperation: func(ctx context.Context, chunkStart int64, count int64) error {\n\t\t\tdr, err := b.DownloadStream(ctx, o.getDownloadBlobOptions(HTTPRange{\n\t\t\t\tOffset: chunkStart + o.Range.Offset, Count: count}, nil))\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tvar body io.ReadCloser = dr.NewRetryReader(ctx, &o.RetryReaderOptionsPerBlock)\n\t\t\tif o.Progress != nil {\n\t\t\t\trangeProgress := int64(0)\n\t\t\t\tbody = streaming.NewResponseProgress(body, func(bytesTransferred int64) {\n\t\t\t\t\tdiff := bytesTransferred - rangeProgress\n\t\t\t\t\trangeProgress = bytesTransferred\n\t\t\t\t\tprog.byteCountLock.Lock()\n\t\t\t\t\tprog.byteCount += diff\n\t\t\t\t\to.Progress(prog.byteCount)\n\t\t\t\t\tprog.byteCountLock.Unlock()\n\t\t\t\t})\n\t\t\t}\n\t\t\tif _, err = io.Copy(shared.NewSectionWriter(writer, chunkStart, count), body); err != nil {\n\t\t\t\t_ = body.Close()\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tif dr.StructuredBodyType != nil && *dr.StructuredBodyType != \"\" && dr.ContentRange != nil {\n\t\t\t\tatomic.AddInt64(&dataDownloaded, parseContentRangeLength(*dr.ContentRange))\n\t\t\t} else {\n\t\t\t\tatomic.AddInt64(&dataDownloaded, *dr.ContentLength)\n\t\t\t}\n\t\t\treturn body.Close()\n\t\t},\n\t})\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\treturn dataDownloaded, nil\n}\n\nfunc (b *Client) parallelDownloadFrom(ctx context.Context, writer io.WriterAt, o downloadOptions, writerOffset int64, remaining int64, prog *downloadProgress, layoutCache *autorefresh.Cache[layout]) (int64, error) {\n\tdataDownloaded := int64(0)\n\n\terr := shared.DoBatchTransfer(ctx, &shared.BatchTransferOptions{\n\t\tOperationName: \"downloadBlobToWriterAt\",\n\t\tTransferSize:  remaining,\n\t\tChunkSize:     o.BlockSize,\n\t\tNumChunks:     uint64(((remaining - 1) / o.BlockSize) + 1),\n\t\tConcurrency:   o.Concurrency,\n\t\tOperation: func(ctx context.Context, chunkStart int64, count int64) error {\n\t\t\tblobOffset := chunkStart + writerOffset + o.Range.Offset\n\t\t\tdownloadBlobOptions := o.getDownloadBlobOptions(HTTPRange{Offset: blobOffset, Count: count}, nil)\n\t\t\t// Route this chunk to the endpoint the layout serves it from. The cache never fails for a\n\t\t\t// layout the service can't provide (400 or 5xx): that is cached as \"no layout\" and the chunk\n\t\t\t// reads from the configured endpoint. Any other error fetching an expired layout fails the\n\t\t\t// chunk, and with it the download, as the other Azure Storage SDKs do.\n\t\t\tif layoutCache != nil {\n\t\t\t\tchunkLayout, err := layoutCache.Get(ctx)\n\t\t\t\tif err != nil {\n\t\t\t\t\treturn err\n\t\t\t\t}\n\t\t\t\tdownloadBlobOptions.layoutEndpoint = getIdealEndpoint(blobOffset, chunkLayout)\n\t\t\t}\n\t\t\tdr, err := b.DownloadStream(ctx, downloadBlobOptions)\n\t\t\tif err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tvar body io.ReadCloser = dr.NewRetryReader(ctx, &o.RetryReaderOptionsPerBlock)\n\t\t\tif o.Progress != nil {\n\t\t\t\trangeProgress := int64(0)\n\t\t\t\tbody = streaming.NewResponseProgress(body, func(bytesTransferred int64) {\n\t\t\t\t\tdiff := bytesTransferred - rangeProgress\n\t\t\t\t\trangeProgress = bytesTransferred\n\t\t\t\t\tprog.byteCountLock.Lock()\n\t\t\t\t\tprog.byteCount += diff\n\t\t\t\t\to.Progress(prog.byteCount)\n\t\t\t\t\tprog.byteCountLock.Unlock()\n\t\t\t\t})\n\t\t\t}\n\t\t\tif _, err = io.Copy(shared.NewSectionWriter(writer, chunkStart+writerOffset, count), body); err != nil {\n\t\t\t\t_ = body.Close()\n\t\t\t\treturn err\n\t\t\t}\n\t\t\tif dr.StructuredBodyType != nil && *dr.StructuredBodyType != \"\" && dr.ContentRange != nil {\n\t\t\t\tatomic.AddInt64(&dataDownloaded, parseContentRangeLength(*dr.ContentRange))\n\t\t\t} else {\n\t\t\t\tatomic.AddInt64(&dataDownloaded, *dr.ContentLength)\n\t\t\t}\n\t\t\treturn body.Close()\n\t\t},\n\t})\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\treturn dataDownloaded, nil\n}\n\n// DownloadStream reads a range of bytes from a blob. The response also includes the blob's properties and metadata.\n// For more information, see https://docs.microsoft.com/rest/api/storageservices/get-blob.\nfunc (b *Client) DownloadStream(ctx context.Context, o *DownloadStreamOptions) (DownloadStreamResponse, error) {\n\tif o == nil {\n\t\to = &DownloadStreamOptions{}\n\t}\n\tif o.layoutEndpoint != \"\" {\n\t\tctx = locality.WithEndpoint(ctx, o.layoutEndpoint)\n\t}\n\tdr, err := b.generated().Download(ctx, o.format())\n\tvar coreErr *azcore.ResponseError\n\tif errors.As(err, &coreErr) && coreErr.StatusCode == http.StatusNotModified {\n\t\treturn DownloadStreamResponse{\n\t\t\tDownloadResponse: generated.BlobClientDownloadResponse{",
+      "contentHash": "a757847d0acf4ba45dba1600abf53c9f14e2efc343b9e331614cfa655a077c2b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/blob/client.go",
+      "startLine": 1,
+      "endLine": 565,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/azblob/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/storage/azblob\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/resourcemanager/storage/armstorage v1.8.1\n\tgithub.com/Azure/azure-sdk-for-go/sdk/storage/internal v0.2.0-beta.1\n\tgithub.com/apache/arrow-go/v18 v18.8.0\n\tgithub.com/stretchr/testify v1.12.1\n)\n\nrequire (\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/goccy/go-json v0.12.0 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/flatbuffers v25.12.19+incompatible // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/klauspost/compress v1.20.3 // indirect\n\tgithub.com/klauspost/cpuid/v2 v2.4.1 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pierrec/lz4/v4 v4.1.33 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgithub.com/zeebo/xxh3 v1.1.0 // indirect\n\tgo.yaml.in/yaml/v3 v3.0.6 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "d9d4fa42a2b2d5f2667ccea0d235788b5c41597a4c8c7d9b32dceb0974cd7ce8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/go.mod"
+    },
+    {
+      "path": "sdk/storage/azblob/README.md",
+      "text": "# Azure Blob Storage module for Go\n[![PkgGoDev](https://pkg.go.dev/badge/github.com/Azure/azure-sdk-for-go/sdk/azblob)](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob)\n[![Build Status](https://dev.azure.com/azure-sdk/public/_apis/build/status/go/go%20-%20azdatalake%20-%20ci?branchName=main)](https://dev.azure.com/azure-sdk/public/_build/latest?definitionId=2854&branchName=main)\n[![Code Coverage](https://img.shields.io/azure-devops/coverage/azure-sdk/public/2854/main)](https://img.shields.io/azure-devops/coverage/azure-sdk/public/2854/main)\n\n> Service Version: 2023-11-03\n\nAzure Blob Storage is Microsoft's object storage solution for the cloud. Blob\nStorage is optimized for storing massive amounts of unstructured data - data that does not adhere to a particular data model or\ndefinition, such as text or binary data. For more information, see [Introduction to Azure Blob Storage](https://learn.microsoft.com/azure/storage/blobs/storage-blobs-introduction).\n\nUse the Azure Blob Storage client module `github.com/Azure/azure-sdk-for-go/sdk/storage/azblob` to:\n\n* Authenticate clients with Azure Blob Storage\n* Manipulate containers and blobs in an Azure storage account\n\nKey links:\n\n[Source code][source] | [API reference documentation][docs] | [REST API documentation][rest_docs] | [Product documentation][product_docs] | [Samples][go_samples]\n\n## Getting started\n\n### Prerequisites\n\n- [Supported](https://aka.ms/azsdk/go/supported-versions) version of Go - [Install Go](https://go.dev/doc/install)\n- Azure subscription - [Create a free account](https://azure.microsoft.com/free/)\n- Azure storage account - To create a storage account, use tools including the [Azure portal][storage_account_create_portal],\n[Azure PowerShell][storage_account_create_ps], or the [Azure CLI][storage_account_create_cli].\nHere's an example using the Azure CLI:\n\n```bash\naz storage account create --name MyStorageAccount --resource-group MyResourceGroup --location westus --sku Standard_LRS\n```\n\n### Install the package\n\nInstall the Azure Blob Storage client module for Go with [go get][goget]:\n\n```bash\ngo get github.com/Azure/azure-sdk-for-go/sdk/storage/azblob\n```\n\nIf you plan to authenticate with Azure Active Directory (recommended), also install the [azidentity][azidentity] module.\n\n```bash\ngo get github.com/Azure/azure-sdk-for-go/sdk/azidentity\n```\n\n### Authenticate the client\n\nTo interact with the Azure Blob Storage service, you'll need to create an instance of the `azblob.Client` type.  The [azidentity][azidentity] module makes it easy to add Azure Active Directory support for authenticating Azure SDK clients with their corresponding Azure services.\n\n```go\n// create a credential for authenticating with Azure Active Directory\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n// TODO: handle err\n\n// create an azblob.Client for the specified storage account that uses the above credential\nclient, err := azblob.NewClient(\"https://MYSTORAGEACCOUNT.blob.core.windows.net/\", cred, nil)\n// TODO: handle err\n```\n\nLearn more about enabling Azure Active Directory for authentication with Azure Storage:\n\n*  [Authorize access to blobs using Azure Active Directory][storage_ad]\n\nOther options for authentication include connection strings, shared key, shared access signatures (SAS), and anonymous public access. Use the appropriate client constructor function for the authentication mechanism you wish to use. For examples, see:\n\n* [Blob samples][samples]\n\n## Key concepts\n\nBlob Storage is designed for:\n\n- Serving images or documents directly to a browser.\n- Storing files for distributed access.\n- Streaming video and audio.\n- Writing to log files.\n- Storing data for backup and restore, disaster recovery, and archiving.\n- Storing data for analysis by an on-premises or Azure-hosted service.\n\nBlob Storage offers three types of resources:\n\n- The _storage account_\n- One or more _containers_ in a storage account\n- One or more _blobs_ in a container\n\nInstances of the `azblob.Client` type provide methods for manipulating containers and blobs within a storage account.\nThe storage account is specified when the `azblob.Client` is constructed.\n\n### Specialized clients\n\nThe Azure Blob Storage client module for Go also provides specialized clients in various subpackages. Use these clients when you need to interact with a specific kind of blob. Learn more about [block blobs, append blobs, and page blobs](https://learn.microsoft.com/rest/api/storageservices/understanding-block-blobs--append-blobs--and-page-blobs).\n\n- [appendblob][append_blob]\n- [blockblob][block_blob]\n- [pageblob][page_blob]\n\nThe [blob][blob] package contains APIs common to all blob types.  This includes APIs for deleting and undeleting a blob, setting metadata, and more.\n\nThe [lease][lease] package contains clients for managing leases on blobs and containers. See the [REST API reference](https://learn.microsoft.com/rest/api/storageservices/lease-blob#remarks) for general information on leases.\n\nThe [container][container] package contains APIs specific to containers.  This includes APIs for setting access policies or properties, and more.\n\nThe [service][service] package contains APIs specific to the Blob service. This includes APIs for manipulating containers, retrieving account information, and more.\n\nThe [sas][sas] package contains utilities to aid in the creation and manipulation of shared access signature (SAS) tokens.\nSee the package's documentation for more information.\n\n### Goroutine safety\n\nWe guarantee that all client instance methods are goroutine-safe and independent of each other (see [guideline](https://azure.github.io/azure-sdk/golang_introduction.html#thread-safety)). This ensures that the recommendation to reuse client instances is always safe, even across goroutines.\n\n### Blob metadata\n\nBlob metadata name-value pairs are valid HTTP headers and should adhere to all restrictions governing HTTP headers. Metadata names must be valid HTTP header names, may contain only ASCII characters, and should be treated as case-insensitive. Base64-encode or URL-encode metadata values containing non-ASCII characters.\n\n### Additional concepts\n<!-- CLIENT COMMON BAR -->\n[Client options](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/policy#ClientOptions) |\n[Accessing the response](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime#WithCaptureResponse) |\n[Handling failures](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore#ResponseError) |\n[Logging](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/log)\n<!-- CLIENT COMMON BAR -->\n\n## Examples\n\n### Upload a blob\n\n```go\nconst (\n\taccount       = \"https://MYSTORAGEACCOUNT.blob.core.windows.net/\"\n\tcontainerName = \"sample-container\"\n\tblobName      = \"sample-blob\"\n\tsampleFile    = \"path/to/sample/file\"\n)\n\n// authenticate with Azure Active Directory\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n// TODO: handle error\n\n// create a client for the specified storage account\nclient, err := azblob.NewClient(account, cred, nil)\n// TODO: handle error\n\n// open the file for reading\nfile, err := os.OpenFile(sampleFile, os.O_RDONLY, 0)\n// TODO: handle error\ndefer file.Close()\n\n// upload the file to the specified container with the specified blob name\n_, err = client.UploadFile(context.TODO(), containerName, blobName, file, nil)\n// TODO: handle error\n```\n\n### Download a blob\n\n```go\n// this example accesses a public blob via anonymous access, so no credentials are required\nclient, err := azblob.NewClientWithNoCredential(\"https://azurestoragesamples.blob.core.windows.net/\", nil)\n// TODO: handle error\n\n// create or open a local file where we can download the blob\nfile, err := os.Create(\"cloud.jpg\")\n// TODO: handle error\ndefer file.Close()\n\n// download the blob\n_, err = client.DownloadFile(context.TODO(), \"samples\", \"cloud.jpg\", file, nil)\n// TODO: handle error\n```\n\n### Enumerate blobs\n\n```go\nconst (\n\taccount       = \"https://MYSTORAGEACCOUNT.blob.core.windows.net/\"\n\tcontainerName = \"sample-container\"\n)\n\n// authenticate with Azure Active Directory\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n// TODO: handle error\n\n// create a client for the specified storage account\nclient, err := azblob.NewClient(account, cred, nil)\n// TODO: handle error\n\n// blob listings are returned across multiple pages\npager := client.NewListBlobsFlatPager(containerName, nil)\n\n// continue fetching pages until no more remain\nfor pager.More() {\n  // advance to the next page\n\tpage, err := pager.NextPage(context.TODO())\n\t// TODO: handle error\n\n\t// print the blob names for this page\n\tfor _, blob := range page.Segment.BlobItems {\n\t\tfmt.Println(*blob.Name)\n\t}\n}\n```\n\n## Troubleshooting\n\nAll Blob service operations will return an\n[*azcore.ResponseError][azcore_response_error] on failure with a\npopulated `ErrorCode` field. Many of these errors are recoverable.\nThe [bloberror][blob_error] package provides the possible Storage error codes\nalong with helper facilities for error handling.\n\n```go\nconst (\n\tconnectionString = \"<connection_string>\"\n\tcontainerName    = \"sample-container\"\n)\n\n// create a client with the provided connection string\nclient, err := azblob.NewClientFromConnectionString(connectionString, nil)\n// TODO: handle error\n\n// try to delete the container, avoiding any potential race conditions with an in-progress or completed deletion\n_, err = client.DeleteContainer(context.TODO(), containerName, nil)\n\nif bloberror.HasCode(err, bloberror.ContainerBeingDeleted, bloberror.ContainerNotFound) {\n\t// ignore any errors if the container is being deleted or already has been deleted\n} else if err != nil {\n\t// TODO: some other error\n}\n```\n\n## Next steps\n\nGet started with our [Blob samples][samples]. They contain complete examples of the above snippets and more.\n\n## Contributing\n\nSee the [Storage CONTRIBUTING.md][storage_contrib] for details on building,\ntesting, and contributing to this library.\n\nThis project welcomes contributions and suggestions.  Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution. For\ndetails, visit [cla.microsoft.com][cla].\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information see the [Code of Conduct FAQ][coc_faq]\nor contact [opencode@microsoft.com][coc_contact] with any\nadditional questions or comments.\n\n\n\n<!-- LINKS -->\n[source]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob\n[docs]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azblob#section_documentation\n[rest_docs]: https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api\n[product_docs]: https://learn.microsoft.com/azure/storage/blobs/storage-blobs-overview\n[godevdl]: https://go.dev/dl/\n[goget]: https://pkg.go.dev/cmd/go#hdr-Add_dependencies_to_current_module_and_install_them\n[go_samples]: https://github.com/Azure-Samples/azure-sdk-for-go-samples/tree/main\n[storage_account_docs]: https://learn.microsoft.com/azure/storage/common/storage-account-overview\n[storage_account_create_ps]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-powershell\n[storage_account_create_cli]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-cli\n[storage_account_create_portal]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal\n[azure_cli]: https://learn.microsoft.com/cli/azure\n[azure_sub]: https://azure.microsoft.com/free/\n[azidentity]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity\n[storage_ad]: https://learn.microsoft.com/azure/storage/common/storage-auth-aad\n[azcore_response_error]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore#ResponseError\n[samples]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/storage/azblob/examples_test.go\n[append_blob]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/appendblob/client.go\n[blob]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/blob/client.go\n[blob_error]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/bloberror/error_codes.go\n[block_blob]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/blockblob/client.go\n[container]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/container/client.go\n[lease]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/lease\n[page_blob]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/pageblob/client.go\n[sas]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/sas\n[service]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azblob/service/client.go\n[storage_contrib]: https://github.com/Azure/azure-sdk-for-go/blob/main/CONTRIBUTING.md\n[cla]: https://cla.microsoft.com\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n[coc_contact]: mailto:opencode@microsoft.com\n",
+      "contentHash": "2190d985c397e9b192ff5ab078875b14270d906c4e9e896ab33f1dfc98b300dc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/README.md"
+    },
+    {
+      "path": "sdk/storage/azblob/tsp-location.yaml",
+      "text": "directory: specification/storage/data-plane/BlobStorage\ncommit: f727bca57b7a40c174c5bdee936a09ec9d68f881\nrepo: Azure/azure-rest-api-specs\n",
+      "contentHash": "2d2851ba33dfe36fd5d741099f906f5ee3f8c9352838abba120a09d6369e374c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azblob/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "291d8c45b13bd7cac18163672cd62eb765b5b10a0da3abda4f3dc92a8908dfdf",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "f04f74edfac120150971ac319c05183e44830a1aee1d696aed47f618d1ee21b5",
+        "category": "Auth",
+        "subtype": "Token-credential append client",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "appendblob.NewClient normalizes options, supplies the token credential to base.GetAzClient and constructs the composite append client with that internal client.",
+        "handwrittenRationale": "The non-test client.go has neither a generated header nor a zz_ filename. Its explicit credential-specific construction could plausibly be generated; delegated authentication-policy internals are not supplied.",
+        "symbols": [
+          "appendblob.NewClient"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 29,
+            "endLine": 42
+          }
+        ]
+      },
+      {
+        "key": "084f1d6c081e8630a321940a986692b530521493637b95d1bbc6844529bd8f3c",
+        "category": "Auth",
+        "subtype": "Append client without credential",
+        "pattern": "optional-credential-client",
+        "generatorAddressable": "yes",
+        "explanation": "appendblob.NewClientWithNoCredential builds the internal client with both credential slots nil and constructs an append client for the supplied URL.",
+        "handwrittenRationale": "This constructor is in a non-generated Go file under the supplied header/filename rule. Anonymous or SAS-in-URL client construction is a plausible generation feature.",
+        "symbols": [
+          "appendblob.NewClientWithNoCredential"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 44,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "ee5792dcbece6ae5d790000c8f20b702f84398557b078c6ba6692019e21cd964",
+        "category": "Auth",
+        "subtype": "Shared-key append client",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "appendblob.NewClientWithSharedKeyCredential passes the shared-key credential to base.GetAzClient and retains it when constructing the composite append client.",
+        "handwrittenRationale": "The explicit credential plumbing is in client.go without generation markers. Credential-specific construction could be generated, without implying that the signing algorithm is shown.",
+        "symbols": [
+          "appendblob.NewClientWithSharedKeyCredential"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 59,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "c3fec251936bf56cd8977b120a4fd8d9c88d08e032d6510968b592254a65ec8e",
+        "category": "Auth",
+        "subtype": "Connection-string append client",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "explanation": "Parses a storage connection string, appends container/blob names to the service URL and selects shared-key construction when account name and key are present, otherwise no-credential construction.",
+        "handwrittenRationale": "The concrete parse/join/dispatch function is in client.go without generation markers. Connection-string constructor templates could provide this reusable shape.",
+        "symbols": [
+          "appendblob.NewClientFromConnectionString"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 79,
+            "endLine": 95
+          }
+        ]
+      },
+      {
+        "key": "2d69e1bdbf75ebbdf39b04a3ce1567ddbbe658062c77ea3bc6ad69c818bf8e25",
+        "category": "Hand-written client",
+        "subtype": "Composite client exposing generic blob operations",
+        "pattern": "client-over-generated",
+        "generatorAddressable": "yes",
+        "explanation": "Defines appendblob.Client over a composite generated blob/append client, exposes its embedded blob client and forwards common delete, undelete, immutability, legal-hold, property, metadata, snapshot, copy, tag and file/stream-download operations to that blob client.",
+        "handwrittenRationale": "The public composite type and forwarding methods are in client.go without generated markers. Shared-operation exposure from a composite generated client is plausibly generatable; separately reported substantive append behaviors are not included here.",
+        "symbols": [
+          "appendblob.Client",
+          "appendblob.Client.BlobClient",
+          "appendblob.Client.Delete",
+          "appendblob.Client.Undelete",
+          "appendblob.Client.SetImmutabilityPolicy",
+          "appendblob.Client.DeleteImmutabilityPolicy",
+          "appendblob.Client.SetLegalHold",
+          "appendblob.Client.GetProperties",
+          "appendblob.Client.GetAccountInfo",
+          "appendblob.Client.SetHTTPHeaders",
+          "appendblob.Client.SetMetadata",
+          "appendblob.Client.CreateSnapshot",
+          "appendblob.Client.StartCopyFromURL",
+          "appendblob.Client.AbortCopyFromURL",
+          "appendblob.Client.SetTags",
+          "appendblob.Client.GetTags",
+          "appendblob.Client.DownloadStream",
+          "appendblob.Client.DownloadFile"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 26,
+            "endLine": 27
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 97,
+            "endLine": 101
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 191,
+            "endLine": 220
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 242,
+            "endLine": 296
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 315,
+            "endLine": 319
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 326,
+            "endLine": 330
+          }
+        ]
+      },
+      {
+        "key": "697d549aa9d7cfc41d46fa6495ccb8c5846b127276f188cc4080a7348352c18f",
+        "category": "Convenience methods",
+        "subtype": "Expose endpoint",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "explanation": "appendblob.Client.URL exposes the endpoint held by the generated append client.",
+        "handwrittenRationale": "The accessor is explicitly implemented in client.go without generation markers; a generated client could expose this endpoint.",
+        "symbols": [
+          "appendblob.Client.URL"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 117,
+            "endLine": 120
+          }
+        ]
+      },
+      {
+        "key": "33eb29c56e36688fc16e67a89cfadbbab4affddc0ef2099322164e030179191f",
+        "category": "Convenience methods",
+        "subtype": "Client clone with snapshot",
+        "pattern": "client-uri-variant",
+        "generatorAddressable": "yes",
+        "explanation": "WithSnapshot parses the append client's URL, sets or clears Snapshot and returns a new append client sharing its internal client and shared-key credential.",
+        "handwrittenRationale": "The URL mutation and client reconstruction are explicit in a file without generation markers. Resource-variant client construction could plausibly be generated.",
+        "symbols": [
+          "appendblob.Client.WithSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 122,
+            "endLine": 132
+          }
+        ]
+      },
+      {
+        "key": "43f1d419620fe4c3e68d82672724a7eae83408d5c4821ed41eebdedcf2777978",
+        "category": "Convenience methods",
+        "subtype": "Client clone with version",
+        "pattern": "client-uri-variant",
+        "generatorAddressable": "yes",
+        "explanation": "WithVersionID parses the append URL, sets or clears VersionID and reconstructs an append client with the existing internal client and shared-key credential.",
+        "handwrittenRationale": "The concrete URL mutation and reconstruction live in non-generated client.go. Variant-client helpers are plausible generator output.",
+        "symbols": [
+          "appendblob.Client.WithVersionID"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 134,
+            "endLine": 144
+          }
+        ]
+      },
+      {
+        "key": "ead664ea7d54d36b65cbdb5539147daece9d8f665687cbab158e6a9b706a765f",
+        "category": "Convenience methods",
+        "subtype": "Grouped create options to generated inputs",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "explanation": "CreateOptions groups access conditions, HTTP headers, encryption fields, metadata, tags and immutability settings. Its nil-safe formatter flattens those groups, calls the tag serializer and supplies generated create options used by Client.Create.",
+        "handwrittenRationale": "Both source files lack generated headers and zz_ names. Explicit public-option regrouping and wire-option population are plausible generation behavior, not inferred encryption implementation.",
+        "symbols": [
+          "appendblob.CreateOptions",
+          "appendblob.CreateOptions.format",
+          "appendblob.Client.Create"
+        ],
+        "evidence": [
+          {
+            "id": "e414d10fda87c136429c0444af266b3e2870219644f3e9a9f9a2e43765ecaee2",
+            "startLine": 22,
+            "endLine": 94
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 146,
+            "endLine": 150
+          }
+        ]
+      },
+      {
+        "key": "ce83e158b81c8f51687b2723e4d83c15d5a03937b945ec3ae799167c89bab731",
+        "category": "Byte range",
+        "subtype": "Seekable upload validation and body transformation",
+        "pattern": "validated-stream-upload",
+        "generatorAddressable": "yes",
+        "explanation": "AppendBlock validates a seekable stream and obtains its length, optionally applies TransactionalValidation to the body/options and recalculates length, then calls the generated append operation. The initial validation-error branch returns an empty response with nil error, whereas later validation errors are returned.",
+        "handwrittenRationale": "This explicit validation/body-adaptation control flow is in client.go without generation markers. Stream-length and transfer-validation hooks could plausibly be generated; no checksum algorithm is inferred.",
+        "symbols": [
+          "appendblob.Client.AppendBlock"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 156,
+            "endLine": 176
+          }
+        ]
+      },
+      {
+        "key": "6d6dfc16ed8f5a1c3c12e0345b450847a2c7076cb26536e89a2f4d8957d48c2b",
+        "category": "Convenience methods",
+        "subtype": "Grouped append options to generated inputs",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "explanation": "AppendBlockOptions exposes grouped append-position, access-condition and encryption settings plus a transactional-validation hook; its nil-safe formatter flattens position/size, lease, conditional and encryption fields into generated append options.",
+        "handwrittenRationale": "models.go lacks generated markers and supplies explicit field-by-field regrouping. Such public-to-generated option mapping is plausibly generatable.",
+        "symbols": [
+          "appendblob.AppendBlockOptions",
+          "appendblob.AppendBlockOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "e414d10fda87c136429c0444af266b3e2870219644f3e9a9f9a2e43765ecaee2",
+            "startLine": 98,
+            "endLine": 145
+          }
+        ]
+      },
+      {
+        "key": "0297cae7adc14ac78d0156a2aff9c9c1f3e3f3566191a5e42449e453098a3246",
+        "category": "Convenience methods",
+        "subtype": "Preset zero content length",
+        "pattern": "fixed-argument-operation-helper",
+        "generatorAddressable": "yes",
+        "explanation": "AppendBlockFromURL hides the generated operation's content-length argument and always passes zero while formatting the public options.",
+        "handwrittenRationale": "The concrete fixed-argument call is in client.go without generation markers. Constant protocol arguments could plausibly be generated.",
+        "symbols": [
+          "appendblob.Client.AppendBlockFromURL"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 178,
+            "endLine": 183
+          }
+        ]
+      },
+      {
+        "key": "50a307264a5e389b693a604a3f29c1e016b83f243f38080385961ffba17eda14",
+        "category": "Convenience methods",
+        "subtype": "Source/destination options and range mapping",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "explanation": "AppendBlockFromURLOptions groups source authorization, range, source/destination conditions and encryption settings. Its nil-safe formatter formats the range, flattens those groups, propagates file intent and invokes SourceContentValidation.Apply on generated options.",
+        "handwrittenRationale": "The non-generated models.go supplies the public option type and concrete field mapping. Range formatting, input grouping and validation hooks are plausible generation capabilities; referenced helper algorithms are not claimed.",
+        "symbols": [
+          "appendblob.AppendBlockFromURLOptions",
+          "appendblob.AppendBlockFromURLOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "e414d10fda87c136429c0444af266b3e2870219644f3e9a9f9a2e43765ecaee2",
+            "startLine": 149,
+            "endLine": 226
+          }
+        ]
+      },
+      {
+        "key": "683ce0f0e2250f2e057ebf3ba462e4a109e7250dd4626f2162cfd10bba2f1a4d",
+        "category": "Convenience methods",
+        "subtype": "Seal-specific condition mapping",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "explanation": "Seal accepts grouped public conditions. Its nil-safe formatter forwards append position, lease and four modified conditions, but not MaxSize or IfTags, into generated seal options.",
+        "handwrittenRationale": "The formatter and wrapper are in Go files without generation markers. Operation-specific field selection from grouped options could plausibly be generated.",
+        "symbols": [
+          "appendblob.SealOptions",
+          "appendblob.SealOptions.format",
+          "appendblob.Client.Seal"
+        ],
+        "evidence": [
+          {
+            "id": "e414d10fda87c136429c0444af266b3e2870219644f3e9a9f9a2e43765ecaee2",
+            "startLine": 230,
+            "endLine": 259
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 185,
+            "endLine": 189
+          }
+        ]
+      },
+      {
+        "key": "d213b5be7f2a382ea79805e373c32280cd4701ad89323b1a218bb8e4a61cff8e",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains deprecated appendblob.Client.SetTier as a stub returning an empty response and an error explaining that tier changes do not work on append blobs.",
+        "handwrittenRationale": "The deprecated callable stub is explicitly implemented in client.go without generation markers, retaining rather than removing an unsupported API.",
+        "symbols": [
+          "appendblob.Client.SetTier"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 222,
+            "endLine": 229
+          }
+        ]
+      },
+      {
+        "key": "d5c42d7666f1f254e6f7eb4dee82542205d4cf073f7ad9a871d53e90f64e69ad",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains deprecated appendblob.Client.CopyFromURL as a stub returning an empty response and an error explaining that this operation works only on block blobs.",
+        "handwrittenRationale": "The deprecated signature and error-only implementation are present in client.go without generated markers and preserve a retired callable surface.",
+        "symbols": [
+          "appendblob.Client.CopyFromURL"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 298,
+            "endLine": 305
+          }
+        ]
+      },
+      {
+        "key": "43b521696576f00e89945e40e24d321a05a543734c953061dc8354e461b20ac3",
+        "category": "Convenience methods",
+        "subtype": "Expiry variant formatting and default",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "explanation": "SetExpiry defaults a nil expiry variant to ExpiryTypeNever, formats the variant and options, then passes the resulting expiry value/options to the embedded generated blob client's SetExpiry.",
+        "handwrittenRationale": "The explicit defaulting and typed-parameter conversion are in non-generated client.go. Variant-to-wire formatting could plausibly be generated; alias declarations alone are not counted.",
+        "symbols": [
+          "appendblob.Client.SetExpiry"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 231,
+            "endLine": 240
+          }
+        ]
+      },
+      {
+        "key": "e8402597ae54ddfaa80466230110bc81d65f9bc242a6fc961b939fadc814a039",
+        "category": "Convenience methods",
+        "subtype": "Byte slice adapted to random-access writer",
+        "pattern": "file-or-stream-download-helper",
+        "generatorAddressable": "yes",
+        "explanation": "appendblob.Client.DownloadBuffer adapts a byte slice with shared.NewBytesWriter and passes that writer to the embedded blob client's DownloadBuffer.",
+        "handwrittenRationale": "The explicit buffer-to-writer adaptation is supplied in client.go without generation markers. Alternate destination adapters could plausibly be generated; downstream implementation beyond the supplied excerpt is not inferred.",
+        "symbols": [
+          "appendblob.Client.DownloadBuffer"
+        ],
+        "evidence": [
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 321,
+            "endLine": 324
+          }
+        ]
+      },
+      {
+        "key": "b75f5c3c6db43042ba5360ece3743d967fc9fa6b7361267ab65f9a38cfe84ab2",
+        "category": "Auth",
+        "subtype": "Token-credential blob client",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "blob.NewClient normalizes options, builds an internal client using the token credential and passes a pointer to that credential plus options into base.NewBlobClient.",
+        "handwrittenRationale": "The constructor is in client.go without generated header or zz_ prefix. Credential-aware construction and retention could plausibly be generated.",
+        "symbols": [
+          "blob.NewClient"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 38,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "def3ea8db6bcf1426760642388e955bc210657f0e8d31254cc58674ed41f20f7",
+        "category": "Auth",
+        "subtype": "Blob client without credential",
+        "pattern": "optional-credential-client",
+        "generatorAddressable": "yes",
+        "explanation": "blob.NewClientWithNoCredential normalizes options and constructs the internal and public blob clients with nil credentials.",
+        "handwrittenRationale": "This explicit constructor in client.go has no generation markers. Anonymous/SAS-in-URL construction is a plausible general generator capability.",
+        "symbols": [
+          "blob.NewClientWithNoCredential"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 52,
+            "endLine": 64
+          }
+        ]
+      },
+      {
+        "key": "cc65fe1c656d66e3fb295336ebbb954fe534d96b8f178dbf1f1f7bbb949c90b8",
+        "category": "Auth",
+        "subtype": "Shared-key blob client",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "explanation": "blob.NewClientWithSharedKeyCredential supplies the shared-key credential to internal client construction and retains it together with normalized options in the public blob client.",
+        "handwrittenRationale": "The explicit credential plumbing is in client.go without generated markers and could plausibly be generated; signing-policy implementation is not supplied.",
+        "symbols": [
+          "blob.NewClientWithSharedKeyCredential"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 66,
+            "endLine": 78
+          }
+        ]
+      },
+      {
+        "key": "dee672462cb3d365c5cfc9b9f37aa91eac058caee414528cb5d2961a144a85cb",
+        "category": "Auth",
+        "subtype": "Connection-string blob client",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "explanation": "Parses the connection string, joins container/blob names to ServiceURL and constructs a shared-key client when both account name and key exist, otherwise a no-credential client.",
+        "handwrittenRationale": "The parser-result handling and constructor dispatch are concrete client.go code without generation markers. Such constructor templates could plausibly be generated.",
+        "symbols": [
+          "blob.NewClientFromConnectionString"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 85,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "8a251214d20aed08621b4b81182542bd1609401377a35eb66a64880f571d4e37",
+        "category": "Convenience methods",
+        "subtype": "Expose endpoint",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "explanation": "blob.Client.URL exposes the generated blob client's endpoint.",
+        "handwrittenRationale": "The public accessor is implemented in client.go without generated markers; endpoint exposure could plausibly be generated.",
+        "symbols": [
+          "blob.Client.URL"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 119,
+            "endLine": 122
+          }
+        ]
+      },
+      {
+        "key": "8f31fca70b46039cf0ac4bfd7bb885ce731854c0fd2ef5dc3f15fb5bf44e2566",
+        "category": "Convenience methods",
+        "subtype": "Client clone with snapshot",
+        "pattern": "client-uri-variant",
+        "generatorAddressable": "yes",
+        "explanation": "WithSnapshot parses and changes the Snapshot URL component and returns a new blob client sharing the internal client, credential and client options.",
+        "handwrittenRationale": "The explicit variant-client reconstruction is in client.go without generation markers and is a plausible general generation feature.",
+        "symbols": [
+          "blob.Client.WithSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 124,
+            "endLine": 134
+          }
+        ]
+      },
+      {
+        "key": "54fe18fbc1ca91a2cd890fd61afdf1457785b2672a7b7ca65028dfd9d363ea7c",
+        "category": "Convenience methods",
+        "subtype": "Client clone with version",
+        "pattern": "client-uri-variant",
+        "generatorAddressable": "yes",
+        "explanation": "WithVersionID parses and changes the VersionID URL component and reconstructs a blob client sharing its internal client, credential and options.",
+        "handwrittenRationale": "The URL mutation and reconstruction are implemented in non-generated client.go. Resource-variant helpers could plausibly be generated.",
+        "symbols": [
+          "blob.Client.WithVersionID"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 136,
+            "endLine": 146
+          }
+        ]
+      },
+      {
+        "key": "c230a24380df2d4cdb1fd846bbd54a4b440ad13f9c8890202bd9df6cccdd305d",
+        "category": "Hand-written client",
+        "subtype": "Public wrapper over generated blob operations",
+        "pattern": "client-over-generated",
+        "generatorAddressable": "yes",
+        "explanation": "Defines the public blob.Client over base.Client[generated.BlobClient] and supplies forwarding methods for common blob operations, invoking public-option formatters and, for headers/metadata, passing their separate public arguments into those formatters.",
+        "handwrittenRationale": "The public client and wrapper bodies are in client.go without generation markers, unlike the referenced internal generated client. This wrapper-layer shape could plausibly be generated; formatter internals not supplied here are not inferred.",
+        "symbols": [
+          "blob.Client",
+          "blob.Client.Delete",
+          "blob.Client.Undelete",
+          "blob.Client.SetTier",
+          "blob.Client.GetProperties",
+          "blob.Client.SetHTTPHeaders",
+          "blob.Client.SetMetadata",
+          "blob.Client.CreateSnapshot",
+          "blob.Client.StartCopyFromURL",
+          "blob.Client.AbortCopyFromURL",
+          "blob.Client.GetTags",
+          "blob.Client.SetImmutabilityPolicy",
+          "blob.Client.DeleteImmutabilityPolicy",
+          "blob.Client.SetLegalHold",
+          "blob.Client.CopyFromURL",
+          "blob.Client.GetAccountInfo"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 32,
+            "endLine": 36
+          },
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 148,
+            "endLine": 208
+          },
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 219,
+            "endLine": 253
+          }
+        ]
+      },
+      {
+        "key": "265872a5905261d1a9a26fc61d25f32d3f35cf9e00180382b1e333bf0a52f5b4",
+        "category": "Serialization",
+        "subtype": "Tag map adapted to generated request",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "explanation": "blob.Client.SetTags accepts a map[string]string, invokes shared.SerializeBlobTags and passes the dereferenced result to the generated SetTags operation.",
+        "handwrittenRationale": "The explicit public-map conversion is in client.go without generation markers. A public/wire collection adapter could plausibly be generated; the serializer's internal format is not shown.",
+        "symbols": [
+          "blob.Client.SetTags"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 210,
+            "endLine": 217
+          }
+        ]
+      },
+      {
+        "key": "2db3364e757503f1cb1882ebbc96de50d1f42861069c67d86e0265fe72bf0d9a",
+        "category": "Crypto / signing",
+        "subtype": "Snapshot/version-scoped SAS URL",
+        "pattern": "sas-token-generation",
+        "generatorAddressable": "no",
+        "explanation": "GetSASURL requires a shared key, parses the current blob URL, rejects malformed or zero snapshot timestamps, creates BlobSignatureValues from resource names, snapshot/version, permissions, start time and UTC expiry, signs through SignWithSharedKey and appends the encoded query. The append client exposes this behavior by delegation.",
+        "handwrittenRationale": "The concrete SAS assembly/validation flow and append delegation are in files without generation markers. Blob-specific signing scope and snapshot validation are service-specific; the delegated signing algorithm is not supplied.",
+        "symbols": [
+          "blob.Client.GetSASURL",
+          "appendblob.Client.GetSASURL"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 255,
+            "endLine": 298
+          },
+          {
+            "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+            "startLine": 307,
+            "endLine": 311
+          }
+        ]
+      },
+      {
+        "key": "1ae10996be359f0424e6a74318079ec67207925e927b32b45926702db804c18a",
+        "category": "Byte range",
+        "subtype": "Initial GET sizing, ETag pinning and remaining-range dispatch",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "explanation": "downloadBuffer defaults block size, optionally dispatches a known-size range directly, otherwise reads an initial bounded range to discover size. It handles invalid/empty/headerless responses, clones access conditions to pin the observed ETag, copies through a retry reader with synchronized progress, closes bodies, and optionally resolves a hinted layout before downloading the remainder.",
+        "handwrittenRationale": "This substantial orchestration is in client.go without generation markers, not a generated GET. Size discovery, consistent ranged transfer and progress/retry plumbing are plausible general high-level generator features; layout-helper internals are not supplied.",
+        "symbols": [
+          "blob.Client.downloadBuffer"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 310,
+            "endLine": 446
+          }
+        ]
+      },
+      {
+        "key": "d7030c62e2f2c200ffac7c7bcf19dbd0c8089eb4b8a4cdf8eba5cb26cbfcd9b8",
+        "category": "Byte range",
+        "subtype": "Concurrent ranges into random-access output",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "explanation": "parallelDownload schedules ranges using block size and concurrency, offsets each request from the caller's range, wraps bodies in retry readers, aggregates progress deltas under a mutex, copies into output sections, atomically counts downloaded bytes and closes bodies. Structured-body responses use Content-Range length rather than Content-Length.",
+        "handwrittenRationale": "The explicit batching callback and output/progress accounting are in client.go without generated markers. Parallel range-transfer scaffolding could plausibly be generated.",
+        "symbols": [
+          "blob.Client.parallelDownload"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 449,
+            "endLine": 493
+          }
+        ]
+      },
+      {
+        "key": "b1f0c6b80d20f9d8d10a3053bb3ded3901b4ece7f5d8eb4a239e9a8045a5448f",
+        "category": "Byte range",
+        "subtype": "Remainder ranges with layout endpoint selection",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "no",
+        "explanation": "parallelDownloadFrom schedules the remaining ranges after a writer offset, optionally fetches cached layout data and selects a per-range endpoint, then uses retry readers, synchronized incremental progress, section writes and atomic data-length accounting for each chunk.",
+        "handwrittenRationale": "This callback implementation is in client.go without generation markers. Its integration of blob-layout topology and getIdealEndpoint is service-specific; cache-refresh/fallback algorithms described in comments are not present and are not inferred.",
+        "symbols": [
+          "blob.Client.parallelDownloadFrom"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 495,
+            "endLine": 550
+          }
+        ]
+      },
+      {
+        "key": "5a6f2cd351d90db6f8b5ecdf1e9438907847c46cb883114b7711ba1f1f1f729a",
+        "category": "Other",
+        "subtype": "Per-request endpoint override",
+        "pattern": "request-context-endpoint-override",
+        "generatorAddressable": "yes",
+        "explanation": "The visible beginning of DownloadStream creates options when nil and, when layoutEndpoint is set, places that endpoint into the request context via locality.WithEndpoint before invoking generated Download. The excerpt ends inside subsequent 304-response handling.",
+        "handwrittenRationale": "The explicit context adaptation is in client.go without generation markers. Per-request endpoint override support could plausibly be generated; the incomplete response branch is not reconstructed.",
+        "symbols": [
+          "blob.Client.DownloadStream"
+        ],
+        "evidence": [
+          {
+            "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+            "startLine": 552,
+            "endLine": 565
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "f04f74edfac120150971ac319c05183e44830a1aee1d696aed47f618d1ee21b5",
+        "status": "accepted",
+        "reason": "The unmarked appendblob/client.go constructor explicitly passes the token credential into GetAzClient and constructs the public composite client (lines 33-42). This supports credential-specific construction, not an assertion about the unshown authentication policy."
+      },
+      {
+        "key": "084f1d6c081e8630a321940a986692b530521493637b95d1bbc6844529bd8f3c",
+        "status": "accepted",
+        "reason": "Lines 48-57 explicitly construct the append client with nil credential arguments; the handwritten constructor documents anonymous and SAS-URL use without claiming any unshown SAS parsing."
+      },
+      {
+        "key": "ee5792dcbece6ae5d790000c8f20b702f84398557b078c6ba6692019e21cd964",
+        "status": "accepted",
+        "reason": "Lines 63-72 pass the shared-key credential to the internal client and retain it in the public composite client; they do not establish the signing algorithm."
+      },
+      {
+        "key": "c3fec251936bf56cd8977b120a4fd8d9c88d08e032d6510968b592254a65ec8e",
+        "status": "accepted",
+        "reason": "Lines 79-95 show connection-string parsing, URL joining, and dispatch between shared-key and credential-free constructors. The parser's internals are not needed to establish this handwritten construction path."
+      },
+      {
+        "key": "2d69e1bdbf75ebbdf39b04a3ce1567ddbbe658062c77ea3bc6ad69c818bf8e25",
+        "status": "accepted",
+        "reason": "The composite public type at line 27 and BlobClient accessor at lines 98-101 support the cited group of simple common-operation forwards at lines 191-220, 242-296, and 315-330; separate append-specific transformations and deprecated stubs are excluded. The pattern denotes the reusable client layer rather than a generated client implementation."
+      },
+      {
+        "key": "697d549aa9d7cfc41d46fa6495ccb8c5846b127276f188cc4080a7348352c18f",
+        "status": "accepted",
+        "reason": "The handwritten URL accessor returns the generated append client's Endpoint at lines 118-120; exposing a client-bound endpoint is a reusable client-context shape."
+      },
+      {
+        "key": "33eb29c56e36688fc16e67a89cfadbbab4affddc0ef2099322164e030179191f",
+        "status": "accepted",
+        "reason": "Lines 124-132 parse the current URL, replace Snapshot, and construct a client using the existing internal client and shared key. The variant-client pattern and generatability judgment match this visible behavior."
+      },
+      {
+        "key": "43f1d419620fe4c3e68d82672724a7eae83408d5c4821ed41eebdedcf2777978",
+        "status": "accepted",
+        "reason": "Lines 136-144 replace VersionID in the parsed URL and reconstruct the append client with its existing internal client and key; the cited symbol and resource-variant pattern are accurate."
+      },
+      {
+        "key": "ead664ea7d54d36b65cbdb5539147daece9d8f665687cbab158e6a9b706a765f",
+        "status": "accepted",
+        "reason": "The handwritten public CreateOptions and formatter at models.go lines 22-94 flatten grouped conditions, headers and encryption fields, and serialize tags for the generated Create call at client.go lines 148-150. This is options reshaping, not an inferred cryptographic implementation."
+      },
+      {
+        "key": "ce83e158b81c8f51687b2723e4d83c15d5a03937b945ec3ae799167c89bab731",
+        "status": "revised",
+        "reason": "The method at lines 156-176 handles a seekable upload body and transfer-validation hook, not byte-range requests or chunked transfer. The initial validation error is demonstrably returned as a nil error; the reason for that behavior is unknown.",
+        "finding": {
+          "key": "ce83e158b81c8f51687b2723e4d83c15d5a03937b945ec3ae799167c89bab731",
+          "category": "Other",
+          "subtype": "Seekable upload length and transfer validation",
+          "explanation": "AppendBlock validates a seekable body at position zero to obtain its length, optionally applies TransactionalValidation to the body and generated options and remeasures the transformed body before invoking generated AppendBlock. Its first validation-error branch returns an empty response and nil error, while later validation errors propagate.",
+          "pattern": "validated-stream-upload",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The body-length and transfer-validation control flow appears in unmarked, non-zz_ appendblob/client.go; the validation helpers' implementations are not supplied. A configurable stream-validation and length adapter is a plausible general generator feature, though the nil-error branch should not be assumed intentional.",
+          "symbols": [
+            "appendblob.Client.AppendBlock"
+          ],
+          "evidence": [
+            {
+              "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+              "startLine": 156,
+              "endLine": 176
+            }
+          ]
+        }
+      },
+      {
+        "key": "6d6dfc16ed8f5a1c3c12e0345b450847a2c7076cb26536e89a2f4d8957d48c2b",
+        "status": "accepted",
+        "reason": "models.go lines 98-145 define grouped public append options and explicitly map their conditions and encryption fields into generated options. The validation hook is a field here; the separate AppendBlock behavior applies it."
+      },
+      {
+        "key": "0297cae7adc14ac78d0156a2aff9c9c1f3e3f3566191a5e42449e453098a3246",
+        "status": "accepted",
+        "reason": "client.go lines 180-183 hardcode the otherwise exposed content-length parameter to zero and format options for the generated operation. This is a fixed-argument operation shape, not a second finding for the options formatter."
+      },
+      {
+        "key": "50a307264a5e389b693a604a3f29c1e016b83f243f38080385961ffba17eda14",
+        "status": "accepted",
+        "reason": "models.go lines 149-226 define source and destination options and explicitly flatten range, conditions, keys and file intent, then invoke the source-validation hook; no unshown range-format or checksum internals are claimed."
+      },
+      {
+        "key": "683ce0f0e2250f2e057ebf3ba462e4a109e7250dd4626f2162cfd10bba2f1a4d",
+        "status": "accepted",
+        "reason": "The Seal formatter at models.go lines 230-259 chooses supported fields of grouped public conditions, excluding MaxSize and IfTags, and the handwritten Seal wrapper at client.go lines 187-189 passes those generated options."
+      },
+      {
+        "key": "d213b5be7f2a382ea79805e373c32280cd4701ad89323b1a218bb8e4a61cff8e",
+        "status": "revised",
+        "reason": "The deprecated SetTier stub is a callable compatibility surface, not a convenience operation; retain the backward-compatibility-shim pattern and non-addressable judgment. Its prior-release history is not supplied.",
+        "finding": {
+          "key": "d213b5be7f2a382ea79805e373c32280cd4701ad89323b1a218bb8e4a61cff8e",
+          "category": "Other",
+          "subtype": "Deprecated operation compatibility stub",
+          "explanation": "appendblob.Client.SetTier retains a deprecated public method that returns an empty response and an error explaining that tier setting does not work on append blobs.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The deprecated method and error-returning body are explicit in unmarked, non-zz_ appendblob/client.go; preservation of an old callable API is indicated by the stub, but the release history is not shown.",
+          "symbols": [
+            "appendblob.Client.SetTier"
+          ],
+          "evidence": [
+            {
+              "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+              "startLine": 222,
+              "endLine": 229
+            }
+          ]
+        }
+      },
+      {
+        "key": "d5c42d7666f1f254e6f7eb4dee82542205d4cf073f7ad9a871d53e90f64e69ad",
+        "status": "revised",
+        "reason": "The deprecated CopyFromURL stub is a callable compatibility surface, not a convenience operation; the reusable pattern is backward-compatibility-shim and preserving this old signature is not generator-addressable. Prior releases are not shown.",
+        "finding": {
+          "key": "d5c42d7666f1f254e6f7eb4dee82542205d4cf073f7ad9a871d53e90f64e69ad",
+          "category": "Other",
+          "subtype": "Deprecated operation compatibility stub",
+          "explanation": "appendblob.Client.CopyFromURL retains a deprecated public method that returns an empty response and an error explaining that this operation works only on block blobs.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The deprecated signature and error-only body appear in unmarked, non-zz_ appendblob/client.go; earlier release history is not supplied.",
+          "symbols": [
+            "appendblob.Client.CopyFromURL"
+          ],
+          "evidence": [
+            {
+              "id": "6ea924813c58b2673ec239f4fd5e1c7b5f1a67e3c1cf8eea826e9eb8108c3f4a",
+              "startLine": 298,
+              "endLine": 305
+            }
+          ]
+        }
+      },
+      {
+        "key": "43b521696576f00e89945e40e24d321a05a543734c953061dc8354e461b20ac3",
+        "status": "accepted",
+        "reason": "client.go lines 233-240 show a nil ExpiryType default to Never followed by formatting of that value and options for the generated SetExpiry operation. The implementation of Format is not supplied, but the parameter-value conversion and default are visible."
+      },
+      {
+        "key": "e8402597ae54ddfaa80466230110bc81d65f9bc242a6fc961b939fadc814a039",
+        "status": "accepted",
+        "reason": "The handwritten DownloadBuffer at client.go lines 322-324 explicitly adapts []byte into a writer and forwards it to the common blob client; the cited code supports a buffer-destination convenience method, not the unshown implementation of that adapter."
+      },
+      {
+        "key": "b75f5c3c6db43042ba5360ece3743d967fc9fa6b7361267ab65f9a38cfe84ab2",
+        "status": "accepted",
+        "reason": "blob/client.go lines 42-50 construct the internal client with the token credential and retain a pointer to it and options in the public client. The referenced base functions' authentication internals are not supplied."
+      },
+      {
+        "key": "def3ea8db6bcf1426760642388e955bc210657f0e8d31254cc58674ed41f20f7",
+        "status": "accepted",
+        "reason": "blob/client.go lines 56-64 pass nil credentials to both constructor layers. The unmarked handwritten constructor documents anonymous/SAS use without claiming SAS validation."
+      },
+      {
+        "key": "cc65fe1c656d66e3fb295336ebbb954fe534d96b8f178dbf1f1f7bbb949c90b8",
+        "status": "accepted",
+        "reason": "blob/client.go lines 70-78 supply the shared-key credential to GetAzClient and retain it in NewBlobClient; this supports credential-specific construction but not an unshown signing policy."
+      },
+      {
+        "key": "dee672462cb3d365c5cfc9b9f37aa91eac058caee414528cb5d2961a144a85cb",
+        "status": "accepted",
+        "reason": "blob/client.go lines 85-101 show the parsed connection string, joined resource path, and conditional shared-key/no-credential constructor dispatch. This is handwritten connection-string construction."
+      },
+      {
+        "key": "8a251214d20aed08621b4b81182542bd1609401377a35eb66a64880f571d4e37",
+        "status": "accepted",
+        "reason": "The handwritten blob.Client.URL method at lines 120-122 returns generated().Endpoint; client-bound endpoint exposure fits the reusable client-context-property pattern."
+      },
+      {
+        "key": "8f31fca70b46039cf0ac4bfd7bb885ce731854c0fd2ef5dc3f15fb5bf44e2566",
+        "status": "accepted",
+        "reason": "Lines 126-134 parse the blob URL, replace Snapshot and reconstruct a blob client sharing the existing internal client, credential and options; this supports the resource-variant shape."
+      },
+      {
+        "key": "54fe18fbc1ca91a2cd890fd61afdf1457785b2672a7b7ca65028dfd9d363ea7c",
+        "status": "accepted",
+        "reason": "Lines 138-146 parse the blob URL, replace VersionID and reconstruct a blob client sharing the existing internal client, credential and options."
+      },
+      {
+        "key": "c230a24380df2d4cdb1fd846bbd54a4b440ad13f9c8890202bd9df6cccdd305d",
+        "status": "accepted",
+        "reason": "The public blob.Client type at lines 32-36 and cited generated-operation forwarding methods at lines 148-208 and 219-253 support a handwritten public layer over a generated client; SetTags, SAS and transfer orchestration are separate behaviors."
+      },
+      {
+        "key": "265872a5905261d1a9a26fc61d25f32d3f35cf9e00180382b1e333bf0a52f5b4",
+        "status": "accepted",
+        "reason": "blob.Client.SetTags at lines 214-217 serializes a public map before passing its result into the generated operation; the serializer's internal wire format is not shown or inferred."
+      },
+      {
+        "key": "2db3364e757503f1cb1882ebbc96de50d1f42861069c67d86e0265fe72bf0d9a",
+        "status": "accepted",
+        "reason": "blob/client.go lines 257-298 visibly check the key and snapshot, assemble BlobSignatureValues, call SignWithSharedKey, and append the encoded query; appendblob/client.go lines 309-311 delegate to that method. This supports SAS URL assembly, not an assertion about the unshown signing algorithm. Blob-specific signing inputs support the no judgment."
+      },
+      {
+        "key": "1ae10996be359f0424e6a74318079ec67207925e927b32b45926702db804c18a",
+        "status": "accepted",
+        "reason": "blob/client.go lines 310-446 show initial-range size discovery, ETag pinning, retry-reader copying, progress and remaining-range dispatch. This is handwritten high-level range orchestration, not a generated GET; the separately proposed range callbacks remain distinct code paths."
+      },
+      {
+        "key": "d7030c62e2f2c200ffac7c7bcf19dbd0c8089eb4b8a4cdf8eba5cb26cbfcd9b8",
+        "status": "accepted",
+        "reason": "Lines 449-493 implement the initial parallel-chunk callback, including range offsets, retryable reads, synchronized progress and section writes. This is concrete high-level transfer behavior, not an inferred generated poller or generic dependency."
+      },
+      {
+        "key": "b1f0c6b80d20f9d8d10a3053bb3ded3901b4ece7f5d8eb4a239e9a8045a5448f",
+        "status": "revised",
+        "reason": "The range-transfer callback is real, but its no judgment is justified by optional blob-layout-aware endpoint selection, not by ordinary ranged downloading. A reusable pattern named ranged-download-stream would mix this service-specific no with generatable range downloads.",
+        "finding": {
+          "key": "b1f0c6b80d20f9d8d10a3053bb3ded3901b4ece7f5d8eb4a239e9a8045a5448f",
+          "category": "Byte range",
+          "subtype": "Remainder range transfers with layout-directed endpoints",
+          "explanation": "parallelDownloadFrom batches the remaining ranges, offsets each blob request and output write, and, when a layout cache is provided, fetches layout data and selects a per-range endpoint before downloading with retry readers, progress accounting and section writes.",
+          "pattern": "layout-routed-ranged-download",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The layout-conditioned per-chunk routing and transfer callback are implemented in unmarked, non-zz_ blob/client.go. The observed selection depends on blob layout topology; the cache refresh and fallback behavior described in comments is not established by this excerpt.",
+          "symbols": [
+            "blob.Client.parallelDownloadFrom"
+          ],
+          "evidence": [
+            {
+              "id": "166f4c3ac79d31091cf00c75286e25c092a3cd719437ccdaf1a6196aa3ada89f",
+              "startLine": 495,
+              "endLine": 550
+            }
+          ]
+        }
+      },
+      {
+        "key": "5a6f2cd351d90db6f8b5ecdf1e9438907847c46cb883114b7711ba1f1f1f729a",
+        "status": "accepted",
+        "reason": "The visible DownloadStream prefix at lines 554-561 inserts a requested layout endpoint into the context before generated Download. The excerpt stops mid-304 branch, so it cannot establish the complete response handling; the proposal correctly does not assert it."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only four files were captured from 99 eligible files and 180 discovered files. blob/client.go ends at line 565 inside DownloadStream; the remaining client, retry reader, layout implementation, base clients, SAS implementation, options and other listed sources were not supplied.",
+      "All evidence kinds are unknown, but the complete supplied headers lack Code generated/DO NOT EDIT and the filenames lack zz_ prefixes. Under the supplied Go rule these non-test files are handwritten; unknown labels alone are not proof.",
+      "appendblob/responses.go contains only aliases of generated response types; model aliases for access conditions and expiry types likewise are not counted as independent behavior.",
+      "AppendBlock's first stream-validation error branch visibly returns nil error, unlike later validation branches. This oddity is reported without correcting source or assuming intended behavior.",
+      "SAS signing, tag/range serialization, validation strategies, client authentication policies, retry-reader internals and layout-cache fallback semantics are delegated to sources not supplied. Only the visible calls and surrounding orchestration are assessed.",
+      "The public client-layer findings group thin forwarding surface, not additional per-operation service semantics. Separately identified input conversion, credential, URI-variant, deprecated-stub and transfer behaviors are excluded from those groups.",
+      "The headerless-download error mentions prior behavior, but the supplied code does not establish an earlier released public API shim; no historical release compatibility is inferred for that error branch.",
+      "Only saved evidence and generation context were used; no source URLs were opened and no claims of exhaustive customization coverage are made.",
+      "Only four source evidence entries are supplied, including blob/client.go truncated at line 565. Coverage reports 4 of 99 eligible files captured and many omitted paths; this review cannot assert absence of additional customizations.",
+      "The source excerpts lack generated headers and zz_ names, supporting handwritten provenance under the supplied Go rule, but referenced generated clients, base/shared/exported/sas implementations and the unshown remainder of blob.Client.DownloadStream cannot be checked.",
+      "The 304 branch at the end of the blob/client.go excerpt is incomplete and overlaps the same path and symbol already proposed for endpoint override; no distinct, stable omission key or complete response semantics can be established from it.",
+      "Generated-addressable judgments are possibilities under the supplied guidelines, not proof of present TypeSpec or Go emitter capabilities; deprecated-stub release history and source intent remain unverified."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/azblob/appendblob/client.go",
+      "startLine": 1,
+      "endLine": 330,
+      "provenance": "Go handwritten source",
+      "contentHash": "df330ccd9960a4f628a01d5a52dca8389970dc4d8e32e795f8e38137530253bc"
+    },
+    {
+      "path": "sdk/storage/azblob/appendblob/models.go",
+      "startLine": 1,
+      "endLine": 279,
+      "provenance": "Go handwritten source",
+      "contentHash": "8e1f0d38eb02501cbecf74c16354f5a26e6424488bd5c9809d3578f049545ca1"
+    },
+    {
+      "path": "sdk/storage/azblob/appendblob/responses.go",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "Go handwritten source",
+      "contentHash": "a287f490b452b6fe88aa11f07dd18e93c32fa9e23aa6b03fb0e8f0f84961799a"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/client.go",
+      "startLine": 1,
+      "endLine": 709,
+      "provenance": "Go handwritten source",
+      "contentHash": "dde08c9afd798e95d9dd943165eb36c4258afcdd9abda77450886d42342bcb45"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/constants.go",
+      "startLine": 1,
+      "endLine": 264,
+      "provenance": "Go handwritten source",
+      "contentHash": "e2293587641980dd5ae48d7f4e8614ef8504fb68394f1b341afacbf0e6544354"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/layout.go",
+      "startLine": 1,
+      "endLine": 137,
+      "provenance": "Go handwritten source",
+      "contentHash": "c18f4c0d933ae26b9c4bcb0d75fd26aed32288f7099875e15f3a03373e71d37c"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/models.go",
+      "startLine": 1,
+      "endLine": 914,
+      "provenance": "Go handwritten source",
+      "contentHash": "a9fd29a48d82e71486ab0b160fe6748828f74e5debe495cf3e8034351f8ebda2"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/responses.go",
+      "startLine": 1,
+      "endLine": 125,
+      "provenance": "Go handwritten source",
+      "contentHash": "0eafe09a9a2db399e2c90e91c8fc8d76b9dcd9bc9bc532f7697c9d66d37b0a92"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/retry_reader.go",
+      "startLine": 1,
+      "endLine": 188,
+      "provenance": "Go handwritten source",
+      "contentHash": "a33f8add09454aff5caabef52be7d3194d7b35de132bf8f2b9c77032259611e0"
+    },
+    {
+      "path": "sdk/storage/azblob/blob/utils.go",
+      "startLine": 1,
+      "endLine": 131,
+      "provenance": "Go handwritten source",
+      "contentHash": "b52facff59140c1eaccb67c2c5c53253753f9e4894c15c43c6692edd3760feaf"
+    },
+    {
+      "path": "sdk/storage/azblob/bloberror/error_codes.go",
+      "startLine": 1,
+      "endLine": 160,
+      "provenance": "Go handwritten source",
+      "contentHash": "dd388bb41b8da23204907827a00f615e20382c7cae59da24d1c6179a78e81eaf"
+    },
+    {
+      "path": "sdk/storage/azblob/blockblob/chunkwriting.go",
+      "startLine": 1,
+      "endLine": 246,
+      "provenance": "Go handwritten source",
+      "contentHash": "84cd052341596125ad6edf08905bc9435b98d935cad8099a95acd15451bf7f94"
+    },
+    {
+      "path": "sdk/storage/azblob/blockblob/client.go",
+      "startLine": 1,
+      "endLine": 557,
+      "provenance": "Go handwritten source",
+      "contentHash": "3eee48a32112e99a6464a88008086f6ce9c2024e0476484d10689eeb59c03a1d"
+    },
+    {
+      "path": "sdk/storage/azblob/blockblob/constants.go",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "Go handwritten source",
+      "contentHash": "d7c1e660b1f82856f6eb5ab403792803a5d18eb09d9d3f37b4ce1b06bf8cce7b"
+    },
+    {
+      "path": "sdk/storage/azblob/blockblob/models.go",
+      "startLine": 1,
+      "endLine": 588,
+      "provenance": "Go handwritten source",
+      "contentHash": "904b986279d2a25aa6b7b01cc65eb4343d292b617267152190c3fba905346a6d"
+    },
+    {
+      "path": "sdk/storage/azblob/blockblob/responses.go",
+      "startLine": 1,
+      "endLine": 115,
+      "provenance": "Go handwritten source",
+      "contentHash": "b4ab2844d039a6d236d0f2d21ae363be3365c40c185225a8af082a531869edb0"
+    },
+    {
+      "path": "sdk/storage/azblob/client.go",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "Go handwritten source",
+      "contentHash": "be770a792777f453e47148f718edaf0a3bad0a61ceef76345acde02874391bec"
+    },
+    {
+      "path": "sdk/storage/azblob/common.go",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Go handwritten source",
+      "contentHash": "a3a3a5cc9d9ad3d119b1d4f93173377689407f0dd2928d71c35b59527bb85e7c"
+    },
+    {
+      "path": "sdk/storage/azblob/constants.go",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Go handwritten source",
+      "contentHash": "b6fb6f68998cd1d761269e78bbb05420ea414e17b41e98f0bcd91f8188b63a15"
+    },
+    {
+      "path": "sdk/storage/azblob/container/batch_builder.go",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "Go handwritten source",
+      "contentHash": "2f2726b351792f36cf403aef75b842ad67c00c80e7d1648692e61f7e53af9515"
+    },
+    {
+      "path": "sdk/storage/azblob/container/client.go",
+      "startLine": 1,
+      "endLine": 459,
+      "provenance": "Go handwritten source",
+      "contentHash": "a91015113cfc6aecea5e5551a6c0a3fb4adf25944d2b73a80eb7763cca3fbd9a"
+    },
+    {
+      "path": "sdk/storage/azblob/container/constants.go",
+      "startLine": 1,
+      "endLine": 153,
+      "provenance": "Go handwritten source",
+      "contentHash": "3690219dab93b8c9bfa0a814f62e635148bbe014e88d1e67d9aa804208e922a4"
+    },
+    {
+      "path": "sdk/storage/azblob/container/models.go",
+      "startLine": 1,
+      "endLine": 586,
+      "provenance": "Go handwritten source",
+      "contentHash": "669a5da2dea4ed6e78c4752dc6eec277b54551c140fbbb48aee57506392b33d9"
+    },
+    {
+      "path": "sdk/storage/azblob/container/responses.go",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "Go handwritten source",
+      "contentHash": "0e48f7a0ed1c1eea40167076885e4898651eceb2d0c406c5db46284a0ff607ed"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/arrow/arrow.go",
+      "startLine": 1,
+      "endLine": 610,
+      "provenance": "Go handwritten source",
+      "contentHash": "eed40e7b2f5209d56eb48dcaf32ca70b6fa26df1c92bb47b8dc7d119214f878c"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/base/clients.go",
+      "startLine": 1,
+      "endLine": 176,
+      "provenance": "Go handwritten source",
+      "contentHash": "50a3d4f197781161e88994fb2169c33462db3d1e9ae4cc932831e8f098660d7f"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/base/expect_continue.go",
+      "startLine": 1,
+      "endLine": 158,
+      "provenance": "Go handwritten source",
+      "contentHash": "0e9f21ac42965f9950639bfde9b35ff6ede6e26d26c259812f3ce6ac8b920283"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/base/session_provider_container.go",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "Go handwritten source",
+      "contentHash": "c25e59d077698bb8198fedb9b9e0cd63e94dcd318983baa83a1c4d33b992cf0e"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/access_conditions.go",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "Go handwritten source",
+      "contentHash": "643bf37c86db56e52368830a2a24e6064a084931d9f22e890ade9ff6f73cf5ae"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/access_policy.go",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "Go handwritten source",
+      "contentHash": "0c1acb6f174cba587872235543d0d9034b2a3687aedfc8351c7cb52e440910f2"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/blob_batch.go",
+      "startLine": 1,
+      "endLine": 287,
+      "provenance": "Go handwritten source",
+      "contentHash": "dfde03ce4145de592f6523f0d7faaeea84b17ad14e0321f5da44fa266d6b5f55"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/expect_continue.go",
+      "startLine": 1,
+      "endLine": 44,
+      "provenance": "Go handwritten source",
+      "contentHash": "324e1a54753162dd9c36e2b1f07ba280b3a770de5e8b83a35859354adc13f19f"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/exported.go",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "Go handwritten source",
+      "contentHash": "136f90acc8e38f86652dbef9b2d0473ceebd4ce5b12c5185d921b0c29e4557ee"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/session.go",
+      "startLine": 1,
+      "endLine": 243,
+      "provenance": "Go handwritten source",
+      "contentHash": "8383b447a60b112e9bf32b789c07df82a9d060625a355a779e960e26cf3e5e0c"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/session_policy.go",
+      "startLine": 1,
+      "endLine": 98,
+      "provenance": "Go handwritten source",
+      "contentHash": "7d2514ae06153e147acd73896f9b701dfffcbfeca00941368308ae512f94dfd3"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/set_expiry.go",
+      "startLine": 1,
+      "endLine": 68,
+      "provenance": "Go handwritten source",
+      "contentHash": "9d395205153cb38f96c53327f9ccc137fc79dc95cc5591e7091a11d33d53ddcf"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/shared_key_credential.go",
+      "startLine": 1,
+      "endLine": 311,
+      "provenance": "Go handwritten source",
+      "contentHash": "608a4dfc64b3b8d55c44501c6f7ec1fd97664d0fbfc2b5a75835bb176e395b66"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/storage_response_format.go",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "Go handwritten source",
+      "contentHash": "373c7729489386c6f4345a80189f57e76f3c1f77005b1e2c4867b15d77c0a0d1"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/transfer_validation_option.go",
+      "startLine": 1,
+      "endLine": 115,
+      "provenance": "Go handwritten source",
+      "contentHash": "6c55c60286f46104f9a405416ae74d3a7945d989a50465bf106374648f2c912e"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/exported/user_delegation_credential.go",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Go handwritten source",
+      "contentHash": "e942813405d8bdf2ea75ab753c650f3672d9a424d2ff139d39f89e12c5ca931b"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/blob_client.go",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "Go handwritten source",
+      "contentHash": "b3716ef424769caaa3fb6bb7b0450dbe0c037069a5ab97c72ac0762465a06843"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/container_client.go",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "Go handwritten source",
+      "contentHash": "7e2a863af6aa92566c9dc06eaa02e9b734bfe32830db7203ca9bef65871fbafd"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/models.go",
+      "startLine": 1,
+      "endLine": 168,
+      "provenance": "Go handwritten source",
+      "contentHash": "a1eb0f57aabd4237c33a731c75be8bf7c773494f81621bc7b07731836cdab373"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/options.go",
+      "startLine": 1,
+      "endLine": 164,
+      "provenance": "Go handwritten source",
+      "contentHash": "1c7d966fc24345ad3354805509e6e1974a15f497f4324e404bd498e496fe08b8"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/pageblob_client.go",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "Go handwritten source",
+      "contentHash": "5fc464e2b4b99e7657b8efe6dbe682a11746565dcc1cfc07f89fcc0a132311d7"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/responses.go",
+      "startLine": 1,
+      "endLine": 192,
+      "provenance": "Go handwritten source",
+      "contentHash": "16263e70e302823bffdfa40599102c80e8de093e261a7bafac2da1b130b0357d"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/generated/service_client.go",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "Go handwritten source",
+      "contentHash": "bff3dc509e9d2ddc8b619565b4e8cf1a6339d6db1ab69dad30a8688eebb7aaa3"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/batch_transfer.go",
+      "startLine": 1,
+      "endLine": 103,
+      "provenance": "Go handwritten source",
+      "contentHash": "7fe332973e38172f9c380aa1f2814185d407b7ae73ab37e08aa3ba4411c45734"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/buffer_manager.go",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "Go handwritten source",
+      "contentHash": "a7d7719e7f5e48c95b734044a8dca6ec3e8ed625f94f631976737c5f3fd576ce"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/bytes_writer.go",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "Go handwritten source",
+      "contentHash": "632587ab1530e101820314fffbc1470eab3d82a2d003a89672e63509bd95d3cf"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/challenge_policy.go",
+      "startLine": 1,
+      "endLine": 128,
+      "provenance": "Go handwritten source",
+      "contentHash": "9fc6bb3f5a3379f58ebe04e4089d8a2e7f8bf2d6fe0760445d0f6d10deac0028"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/mmf_js.go",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "Go handwritten source",
+      "contentHash": "e11ec4e7086d59291ad4c7af07d0bab27a20510506509f0d4ced762037c2bda7"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/mmf_unix.go",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "Go handwritten source",
+      "contentHash": "d5518562d80bc073e13e3c7dda2fc3451a60fc34d7375cd5bd3e5fc7dde21e79"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/mmf_windows.go",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Go handwritten source",
+      "contentHash": "b0780e05f02b333c173ee9a7de231aceeb779929668e16451dd3298455af7560"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/section_writer.go",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "Go handwritten source",
+      "contentHash": "32dc045225795c3eb217840e2c621dbe0177b727ebfe4350369960d79007b217"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/shared.go",
+      "startLine": 1,
+      "endLine": 430,
+      "provenance": "Go handwritten source",
+      "contentHash": "170fe6107259429674e1ed4ccef02e955b9201900f239a38a717aee9e23c14e9"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/shared/structured_message.go",
+      "startLine": 1,
+      "endLine": 861,
+      "provenance": "Go handwritten source",
+      "contentHash": "3ae625c534641c337977b2db7e80709bdf7bf9d38e56bda8d7de755e507774d8"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/testcommon/clients_auth.go",
+      "startLine": 1,
+      "endLine": 416,
+      "provenance": "Go handwritten source",
+      "contentHash": "a862efc84b2c3c6fee3345accf11d112d7478de79e1c12ee8df7b91e6479a0d8"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/testcommon/common.go",
+      "startLine": 1,
+      "endLine": 224,
+      "provenance": "Go handwritten source",
+      "contentHash": "7f105371d9d126260ad87c0b9aeb75ccca1c17bce741173046c6cd6bc6521764"
+    },
+    {
+      "path": "sdk/storage/azblob/internal/testcommon/cpk.go",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "Go handwritten source",
+      "contentHash": "6812f20991723f144d1b9098acb9448908cde0358d17b1d480f65bec198ef8bd"
+    },
+    {
+      "path": "sdk/storage/azblob/lease/blob_client.go",
+      "startLine": 1,
+      "endLine": 128,
+      "provenance": "Go handwritten source",
+      "contentHash": "4aee92bec66a85790ebd6ee9602448e68b27b5101a323ec664c2011706c85173"
+    },
+    {
+      "path": "sdk/storage/azblob/lease/constants.go",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Go handwritten source",
+      "contentHash": "c0e37a78c63583b224b1d536cc2e0d248750c3161094e40e2719da916749bcf7"
+    },
+    {
+      "path": "sdk/storage/azblob/lease/container_client.go",
+      "startLine": 1,
+      "endLine": 105,
+      "provenance": "Go handwritten source",
+      "contentHash": "09c1a55a6f5f810b4f8ac27595697d6d9b74d66424523a72813b8bd97d7685f1"
+    },
+    {
+      "path": "sdk/storage/azblob/lease/models.go",
+      "startLine": 1,
+      "endLine": 258,
+      "provenance": "Go handwritten source",
+      "contentHash": "7cdf57beec8bb0977448865f7a398240c5f5dcff2ad095189da9efb444193f51"
+    },
+    {
+      "path": "sdk/storage/azblob/lease/responses.go",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "Go handwritten source",
+      "contentHash": "74a8c80aac04c96fc443e23509d265c95d8aa18245b272a33e02d4a9aa77f299"
+    },
+    {
+      "path": "sdk/storage/azblob/models.go",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "Go handwritten source",
+      "contentHash": "6cabb98aafcfbd2c834b8bea9ba39ce46b2efbf0982cd5241697d40e0f5b4a6f"
+    },
+    {
+      "path": "sdk/storage/azblob/pageblob/client.go",
+      "startLine": 1,
+      "endLine": 405,
+      "provenance": "Go handwritten source",
+      "contentHash": "2d92201fde71287678420fb9688ed7b39ea789681c7b665ac9b2f0664f62b71a"
+    },
+    {
+      "path": "sdk/storage/azblob/pageblob/constants.go",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "Go handwritten source",
+      "contentHash": "9f88aa60455fc8217e5fb8e18eb0d6fd682f306a75aebfbc228b424962441156"
+    },
+    {
+      "path": "sdk/storage/azblob/pageblob/models.go",
+      "startLine": 1,
+      "endLine": 513,
+      "provenance": "Go handwritten source",
+      "contentHash": "6212a49d729dbb0761c0a259887d21f6d9853d93c68620e29abccb67b1235c43"
+    },
+    {
+      "path": "sdk/storage/azblob/pageblob/responses.go",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "Go handwritten source",
+      "contentHash": "8575daf2ac03b96c50d0148eacf4c308f8088783eb97c750aad1f05ac34d0785"
+    },
+    {
+      "path": "sdk/storage/azblob/responses.go",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Go handwritten source",
+      "contentHash": "fd7c6288b148a5a884d5f78e99f1319edfff2cbe174feb471ab84e24c269b84a"
+    },
+    {
+      "path": "sdk/storage/azblob/sas/account.go",
+      "startLine": 1,
+      "endLine": 226,
+      "provenance": "Go handwritten source",
+      "contentHash": "5001373697b51ee65ce0f05b83b4c902c6cabef2a542fc31e2dede8f53940498"
+    },
+    {
+      "path": "sdk/storage/azblob/sas/query_params.go",
+      "startLine": 1,
+      "endLine": 495,
+      "provenance": "Go handwritten source",
+      "contentHash": "e46f629e9dd169c1e9703e753fbfea1e5d2a4ac3cda25b1f68811993d9279d52"
+    },
+    {
+      "path": "sdk/storage/azblob/sas/service.go",
+      "startLine": 1,
+      "endLine": 551,
+      "provenance": "Go handwritten source",
+      "contentHash": "5bc03e8857cf77ef612ee9cee9e344c9ac98a083c212bc1d070c1a426087a398"
+    },
+    {
+      "path": "sdk/storage/azblob/sas/url_parts.go",
+      "startLine": 1,
+      "endLine": 163,
+      "provenance": "Go handwritten source",
+      "contentHash": "3c9425f06a336af663a38bf89da72da1e9a1916a66db1e8c1b43398335ca037d"
+    },
+    {
+      "path": "sdk/storage/azblob/service/batch_builder.go",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "Go handwritten source",
+      "contentHash": "036c3e5da0d5cd2bac5c507404ce77a9cf824b3398c6f2546f62f00dfc6e4ba0"
+    },
+    {
+      "path": "sdk/storage/azblob/service/client.go",
+      "startLine": 1,
+      "endLine": 358,
+      "provenance": "Go handwritten source",
+      "contentHash": "0ddd2377098a64078ae214198d19b61d329c1b20593714ff6d1ab626b9d8d5e3"
+    },
+    {
+      "path": "sdk/storage/azblob/service/constants.go",
+      "startLine": 1,
+      "endLine": 92,
+      "provenance": "Go handwritten source",
+      "contentHash": "fefa21989a3156a48d02bfa588b2e09876088dce4a4e1b5d31accf171da3a153"
+    },
+    {
+      "path": "sdk/storage/azblob/service/models.go",
+      "startLine": 1,
+      "endLine": 396,
+      "provenance": "Go handwritten source",
+      "contentHash": "250dcd95af1989f62cacbf52237940f5ab3dc0138a4d67e9405f589740e03b12"
+    },
+    {
+      "path": "sdk/storage/azblob/service/responses.go",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "Go handwritten source",
+      "contentHash": "c9539d1366b60ec825051baf0953ee5aecec230b2a3393390b71dce902b29ac7"
+    }
+  ]
+}

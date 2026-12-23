@@ -1,0 +1,1356 @@
+{
+  "schemaVersion": 1,
+  "id": "e6d2e25e-3df5-46d0-a03e-eab884280385",
+  "observedAt": "2026-12-16T23:01:30.770Z",
+  "identity": "python:azure-storage-blob:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-storage-blob",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/storage/azure-storage-blob"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "cbb248b1e9750367210bc28231ef39a526a1988a"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 265,
+    "eligibleFiles": 81,
+    "capturedFiles": 3,
+    "skipped": [
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client_helpers.py",
+        "reason": "Review budget; only lines 1-593 sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client.py",
+        "reason": "Review budget; only lines 1-451 sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_service_client_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_service_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_container_client_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_container_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_deserialize.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_download.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_encryption.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_lease.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_list_blobs_helper.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_quick_query_helper.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_serialize.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_session.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared_access_signature.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/__init__.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/authentication.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/avro_io_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/avro_io.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/datafile_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/datafile.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/schema.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/base_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/base_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/parser.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/policies_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/policies.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/request_handlers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/response_handlers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/shared_access_signature.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/streams_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/streams.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/uploads_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/uploads.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/validation.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_transfer_native.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_upload_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/__init__.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_blob_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_blob_service_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_container_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_download_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_encryption_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_lease_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_list_blobs_helper.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_quick_query_helper_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_session_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_upload_helpers.py",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/__init__.py",
+      "text": "# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n# pylint: disable=docstring-keyword-should-match-keyword-only\n\nimport os\n\nfrom typing import Any, AnyStr, cast, Dict, IO, Iterable, Optional, Union, TYPE_CHECKING\nfrom ._version import VERSION\nfrom ._blob_client import BlobClient\nfrom ._container_client import ContainerClient\nfrom ._blob_service_client import BlobServiceClient\nfrom ._lease import BlobLeaseClient\nfrom ._download import StorageStreamDownloader\nfrom ._quick_query_helper import BlobQueryReader\nfrom ._shared_access_signature import generate_account_sas, generate_container_sas, generate_blob_sas\nfrom ._shared.policies import ExponentialRetry, LinearRetry\nfrom ._shared.response_handlers import PartialBatchErrorException\nfrom ._shared.models import (\n    LocationMode,\n    ResourceTypes,\n    AccountSasPermissions,\n    StorageErrorCode,\n    UserDelegationKey,\n    Services,\n)\nfrom ._session import Session, TokenCredentialSessionCache\nfrom ._generated.models import RehydratePriority\nfrom ._models import (\n    BlobType,\n    BlockState,\n    StandardBlobTier,\n    PremiumPageBlobTier,\n    BlobImmutabilityPolicyMode,\n    SequenceNumberAction,\n    PublicAccess,\n    BlobAnalyticsLogging,\n    Metrics,\n    RetentionPolicy,\n    StaticWebsite,\n    CorsRule,\n    ContainerProperties,\n    BlobProperties,\n    FilteredBlob,\n    LeaseProperties,\n    ContentSettings,\n    CopyProperties,\n    BlobBlock,\n    PageRange,\n    AccessPolicy,\n    SignedIdentifier,\n    ContainerSasPermissions,\n    BlobSasPermissions,\n    CustomerProvidedEncryptionKey,\n    ContainerEncryptionScope,\n    BlobQueryError,\n    DelimitedJsonDialect,\n    DelimitedTextDialect,\n    QuickQueryDialect,\n    ArrowDialect,\n    ArrowType,\n    ObjectReplicationPolicy,\n    ObjectReplicationRule,\n    ImmutabilityPolicy,\n)\nfrom ._list_blobs_helper import BlobPrefix\n\nif TYPE_CHECKING:\n    from azure.core.credentials import AzureNamedKeyCredential, AzureSasCredential, TokenCredential\n\n__version__ = VERSION\n\n\ndef upload_blob_to_url(\n    blob_url: str,\n    data: Union[Iterable[AnyStr], IO[AnyStr]],\n    credential: Optional[\n        Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n    ] = None,\n    **kwargs: Any,\n) -> Dict[str, Any]:\n    \"\"\"Upload data to a given URL\n\n    The data will be uploaded as a block blob.\n\n    .. note::\n\n        The optional, experimental native transfer extension could increase performance.\n        See :meth:`BlobClient.upload_blob` for installation, compatibility caveats, and how to disable it.\n\n    :param str blob_url:\n        The full URI to the blob. This can also include a SAS token.\n    :param data:\n        The data to upload. This can be bytes, text, an iterable or a file-like object.\n    :type data: bytes or str or Iterable\n    :param credential:\n        The credentials with which to authenticate. This is optional if the\n        blob URL already has a SAS token. The value can be a SAS token string,\n        an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n        an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n        If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n        - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n        If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n        should be the storage account key.\n    :type credential:\n        ~azure.core.credentials.AzureNamedKeyCredential or\n        ~azure.core.credentials.AzureSasCredential or\n        ~azure.core.credentials.TokenCredential or\n        str or dict[str, str] or None\n    :keyword bool overwrite:\n        Whether the blob to be uploaded should overwrite the current data.\n        If True, upload_blob_to_url will overwrite any existing data. If set to False, the\n        operation will fail with a ResourceExistsError.\n    :keyword int max_concurrency:\n        The number of parallel connections with which to download.\n    :keyword int length:\n        Number of bytes to read from the stream. This is optional, but\n        should be supplied for optimal performance.\n    :keyword dict(str,str) metadata:\n        Name-value pairs associated with the blob as metadata.\n    :keyword bool validate_content:\n        If true, calculates an MD5 hash for each chunk of the blob. The storage\n        service checks the hash of the content that has arrived with the hash\n        that was sent. This is primarily valuable for detecting bitflips on\n        the wire if using http instead of https as https (the default) will\n        already validate. Note that this MD5 hash is not stored with the\n        blob. Also note that if enabled, the memory-efficient upload algorithm\n        will not be used, because computing the MD5 hash requires buffering\n        entire blocks, and doing so defeats the purpose of the memory-efficient algorithm.\n    :keyword str encoding:\n        Encoding to use if text is supplied as input. Defaults to UTF-8.\n    :return: Blob-updated property dict (Etag and last modified)\n    :rtype: dict(str, Any)\n    \"\"\"\n    with BlobClient.from_blob_url(blob_url, credential=credential) as client:  # pylint: disable=not-context-manager\n        return client.upload_blob(data=data, blob_type=BlobType.BLOCKBLOB, **kwargs)\n\n\ndef _download_to_stream(client: BlobClient, handle: IO[bytes], **kwargs: Any) -> None:\n    \"\"\"\n    Download data to specified open file-handle.\n\n    :param BlobClient client: The BlobClient to download with.\n    :param Stream handle: A Stream to download the data into.\n    \"\"\"\n    stream = client.download_blob(**kwargs)\n    stream.readinto(handle)\n\n\ndef download_blob_from_url(\n    blob_url: str,\n    output: Union[str, IO[bytes]],\n    credential: Optional[\n        Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n    ] = None,\n    **kwargs: Any,\n) -> None:\n    \"\"\"Download the contents of a blob to a local file or stream.\n\n    .. note::\n\n        The optional, experimental native transfer extension could increase performance.\n        See :meth:`BlobClient.download_blob` for installation, compatibility caveats, and how to disable it.\n\n    :param str blob_url:\n        The full URI to the blob. This can also include a SAS token.\n    :param output:\n        Where the data should be downloaded to. This could be either a file path to write to,\n        or an open IO handle to write to.\n    :type output: str or IO.\n    :param credential:\n        The credentials with which to authenticate. This is optional if the\n        blob URL already has a SAS token or the blob is public. The value can be a SAS token string,\n        an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n        an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n        If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n        - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n        If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n        should be the storage account key.\n    :type credential:\n        ~azure.core.credentials.AzureNamedKeyCredential or\n        ~azure.core.credentials.AzureSasCredential or\n        ~azure.core.credentials.TokenCredential or\n        str or dict[str, str] or None\n    :keyword bool overwrite:\n        Whether the local file should be overwritten if it already exists. The default value is\n        `False` - in which case a ValueError will be raised if the file already exists. If set to\n        `True`, an attempt will be made to write to the existing file. If a stream handle is passed\n        in, this value is ignored.\n    :keyword int max_concurrency:\n        The number of parallel connections with which to download.\n    :keyword int offset:\n        Start of byte range to use for downloading a section of the blob.\n        Must be set if length is provided.\n    :keyword int length:\n        Number of bytes to read from the stream. This is optional, but\n        should be supplied for optimal performance.\n    :keyword bool validate_content:\n        If true, calculates an MD5 hash for each chunk of the blob. The storage\n        service checks the hash of the content that has arrived with the hash\n        that was sent. This is primarily valuable for detecting bitflips on\n        the wire if using http instead of https as https (the default) will\n        already validate. Note that this MD5 hash is not stored with the\n        blob. Also note that if enabled, the memory-efficient upload algorithm\n        will not be used, because computing the MD5 hash requires buffering\n        entire blocks, and doing so defeats the purpose of the memory-efficient algorithm.\n    :return: None\n    :rtype: None\n    \"\"\"\n    overwrite = kwargs.pop(\"overwrite\", False)\n    with BlobClient.from_blob_url(blob_url, credential=credential) as client:  # pylint: disable=not-context-manager\n        if hasattr(output, \"write\"):\n            _download_to_stream(client, cast(IO[bytes], output), **kwargs)\n        else:\n            if not overwrite and os.path.isfile(output):\n                raise ValueError(f\"The file '{output}' already exists.\")\n            with open(output, \"wb\") as file_handle:\n                _download_to_stream(client, file_handle, **kwargs)\n\n\n__all__ = [\n    \"upload_blob_to_url\",\n    \"download_blob_from_url\",\n    \"BlobServiceClient\",\n    \"ContainerClient\",\n    \"BlobClient\",\n    \"BlobType\",\n    \"BlobLeaseClient\",\n    \"StorageErrorCode\",\n    \"UserDelegationKey\",\n    \"ExponentialRetry\",\n    \"LinearRetry\",\n    \"LocationMode\",\n    \"BlockState\",\n    \"StandardBlobTier\",\n    \"PremiumPageBlobTier\",\n    \"SequenceNumberAction\",\n    \"BlobImmutabilityPolicyMode\",\n    \"ImmutabilityPolicy\",\n    \"PublicAccess\",\n    \"BlobAnalyticsLogging\",\n    \"Metrics\",\n    \"RetentionPolicy\",\n    \"StaticWebsite\",\n    \"CorsRule\",\n    \"ContainerProperties\",\n    \"BlobProperties\",\n    \"BlobPrefix\",\n    \"FilteredBlob\",\n    \"LeaseProperties\",\n    \"ContentSettings\",\n    \"CopyProperties\",\n    \"BlobBlock\",\n    \"PageRange\",\n    \"AccessPolicy\",\n    \"SignedIdentifier\",\n    \"QuickQueryDialect\",\n    \"ContainerSasPermissions\",\n    \"BlobSasPermissions\",\n    \"ResourceTypes\",\n    \"AccountSasPermissions\",\n    \"StorageStreamDownloader\",\n    \"CustomerProvidedEncryptionKey\",\n    \"RehydratePriority\",\n    \"generate_account_sas\",\n    \"generate_container_sas\",\n    \"generate_blob_sas\",\n    \"PartialBatchErrorException\",\n    \"ContainerEncryptionScope\",\n    \"BlobQueryError\",\n    \"DelimitedJsonDialect\",\n    \"DelimitedTextDialect\",\n    \"ArrowDialect\",\n    \"ArrowType\",\n    \"BlobQueryReader\",\n    \"ObjectReplicationPolicy\",\n    \"ObjectReplicationRule\",\n    \"Services\",\n    \"Session\",\n    \"TokenCredentialSessionCache\",\n]\n",
+      "contentHash": "c4efa78630c9f6fef9de3c4cdf1391696206baa43c5e8cefd68e81136470bef9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/azure/storage/blob/__init__.py",
+      "startLine": 1,
+      "endLine": 283,
+      "kind": "unknown",
+      "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client_helpers.py",
+      "text": "# pylint: disable=too-many-lines\n# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n# pylint: disable=too-many-lines\n\nfrom io import BytesIO\nfrom typing import (\n    Any,\n    AnyStr,\n    AsyncGenerator,\n    AsyncIterable,\n    cast,\n    Dict,\n    IO,\n    Iterable,\n    List,\n    Optional,\n    Sequence,\n    Tuple,\n    Union,\n    TYPE_CHECKING,\n)\nfrom urllib.parse import quote, unquote, urlparse\n\nfrom azure.core import MatchConditions\n\nfrom ._deserialize import deserialize_blob_stream\nfrom ._encryption import modify_user_agent_for_encryption, _ERROR_UNSUPPORTED_METHOD_FOR_ENCRYPTION\nfrom ._generated.models import (\n    BlockList,\n    BlockLookupList,\n    DeleteSnapshotsOptionType,\n    QueryRequest,\n)\nfrom ._models import (\n    BlobBlock,\n    BlobProperties,\n    BlobType,\n    BlockState,\n    DelimitedJsonDialect,\n    DelimitedTextDialect,\n    PremiumPageBlobTier,\n    QuickQueryDialect,\n)\nfrom ._serialize import (\n    get_lease_id,\n    get_cpk_scope_info,\n    get_modify_conditions,\n    get_source_conditions,\n    serialize_blob_tags_header,\n    serialize_blob_tags,\n    serialize_query_format,\n)\nfrom ._shared import encode_base64\nfrom ._shared.base_client import parse_query\nfrom ._shared.constants import DEFAULT_MAX_CONCURRENCY\nfrom ._shared.request_handlers import add_metadata_headers, get_length, read_length, validate_and_format_range_headers\nfrom ._shared.response_handlers import return_headers_and_deserialized, return_response_headers\nfrom ._shared.uploads import IterStreamer\nfrom ._shared.uploads_async import AsyncIterStreamer\nfrom ._shared.validation import CV_TYPE_PARSED, is_crc64_validation, parse_validation_option\nfrom ._upload_helpers import _any_conditions\n\nif TYPE_CHECKING:\n    from urllib.parse import ParseResult\n    from ._generated import AzureBlobStorage\n    from ._models import ContentSettings\n    from ._shared.models import StorageConfiguration\n\n\ndef _add_lease_id(options: Dict[str, Any], lease_id: Optional[str]) -> None:\n    if lease_id:\n        options[\"lease_id\"] = lease_id\n\n\ndef _parse_url(\n    account_url: str, container_name: str, blob_name: str\n) -> Tuple[\"ParseResult\", Optional[str], Optional[str]]:\n    try:\n        if not account_url.lower().startswith(\"http\"):\n            account_url = \"https://\" + account_url\n    except AttributeError as exc:\n        raise ValueError(\"Account URL must be a string.\") from exc\n    parsed_url = urlparse(account_url.rstrip(\"/\"))\n\n    if not (container_name and blob_name):\n        raise ValueError(\"Please specify a container name and blob name.\")\n    if not parsed_url.netloc:\n        raise ValueError(f\"Invalid URL: {account_url}\")\n\n    path_snapshot, sas_token = parse_query(parsed_url.query)\n\n    return parsed_url, sas_token, path_snapshot\n\n\ndef _format_url(container_name: Union[bytes, str], scheme: str, blob_name: str, query_str: str, hostname: str) -> str:\n    if isinstance(container_name, str):\n        container_name = container_name.encode(\"UTF-8\")\n    return f\"{scheme}://{hostname}/{quote(container_name)}/{quote(blob_name, safe='~/')}{query_str}\"\n\n\ndef _encode_source_url(source_url: str) -> str:\n    parsed_source_url = urlparse(source_url)\n    source_scheme = parsed_source_url.scheme\n    source_hostname = parsed_source_url.netloc.rstrip(\"/\")\n    source_path = unquote(parsed_source_url.path)\n    source_query = parsed_source_url.query\n    result = [f\"{source_scheme}://{source_hostname}{quote(source_path, safe='~/')}\"]\n    if source_query:\n        result.append(source_query)\n    return \"?\".join(result)\n\n\ndef _upload_blob_options(  # pylint:disable=too-many-statements\n    data: Union[bytes, str, Iterable[AnyStr], AsyncIterable[AnyStr], IO[bytes]],\n    blob_type: Union[str, BlobType],\n    length: Optional[int],\n    metadata: Optional[Dict[str, str]],\n    encryption_options: Dict[str, Any],\n    validate_content: CV_TYPE_PARSED,\n    config: \"StorageConfiguration\",\n    sdk_moniker: str,\n    client: \"AzureBlobStorage\",\n    **kwargs: Any,\n) -> Dict[str, Any]:\n    encoding = kwargs.pop(\"encoding\", \"UTF-8\")\n    if isinstance(data, str):\n        data = data.encode(encoding)\n    if length is None:\n        length = get_length(data)\n    if isinstance(data, bytes):\n        data = data[:length]\n\n    stream: Optional[Any] = None\n    if isinstance(data, bytes):\n        stream = BytesIO(data)\n    elif hasattr(data, \"read\"):\n        stream = data\n    elif hasattr(data, \"__iter__\") and not isinstance(data, (list, tuple, set, dict)):\n        stream = IterStreamer(data, encoding=encoding)\n    elif hasattr(data, \"__aiter__\"):\n        stream = AsyncIterStreamer(cast(AsyncGenerator, data), encoding=encoding)\n    else:\n        raise TypeError(f\"Unsupported data type: {type(data)}\")\n\n    content_settings = kwargs.pop(\"content_settings\", None)\n    overwrite = kwargs.pop(\"overwrite\", False)\n    max_concurrency = kwargs.pop(\"max_concurrency\", None)\n    if max_concurrency is None:\n        max_concurrency = DEFAULT_MAX_CONCURRENCY\n    cpk = kwargs.pop(\"cpk\", None)\n    if cpk:\n        kwargs[\"encryption_key\"] = cpk.key_value\n        kwargs[\"encryption_key_sha256\"] = cpk.key_hash\n        kwargs[\"encryption_algorithm\"] = cpk.algorithm\n\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    _add_lease_id(kwargs, get_lease_id(kwargs.pop(\"lease\", None)))\n    kwargs.update(get_modify_conditions(kwargs))\n    kwargs.update(get_cpk_scope_info(kwargs))\n\n    if content_settings:\n        kwargs[\"blob_cache_control\"] = content_settings.cache_control\n        kwargs[\"blob_content_type\"] = content_settings.content_type\n        kwargs[\"blob_content_md5\"] = content_settings.content_md5\n        kwargs[\"blob_content_encoding\"] = content_settings.content_encoding\n        kwargs[\"blob_content_language\"] = content_settings.content_language\n        kwargs[\"blob_content_disposition\"] = content_settings.content_disposition\n    kwargs[\"blob_tags_string\"] = serialize_blob_tags_header(kwargs.pop(\"tags\", None))\n    kwargs[\"stream\"] = stream\n    kwargs[\"length\"] = length\n    kwargs[\"overwrite\"] = overwrite\n    kwargs[\"headers\"] = headers\n    kwargs[\"validate_content\"] = validate_content\n    kwargs[\"blob_settings\"] = config\n    kwargs[\"max_concurrency\"] = max_concurrency\n    kwargs[\"encryption_options\"] = encryption_options\n    # Add feature flag to user agent for encryption\n    if encryption_options[\"key\"]:\n        modify_user_agent_for_encryption(\n            config.user_agent_policy.user_agent, sdk_moniker, encryption_options[\"version\"], kwargs\n        )\n\n    if blob_type == BlobType.BlockBlob:\n        kwargs[\"client\"] = client.block_blob\n    elif blob_type == BlobType.PageBlob:\n        if encryption_options[\"version\"] == \"2.0\" and (\n            encryption_options[\"required\"] or encryption_options[\"key\"] is not None\n        ):\n            raise ValueError(\"Encryption version 2.0 does not currently support page blobs.\")\n        kwargs[\"client\"] = client.page_blob\n    elif blob_type == BlobType.AppendBlob:\n        if encryption_options[\"required\"] or (encryption_options[\"key\"] is not None):\n            raise ValueError(_ERROR_UNSUPPORTED_METHOD_FOR_ENCRYPTION)\n        kwargs[\"client\"] = client.append_blob\n    else:\n        raise ValueError(f\"Unsupported BlobType: {blob_type}\")\n    return kwargs\n\n\ndef _upload_blob_from_url_options(source_url: str, **kwargs: Any) -> Dict[str, Any]:\n    metadata = kwargs.pop(\"metadata\", None)\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    source_url = _encode_source_url(source_url=source_url)\n    tier = kwargs.pop(\"standard_blob_tier\", None)\n    overwrite = kwargs.pop(\"overwrite\", False)\n    content_settings = kwargs.pop(\"content_settings\", None)\n    source_authorization = kwargs.pop(\"source_authorization\", None)\n    source_token_intent = kwargs.pop(\"source_token_intent\", None)\n    if content_settings:\n        kwargs[\"blob_cache_control\"] = content_settings.cache_control\n        kwargs[\"blob_content_type\"] = content_settings.content_type\n        kwargs[\"blob_content_md5\"] = None\n        kwargs[\"blob_content_encoding\"] = content_settings.content_encoding\n        kwargs[\"blob_content_language\"] = content_settings.content_language\n        kwargs[\"blob_content_disposition\"] = content_settings.content_disposition\n    cpk = kwargs.pop(\"cpk\", None)\n    if cpk:\n        kwargs[\"encryption_key\"] = cpk.key_value\n        kwargs[\"encryption_key_sha256\"] = cpk.key_hash\n        kwargs[\"encryption_algorithm\"] = cpk.algorithm\n    source_cpk = kwargs.pop(\"source_cpk\", None)\n    if source_cpk:\n        kwargs[\"source_encryption_key\"] = source_cpk.key_value\n        kwargs[\"source_encryption_key_sha256\"] = source_cpk.key_hash\n        kwargs[\"source_encryption_algorithm\"] = source_cpk.algorithm\n\n    options = {\n        \"copy_source_authorization\": source_authorization,\n        \"file_request_intent\": source_token_intent,\n        \"content_length\": 0,\n        \"copy_source_blob_properties\": kwargs.pop(\"include_source_blob_properties\", True),\n        \"source_content_md5\": kwargs.pop(\"source_content_md5\", None),\n        \"copy_source\": source_url,\n        \"blob_tags_string\": serialize_blob_tags_header(kwargs.pop(\"tags\", None)),\n        \"cls\": return_response_headers,\n        \"tier\": tier.value if tier else None,\n        \"headers\": headers,\n    }\n    options.update(get_modify_conditions(kwargs))\n    _add_lease_id(options, get_lease_id(kwargs.pop(\"destination_lease\", None)))\n    options.update(get_source_conditions(kwargs))\n    options.update(get_cpk_scope_info(kwargs))\n    options.update(kwargs)\n    if not overwrite and not _any_conditions(options):\n        options[\"match_condition\"] = MatchConditions.IfMissing\n    return options\n\n\ndef _download_blob_options(\n    blob_name: str,\n    container_name: str,\n    version_id: Optional[str],\n    offset: Optional[int],\n    length: Optional[int],\n    encoding: Optional[str],\n    encryption_options: Dict[str, Any],\n    validate_content: CV_TYPE_PARSED,\n    config: \"StorageConfiguration\",\n    sdk_moniker: str,\n    client: \"AzureBlobStorage\",\n    **kwargs,\n) -> Dict[str, Any]:\n    if length is not None:\n        if offset is None:\n            raise ValueError(\"Offset must be provided if length is provided.\")\n        length = offset + length - 1  # Service actually uses an end-range inclusive index\n    cpk = kwargs.pop(\"cpk\", None)\n\n    # Add feature flag to user agent for encryption\n    if encryption_options[\"key\"] or encryption_options[\"resolver\"]:\n        modify_user_agent_for_encryption(\n            config.user_agent_policy.user_agent, sdk_moniker, encryption_options[\"version\"], kwargs\n        )\n\n    # Decompression is not supported with CRC64 content validation\n    if is_crc64_validation(validate_content):\n        decompress = kwargs.get(\"decompress\")\n        if decompress is True:\n            raise ValueError(\"Decompression is not supported when using CRC64 content validation.\")\n        kwargs[\"decompress\"] = False\n\n    options = {\n        \"clients\": client,\n        \"config\": config,\n        \"start_range\": offset,\n        \"end_range\": length,\n        \"version_id\": version_id,\n        \"validate_content\": validate_content,\n        \"encryption_options\": {\n            \"required\": encryption_options[\"required\"],\n            \"key\": encryption_options[\"key\"],\n            \"resolver\": encryption_options[\"resolver\"],\n        },\n        \"download_cls\": kwargs.pop(\"cls\", None) or deserialize_blob_stream,\n        \"max_concurrency\": kwargs.pop(\"max_concurrency\", None) or DEFAULT_MAX_CONCURRENCY,\n        \"disable_etag_lock\": kwargs.pop(\"disable_etag_lock\", False),\n        \"encoding\": encoding,\n        \"timeout\": kwargs.pop(\"timeout\", None),\n        \"name\": blob_name,\n        \"container\": container_name,\n    }\n    _add_lease_id(options, get_lease_id(kwargs.pop(\"lease\", None)))\n    options.update(get_modify_conditions(kwargs))\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update(kwargs)\n    return options\n\n\ndef _quick_query_options(query_expression: str, **kwargs: Any) -> Tuple[Dict[str, Any], str]:\n    delimiter = \"\\n\"\n    input_format = kwargs.pop(\"blob_format\", None)\n    if input_format == QuickQueryDialect.DelimitedJson:\n        input_format = DelimitedJsonDialect()\n    if input_format == QuickQueryDialect.DelimitedText:\n        input_format = DelimitedTextDialect()\n    input_parquet_format = input_format == \"ParquetDialect\"\n    if input_format and not input_parquet_format:\n        try:\n            delimiter = input_format.lineterminator\n        except AttributeError:\n            try:\n                delimiter = input_format.delimiter\n            except AttributeError as exc:\n                raise ValueError(\n                    \"The Type of blob_format can only be DelimitedTextDialect or \"\n                    \"DelimitedJsonDialect or ParquetDialect\"\n                ) from exc\n    output_format = kwargs.pop(\"output_format\", None)\n    if output_format == QuickQueryDialect.DelimitedJson:\n        output_format = DelimitedJsonDialect()\n    if output_format == QuickQueryDialect.DelimitedText:\n        output_format = DelimitedTextDialect()\n    if output_format:\n        if output_format == \"ParquetDialect\":\n            raise ValueError(\"ParquetDialect is invalid as an output format.\")\n        try:\n            delimiter = output_format.lineterminator\n        except AttributeError:\n            try:\n                delimiter = output_format.delimiter\n            except AttributeError:\n                pass\n    else:\n        output_format = input_format if not input_parquet_format else None\n    query_request = QueryRequest(\n        query_type=\"SQL\",\n        expression=query_expression,\n        input_serialization=serialize_query_format(input_format),\n        output_serialization=serialize_query_format(output_format),\n    )\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n\n    cpk = kwargs.pop(\"cpk\", None)\n    options = {\n        \"query_request\": query_request,\n        \"timeout\": kwargs.pop(\"timeout\", None),\n        \"cls\": return_headers_and_deserialized,\n    }\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update({k: v for k, v in kwargs.items() if v is not None})\n    return options, delimiter\n\n\ndef _generic_delete_blob_options(delete_snapshots: Optional[str] = None, **kwargs: Any) -> Dict[str, Any]:\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    if delete_snapshots:\n        delete_snapshots = DeleteSnapshotsOptionType(delete_snapshots)\n    options = {\n        \"timeout\": kwargs.pop(\"timeout\", None),\n        \"delete_snapshots\": delete_snapshots or None,\n    }\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(kwargs)\n    return options\n\n\ndef _delete_blob_options(\n    version_id: Optional[str], delete_snapshots: Optional[str] = None, **kwargs: Any\n) -> Dict[str, Any]:\n    options = _generic_delete_blob_options(delete_snapshots, **kwargs)\n    options[\"version_id\"] = version_id\n    options[\"blob_delete_type\"] = kwargs.pop(\"blob_delete_type\", None)\n    return options\n\n\ndef _set_http_headers_options(content_settings: Optional[\"ContentSettings\"] = None, **kwargs: Any) -> Dict[str, Any]:\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    options = {\"timeout\": kwargs.pop(\"timeout\", None), \"cls\": return_response_headers}\n    if content_settings:\n        options[\"blob_cache_control\"] = content_settings.cache_control\n        options[\"blob_content_type\"] = content_settings.content_type\n        options[\"blob_content_md5\"] = content_settings.content_md5\n        options[\"blob_content_encoding\"] = content_settings.content_encoding\n        options[\"blob_content_language\"] = content_settings.content_language\n        options[\"blob_content_disposition\"] = content_settings.content_disposition\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(kwargs)\n    return options\n\n\ndef _set_blob_metadata_options(metadata: Optional[Dict[str, str]] = None, **kwargs: Any):\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    cpk_scope_info = get_cpk_scope_info(kwargs)\n\n    cpk = kwargs.pop(\"cpk\", None)\n    options = {\"timeout\": kwargs.pop(\"timeout\", None), \"cls\": return_response_headers, \"headers\": headers}\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(cpk_scope_info)\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update(kwargs)\n    return options\n\n\ndef _create_page_blob_options(\n    size: int,\n    content_settings: Optional[\"ContentSettings\"] = None,\n    metadata: Optional[Dict[str, str]] = None,\n    premium_page_blob_tier: Optional[Union[str, \"PremiumPageBlobTier\"]] = None,\n    **kwargs: Any,\n) -> Dict[str, Any]:\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    cpk_scope_info = get_cpk_scope_info(kwargs)\n    if content_settings:\n        kwargs[\"blob_cache_control\"] = content_settings.cache_control\n        kwargs[\"blob_content_type\"] = content_settings.content_type\n        kwargs[\"blob_content_md5\"] = content_settings.content_md5\n        kwargs[\"blob_content_encoding\"] = content_settings.content_encoding\n        kwargs[\"blob_content_language\"] = content_settings.content_language\n        kwargs[\"blob_content_disposition\"] = content_settings.content_disposition\n\n    sequence_number = kwargs.pop(\"sequence_number\", None)\n    cpk = kwargs.pop(\"cpk\", None)\n\n    immutability_policy = kwargs.pop(\"immutability_policy\", None)\n    if immutability_policy:\n        kwargs[\"immutability_policy_expiry\"] = immutability_policy.expiry_time\n        kwargs[\"immutability_policy_mode\"] = immutability_policy.policy_mode\n\n    tier = None\n    if premium_page_blob_tier:\n        try:\n            tier = premium_page_blob_tier.value  # type: ignore\n        except AttributeError:\n            tier = premium_page_blob_tier  # type: ignore\n\n    blob_tags_string = serialize_blob_tags_header(kwargs.pop(\"tags\", None))\n\n    options = {\n        \"size\": size,\n        \"content_length\": 0,\n        \"blob_sequence_number\": sequence_number,\n        \"timeout\": kwargs.pop(\"timeout\", None),\n        \"blob_tags_string\": blob_tags_string,\n        \"cls\": return_response_headers,\n        \"tier\": tier,\n        \"headers\": headers,\n    }\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(cpk_scope_info)\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update(kwargs)\n    return options\n\n\ndef _create_append_blob_options(\n    content_settings: Optional[\"ContentSettings\"] = None, metadata: Optional[Dict[str, str]] = None, **kwargs: Any\n) -> Dict[str, Any]:\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    cpk_scope_info = get_cpk_scope_info(kwargs)\n    if content_settings:\n        kwargs[\"blob_cache_control\"] = content_settings.cache_control\n        kwargs[\"blob_content_type\"] = content_settings.content_type\n        kwargs[\"blob_content_md5\"] = content_settings.content_md5\n        kwargs[\"blob_content_encoding\"] = content_settings.content_encoding\n        kwargs[\"blob_content_language\"] = content_settings.content_language\n        kwargs[\"blob_content_disposition\"] = content_settings.content_disposition\n\n    cpk = kwargs.pop(\"cpk\", None)\n\n    immutability_policy = kwargs.pop(\"immutability_policy\", None)\n    if immutability_policy:\n        kwargs[\"immutability_policy_expiry\"] = immutability_policy.expiry_time\n        kwargs[\"immutability_policy_mode\"] = immutability_policy.policy_mode\n\n    blob_tags_string = serialize_blob_tags_header(kwargs.pop(\"tags\", None))\n\n    options = {\n        \"content_length\": 0,\n        \"timeout\": kwargs.pop(\"timeout\", None),\n        \"blob_tags_string\": blob_tags_string,\n        \"cls\": return_response_headers,\n        \"headers\": headers,\n    }\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(cpk_scope_info)\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update(kwargs)\n    return options\n\n\ndef _create_snapshot_options(metadata: Optional[Dict[str, str]] = None, **kwargs: Any) -> Dict[str, Any]:\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    lease_id = get_lease_id(kwargs.pop(\"lease\", None))\n    mod_conditions = get_modify_conditions(kwargs)\n    cpk_scope_info = get_cpk_scope_info(kwargs)\n    cpk = kwargs.pop(\"cpk\", None)\n\n    options = {\"timeout\": kwargs.pop(\"timeout\", None), \"cls\": return_response_headers, \"headers\": headers}\n    _add_lease_id(options, lease_id)\n    options.update(mod_conditions)\n    options.update(cpk_scope_info)\n    if cpk:\n        options[\"encryption_key\"] = cpk.key_value\n        options[\"encryption_key_sha256\"] = cpk.key_hash\n        options[\"encryption_algorithm\"] = cpk.algorithm\n    options.update(kwargs)\n    return options\n\n\ndef _start_copy_from_url_options(  # pylint:disable=too-many-statements\n    source_url: str, metadata: Optional[Dict[str, str]] = None, incremental_copy: bool = False, **kwargs: Any\n) -> Dict[str, Any]:\n    source_url = _encode_source_url(source_url=source_url)\n    headers = kwargs.pop(\"headers\", {})\n    headers.update(add_metadata_headers(metadata))\n    if \"source_lease\" in kwargs:\n        source_lease = kwargs.pop(\"source_lease\")\n        try:\n            headers[\"x-ms-source-lease-id\"] = source_lease.id\n        except AttributeError:\n            headers[\"x-ms-source-lease-id\"] = source_lease\n\n    tier = kwargs.pop(\"premium_page_blob_tier\", None) or kwargs.pop(\"standard_blob_tier\", None)\n    tags = kwargs.pop(\"tags\", None)\n\n    # Options only available for sync copy\n    requires_sync = kwargs.pop(\"requires_sync\", None)\n    encryption_scope_str = kwargs.pop(\"encryption_scope\", None)\n    source_authorization = kwargs.pop(\"source_authorization\", None)\n    source_token_intent = kwargs.pop(\"source_token_intent\", None)\n    # If tags is a str, interpret that as copy_source_tags\n    copy_source_tags = isinstance(tags, str)\n\n    if incremental_copy:\n        if source_authorization:\n            raise ValueError(\"Source authorization tokens are not applicable for incremental copying.\")\n        if copy_source_tags:\n            raise ValueError(\"Copying source tags is not applicable for incremental copying.\")\n\n    # TODO: refactor start_copy_from_url api in _blob_client.py. Call _generated/_blob_operations.py copy_from_url\n    #  when requires_sync=True is set.\n    #  Currently both sync copy and async copy are calling _generated/_blob_operations.py start_copy_from_url.",
+      "contentHash": "0981fdd759c0795d0b383c42964ded4e589451c7f8d9adb816500561ab3917f5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client_helpers.py",
+      "startLine": 1,
+      "endLine": 593,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client.py",
+      "text": "# pylint: disable=too-many-lines\n# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n# pylint: disable=too-many-lines, docstring-keyword-should-match-keyword-only\n\nimport warnings\nfrom datetime import datetime\nfrom functools import partial\nfrom typing import Any, AnyStr, cast, Dict, IO, Iterable, List, Optional, overload, Tuple, Union, TYPE_CHECKING\nfrom typing_extensions import Self\n\nfrom azure.core.exceptions import HttpResponseError, ResourceExistsError, ResourceNotFoundError\nfrom azure.core.paging import ItemPaged\nfrom azure.core.pipeline import Pipeline\nfrom azure.core.tracing.decorator import distributed_trace\nfrom ._blob_client_helpers import (\n    _abort_copy_options,\n    _append_block_from_url_options,\n    _append_block_options,\n    _clear_page_options,\n    _commit_block_list_options,\n    _create_append_blob_options,\n    _create_page_blob_options,\n    _create_snapshot_options,\n    _delete_blob_options,\n    _download_blob_options,\n    _format_url,\n    _from_blob_url,\n    _get_blob_tags_options,\n    _get_block_list_result,\n    _get_page_ranges_options,\n    _parse_url,\n    _quick_query_options,\n    _resize_blob_options,\n    _seal_append_blob_options,\n    _set_blob_metadata_options,\n    _set_blob_tags_options,\n    _set_http_headers_options,\n    _set_sequence_number_options,\n    _stage_block_from_url_options,\n    _stage_block_options,\n    _start_copy_from_url_options,\n    _upload_blob_from_url_options,\n    _upload_blob_options,\n    _upload_page_options,\n    _upload_pages_from_url_options,\n)\nfrom ._deserialize import (\n    deserialize_blob_properties,\n    deserialize_pipeline_response_into_cls,\n    get_page_ranges_result,\n    parse_tags,\n)\nfrom ._download import StorageStreamDownloader\nfrom ._encryption import StorageEncryptionMixin, _ERROR_UNSUPPORTED_METHOD_FOR_ENCRYPTION\nfrom ._generated import AzureBlobStorage\nfrom ._lease import BlobLeaseClient\nfrom ._models import BlobBlock, BlobProperties, BlobQueryError, BlobType, PageRange, PageRangePaged\nfrom ._quick_query_helper import BlobQueryReader\nfrom ._shared.base_client import parse_connection_str, StorageAccountHostsMixin, TransportWrapper\nfrom ._shared.response_handlers import process_storage_error, return_response_headers\nfrom ._shared.validation import is_crc64_validation, parse_validation_option\nfrom ._serialize import get_lease_id, get_api_version, get_modify_conditions, get_version_id\nfrom ._session import _configure_session\nfrom ._transfer_native import try_native_download, try_native_upload\nfrom ._upload_helpers import upload_append_blob, upload_block_blob, upload_page_blob\n\nif TYPE_CHECKING:\n    from azure.core.credentials import AzureNamedKeyCredential, AzureSasCredential, TokenCredential\n    from azure.storage.blob import ContainerClient\n    from ._models import (\n        ContentSettings,\n        ImmutabilityPolicy,\n        PremiumPageBlobTier,\n        SequenceNumberAction,\n        StandardBlobTier,\n    )\n\n\nclass BlobClient(StorageAccountHostsMixin, StorageEncryptionMixin):  # pylint: disable=too-many-public-methods\n    \"\"\"A client to interact with a specific blob, although that blob may not yet exist.\n\n    For more optional configuration, please click\n    `here <https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-blob\n    #optional-configuration>`__.\n\n    :param str account_url:\n        The URI to the storage account. In order to create a client given the full URI to the blob,\n        use the :func:`from_blob_url` classmethod.\n    :param container_name: The container name for the blob.\n    :type container_name: str\n    :param blob_name: The name of the blob with which to interact. If specified, this value will override\n        a blob value specified in the blob URL.\n    :type blob_name: str\n    :param str snapshot:\n        The optional blob snapshot on which to operate. This can be the snapshot ID string\n        or the response returned from :func:`create_snapshot`.\n    :param credential:\n        The credentials with which to authenticate. This is optional if the\n        account URL already has a SAS token. The value can be a SAS token string,\n        an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n        an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n        If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n        - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n        If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n        should be the storage account key.\n    :keyword str api_version:\n        The Storage API version to use for requests. Default value is the most recent service version that is\n        compatible with the current SDK. Setting to an older version may result in reduced feature compatibility.\n\n        .. versionadded:: 12.2.0\n\n    :keyword str secondary_hostname:\n        The hostname of the secondary endpoint.\n    :keyword int max_block_size: The maximum chunk size for uploading a block blob in chunks.\n        Defaults to 4*1024*1024, or 4MB.\n    :keyword int max_single_put_size: If the blob size is less than or equal max_single_put_size, then the blob will be\n        uploaded with only one http PUT request. If the blob size is larger than max_single_put_size,\n        the blob will be uploaded in chunks. Defaults to 4*1024*1024, or 4MB.\n    :keyword int min_large_block_upload_threshold: The minimum chunk size required to use the memory efficient\n        algorithm when uploading a block blob. Defaults to 4*1024*1024+1.\n    :keyword bool use_byte_buffer: Use a byte buffer for block blob uploads. Defaults to False.\n    :keyword int max_page_size: The maximum chunk size for uploading a page blob. Defaults to 4*1024*1024, or 4MB.\n    :keyword int max_single_get_size: The maximum size for a blob to be downloaded in a single call,\n        the exceeded part will be downloaded in chunks (could be parallel). Defaults to 4*1024*1024, or 4MB.\n    :keyword int max_chunk_get_size: The maximum chunk size used for downloading a blob. Defaults to 4*1024*1024,\n        or 4MB.\n    :keyword str version_id: The version id parameter is an opaque DateTime value that, when present,\n        specifies the version of the blob to operate on.\n    :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n        authentication. Only has an effect when credential is of type TokenCredential. The value could be\n        https://storage.azure.com/ (default) or https://<account>.blob.core.windows.net.\n    :keyword session_cache: Creates, caches, and invalidates the session credentials used for\n        session-based authentication. Supply a shared instance to reuse its sessions across\n        multiple clients; when omitted, one is created and scoped to this client. Only has an\n        effect when `use_session` is True.\n    :paramtype session_cache: ~azure.storage.blob._session.SessionCache\n    :keyword str session_account_name: The storage account name used to sign session-authenticated\n        requests. If omitted, it is derived from the account URL. Required when using a custom\n        endpoint, where the account name cannot be determined from the URL.\n\n    .. admonition:: Example:\n\n        .. literalinclude:: ../samples/blob_samples_authentication.py\n            :start-after: [START create_blob_client]\n            :end-before: [END create_blob_client]\n            :language: python\n            :dedent: 8\n            :caption: Creating the BlobClient from a URL to a public blob (no auth needed).\n\n        .. literalinclude:: ../samples/blob_samples_authentication.py\n            :start-after: [START create_blob_client_sas_url]\n            :end-before: [END create_blob_client_sas_url]\n            :language: python\n            :dedent: 8\n            :caption: Creating the BlobClient from a SAS URL to a blob.\n    \"\"\"\n\n    def __init__(\n        self,\n        account_url: str,\n        container_name: str,\n        blob_name: str,\n        snapshot: Optional[Union[str, Dict[str, Any]]] = None,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        **kwargs: Any,\n    ) -> None:\n        parsed_url, sas_token, path_snapshot = _parse_url(\n            account_url=account_url, container_name=container_name, blob_name=blob_name\n        )\n        self.container_name = container_name\n        self.blob_name = blob_name\n\n        if snapshot is not None and hasattr(snapshot, \"snapshot\"):\n            self.snapshot = snapshot.snapshot\n        elif isinstance(snapshot, dict):\n            self.snapshot = snapshot[\"snapshot\"]\n        else:\n            self.snapshot = snapshot or path_snapshot\n        self.version_id = kwargs.pop(\"version_id\", None)\n\n        # This parameter is used for the hierarchy traversal. Give precedence to credential.\n        self._raw_credential = credential if credential else sas_token\n        self._query_str, credential = self._format_query_string(sas_token, credential, snapshot=self.snapshot)\n        _configure_session(kwargs)\n        super(BlobClient, self).__init__(parsed_url, service=\"blob\", credential=credential, **kwargs)\n        self._client = AzureBlobStorage(\n            self.url,\n            version=get_api_version(kwargs),\n            pipeline=self._pipeline,\n        )\n        self._configure_encryption(kwargs)\n\n    def __enter__(self) -> Self:\n        self._client.__enter__()\n        return self\n\n    def __exit__(self, *args) -> None:\n        self._client.__exit__(*args)\n\n    def close(self) -> None:\n        \"\"\"This method is to close the sockets opened by the client.\n        It need not be used when using with a context manager.\n\n        :return: None\n        :rtype: None\n        \"\"\"\n        self._client.close()\n\n    def _format_url(self, hostname: str) -> str:\n        return _format_url(\n            container_name=self.container_name,\n            scheme=self.scheme,\n            blob_name=self.blob_name,\n            query_str=self._query_str,\n            hostname=hostname,\n        )\n\n    @classmethod\n    def from_blob_url(\n        cls,\n        blob_url: str,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        snapshot: Optional[Union[str, Dict[str, Any]]] = None,\n        **kwargs: Any,\n    ) -> Self:\n        \"\"\"Create BlobClient from a blob url. This doesn't support customized blob url with '/' in blob name.\n\n        :param str blob_url:\n            The full endpoint URL to the Blob, including SAS token and snapshot if used. This could be\n            either the primary endpoint, or the secondary endpoint depending on the current `location_mode`.\n        :type blob_url: str\n        :param credential:\n            The credentials with which to authenticate. This is optional if the\n            account URL already has a SAS token, or the connection string already has shared\n            access key values. The value can be a SAS token string,\n            an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n            an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n            If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n            - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n            If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n            should be the storage account key.\n        :type credential:\n            ~azure.core.credentials.AzureNamedKeyCredential or\n            ~azure.core.credentials.AzureSasCredential or\n            ~azure.core.credentials.TokenCredential or\n            str or dict[str, str] or None\n        :param str snapshot:\n            The optional blob snapshot on which to operate. This can be the snapshot ID string\n            or the response returned from :func:`create_snapshot`. If specified, this will override\n            the snapshot in the url.\n        :keyword str version_id: The version id parameter is an opaque DateTime value that, when present,\n            specifies the version of the blob to operate on.\n        :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n            authentication. Only has an effect when credential is of type TokenCredential. The value could be\n            https://storage.azure.com/ (default) or https://<account>.blob.core.windows.net.\n        :return: A Blob client.\n        :rtype: ~azure.storage.blob.BlobClient\n        \"\"\"\n        account_url, container_name, blob_name, path_snapshot = _from_blob_url(blob_url=blob_url, snapshot=snapshot)\n        return cls(\n            account_url,\n            container_name=container_name,\n            blob_name=blob_name,\n            snapshot=path_snapshot,\n            credential=credential,\n            **kwargs,\n        )\n\n    @classmethod\n    def from_connection_string(\n        cls,\n        conn_str: str,\n        container_name: str,\n        blob_name: str,\n        snapshot: Optional[Union[str, Dict[str, Any]]] = None,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        **kwargs: Any,\n    ) -> Self:\n        \"\"\"Create BlobClient from a Connection String.\n\n        :param str conn_str:\n            A connection string to an Azure Storage account.\n        :param container_name: The container name for the blob.\n        :type container_name: str\n        :param blob_name: The name of the blob with which to interact.\n        :type blob_name: str\n        :param str snapshot:\n            The optional blob snapshot on which to operate. This can be the snapshot ID string\n            or the response returned from :func:`create_snapshot`.\n        :param credential:\n            The credentials with which to authenticate. This is optional if the\n            account URL already has a SAS token, or the connection string already has shared\n            access key values. The value can be a SAS token string,\n            an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n            an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n            Credentials provided here will take precedence over those in the connection string.\n            If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n            should be the storage account key.\n        :type credential:\n            ~azure.core.credentials.AzureNamedKeyCredential or\n            ~azure.core.credentials.AzureSasCredential or\n            ~azure.core.credentials.TokenCredential or\n            str or dict[str, str] or None\n        :keyword str version_id: The version id parameter is an opaque DateTime value that, when present,\n            specifies the version of the blob to operate on.\n        :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n            authentication. Only has an effect when credential is of type TokenCredential. The value could be\n            https://storage.azure.com/ (default) or https://<account>.blob.core.windows.net.\n        :return: A Blob client.\n        :rtype: ~azure.storage.blob.BlobClient\n\n        .. admonition:: Example:\n\n            .. literalinclude:: ../samples/blob_samples_authentication.py\n                :start-after: [START auth_from_connection_string_blob]\n                :end-before: [END auth_from_connection_string_blob]\n                :language: python\n                :dedent: 8\n                :caption: Creating the BlobClient from a connection string.\n        \"\"\"\n        account_url, secondary, credential = parse_connection_str(conn_str, credential, \"blob\")\n        if \"secondary_hostname\" not in kwargs:\n            kwargs[\"secondary_hostname\"] = secondary\n        return cls(\n            account_url,\n            container_name=container_name,\n            blob_name=blob_name,\n            snapshot=snapshot,\n            credential=credential,\n            **kwargs,\n        )\n\n    @distributed_trace\n    def get_account_information(self, **kwargs: Any) -> Dict[str, str]:\n        \"\"\"Gets information related to the storage account in which the blob resides.\n\n        The information can also be retrieved if the user has a SAS to a container or blob.\n        The keys in the returned dictionary include 'sku_name' and 'account_kind'.\n\n        :return: A dict of account information (SKU and account type).\n        :rtype: dict(str, str)\n        \"\"\"\n        try:\n            return cast(Dict[str, str], self._client.blob.get_account_info(cls=return_response_headers, **kwargs))\n        except HttpResponseError as error:\n            process_storage_error(error)\n\n    @distributed_trace\n    def upload_blob_from_url(\n        self, source_url: str, *, metadata: Optional[Dict[str, str]] = None, **kwargs: Any\n    ) -> Dict[str, Any]:\n        \"\"\"\n        Creates a new Block Blob where the content of the blob is read from a given URL.\n        The content of an existing blob is overwritten with the new blob.\n\n        :param str source_url:\n            A URL of up to 2 KB in length that specifies a file or blob.\n            The value should be URL-encoded as it would appear in a request URI.\n            The source must either be public or must be authenticated via a shared\n            access signature as part of the url or using the source_authorization keyword.\n            If the source is public, no authentication is required.\n            Examples:\n            https://myaccount.blob.core.windows.net/mycontainer/myblob\n\n            https://myaccount.blob.core.windows.net/mycontainer/myblob?snapshot=<DateTime>\n\n            https://otheraccount.blob.core.windows.net/mycontainer/myblob?sastoken\n        :keyword dict(str, str) metadata:\n            Name-value pairs associated with the blob as metadata.\n        :keyword bool overwrite: Whether the blob to be uploaded should overwrite the current data.\n            If True, upload_blob will overwrite the existing data. If set to False, the\n            operation will fail with ResourceExistsError.\n        :keyword bool include_source_blob_properties:\n            Indicates if properties from the source blob should be copied. Defaults to True.\n        :keyword tags:\n            Name-value pairs associated with the blob as tag. Tags are case-sensitive.\n            The tag set may contain at most 10 tags.  Tag keys must be between 1 and 128 characters,\n            and tag values must be between 0 and 256 characters.\n            Valid tag key and value characters include: lowercase and uppercase letters, digits (0-9),\n            space (' '), plus (+), minus (-), period (.), solidus (/), colon (:), equals (=), underscore (_)\n        :paramtype tags: dict(str, str)\n        :keyword bytearray source_content_md5:\n            Specify the md5 that is used to verify the integrity of the source bytes.\n        :keyword ~datetime.datetime source_if_modified_since:\n            A DateTime value. Azure expects the date value passed in to be UTC.\n            If timezone is included, any non-UTC datetimes will be converted to UTC.\n            If a date is passed in without timezone info, it is assumed to be UTC.\n            Specify this header to perform the operation only\n            if the source resource has been modified since the specified time.\n        :keyword ~datetime.datetime source_if_unmodified_since:\n            A DateTime value. Azure expects the date value passed in to be UTC.\n            If timezone is included, any non-UTC datetimes will be converted to UTC.\n            If a date is passed in without timezone info, it is assumed to be UTC.\n            Specify this header to perform the operation only if\n            the source resource has not been modified since the specified date/time.\n        :keyword str source_etag:\n            The source ETag value, or the wildcard character (*). Used to check if the resource has changed,\n            and act according to the condition specified by the `match_condition` parameter.\n        :keyword ~azure.core.MatchConditions source_match_condition:\n            The source match condition to use upon the etag.\n        :keyword ~datetime.datetime if_modified_since:\n            A DateTime value. Azure expects the date value passed in to be UTC.\n            If timezone is included, any non-UTC datetimes will be converted to UTC.\n            If a date is passed in without timezone info, it is assumed to be UTC.\n            Specify this header to perform the operation only\n            if the resource has been modified since the specified time.\n        :keyword ~datetime.datetime if_unmodified_since:\n            A DateTime value. Azure expects the date value passed in to be UTC.\n            If timezone is included, any non-UTC datetimes will be converted to UTC.\n            If a date is passed in without timezone info, it is assumed to be UTC.\n            Specify this header to perform the operation only if\n            the resource has not been modified since the specified date/time.\n        :keyword str etag:\n            The destination ETag value, or the wildcard character (*). Used to check if the resource has changed,\n            and act according to the condition specified by the `match_condition` parameter.\n        :keyword ~azure.core.MatchConditions match_condition:\n            The destination match condition to use upon the etag.\n        :keyword destination_lease:\n            The lease ID specified for this header must match the lease ID of the\n            destination blob. If the request does not include the lease ID or it is not\n            valid, the operation fails with status code 412 (Precondition Failed).\n        :paramtype destination_lease: ~azure.storage.blob.BlobLeaseClient or str\n        :keyword int timeout:\n            Sets the server-side timeout for the operation in seconds. For more details see\n            https://learn.microsoft.com/rest/api/storageservices/setting-timeouts-for-blob-service-operations.\n            This value is not tracked or validated on the client. To configure client-side network timesouts\n            see `here <https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-blob\n            #other-client--per-operation-configuration>`__.\n        :keyword ~azure.storage.blob.ContentSettings content_settings:\n            ContentSettings object used to set blob properties. Used to set content type, encoding,\n            language, disposition, md5, and cache control.\n        :keyword ~azure.storage.blob.CustomerProvidedEncryptionKey cpk:\n            Encrypts the data on the service-side with the given key.\n            Use of customer-provided keys must be done over HTTPS.\n            As the encryption key itself is provided in the request,\n            a secure connection must be established to transfer the key.\n        :keyword ~azure.storage.blob.CustomerProvidedEncryptionKey source_cpk:\n            Specifies the source encryption key to use to decrypt\n            the source data provided in the request.\n            Use of customer-provided keys must be done over HTTPS.\n        :keyword str encryption_scope:",
+      "contentHash": "e91632b08e34035b847e2f5c2d37530a25ce0314a0e9b2b8221483d5e36ef776",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client.py",
+      "startLine": 1,
+      "endLine": 451,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/azure-storage-blob/pyproject.toml",
+      "text": "# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# Code generated by Microsoft (R) Python Code Generator.\n# Changes may cause incorrect behavior and will be lost if the code is regenerated.\n# --------------------------------------------------------------------------\n\n[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-storage-blob\"\nauthors = [\n  { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Storage Blob Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\"azure\", \"azure sdk\"]\n\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.38.3\",\n    \"typing-extensions>=4.6.0\",\n    \"cryptography>=2.1.4\",\n    \"nanoarrow>=0.7.0\",\n]\ndynamic = [\n\"version\", \"readme\"\n]\n\n[project.optional-dependencies]\naio = [\n  \"azure-core[aio]>=1.38.3\",\n]\next-checksums = [\n  \"azure-storage-extensions>=0.1.0,<1.0.0\",\n]\next-transfer = [\n  \"azure-storage-extensionstransfer>=0.1.0,<1.0.0\",\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python\"\n\n[tool.setuptools.dynamic]\nversion = {attr = \"azure.storage.blob._version.VERSION\"}\nreadme = {file = [\"README.md\", \"CHANGELOG.md\"], content-type = \"text/markdown\"}\n\n[tool.setuptools.packages.find]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n    \"azure.storage\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\"py.typed\"]\n\n[tool.azure-sdk-build]\nmypy = true\npyright = false\ntype_check_samples = true\nverifytypes = true\nstrict_sphinx = true\nblack = true\n\n[tool.azure-sdk-conda]\nin_bundle = true\nbundle_name = \"azure-storage\"\n",
+      "contentHash": "4cd055bbfe2f644702a4dff6ac50c2557269a2176180757738dd37a44b06518d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/pyproject.toml"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/swagger/README.md",
+      "text": "# Azure Blob Storage for Python\n\n> see https://aka.ms/autorest\n\n### Setup\nInstall Autorest v3\n```ps\nnpm install -g autorest\n```\n\n### Generation\n```ps\ncd <swagger-folder>\nautorest --v3 --python\n```\n\n### Settings\n``` yaml\ninput-file: https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/storage/data-plane/Microsoft.BlobStorage/stable/2026-06-06/blob.json\noutput-folder: ../azure/storage/blob/_generated\nnamespace: azure.storage.blob\nno-namespace-folders: true\nlicense-header: MICROSOFT_MIT_NO_VERSION\nenable-xml: true\nvanilla: true\nclear-output-folder: true\npython: true\nversion-tolerant: false\nmodelerfour:\n    seal-single-value-enum-by-default: true\n```\n\n### Remove x-ms-pageable\nCurrently breaking the latest version of autorest.python\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]..get\n  transform: >\n    if ($[\"x-ms-pageable\"]) { delete $[\"x-ms-pageable\"]; }\n```\n\n### Use strings for dates when python doesn't have enough precision\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.definitions.AccessPolicy.properties\n  transform: >\n    $.Start.format = \"str\";\n    $.Expiry.format = \"str\";\n```\n\n### BlobTagFilter\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.parameters.BlobTagFilter\n  transform: >\n    $[\"x-ms-parameter-location\"] = \"method\";\n```\n\n### PathRenameMode\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.parameters.PathRenameMode\n  transform: >\n    $[\"x-ms-parameter-location\"] = \"method\";\n```\n\n### BlobHierarchyListSegment\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.definitions.BlobHierarchyListSegment\n  transform: >\n    $.properties.BlobPrefixes.xml = { \"name\": \"BlobPrefix\" };\n    $.properties.BlobItems.xml = { \"name\": \"Blob\" };\n```\n\n### SignedIdentifier shouldn't require an AccessPolicy, only ID\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.definitions.SignedIdentifier\n  transform: >\n    $.required = [ \"Id\" ];\n```\n\n### Make AccessTier Unique\nautorest.python complains that the same enum has different values\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.parameters.AccessTierRequired\n  transform: >\n    $[\"x-ms-enum\"].name = \"AccessTierRequired\";\n- from: swagger-document\n  where: $.parameters.AccessTierOptional\n  transform: >\n    $[\"x-ms-enum\"].name = \"AccessTierOptional\";\n```\n\n### EncryptionAlgorithm workaround until Modeler is fixed\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.parameters\n  transform: >\n    delete $.EncryptionAlgorithm.enum;\n    $.EncryptionAlgorithm.enum = [\n      \"None\",\n      \"AES256\"\n    ];\n```\n\n### Remove ContainerName and BlobName from parameter list since they are not needed\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n    for (const property in $)\n    {\n        if (property.includes('/{containerName}/{blob}'))\n        {\n            $[property][\"parameters\"] = $[property][\"parameters\"].filter(function(param) { return (typeof param['$ref'] === \"undefined\") || (false == param['$ref'].endsWith(\"#/parameters/ContainerName\") && false == param['$ref'].endsWith(\"#/parameters/Blob\"))});\n        }\n        else if (property.includes('/{containerName}'))\n        {\n            $[property][\"parameters\"] = $[property][\"parameters\"].filter(function(param) { return (typeof param['$ref'] === \"undefined\") || (false == param['$ref'].endsWith(\"#/parameters/ContainerName\"))});\n        }\n    }\n```\n\n### Change to OrMetadata\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.definitions.BlobItemInternal\n  transform: |\n    $.properties.OrMetadata = $.properties.ObjectReplicationMetadata;\n    $.properties.OrMetadata[\"x-ms-client-name\"] = \"ObjectReplicationMetadata\";\n    delete $.properties.ObjectReplicationMetadata;\n```\n\n### Remove x-ms-parameterized-host\n``` yaml\ndirective:\n- from: swagger-document\n  where: $\n  transform: >\n    $[\"x-ms-parameterized-host\"] = undefined;\n```\n\n### Add url parameter to each operation and add url to the path\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n    for (const property in $)\n    {\n        $[property][\"parameters\"].push({\"$ref\": \"#/parameters/Url\"});\n\n        var oldName = property;\n        // For service operations (where the path is just '/') we need to\n        // remove the '/' at the begining to avoid having an extra '/' in\n        // the final URL.\n        if (property === '/' || property.startsWith('/?'))\n        {\n            var newName = '{url}' + property.substring(1);\n        }\n        else\n        {\n            var newName = '{url}' + property;\n        }\n        $[newName] = $[oldName];\n        delete $[oldName];\n    }\n```\n\n### Remove {containerName} and {blobName} from url\n\nThis directive is necessary for Python (also this directive is copied from .net) because we removed our call to\n_format_url_section in our generated code. We also add dummy query parameters to avoid collisions.\n\n```yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n    for (const property in $)\n    {\n        if (property.includes('/{containerName}/{blob}'))\n        {\n            var oldName = property;\n            var newName = property.replace('/{containerName}/{blob}', '?restype=dummyBlob');\n            $[newName] = $[oldName];\n            delete $[oldName];\n        }\n        else if (property.includes('/{containerName}'))\n        {\n            var oldName = property;\n            var newName = property.replace('/{containerName}', '?restype=dummyContainer');\n            $[newName] = $[oldName];\n            delete $[oldName];\n        }\n    }\n```\n\n",
+      "contentHash": "e95e44007f5414edf2fb550975bbe54f31496ae76f158323a706bc06361b3e64",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/swagger/README.md"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/tsp-location.yaml",
+      "text": "directory: specification/storage/data-plane/BlobStorage\ncommit: 5298b0668542af3e2c47b5770e1f424370c4c977\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "07a43fa162c1e556c2e64e782edcf301b75ae28c95381023ed31cf33488b96c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-blob/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "a3c99759cd783cfcac4082f799800fb0e2205b7526bb97fa86aa8b251d8b5a88",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "05e9b5ba30ab2d930c71ee687b8d1280512e5b85c98b2dcef6d4d5a711ec8bc8",
+        "category": "Convenience methods",
+        "subtype": "URL-scoped block upload",
+        "explanation": "upload_blob_to_url opens a BlobClient from a URL in a context manager and uploads the supplied data with the block-blob type preset.",
+        "pattern": "file-or-stream-download-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This exported function has executable behavior outside _generated; the package initializer is not merely re-export scaffolding.",
+        "symbols": [
+          "upload_blob_to_url"
+        ],
+        "evidence": [
+          {
+            "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+            "startLine": 76,
+            "endLine": 83
+          },
+          {
+            "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+            "startLine": 137,
+            "endLine": 138
+          }
+        ]
+      },
+      {
+        "key": "36aed287deecd5cb82c319ba25eaf81d62af9eb2f0d540f12bba4db9fd47537a",
+        "category": "Convenience methods",
+        "subtype": "URL download to file or stream",
+        "explanation": "download_blob_from_url opens a URL-scoped client, writes to an existing writable handle or a binary file, and rejects an existing file unless overwrite is true; _download_to_stream performs download_blob followed by readinto.",
+        "pattern": "file-or-stream-download-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These executable functions live outside _generated and the public download function is listed in __all__.",
+        "symbols": [
+          "download_blob_from_url",
+          "_download_to_stream"
+        ],
+        "evidence": [
+          {
+            "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+            "startLine": 141,
+            "endLine": 159
+          },
+          {
+            "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+            "startLine": 212,
+            "endLine": 225
+          }
+        ]
+      },
+      {
+        "key": "9962e9dd31becbcc3ad937cd88675ed92bd7c3acebf6a37038504272bd2d0905",
+        "category": "Other",
+        "subtype": "Account URL normalization and validation",
+        "explanation": "_parse_url supplies an HTTPS scheme when needed, strips trailing slashes, rejects non-string or hostless URLs and missing container/blob names, and delegates query extraction for SAS and snapshot values.",
+        "pattern": "client-endpoint-normalization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper is outside the configured _generated directory and its supplied header has no generated marker.",
+        "symbols": [
+          "_parse_url"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 79,
+            "endLine": 96
+          }
+        ]
+      },
+      {
+        "key": "d724a1de5e6293f5dda6639a4012fb27a5d85673badc035e147767afcf9cba63",
+        "category": "Serialization",
+        "subtype": "Encoded resource URL construction",
+        "explanation": "_format_url UTF-8 encodes string container names and quotes container/blob path components while preserving ~/ in the blob path and appending the query string.",
+        "pattern": "url-component-encoding",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper directly formats the resource URL outside _generated.",
+        "symbols": [
+          "_format_url"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 99,
+            "endLine": 102
+          }
+        ]
+      },
+      {
+        "key": "ae265e15c8c57088d2109a6f0f68900e35fef01e1f7a81c3aeef73b3bf238e3c",
+        "category": "Serialization",
+        "subtype": "Copy-source path re-encoding",
+        "explanation": "_encode_source_url unquotes and re-quotes the source path, preserves ~/ and the original query, and reconstructs the source URL.",
+        "pattern": "url-component-encoding",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This explicit URL transformation is implemented in the wrapper helper module outside _generated.",
+        "symbols": [
+          "_encode_source_url"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 105,
+            "endLine": 114
+          }
+        ]
+      },
+      {
+        "key": "b2ada15f0f10d3783408b69330e207be1ba9acb6f0f8e23f966894fe62dbb359",
+        "category": "Convenience methods",
+        "subtype": "Upload input normalization and blob dispatch",
+        "explanation": "_upload_blob_options encodes text, bounds byte inputs by length, wraps bytes and sync/async iterables as streams, rejects unsupported containers, maps metadata/content settings/tags/encryption options, defaults concurrency, marks encryption telemetry through a helper, and chooses the block/page/append subclient with explicit unsupported-encryption checks.",
+        "pattern": "alternative-input-forms",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper module outside _generated explicitly performs runtime input adaptation and subclient selection; the behaviors share this one symbol and are combined.",
+        "symbols": [
+          "_upload_blob_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 117,
+            "endLine": 202
+          }
+        ]
+      },
+      {
+        "key": "15faa3f9fb77bc977df180eacf71dac2d4b1dbfd3d2e03ca188255f6fdaac916",
+        "category": "Convenience methods",
+        "subtype": "Conditional URL-copy request adaptation",
+        "explanation": "_upload_blob_from_url_options maps source authorization, source intent, public content settings, tiers, tags, source/destination encryption keys and lease/condition options into request arguments, uses a zero-length body, and supplies MatchConditions.IfMissing when overwrite is false and no conditions are present.",
+        "pattern": "conditional-request-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated wrapper helper contains the explicit overwrite-condition branch and public-to-wire argument adaptation.",
+        "symbols": [
+          "_upload_blob_from_url_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 205,
+            "endLine": 252
+          }
+        ]
+      },
+      {
+        "key": "b82eae1fdb8b0ef36a777c7412e3752366ca15263616c67b203656be3c331b70",
+        "category": "Byte range",
+        "subtype": "Inclusive download range and checksum options",
+        "explanation": "_download_blob_options requires offset with length and converts length to an inclusive end index, forbids explicit decompression with CRC64 validation and otherwise disables it for CRC64, and assembles downloader options including encryption, concurrency, ETag locking, response deserialization and resource names.",
+        "pattern": "parameter-value-conversion",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This executable range and option adaptation is in the wrapper module outside _generated, not in generated download code.",
+        "symbols": [
+          "_download_blob_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 255,
+            "endLine": 315
+          }
+        ]
+      },
+      {
+        "key": "616a94346e1f2098f68e2ef98c6e7eb5267433cbc1ef46d5f9827538f1871125",
+        "category": "Serialization",
+        "subtype": "Query dialect to wire request",
+        "explanation": "_quick_query_options turns dialect enum inputs into dialect objects, derives the result delimiter, validates the input dialect, rejects Parquet output, defaults output format from input except for Parquet, and constructs a SQL QueryRequest with serialized formats and adapted request options.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper helper explicitly constructs the generated QueryRequest from public dialect inputs outside _generated.",
+        "symbols": [
+          "_quick_query_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 318,
+            "endLine": 376
+          }
+        ]
+      },
+      {
+        "key": "ba4984ff775799141713497c329ec0a9caf4dbd4242f2bf20a4772b3e8e03193",
+        "category": "Convenience methods",
+        "subtype": "Delete snapshot and version options",
+        "explanation": "The delete helpers convert a snapshot-deletion string to DeleteSnapshotsOptionType, adapt lease and modification conditions, and add version_id and blob_delete_type for blob deletion.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper helpers outside _generated build operation arguments rather than exposing the generated signature directly.",
+        "symbols": [
+          "_generic_delete_blob_options",
+          "_delete_blob_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 379,
+            "endLine": 400
+          }
+        ]
+      },
+      {
+        "key": "0f0f94c0dd54dcd8f816616e21322a11f14e10ed19bdc855f97c5c73118f14a9",
+        "category": "Serialization",
+        "subtype": "Content settings to request fields",
+        "explanation": "_set_http_headers_options flattens ContentSettings into six blob_* request fields, selects header-only response handling, and incorporates lease and modification conditions.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper helper outside _generated explicitly maps the public settings model to generated request arguments.",
+        "symbols": [
+          "_set_http_headers_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 403,
+            "endLine": 417
+          }
+        ]
+      },
+      {
+        "key": "b131bcb6523ec3255829fdbc1cbec50c15a7d215d62b08d5f326f1f57255fb1c",
+        "category": "Serialization",
+        "subtype": "Metadata and encryption request adaptation",
+        "explanation": "_set_blob_metadata_options merges metadata-derived headers, adapts lease and modification conditions and encryption scope, expands a customer-provided key into wire fields, and selects header-only response handling.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper helper outside _generated explicitly reshapes public inputs into request fields and headers.",
+        "symbols": [
+          "_set_blob_metadata_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 420,
+            "endLine": 437
+          }
+        ]
+      },
+      {
+        "key": "25d8b4d5011042ec643610c96ef83b59ed4fe5a31581d6f1ba6281fa05dfebba",
+        "category": "Serialization",
+        "subtype": "Page-blob creation model adaptation",
+        "explanation": "_create_page_blob_options flattens content settings, immutability policy and customer-provided key fields, accepts tier objects or raw values, serializes tags, maps sequence number and size, and fixes content_length to zero alongside metadata and conditions.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper module outside _generated implements these field and value conversions explicitly.",
+        "symbols": [
+          "_create_page_blob_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 440,
+            "endLine": 495
+          }
+        ]
+      },
+      {
+        "key": "6ecbf76c5fb2e9b0f6bf97d8cc1986ea71117efc3e3825a5e3900e73f8f503bd",
+        "category": "Serialization",
+        "subtype": "Append-blob creation model adaptation",
+        "explanation": "_create_append_blob_options maps content settings, immutability policy, metadata, tags, customer-provided key and scope into request fields, adds lease and modification conditions, and fixes content_length to zero.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The executable model and option mapping is outside _generated in the wrapper helper module.",
+        "symbols": [
+          "_create_append_blob_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 498,
+            "endLine": 538
+          }
+        ]
+      },
+      {
+        "key": "33bf5ce390f140a22acf1dbf450ab0da32fcc006658f07fa12efe57cdea58551",
+        "category": "Serialization",
+        "subtype": "Snapshot metadata and key adaptation",
+        "explanation": "_create_snapshot_options merges metadata headers, maps lease/condition/scope options, expands customer-provided key fields and selects header-only response handling.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper helper outside _generated constructs request arguments from public metadata and key inputs.",
+        "symbols": [
+          "_create_snapshot_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 541,
+            "endLine": 558
+          }
+        ]
+      },
+      {
+        "key": "90dfc2f6472d9d53908b43dc7bdf35ff672048e71cc61382108c3c332739318b",
+        "category": "Convenience methods",
+        "subtype": "Source lease and incremental-copy input checks",
+        "explanation": "The visible portion of _start_copy_from_url_options accepts a source lease object or raw ID, writes x-ms-source-lease-id, selects a tier, interprets string tags as source-tag copying, and rejects source authorization or source-tag copying for incremental copies.",
+        "pattern": "input-validation-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper's executable pre-processing and validation branches are outside _generated; no behavior beyond the captured fragment is inferred.",
+        "symbols": [
+          "_start_copy_from_url_options"
+        ],
+        "evidence": [
+          {
+            "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+            "startLine": 561,
+            "endLine": 589
+          }
+        ]
+      },
+      {
+        "key": "e2055ea0ff55a760a257fff8152684e38d49304bfd803bc4ad45b7823703bc23",
+        "category": "Other",
+        "subtype": "Blob-scoped client construction",
+        "explanation": "BlobClient.__init__ accepts account/container/blob inputs, accepts snapshot attributes, dictionaries or strings with URL fallback, stores the version, selects a raw credential over the URL SAS when truthy, prepares query/session options, constructs AzureBlobStorage with the shared pipeline and chosen API version, and invokes encryption configuration.",
+        "pattern": "client-constructor-signature",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public class is outside _generated and explicitly wraps the imported generated AzureBlobStorage client.",
+        "symbols": [
+          "BlobClient.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 162,
+            "endLine": 197
+          }
+        ]
+      },
+      {
+        "key": "2f09ceed050f795ec6facaaad87127660c3b6dea38546e2bef95033b199ea112",
+        "category": "Other",
+        "subtype": "Generated-client context and close delegation",
+        "explanation": "The public client enters and exits the underlying generated client's context and delegates close to it, returning the public wrapper on entry.",
+        "pattern": "owned-resource-disposal",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These lifecycle methods are implemented on the public wrapper outside _generated.",
+        "symbols": [
+          "BlobClient.__enter__",
+          "BlobClient.__exit__",
+          "BlobClient.close"
+        ],
+        "evidence": [
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 199,
+            "endLine": 213
+          }
+        ]
+      },
+      {
+        "key": "f86f34cf9a7dcbf27c864eccc7181f2373bb6108881e11d37cf1df5621bd1831",
+        "category": "Convenience methods",
+        "subtype": "Client factory from a full resource URL",
+        "explanation": "from_blob_url delegates full-URL decomposition to _from_blob_url and passes the returned account, container, blob and snapshot components to the public constructor with the supplied credential and options.",
+        "pattern": "alternative-input-forms",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public wrapper outside _generated adds a factory accepting a full resource URL instead of separate resource components.",
+        "symbols": [
+          "BlobClient.from_blob_url"
+        ],
+        "evidence": [
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 224,
+            "endLine": 233
+          },
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 267,
+            "endLine": 275
+          }
+        ]
+      },
+      {
+        "key": "a30ba04c3722c27028acfde397da67f572a361b4da8a9fd12f25907d93d93dee",
+        "category": "Auth",
+        "subtype": "Connection-string client construction",
+        "explanation": "from_connection_string delegates parsing for the blob service, defaults secondary_hostname from the parsed result only when absent, and forwards the parsed endpoint/credential with the caller's resource names and snapshot to the constructor.",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public factory outside _generated explicitly adapts connection-string inputs to client construction.",
+        "symbols": [
+          "BlobClient.from_connection_string"
+        ],
+        "evidence": [
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 277,
+            "endLine": 288
+          },
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 331,
+            "endLine": 341
+          }
+        ]
+      },
+      {
+        "key": "79cae160edc303aec13aef44d0a5d14b755cd048382ba46251c058a7af0ba114",
+        "category": "Model overrides",
+        "subtype": "Account information as response headers",
+        "explanation": "get_account_information delegates to blob.get_account_info with a response-header callback, exposes the result as a dictionary, applies distributed tracing, and routes HttpResponseError through process_storage_error.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The traced public method is implemented outside _generated and explicitly selects its response/error adapters.",
+        "symbols": [
+          "BlobClient.get_account_information"
+        ],
+        "evidence": [
+          {
+            "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+            "startLine": 343,
+            "endLine": 356
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "05e9b5ba30ab2d930c71ee687b8d1280512e5b85c98b2dcef6d4d5a711ec8bc8",
+        "status": "revised",
+        "reason": "The exported implementation is a URL-based upload, whereas the proposed pattern explicitly names downloads. It also fixes the block-blob type, rather than performing a download.",
+        "finding": {
+          "key": "05e9b5ba30ab2d930c71ee687b8d1280512e5b85c98b2dcef6d4d5a711ec8bc8",
+          "category": "Convenience methods",
+          "subtype": "URL-based upload helper",
+          "explanation": "upload_blob_to_url constructs a URL-scoped client and uploads caller-supplied data as a block blob, forwarding additional options.",
+          "pattern": "file-or-stream-upload-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The exported function has executable client construction and upload behavior in the package initializer outside _generated.",
+          "symbols": [
+            "upload_blob_to_url"
+          ],
+          "evidence": [
+            {
+              "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+              "startLine": 76,
+              "endLine": 83
+            },
+            {
+              "id": "c93c2d2ae1d4a10eb51588035e3b47979c7e1f5f8e15918ab03fedde7b980765",
+              "startLine": 137,
+              "endLine": 138
+            }
+          ]
+        }
+      },
+      {
+        "key": "36aed287deecd5cb82c319ba25eaf81d62af9eb2f0d540f12bba4db9fd47537a",
+        "status": "accepted",
+        "reason": "The non-generated initializer defines and exports this URL-to-file-or-stream helper; its body performs the stated download, overwrite check, and readinto delegation."
+      },
+      {
+        "key": "9962e9dd31becbcc3ad937cd88675ed92bd7c3acebf6a37038504272bd2d0905",
+        "status": "accepted",
+        "reason": "The cited helper normalizes and checks the account endpoint before extracting query values; the package's generation configuration confines generated output to _generated."
+      },
+      {
+        "key": "d724a1de5e6293f5dda6639a4012fb27a5d85673badc035e147767afcf9cba63",
+        "status": "accepted",
+        "reason": "The explicit UTF-8 conversion and component-specific quoting are visible in the handwritten helper, and url-component-encoding describes their reusable wire-format shape."
+      },
+      {
+        "key": "ae265e15c8c57088d2109a6f0f68900e35fef01e1f7a81c3aeef73b3bf238e3c",
+        "status": "accepted",
+        "reason": "The helper explicitly decodes and re-encodes the source path while retaining the query, outside the configured generated directory."
+      },
+      {
+        "key": "b2ada15f0f10d3783408b69330e207be1ba9acb6f0f8e23f966894fe62dbb359",
+        "status": "revised",
+        "reason": "The proposed description combines distinct stream-input adaptation, option mapping, telemetry, subclient dispatch and encryption checks into one instance. This finding is narrowed to the directly supported alternative-input adaptation without implying those separate behaviors are the same customization.",
+        "finding": {
+          "key": "b2ada15f0f10d3783408b69330e207be1ba9acb6f0f8e23f966894fe62dbb359",
+          "category": "Convenience methods",
+          "subtype": "Upload input normalization",
+          "explanation": "_upload_blob_options encodes text, bounds byte inputs by the requested length, turns bytes into a stream, accepts readable objects and sync/async iterables, and rejects unsupported input types.",
+          "pattern": "alternative-input-forms",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The helper implements explicit runtime input adaptation outside the configured _generated directory.",
+          "symbols": [
+            "_upload_blob_options"
+          ],
+          "evidence": [
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 117,
+              "endLine": 151
+            }
+          ]
+        }
+      },
+      {
+        "key": "15faa3f9fb77bc977df180eacf71dac2d4b1dbfd3d2e03ca188255f6fdaac916",
+        "status": "revised",
+        "reason": "The conditional no-overwrite branch is supported, but the original description bundles unrelated content, key, and source-option mappings into its conditional-request pattern. Restrict this instance to the conditional request behavior.",
+        "finding": {
+          "key": "15faa3f9fb77bc977df180eacf71dac2d4b1dbfd3d2e03ca188255f6fdaac916",
+          "category": "Convenience methods",
+          "subtype": "Conditional overwrite for URL upload",
+          "explanation": "_upload_blob_from_url_options defaults overwrite to false and adds MatchConditions.IfMissing if overwrite is false and no other conditions have been set.",
+          "pattern": "conditional-request-parameters",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The executable conditional request adaptation is in the wrapper helper outside _generated.",
+          "symbols": [
+            "_upload_blob_from_url_options"
+          ],
+          "evidence": [
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 205,
+              "endLine": 213
+            },
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 249,
+              "endLine": 252
+            }
+          ]
+        }
+      },
+      {
+        "key": "b82eae1fdb8b0ef36a777c7412e3752366ca15263616c67b203656be3c331b70",
+        "status": "revised",
+        "reason": "The defining byte-range conversion is more specific than the generic parameter-value-conversion pattern; the original description also conflates checksum/decompression handling with range conversion.",
+        "finding": {
+          "key": "b82eae1fdb8b0ef36a777c7412e3752366ca15263616c67b203656be3c331b70",
+          "category": "Byte range",
+          "subtype": "Download length converted to inclusive range",
+          "explanation": "_download_blob_options requires an offset when length is supplied and converts the offset and length to a start range and inclusive end range for the downloader.",
+          "pattern": "download-length-to-end-range",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The wrapper helper outside _generated explicitly performs range validation and conversion.",
+          "symbols": [
+            "_download_blob_options"
+          ],
+          "evidence": [
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 255,
+              "endLine": 273
+            },
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 288,
+              "endLine": 296
+            }
+          ]
+        }
+      },
+      {
+        "key": "616a94346e1f2098f68e2ef98c6e7eb5267433cbc1ef46d5f9827538f1871125",
+        "status": "accepted",
+        "reason": "The wrapper constructs a generated QueryRequest from public dialect inputs and serializes its formats, while applying the stated input/output restrictions; model-wire-adapter fits this conversion."
+      },
+      {
+        "key": "ba4984ff775799141713497c329ec0a9caf4dbd4242f2bf20a4772b3e8e03193",
+        "status": "accepted",
+        "reason": "Both cited helpers explicitly convert the public snapshot-delete input and assemble lease, condition, version and delete-type operation arguments outside _generated."
+      },
+      {
+        "key": "0f0f94c0dd54dcd8f816616e21322a11f14e10ed19bdc855f97c5c73118f14a9",
+        "status": "accepted",
+        "reason": "The helper flattens the public ContentSettings fields into blob request options and chooses a header response callback, as cited."
+      },
+      {
+        "key": "b131bcb6523ec3255829fdbc1cbec50c15a7d215d62b08d5f326f1f57255fb1c",
+        "status": "accepted",
+        "reason": "The cited non-generated helper maps metadata, lease/conditions, encryption fields and response handling into request options; its field adaptation is directly observable."
+      },
+      {
+        "key": "25d8b4d5011042ec643610c96ef83b59ed4fe5a31581d6f1ba6281fa05dfebba",
+        "status": "accepted",
+        "reason": "The explicit page-blob creation request adaptation is visible at the cited lines, including model flattening, tier conversion, tags and encryption fields."
+      },
+      {
+        "key": "6ecbf76c5fb2e9b0f6bf97d8cc1986ea71117efc3e3825a5e3900e73f8f503bd",
+        "status": "accepted",
+        "reason": "The cited append-blob helper maps public settings, tags, metadata and encryption inputs to request fields, using the same reusable model-wire-adapter pattern."
+      },
+      {
+        "key": "33bf5ce390f140a22acf1dbf450ab0da32fcc006658f07fa12efe57cdea58551",
+        "status": "accepted",
+        "reason": "The snapshot helper builds request fields from public metadata, lease, conditions and customer-provided key inputs outside _generated."
+      },
+      {
+        "key": "90dfc2f6472d9d53908b43dc7bdf35ff672048e71cc61382108c3c332739318b",
+        "status": "revised",
+        "reason": "The captured fragment supports the incremental-copy input guards but combines them with lease coercion and tier selection; the helper continues beyond the excerpt, so no additional behavior is inferred.",
+        "finding": {
+          "key": "90dfc2f6472d9d53908b43dc7bdf35ff672048e71cc61382108c3c332739318b",
+          "category": "Other",
+          "subtype": "Incremental-copy input restrictions",
+          "explanation": "_start_copy_from_url_options interprets string tags as source-tag copying and rejects source authorization or source-tag copying when incremental_copy is true.",
+          "pattern": "input-validation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The helper has explicit validation branches outside _generated in the captured source fragment.",
+          "symbols": [
+            "_start_copy_from_url_options"
+          ],
+          "evidence": [
+            {
+              "id": "101e36be075be486baa5a56565cdc7e8b8060a9cd9aaf4ef58e5f073c2ab7282",
+              "startLine": 561,
+              "endLine": 589
+            }
+          ]
+        }
+      },
+      {
+        "key": "e2055ea0ff55a760a257fff8152684e38d49304bfd803bc4ad45b7823703bc23",
+        "status": "revised",
+        "reason": "BlobClient is an independent public class wrapping AzureBlobStorage, not an override of a demonstrated generated constructor; client-over-generated better captures the visible reusable shape than client-constructor-signature.",
+        "finding": {
+          "key": "e2055ea0ff55a760a257fff8152684e38d49304bfd803bc4ad45b7823703bc23",
+          "category": "Hand-written client",
+          "subtype": "Public resource client over generated transport",
+          "explanation": "BlobClient.__init__ accepts resource names and a snapshot, prepares URL, credential and session state, and constructs the internal generated AzureBlobStorage client using its shared pipeline.",
+          "pattern": "client-over-generated",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The public BlobClient class and constructor are outside _generated and explicitly instantiate the imported generated client.",
+          "symbols": [
+            "BlobClient.__init__"
+          ],
+          "evidence": [
+            {
+              "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+              "startLine": 162,
+              "endLine": 197
+            }
+          ]
+        }
+      },
+      {
+        "key": "2f09ceed050f795ec6facaaad87127660c3b6dea38546e2bef95033b199ea112",
+        "status": "accepted",
+        "reason": "The public wrapper forwards context-manager and close operations to its owned generated client, implementing observable resource-lifecycle behavior outside _generated."
+      },
+      {
+        "key": "f86f34cf9a7dcbf27c864eccc7181f2373bb6108881e11d37cf1df5621bd1831",
+        "status": "accepted",
+        "reason": "The handwritten public factory accepts a full blob URL and forwards the parsed resource components to the constructor; the actual URL decomposition is delegated and not asserted here."
+      },
+      {
+        "key": "a30ba04c3722c27028acfde397da67f572a361b4da8a9fd12f25907d93d93dee",
+        "status": "accepted",
+        "reason": "The public factory calls the connection-string parser and passes its endpoint, secondary hostname and credential to client construction; it does not claim details of the uninspected parser."
+      },
+      {
+        "key": "79cae160edc303aec13aef44d0a5d14b755cd048382ba46251c058a7af0ba114",
+        "status": "revised",
+        "reason": "A generated model member is neither changed nor replaced at this location, so Model overrides is unsupported. The visible behavior selects response headers as the public result; tracing and error delegation are ancillary and their implementations are not shown.",
+        "finding": {
+          "key": "79cae160edc303aec13aef44d0a5d14b755cd048382ba46251c058a7af0ba114",
+          "category": "Serialization",
+          "subtype": "Account information response projection",
+          "explanation": "BlobClient.get_account_information calls the generated get_account_info operation with a response-header callback and returns the result as a dictionary.",
+          "pattern": "response-model-projection",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The public client method outside _generated explicitly supplies its response callback to the generated operation.",
+          "symbols": [
+            "BlobClient.get_account_information"
+          ],
+          "evidence": [
+            {
+              "id": "bb64ea2df250d92b285c0b1b624a3b5d707aca50afb60582bc3d6007b6d1b50c",
+              "startLine": 343,
+              "endLine": 356
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only three source records are supplied from 81 eligible files. _blob_client_helpers.py ends at line 593 during copy preparation; _blob_client.py ends at line 451 inside upload_blob_from_url documentation, before that method's body.",
+      "The configured _generated output directory, imports of _generated types, and wrapper files outside that directory establish the supplied Python wrapped-library provenance despite evidence kind unknown. Pure exports and imports are not counted.",
+      "Upload scheduling, parallel or ranged transfers, native-transfer fallback, actual encryption/signing, SAS parsing, storage-error translation, sessions, serializers and pager implementations are not visible merely because they are imported or called. Findings describe only visible adaptation or delegation, not absent helper internals.",
+      "Generation-context transforms are not supplied as line-addressable evidence records and are not separate findings. They do establish the generated-folder layout. Documentation-only capabilities and dependency declarations are not counted.",
+      "Different behaviors confined to the same helper symbol are combined to avoid normalized identity collisions. Findings are limited to the captured code and do not establish exhaustive customization coverage.",
+      "Only three source files were captured from 81 eligible files; two of those files end mid-file. No conclusions about uncaptured implementations, the rest of the library, or the absence of other customizations follow.",
+      "Generation configuration places generated output in _generated, and the captured implementation files have no generated marker; the generated operation signatures and many imported helpers were not provided, so their exact behavior and any generator support cannot be established.",
+      "The proposed upload, URL-copy, download, and copy-option findings grouped several separate behaviors on the same path and symbol. Revisions isolate one behavior per identity; other branches in those functions are not verified as separately countable findings under path-and-symbol keys.",
+      "The pyproject.toml header says generated even though it is build metadata; it is not evidence that the separately captured implementation modules are generated. The visible swagger README documents generation-time directives, but no corresponding generated output or execution of the directives was supplied.",
+      "No executable body of BlobClient.upload_blob_from_url is present in the captured _blob_client.py excerpt; its docstring is insufficient to classify implementation behavior."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/__init__.py",
+      "startLine": 1,
+      "endLine": 283,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c4efa78630c9f6fef9de3c4cdf1391696206baa43c5e8cefd68e81136470bef9"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client.py",
+      "startLine": 1,
+      "endLine": 3488,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "e28a00c43554f2bad4ddab1f9a908425d4e786b54e72bf8871030e463c4cfc9d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_client_helpers.py",
+      "startLine": 1,
+      "endLine": 1232,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "855e8f122e6f5698d4898030d3b156ed2eca7c3e1c7887d70349999b807d1451"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_service_client.py",
+      "startLine": 1,
+      "endLine": 892,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b01e58d09c25dc558e63f5ecb65c3844f26aba178ceb60dc42570eb7b02ae8a4"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_blob_service_client_helpers.py",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c89124d5fec8a23c5852a1217dcf569148d45280712ad3026a0309710399797b"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_container_client.py",
+      "startLine": 1,
+      "endLine": 1755,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "ea7ec3f920db6ce4f75a295c5250265bf1838d7220b06f53b4d456782b84bbf5"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_container_client_helpers.py",
+      "startLine": 1,
+      "endLine": 279,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f7a06729848ae74791e4d73188b1e5fed4b5908118037ca3c7b028657131c005"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_deserialize.py",
+      "startLine": 1,
+      "endLine": 266,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "767c60adf30fb2f6acfd1e959094018827e362cd00f67103fa7c8d075fd39f94"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_download.py",
+      "startLine": 1,
+      "endLine": 1005,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "60f6229e61ed08660c72fa8a6ed60e6f109917e9f12a9a1b6feb3ce7c6a479fe"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_encryption.py",
+      "startLine": 1,
+      "endLine": 1291,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "07be1ffdd19c12202466b94ab9c2a05109668f6bf16f4243d1c7d111c28fb43b"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_lease.py",
+      "startLine": 1,
+      "endLine": 347,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "bdc1b74f5a34959280c20ff0a23bdf0a210d3e58deb89fb8665cb2b891445ff2"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_list_blobs_helper.py",
+      "startLine": 1,
+      "endLine": 651,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "95b93bec6c9be8e0979de1d8dc912659b8b1b485920012389552941eaa7c72a3"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_models.py",
+      "startLine": 1,
+      "endLine": 1719,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "671a9bd918caa0c0369135f90df5b36a983b3f74915b90af32ff6924189b2eba"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_quick_query_helper.py",
+      "startLine": 1,
+      "endLine": 188,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c0da027e9445cc3aa1019e246bf61fb2fd8d6fc00cc6e6f668e30ebaf7f07708"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_serialize.py",
+      "startLine": 1,
+      "endLine": 287,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "1b74d3d7a35be4fefc6a9d7ad75e9dbe4ae82ea8ea9c51dd518ca443f23caa32"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_session.py",
+      "startLine": 1,
+      "endLine": 466,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d55c290c67c537aa7728d349e59ad14aaa954621376b4730de143bc10ec74ead"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/__init__.py",
+      "startLine": 1,
+      "endLine": 54,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "cfa73fdcecee12ad6703187f29e9e21be4f1df92d3ac19e0aad4e41e930c6fe5"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/authentication.py",
+      "startLine": 1,
+      "endLine": 262,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "4cb68e03983bb10ae5dd7514161c5e371309775b09a02fee8dd4018d83a461ca"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/avro_io.py",
+      "startLine": 1,
+      "endLine": 437,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "829a2b0e0a7de507143baeb0d344b38e7f57919e4efafa2e53e9eb7657fb8782"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/avro_io_async.py",
+      "startLine": 1,
+      "endLine": 420,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b1ab709631bda67df2c06ad05c74508d21237ff709f54f341bbe535ffd130b81"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/datafile.py",
+      "startLine": 1,
+      "endLine": 260,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "2b13da3b6fd4307fa922f090ac2878a07080bb245f93d43ac0b03e47726e8970"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/datafile_async.py",
+      "startLine": 1,
+      "endLine": 209,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "60d4a0a68a52595474490c38146e6ea7958eea2c5d9ed1fc2a374e60520f7f00"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/avro/schema.py",
+      "startLine": 1,
+      "endLine": 1158,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "467c9b995f6dc77febc63c30df5d7bb47e5c207c5dac523d491d0a7e8869594d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/base_client.py",
+      "startLine": 1,
+      "endLine": 533,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "79a35404c38c9bbc15e4e3b6afc2bca1a6d4bfe9cb2701e1fa8778738c6f6bb1"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/base_client_async.py",
+      "startLine": 1,
+      "endLine": 297,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "209cf19bdee625745bb191e52d9c3527280042163bcdf7e6737ec6bb710fdbc4"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/models.py",
+      "startLine": 1,
+      "endLine": 601,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "16d0158714778e808aac7f1c105f33cbcbe4b8ad7decadae522b3b59b3652a7a"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/parser.py",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f2c94aacc12c7700c174fcc59aa686fa4cb0167ded38e6600b2264ba31f4f731"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/policies.py",
+      "startLine": 1,
+      "endLine": 944,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b0c85cbb333b30710b883d7e6bba9d211e2e1da5318f52879f4dcc422b99381d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/policies_async.py",
+      "startLine": 1,
+      "endLine": 341,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "bc7d928e4e281d51794b1d506ffc50d941af7cfdeb5fecc1f53faffaaa7079c0"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/request_handlers.py",
+      "startLine": 1,
+      "endLine": 278,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b1d6916723cff9f60c2b01a17631ee0fdf5d05e09823dca7b161d71ca3165682"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/response_handlers.py",
+      "startLine": 1,
+      "endLine": 231,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "66c093d4e4be84e4e60fc572467cf3aaaed0bed9f1d4e165347ae4aabe42c091"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/shared_access_signature.py",
+      "startLine": 1,
+      "endLine": 281,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "46ddc3e8b147775c996e6fdd64aa9e16ec349d9d270b60fcb4a6bee2ed16d8a3"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/streams.py",
+      "startLine": 1,
+      "endLine": 565,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a09476af0d78023dde013b8a48d040565edd1b8d0b733d10add26a675caf8fea"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/streams_async.py",
+      "startLine": 1,
+      "endLine": 210,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "451753e34e267b8e529c0e9a90b676354015d34aa165c5f3a1971cb0ffe930a3"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/uploads.py",
+      "startLine": 1,
+      "endLine": 620,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "0cf7739c83363f52831b9163f65ba252775869e2a6e4f25080b85465f415ab7a"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/uploads_async.py",
+      "startLine": 1,
+      "endLine": 480,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d269e15c92595cad19c1eaf6d123dd28e9e23be2642197103cfb568f186b945d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared/validation.py",
+      "startLine": 1,
+      "endLine": 112,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "07551afc15702436b0d49f58a725b53595f4aa2c2fa0383f081959e7f47d8434"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_shared_access_signature.py",
+      "startLine": 1,
+      "endLine": 832,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "0487de62c26f65af113cbbba62b7e9d771bd10714be3e3a3e8c76ab61c748660"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_transfer_native.py",
+      "startLine": 1,
+      "endLine": 658,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9c380f88ad8d6da68d305c06873c44de358cf1445528f59d72376a4994ea43dc"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/_upload_helpers.py",
+      "startLine": 1,
+      "endLine": 445,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9f79ca3095f0944d83348f329062feb12f2365bc2590f0aeed5d33331582e5a0"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/__init__.py",
+      "startLine": 1,
+      "endLine": 172,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9e6de1a7c3fffad84e9c5a91ea7837f4e678a6525c5016a4499562be9d52d621"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_blob_client_async.py",
+      "startLine": 1,
+      "endLine": 3495,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "043450e8960f8452f361e7fbe100744209411d2c9f1850c8d17e902041473076"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_blob_service_client_async.py",
+      "startLine": 1,
+      "endLine": 888,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "080ca66d49753faa7a6fd43e111cd408120b01a45ab2163c26e0e7d38036f139"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_container_client_async.py",
+      "startLine": 1,
+      "endLine": 1754,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "5981857c2b2cb61b6def1d3aec94dd386de069a41c659be87e2a5965951ffc1c"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_download_async.py",
+      "startLine": 1,
+      "endLine": 946,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "6a101c7dee3081fe404087d95e6d1fc07e23d3dd75c0edd060483131c9c9691a"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_encryption_async.py",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "62fbbfb68d3bf00ae6e1494db0504220d0430a1a966c326d684b5eae3e9556ff"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_lease_async.py",
+      "startLine": 1,
+      "endLine": 352,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "17627f508b7600000e175a151add443efb2b9b4ec57299c789e220f0fe1b310f"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_list_blobs_helper.py",
+      "startLine": 1,
+      "endLine": 382,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a72f106b566157d32fa3d52fc1ea8c78f63e0a1df54f6563ac99204c203dc364"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_models.py",
+      "startLine": 1,
+      "endLine": 197,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "124b14ca4e185f0684ee58a696db7a1c6763c633d30037821a7f0c00ee61c988"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_quick_query_helper_async.py",
+      "startLine": 1,
+      "endLine": 192,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "386dd3de1ff0121c77921b3f4b2f39a0753eaf2c2f3ff840c2127146343cec47"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_session_async.py",
+      "startLine": 1,
+      "endLine": 360,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "738b06e9695a8767593d216a07c4ea7fd254092b4870eaddb98bd105275ff914"
+    },
+    {
+      "path": "sdk/storage/azure-storage-blob/azure/storage/blob/aio/_upload_helpers.py",
+      "startLine": 1,
+      "endLine": 429,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "5cf05f50f2f5d3e4847d4e56d736f5b7f928550609e6560e0b049572432d2145"
+    }
+  ]
+}

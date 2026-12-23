@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "a01bc6d1-5c9a-47f8-a6f4-0337c92ce3f7",
+  "observedAt": "2026-12-17T03:01:56.719Z",
+  "identity": "dotnet:azure.resourcemanager.networksecurity:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.NetworkSecurity",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "0e7fef01eea896ed104f63b2e2d908b25401835b"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 362,
+    "eligibleFiles": 346,
+    "capturedFiles": 1,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/src/Customize/Models/ClusterAssociationPatch.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.NetworkSecurity.Models\n{\n    public partial class ClusterAssociationPatch\n    {\n        // The generated AddTag/SetTags/RemoveTag fallback calls `new ClusterAssociationPatch(current.Properties)`,\n        // but the PATCH body uses ClusterAssociationUpdateProperties. Only carry over clusterResourceId, which\n        // ARM needs for linked authorization; omitting sku and workloadClusterGatewayIP leaves them unchanged.\n        internal ClusterAssociationPatch(ClusterAssociationProperties properties)\n            : this(new ClusterAssociationUpdateProperties { ClusterResourceId = properties?.ClusterResourceId })\n        {\n        }\n    }\n}\n",
+      "contentHash": "0c5d32a148ed2fa37f2b825d507b376a748ba657ddd1aa7533fcc3db60758a78",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/src/Customize/Models/ClusterAssociationPatch.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "kind": "unknown",
+      "id": "324481e149c0cb7f8b38b62ab7a551131a5abc08a9fc1263f8b167078df5a91c"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/README.md",
+      "text": "# Azure Network Security management client library for .NET\n\nThis library supports managing Azure Network Security resources, including NeuroShield resources, protected resources, findings, mitigations, and summaries.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Azure.ResourceManager.NetworkSecurity management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.NetworkSecurity --prerelease\n```\n\n### Prerequisites\n\n* You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n### Updating a fabric with a Content Safety connection\n\nA fabric read returns the Content Safety endpoint but never its API key. When passing read-back\n`AgentFabricData` to `CreateOrUpdate` for an unrelated change, keeping the unchanged `Endpoint`\nwith `ApiKey` omitted preserves the saved connection. Omitting `ContentInspectionProfile` by\nsetting it to `null`, or sending an empty `new ContentInspectionProfile()`, also preserves the\nconnection. Changing `Endpoint` without `ApiKey`, or supplying an empty `ApiKey`, is rejected.\nTo rotate the key or change the endpoint, supply both `Endpoint` and a nonempty `ApiKey`.\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "07a75aa32c51fffcdc990d91c637b7ae0cfc7ba39ae53e4523297acb7e429347",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/README.md"
+    },
+    {
+      "path": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/src/Azure.ResourceManager.NetworkSecurity.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>Azure Resource Manager client library for managing Azure Network Security resources, including NeuroShield resources, protected resources, findings, mitigations, and summaries.</Description>\n    <AssemblyTitle>Azure Network Security management client library</AssemblyTitle>\n    <Version>1.0.0-beta.3</Version>\n    <PackageTags>Azure.ResourceManager.NetworkSecurity</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "26d0af44ea90fe15492362770111f1bcffbc2bb500b7a67e99dcf83e477337b2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/src/Azure.ResourceManager.NetworkSecurity.csproj"
+    },
+    {
+      "path": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/tsp-location.yaml",
+      "text": "directory: specification/networksecurity/resource-manager/Microsoft.NetworkSecurity\ncommit: 7dd918370f45a31df1eadc9b33402272e595c295\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "9e115b7abe70e9742b8957eea32ae2d0356993f0814cfa1833144eeb1c4df4e0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "4afce5d362bc03b4f94db9ba914ffa0da13c1f982878ede96bfd48b094c6cae0",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "8901b79bd2ce6fea68eb4df51acae50f6574aa652fddfb435da446cc213b60e9",
+        "category": "Model overrides",
+        "subtype": "Patch constructor accepting read-model properties",
+        "explanation": "Adds an internal ClusterAssociationPatch constructor accepting ClusterAssociationProperties and delegates with a new ClusterAssociationUpdateProperties containing only the null-safe ClusterResourceId. It does not copy sku or workloadClusterGatewayIP, so this adapter does not populate those update fields.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The nonempty constructor initializer is in src/Customize/Models outside Generated/, which establishes handwritten provenance under the supplied .NET folder rule even though the evidence kind is unknown. A generator could plausibly provide a read-to-patch constructor with an explicit field projection.",
+        "symbols": [
+          "ClusterAssociationPatch.ClusterAssociationPatch(ClusterAssociationProperties)"
+        ],
+        "evidence": [
+          {
+            "id": "324481e149c0cb7f8b38b62ab7a551131a5abc08a9fc1263f8b167078df5a91c",
+            "startLine": 13,
+            "endLine": 16
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "8901b79bd2ce6fea68eb4df51acae50f6574aa652fddfb435da446cc213b60e9",
+        "status": "revised",
+        "reason": "The constructor and its selective projection are supported by the cited code, and its location outside src/Generated/ establishes handwritten provenance under the supplied .NET folder rule. However, the proposed 'yes' for generator addressability assumes a reusable read-to-patch projection despite the service-specific selection of ClusterResourceId; the supplied evidence does not establish whether that behavior can be generated generally. The comment's assertion about generated tag fallbacks is not independently substantiated by a supplied call site.",
+        "finding": {
+          "key": "8901b79bd2ce6fea68eb4df51acae50f6574aa652fddfb435da446cc213b60e9",
+          "category": "Model overrides",
+          "subtype": "Patch constructor accepting read-model properties",
+          "explanation": "An internal ClusterAssociationPatch constructor accepts ClusterAssociationProperties and delegates to another constructor with a new ClusterAssociationUpdateProperties whose ClusterResourceId is copied null-safely from the input; no other update properties are populated in this initializer.",
+          "pattern": "model-alternate-constructors",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The nonempty constructor is in src/Customize/Models/ClusterAssociationPatch.cs, outside src/Generated/, which the supplied .NET folder rule identifies as handwritten even though the evidence kind is unknown.",
+          "symbols": [
+            "ClusterAssociationPatch.ClusterAssociationPatch(ClusterAssociationProperties)"
+          ],
+          "evidence": [
+            {
+              "id": "324481e149c0cb7f8b38b62ab7a551131a5abc08a9fc1263f8b167078df5a91c",
+              "startLine": 13,
+              "endLine": 16
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial collection supplies one source file out of 346 eligible files; no package-wide absence claim is made.",
+      "The source comment describes generated tag-helper callers and linked authorization, but neither those callers nor the target constructor and serializer are supplied. Invocation, wire omission, and service-side preservation are not independently demonstrated.",
+      "README guidance about Content Safety connection updates is not accompanied by implementing source and does not support additional customization findings. No evidence establishes earlier-release API preservation.",
+      "Only one of 346 eligible source files was captured, with partial coverage; no conclusion about customization absence elsewhere in the library follows.",
+      "The generated tag fallback call sites and the definitions or implementations of ClusterAssociationProperties, ClusterAssociationUpdateProperties, and the delegated constructor were not supplied. The comment's statements about ARM requirements, unchanged fields, and the fallback cannot be verified from these lines; the observable behavior is the selective constructor argument projection.",
+      "The README describes a different fabric connection scenario and does not substantiate another customization in this captured C# file. The project version 1.0.0-beta.3 and supplied latest release 1.0.0-beta.2 do not establish an earlier-release API preservation shim here."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/networksecurity/Azure.ResourceManager.NetworkSecurity/src/Customize/Models/ClusterAssociationPatch.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0c5d32a148ed2fa37f2b825d507b376a748ba657ddd1aa7533fcc3db60758a78"
+    }
+  ]
+}

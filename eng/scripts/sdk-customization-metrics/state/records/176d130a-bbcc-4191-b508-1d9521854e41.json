@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": 1,
+  "id": "176d130a-bbcc-4191-b508-1d9521854e41",
+  "observedAt": "2026-12-17T00:53:35.292Z",
+  "identity": "dotnet:azure.resourcemanager.iothub:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.IotHub",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/iothub/Azure.ResourceManager.IotHub"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "16e5bc5ec4a9b7cc527682451b13e1973b257ef9"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 288,
+    "eligibleFiles": 271,
+    "capturedFiles": 9,
+    "skipped": [
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointConnectionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationData.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Mocking/MockableIotHubArmClient.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubCertificateProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubCertificatePropertiesWithNonce.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubTestRouteResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/PrivateLinkResources.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/RoutingTwin.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/RoutingTwinProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/RestOperations/PrivateLinkResources.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllAsyncCollectionResultOfT.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.IotHub.Models;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    internal partial class PrivateLinkResourcesGetAllAsyncCollectionResultOfT : AsyncPageable<IotHubPrivateEndpointGroupInformationData>\n    {\n        private readonly PrivateLinkResources _client;\n        private readonly Guid _subscriptionId;\n        private readonly string _resourceGroupName;\n        private readonly string _resourceName;\n        private readonly RequestContext _context;\n        private readonly string _diagnosticScope;\n\n        public PrivateLinkResourcesGetAllAsyncCollectionResultOfT(PrivateLinkResources client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)\n        {\n            _client = client;\n            _subscriptionId = subscriptionId;\n            _resourceGroupName = resourceGroupName;\n            _resourceName = resourceName;\n            _context = context;\n            _diagnosticScope = diagnosticScope;\n        }\n\n        public override async IAsyncEnumerable<Page<IotHubPrivateEndpointGroupInformationData>> AsPages(string continuationToken, int? pageSizeHint)\n        {\n            Response response = await GetNextResponseAsync(pageSizeHint, null).ConfigureAwait(false);\n            Models.PrivateLinkResources result = Models.PrivateLinkResources.FromResponse(response);\n            yield return Page<IotHubPrivateEndpointGroupInformationData>.FromValues((IReadOnlyList<IotHubPrivateEndpointGroupInformationData>)result.Value, null, response);\n        }\n\n        private async ValueTask<Response> GetNextResponseAsync(int? pageSizeHint, string continuationToken)\n        {\n            HttpMessage message = _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _resourceName, _context);\n            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);\n            scope.Start();\n            try\n            {\n                return await _client.Pipeline.ProcessMessageAsync(message, _context).ConfigureAwait(false);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "351b6c01c5a724431bc81ea64192d15ef9dc373e336dbdb86c15a46361d3d0bf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "kind": "handwritten-marker",
+      "id": "cd4e0ec70dea85ec4ac62cc3260d39642a3de7091e6338513d3ca0c838fcf2fe"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllCollectionResultOfT.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.IotHub.Models;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    internal partial class PrivateLinkResourcesGetAllCollectionResultOfT : Pageable<IotHubPrivateEndpointGroupInformationData>\n    {\n        private readonly PrivateLinkResources _client;\n        private readonly Guid _subscriptionId;\n        private readonly string _resourceGroupName;\n        private readonly string _resourceName;\n        private readonly RequestContext _context;\n        private readonly string _diagnosticScope;\n\n        public PrivateLinkResourcesGetAllCollectionResultOfT(PrivateLinkResources client, Guid subscriptionId, string resourceGroupName, string resourceName, RequestContext context, string diagnosticScope) : base(context?.CancellationToken ?? default)\n        {\n            _client = client;\n            _subscriptionId = subscriptionId;\n            _resourceGroupName = resourceGroupName;\n            _resourceName = resourceName;\n            _context = context;\n            _diagnosticScope = diagnosticScope;\n        }\n\n        public override IEnumerable<Page<IotHubPrivateEndpointGroupInformationData>> AsPages(string continuationToken, int? pageSizeHint)\n        {\n            Response response = GetNextResponse(pageSizeHint, null);\n            Models.PrivateLinkResources result = Models.PrivateLinkResources.FromResponse(response);\n            yield return Page<IotHubPrivateEndpointGroupInformationData>.FromValues((IReadOnlyList<IotHubPrivateEndpointGroupInformationData>)result.Value, null, response);\n        }\n\n        private Response GetNextResponse(int? pageSizeHint, string continuationToken)\n        {\n            HttpMessage message = _client.CreateGetAllRequest(_subscriptionId, _resourceGroupName, _resourceName, _context);\n            using DiagnosticScope scope = _client.ClientDiagnostics.CreateScope(_diagnosticScope);\n            scope.Start();\n            try\n            {\n                return _client.Pipeline.ProcessMessage(message, _context);\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "f51799bdb44abeb5c1347320a71252b2fca1d096eb1195fdd48afcea14b0570f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "kind": "handwritten-marker",
+      "id": "d2c73df7abb7d6bf3aefd3a5e5d9562062a59527b4fd1fc7b6b62be52d08bec2"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/EventHubConsumerGroupInfoData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // The converted TypeSpec keeps the Event Hub consumer group payload's JSON \"properties\" bag as a\n    // dictionary-shaped model member. This partial preserves the previous SDK's ability to expose that\n    // bag directly as raw BinaryData values, which is useful because the service can add properties that\n    // are not represented by strongly typed generated members.\n    /// <summary> The properties of the EventHubConsumerGroupInfo object. </summary>\n    public partial class EventHubConsumerGroupInfoData\n    {\n        /// <summary> The properties. </summary>\n        public IReadOnlyDictionary<string, BinaryData> Properties { get; }\n    }\n}\n",
+      "contentHash": "d706506546a47df969148b2e6d24af533d8279bed6d51201536c63a6743f6c40",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/EventHubConsumerGroupInfoData.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "5d13146f4c97447a66291e6cbec3fd885ccd21dfe97396647a1d3f27d26fb16a"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // Certificate create/update also exposed If-Match as string in the previous GA surface. The TypeSpec\n    // generated method correctly models the header as ETag, but keeping this adapter avoids a source\n    // break for existing callers and keeps the compatibility behavior scoped to method overloads rather\n    // than changing the generated model or REST operation.\n    /// <summary>\n    /// A class representing a collection of <see cref=\"IotHubCertificateDescriptionResource\"/> and their operations.\n    /// Each <see cref=\"IotHubCertificateDescriptionResource\"/> in the collection will belong to the same instance of <see cref=\"IotHubDescriptionResource\"/>.\n    /// To get a <see cref=\"IotHubCertificateDescriptionCollection\"/> instance call the GetIotHubCertificateDescriptions method from an instance of <see cref=\"IotHubDescriptionResource\"/>.\n    /// </summary>\n    public partial class IotHubCertificateDescriptionCollection\n    {\n        /// <summary>\n        /// Adds new or replaces existing certificate.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> CertificateDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"certificateName\"> The name of the certificate. </param>\n        /// <param name=\"data\"> The certificate body. </param>\n        /// <param name=\"ifMatch\"> ETag of the Certificate. Do not specify for creating a brand new certificate. Required to update an existing certificate. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<IotHubCertificateDescriptionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string certificateName, IotHubCertificateDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => await CreateOrUpdateAsync(waitUntil, certificateName, data, ToETag(ifMatch), cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Adds new or replaces existing certificate.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> CertificateDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"certificateName\"> The name of the certificate. </param>\n        /// <param name=\"data\"> The certificate body. </param>\n        /// <param name=\"ifMatch\"> ETag of the Certificate. Do not specify for creating a brand new certificate. Required to update an existing certificate. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<IotHubCertificateDescriptionResource> CreateOrUpdate(WaitUntil waitUntil, string certificateName, IotHubCertificateDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => CreateOrUpdate(waitUntil, certificateName, data, ToETag(ifMatch), cancellationToken);\n\n        private static ETag? ToETag(string value) => value is null ? default(ETag?) : new ETag(value);\n    }\n}\n",
+      "contentHash": "ce6639f5f1ac732d09b8d6e8cd4befcc4cca6b90e1cf57928ce5d009f9b71ab8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "kind": "handwritten-marker",
+      "id": "edcf7c90277be5a56bc9d4aab8fe06fb0c4c729945e3afdb6fa869311f419d0a"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // Certificate update on the resource type needs the same string If-Match compatibility as collection\n    // create/update. The overload is intentionally implemented by converting to ETag and forwarding to the\n    // generated method, which means future generator changes to polling, diagnostics, or request creation\n    // are still picked up automatically.\n    /// <summary>\n    /// A class representing a IotHubCertificateDescription along with the instance operations that can be performed on it.\n    /// If you have a <see cref=\"ResourceIdentifier\"/> you can construct a <see cref=\"IotHubCertificateDescriptionResource\"/> from an instance of <see cref=\"ArmClient\"/> using the GetResource method.\n    /// Otherwise you can get one from its parent resource <see cref=\"IotHubDescriptionResource\"/> using the GetIotHubCertificateDescriptions method.\n    /// </summary>\n    public partial class IotHubCertificateDescriptionResource\n    {\n        /// <summary>\n        /// Update a IotHubCertificateDescription.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> CertificateDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubCertificateDescriptionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"data\"> The certificate body. </param>\n        /// <param name=\"ifMatch\"> ETag of the Certificate. Do not specify for creating a brand new certificate. Required to update an existing certificate. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<IotHubCertificateDescriptionResource>> UpdateAsync(WaitUntil waitUntil, IotHubCertificateDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => await UpdateAsync(waitUntil, data, ToETag(ifMatch), cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Update a IotHubCertificateDescription.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}/certificates/{certificateName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> CertificateDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubCertificateDescriptionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"data\"> The certificate body. </param>\n        /// <param name=\"ifMatch\"> ETag of the Certificate. Do not specify for creating a brand new certificate. Required to update an existing certificate. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<IotHubCertificateDescriptionResource> Update(WaitUntil waitUntil, IotHubCertificateDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => Update(waitUntil, data, ToETag(ifMatch), cancellationToken);\n\n        private static ETag? ToETag(string value) => value is null ? default(ETag?) : new ETag(value);\n    }\n}\n",
+      "contentHash": "b03147d9a1a4b5bd3e31ee4c8e7e7120e09be720964b749eee1f7f78cd8d968e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionResource.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "kind": "handwritten-marker",
+      "id": "237fe683752521197347776032382a11e340d6f7c14fe7e3f73d51f60aab5c26"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // The generated ARM method uses Azure.Core.ETag for If-Match, which is the preferred Azure SDK type.\n    // The previous GA IoT Hub package exposed the same header as string on hub create/update, so removing\n    // the string overload would force existing callers to change source. This overload is a thin adapter:\n    // it converts string to nullable ETag and delegates to generated code so request construction,\n    // diagnostics, and long-running-operation handling stay centralized.\n    /// <summary>\n    /// A class representing a collection of <see cref=\"IotHubDescriptionResource\"/> and their operations.\n    /// Each <see cref=\"IotHubDescriptionResource\"/> in the collection will belong to the same instance of <see cref=\"ResourceGroupResource\"/>.\n    /// To get a <see cref=\"IotHubDescriptionCollection\"/> instance call the GetIotHubDescriptions method from an instance of <see cref=\"ResourceGroupResource\"/>.\n    /// </summary>\n    public partial class IotHubDescriptionCollection\n    {\n        /// <summary>\n        /// Create or update the metadata of an Iot hub. The usual pattern to modify a property is to retrieve the IoT hub metadata and security metadata, and then combine them with the modified values in a new body to update the IoT hub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> IotHubDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"resourceName\"> The name of the IoT hub. </param>\n        /// <param name=\"data\"> The IoT hub metadata and security metadata. </param>\n        /// <param name=\"ifMatch\"> ETag of the IoT Hub. Do not specify for creating a brand new IoT Hub. Required to update an existing IoT Hub. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<IotHubDescriptionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string resourceName, IotHubDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => await CreateOrUpdateAsync(waitUntil, resourceName, data, ToETag(ifMatch), cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Create or update the metadata of an Iot hub. The usual pattern to modify a property is to retrieve the IoT hub metadata and security metadata, and then combine them with the modified values in a new body to update the IoT hub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> IotHubDescriptions_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"resourceName\"> The name of the IoT hub. </param>\n        /// <param name=\"data\"> The IoT hub metadata and security metadata. </param>\n        /// <param name=\"ifMatch\"> ETag of the IoT Hub. Do not specify for creating a brand new IoT Hub. Required to update an existing IoT Hub. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<IotHubDescriptionResource> CreateOrUpdate(WaitUntil waitUntil, string resourceName, IotHubDescriptionData data, string ifMatch, CancellationToken cancellationToken = default)\n            => CreateOrUpdate(waitUntil, resourceName, data, ToETag(ifMatch), cancellationToken);\n\n        private static ETag? ToETag(string value) => value is null ? default(ETag?) : new ETag(value);\n    }\n}\n",
+      "contentHash": "b57abd058fbd3cbf94c5dd964b67dee983be9e1daf4ac776c1d27e79d5c78d0d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 77,
+      "kind": "handwritten-marker",
+      "id": "5aa694c5d9910683148476c42c90a3755951677cdf04e18089efd582c308303c"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager;\nusing Azure.ResourceManager.Resources;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // These shims intentionally preserve public API shapes from the pre-TypeSpec IoT Hub management\n    // package. The TypeSpec-generated ARM surface is more strictly aligned with the resource model, but\n    // several GA callers rely on older method names, collection entry points, and string-based If-Match\n    // overloads. Keeping these members in custom partials lets the generated code remain regeneration-safe\n    // while maintaining source and binary compatibility for existing customers.\n    /// <summary>\n    /// A class representing a IotHubDescription along with the instance operations that can be performed on it.\n    /// If you have a <see cref=\"ResourceIdentifier\"/> you can construct a <see cref=\"IotHubDescriptionResource\"/> from an instance of <see cref=\"ArmClient\"/> using the GetResource method.\n    /// Otherwise you can get one from its parent resource <see cref=\"ResourceGroupResource\"/> using the GetIotHubDescriptions method.\n    /// </summary>\n    [CodeGenSuppress(\"Delete\", typeof(WaitUntil), typeof(CancellationToken))]\n    [CodeGenSuppress(\"DeleteAsync\", typeof(WaitUntil), typeof(CancellationToken))]\n    public partial class IotHubDescriptionResource\n    {\n        // The lower-case \"iotHubs\" route segment is required to keep the generated swagger identical to\n        // the checked-in OpenAPI. With that segment casing, the generator no longer treats these private\n        // endpoint operations as normal child-resource collection methods on the parent resource. These\n        // helpers restore the previous parameterless collection accessors and single-name forwarding\n        // methods by using the parent IoT Hub resource identifier as the missing resourceName.\n        /// <summary> Gets a collection of IotHubPrivateEndpointConnectionResources in the IotHubDescription. </summary>\n        public virtual IotHubPrivateEndpointConnectionCollection GetIotHubPrivateEndpointConnections()\n            => GetCachedClient(client => new IotHubPrivateEndpointConnectionCollection(client, Id));\n\n        /// <summary>\n        /// Get private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubPrivateEndpointConnectionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [ForwardsClientCalls]\n        public virtual async Task<Response<IotHubPrivateEndpointConnectionResource>> GetIotHubPrivateEndpointConnectionAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n            => await GetIotHubPrivateEndpointConnections().GetAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Get private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubPrivateEndpointConnectionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [ForwardsClientCalls]\n        public virtual Response<IotHubPrivateEndpointConnectionResource> GetIotHubPrivateEndpointConnection(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n            => GetIotHubPrivateEndpointConnections().Get(privateEndpointConnectionName, cancellationToken);\n\n        /// <summary> Gets a collection of IotHubPrivateEndpointGroupInformationResources in the IotHubDescription. </summary>\n        public virtual IotHubPrivateEndpointGroupInformationCollection GetAllIotHubPrivateEndpointGroupInformation()\n            => GetCachedClient(client => new IotHubPrivateEndpointGroupInformationCollection(client, Id));\n\n        /// <summary>\n        /// Get the specified private link resource for the given IotHub\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateLinkResources/{groupId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupIdInformations_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubPrivateEndpointGroupInformationResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"groupId\"> The name of the private link resource. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [ForwardsClientCalls]\n        public virtual async Task<Response<IotHubPrivateEndpointGroupInformationResource>> GetIotHubPrivateEndpointGroupInformationAsync(string groupId, CancellationToken cancellationToken = default)\n            => await GetAllIotHubPrivateEndpointGroupInformation().GetAsync(groupId, cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Get the specified private link resource for the given IotHub\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateLinkResources/{groupId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupIdInformations_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubPrivateEndpointGroupInformationResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"groupId\"> The name of the private link resource. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [ForwardsClientCalls]\n        public virtual Response<IotHubPrivateEndpointGroupInformationResource> GetIotHubPrivateEndpointGroupInformation(string groupId, CancellationToken cancellationToken = default)\n            => GetAllIotHubPrivateEndpointGroupInformation().Get(groupId, cancellationToken);\n        /// <summary>\n        /// Delete an IoT hub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> IotHubDescriptions_Delete. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubDescriptionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<IotHubDescriptionResource>> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _iotHubResourceClientDiagnostics.CreateScope(\"IotHubDescriptionResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _iotHubResourceRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                IotHubArmOperation<IotHubDescriptionResource> operation = new IotHubArmOperation<IotHubDescriptionResource>(\n                    new IotHubDescriptionResourceOperationSource(Client),\n                    _iotHubResourceClientDiagnostics,\n                    Pipeline,\n                    message.Request,\n                    response,\n                    OperationFinalStateVia.Location);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n        /// <summary>\n        /// Delete an IoT hub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/IotHubs/{resourceName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> IotHubDescriptions_Delete. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"IotHubDescriptionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<IotHubDescriptionResource> Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _iotHubResourceClientDiagnostics.CreateScope(\"IotHubDescriptionResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _iotHubResourceRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                IotHubArmOperation<IotHubDescriptionResource> operation = new IotHubArmOperation<IotHubDescriptionResource>(\n                    new IotHubDescriptionResourceOperationSource(Client),\n                    _iotHubResourceClientDiagnostics,\n                    Pipeline,\n                    message.Request,\n                    response,\n                    OperationFinalStateVia.Location);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    operation.WaitForCompletion(cancellationToken);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "3319c815e757cbb789228d9eb7f1882f26f4cda3403277d11458563de4b4eb39",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionResource.cs",
+      "startLine": 1,
+      "endLine": 260,
+      "kind": "handwritten-marker",
+      "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing Azure.Core;\nusing Azure.ResourceManager;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // GroupIdInformation is defined in TypeSpec, but its operations are scoped out of C# generation to\n    // avoid duplicate data-returning methods on IotHubDescriptionResource. This partial restores the\n    // stable child-resource ArmClient entry point and delegates to the custom mockable client wrapper.\n    public static partial class IotHubExtensions\n    {\n        /// <summary> Gets an object representing a <see cref=\"IotHubPrivateEndpointGroupInformationResource\"/> along with the instance operations that can be performed on it but with no data. </summary>\n        /// <param name=\"client\"> The <see cref=\"ArmClient\"/> the method will execute against. </param>\n        /// <param name=\"id\"> The resource ID of the resource to get. </param>\n        public static IotHubPrivateEndpointGroupInformationResource GetIotHubPrivateEndpointGroupInformationResource(this ArmClient client, ResourceIdentifier id)\n        {\n            Argument.AssertNotNull(client, nameof(client));\n\n            return GetMockableIotHubArmClient(client).GetIotHubPrivateEndpointGroupInformationResource(id);\n        }\n    }\n}\n",
+      "contentHash": "36d98aba888091f1f3ccc0ecdcc37fe8ef8b8b6b30f6e24116dc3b745ef71bba",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubExtensions.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "kind": "handwritten-marker",
+      "id": "456f8a384a889c55d0c8376cfc168048c88757d67294d112d732c90fca31cad3"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointConnectionCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Collections;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.IotHub\n{\n    // Customization justification:\n    // The swagger-compatible route casing makes the generated collection require resourceName on every\n    // operation. The previous GA collection was already scoped to a single IoT Hub resource, so callers\n    // only supplied the private endpoint connection name. These overloads preserve that parent-scoped\n    // collection experience by deriving the IoT Hub name from Id.Name and delegating to the generated\n    // REST client/child resource operations.\n    /// <summary>\n    /// A class representing a collection of <see cref=\"IotHubPrivateEndpointConnectionResource\"/> and their operations.\n    /// Each <see cref=\"IotHubPrivateEndpointConnectionResource\"/> in the collection will belong to the same instance of <see cref=\"IotHubDescriptionResource\"/>.\n    /// To get a <see cref=\"IotHubPrivateEndpointConnectionCollection\"/> instance call the GetIotHubPrivateEndpointConnections method from an instance of <see cref=\"IotHubDescriptionResource\"/>.\n    /// </summary>\n    public partial class IotHubPrivateEndpointConnectionCollection\n    {\n        /// <summary>\n        /// Update the state of the specified private endpoint connection associated with the IotHub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"privateEndpointConnectionName\"> The name of the private endpoint connection. </param>\n        /// <param name=\"data\"> The private endpoint connection data. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<IotHubPrivateEndpointConnectionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string privateEndpointConnectionName, IotHubPrivateEndpointConnectionData data, CancellationToken cancellationToken = default)\n            => await GetChildResource(privateEndpointConnectionName).UpdateAsync(waitUntil, data, cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Update the state of the specified private endpoint connection associated with the IotHub.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"privateEndpointConnectionName\"> The name of the private endpoint connection. </param>\n        /// <param name=\"data\"> The private endpoint connection data. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<IotHubPrivateEndpointConnectionResource> CreateOrUpdate(WaitUntil waitUntil, string privateEndpointConnectionName, IotHubPrivateEndpointConnectionData data, CancellationToken cancellationToken = default)\n            => GetChildResource(privateEndpointConnectionName).Update(waitUntil, data, cancellationToken);\n\n        /// <summary>\n        /// Get private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<Response<IotHubPrivateEndpointConnectionResource>> GetAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n            => await GetChildResource(privateEndpointConnectionName).GetAsync(cancellationToken).ConfigureAwait(false);\n\n        /// <summary>\n        /// Get private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_Get. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual Response<IotHubPrivateEndpointConnectionResource> Get(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n            => GetChildResource(privateEndpointConnectionName).Get(cancellationToken);\n\n        /// <summary> Checks whether a private endpoint connection resource exists. </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<Response<bool>> ExistsAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n        {\n            NullableResponse<IotHubPrivateEndpointConnectionResource> response = await GetIfExistsAsync(privateEndpointConnectionName, cancellationToken).ConfigureAwait(false);\n            return Response.FromValue(response.HasValue, response.GetRawResponse());\n        }\n\n        /// <summary> Checks whether a private endpoint connection resource exists. </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual Response<bool> Exists(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n        {\n            NullableResponse<IotHubPrivateEndpointConnectionResource> response = GetIfExists(privateEndpointConnectionName, cancellationToken);\n            return Response.FromValue(response.HasValue, response.GetRawResponse());\n        }\n\n        /// <summary> Tries to get details for this private endpoint connection. </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<NullableResponse<IotHubPrivateEndpointConnectionResource>> GetIfExistsAsync(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            HttpMessage message = _privateEndpointConnectionsRestClient.CreateGetRequest(System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, context);\n            await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);\n            return CreateNullableResponse(message.Response);\n        }\n\n        /// <summary> Tries to get details for this private endpoint connection. </summary>\n        /// <param name=\"privateEndpointConnectionName\"> The private endpoint connection name. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual NullableResponse<IotHubPrivateEndpointConnectionResource> GetIfExists(string privateEndpointConnectionName, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            HttpMessage message = _privateEndpointConnectionsRestClient.CreateGetRequest(System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, privateEndpointConnectionName, context);\n            Pipeline.Send(message, context.CancellationToken);\n            return CreateNullableResponse(message.Response);\n        }\n\n        /// <summary>\n        /// List private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual AsyncPageable<IotHubPrivateEndpointConnectionResource> GetAllAsync(CancellationToken cancellationToken = default)\n        {\n            return new IotHubPrivateEndpointConnectionResourceAsyncPageable(this, cancellationToken);\n        }\n\n        /// <summary>\n        /// List private endpoint connection properties\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Devices/iotHubs/{resourceName}/privateEndpointConnections. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PrivateEndpointConnections_List. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2026-03-01-preview. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual Pageable<IotHubPrivateEndpointConnectionResource> GetAll(CancellationToken cancellationToken = default)\n        {\n            return Pageable<IotHubPrivateEndpointConnectionResource>.FromPages(GetAllPages(cancellationToken));\n        }\n\n        private IEnumerable<Page<IotHubPrivateEndpointConnectionResource>> GetAllPages(CancellationToken cancellationToken)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            yield return CreatePrivateEndpointConnectionPage(GetAllResponse(context));\n        }\n\n        private async Task<Response> GetAllResponseAsync(RequestContext context)\n        {\n            HttpMessage message = _privateEndpointConnectionsRestClient.CreateGetIotHubPrivateEndpointConnectionsRequest(System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n            await Pipeline.SendAsync(message, context.CancellationToken).ConfigureAwait(false);\n            return message.Response;\n        }\n\n        private Response GetAllResponse(RequestContext context)\n        {\n            HttpMessage message = _privateEndpointConnectionsRestClient.CreateGetIotHubPrivateEndpointConnectionsRequest(System.Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n            Pipeline.Send(message, context.CancellationToken);\n            return message.Response;\n        }\n\n        private Page<IotHubPrivateEndpointConnectionResource> CreatePrivateEndpointConnectionPage(Response response)\n        {\n            if (response.Status != 200)\n            {\n                throw new RequestFailedException(response);\n            }\n\n            List<IotHubPrivateEndpointConnectionResource> items = new List<IotHubPrivateEndpointConnectionResource>();\n            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);\n            foreach (JsonElement element in document.RootElement.EnumerateArray())\n            {\n                IotHubPrivateEndpointConnectionData data = IotHubPrivateEndpointConnectionData.DeserializeIotHubPrivateEndpointConnectionData(element, ModelSerializationExtensions.WireOptions);\n                items.Add(new IotHubPrivateEndpointConnectionResource(Client, data));\n            }\n\n            return Page<IotHubPrivateEndpointConnectionResource>.FromValues(items, null, response);\n        }\n\n        private IotHubPrivateEndpointConnectionResource GetChildResource(string privateEndpointConnectionName)\n        {\n            ResourceIdentifier resourceId = new ResourceIdentifier($\"{Id}/privateEndpointConnections/{privateEndpointConnectionName}\");\n            return new IotHubPrivateEndpointConnectionResource(Client, resourceId);\n        }\n\n        private NullableResponse<IotHubPrivateEndpointConnectionResource> CreateNullableResponse(Response response)\n        {\n            if (response.Status == 404)\n            {\n                return new NoValueResponse<IotHubPrivateEndpointConnectionResource>(response);\n            }\n\n            if (response.Status != 200)\n            {\n                throw new RequestFailedException(response);\n            }\n\n            IotHubPrivateEndpointConnectionData data = IotHubPrivateEndpointConnectionData.FromResponse(response);\n            return Response.FromValue(new IotHubPrivateEndpointConnectionResource(Client, data), response);\n        }\n\n        IEnumerator IEnumerable.GetEnumerator() => GetAll().GetEnumerator();\n\n        private sealed class IotHubPrivateEndpointConnectionResourceAsyncPageable : AsyncPageable<IotHubPrivateEndpointConnectionResource>\n        {\n            private readonly IotHubPrivateEndpointConnectionCollection _collection;\n\n            public IotHubPrivateEndpointConnectionResourceAsyncPageable(IotHubPrivateEndpointConnectionCollection collection, CancellationToken cancellationToken)\n                : base(cancellationToken)\n            {\n                _collection = collection;\n            }\n\n            public override async IAsyncEnumerable<Page<IotHubPrivateEndpointConnectionResource>> AsPages(string continuationToken = default, int? pageSizeHint = default)\n            {\n                if (continuationToken != null)\n                {\n                    yield break;\n                }\n\n                RequestContext context = new RequestContext { CancellationToken = CancellationToken };\n                yield return _collection.CreatePrivateEndpointConnectionPage(await _collection.GetAllResponseAsync(context).ConfigureAwait(false));\n            }\n        }\n    }\n}\n",
+      "contentHash": "69bb6eb2cd1697321576916ad52eb3fdd5f45e4bc664d252b5802ba27f5d5533",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointConnectionCollection.cs",
+      "startLine": 1,
+      "endLine": 291,
+      "kind": "handwritten-marker",
+      "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/README.md",
+      "text": "# Microsoft Azure IoT Hub management client library for .NET\n\nMicrosoft Azure IoT Hub is a managed service hosted in the cloud that acts as a central message hub for communication between an IoT application and its attached devices.\n\nThis library supports managing Microsoft Azure IoT Hub resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure IoT Hub management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.IotHub\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)..\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "3e64962c84c0d11dfb673d54b8dcaa982278c69f72cd361cd6370eb45dcbfa8f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/README.md"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Azure.ResourceManager.IotHub.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.3.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.2.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.IotHub</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Devices IotHub.</Description>\n    <PackageTags>azure;management;arm;resource manager;iothub</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "15a05fbf62a1a5c3c83df4a1ed33c60a97a9d7277cb4348cac9123ad766c6683",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/src/Azure.ResourceManager.IotHub.csproj"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/tsp-location.yaml",
+      "text": "directory: specification/iothub/resource-manager/Microsoft.Devices/IoTHub\ncommit: 5ee00f0f451f745b94e0022ec4143a39a113441a\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "804be5e3d049fac58b6287e447602debb2509e2fed53627015b2d325f3d15032",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/iothub/Azure.ResourceManager.IotHub/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "4e12333a4b6c2f083b772d58f5caa9f6a30bea494327eb6c2fcd4b6428b5f3bf",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b6094c06ddf195a39ea4115cafd47f85fd2ab854986c3b780807cfcf0c7a1bdd",
+        "category": "Pagination",
+        "subtype": "Non-paged envelope exposed as pageable",
+        "explanation": "The synchronous and asynchronous collection-result classes make one scoped list request, deserialize Models.PrivateLinkResources, and yield its Value as a single page with a null continuation token. Their AsPages implementations do not use the caller's continuation token or page-size hint to select a different request.",
+        "pattern": "single-page-pageable",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both complete pageable implementations are marked handwritten-marker and reside in src/Customization outside Generated. Adapting a non-paged envelope to one page is a reusable generation shape.",
+        "symbols": [
+          "PrivateLinkResourcesGetAllAsyncCollectionResultOfT.AsPages",
+          "PrivateLinkResourcesGetAllAsyncCollectionResultOfT.GetNextResponseAsync",
+          "PrivateLinkResourcesGetAllCollectionResultOfT.AsPages",
+          "PrivateLinkResourcesGetAllCollectionResultOfT.GetNextResponse"
+        ],
+        "evidence": [
+          {
+            "id": "cd4e0ec70dea85ec4ac62cc3260d39642a3de7091e6338513d3ca0c838fcf2fe",
+            "startLine": 35,
+            "endLine": 55
+          },
+          {
+            "id": "d2c73df7abb7d6bf3aefd3a5e5d9562062a59527b4fd1fc7b6b62be52d08bec2",
+            "startLine": 34,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "c414a624124c00ddd4a684fad1a6cd68940f8c9d72ca6616d54e669617b83d15",
+        "category": "Model overrides",
+        "subtype": "Retained raw properties dictionary",
+        "explanation": "Declares the public get-only Properties bag as IReadOnlyDictionary<string, BinaryData>, retaining the raw-value API described as belonging to the previous SDK instead of exposing only strongly typed generated members.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The property is declared in a handwritten-marker partial outside Generated; the accompanying compatibility description is consistent with the concrete raw dictionary declaration.",
+        "symbols": [
+          "EventHubConsumerGroupInfoData.Properties"
+        ],
+        "evidence": [
+          {
+            "id": "5d13146f4c97447a66291e6cbec3fd885ccd21dfe97396647a1d3f27d26fb16a",
+            "startLine": 11,
+            "endLine": 20
+          }
+        ]
+      },
+      {
+        "key": "000be352affd810f506ac63c4f49abbf481c15ec5a4c547e30467fde4bfd942f",
+        "category": "Convenience methods",
+        "subtype": "Earlier string If-Match overloads",
+        "explanation": "Preserves CreateOrUpdate and CreateOrUpdateAsync signatures accepting string ifMatch, maps null to nullable ETag and other values to new ETag, and forwards to the ETag overloads without replacing their operation handling.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The implemented adapters and ToETag helper live in src/Customization, with handwritten-marker provenance and a description of the previous GA string parameter.",
+        "symbols": [
+          "IotHubCertificateDescriptionCollection.CreateOrUpdate",
+          "IotHubCertificateDescriptionCollection.CreateOrUpdateAsync",
+          "IotHubCertificateDescriptionCollection.ToETag"
+        ],
+        "evidence": [
+          {
+            "id": "edcf7c90277be5a56bc9d4aab8fe06fb0c4c729945e3afdb6fa869311f419d0a",
+            "startLine": 12,
+            "endLine": 15
+          },
+          {
+            "id": "edcf7c90277be5a56bc9d4aab8fe06fb0c4c729945e3afdb6fa869311f419d0a",
+            "startLine": 45,
+            "endLine": 46
+          },
+          {
+            "id": "edcf7c90277be5a56bc9d4aab8fe06fb0c4c729945e3afdb6fa869311f419d0a",
+            "startLine": 70,
+            "endLine": 73
+          }
+        ]
+      },
+      {
+        "key": "06d9a2e6a355292c8203b763513e4dc71a874d40d6ca437f0fe5278a6a020e52",
+        "category": "Convenience methods",
+        "subtype": "Earlier resource update string header",
+        "explanation": "Retains Update and UpdateAsync with string ifMatch and converts the argument to nullable ETag before forwarding to the corresponding current overload.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These executable compatibility adapters and their conversion helper are in the handwritten-marker src/Customization resource partial, not Generated.",
+        "symbols": [
+          "IotHubCertificateDescriptionResource.Update",
+          "IotHubCertificateDescriptionResource.UpdateAsync",
+          "IotHubCertificateDescriptionResource.ToETag"
+        ],
+        "evidence": [
+          {
+            "id": "237fe683752521197347776032382a11e340d6f7c14fe7e3f73d51f60aab5c26",
+            "startLine": 12,
+            "endLine": 16
+          },
+          {
+            "id": "237fe683752521197347776032382a11e340d6f7c14fe7e3f73d51f60aab5c26",
+            "startLine": 49,
+            "endLine": 50
+          },
+          {
+            "id": "237fe683752521197347776032382a11e340d6f7c14fe7e3f73d51f60aab5c26",
+            "startLine": 77,
+            "endLine": 80
+          }
+        ]
+      },
+      {
+        "key": "d7ff60ad4953d98378eb213a0872c33e339256fd924ddf5f6590287dc1e531eb",
+        "category": "Convenience methods",
+        "subtype": "Earlier hub create string header",
+        "explanation": "Keeps the previous GA CreateOrUpdate and CreateOrUpdateAsync string ifMatch signatures, translating null or text to nullable ETag and delegating the operation itself to the ETag overload.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Customization partial implements the string adapters and conversion helper outside Generated and is marked handwritten-marker.",
+        "symbols": [
+          "IotHubDescriptionCollection.CreateOrUpdate",
+          "IotHubDescriptionCollection.CreateOrUpdateAsync",
+          "IotHubDescriptionCollection.ToETag"
+        ],
+        "evidence": [
+          {
+            "id": "5aa694c5d9910683148476c42c90a3755951677cdf04e18089efd582c308303c",
+            "startLine": 12,
+            "endLine": 17
+          },
+          {
+            "id": "5aa694c5d9910683148476c42c90a3755951677cdf04e18089efd582c308303c",
+            "startLine": 47,
+            "endLine": 48
+          },
+          {
+            "id": "5aa694c5d9910683148476c42c90a3755951677cdf04e18089efd582c308303c",
+            "startLine": 72,
+            "endLine": 75
+          }
+        ]
+      },
+      {
+        "key": "902b85d9ed2ca601ece7e68b29a51902d669c2ddc05313877c89a78aceb4c93a",
+        "category": "Convenience methods",
+        "subtype": "Restored parameterless child collection accessor",
+        "explanation": "Restores the earlier parameterless private-endpoint connection collection accessor by constructing a cached collection bound to the hub's Id.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The concrete GetCachedClient accessor is in a handwritten-marker src/Customization partial; the adjacent text identifies restoration of the previous collection entry point.",
+        "symbols": [
+          "IotHubDescriptionResource.GetIotHubPrivateEndpointConnections"
+        ],
+        "evidence": [
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 31,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "56cfdb744c96c312a8ee1c1bf3a1f3e5963c2af0a2a4f3033d6022c98428eed1",
+        "category": "Convenience methods",
+        "subtype": "Restored single-name child lookup",
+        "explanation": "Keeps the earlier hub-level GetIotHubPrivateEndpointConnection sync/async entry points, forwarding the connection name to the hub-bound child collection instead of requiring a separate hub-name argument.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The forwarding bodies and ForwardsClientCalls annotations occur outside Generated in the handwritten-marker resource partial that describes the previous single-name API.",
+        "symbols": [
+          "IotHubDescriptionResource.GetIotHubPrivateEndpointConnection",
+          "IotHubDescriptionResource.GetIotHubPrivateEndpointConnectionAsync"
+        ],
+        "evidence": [
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 31,
+            "endLine": 35
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 63,
+            "endLine": 65
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 90,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "bec44584c188f69151e236ee60a086fdb1c3dd5829dee101a645030bb7073d43",
+        "category": "Convenience methods",
+        "subtype": "Restored group-information collection accessor",
+        "explanation": "Retains the earlier GetAllIotHubPrivateEndpointGroupInformation entry point as a parameterless cached collection factory bound to the hub Id.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The resource partial is outside Generated with handwritten-marker provenance and explicitly describes retaining earlier collection entry points.",
+        "symbols": [
+          "IotHubDescriptionResource.GetAllIotHubPrivateEndpointGroupInformation"
+        ],
+        "evidence": [
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 17,
+            "endLine": 21
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 94,
+            "endLine": 96
+          }
+        ]
+      },
+      {
+        "key": "f7d37550029c1559ea63f2a54fe837215ec95c180d37add15bcb4e54c75ad738",
+        "category": "Convenience methods",
+        "subtype": "Restored group-ID lookup entry points",
+        "explanation": "Preserves the hub-level GetIotHubPrivateEndpointGroupInformation sync/async methods, passing only groupId and cancellation to the hub-bound collection lookup.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Executable forwarding members are in the handwritten-marker src/Customization partial alongside its description of earlier method-name and collection API retention.",
+        "symbols": [
+          "IotHubDescriptionResource.GetIotHubPrivateEndpointGroupInformation",
+          "IotHubDescriptionResource.GetIotHubPrivateEndpointGroupInformationAsync"
+        ],
+        "evidence": [
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 17,
+            "endLine": 21
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 121,
+            "endLine": 123
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 148,
+            "endLine": 150
+          }
+        ]
+      },
+      {
+        "key": "2880efeaa5137b8f5730233c06e04b8b1713ab7aff0599db721b1bf2c6a7e676",
+        "category": "LRO / polling",
+        "subtype": "Retained typed delete operation return",
+        "explanation": "Suppresses the generated Delete pair and implements the retained ArmOperation<IotHubDescriptionResource> return shape: sends the scoped delete request, constructs IotHubArmOperation with a resource operation source and Location final-state strategy, and waits only for WaitUntil.Completed.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The handwritten-marker partial outside Generated both suppresses and replaces the methods; its API-retention description accompanies concrete typed LRO construction.",
+        "symbols": [
+          "IotHubDescriptionResource.Delete",
+          "IotHubDescriptionResource.DeleteAsync"
+        ],
+        "evidence": [
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 17,
+            "endLine": 28
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 174,
+            "endLine": 198
+          },
+          {
+            "id": "8e7a9c125c6ba0eaac3bb43d728176c2aba8193e2288789ad7f4e2f0196c45d3",
+            "startLine": 228,
+            "endLine": 252
+          }
+        ]
+      },
+      {
+        "key": "a29b5d8265834c46b44660e5c0637b6e6729b6283c9080b523da4ec6433ea05d",
+        "category": "Convenience methods",
+        "subtype": "Stable resource-handle entry point",
+        "explanation": "Restores the stable ArmClient GetIotHubPrivateEndpointGroupInformationResource extension, validates the client, and delegates resource-handle creation to its mockable client wrapper.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This executable extension is in src/Customization with handwritten-marker provenance, and its description identifies the stable child-resource entry point being restored.",
+        "symbols": [
+          "IotHubExtensions.GetIotHubPrivateEndpointGroupInformationResource"
+        ],
+        "evidence": [
+          {
+            "id": "456f8a384a889c55d0c8376cfc168048c88757d67294d112d732c90fca31cad3",
+            "startLine": 12,
+            "endLine": 26
+          }
+        ]
+      },
+      {
+        "key": "c1e8281e29bfed86899a103f4e0dd640474b75799137d42ba6cc65b271bd788c",
+        "category": "Convenience methods",
+        "subtype": "Earlier parent-bound create signature",
+        "explanation": "Retains the previous GA collection's CreateOrUpdate pair taking only a connection name, data and wait/cancellation options; builds a child resource identifier beneath Id and forwards to that resource's Update pair.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The adapters and child-resource factory are implemented outside Generated in the handwritten-marker collection, whose description identifies the previous parent-scoped API.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.CreateOrUpdate",
+          "IotHubPrivateEndpointConnectionCollection.CreateOrUpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 50,
+            "endLine": 51
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 74,
+            "endLine": 75
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 245,
+            "endLine": 249
+          }
+        ]
+      },
+      {
+        "key": "c673f0da187a5404f769280f5c10cf5623e98c97c7adbc99aef00ddc4950f04c",
+        "category": "Convenience methods",
+        "subtype": "Earlier parent-bound lookup signature",
+        "explanation": "Preserves Get and GetAsync taking only the connection name and cancellation, creates a child handle under the collection Id, and delegates retrieval to the child's parameterless Get pair.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These concrete forwarding overloads are in src/Customization with handwritten-marker provenance and the previous GA parent-scoped API description.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.Get",
+          "IotHubPrivateEndpointConnectionCollection.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 96,
+            "endLine": 97
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 118,
+            "endLine": 119
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 245,
+            "endLine": 249
+          }
+        ]
+      },
+      {
+        "key": "512d6291d6ccc0b6e05264941a116b8f73a37b6546524323afdb6bf44657647e",
+        "category": "Convenience methods",
+        "subtype": "Parent-bound existence API",
+        "explanation": "Keeps the collection's parent-scoped Exists pair and converts the corresponding nullable lookup's HasValue to Response<bool> while preserving the raw response.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The implemented methods belong to the handwritten-marker collection outside Generated; the file identifies retaining the prior parent-scoped collection surface.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.Exists",
+          "IotHubPrivateEndpointConnectionCollection.ExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 124,
+            "endLine": 137
+          }
+        ]
+      },
+      {
+        "key": "0074e7c8de49222569e4d1acc20cdd3a038c85209e00c1d22ad2fe6f4299089c",
+        "category": "Convenience methods",
+        "subtype": "Parent-bound nullable lookup API",
+        "explanation": "Retains the parent-scoped GetIfExists pair by supplying the hub name from Id.Name to REST requests, returning NoValueResponse on 404, throwing on other non-200 statuses, and projecting a 200 response to the resource.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The request adapters and nullable-response helper are concrete handwritten-marker code in src/Customization, described as preserving the previous collection's bound scope.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.GetIfExists",
+          "IotHubPrivateEndpointConnectionCollection.GetIfExistsAsync",
+          "IotHubPrivateEndpointConnectionCollection.CreateNullableResponse"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 142,
+            "endLine": 159
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 251,
+            "endLine": 265
+          }
+        ]
+      },
+      {
+        "key": "d0c607825589798195e3e1ac1c20c15973a050d413e76ad82966c63f678582c6",
+        "category": "Pagination",
+        "subtype": "Parent-bound list API with one-page projection",
+        "explanation": "Preserves the parameterless parent-scoped GetAll pair: supplies Id.Name to the REST list request, parses a successful response as a root JSON array, deserializes and wraps resource items, and returns one page with no continuation. The async pageable yields no pages for a non-null input continuation token.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "List adapters, explicit response parsing and the nested async pageable are implemented outside Generated in the handwritten-marker collection that retains the prior bound collection surface.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.GetAll",
+          "IotHubPrivateEndpointConnectionCollection.GetAllAsync",
+          "IotHubPrivateEndpointConnectionCollection.CreatePrivateEndpointConnectionPage",
+          "IotHubPrivateEndpointConnectionCollection.IotHubPrivateEndpointConnectionResourceAsyncPageable.AsPages"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 16,
+            "endLine": 21
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 179,
+            "endLine": 182
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 202,
+            "endLine": 243
+          },
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 279,
+            "endLine": 288
+          }
+        ]
+      },
+      {
+        "key": "a1fe75c6d3a69626483fb353602300348467f75aed834a57b6128cde810b633a",
+        "category": "Pagination",
+        "subtype": "Collection enumeration delegates to list",
+        "explanation": "Implements the non-generic IEnumerable.GetEnumerator explicitly by returning GetAll().GetEnumerator(), allowing enumeration through the collection's list surface.",
+        "pattern": "collection-enumerable-interface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The executable interface implementation is outside Generated in the handwritten-marker collection; list-backed collection enumeration is a general reusable shape.",
+        "symbols": [
+          "IotHubPrivateEndpointConnectionCollection.IEnumerable.GetEnumerator"
+        ],
+        "evidence": [
+          {
+            "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+            "startLine": 267,
+            "endLine": 267
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b6094c06ddf195a39ea4115cafd47f85fd2ab854986c3b780807cfcf0c7a1bdd",
+        "status": "revised",
+        "reason": "The two Customization files implement one-page sync/async pageable adapters and pass null as the resulting continuation token. The proposed assertion that FromResponse deserializes the response depends on an uncaptured method implementation; describe only the visible call and projection.",
+        "finding": {
+          "key": "b6094c06ddf195a39ea4115cafd47f85fd2ab854986c3b780807cfcf0c7a1bdd",
+          "category": "Pagination",
+          "subtype": "Non-paged result exposed as one page",
+          "explanation": "The synchronous and asynchronous AsPages implementations each issue one GetAll request, pass its response to Models.PrivateLinkResources.FromResponse, and yield result.Value in a page with no continuation token. Neither pageSizeHint nor the caller's continuationToken changes the request.",
+          "pattern": "single-page-pageable",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both pageable implementations reside in src/Customization outside Generated and their evidence is marked handwritten-marker; the explicit one-page adapter is a reusable generation shape.",
+          "symbols": [
+            "PrivateLinkResourcesGetAllAsyncCollectionResultOfT.AsPages",
+            "PrivateLinkResourcesGetAllAsyncCollectionResultOfT.GetNextResponseAsync",
+            "PrivateLinkResourcesGetAllCollectionResultOfT.AsPages",
+            "PrivateLinkResourcesGetAllCollectionResultOfT.GetNextResponse"
+          ],
+          "evidence": [
+            {
+              "id": "cd4e0ec70dea85ec4ac62cc3260d39642a3de7091e6338513d3ca0c838fcf2fe",
+              "startLine": 35,
+              "endLine": 49
+            },
+            {
+              "id": "d2c73df7abb7d6bf3aefd3a5e5d9562062a59527b4fd1fc7b6b62be52d08bec2",
+              "startLine": 34,
+              "endLine": 48
+            }
+          ]
+        }
+      },
+      {
+        "key": "c414a624124c00ddd4a684fad1a6cd68940f8c9d72ca6616d54e669617b83d15",
+        "status": "revised",
+        "reason": "Line 20 declares a public get-only dictionary property, but no assignment, getter body, generated counterpart, or live dictionary contents are supplied. The previous-SDK rationale is a source comment rather than independent history; the finding must not claim the raw values are actually populated or that generated members are otherwise unavailable.",
+        "finding": {
+          "key": "c414a624124c00ddd4a684fad1a6cd68940f8c9d72ca6616d54e669617b83d15",
+          "category": "Model overrides",
+          "subtype": "Public raw-value dictionary property",
+          "explanation": "The EventHubConsumerGroupInfoData partial declares a public get-only Properties property typed IReadOnlyDictionary<string, BinaryData>. Its adjacent comment characterizes the declaration as preserving an earlier raw-value surface, but the supplied lines do not show how its value is populated.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The actual property declaration is in src/Customization outside Generated with handwritten-marker provenance; the previous-release motivation comes from its accompanying comment, not a supplied prior API listing.",
+          "symbols": [
+            "EventHubConsumerGroupInfoData.Properties"
+          ],
+          "evidence": [
+            {
+              "id": "5d13146f4c97447a66291e6cbec3fd885ccd21dfe97396647a1d3f27d26fb16a",
+              "startLine": 11,
+              "endLine": 20
+            }
+          ]
+        }
+      },
+      {
+        "key": "000be352affd810f506ac63c4f49abbf481c15ec5a4c547e30467fde4bfd942f",
+        "status": "accepted",
+        "reason": "The handwritten collection declares both string-ifMatch CreateOrUpdate overloads (lines 45-46, 70-71) and converts null or text to ETag? at line 73. The earlier GA origin is described in the supplied comment, not independently verified; backward-compatibility-shim/no correctly reflects a preserved API rather than a general generation request."
+      },
+      {
+        "key": "06d9a2e6a355292c8203b763513e4dc71a874d40d6ca437f0fe5278a6a020e52",
+        "status": "accepted",
+        "reason": "The handwritten resource partial defines synchronous and asynchronous string-ifMatch Update overloads (lines 49-50, 77-78) and a null-aware ETag? converter (line 80). Its comment calls this a compatibility adapter; no unseen Update implementation is needed to establish the forwarding call."
+      },
+      {
+        "key": "d7ff60ad4953d98378eb213a0872c33e339256fd924ddf5f6590287dc1e531eb",
+        "status": "accepted",
+        "reason": "The hub collection partial implements both string-ifMatch CreateOrUpdate entry points and explicitly converts to ETag? before forwarding (lines 47-48, 72-75). The source comment identifies the previous GA signature; actual prior-release API history is not supplied."
+      },
+      {
+        "key": "902b85d9ed2ca601ece7e68b29a51902d669c2ddc05313877c89a78aceb4c93a",
+        "status": "accepted",
+        "reason": "Lines 37-38 in the handwritten resource partial expose a parameterless collection accessor and pass this resource's Id into a newly constructed collection via GetCachedClient. The nearby comment describes preserving the earlier collection entry point, without supplying historical code."
+      },
+      {
+        "key": "56cfdb744c96c312a8ee1c1bf3a1f3e5963c2af0a2a4f3033d6022c98428eed1",
+        "status": "accepted",
+        "reason": "The sync and async methods on the handwritten hub resource explicitly call the parameterless child-collection accessor and forward only the connection name and cancellation token (lines 63-65, 90-92). This is a separate API entry point from the accessor itself and its earlier-surface motivation is stated in the adjacent comment."
+      },
+      {
+        "key": "bec44584c188f69151e236ee60a086fdb1c3dd5829dee101a645030bb7073d43",
+        "status": "accepted",
+        "reason": "The handwritten resource partial supplies the distinct parameterless group-information collection accessor, constructing a collection with the hub Id at lines 95-96. Its compatibility rationale is documented at lines 17-21, although the earlier release itself is not captured."
+      },
+      {
+        "key": "f7d37550029c1559ea63f2a54fe837215ec95c180d37add15bcb4e54c75ad738",
+        "status": "accepted",
+        "reason": "The group-information sync and async lookups in the handwritten partial call GetAllIotHubPrivateEndpointGroupInformation().Get/GetAsync with groupId and cancellation only (lines 121-123, 148-150); the neighboring comment states these are restored entry points. No behavior of the unseen collection Get methods is inferred."
+      },
+      {
+        "key": "2880efeaa5137b8f5730233c06e04b8b1713ab7aff0599db721b1bf2c6a7e676",
+        "status": "accepted",
+        "reason": "CodeGenSuppress names the generated Delete pair at lines 27-28, and the handwritten replacements construct a typed IotHubArmOperation, pass OperationFinalStateVia.Location, conditionally call WaitForCompletion, and return it (lines 174-198, 228-252). The finding describes the visible construction and return shape, not the unseen poller or operation-source implementation; earlier-release intent is documented but historical compatibility is not independently proven."
+      },
+      {
+        "key": "a29b5d8265834c46b44660e5c0637b6e6729b6283c9080b523da4ec6433ea05d",
+        "status": "revised",
+        "reason": "The handwritten extension performs a null assertion and forwards its id to a method on GetMockableIotHubArmClient(client); the callee implementation is absent, so its resource-handle construction cannot be asserted. The adjacent comment says the extension restores an earlier entry point, but previous code is not supplied.",
+        "finding": {
+          "key": "a29b5d8265834c46b44660e5c0637b6e6729b6283c9080b523da4ec6433ea05d",
+          "category": "Convenience methods",
+          "subtype": "Retained resource access extension",
+          "explanation": "The ArmClient extension GetIotHubPrivateEndpointGroupInformationResource accepts a ResourceIdentifier, checks that client is non-null, and returns the result of calling the same-named method on GetMockableIotHubArmClient(client). Its comment describes this as restoring an earlier child-resource entry point.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The executable extension is in src/Customization outside Generated with handwritten-marker provenance; the historical purpose is stated by its adjacent comment rather than demonstrated by a prior API snapshot.",
+          "symbols": [
+            "IotHubExtensions.GetIotHubPrivateEndpointGroupInformationResource"
+          ],
+          "evidence": [
+            {
+              "id": "456f8a384a889c55d0c8376cfc168048c88757d67294d112d732c90fca31cad3",
+              "startLine": 12,
+              "endLine": 26
+            }
+          ]
+        }
+      },
+      {
+        "key": "c1e8281e29bfed86899a103f4e0dd640474b75799137d42ba6cc65b271bd788c",
+        "status": "accepted",
+        "reason": "The handwritten collection supplies sync and async CreateOrUpdate methods taking a connection name, calling GetChildResource(name).Update/UpdateAsync (lines 50-51, 74-75); the helper visibly constructs a child ResourceIdentifier at lines 245-249. The compatibility rationale is present at lines 16-21 and backcompat is a pattern, not a category."
+      },
+      {
+        "key": "c673f0da187a5404f769280f5c10cf5623e98c97c7adbc99aef00ddc4950f04c",
+        "status": "accepted",
+        "reason": "The handwritten collection implements Get/GetAsync(name) by creating a child handle and invoking its Get/GetAsync with cancellation only (lines 96-97, 118-119, 245-249). This distinct lookup shape matches the parent-bound compatibility purpose described at lines 16-21."
+      },
+      {
+        "key": "512d6291d6ccc0b6e05264941a116b8f73a37b6546524323afdb6bf44657647e",
+        "status": "accepted",
+        "reason": "The distinct handwritten Exists/ExistsAsync pair calls GetIfExists/GetIfExistsAsync and wraps response.HasValue with the same raw response at lines 124-137. The file's earlier parent-scoped API rationale supports the compatibility pattern; this finding does not separately claim the unseen NoValueResponse implementation."
+      },
+      {
+        "key": "0074e7c8de49222569e4d1acc20cdd3a038c85209e00c1d22ad2fe6f4299089c",
+        "status": "accepted",
+        "reason": "The handwritten nullable lookup pair visibly supplies Id.Name to its Get request and returns CreateNullableResponse; that captured helper handles 404, non-200, and 200 with the stated response types (lines 142-159, 251-265). This distinct nullable-response behavior belongs to the preserved parent-bound lookup and does not rely on the unseen FromResponse implementation."
+      },
+      {
+        "key": "d0c607825589798195e3e1ac1c20c15973a050d413e76ad82966c63f678582c6",
+        "status": "accepted",
+        "reason": "The handwritten GetAll/GetAllAsync methods and captured helpers issue a list request using Id.Name, parse a JSON array, wrap items in resources, and yield a page with null continuation (lines 179-182, 202-243, 279-288). Its prior parent-bound surface is described at lines 16-21; the category is Pagination while the preserved-API pattern is backward-compatibility-shim/no."
+      },
+      {
+        "key": "a1fe75c6d3a69626483fb353602300348467f75aed834a57b6128cde810b633a",
+        "status": "revised",
+        "reason": "Line 267 implements non-generic IEnumerable.GetEnumerator by forwarding to GetAll().GetEnumerator. This is a collection-enumeration convenience, not page iteration, next-link handling, or a pager implementation; retain the catalog shape collection-enumerable-interface and the plausible general generation opportunity.",
+        "finding": {
+          "key": "a1fe75c6d3a69626483fb353602300348467f75aed834a57b6128cde810b633a",
+          "category": "Convenience methods",
+          "subtype": "List-backed collection enumeration",
+          "explanation": "The collection's explicit non-generic IEnumerable.GetEnumerator implementation delegates to GetAll().GetEnumerator(), exposing enumeration through its existing list method.",
+          "pattern": "collection-enumerable-interface",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The executable interface implementation is in the handwritten-marker src/Customization collection outside Generated; the enumeration delegation is a reusable generation shape.",
+          "symbols": [
+            "IotHubPrivateEndpointConnectionCollection.IEnumerable.GetEnumerator"
+          ],
+          "evidence": [
+            {
+              "id": "c1f704e857e4ac7b65fa63698d2a2a56c1250fe9940cecec0ac13b7fc95e659e",
+              "startLine": 267,
+              "endLine": 267
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial coverage captures 9 of 271 eligible files among 288 discovered files; 13 customization sources are explicitly budget-skipped. These findings do not establish exhaustive package coverage.",
+      "All supplied evidence records are handwritten-marker and outside Generated. Generated counterparts, earlier released binaries and most delegated helpers are not supplied, so historical intent is supported by the included compatibility descriptions rather than independently compared release artifacts.",
+      "The raw Properties declaration does not show its population or serialization. No serializer behavior or defensive copying is inferred from IReadOnlyDictionary alone.",
+      "The typed delete methods visibly construct and optionally wait on an operation, but the operation source and poller implementation are not supplied; no additional polling algorithm is inferred.",
+      "The hub resource partial's introductory description mentions string If-Match overloads, but its supplied body has no Update overloads. No finding for absent implementations is inferred from that text.",
+      "Only nine source files were captured from 271 eligible files (288 discovered), with thirteen explicitly skipped for review budget; this partial evidence cannot establish package-wide absence of other customizations.",
+      "The earlier GA signatures and properties are described in comments and an ApiCompatVersion of 1.2.0 appears in generation context, but no prior API listing or release source was supplied to verify the historical claims or binary compatibility.",
+      "Generated counterparts, the EventHubConsumerGroupInfoData.Properties initialization, the mockable-client method body, and the operation-source/poller implementations are not captured. The assessment uses only visible handwritten declarations and call sites and does not infer those absent implementations.",
+      "No distinct omitted finding is supported by the captured evidence: the child-handle helper, nullable-response handling, list-page conversion, and delete operation construction are already covered by proposed instances; the diagnostics scopes in the two pageable adapters accompany their existing request path rather than demonstrating a separate telemetry customization."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllAsyncCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "351b6c01c5a724431bc81ea64192d15ef9dc373e336dbdb86c15a46361d3d0bf"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/CollectionResults/PrivateLinkResourcesGetAllCollectionResultOfT.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f51799bdb44abeb5c1347320a71252b2fca1d096eb1195fdd48afcea14b0570f"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/EventHubConsumerGroupInfoData.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d706506546a47df969148b2e6d24af533d8279bed6d51201536c63a6743f6c40"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ce6639f5f1ac732d09b8d6e8cd4befcc4cca6b90e1cf57928ce5d009f9b71ab8"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubCertificateDescriptionResource.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b03147d9a1a4b5bd3e31ee4c8e7e7120e09be720964b749eee1f7f78cd8d968e"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 77,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b57abd058fbd3cbf94c5dd964b67dee983be9e1daf4ac776c1d27e79d5c78d0d"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubDescriptionResource.cs",
+      "startLine": 1,
+      "endLine": 260,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3319c815e757cbb789228d9eb7f1882f26f4cda3403277d11458563de4b4eb39"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubExtensions.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "36d98aba888091f1f3ccc0ecdcc37fe8ef8b8b6b30f6e24116dc3b745ef71bba"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointConnectionCollection.cs",
+      "startLine": 1,
+      "endLine": 291,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "69bb6eb2cd1697321576916ad52eb3fdd5f45e4bc664d252b5802ba27f5d5533"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointConnectionResource.cs",
+      "startLine": 1,
+      "endLine": 134,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "59d6f86de14157889499a03a0ee7d0feee95bcda85b9c80643da6728f83e44cf"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationCollection.cs",
+      "startLine": 1,
+      "endLine": 196,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "57df72ac3feba0ee69b5db37ef0d729fde781cb41444f2959bf32b6379ef3061"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationData.Serialization.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aedc10cc2cf8c5c41b859028bdd8cb67f1f27131f412333ed1bbdd935ea3a668"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationData.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c7db4c69291b890dedf3b70f1df345d8643772ce3fbfd9f1c106cf011424c1da"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/IotHubPrivateEndpointGroupInformationResource.cs",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3b4f7ad72857d5726717db50f259d56a705ccd5fa8a6635fe0acbfd7ed833cc5"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Mocking/MockableIotHubArmClient.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "617acd0a6aa268dca903c14df921c5f3a2e2fa39957884c33f3d5ac2e95d5bb0"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubCertificateProperties.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5c74f1ee4f5bcc26339d42d774b93a145835bfebe0f2c12c99573a1e8b054521"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubCertificatePropertiesWithNonce.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e48f2cbb453e5d4eb51de4e8acbebee2880cc77f5e5279af8922e24cfc2d31e6"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/IotHubTestRouteResult.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "59258c53298dbba62bdc937af593954d0273558169ece51e39e6049eb8e18a77"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/PrivateLinkResources.Serialization.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d78fc5d3270ba833623e87de074684146c57fd7daeccfc6aa2c5fd00b417fb4c"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/RoutingTwin.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d5eb540c95929ab9dc019b908b273415bdfb0998e17a8f9db08097f55149ad01"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/Models/RoutingTwinProperties.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f344159479255080202a33d7e53d17665a25337a9ef8132f1d20a803e88921ca"
+    },
+    {
+      "path": "sdk/iothub/Azure.ResourceManager.IotHub/src/Customization/RestOperations/PrivateLinkResources.cs",
+      "startLine": 1,
+      "endLine": 80,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8ed0daa5132d83699cdd57d93a3116962332379af8658cb7e31365268f8ce560"
+    }
+  ]
+}
