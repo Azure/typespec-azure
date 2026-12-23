@@ -145,6 +145,8 @@ resource type and your custom PATCH request type as parameters, giving you full 
 PATCH schema. The `ArmTagsPatch*` templates take the resource type as a parameter and only allow
 updating ARM tags.
 
+Define every partial-update field as explicitly optional and default-free, including nested object fields and fields inside `identity`. Keep fields at their resource nesting level and include only properties that allow `Lifecycle.Update` on the resource. These checks also apply inside permitted keyed collections; array and tuple elements are replacement values and need not be partial objects. See [`arm-resource-patch`](../../libraries/azure-resource-manager/rules/arm-resource-patch.md).
+
 > **Note:** The `ArmTagsPatch*` and `ArmResourcePatch*` templates use implicit optionality, which
 > requires a suppression at the usage site:
 >
@@ -158,6 +160,8 @@ updating ARM tags.
 > but this analysis is only performed by the typespec-autorest emitter and will not be replicated in
 > SDKs generated for the PATCH operation. Instead, spec authors should define a specific PATCH model
 > and use the `ArmCustomPatch*` templates.
+
+The `arm-resource-patch` rule checks authored optionality even when a legacy template uses `implicitOptionality: true`. That setting is not a substitute for an explicit update model. Existing published contracts may need a reviewed compatibility suppression rather than a breaking service-definition change.
 
 ### Resource Delete Operations (DELETE)
 

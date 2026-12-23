@@ -71,6 +71,8 @@ interface Widgets {
 - [PatchBodyParametersSchema](https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-body-parameters-schema.md)
 - [PatchPropertiesCorrespondToPutProperties](https://github.com/Azure/azure-openapi-validator/blob/main/docs/patch-properties-correspond-to-put-properties.md)
 
+For ARM operations, `arm-resource-patch` provides the native partial-update contract, including explicitly optional fields, full `identity` safety checks, and keyed-value recursion. When both rules are configured, it owns ARM PATCH diagnostics to avoid duplicate warnings. This rule retains the standalone compatibility policies described above and continues checking non-ARM PATCH bodies.
+
 ## Impact
 
 - **Area:** API
