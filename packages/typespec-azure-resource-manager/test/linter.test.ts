@@ -1,4 +1,6 @@
 import { Tester } from "#test/tester.js";
+import { getSourceLocation } from "@typespec/compiler";
+import { t } from "@typespec/compiler/testing";
 import { expect, it } from "vitest";
 import { $linter } from "../src/linter.js";
 
@@ -40,6 +42,40 @@ it.each([false, true])(
     expect(diagnostics.filter((diagnostic) => diagnostic.code === code)).toHaveLength(
       explicitlyEnabled ? 1 : 0,
     );
+  },
+);
+
+it.each(["enabled", "disabled", "suppressed"] as const)(
+  "uses the authored interface for registered standard-error validation: %s",
+  async (profile) => {
+    const standardErrorCode = "@azure-tools/typespec-azure-resource-manager/use-standard-error";
+    const [result, diagnostics] = await Tester.compileAndDiagnose(
+      t.code`
+        @service
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        @error model LegacyError { code: string; message: string; }
+        ${profile === "suppressed" ? `#suppress "${standardErrorCode}" "Preserve the existing API error contract."` : ""}
+        interface ${t.interface("Operations")} extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, LegacyError
+        > {}
+      `,
+      {
+        compilerOptions: {
+          linterRuleSet: {
+            enable: { [standardErrorCode]: profile !== "disabled" },
+          },
+        },
+      },
+    );
+    expect(diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
+    const findings = diagnostics.filter((diagnostic) => diagnostic.code === standardErrorCode);
+    expect(findings).toHaveLength(profile === "enabled" ? 1 : 0);
+    if (profile === "enabled") {
+      expect(getSourceLocation(findings[0].target)).toEqual(getSourceLocation(result.Operations));
+    }
   },
 );
 

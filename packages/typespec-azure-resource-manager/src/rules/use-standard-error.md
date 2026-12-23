@@ -50,6 +50,31 @@ interface Widgets {
 
 `ArmResourceActionAsync` uses the standard `ErrorResponse` by default.
 
+## Customizing the provider operations interface
+
+When supplying an error type to `Legacy.Operations`, use the standard
+`CommonTypes.ErrorResponse`. A custom error produces a warning on the interface
+that exposes the provider operations.
+
+### ❌ Incorrect
+
+```tsp
+@error
+model LegacyError {
+  code: string;
+  message: string;
+}
+
+interface Operations extends Azure.ResourceManager.Legacy.Operations<Error = LegacyError> {}
+```
+
+### ✅ Correct
+
+```tsp
+interface Operations
+  extends Azure.ResourceManager.Legacy.Operations<Error = CommonTypes.ErrorResponse> {}
+```
+
 ## LintDiff Equivalent
 
 This rule promotes the LintDiff migration of the Swagger validator rule
