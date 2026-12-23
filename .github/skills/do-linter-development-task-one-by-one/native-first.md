@@ -3,8 +3,11 @@
 This is the `flowVersion: native-first` execution contract for
 [/do-linter-development-task-one-by-one](SKILL.md#select-the-flow-before-parsing-or-preparing-tasks).
 It is not a new shell command or permission to execute the legacy promotion
-flow. A task contains one or more Swagger validator IDs mapped to one coherent
-native rule. General many-to-many groups remain out of scope.
+flow. An implementation task contains one or more Swagger validator IDs mapped
+to one coherent native rule. An evidence assessment can instead compare one
+Swagger rule with several existing native rules under the
+[one-to-many procedure](#one-to-many-gap-assessments). This does not authorize
+several implementation owners. General many-to-many groups remain out of scope.
 
 ## Input and group admission
 
@@ -258,6 +261,93 @@ If B changes production semantics, invalidate affected tests/coverage and return
 to A on the new content, then B. Documentation-only fixes repeat affected
 examples/generated-doc checks and B; reuse A only with unchanged applicable
 content/inputs. No prior clean review covers changed production semantics.
+
+## One-to-many gap assessments
+
+Use this lane when an authorized gap analysis or report refresh assesses one
+original Swagger rule whose checks may be distributed across existing TypeSpec
+rules. A mapping is a hypothesis, not a declaration of full coverage. Keep the
+original requirement scope distinct from a selected-native-rule-only slice.
+
+1. **Map checks before collecting data.** Read every original branch, selector,
+   exception and diagnostic unit. For each check record the candidate native
+   rule/message, actual traversal and guards, LRO/version policy, reporting
+   target, violating/compliant control and known coverage limit. Inspect the
+   owning implementation, not just its documentation or an old mapping.
+   Missing original checks stay visible even when no native owner is found.
+2. **Freeze one comparison profile.** Record all native IDs, rule options,
+   activation/suppression policy, candidate/core/artifacts, specs, API selection
+   and baseline. Keep per-rule source and runtime receipts. Do not combine old
+   singleton observations with new sibling results from a different closure.
+   Record a broadened assessment in the existing task history; it does not
+   reset budgets or change implementation ownership. The task-file schema still
+   accepts only singular `nativeRule`; record the full comparison set in the
+   ledger/evidence, not a new task-file field.
+3. **Capture the full authorized population together.** Pass one
+   `--validator-rule` and repeat `--tsp-rule` in the
+   [supported analyzer](../analyze-native-lint-coverage/SKILL.md#mapping-scope).
+   Reuse verified Swagger/specs; do not regenerate Swagger or compile the full
+   corpus once per native rule. Use supported shared capture, with
+   `--capture-suppressed true`, an explicit cost/budget and all required controls.
+   Preserve failures/unassessed projects. Target-only execution does not prove
+   ordinary/default activation. A bounded pilot cannot certify the full mapping.
+   When the runtime is already prepared, the
+   [verified worker backend](../analyze-native-lint-coverage/SKILL.md#prepared-runtime-full-population-capture)
+   can avoid another dataset copy without skipping identity, inventory,
+   suppression, control or recovery checks. Capture needed semantic metadata in
+   that pass where possible, not through an automatic second full compile.
+4. **Investigate at the exact check and source target.** Retain configured and
+   captured suppressed diagnostics and their multiset reconciliation. A
+   `#suppress` directive alone is not a captured finding. If a saved zero needs
+   investigation, use named, budgeted no-emission probes; an in-memory
+   suppression-only overlay must preserve source coordinates and unchanged
+   HTTP metadata. Project-wide unrelated warnings are not target counterparts.
+   Never credit an unexecuted sibling merely because it has a related predicate.
+   A predicate/report callback can execute but its library-owned target can be
+   filtered out; that is neither a retained finding nor an authored suppression.
+   Shared messages need check-level provenance, not message/count-only pairing.
+5. **Account for overlaps without losing warnings.** Filter each mixed rule to
+   the original checks, retaining in-scope TypeSpec-only findings. Preserve
+   distinct actual diagnostics and per-rule groups. Two native rules can
+   diagnose one original check; prove correspondence and count that common
+   overlap group once, not once per owner. Define any combined grouped unit and
+   justify normalization instead of blindly adding per-rule totals. Count
+   impacted projects and input files by the declared union, not the sum of
+   overlapping per-rule inventories.
+6. **Resolve causes, not just totals.** Separate covered-but-suppressed checks,
+   actual traversal/predicate gaps, population differences, confirmed Swagger
+   issues and unresolved contract choices. A status-set branch explicitly
+   accepting a shape proves implementation behavior, not approved policy intent
+   or correctness. Source LRO recognition need not equal a wire marker or `202`.
+   Check legacy representation requirements and branches with no corpus hit
+   separately, using discriminating controls where needed.
+7. **Publish one coherent assessment.** Name/link every assessed TypeSpec rule
+   in Scope, link the responsibility/control matrix, and rewrite all six report
+   sections from the combined evidence. Preserve raw counts, per-rule
+   contributions, shared overlap, both directions of residuals and policy
+   decisions still needed. Do not declare the original rule covered by the
+   collection while required checks remain missing or unassessed. Report refresh
+   does not authorize production fixes, consumer suppressions or dashboard work.
+   Recovery must consume the complete declared result and semantic inventories,
+   including separately archived metadata. A `complete` header or successful
+   unzip cannot justify silently skipping missing files and reporting zero.
+   Reject incomplete replay and compare regenerated metrics with the published
+   expected assessment; retain a missing-payload negative control.
+
+For example, `PostResponseCodes` has candidate responsibilities in
+`no-empty-post-response`, `arm-post-operation-response-codes` and
+`no-response-body`, all in `@azure-tools/typespec-azure-resource-manager`.
+The latter two overlap on a body check; registered-resource traversal and
+different async status sets prevent automatic full-coverage credit, and a
+legacy literal-marker check needs separate treatment. Read the
+[pinned distinguishing cases](../analyze-swagger-typespec-lint-gap/report-authoring/diagnostic-gap-cases.md#one-swagger-rule-several-typespec-owners).
+These names are an example, not a universal mapping or fixed case-count target.
+
+An explicit existing-PR/report request may use the standalone analysis skills
+with a pinned unmerged candidate. It does not relax the merged-and-enabled
+eligibility of the backfill queue below, authorize rule development, or require
+creating new implementation PRs/restarting A/B review cycles for a report.
+Keep existing report/publication identities and applicable evidence gates.
 
 ## Evidence-only backfill mode
 

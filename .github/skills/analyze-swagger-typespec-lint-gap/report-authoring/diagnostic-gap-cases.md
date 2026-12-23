@@ -56,6 +56,104 @@ source/schema witnesses remain necessary for any equivalence or exclusion claim.
 Do not treat an omitted model name, a suppression, an external filename, or a
 similar property name as sufficient evidence by itself.
 
+## One Swagger rule, several TypeSpec owners
+
+The [pinned `PostResponseCodes` assessment](https://github.com/msyyc/typespec-azure/blob/c944ef8997e5aa302516b9457fd11f02ca62d44e/migration-evidence/tasks/no-empty-post-response/migration.md)
+measured a selected synchronous-body slice, not the whole TypeSpec collection.
+Use it to distinguish that narrower result from a proposed combined assessment.
+The [executed three-rule field test](https://github.com/msyyc/typespec-azure/blob/321c9e0ccf3e1895140edd3729db73caf416070f/migration-evidence/tasks/no-empty-post-response/combined-assessment/README.md)
+and [captured code-backed cases](https://github.com/msyyc/typespec-azure/blob/321c9e0ccf3e1895140edd3729db73caf416070f/migration-evidence/tasks/no-empty-post-response/combined-assessment/cases.md)
+retain actual callback/retention, final-result, policy, scope and public-replay
+evidence. Reuse the method and controls, not its counts or adjudications.
+The [original Swagger function](https://github.com/Azure/azure-openapi-validator/blob/6243cb01c16c7535cd3b8df6f45fbeb3c095ed7f/packages/rulesets/src/spectral/functions/post-response-codes.ts)
+has several checks. Candidate responsibilities at assessed source
+`55820832e75f11c63c12a12469c6d4a15b561b47` are:
+
+- [`no-empty-post-response`](https://github.com/Azure/typespec-azure/blob/55820832e75f11c63c12a12469c6d4a15b561b47/packages/typespec-azure-resource-manager/src/rules/no-empty-post-response.ts):
+  synchronous ARM POST 200 bodies, excluding recognized source LROs.
+- [`arm-post-operation-response-codes`](https://github.com/Azure/typespec-azure/blob/55820832e75f11c63c12a12469c6d4a15b561b47/packages/typespec-azure-resource-manager/src/rules/arm-post-response-codes.ts):
+  registered-resource POST status sets and LRO 200/202 body checks.
+- [`no-response-body`](https://github.com/Azure/typespec-azure/blob/55820832e75f11c63c12a12469c6d4a15b561b47/packages/typespec-azure-resource-manager/src/rules/no-response-body.ts):
+  forbidden 202/204 bodies, plus unrelated checks that must not inflate POST coverage.
+
+This is a candidate one-to-many mapping, not a full-coverage declaration. In the
+supported analyzer, the selector fragment is:
+
+```text
+--validator-rule PostResponseCodes
+--tsp-rule @azure-tools/typespec-azure-resource-manager/no-empty-post-response
+--tsp-rule @azure-tools/typespec-azure-resource-manager/arm-post-operation-response-codes
+--tsp-rule @azure-tools/typespec-azure-resource-manager/no-response-body
+--capture-suppressed true
+```
+
+This is not a complete command; retain the
+[candidate/baseline/options and control gates](../../analyze-native-lint-coverage/SKILL.md).
+The queue's task-file schema still has singular `nativeRule` for implementation
+ownership, not a new `nativeRules` array. Use the
+[one-to-many comparison profile](../../do-linter-development-task-one-by-one/native-first.md#one-to-many-gap-assessments).
+
+| Distinguishing case                                                      | Evidence and next check                                                                                                                                                                                                                                                                                                                                                                                                                              | Conclusion that must not be assumed                                                                                                                                                                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A custom ARM POST has a valid 200 body but no default response           | [ApplicationInsights `APIKeysOperationGroup.create`](https://github.com/Azure/azure-rest-api-specs/blob/6eeeaa99a3a7dea8eef4592a6a238fe2c6c129cc/specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights/ComponentAPIs/routes.tsp) uses `ArmResponse<ApplicationInsightsComponentAPIKey> \| never`. Check the status rule's actual `getArmResources` operation list, source-LRO status and exact retained warning. | A missing default is not an empty-body-rule defect; related status logic need not visit a custom operation.                                                                                        |
+| A POST 202 body is explicitly suppressed                                 | [RoleManagementAlerts `Alerts.refresh`](https://github.com/Azure/azure-rest-api-specs/blob/6eeeaa99a3a7dea8eef4592a6a238fe2c6c129cc/specification/authorization/resource-manager/Microsoft.Authorization/Authorization/RoleManagementAlerts/Alert.tsp) supplies a body-bearing accepted response and a `no-response-body` suppression. Compare configured and captured pre-suppression diagnostics at that operation.                                | Zero configured findings do not establish a missing check; a directive alone does not establish a hidden finding either.                                                                           |
+| A POST 204 body emits an empty schema object                             | [SecurityInsights `Incidents.runPlaybook`](https://github.com/Azure/azure-rest-api-specs/blob/6eeeaa99a3a7dea8eef4592a6a238fe2c6c129cc/specification/securityinsights/resource-manager/Microsoft.SecurityInsights/SecurityInsights/Incident.tsp) combines `NoContentResponse` with `@body body: unknown`; inspect its selected response and suppression.                                                                                             | `"schema": {}` is not an absent body. A working suppressed warning points to modeling/suppression, not automatically a linter bug.                                                                 |
+| The native status code accepts `202 + default`                           | Inspect `validateAsyncPost`: its two-code expected set is `202, *`; separately read the original requirement and intended final-result schema.                                                                                                                                                                                                                                                                                                       | Explicit implementation behavior is not proof of approved policy intent or correctness, nor a same-check match for an opposing Swagger status warning.                                             |
+| Several findings point to one POST                                       | Keep status-set, missing-body, forbidden-body and literal-marker predicates separate. The two native body owners can overlap on one check. Inspect source LRO metadata separately from the legacy wire selector.                                                                                                                                                                                                                                     | One warning is not evidence for every check at that operation; none of these three rules directly checks the literal async marker. Metadata/emitter coverage needs separate proof.                 |
+| An owning predicate calls `reportDiagnostic`, but no warning is retained | Inspect the actual target and the [pinned compiler linter's project-location filter](https://github.com/microsoft/typespec/blob/b2a2faf41ffed43c2cb790c14691709c2b090c2a/packages/compiler/src/core/linter.ts#L566-L574). A response rule can target `operation.returnType`, which may belong to a library.                                                                                                                                          | A pre-filter callback is not captured coverage or a source suppression. Retain it as causal evidence and reconcile actual project-owned events to configured plus captured suppressed diagnostics. |
+
+These are pinned source witnesses and distinguishing controls, not a fresh
+whole-corpus run or reusable totals. If a target warning is still unexplained,
+use a named, budgeted no-emission probe. Preserve source coordinates and HTTP
+metadata when clearing only target suppressions in memory; keep unrelated
+project warnings out of the target result. Repeated compilation cannot approve
+a different contract. Do not add all one-sided keys to Functional issues or
+credit unexecuted siblings merely to eliminate pending rows.
+For full-population metadata, use the
+[prepared-runtime backend's provenance gates](../../analyze-native-lint-coverage/SKILL.md#prepared-runtime-full-population-capture):
+do not discard the compiled program and automatically launch a second corpus
+pass merely to recover source/check relationships.
+
+Check allowed-status differences in both directions. The pinned Swagger function
+allows `202 + 204 + default`, while the TypeSpec root implementation rejects that
+set and accepts `202 + default`, which the Swagger function rejects. Capture
+actual source LRO/final-result metadata and the warning for the exact check.
+Do not declare additional status warnings valid, false positive or improved
+coverage merely because the implementation's branch fired. If the required
+contract is unresolved, keep that validity decision pending separately from
+the known execution and pairing results; explicit code is not policy approval.
+
+Read applicable documentation and prior decisions before leaving a policy
+question open. The
+[void-LRO maintainer guidance](https://github.com/Azure/typespec-azure/issues/857#issuecomment-2138277638)
+supports `202 + default`, with no additional success code, for an action with no final body.
+It does not settle every later Swagger contract or approve omitting `200` when
+the actual source LRO has a final payload. The
+[assessed native documentation](https://github.com/Azure/typespec-azure/blob/71355a5d465defdb0685720b26e732f427cf20f4/packages/typespec-azure-resource-manager/src/rules/arm-post-operation-response-codes.md)
+requires `200` when the final response has a schema and forbids other codes.
+Capture `LroMetadata.finalResult`: initial `202` responses alone cannot
+distinguish a void final result from a payload result. A set chosen solely by
+response-count can miss that conditional requirement. Keep documented
+source-policy validity separate from approval to retire a frozen Swagger check.
+When the native requirement and its source witness establish validity, retain
+that independent result even if the common comparison contract still needs a
+decision. Unresolved policy alignment does not make every native count unknown.
+If the documents themselves conflict and their authority is unresolved, do not
+promote source-code compliance into confirmed validity. Keep the known
+confirmed/pending groups visible, independently of complete execution and
+pairing evidence. Preserve immutable captured data, but version the reviewed
+adjudication and its expected replay metrics separately from a bundled draft.
+
+Also distinguish selected HTTP metadata from actual emitted inventory.
+[DeploymentStacks' C#-scoped operation](https://github.com/Azure/azure-rest-api-specs/blob/6eeeaa99a3a7dea8eef4592a6a238fe2c6c129cc/specification/resources/resource-manager/Microsoft.Resources/deploymentStacks/client.tsp#L20-L55)
+creates `DeploymentStacksAtScope.validateStack` from the common generic
+operations and applies `@@scope(..., "csharp")`. Its diagnostic can point to
+the shared `routes.tsp` statement, and it can appear in the HTTP snapshot,
+without an operation in any retained Swagger document. Verify the concrete
+semantic owner, SDK-only declaration and complete emitted inventory before
+classifying that source occurrence outside comparison scope. Do not exclude
+all inherited operations, copied locations or `client.tsp` declarations.
+
 ## One common overlap count
 
 The report's **Equivalent cases** row measures the shared portion, not the

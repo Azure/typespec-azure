@@ -47,9 +47,13 @@ It is not the AutoRest production configuration or a native-engine staging run.
 Use an explicit mapping per analyzer invocation. Record validator IDs, native IDs,
 semantic checks supplied by each native rule, audience, rule options, alignment
 profile, and supporting violating/compliant tests in the migration evidence.
-This is a reviewable mapping record, not a new CLI manifest format. Groups need
-the queue's [per-member intake and admission](../do-linter-development-task-one-by-one/native-first.md#input-and-group-admission)
-even when this skill runs independently.
+This is a reviewable mapping record, not a new CLI manifest format. Many-to-one
+groups need the queue's
+[per-member intake and admission](../do-linter-development-task-one-by-one/native-first.md#input-and-group-admission)
+even when this skill runs independently. One-to-many evidence assessments use the
+[check-to-owner procedure](../do-linter-development-task-one-by-one/native-first.md#one-to-many-gap-assessments),
+not the requirement that an implementation group have one coherent native owner.
+Do not merge released native rules merely to fit an implementation task.
 
 | Mapping                                    | Procedure                                                                                                                                                                 |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -62,6 +66,16 @@ Repeated distinct `--validator-rule` values are supported; duplicate IDs and
 multiple validators combined with multiple native rules are rejected. Separate
 historical member comparisons remain scoped evidence; do not add their shared
 native counts together.
+
+For one-to-many mappings, capture the whole selected native set at one pinned
+candidate/closure over the same population. Keep each rule's configured,
+suppressed and attributed contribution, plus distinct overlapping warnings.
+One original check can have several owning warnings; the tool's combined raw
+count is not a proven count of equivalent checks. Filter mixed-rule checks,
+prove any shared overlap grouping, and investigate checks with no native owner.
+Explicit acceptance in native code is not approval to retire a different
+original requirement. Do not infer full coverage from a smaller rule's matched
+slice or from the presence of several plausible rule IDs.
 
 For already-merged rules that share the exact same candidate, frozen specs
 commit, and pinned shared Swagger baseline, pass `--batch-manifest <json-path>`
@@ -91,8 +105,8 @@ full-population source/Swagger observations and the existing acceptance gates.
 Native finding counts and comparison metrics are not applicable, not zero or
 equivalent. Successful compilation alone does not prove native enforcement.
 
-For many-to-one comparisons, a shared native rule can report checks unrelated
-to the selected Swagger rule. Matching project sets can therefore hide a missing
+For either multi-rule mapping, a native rule can report checks unrelated
+to the selected Swagger checks. Matching project sets can therefore hide a missing
 check. Verify each validator's material checks with discriminating violating and
 compliant fixtures, inspect the relevant native findings, and explain broader
 native behavior. First follow the shared
@@ -293,7 +307,14 @@ tooling version instead. With mise, select the version read from the specs'
 do not encode it as a permanent skill default.
 Verify its registry configuration too. pnpm 12 uses `PNPM_CONFIG_*` environment
 variables, not `npm_config_*`; preserve the machine's approved registry without
-changing shared global settings. In proxy environments where `~/.npmrc` routes
+changing shared global settings. Compare the selected specs manager's effective
+registry with the known working configuration: an unconfigured newer manager can
+return a public default instead of inheriting the older manager's approved feed.
+Do not treat that default as the setting to preserve. After the process-local
+override, query the registry again with the exact child manager before install.
+Diagnose a proven invocation mismatch before a bounded corrective attempt;
+do not blindly retry TLS failures or disable certificate checks.
+In proxy environments where `~/.npmrc` routes
 through a corporate npm feed, set `PNPM_CONFIG_REGISTRY` to that approved feed
 and `PNPM_CONFIG_MANAGE_PACKAGE_MANAGER_VERSIONS=false` alongside the exact
 `mise` pnpm version so `tsp-integration --stage install` does not fail registry
@@ -392,15 +413,48 @@ mapped rules only for the comparison, removes conflicting configuration-level
 disable entries, preserves directly configured and inherited rule options, and
 retains authored source suppressions.
 
-When refreshing `--mode evidence-only` reports against an already-installed
-specs checkout and an already-verified read-only shared baseline directory,
+### Prepared-runtime full-population capture
+
+For evidence-only backfills or an explicitly requested standalone report/gap
+assessment, including an unmerged candidate, an already-installed specs runtime
+and verified read-only shared baseline can use the pinned worker directly.
+This is a capture backend, not a new CLI flag or a waiver of backfill eligibility.
+On the retained Windows baseline, the dataset has almost 100,000 files;
 copying and double-hashing tens of thousands of dataset files on Windows can add
-~45-50 minutes before compilation starts. In that verified evidence-only refresh
-scenario, invoking `test\harness\native-coverage-worker.mjs` directly across the
-baseline's `_meta.json` project inventory with `"captureSuppressed": true`
-(checking each worker output for `"status": "success"` and
-`suppressionReconciliation.unmatchedConfiguredCount === 0`) preserves exact
-compiled pre-suppression parity without copying the baseline dataset. For mixed
+~45-50 minutes before compilation starts. Avoid that copy only when all of the
+following gates are recorded, not merely because the files are local:
+
+- Pin the descriptor/baseline identity and verify the complete indexed dataset
+  before and after the run. Use the full `_meta.json` project inventory and the
+  frozen specs commit; no unrecorded filters, omitted failures or baseline edits.
+- Prove candidate/core source-to-build identity, injected package payloads and
+  single-compiler resolution; retain applicable positive/compliant artifact
+  controls. Reuse prepared layers only when their actual content still matches.
+- Invoke `test\harness\native-coverage-worker.mjs` with every selected rule in
+  `tspRules`, the declared activation/alignment profile and
+  `"captureSuppressed": true`. Preserve each input/output, failures, budgets,
+  package receipts and `suppressionReconciliation.unmatchedConfiguredCount === 0`.
+  One source compilation can serve several target rules; target-only still
+  leaves normal/default activation unassessed.
+- Publish a distinct prepared-runtime capture manifest with the worker hash,
+  candidate/artifacts, baseline references, complete success/failure inventory
+  and timing. Never describe this as a completed top-level analyzer CLI run or
+  fabricate its sealing/verification receipts. Retain the same evidence,
+  normalization, recovery and publication checks.
+
+If exact attribution needs semantic metadata, collect it while the compiled
+program is available rather than recompiling every project later. A separately
+retained worker copy may add an analysis-only hook **after original diagnostic
+capture**, without changing installed packages or original diagnostic logic.
+Record canonical-worker, patch and collector hashes; verify canonical versus
+instrumented diagnostic multisets on bounded controls before full execution.
+Reconcile any actual-rule provenance replay to captured configured plus
+suppressed warnings, and verify original AST/HTTP invariants after projection.
+Distinguish pre-filter report calls from retained diagnostics: a library-owned
+target can be discarded by the compiler linter and is not an authored suppression.
+An analysis hook or raw metadata alone does not establish semantic equivalence.
+
+For mixed
 TypeSpec rules that emit checks outside the mapped Swagger rule's scope (such as
 non-property `casing-style` diagnostics or unrelated `PATCH` policy messages),
 derive and retain both the unfiltered total and the exact message/target-scoped
