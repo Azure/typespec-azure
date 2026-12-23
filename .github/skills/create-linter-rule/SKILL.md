@@ -99,8 +99,18 @@ pnpm --filter "@azure-tools/typespec-<pkg>..." test
 
 Edit `packages/<pkg>/src/rules/<rule-name>.ts`:
 
-- Implement visitor logic in the `create(context)` function
-- Return a `SemanticNodeListener` with the appropriate hooks:
+- Choose the right rule factory before writing visitor logic:
+  - **`createHttpRule`** (`@azure-tools/typespec-azure-core`, or `./http-rule.js` inside `typespec-azure-core`) — prefer over raw `operation` + `getHttpOperation` or `root` + `getAllHttpServices` when inspecting HTTP services or operations. Provides:
+    - `httpService(service)` — once per resolved `HttpService` (backed by a per-program cached `getAllHttpServices(program)` call)
+    - `httpOperation(httpOperation, service)` — once per concrete service operation, skipping template declarations/instances outside service resolution and out-of-service operations, and deduplicating nested `@service` operations under their innermost owning service
+  - **`createArmRule`** (`@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — prefer over manual `root`/`model` traversal when inspecting ARM resources, operations, or providers. Calls `resolveArmResources(program)` only when an ARM hook is subscribed to, and traverses only the subscribed metadata:
+    - `armProvider(provider)` — once with the `resolveArmResources(program)` provider
+    - `armResource(resource, provider)` — once per `ResolvedResource` occurrence; use `resource.type` for the TypeSpec model and `resource.resourceName` for its logical name
+    - `armResourceOperation(operation, resource)` — each lifecycle, list, action, or associated operation with its owning resolved resource; use `operation.kind` to select particular operation types
+    - `armProviderOperation(operation, provider)` — once per provider-level operation
+    - One model can produce several resource occurrences. Resource operation callbacks run per occurrence, not once per TypeSpec operation across the provider.
+  - **`createRule`** (`@typespec/compiler`) — use for general TypeSpec semantic rules that do not need HTTP or ARM resource traversal
+- Both `createHttpRule` and `createArmRule` compose with standard `SemanticNodeListener` hooks and `exit` callbacks:
   - `model` — for model-level checks
   - `modelProperty` — for property-level checks
   - `operation` — for operation-level checks
