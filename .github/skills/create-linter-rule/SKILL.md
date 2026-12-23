@@ -180,7 +180,7 @@ pnpm --filter "@azure-tools/typespec-<pkg>" regen-docs
 ## Step 8: CREATE CHANGESET
 
 ```bash
-pnpm change add
+pnpm run change add
 ```
 
 When prompted:

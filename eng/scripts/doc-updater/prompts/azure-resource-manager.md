@@ -93,7 +93,7 @@ After editing any `.tsp` doc comment under `lib/`, run `pnpm regen-docs` from `p
 Run from the repository root, in order:
 
 1. `pnpm format` — format every changed file.
-2. `pnpm change add` — add changelog entries only if non-Markdown files in a versioned package (such as `lib/*.tsp`) were modified.
+2. `pnpm run change add` — add changelog entries only if non-Markdown files in a versioned package (such as `lib/*.tsp`) were modified.
 
 ## Quality Guidelines
 

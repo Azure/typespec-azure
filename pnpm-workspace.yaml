@@ -10,8 +10,12 @@ packages:
   - "!core/packages/typespec-vs"
 
 autoInstallPeers: true
+autoDedupe: true
 engineStrict: true
 pmOnFail: download
+
+lockfile:
+  includeResolutionSettings: true
 
 # Disable pnpm 11's "verify deps before run" (default `install`), which auto-installs
 # on every `pnpm run`. With the nested `core/` workspace this races during parallel
