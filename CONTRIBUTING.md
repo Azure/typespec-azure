@@ -36,16 +36,17 @@ updated `pnpm-lock.yaml`. CI checks this with `pnpm dedupe --check`; run
 Use `pnpm run change` for Chronus commands; `pnpm change` is a built-in pnpm
 command as of pnpm 12.
 
-The Python CI setup action uses the Python and uv versions declared in
-`mise.toml`. After updating either version, run `pnpm deps fix` to sync the
-action. `pnpm deps check` reports version drift as part of the CI consistency
+The shared CI setup actions use the Python, uv, and Java versions declared in
+`mise.toml`. After updating any of these versions, run `pnpm deps fix` to sync
+the actions. `pnpm deps check` reports version drift as part of the CI consistency
 checks.
 
 Java builds in GitHub Actions use the shared `.github/actions/setup-java` action
-to select the JDK and Maven versions from mise without changing the job's Node.js
-version. Maven dependencies are cached by OS, architecture, tool configuration,
-the pinned Java generator sources and patch, and package POMs. CI also runs on
-`main` pushes to populate caches that pull requests can restore.
+to install Microsoft OpenJDK without changing the job's Node.js version, and use
+the Maven preinstalled on GitHub-hosted runners.
+Maven dependencies are cached by OS, architecture, the setup action, the pinned
+Java generator sources and patch, and package POMs. CI also runs on `main` pushes
+to populate caches that pull requests can restore.
 
 Workspace builds use native TypeScript 7 through the root `typescript-native`
 dependency, which provides `tsc` to package scripts. The `typescript` catalog entry
