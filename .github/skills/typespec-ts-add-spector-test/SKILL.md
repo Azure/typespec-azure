@@ -166,6 +166,8 @@ Use port `3002`, allow insecure HTTP, and disable retries where the client optio
 
 Write tests that invoke every mock API scenario and assert meaningful response values when a response exists.
 
+Keep each test file strictly scoped to the Spector mock-server scenarios; do not add custom `httpClient` mocks or non-Spector edge-case tests.
+
 Match request values exactly to `mockapi.ts`.
 
 Use generated model and options types rather than casts or `any`.
