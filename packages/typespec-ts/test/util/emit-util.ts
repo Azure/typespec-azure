@@ -25,6 +25,7 @@ import { buildRootIndex } from "../../src/modular/build-root-index.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
 import { emitSamples } from "../../src/modular/emit-samples.js";
 import { emitTests } from "../../src/modular/emit-tests.js";
+import { getCredentialInfo } from "../../src/transform/transform-client-options.js";
 import { getClientHierarchyMap } from "../../src/utils/client-utils.js";
 
 export interface ModelConfigOptions extends ClientOptions {
@@ -138,6 +139,9 @@ export async function emitRootIndexFromTypeSpec(
     withRawContent,
   });
   const dpgContext = await createDpgContextTestHelper(context.program, false, options);
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   const binder = useBinder();
   const project = useContext("outputProject");
   const includeResponseHeaders = options["include-headers-in-response"] === true;
@@ -266,7 +270,10 @@ export async function emitModularClientContextFromTypeSpec(
     withVersionedApiVersion: options.withVersionedApiVersion ? true : false,
     needArmTemplate: options.needArmTemplate === true,
   });
-  const dpgContext = await createDpgContextTestHelper(context.program);
+  const dpgContext = await createDpgContextTestHelper(context.program, false, options);
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   if (options.packageDetails) {
     dpgContext.emitterOptions!.packageDetails = options.packageDetails;
   }
@@ -306,6 +313,9 @@ export async function emitModularClientFromTypeSpec(
     needArmTemplate: options.needArmTemplate === true,
   });
   const dpgContext = await createDpgContextTestHelper(context.program, false, options);
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   const binder = useBinder();
   const includeResponseHeaders = options["include-headers-in-response"] === true;
   dpgContext.emitterOptions!.includeHeadersInResponse = includeResponseHeaders;

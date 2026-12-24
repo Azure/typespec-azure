@@ -20,6 +20,7 @@ import { NameType, normalizeSdkName } from "../../utils/name-utils.js";
 import { CloudSettingHelpers } from "../static-helpers-metadata.js";
 import { getTypeExpression } from "../type-expressions/get-type-expression.js";
 import { getClassicalClientName } from "./naming-helpers.js";
+import type { ResolvedServiceConfigurations } from "./service-configuration-helpers.js";
 import { isCredentialType } from "./type-helpers.js";
 
 interface ClientParameterOptions {
@@ -170,12 +171,21 @@ export function buildGetClientEndpointParam(
   context: StatementedNode,
   dpgContext: SdkContext,
   client: SdkClientType<SdkServiceOperation>,
+  serviceConfigs?: ResolvedServiceConfigurations,
 ): { endpointParamName: string; assignedOptionalParams?: Set<string> } {
   const assignedOptionalParams = new Set<string>();
   const cloudSettingSuffix = dpgContext.arm
     ? ` ?? ${resolveReference(CloudSettingHelpers.getArmEndpoint)}(options.cloudSetting)`
     : "";
   const coreEndpointParam = `options.endpoint${cloudSettingSuffix}`;
+
+  if (serviceConfigs?.defaultEndpointUrl !== undefined) {
+    context.addStatements(
+      `const endpointUrl = ${coreEndpointParam} ?? ${JSON.stringify(serviceConfigs.defaultEndpointUrl)};`,
+    );
+    return { endpointParamName: "endpointUrl" };
+  }
+
   // Special case: endpoint URL not defined
   const endpointParam = getClientParameters(client, dpgContext, {
     onClientOnly: true,
@@ -238,19 +248,36 @@ export function buildGetClientEndpointParam(
  * @param apiVersionParamName - the name of the api version parameter in options (e.g., "apiVersion" or "version")
  * @returns - an expression representing the options to be passed in to getClient
  */
+export interface BuildClientOptionsConfig {
+  serviceConfigs?: ResolvedServiceConfigurations;
+  hasAudienceOption?: boolean;
+}
+
 export function buildGetClientOptionsParam(
   context: StatementedNode & Node,
   emitterOptions: ModularEmitterOptions,
   endpointParam: string,
   apiVersionParamName?: string,
+  config?: BuildClientOptionsConfig,
 ): string {
   const userAgentOptions = buildUserAgentOptions(context, emitterOptions);
   const loggingOptions = buildLoggingOptions();
-  const credentials = buildCredentials(emitterOptions, endpointParam);
+  const credentials = config?.serviceConfigs
+    ? buildServiceConfigurationCredentials(
+        emitterOptions,
+        endpointParam,
+        config.serviceConfigs,
+        Boolean(config.hasAudienceOption),
+      )
+    : buildCredentials(emitterOptions, endpointParam);
 
   // Use the actual api version parameter name for destructuring, defaulting to "apiVersion"
   const apiVersionDestructure = apiVersionParamName ?? "apiVersion";
-  let expr = `const { ${apiVersionDestructure}: _, ...updatedOptions } = {`;
+  const destructuredFields = [`${apiVersionDestructure}: _`];
+  if (config?.hasAudienceOption && apiVersionDestructure !== "audience") {
+    destructuredFields.push("audience: _audience");
+  }
+  let expr = `const { ${destructuredFields.join(", ")}, ...updatedOptions } = {`;
 
   expr += "...options,";
 
@@ -273,7 +300,32 @@ export function buildGetClientOptionsParam(
 export function buildGetClientCredentialParam(
   client: SdkClientType<SdkServiceOperation>,
   emitterOptions: ModularEmitterOptions,
+  serviceConfigs?: ResolvedServiceConfigurations,
+  isKeyCredentialExpr?: string,
 ): string {
+  if (
+    emitterOptions.options.addCredentials !== false &&
+    serviceConfigs &&
+    serviceConfigs.hasCredentials
+  ) {
+    const credParam = client.clientInitialization.parameters.find((x) => isCredentialType(x));
+    const credParamName = credParam ? getClientParameterName(credParam) : undefined;
+    if (!credParamName) {
+      return "undefined";
+    }
+    if (!serviceConfigs.hasOAuth2 && !serviceConfigs.defaultApiKeyHeaderName) {
+      return "undefined";
+    }
+    if (
+      serviceConfigs.defaultCustomHttpAuthHeaderName &&
+      serviceConfigs.defaultCustomHttpAuthSharedKeyPrefix &&
+      !serviceConfigs.defaultApiKeyHeaderName &&
+      isKeyCredentialExpr
+    ) {
+      return `${isKeyCredentialExpr}(${credParamName}) && !options.credentials?.apiKeyHeaderName ? undefined : ${credParamName}`;
+    }
+    return credParamName;
+  }
   if (
     emitterOptions.options.addCredentials &&
     (emitterOptions.options.credentialScopes || emitterOptions.options.credentialKeyHeaderName)
@@ -284,6 +336,41 @@ export function buildGetClientCredentialParam(
   } else {
     return "undefined";
   }
+}
+
+function buildServiceConfigurationCredentials(
+  emitterOptions: ModularEmitterOptions,
+  endpointParam: string,
+  serviceConfigs: ResolvedServiceConfigurations,
+  hasAudienceOption: boolean,
+): string | undefined {
+  if (emitterOptions.options.addCredentials === false) {
+    return undefined;
+  }
+
+  let scopes = "";
+  if (serviceConfigs.hasOAuth2) {
+    const defaultScopesArray =
+      serviceConfigs.defaultOAuth2Scopes.length > 0
+        ? `[${serviceConfigs.defaultOAuth2Scopes.map((s) => JSON.stringify(s)).join(", ")}]`
+        : `[\`\${${endpointParam}}/.default\`]`;
+    const audienceScopeExpr =
+      '(options.audience.endsWith("/.default") ? options.audience : `${options.audience}/.default`)';
+    const defaultScopesExpr = hasAudienceOption
+      ? `(options.audience ? [${audienceScopeExpr}] : ${defaultScopesArray})`
+      : defaultScopesArray;
+    scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
+  }
+
+  const apiKeyHeaderName = serviceConfigs.defaultApiKeyHeaderName
+    ? `apiKeyHeaderName: options.credentials?.apiKeyHeaderName ?? ${JSON.stringify(serviceConfigs.defaultApiKeyHeaderName)},`
+    : "";
+
+  if (!scopes && !apiKeyHeaderName) {
+    return undefined;
+  }
+
+  return `{ ${scopes}${apiKeyHeaderName} }`;
 }
 
 function buildCredentials(
