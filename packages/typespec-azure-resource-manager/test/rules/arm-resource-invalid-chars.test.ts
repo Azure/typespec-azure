@@ -214,13 +214,13 @@ it("ignore path parameter placeholders and provider namespaces", async () => {
       `
         @armProviderNamespace namespace MyService;
 
-        model VirtualWan is TrackedResource<{}> {
-          ...ResourceNameParameter<VirtualWan, KeyName = "VirtualWANName", SegmentName = "virtualWans">;
+        model VirtualHub is TrackedResource<{}> {
+          ...ResourceNameParameter<VirtualHub, KeyName = "VirtualHubName", SegmentName = "virtualHubs">;
         }
 
         @armResourceOperations
-        interface VirtualWans {
-          get is ArmResourceRead<VirtualWan>;
+        interface VirtualHubs {
+          get is ArmResourceRead<VirtualHub>;
         }
 
         interface ExtensionRoutes {
