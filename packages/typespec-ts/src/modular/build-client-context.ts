@@ -288,6 +288,24 @@ export function buildClientContext(
     namedImports: ["logger"],
   });
 
+  if (hasAudienceOption) {
+    clientContextFile.addFunction({
+      name: "resolveAudienceScope",
+      parameters: [{ name: "audience", type: "string" }],
+      returnType: "string",
+      statements: [
+        `if (audience.endsWith("/.default")) {
+          return audience;
+        }`,
+        `let end = audience.length;`,
+        `while (end > 0 && audience.charCodeAt(end - 1) === 47) {
+          end--;
+        }`,
+        `return \`\${audience.slice(0, end)}/.default\`;`,
+      ],
+    });
+  }
+
   const factoryFunction = clientContextFile.addFunction({
     docs: getDocsFromDescription(client.doc?.trim() || `Creates a ${name} client context.`),
     name: `create${name}`,

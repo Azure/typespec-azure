@@ -413,17 +413,15 @@ function buildServiceConfigurationCredentials(
 
   let scopes = "";
   if (serviceConfigs.hasOAuth2) {
-    const audienceScopeExpr =
-      '(options.audience.endsWith("/.default") ? options.audience : `${options.audience.replace(/\\/+$/, "")}/.default`)';
     if (allHaveNonEmptyOAuth2Scopes) {
       const defaultScopesExpr = hasAudienceOption
-        ? `(options.audience ? [${audienceScopeExpr}] : selectedConfiguration.scopes)`
+        ? `(options.audience ? [resolveAudienceScope(options.audience)] : selectedConfiguration.scopes)`
         : `selectedConfiguration.scopes`;
       scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
     } else {
       const selectedScopesExpr = `selectedConfiguration.hasOAuth2 ? (selectedConfiguration.scopes.length > 0 ? selectedConfiguration.scopes : [\`\${${endpointParam}}/.default\`]) : undefined`;
       const defaultScopesExpr = hasAudienceOption
-        ? `(options.audience ? [${audienceScopeExpr}] : ${selectedScopesExpr})`
+        ? `(options.audience ? [resolveAudienceScope(options.audience)] : ${selectedScopesExpr})`
         : `(${selectedScopesExpr})`;
       scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
     }

@@ -158,15 +158,16 @@ describe("serviceConfigurations modular generation", () => {
       contextText,
       "const endpointUrl = options.endpoint ?? selectedConfiguration.endpoint;",
     );
-    assert.include(contextText, 'options.audience.endsWith("/.default")');
-    assert.include(contextText, '`${options.audience.replace(/\\/+$/, "")}/.default`');
+    assert.include(contextText, "function resolveAudienceScope(audience: string): string");
+    assert.include(contextText, "[resolveAudienceScope(options.audience)]");
     assert.include(contextText, ": selectedConfiguration.scopes)");
 
     // Runtime verification: audience handles plain resource URL, trailing slash, and /.default without doubling,
-    // while explicit options.credentials.scopes takes highest precedence.
+    // while explicit options.credentials.scopes takes highest precedence and serviceConfiguration + audience combine cleanly.
     const mod = evaluateContextModule(contextText);
-    const captureScope = async (options: Record<string, any>) => {
+    const captureCall = async (options: Record<string, any>) => {
       const requestedScopes: (string | string[])[] = [];
+      const requestedUrls: string[] = [];
       const client = mod.createConfigurations(
         {
           getToken: async (scopes: string | string[]) => {
@@ -177,31 +178,45 @@ describe("serviceConfigurations modular generation", () => {
         {
           ...options,
           httpClient: {
-            sendRequest: async (request: PipelineRequest) => ({
-              request,
-              status: 204,
-              headers: createHttpHeaders(),
-            }),
+            sendRequest: async (request: PipelineRequest) => {
+              requestedUrls.push(request.url);
+              return {
+                request,
+                status: 204,
+                headers: createHttpHeaders(),
+              };
+            },
           },
         },
       );
       await client.pathUnchecked("/query").get();
-      return requestedScopes;
+      return { requestedScopes, requestedUrls };
     };
-    expect(await captureScope({ audience: "https://api.loganalytics.us" })).toEqual([
-      ["https://api.loganalytics.us/.default"],
-    ]);
-    expect(await captureScope({ audience: "https://api.loganalytics.us/" })).toEqual([
-      ["https://api.loganalytics.us/.default"],
-    ]);
-    expect(await captureScope({ audience: "https://api.loganalytics.us/.default" })).toEqual([
-      ["https://api.loganalytics.us/.default"],
-    ]);
     expect(
-      await captureScope({
-        audience: "https://api.loganalytics.us",
-        credentials: { scopes: ["https://override.example.com/.default"] },
+      (await captureCall({ audience: "https://api.loganalytics.us" })).requestedScopes,
+    ).toEqual([["https://api.loganalytics.us/.default"]]);
+    expect(
+      (await captureCall({ audience: "https://api.loganalytics.us///" })).requestedScopes,
+    ).toEqual([["https://api.loganalytics.us/.default"]]);
+    expect(
+      (await captureCall({ audience: "https://api.loganalytics.us/.default" })).requestedScopes,
+    ).toEqual([["https://api.loganalytics.us/.default"]]);
+    expect(
+      await captureCall({
+        serviceConfiguration: "government",
+        audience: "https://custom.example.com",
       }),
+    ).toEqual({
+      requestedScopes: [["https://custom.example.com/.default"]],
+      requestedUrls: ["https://api.loganalytics.us/v1/query"],
+    });
+    expect(
+      (
+        await captureCall({
+          audience: "https://api.loganalytics.us",
+          credentials: { scopes: ["https://override.example.com/.default"] },
+        })
+      ).requestedScopes,
     ).toEqual([["https://override.example.com/.default"]]);
     assert.include(
       classicalText,
