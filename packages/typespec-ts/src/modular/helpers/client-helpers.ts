@@ -354,8 +354,10 @@ function buildServiceConfigurationCredentials(
       serviceConfigs.defaultOAuth2Scopes.length > 0
         ? `[${serviceConfigs.defaultOAuth2Scopes.map((s) => JSON.stringify(s)).join(", ")}]`
         : `[\`\${${endpointParam}}/.default\`]`;
+    const audienceScopeExpr =
+      '(options.audience.endsWith("/.default") ? options.audience : `${options.audience}/.default`)';
     const defaultScopesExpr = hasAudienceOption
-      ? `(options.audience ? [resolveAudienceScope(options.audience)] : ${defaultScopesArray})`
+      ? `(options.audience ? [${audienceScopeExpr}] : ${defaultScopesArray})`
       : defaultScopesArray;
     scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
   }

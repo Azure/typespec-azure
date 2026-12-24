@@ -146,11 +146,12 @@ describe("serviceConfigurations modular generation", () => {
       contextText,
       'const endpointUrl = options.endpoint ?? "https://api.loganalytics.io/v1";',
     );
-    assert.include(contextText, "function resolveAudienceScope(audience: string): string");
-    assert.include(contextText, "[resolveAudienceScope(options.audience)]");
+    assert.notInclude(contextText, "resolveAudienceScope");
+    assert.include(contextText, 'options.audience.endsWith("/.default")');
+    assert.include(contextText, "`${options.audience}/.default`");
     assert.include(contextText, ': ["https://api.loganalytics.io/.default"])');
 
-    // Runtime verification: default public endpoint/scope, audience normalization (plain, trailing slashes, /.default),
+    // Runtime verification: default public endpoint/scope, audience formatting (plain, trailing slash preserved for //.default, /.default not doubled),
     // endpoint + audience override, and explicit credentials.scopes precedence.
     const mod = evaluateContextModule(contextText);
     const captureCall = async (options: Record<string, any> = {}) => {
@@ -195,8 +196,8 @@ describe("serviceConfigurations modular generation", () => {
       requestedUrls: ["https://api.loganalytics.us/v1/query"],
     });
     expect(
-      (await captureCall({ audience: "https://api.loganalytics.us///" })).requestedScopes,
-    ).toEqual([["https://api.loganalytics.us/.default"]]);
+      (await captureCall({ audience: "https://batch.core.windows.net/" })).requestedScopes,
+    ).toEqual([["https://batch.core.windows.net//.default"]]);
     expect(
       (await captureCall({ audience: "https://api.loganalytics.us/.default" })).requestedScopes,
     ).toEqual([["https://api.loganalytics.us/.default"]]);
