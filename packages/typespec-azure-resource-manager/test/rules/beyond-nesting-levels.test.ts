@@ -156,13 +156,13 @@ it("emits warning for tracked resource mounted beyond 3 levels via RoutedOperati
               Azure.ResourceManager.CommonTypes.ErrorResponse,
               #{
                 useStaticRoute: true,
-                route: "/subscriptions/{subscriptionId}/providers/MyService/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types",
+                route: "/subscriptions/{subscriptionId}/providers/MyService/locations/{location}/publishers/{publisherName}/artifacttypes/extensions/types",
               }
             > {}
 
         @armResourceOperations(#{ allowStaticRoutes: true })
         interface ExtensionImages {
-          @route("/subscriptions/{subscriptionId}/providers/MyService/locations/{location}/publishers/{publisherName}/artifacttypes/vmextension/types/{type}/versions/{version}")
+          @route("/subscriptions/{subscriptionId}/providers/MyService/locations/{location}/publishers/{publisherName}/artifacttypes/extensions/types/{type}/versions/{version}")
           get is ExtensionImageOps.Read<ExtensionImage>;
         }
       `,
