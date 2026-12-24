@@ -4,12 +4,9 @@ import { armAgentBaseTypeLifecycleOperationsRule } from "./rules/arm-agent-base-
 import { armCommonTypesVersionRule } from "./rules/arm-common-types-version.js";
 import { armCustomResourceNoKey } from "./rules/arm-custom-resource-no-key.js";
 import { armCustomResourceUsageDiscourage } from "./rules/arm-custom-resource-usage-discourage.js";
-import { armDeleteResponseCodesRule } from "./rules/arm-delete-response-codes.js";
 import { armFeatureFileUsageDiscourage } from "./rules/arm-feature-file-usage-discourage.js";
 import { armNoPathCasingConflictsRule } from "./rules/arm-no-path-casing-conflicts.js";
 import { armNoRecordRule } from "./rules/arm-no-record.js";
-import { armPostResponseCodesRule } from "./rules/arm-post-response-codes.js";
-import { armPutResponseCodesRule } from "./rules/arm-put-response-codes.js";
 import { armResourceActionAttachmentRule } from "./rules/arm-resource-action-attachment.js";
 import { armResourceActionNoSegmentRule } from "./rules/arm-resource-action-no-segment.js";
 import { armResourceDuplicatePropertiesRule } from "./rules/arm-resource-duplicate-property.js";
@@ -88,9 +85,6 @@ const rules = [
   scopePathSegmentCasingRule,
   noOverridePropsRule,
   armCommonTypesVersionRule,
-  armDeleteResponseCodesRule,
-  armPutResponseCodesRule,
-  armPostResponseCodesRule,
   lroResponseMismatchRule,
   missingErrorResponseRule,
   useStandardErrorRule,

@@ -220,24 +220,29 @@ describe("expect all rules to be defined", () => {
     }
   });
 
-  it("keeps ARM response status guidance opt-in", () => {
+  it("enables consolidated ARM response status guidance and retires legacy verb rules", () => {
     const ruleName = "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes";
-    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], false);
+    strictEqual($linter.ruleSets?.["resource-manager"].enable?.[ruleName], true);
     strictEqual($linter.ruleSets?.["data-plane"].enable?.[ruleName], undefined);
     strictEqual(
       ResourceManagerLinter.rules.filter((rule) => rule.name === "use-standard-response-codes")
         .length,
       1,
     );
-    ok(
-      !ResourceManagerLinter.rules.some((rule) => rule.name === "use-standard-get-response-codes"),
-    );
-    strictEqual(
-      $linter.ruleSets?.["resource-manager"].enable?.[
-        "@azure-tools/typespec-azure-resource-manager/use-standard-get-response-codes"
-      ],
-      undefined,
-    );
+    for (const retired of [
+      "use-standard-get-response-codes",
+      "arm-delete-operation-response-codes",
+      "arm-put-operation-response-codes",
+      "arm-post-operation-response-codes",
+    ]) {
+      ok(!ResourceManagerLinter.rules.some((rule) => rule.name === retired));
+      strictEqual(
+        $linter.ruleSets?.["resource-manager"].enable?.[
+          `@azure-tools/typespec-azure-resource-manager/${retired}`
+        ],
+        undefined,
+      );
+    }
   });
 
   it("keeps shared ARM standard-error response guidance opt-in", () => {
