@@ -235,3 +235,39 @@ it("checks each resolved resource path independently for shared resource models"
       message: `Resource 'SharedChild' must have a delete operation.`,
     });
 });
+
+it("ignores POST operations authored with Legacy.CreateOrUpdateSync", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Foo;
+
+      model Foo is TrackedResource<{}> {
+        ...ResourceNameParameter<Foo>;
+      }
+
+      alias FooActionOps = Azure.ResourceManager.Legacy.LegacyOperations<
+        {
+          ...ApiVersionParameter;
+          ...SubscriptionIdParameter;
+          ...ResourceGroupParameter;
+          ...Azure.ResourceManager.Legacy.Provider;
+          @path @segment("foos") @key fooName: string;
+        },
+        {
+          @path @segment("createKey") @key keyName: string;
+        }
+      >;
+
+      @armResourceOperations
+      interface Foos {
+        createOrUpdate is ArmResourceCreateOrReplaceAsync<Foo>;
+        delete is ArmResourceDeleteWithoutOkAsync<Foo>;
+        @post
+        createKey is FooActionOps.CreateOrUpdateSync<Foo, Request = void>;
+      }
+      `,
+    )
+    .toBeValid();
+});

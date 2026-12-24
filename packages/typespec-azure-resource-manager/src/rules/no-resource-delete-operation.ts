@@ -22,14 +22,18 @@ export const deleteOperationMissingRule = createArmRule({
         const deletePaths = new Set<string>();
         for (const resource of resources) {
           for (const deleteOp of resource.operations.lifecycle.delete ?? []) {
-            deletePaths.add(normalizeArmResourcePath(deleteOp.path));
+            if (deleteOp.httpOperation.verb.toLowerCase() === "delete") {
+              deletePaths.add(normalizeArmResourcePath(deleteOp.path));
+            }
           }
         }
 
         const reportedPaths = new Set<string>();
         for (const resource of resources) {
           const model = resource.type;
-          const createOrUpdate = resource.operations.lifecycle.createOrUpdate;
+          const createOrUpdate = resource.operations.lifecycle.createOrUpdate?.filter(
+            (op) => op.httpOperation.verb.toLowerCase() === "put",
+          );
           if (isInternalTypeSpec(context.program, model) || !createOrUpdate?.length) {
             continue;
           }
