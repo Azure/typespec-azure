@@ -14,11 +14,8 @@ export declare class ConfigurationsClient {
 }
 
 export declare interface ConfigurationsClientOptionalParams extends ClientOptions {
-    serviceConfiguration?: ConfigurationsClientServiceConfiguration;
     audience?: string;
 }
-
-export declare type ConfigurationsClientServiceConfiguration = "public" | "government";
 
 export declare interface DefaultConfigurationOptionalParams extends OperationOptions {
 }

@@ -4,4 +4,4 @@ packages:
   - "@azure-tools/typespec-ts"
 ---
 
-Support paired endpoint and authentication `serviceConfigurations` metadata from TCGC (`@azureServiceConfigurations` and `@clientServiceAudience`), emitting typed `serviceConfiguration` and `audience` client options, shared extensible audience enums from `serviceConfigurations.audience`, and per-configuration endpoint and credential resolution.
+Support TCGC `serviceConfigurations` and `serviceConfigurations.audience` (`@azureServiceConfigurations` and `@clientServiceAudience`), emitting shared extensible audience enums (`Known<Service>Audience`), optional `audience` client options, and default (`public`) endpoint and credential resolution.

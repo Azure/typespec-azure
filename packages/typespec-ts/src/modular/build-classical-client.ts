@@ -59,19 +59,15 @@ export function buildClassicalClient(
 
   const contextModuleSpecifier = `./api/${normalizeName(modularClientName, NameType.File)}Context.js`;
   const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
-  const typeExports = [`${classicalClientName}OptionalParams`];
-  if (serviceConfigs) {
-    typeExports.push(serviceConfigs.serviceConfigTypeName);
-    if (serviceConfigs.knownAudienceEnumName && emitterOptions.options.addCredentials !== false) {
-      clientFile.addExportDeclaration({
-        namedExports: [serviceConfigs.knownAudienceEnumName],
-        moduleSpecifier: contextModuleSpecifier,
-      });
-    }
+  if (serviceConfigs?.knownAudienceEnumName && emitterOptions.options.addCredentials !== false) {
+    clientFile.addExportDeclaration({
+      namedExports: [serviceConfigs.knownAudienceEnumName],
+      moduleSpecifier: contextModuleSpecifier,
+    });
   }
   clientFile.addExportDeclaration({
     isTypeOnly: true,
-    namedExports: typeExports,
+    namedExports: [`${classicalClientName}OptionalParams`],
     moduleSpecifier: contextModuleSpecifier,
   });
 

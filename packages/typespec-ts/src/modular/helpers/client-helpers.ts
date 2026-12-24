@@ -20,11 +20,7 @@ import { NameType, normalizeSdkName } from "../../utils/name-utils.js";
 import { CloudSettingHelpers } from "../static-helpers-metadata.js";
 import { getTypeExpression } from "../type-expressions/get-type-expression.js";
 import { getClassicalClientName } from "./naming-helpers.js";
-import {
-  collectServiceConfigurationTemplateParams,
-  getClientServiceConfigurations,
-  type ResolvedServiceConfigurations,
-} from "./service-configuration-helpers.js";
+import type { ResolvedServiceConfigurations } from "./service-configuration-helpers.js";
 import { isCredentialType } from "./type-helpers.js";
 
 interface ClientParameterOptions {
@@ -125,28 +121,14 @@ export function getClientParametersDeclaration(
     initializer: "{}",
   };
 
-  const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
-  const mergedTemplateTypes =
-    serviceConfigs?.endpointMode === "templated"
-      ? new Map(
-          collectServiceConfigurationTemplateParams(
-            dpgContext,
-            serviceConfigs,
-            getClientParameterName,
-            getClientParameterTypeExpression,
-          ).map((tp) => [tp.paramName, tp.typeExpression]),
-        )
-      : undefined;
-
   const params: OptionalKind<ParameterDeclarationStructure>[] = [
     ...getClientParameters(client, dpgContext, options).map<
       OptionalKind<ParameterDeclarationStructure>
     >((p) => {
-      const paramName = getClientParameterName(p);
-      const typeExpression =
-        mergedTemplateTypes?.get(paramName) ?? getClientParameterTypeExpression(dpgContext, p);
+      const typeExpression = getClientParameterTypeExpression(dpgContext, p);
+      const name = getClientParameterName(p);
       return {
-        name: paramName,
+        name,
         type: typeExpression,
       };
     }),
@@ -156,7 +138,7 @@ export function getClientParametersDeclaration(
   return params;
 }
 
-export function getClientParameterTypeExpression(context: SdkContext, parameter: SdkParameter) {
+function getClientParameterTypeExpression(context: SdkContext, parameter: SdkParameter) {
   // Special handle to work around the fact that TCGC creates a union type for endpoint. The reason they do this
   // is to provide a way for users to either pass the value to fill in the template of the whole endpoint. Basically they are
   // inserting a variant with {endpoint}.
@@ -197,50 +179,11 @@ export function buildGetClientEndpointParam(
     : "";
   const coreEndpointParam = `options.endpoint${cloudSettingSuffix}`;
 
-  if (serviceConfigs && serviceConfigs.endpointMode === "fixed") {
+  if (serviceConfigs?.defaultEndpointUrl !== undefined) {
     context.addStatements(
-      `const endpointUrl = ${coreEndpointParam} ?? selectedConfiguration.endpoint;`,
+      `const endpointUrl = ${coreEndpointParam} ?? ${JSON.stringify(serviceConfigs.defaultEndpointUrl)};`,
     );
     return { endpointParamName: "endpointUrl" };
-  }
-
-  if (serviceConfigs && serviceConfigs.endpointMode === "templated") {
-    const templateParams = collectServiceConfigurationTemplateParams(
-      dpgContext,
-      serviceConfigs,
-      getClientParameterName,
-      getClientParameterTypeExpression,
-    );
-    const positionalParamNames = new Set(
-      getClientParameters(client, dpgContext, {
-        onClientOnly: false,
-        requiredOnly: true,
-      }).map(getClientParameterName),
-    );
-    for (const templateParam of templateParams) {
-      if (!templateParam.optional || positionalParamNames.has(templateParam.paramName)) {
-        continue;
-      }
-      if (templateParam.uniformDefault !== undefined) {
-        context.addStatements(
-          `const ${templateParam.paramName} = options.${templateParam.paramName} ?? ${JSON.stringify(templateParam.uniformDefault)};`,
-        );
-      } else if (templateParam.hasPerConfigDefaults) {
-        context.addStatements(
-          `const ${templateParam.paramName} = options.${templateParam.paramName} ?? selectedConfiguration.defaults.${templateParam.paramName};`,
-        );
-      } else {
-        context.addStatements(
-          `const ${templateParam.paramName} = options.${templateParam.paramName};`,
-        );
-      }
-      assignedOptionalParams.add(templateParam.paramName);
-    }
-    const argNames = templateParams.map((p) => p.paramName).join(", ");
-    context.addStatements(
-      `const endpointUrl = ${coreEndpointParam} ?? selectedConfiguration.buildEndpoint({ ${argNames} });`,
-    );
-    return { endpointParamName: "endpointUrl", assignedOptionalParams };
   }
 
   // Special case: endpoint URL not defined
@@ -307,7 +250,6 @@ export function buildGetClientEndpointParam(
  */
 export interface BuildClientOptionsConfig {
   serviceConfigs?: ResolvedServiceConfigurations;
-  hasServiceConfigurationOption?: boolean;
   hasAudienceOption?: boolean;
 }
 
@@ -332,9 +274,6 @@ export function buildGetClientOptionsParam(
   // Use the actual api version parameter name for destructuring, defaulting to "apiVersion"
   const apiVersionDestructure = apiVersionParamName ?? "apiVersion";
   const destructuredFields = [`${apiVersionDestructure}: _`];
-  if (config?.hasServiceConfigurationOption && apiVersionDestructure !== "serviceConfiguration") {
-    destructuredFields.push("serviceConfiguration: _serviceConfiguration");
-  }
   if (config?.hasAudienceOption && apiVersionDestructure !== "audience") {
     destructuredFields.push("audience: _audience");
   }
@@ -374,14 +313,16 @@ export function buildGetClientCredentialParam(
     if (!credParamName) {
       return "undefined";
     }
-    if (!serviceConfigs.hasOAuth2 && !serviceConfigs.hasApiKeyAuth) {
+    if (!serviceConfigs.hasOAuth2 && !serviceConfigs.defaultApiKeyHeaderName) {
       return "undefined";
     }
-    if (serviceConfigs.hasCustomHttpAuth && isKeyCredentialExpr) {
-      const missingApiKeyGuard = serviceConfigs.hasApiKeyAuth
-        ? "!selectedConfiguration.apiKeyHeaderName && !options.credentials?.apiKeyHeaderName"
-        : "!options.credentials?.apiKeyHeaderName";
-      return `${isKeyCredentialExpr}(${credParamName}) && ${missingApiKeyGuard} ? undefined : ${credParamName}`;
+    if (
+      serviceConfigs.defaultCustomHttpAuthHeaderName &&
+      serviceConfigs.defaultCustomHttpAuthSharedKeyPrefix &&
+      !serviceConfigs.defaultApiKeyHeaderName &&
+      isKeyCredentialExpr
+    ) {
+      return `${isKeyCredentialExpr}(${credParamName}) && !options.credentials?.apiKeyHeaderName ? undefined : ${credParamName}`;
     }
     return credParamName;
   }
@@ -407,28 +348,20 @@ function buildServiceConfigurationCredentials(
     return undefined;
   }
 
-  const allHaveNonEmptyOAuth2Scopes =
-    serviceConfigs.hasOAuth2 &&
-    serviceConfigs.configurations.every((c) => c.hasOAuth2 && c.oauth2Scopes.length > 0);
-
   let scopes = "";
   if (serviceConfigs.hasOAuth2) {
-    if (allHaveNonEmptyOAuth2Scopes) {
-      const defaultScopesExpr = hasAudienceOption
-        ? `(options.audience ? [resolveAudienceScope(options.audience)] : selectedConfiguration.scopes)`
-        : `selectedConfiguration.scopes`;
-      scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
-    } else {
-      const selectedScopesExpr = `selectedConfiguration.hasOAuth2 ? (selectedConfiguration.scopes.length > 0 ? selectedConfiguration.scopes : [\`\${${endpointParam}}/.default\`]) : undefined`;
-      const defaultScopesExpr = hasAudienceOption
-        ? `(options.audience ? [resolveAudienceScope(options.audience)] : ${selectedScopesExpr})`
-        : `(${selectedScopesExpr})`;
-      scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
-    }
+    const defaultScopesArray =
+      serviceConfigs.defaultOAuth2Scopes.length > 0
+        ? `[${serviceConfigs.defaultOAuth2Scopes.map((s) => JSON.stringify(s)).join(", ")}]`
+        : `[\`\${${endpointParam}}/.default\`]`;
+    const defaultScopesExpr = hasAudienceOption
+      ? `(options.audience ? [resolveAudienceScope(options.audience)] : ${defaultScopesArray})`
+      : defaultScopesArray;
+    scopes = `scopes: options.credentials?.scopes ?? ${defaultScopesExpr},`;
   }
 
-  const apiKeyHeaderName = serviceConfigs.hasApiKeyAuth
-    ? `apiKeyHeaderName: options.credentials?.apiKeyHeaderName ?? selectedConfiguration.apiKeyHeaderName,`
+  const apiKeyHeaderName = serviceConfigs.defaultApiKeyHeaderName
+    ? `apiKeyHeaderName: options.credentials?.apiKeyHeaderName ?? ${JSON.stringify(serviceConfigs.defaultApiKeyHeaderName)},`
     : "";
 
   if (!scopes && !apiKeyHeaderName) {

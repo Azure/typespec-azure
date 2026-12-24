@@ -11,7 +11,6 @@ import {
 import {
   ConfigurationsClient,
   ConfigurationsClientOptionalParams,
-  ConfigurationsClientServiceConfiguration,
   KnownConfigurationsAudience,
 } from "./generated/azure/core/authentication/configurations/src/index.js";
 
@@ -113,9 +112,13 @@ describe("Azure Core Authentication Configurations Client", () => {
     assert.deepEqual(observedScopes, [["https://api.loganalytics.io/.default"]]);
   });
 
-  it("switches both endpoint and OAuth2 scope when serviceConfiguration is government", async () => {
+  it("exports KnownConfigurationsAudience constants and supports government endpoint + audience override", async () => {
+    assert.strictEqual(KnownConfigurationsAudience.AzurePublicCloud, "https://api.loganalytics.io");
+    assert.strictEqual(KnownConfigurationsAudience.AzureGovernment, "https://api.loganalytics.us");
+
     const { client, observedClientUrls, observedScopes } = createOAuth2ExchangeTestHarness({
-      serviceConfiguration: "government",
+      endpoint: "http://localhost:3000/government",
+      audience: KnownConfigurationsAudience.AzureGovernment,
     });
 
     const result = await client.governmentConfiguration();
@@ -125,33 +128,5 @@ describe("Azure Core Authentication Configurations Client", () => {
       "http://localhost:3000/government/azure/core/authentication/configurations/government",
     ]);
     assert.deepEqual(observedScopes, [["https://api.loganalytics.us/.default"]]);
-  });
-
-  it("exports KnownConfigurationsAudience constants and supports audience override", async () => {
-    assert.strictEqual(KnownConfigurationsAudience.AzurePublicCloud, "https://api.loganalytics.io");
-    assert.strictEqual(KnownConfigurationsAudience.AzureGovernment, "https://api.loganalytics.us");
-
-    const { client, observedScopes } = createOAuth2ExchangeTestHarness({
-      endpoint: "http://localhost:3000/government",
-      audience: KnownConfigurationsAudience.AzureGovernment,
-    });
-
-    const result = await client.governmentConfiguration();
-
-    assert.strictEqual(result, undefined);
-    assert.deepEqual(observedScopes, [["https://api.loganalytics.us/.default"]]);
-  });
-
-  it("throws on an unsupported serviceConfiguration value", () => {
-    assert.throws(
-      () =>
-        new ConfigurationsClient(
-          { getToken: async () => null },
-          {
-            serviceConfiguration: "unknown" as unknown as ConfigurationsClientServiceConfiguration,
-          },
-        ),
-      /Unsupported serviceConfiguration "unknown"/,
-    );
   });
 });

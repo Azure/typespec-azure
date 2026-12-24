@@ -304,14 +304,6 @@ function exportClassicalClient(
     namedExports: valueExports.filter((name) => !existingExports.has(name)),
     moduleSpecifier,
   });
-  if (serviceConfigs && !existingExports.has(serviceConfigs.serviceConfigTypeName)) {
-    enqueueStatement(indexFile, {
-      kind: StructureKind.ExportDeclaration,
-      isTypeOnly: true,
-      namedExports: [serviceConfigs.serviceConfigTypeName],
-      moduleSpecifier,
-    });
-  }
 }
 
 export interface ExportModulesOptions {

@@ -12,11 +12,6 @@ import { buildClientContext } from "../../src/modular/build-client-context.js";
 import { transformModularEmitterOptions } from "../../src/modular/build-modular-options.js";
 import { buildRootIndex, buildSubClientIndexFile } from "../../src/modular/build-root-index.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
-import {
-  buildConfigurationEndpointExpression,
-  type ResolvedServiceConfigurationEntry,
-  type ServiceConfigurationTemplateParam,
-} from "../../src/modular/helpers/service-configuration-helpers.js";
 import { transformClientOptions } from "../../src/transform/transform-client-options.js";
 import { getClientHierarchyMap } from "../../src/utils/client-utils.js";
 import {
@@ -47,7 +42,7 @@ function evaluateContextModule(contextText: string): Record<string, any> {
       };
     }
     if (specifier === "../logger.js") {
-      return { logger: { info: () => undefined } };
+      return { logger: { info: () => undefined, warning: () => undefined } };
     }
     if (specifier.endsWith("/package.json")) {
       return { version: "1.0.0" };
@@ -95,7 +90,7 @@ describe("serviceConfigurations modular generation", () => {
     clearContexts();
   });
 
-  it("emits paired cloud endpoints, OAuth2 scopes, KnownAudience enum, and root re-exports for fixed cloud configurations", async () => {
+  it("emits KnownAudience enum, audience option, default public endpoint/scope, and root re-exports", async () => {
     const { contextText, classicalText, rootIndexText } = await emitClientSurface(`
       import "@typespec/http";
       import "@azure-tools/typespec-azure-core";
@@ -136,14 +131,11 @@ describe("serviceConfigurations modular generation", () => {
       op query(): void;
     `);
 
-    assert.include(
-      contextText,
-      'export type ConfigurationsClientServiceConfiguration = "public" | "government";',
-    );
+    assert.notInclude(contextText, "ServiceConfiguration");
+    assert.notInclude(contextText, "serviceConfiguration?:");
     assert.include(contextText, "export enum KnownConfigurationsAudience");
     assert.include(contextText, 'AzureGovernment = "https://api.loganalytics.us"');
     assert.include(contextText, 'AzurePublicCloud = "https://api.loganalytics.io"');
-    assert.include(contextText, "serviceConfiguration?: ConfigurationsClientServiceConfiguration;");
     assert.include(contextText, "audience?: string;");
     assert.include(
       contextText,
@@ -152,20 +144,16 @@ describe("serviceConfigurations modular generation", () => {
     assert.notInclude(contextText, "endpointParam");
     assert.include(
       contextText,
-      'const selectedConfigurationName = options.serviceConfiguration ?? "public";',
-    );
-    assert.include(
-      contextText,
-      "const endpointUrl = options.endpoint ?? selectedConfiguration.endpoint;",
+      'const endpointUrl = options.endpoint ?? "https://api.loganalytics.io/v1";',
     );
     assert.include(contextText, "function resolveAudienceScope(audience: string): string");
     assert.include(contextText, "[resolveAudienceScope(options.audience)]");
-    assert.include(contextText, ": selectedConfiguration.scopes)");
+    assert.include(contextText, ': ["https://api.loganalytics.io/.default"])');
 
-    // Runtime verification: audience handles plain resource URL, trailing slash, and /.default without doubling,
-    // while explicit options.credentials.scopes takes highest precedence and serviceConfiguration + audience combine cleanly.
+    // Runtime verification: default public endpoint/scope, audience normalization (plain, trailing slashes, /.default),
+    // endpoint + audience override, and explicit credentials.scopes precedence.
     const mod = evaluateContextModule(contextText);
-    const captureCall = async (options: Record<string, any>) => {
+    const captureCall = async (options: Record<string, any> = {}) => {
       const requestedScopes: (string | string[])[] = [];
       const requestedUrls: string[] = [];
       const client = mod.createConfigurations(
@@ -192,24 +180,26 @@ describe("serviceConfigurations modular generation", () => {
       await client.pathUnchecked("/query").get();
       return { requestedScopes, requestedUrls };
     };
+
+    expect(await captureCall()).toEqual({
+      requestedScopes: [["https://api.loganalytics.io/.default"]],
+      requestedUrls: ["https://api.loganalytics.io/v1/query"],
+    });
     expect(
-      (await captureCall({ audience: "https://api.loganalytics.us" })).requestedScopes,
-    ).toEqual([["https://api.loganalytics.us/.default"]]);
+      await captureCall({
+        endpoint: "https://api.loganalytics.us/v1",
+        audience: "https://api.loganalytics.us",
+      }),
+    ).toEqual({
+      requestedScopes: [["https://api.loganalytics.us/.default"]],
+      requestedUrls: ["https://api.loganalytics.us/v1/query"],
+    });
     expect(
       (await captureCall({ audience: "https://api.loganalytics.us///" })).requestedScopes,
     ).toEqual([["https://api.loganalytics.us/.default"]]);
     expect(
       (await captureCall({ audience: "https://api.loganalytics.us/.default" })).requestedScopes,
     ).toEqual([["https://api.loganalytics.us/.default"]]);
-    expect(
-      await captureCall({
-        serviceConfiguration: "government",
-        audience: "https://custom.example.com",
-      }),
-    ).toEqual({
-      requestedScopes: [["https://custom.example.com/.default"]],
-      requestedUrls: ["https://api.loganalytics.us/v1/query"],
-    });
     expect(
       (
         await captureCall({
@@ -218,25 +208,22 @@ describe("serviceConfigurations modular generation", () => {
         })
       ).requestedScopes,
     ).toEqual([["https://override.example.com/.default"]]);
+
     assert.include(
       classicalText,
       'export { KnownConfigurationsAudience } from "./api/configurationsContext.js";',
     );
     assert.include(
       classicalText,
-      'export type {\n  ConfigurationsClientOptionalParams,\n  ConfigurationsClientServiceConfiguration,\n} from "./api/configurationsContext.js";',
+      'export type { ConfigurationsClientOptionalParams } from "./api/configurationsContext.js";',
     );
     assert.include(
       rootIndexText,
       'export { ConfigurationsClient, KnownConfigurationsAudience } from "./configurationsClient.js";',
     );
-    assert.include(
-      rootIndexText,
-      'export type { ConfigurationsClientServiceConfiguration } from "./configurationsClient.js";',
-    );
   });
 
-  it("keeps positional endpointParam for caller-supplied endpoints while pairing OAuth2 audiences and API key headers", async () => {
+  it("keeps positional endpointParam for caller-supplied endpoints with default public scopes and API key header", async () => {
     const { contextText } = await emitClientSurface(`
       import "@typespec/http";
       import "@azure-tools/typespec-azure-core";
@@ -289,76 +276,12 @@ describe("serviceConfigurations modular generation", () => {
     assert.include(contextText, "const endpointUrl = options.endpoint ?? `${endpointParam}`;");
     assert.include(
       contextText,
-      "apiKeyHeaderName:\n        options.credentials?.apiKeyHeaderName ?? selectedConfiguration.apiKeyHeaderName",
+      'apiKeyHeaderName: options.credentials?.apiKeyHeaderName ?? "api-key"',
     );
+    assert.notInclude(contextText, "serviceConfiguration");
   });
 
-  it("builds parameterized cloud host templates and resolves per-configuration default template arguments", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-
-      @service(#{ title: "Regional" })
-      @azureServiceConfigurations(#{
-        public: #{
-          endpoint: "https://{account}.{region}.example.com",
-          parameters: typeref({ account: string, region?: string = "eastus" }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://example.com/.default"];
-              }
-            ]>
-          ),
-        },
-        government: #{
-          endpoint: "https://{account}.{region}.example.us",
-          parameters: typeref({ account: string, region?: string = "usgovvirginia" }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://example.us/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace Regional;
-
-      @route("/items")
-      @get
-      op listItems(): void;
-    `);
-
-    assert.include(
-      contextText,
-      "export function createRegional(\n  account: string,\n  credential: TokenCredential,\n  options: RegionalClientOptionalParams = {},\n): RegionalContext",
-    );
-    assert.include(
-      contextText,
-      "const region = options.region ?? selectedConfiguration.defaults.region;",
-    );
-    assert.include(
-      contextText,
-      "const endpointUrl = options.endpoint ?? selectedConfiguration.buildEndpoint({ account, region });",
-    );
-    assert.include(
-      contextText,
-      "buildEndpoint: ({ account, region }) => `https://${account}.${region}.example.com`",
-    );
-    assert.include(
-      contextText,
-      "buildEndpoint: ({ account, region }) => `https://${account}.${region}.example.us`",
-    );
-  });
-
-  it("suppresses KnownAudience and credentials when add-credentials is false while retaining serviceConfiguration endpoint selection", async () => {
+  it("suppresses KnownAudience and credentials when add-credentials is false while keeping default public endpoint", async () => {
     const { program } = await compileTypeSpecFor(`
       import "@typespec/http";
       import "@azure-tools/typespec-azure-core";
@@ -424,11 +347,7 @@ describe("serviceConfigurations modular generation", () => {
 
     assert.include(
       contextText,
-      'export type NoCredsClientServiceConfiguration = "public" | "government";',
-    );
-    assert.include(
-      contextText,
-      "const endpointUrl = options.endpoint ?? selectedConfiguration.endpoint;",
+      'const endpointUrl = options.endpoint ?? "https://api.example.com";',
     );
     assert.notInclude(contextText, "KnownNoCredsAudience");
     assert.notInclude(contextText, "audience?: string;");
@@ -491,7 +410,6 @@ describe("serviceConfigurations modular generation", () => {
     const mod = evaluateContextModule(contextText);
     const capturedRequests: PipelineRequest[] = [];
     const client = mod.createSharedKeyService(new AzureKeyCredential("my-shared-secret"), {
-      serviceConfiguration: "government",
       httpClient: {
         sendRequest: async (request: PipelineRequest) => {
           capturedRequests.push(request);
@@ -505,209 +423,8 @@ describe("serviceConfigurations modular generation", () => {
     });
     await client.pathUnchecked("/ping").get();
     expect(capturedRequests).toHaveLength(1);
-    expect(capturedRequests[0]!.url).toBe("https://api.example.us/ping");
+    expect(capturedRequests[0]!.url).toBe("https://api.example.com/ping");
     expect(capturedRequests[0]!.headers.get("authorization")).toBe("SharedKey my-shared-secret");
-  });
-
-  it("merges per-configuration literal parameter types across configurations", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-
-      @service(#{ title: "RegionService" })
-      @azureServiceConfigurations(#{
-        government: #{
-          endpoint: "https://{region}.api.example.us",
-          parameters: typeref({
-            region?: "usgovvirginia" = "usgovvirginia";
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.us/.default"];
-              }
-            ]>
-          ),
-        },
-        public: #{
-          endpoint: "https://{region}.api.example.com",
-          parameters: typeref({
-            region?: "eastus" = "eastus";
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace RegionService;
-
-      @route("/ping")
-      @get
-      op ping(): void;
-    `);
-
-    assert.include(
-      contextText,
-      'export interface RegionServiceContext extends Client {\n  region?: "eastus" | "usgovvirginia";\n}',
-    );
-    assert.include(contextText, 'defaults: { region?: "eastus" | "usgovvirginia" };');
-    assert.include(
-      contextText,
-      'buildEndpoint: (params: { region: "eastus" | "usgovvirginia" | undefined }) => string;',
-    );
-    assert.include(contextText, 'region?: "eastus" | "usgovvirginia";');
-  });
-
-  it("validates required configuration parameters before expanding non-default endpoints while allowing explicit endpoint override", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-
-      @service(#{ title: "HybridCloud" })
-      @azureServiceConfigurations(#{
-        government: #{
-          endpoint: "https://{region}.api.example.us",
-          parameters: typeref({
-            region: string;
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.us/.default"];
-              }
-            ]>
-          ),
-        },
-        public: #{
-          endpoint: "https://api.example.com",
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace HybridCloud;
-
-      @route("/ping")
-      @get
-      op ping(): void;
-    `);
-
-    assert.include(contextText, "region?: string;");
-    assert.notInclude(contextText, "endpointParam");
-    assert.include(
-      contextText,
-      'Required parameter "region" must be provided in options for serviceConfiguration "government".',
-    );
-
-    const mod = evaluateContextModule(contextText);
-    const tokenCred = {
-      getToken: async () => ({ token: "test-token", expiresOnTimestamp: Date.now() + 60_000 }),
-    };
-    const defaultClient = mod.createHybridCloud(tokenCred);
-    expect(defaultClient).toBeDefined();
-
-    expect(() => mod.createHybridCloud(tokenCred, { serviceConfiguration: "toString" })).toThrow(
-      'Unsupported serviceConfiguration "toString".',
-    );
-
-    expect(() => mod.createHybridCloud(tokenCred, { serviceConfiguration: "government" })).toThrow(
-      'Required parameter "region" must be provided in options for serviceConfiguration "government".',
-    );
-
-    const govClientWithRegion = mod.createHybridCloud(tokenCred, {
-      serviceConfiguration: "government",
-      region: "usgovvirginia",
-    });
-    expect(govClientWithRegion).toBeDefined();
-
-    const govClientWithExplicitEndpoint = mod.createHybridCloud(tokenCred, {
-      serviceConfiguration: "government",
-      endpoint: "http://localhost:3002",
-      allowInsecureConnection: true,
-    });
-    expect(govClientWithExplicitEndpoint).toBeDefined();
-  });
-
-  it("substitutes original TypeSpec placeholder names when parameter names are camelCased or renamed", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      import "@azure-tools/typespec-client-generator-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-      using Azure.ClientGenerator.Core;
-
-      @service(#{ title: "PlaceholderRename" })
-      @azureServiceConfigurations(#{
-        government: #{
-          endpoint: "https://{account_name}.api.example.us",
-          parameters: typeref({
-            @clientName("account")
-            account_name: string;
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.us/.default"];
-              }
-            ]>
-          ),
-        },
-        public: #{
-          endpoint: "https://{account_name}.api.example.com",
-          parameters: typeref({
-            @clientName("account")
-            account_name: string;
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace PlaceholderRename;
-
-      @route("/ping")
-      @get
-      op ping(): void;
-    `);
-
-    assert.include(
-      contextText,
-      "buildEndpoint: ({ account }) => `https://${account}.api.example.com`",
-    );
-    assert.include(
-      contextText,
-      "buildEndpoint: ({ account }) => `https://${account}.api.example.us`",
-    );
-    assert.notInclude(contextText, "{account_name}");
   });
 
   it("preserves single-configuration output when @azureServiceConfigurations has only one entry", async () => {
@@ -739,44 +456,9 @@ describe("serviceConfigurations modular generation", () => {
       op ping(): void;
     `);
 
-    assert.notInclude(contextText, "SingleConfigClientServiceConfiguration");
-    assert.notInclude(contextText, "serviceConfiguration?:");
     assert.notInclude(contextText, "KnownSingleConfigAudience");
+    assert.notInclude(contextText, "audience?: string;");
     assert.notInclude(rootIndexText, "KnownSingleConfigAudience");
-  });
-
-  it("escapes backslashes, backticks, and dollar-brace sequences in static endpoint template chunks", () => {
-    const entry: ResolvedServiceConfigurationEntry = {
-      name: "public",
-      serverUrl: "https://{account}.example.com/\\raw/`tick`/${notExpr}",
-      templateArguments: [
-        {
-          name: "account",
-          serializedName: "account",
-          optional: false,
-          __raw: { name: "account" },
-        } as any,
-      ],
-      hasOAuth2: false,
-      oauth2Scopes: [],
-    };
-    const templateParams = new Map<string, ServiceConfigurationTemplateParam>([
-      [
-        "account",
-        {
-          paramName: "account",
-          typeExpression: "string",
-          optional: false,
-          hasPerConfigDefaults: false,
-          perConfigDefaults: new Map([["public", undefined]]),
-          requiredInConfigurations: new Set(["public"]),
-        },
-      ],
-    ]);
-    const expr = buildConfigurationEndpointExpression(entry, templateParams, (p) => p.name);
-    expect(expr).toBe(
-      "({ account }) => `https://${account}.example.com/\\\\raw/\\`tick\\`/\\${notExpr}`",
-    );
   });
 
   it("consumes @clientServiceAudience overrides and honors isExactName for enum and member names", async () => {
@@ -944,7 +626,7 @@ describe("serviceConfigurations modular generation", () => {
     expect(rootIndexText.match(/\bKnownSearchAudience\b/g)).toHaveLength(1);
   });
 
-  it("omits audience enum and option when TCGC omits serviceConfigurations.audience for multi-scope OAuth2", async () => {
+  it("omits audience enum and option while keeping only public default scopes for multi-scope OAuth2", async () => {
     const { contextText, rootIndexText } = await emitClientSurface(`
       import "@typespec/http";
       import "@azure-tools/typespec-azure-core";
@@ -985,188 +667,11 @@ describe("serviceConfigurations modular generation", () => {
       op listItems(): void;
     `);
 
-    assert.include(
-      contextText,
-      'export type MultiScopeClientServiceConfiguration = "public" | "government";',
-    );
+    assert.include(contextText, '"https://api.example.com/read"');
+    assert.include(contextText, '"https://api.example.com/write"');
+    assert.notInclude(contextText, "https://api.example.us/read");
     assert.notInclude(contextText, "KnownMultiScopeAudience");
     assert.notInclude(contextText, "audience?: string;");
     assert.notInclude(rootIndexText, "KnownMultiScopeAudience");
-  });
-
-  it("does not redeclare apiVersion when a non-default configuration endpoint references {apiVersion}", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@typespec/versioning";
-      import "@azure-tools/typespec-azure-core";
-      using TypeSpec.Http;
-      using TypeSpec.Versioning;
-      using Azure.Core;
-
-      @service(#{ title: "VersionedHybrid" })
-      @versioned(Versions)
-      @azureServiceConfigurations(#{
-        public: #{
-          endpoint: "https://api.example.com",
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-        government: #{
-          endpoint: "https://api.example.us/{apiVersion}",
-          parameters: typeref({
-            apiVersion: Versions = Versions.v1;
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.us/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace VersionedHybrid;
-
-      enum Versions {
-        v1: "2025-01-01",
-      }
-
-      @route("/ping")
-      @get
-      op ping(@query "api-version": string): void;
-    `);
-
-    expect(contextText.match(/\bconst apiVersion\b/g)).toHaveLength(1);
-  });
-
-  it("reuses positional @clientInitialization parameters instead of redeclaring from options", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      import "@azure-tools/typespec-client-generator-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-      using Azure.ClientGenerator.Core;
-
-      @service(#{ title: "InitParamHybrid" })
-      @clientInitialization({ parameters: InitParams })
-      @azureServiceConfigurations(#{
-        public: #{
-          endpoint: "https://api.example.com",
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-        government: #{
-          endpoint: "https://{region}.api.example.us",
-          parameters: typeref({
-            region: string;
-          }),
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.us/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace InitParamHybrid;
-
-      model InitParams {
-        region: string;
-      }
-
-      @route("/ping")
-      @get
-      op ping(): void;
-    `);
-
-    assert.include(
-      contextText,
-      "export function createInitParamHybrid(\n  credential: TokenCredential,\n  region: string,\n  options: InitParamHybridClientOptionalParams = {},\n): InitParamHybridContext",
-    );
-    assert.notInclude(contextText, "const region = options.region");
-    assert.include(contextText, "selectedConfiguration.buildEndpoint({ region })");
-  });
-
-  it("emits computed key for __proto__ catalog entries so they remain selectable own properties", async () => {
-    const { contextText } = await emitClientSurface(`
-      import "@typespec/http";
-      import "@azure-tools/typespec-azure-core";
-      using TypeSpec.Http;
-      using Azure.Core;
-
-      @service(#{ title: "ProtoConfig" })
-      @azureServiceConfigurations(#{
-        public: #{
-          endpoint: "https://api.example.com",
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://api.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-        \`__proto__\`: #{
-          endpoint: "https://proto.example.com",
-          authentication: typeref(
-            OAuth2Auth<[
-              {
-                type: OAuth2FlowType.clientCredentials;
-                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
-                scopes: ["https://proto.example.com/.default"];
-              }
-            ]>
-          ),
-        },
-      })
-      namespace ProtoConfig;
-
-      @route("/ping")
-      @get
-      op ping(): void;
-    `);
-
-    assert.include(contextText, '["__proto__"]:');
-    const mod = evaluateContextModule(contextText);
-    const capturedRequests: PipelineRequest[] = [];
-    const client = mod.createProtoConfig(
-      {
-        getToken: async () => ({ token: "tok", expiresOnTimestamp: Date.now() + 60_000 }),
-      },
-      {
-        serviceConfiguration: "__proto__",
-        httpClient: {
-          sendRequest: async (request: PipelineRequest) => {
-            capturedRequests.push(request);
-            return { request, status: 204, headers: createHttpHeaders() };
-          },
-        },
-      },
-    );
-    await client.pathUnchecked("/ping").get();
-    expect(capturedRequests).toHaveLength(1);
-    expect(capturedRequests[0]!.url).toBe("https://proto.example.com/ping");
   });
 });
