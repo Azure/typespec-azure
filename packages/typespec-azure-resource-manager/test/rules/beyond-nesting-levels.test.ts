@@ -40,6 +40,11 @@ it("is valid if there is only 3 level of nested resource", async () => {
         model C is TrackedResource<{}> {
           ...ResourceNameParameter<C>;
         }
+
+        @armResourceOperations
+        interface Cs {
+          get is ArmResourceRead<C>;
+        }
       `,
     )
     .toBeValid();
@@ -70,6 +75,11 @@ it("emit warnings if there is more than 3 nested resources", async () => {
         @parentResource(C)
         model D is TrackedResource<{}> {
           ...ResourceNameParameter<D>;
+        }
+
+        @armResourceOperations
+        interface Ds {
+          get is ArmResourceRead<D>;
         }
       `,
     )
@@ -163,35 +173,53 @@ it("emits warning for tracked resource mounted beyond 3 levels via RoutedOperati
     });
 });
 
-it("reports once when both @parentResource and resolved path exceed 3 levels", async () => {
+it("reports once when a shared tracked model is mounted at multiple 4-level paths", async () => {
   await tester
     .expect(
       `
         @Azure.ResourceManager.armProviderNamespace
         namespace MyService;
 
-        model A is TrackedResource<{}> {
-          ...ResourceNameParameter<A>;
-        }
-
-        @parentResource(A)
-        model B is TrackedResource<{}> {
-          ...ResourceNameParameter<B>;
-        }
-
-        @parentResource(B)
-        model C is TrackedResource<{}> {
-          ...ResourceNameParameter<C>;
-        }
-
-        @parentResource(C)
-        model D is TrackedResource<{}> {
-          ...ResourceNameParameter<D>;
+        model ThroughputSettings is ProxyResource<{}> {
+          ...ResourceNameParameter<ThroughputSettings>;
+          ...Azure.ResourceManager.Foundations.ArmTagsProperty;
+          location?: string;
         }
 
         @armResourceOperations
-        interface Ds {
-          get is ArmResourceRead<D>;
+        interface SqlContainerThroughputOps
+          extends Azure.ResourceManager.Legacy.LegacyOperations<
+              {
+                ...ApiVersionParameter,
+                ...SubscriptionIdParameter,
+                ...ResourceGroupParameter,
+                ...Azure.ResourceManager.Legacy.Provider,
+                @path @segment("accounts") accountName: string,
+                @path @segment("sqlDatabases") databaseName: string,
+                @path @segment("containers") containerName: string,
+              },
+              KeysOf<ResourceNameParameter<ThroughputSettings>>
+            > {}
+
+        @armResourceOperations
+        interface CassandraTableThroughputOps
+          extends Azure.ResourceManager.Legacy.LegacyOperations<
+              {
+                ...ApiVersionParameter,
+                ...SubscriptionIdParameter,
+                ...ResourceGroupParameter,
+                ...Azure.ResourceManager.Legacy.Provider,
+                @path @segment("accounts") accountName: string,
+                @path @segment("cassandraKeyspaces") keyspaceName: string,
+                @path @segment("tables") tableName: string,
+              },
+              KeysOf<ResourceNameParameter<ThroughputSettings>>
+            > {}
+
+        @armResourceOperations
+        interface ThroughputOps {
+          getSql is SqlContainerThroughputOps.Read<ThroughputSettings>;
+          getCassandra is CassandraTableThroughputOps.Read<ThroughputSettings>;
         }
       `,
     )

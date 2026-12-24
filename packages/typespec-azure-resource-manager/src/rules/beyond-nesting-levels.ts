@@ -1,9 +1,8 @@
 import { type Model, fileRef } from "@typespec/compiler";
 
-import { getParentResource } from "@typespec/rest";
 import type { ResolvedResource } from "../resource.js";
 import { createArmRule } from "./arm-rule.js";
-import { isInternalTypeSpec, isTrackedResource } from "./utils.js";
+import { isInternalTypeSpec } from "./utils.js";
 
 function hasLifecycleOperations(resource: ResolvedResource): boolean {
   return Object.values(resource.operations.lifecycle).some((ops) => (ops?.length ?? 0) > 0);
@@ -37,43 +36,21 @@ export const beyondNestingRule = createArmRule({
   create(context) {
     const reportedModels = new Set<Model>();
 
-    function reportModel(model: Model) {
-      if (reportedModels.has(model) || isInternalTypeSpec(context.program, model)) {
-        return;
-      }
-      reportedModels.add(model);
-      context.reportDiagnostic({
-        target: model,
-      });
-    }
-
     return {
       armResource: (resource) => {
         if (
-          resource.kind === "Tracked" &&
-          resource.resourceType.types.length > 3 &&
-          !isReadOnlySameModelSubRoute(resource)
+          resource.kind !== "Tracked" ||
+          resource.resourceType.types.length <= 3 ||
+          isReadOnlySameModelSubRoute(resource) ||
+          reportedModels.has(resource.type) ||
+          isInternalTypeSpec(context.program, resource.type)
         ) {
-          reportModel(resource.type);
-        }
-      },
-      model: (model: Model) => {
-        if (reportedModels.has(model) || !isTrackedResource(model)) {
           return;
         }
-        let levels = 1;
-        let parent: Model | undefined = model;
-        while (levels < 4) {
-          parent = getParentResource(context.program, parent);
-          if (parent) {
-            levels++;
-          } else {
-            break;
-          }
-        }
-        if (levels === 4) {
-          reportModel(model);
-        }
+        reportedModels.add(resource.type);
+        context.reportDiagnostic({
+          target: resource.type,
+        });
       },
     };
   },
