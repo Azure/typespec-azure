@@ -406,7 +406,11 @@ export function buildClientContext(
           : [];
     const apiVersionInEndpoint =
       templateArguments && templateArguments.find((p) => p.isApiVersionParam);
-    if (!apiVersionInEndpoint && apiVersionParam.clientDefaultValue) {
+    if (
+      !apiVersionInEndpoint &&
+      !(apiVersionParamName && assignedOptionalParams?.has(apiVersionParamName)) &&
+      apiVersionParam.clientDefaultValue
+    ) {
       apiVersionStatement += `const ${apiVersionParamName} = options.${apiVersionParamName};`;
     }
   } else {
@@ -568,7 +572,12 @@ function emitServiceConfigurationsLookup(
       );
     }
 
-    const key = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(cfg.name) ? cfg.name : JSON.stringify(cfg.name);
+    const key =
+      cfg.name === "__proto__"
+        ? `[${JSON.stringify(cfg.name)}]`
+        : /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(cfg.name)
+          ? cfg.name
+          : JSON.stringify(cfg.name);
     return `${key}: { ${props.join(", ")} }`;
   });
 

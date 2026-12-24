@@ -211,8 +211,14 @@ export function buildGetClientEndpointParam(
       getClientParameterName,
       getClientParameterTypeExpression,
     );
+    const positionalParamNames = new Set(
+      getClientParameters(client, dpgContext, {
+        onClientOnly: false,
+        requiredOnly: true,
+      }).map(getClientParameterName),
+    );
     for (const templateParam of templateParams) {
-      if (!templateParam.optional) {
+      if (!templateParam.optional || positionalParamNames.has(templateParam.paramName)) {
         continue;
       }
       if (templateParam.uniformDefault !== undefined) {

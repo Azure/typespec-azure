@@ -742,7 +742,8 @@ describe("serviceConfigurations modular generation", () => {
           __raw: { name: "account" },
         } as any,
       ],
-      oauthScopes: [],
+      hasOAuth2: false,
+      oauth2Scopes: [],
     };
     const templateParams = new Map<string, ServiceConfigurationTemplateParam>([
       [
@@ -976,5 +977,181 @@ describe("serviceConfigurations modular generation", () => {
     assert.notInclude(contextText, "KnownMultiScopeAudience");
     assert.notInclude(contextText, "audience?: string;");
     assert.notInclude(rootIndexText, "KnownMultiScopeAudience");
+  });
+
+  it("does not redeclare apiVersion when a non-default configuration endpoint references {apiVersion}", async () => {
+    const { contextText } = await emitClientSurface(`
+      import "@typespec/http";
+      import "@typespec/versioning";
+      import "@azure-tools/typespec-azure-core";
+      using TypeSpec.Http;
+      using TypeSpec.Versioning;
+      using Azure.Core;
+
+      @service(#{ title: "VersionedHybrid" })
+      @versioned(Versions)
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://api.example.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.com/.default"];
+              }
+            ]>
+          ),
+        },
+        government: #{
+          endpoint: "https://api.example.us/{apiVersion}",
+          parameters: typeref({
+            apiVersion: Versions = Versions.v1;
+          }),
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.us/.default"];
+              }
+            ]>
+          ),
+        },
+      })
+      namespace VersionedHybrid;
+
+      enum Versions {
+        v1: "2025-01-01",
+      }
+
+      @route("/ping")
+      @get
+      op ping(@query "api-version": string): void;
+    `);
+
+    expect(contextText.match(/\bconst apiVersion\b/g)).toHaveLength(1);
+  });
+
+  it("reuses positional @clientInitialization parameters instead of redeclaring from options", async () => {
+    const { contextText } = await emitClientSurface(`
+      import "@typespec/http";
+      import "@azure-tools/typespec-azure-core";
+      import "@azure-tools/typespec-client-generator-core";
+      using TypeSpec.Http;
+      using Azure.Core;
+      using Azure.ClientGenerator.Core;
+
+      @service(#{ title: "InitParamHybrid" })
+      @clientInitialization({ parameters: InitParams })
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://api.example.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.com/.default"];
+              }
+            ]>
+          ),
+        },
+        government: #{
+          endpoint: "https://{region}.api.example.us",
+          parameters: typeref({
+            region: string;
+          }),
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.us/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.us/.default"];
+              }
+            ]>
+          ),
+        },
+      })
+      namespace InitParamHybrid;
+
+      model InitParams {
+        region: string;
+      }
+
+      @route("/ping")
+      @get
+      op ping(): void;
+    `);
+
+    assert.include(
+      contextText,
+      "export function createInitParamHybrid(\n  credential: TokenCredential,\n  region: string,\n  options: InitParamHybridClientOptionalParams = {},\n): InitParamHybridContext",
+    );
+    assert.notInclude(contextText, "const region = options.region");
+    assert.include(contextText, "selectedConfiguration.buildEndpoint({ region })");
+  });
+
+  it("emits computed key for __proto__ catalog entries so they remain selectable own properties", async () => {
+    const { contextText } = await emitClientSurface(`
+      import "@typespec/http";
+      import "@azure-tools/typespec-azure-core";
+      using TypeSpec.Http;
+      using Azure.Core;
+
+      @service(#{ title: "ProtoConfig" })
+      @azureServiceConfigurations(#{
+        public: #{
+          endpoint: "https://api.example.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://api.example.com/.default"];
+              }
+            ]>
+          ),
+        },
+        \`__proto__\`: #{
+          endpoint: "https://proto.example.com",
+          authentication: typeref(
+            OAuth2Auth<[
+              {
+                type: OAuth2FlowType.clientCredentials;
+                tokenUrl: "https://login.microsoftonline.com/common/oauth2/v2.0/token";
+                scopes: ["https://proto.example.com/.default"];
+              }
+            ]>
+          ),
+        },
+      })
+      namespace ProtoConfig;
+
+      @route("/ping")
+      @get
+      op ping(): void;
+    `);
+
+    assert.include(contextText, '["__proto__"]:');
+    const mod = evaluateContextModule(contextText);
+    const capturedRequests: PipelineRequest[] = [];
+    const client = mod.createProtoConfig(
+      {
+        getToken: async () => ({ token: "tok", expiresOnTimestamp: Date.now() + 60_000 }),
+      },
+      {
+        serviceConfiguration: "__proto__",
+        httpClient: {
+          sendRequest: async (request: PipelineRequest) => {
+            capturedRequests.push(request);
+            return { request, status: 204, headers: createHttpHeaders() };
+          },
+        },
+      },
+    );
+    await client.pathUnchecked("/ping").get();
+    expect(capturedRequests).toHaveLength(1);
+    expect(capturedRequests[0]!.url).toBe("https://proto.example.com/ping");
   });
 });

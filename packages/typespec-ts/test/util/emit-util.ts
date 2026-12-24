@@ -139,7 +139,9 @@ export async function emitRootIndexFromTypeSpec(
     withRawContent,
   });
   const dpgContext = await createDpgContextTestHelper(context.program, false, options);
-  Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   const binder = useBinder();
   const project = useContext("outputProject");
   const includeResponseHeaders = options["include-headers-in-response"] === true;
@@ -269,7 +271,9 @@ export async function emitModularClientContextFromTypeSpec(
     needArmTemplate: options.needArmTemplate === true,
   });
   const dpgContext = await createDpgContextTestHelper(context.program, false, options);
-  Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   if (options.packageDetails) {
     dpgContext.emitterOptions!.packageDetails = options.packageDetails;
   }
@@ -309,7 +313,9 @@ export async function emitModularClientFromTypeSpec(
     needArmTemplate: options.needArmTemplate === true,
   });
   const dpgContext = await createDpgContextTestHelper(context.program, false, options);
-  Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  if (dpgContext.sdkPackage.clients.length > 0) {
+    Object.assign(dpgContext.emitterOptions!, getCredentialInfo(context.program, options));
+  }
   const binder = useBinder();
   const includeResponseHeaders = options["include-headers-in-response"] === true;
   dpgContext.emitterOptions!.includeHeadersInResponse = includeResponseHeaders;
