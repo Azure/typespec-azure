@@ -1,5 +1,12 @@
 # Change Log - @azure-tools/typespec-java
 
+## 0.50.0
+
+### Features
+
+- [#6322](https://github.com/Azure/typespec-azure/pull/6322) Update the Java generator to TypeSpec core commit `76cfdb5f94`. The emitter exports Azure Resource Manager resource provider metadata ([microsoft/typespec#12809](https://github.com/microsoft/typespec/pull/12809)) and skips unused metadata while reusing example data for samples and tests ([microsoft/typespec#12748](https://github.com/microsoft/typespec/pull/12748)). Running the emitter now requires Java 17 or later ([microsoft/typespec#12752](https://github.com/microsoft/typespec/pull/12752)).
+
+
 ## 0.49.4
 
 No changes, version bump only.

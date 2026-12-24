@@ -10,7 +10,7 @@ import { resolveReference } from "../framework/reference.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap } from "../utils/operation-util.js";
 import { buildLroDeserDetailMap } from "./build-operations.js";
 import { AzurePollingDependencies } from "./external-dependencies.js";
 import { getClassicalClientName } from "./helpers/naming-helpers.js";
@@ -27,7 +27,7 @@ export function buildRestorePoller(
   const [_, client] = clientMap;
   const dependencies = useDependencies();
   const { subfolder } = getClientModuleInfo(clientMap);
-  const methodMap = getMethodHierarchiesMap(context, client);
+  const methodMap = getPublicMethodHierarchiesMap(context, client);
   const hasLro = Array.from(methodMap.values()).some((operations) => {
     return operations.some(isLroOnlyOperation);
   });

@@ -20,7 +20,7 @@ Every configuration must include OAuth2, but OAuth flows, URLs, scopes, and auth
 
 OAuth URL metadata does not change a caller-owned credential's authority or tenant.
 
-Declare a value record and use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
+Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds. Use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
 
 ```yaml
 kind: project
@@ -29,7 +29,7 @@ features:
 ```
 
 ```typespec
-@Azure.Core.azureServiceConfigurations(configurations: valueof Record<Azure.Core.AzureServiceConfiguration>)
+@Azure.Core.azureServiceConfigurations(configurations: valueof Azure.Core.AzureServiceConfigurations | Record<Azure.Core.AzureServiceConfiguration>)
 ```
 
 #### Target
@@ -39,9 +39,9 @@ The namespace using these configurations.
 
 #### Parameters
 
-| Name           | Type                                                   | Description                                    |
-| -------------- | ------------------------------------------------------ | ---------------------------------------------- |
-| configurations | `valueof Record<Azure.Core.AzureServiceConfiguration>` | The named endpoint and authentication records. |
+| Name           | Type                                                                                            | Description                                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| configurations | `valueof Azure.Core.AzureServiceConfigurations \| Record<Azure.Core.AzureServiceConfiguration>` | The named endpoint and authentication configurations. Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds. |
 
 #### Examples
 
@@ -57,7 +57,7 @@ model GovernmentAuth is AadOauth2Auth<
   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
 >;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   public: #{ endpoint: "https://api.loganalytics.io", authentication: typeref(PublicAuth) },
   government: #{ endpoint: "https://api.loganalytics.us", authentication: typeref(GovernmentAuth) },
 };
@@ -82,7 +82,7 @@ using Azure.Core;
 
 model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
 
-const Configurations: Record<AzureServiceConfiguration> = #{
+const Configurations: AzureServiceConfigurations = #{
   public: #{
     endpoint: "https://{account}.{region}.example.com",
     authentication: typeref(ServiceAuth),
@@ -396,6 +396,9 @@ None
 ### `@useFinalStateVia` {#@Azure.Core.useFinalStateVia}
 
 Overrides the final state value for an operation
+
+Header-based values require the corresponding header in an operation response.
+Add it through the operation template's header customization parameter or the response model.
 
 ```typespec
 @Azure.Core.useFinalStateVia(finalState: valueof "original-uri" | "operation-location" | "location" | "azure-async-operation")

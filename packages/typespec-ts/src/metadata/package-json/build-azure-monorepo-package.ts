@@ -103,14 +103,9 @@ export function getAzureMonorepoPackageInfo(config: AzureMonorepoInfoConfig): Re
   };
 }
 
-function getSampleMetadata({ name, version, withSamples }: AzureMonorepoInfoConfig) {
+function getSampleMetadata({ name, withSamples }: AzureMonorepoInfoConfig) {
   if (!withSamples) {
     return {};
-  }
-
-  let apiRefUrlQueryParameter: string = "";
-  if (version.includes("beta")) {
-    apiRefUrlQueryParameter = "?view=azure-node-preview";
   }
 
   return {
@@ -118,7 +113,7 @@ function getSampleMetadata({ name, version, withSamples }: AzureMonorepoInfoConf
       productName: name,
       productSlugs: ["azure"],
       disableDocsMs: true,
-      apiRefLink: `https://learn.microsoft.com/javascript/api/${name}${apiRefUrlQueryParameter}`,
+      apiRefLink: `https://learn.microsoft.com/javascript/api/?term=${encodeURIComponent(name)}`,
     },
   };
 }

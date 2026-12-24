@@ -32,6 +32,8 @@ specs:
   "azure/client-generator-core/exact-name": true
   "azure/client-generator-core/flatten-property": true
   "azure/client-generator-core/hierarchy-building": true
+  "azure/client-generator-core/lro/metadata": true
+  "azure/client-generator-core/lro/operation-id": true
   "azure/client-generator-core/lro/result": true
   "azure/client-generator-core/next-link-verb": true
   "azure/client-generator-core/override": true
@@ -134,6 +136,7 @@ specs:
   "type/scalar": true
   "type/union": true
   "type/union/discriminated": true
+  "type/union/discriminated/extends": true
   "versioning/added": true
   "versioning/madeOptional": true
   "versioning/removed": true

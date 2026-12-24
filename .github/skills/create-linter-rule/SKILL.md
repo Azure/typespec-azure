@@ -99,8 +99,18 @@ pnpm --filter "@azure-tools/typespec-<pkg>..." test
 
 Edit `packages/<pkg>/src/rules/<rule-name>.ts`:
 
-- Implement visitor logic in the `create(context)` function
-- Return a `SemanticNodeListener` with the appropriate hooks:
+- Choose the right rule factory before writing visitor logic:
+  - **`createHttpRule`** (`@azure-tools/typespec-azure-core`, or `./http-rule.js` inside `typespec-azure-core`) — prefer over raw `operation` + `getHttpOperation` or `root` + `getAllHttpServices` when inspecting HTTP services or operations. Provides:
+    - `httpService(service)` — once per resolved `HttpService` (backed by a per-program cached `getAllHttpServices(program)` call)
+    - `httpOperation(httpOperation, service)` — once per concrete service operation, skipping template declarations/instances outside service resolution and out-of-service operations, and deduplicating nested `@service` operations under their innermost owning service
+  - **`createArmRule`** (`@azure-tools/typespec-azure-resource-manager`, or `./arm-rule.js` inside `typespec-azure-resource-manager`) — prefer over manual `root`/`model` traversal when inspecting ARM resources, operations, or providers. Calls `resolveArmResources(program)` only when an ARM hook is subscribed to, and traverses only the subscribed metadata:
+    - `armProvider(provider)` — once with the `resolveArmResources(program)` provider
+    - `armResource(resource, provider)` — once per `ResolvedResource` occurrence; use `resource.type` for the TypeSpec model and `resource.resourceName` for its logical name
+    - `armResourceOperation(operation, resource)` — each lifecycle, list, action, or associated operation with its owning resolved resource; use `operation.kind` to select particular operation types
+    - `armProviderOperation(operation, provider)` — once per provider-level operation
+    - One model can produce several resource occurrences. Resource operation callbacks run per occurrence, not once per TypeSpec operation across the provider.
+  - **`createRule`** (`@typespec/compiler`) — use for general TypeSpec semantic rules that do not need HTTP or ARM resource traversal
+- Both `createHttpRule` and `createArmRule` compose with standard `SemanticNodeListener` hooks and `exit` callbacks:
   - `model` — for model-level checks
   - `modelProperty` — for property-level checks
   - `operation` — for operation-level checks
@@ -147,9 +157,10 @@ Edit `packages/<pkg>/src/rules/<rule-name>.md`:
 
 - Replace all placeholder text
 - Write a clear description of what the rule checks and why
+- Keep rule documentation focused on the spec author's requirements, impact, and remediation. Do not describe the rule's implementation details, internal diagnostic identifiers, or enabled/disabled status in rulesets; rule enablement is managed separately.
 - Provide realistic ❌ Incorrect and ✅ Correct examples using actual TypeSpec patterns
 - Add a required **`## Impact`** section: a bulleted `**Area:**` line (e.g. `API`, `SDK`, `Emitters`) followed by a short paragraph describing what breaks or degrades when the rule is violated
-- Add a required **`## Suppression`** section: state whether suppression is acceptable and why, and point to the correct fix. Suppressions use the `#suppress "<rule-id>" "<justification-string>"` **directive** placed on the line above the target — NOT a `// suppress` comment
+- Add a required **`## Suppression`** section: state when suppression is acceptable, if ever, and why. Do not include suppression syntax, instructions, or examples.
 - Add a **`## LintDiff Equivalent`** section when an equivalent LintDiff (azure-openapi-validator) rule exists, deep-linking to the specific rule id in the [OpenAPI authoring automated guidelines](https://github.com/Azure/azure-rest-api-specs/blob/main/documentation/openapi-authoring-automated-guidelines.md). Omit only when no equivalent exists
 - This file holds only the extended documentation body — the page title, rule id, and
   short description are generated from the rule definition. `tspd` renders the page at
@@ -169,7 +180,7 @@ pnpm --filter "@azure-tools/typespec-<pkg>" regen-docs
 ## Step 8: CREATE CHANGESET
 
 ```bash
-pnpm change add
+pnpm run change add
 ```
 
 When prompted:

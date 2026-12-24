@@ -12,7 +12,7 @@ namespace Azure.Core {
    *
    * OAuth URL metadata does not change a caller-owned credential's authority or tenant.
    *
-   * Declare a value record and use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
+   * Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds. Use `typeref(...)` to reference authentication types and endpoint parameter models. Enable the experimental `typeref` compiler feature in the consuming project's `tspconfig.yaml`:
    *
    * ```yaml
    * kind: project
@@ -21,7 +21,7 @@ namespace Azure.Core {
    * ```
    *
    * @param target The namespace using these configurations.
-   * @param configurations The named endpoint and authentication records.
+   * @param configurations The named endpoint and authentication configurations. Use `AzureServiceConfigurations` for standard Azure clouds (`public`, `government`, and `china`), or `Record<AzureServiceConfiguration>` when declaring custom or sovereign clouds.
    * @example
    * ```typespec
    * model PublicAuth is AadOauth2Auth<
@@ -35,7 +35,7 @@ namespace Azure.Core {
    *   "https://login.microsoftonline.us/common/oauth2/v2.0/token"
    * >;
    *
-   * const Configurations: Record<AzureServiceConfiguration> = #{
+   * const Configurations: AzureServiceConfigurations = #{
    *   public: #{
    *     endpoint: "https://api.loganalytics.io",
    *     authentication: typeref(PublicAuth),
@@ -66,7 +66,7 @@ namespace Azure.Core {
    *
    * model ServiceAuth is AadOauth2Auth<["https://example.com/.default"]>;
    *
-   * const Configurations: Record<AzureServiceConfiguration> = #{
+   * const Configurations: AzureServiceConfigurations = #{
    *   public: #{
    *     endpoint: "https://{account}.{region}.example.com",
    *     authentication: typeref(ServiceAuth),
@@ -90,7 +90,7 @@ namespace Azure.Core {
    */
   extern dec azureServiceConfigurations(
     target: Namespace,
-    configurations: valueof Record<AzureServiceConfiguration>
+    configurations: valueof AzureServiceConfigurations | Record<AzureServiceConfiguration>
   );
 
   /**
@@ -213,6 +213,10 @@ namespace Azure.Core {
 
   /**
    * Overrides the final state value for an operation
+   *
+   * Header-based values require the corresponding header in an operation response.
+   * Add it through the operation template's header customization parameter or the response model.
+   *
    * @param finalState The desired final state value
    */
   extern dec useFinalStateVia(

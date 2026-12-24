@@ -399,7 +399,7 @@ function checkChangeset(): Omit<StepResult, "label" | "durationMs"> {
       status: "failed",
       details: [
         "Source files changed but no new changeset was added under .chronus/changes/.",
-        "Run: pnpm change add",
+        "Run: pnpm run change add",
       ],
     };
   }

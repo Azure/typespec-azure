@@ -152,7 +152,7 @@ Each `ResolvedResource` describes one concrete ARM resource path in the provider
 3. Read registered ARM resource details from `listArmResources(program)`.
 4. Resolve every registered ARM resource detail into one or more concrete resource-path records.
 5. Post-process those records to attach `parent` and `scope`.
-6. Add provider-level operations that are not ARM resource operations.
+6. Add provider-level operations and any registered lists or actions that did not match a detected resource.
 7. Return the completed `Provider`.
 
 ### Step 4: detecting concrete resources from ARM resource details
@@ -192,8 +192,8 @@ interface ArmResourceDetails {
 For each ARM resource detail returned by `listArmResources(program)`:
 
 1. Treat the detail as a candidate resource model detail.
-2. Find operations registered as `Read` and `CreateOrUpdate` for that resource.
-3. Use each `Read` or `CreateOrUpdate` operation path as a candidate ARM resource instance path.
+2. Find operations registered as `Read`, `CreateOrUpdate`, `Update`, or `Delete` for that resource.
+3. Use each of those operation paths as a candidate ARM resource instance path.
    - Do not re-check HTTP verb or response model in the resolver.
    - Protocol and response-model correctness should be handled by linters.
 4. Validate and parse each candidate path as an ARM resource instance path.
@@ -202,9 +202,9 @@ For each ARM resource detail returned by `listArmResources(program)`:
    - List, action, and other non-instance operation paths should not be converted into resource IDs.
 5. Group candidate paths by normalized resource identity.
 6. Create one concrete `ResolvedResource` record for each group.
-   - If `Read` and `CreateOrUpdate` share the same normalized path, they produce one resource with both operations attached.
-   - If they use different valid paths, they produce separate resources.
-   - If only `CreateOrUpdate` exists, it still produces a resource.
+   - Operations with the same normalized identity produce one resource with all matching operations attached.
+   - Operations with distinct valid identities produce separate resources.
+   - A single qualifying lifecycle operation suffices. Prefer the path and naming metadata from `Read` or `CreateOrUpdate` when an `Update` or `Delete` matches an existing identity.
 7. Derive resource facts from the grouped instance path.
    - This includes `resourceInstancePath`, `resourceType`, `scope`, resource name parameter or singleton name, `providerNamespace`, parent candidate information, and the canonical grouping key.
    - These facts should come from the canonical instance path, not independently from each operation.
@@ -213,10 +213,10 @@ For each ARM resource detail returned by `listArmResources(program)`:
 8. Append other lifecycle, list, and action operations to the detected resource.
    - Append lifecycle operations when the operation's normalized instance path matches the detected resource identity.
    - Append list operations using the list association rules below. Lists never create resource identities.
-   - Append action operations when the operation's normalized path is under the detected resource instance path or collection path.
+   - Append action operations when the operation's normalized path is under the detected resource instance path.
    - Keep protocol correctness as linting, not detection. The expected HTTP verb for each lifecycle kind should be enforced by a linter, not by the resolver.
-   - Operations that cannot be associated with any detected resource should remain available for the provider-level operation pass.
-9. If a candidate model has neither `Read` nor `CreateOrUpdate`, it should not become a resolved resource. A linter or design-rule diagnostic can decide whether that is invalid.
+   - Preserve unmatched registered lists and actions in `providerOperations` with their registered operation kind and resource metadata. Do not also include operations that attached to a resource.
+9. A list, action, or check-existence operation alone does not establish an instance identity.
 
 #### List operation association
 
