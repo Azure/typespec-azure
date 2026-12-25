@@ -4,24 +4,35 @@ applyTo: "packages/typespec-client-generator-core/**/*"
 
 # @azure-tools/typespec-client-generator-core Development
 
-These notes supplement the repo-level `.github/copilot-instructions.md` with conventions specific to TCGC. Reviewers regularly ask for code that reimplements existing TCGC mechanisms to be removed, so reuse what is already here.
+These instructions supplement [`.github/copilot-instructions.md`](../copilot-instructions.md) for `packages/typespec-client-generator-core` (TCGC). Reviewers regularly ask for code that reimplements existing TCGC or compiler mechanisms to be removed; if unsure whether a mechanism already exists, note it in the PR description rather than adding a parallel one.
 
-## Decorators and scopes
+## References
 
-- Store and read scoped decorator data with `setScopedDecoratorData` / `getScopedDecoratorData`, like the other TCGC decorators. Don't add `useStateMap`, a custom scope parser, a declaration array or new scope-resolution logic.
-- Let standard scope precedence handle repeated or overlapping declarations instead of adding a decorator-specific duplicate diagnostic.
+- [`guideline.md`](../../website/src/content/docs/docs/libraries/typespec-client-generator-core/guideline.md): client emitter guideline and type-graph overview.
+- [`design-docs/`](../../packages/typespec-client-generator-core/design-docs/): package design documents (record only final decisions in new docs).
+- [`docs/breaking-changes.md`](../../docs/breaking-changes.md): breaking-change rollout policy.
+- [`.github/skills/create-linter-rule/SKILL.md`](../skills/create-linter-rule/SKILL.md): linter rule workflow (note the TCGC ruleset exception below).
 
-## State and caching
+## Build, Test, and Docs
 
-- Put caches and per-run state on `TCGCContext`, next to the existing caches. Don't add module-level or multi-layer caches.
-- Resolve decorator data in the existing pass that already handles the relevant type (for example while processing an LRO response model) rather than adding another iteration over methods or properties.
+- Include `--filter "./core"` when running a filtered `pnpm install` (for example `pnpm install --filter "@azure-tools/typespec-client-generator-core..." --filter "./core"`) so `core/` plugins are available during builds.
+- Always build before running tests: `pnpm --filter @azure-tools/typespec-client-generator-core build` (or `pnpm -r --filter "@azure-tools/typespec-client-generator-core..." build` after editing workspace dependencies), then `pnpm --filter @azure-tools/typespec-client-generator-core test` (or `... exec vitest run <test-file>`). `createTester` loads compiled JS from `dist/`, not `src/`.
+- Because `createTester` loads TCGC from `dist/`, tests verifying shared state between compiler-loaded decorators/rules and direct calls must reuse the compiler-loaded instance rather than mixing `src/` and `dist/` imports.
+- After changing decorator signatures/JSDoc, emitter options, or linter registrations, run `pnpm --filter @azure-tools/typespec-client-generator-core regen-docs` to refresh `README.md` and tracked website reference docs. Update [`guideline.md`](../../website/src/content/docs/docs/libraries/typespec-client-generator-core/guideline.md) when changing public client type-graph metadata.
+- Edit diagnostic and rule source Markdown files rather than generated website pages (which are gitignored and rebuilt by `build:web`).
 
-## Diagnostics
+## Design and Architecture Rules
 
-- Don't add a feature-specific diagnostic when a shared validation already covers the case (for example `duplicate-client-name` for naming conflicts). If the shared check misses a case, extend it.
-- Use compiler helpers such as `walkPropertiesInherited` instead of hand-written inheritance walks.
-- Diagnostic docs follow the format of the existing diagnostic docs.
+- **Scoped decorators**: Use TCGC's existing scoped-decorator helpers rather than adding custom `stateMap`s, scope parsers, or decorator-specific duplicate diagnostics—let standard scope precedence handle overlapping declarations. Emitter names normalize `ts`/`typescript` to `javascript`, while decorator scopes match literally (`"javascript"` for `@azure-tools/typespec-ts`).
+- **Metadata-only decorators**: When emitters only need filtered decorator metadata, keep the decorator a no-op and let emitters opt in via `additionalDecorators`. Do not pull unrelated decorator-referenced models into SDK types.
+- **Caching and single-pass resolution**: Keep per-run caches on `TCGCContext` (never module-level or multi-layer caches), check `.has()` when `undefined` is a valid cached result, and resolve decorator semantics inside the existing pass that handles the type rather than adding extra traversals.
+- **Templates and versioning boundaries**: Key versioned or template-derived state on semantic `Type` objects and evaluated decorator values rather than AST nodes (template instances reuse AST nodes). `createSdkContext` mutates the global namespace for `api-version`, whereas `$onValidate` and linter rules run without versioning mutation—keep `api-version`-dependent checks in the SDK context, and use unmutated service namespaces when calling external APIs that expect them.
+- **Usage, access, and naming**: Propagate usage and access flags to every newly reachable SDK type, and resolve names through TCGC's naming helpers so exact-name markers survive.
+- **Browser compatibility**: `@azure-tools/typespec-azure-playground-website` bundles TCGC for the browser—do not add unconditional `node:*` imports in `src/`.
+- **Backward compatibility**: Keep TCGC changes transparent to downstream emitters. When a behavior change is breaking and needs per-service mitigation, expose an opt-out emitter option (not a separate context-only flag) and mark the Chronus entry `breaking`.
 
-## Before committing
+## Diagnostics, Linter Rules, and Testing Pitfalls
 
-- Review the diff and ask, for each new function, type or diagnostic: does TCGC or the compiler already provide this? If you're unsure, say so in the PR description rather than introducing a new mechanism.
+- **Errors vs. linter warnings**: Report structural invalidity as TCGC errors and extend existing shared diagnostics before adding a new code. Keep valid-but-discouraged authoring or compatibility overrides as suppressible linter warnings.
+- **Linter ruleset and caveats**: Unlike [`create-linter-rule/SKILL.md`](../skills/create-linter-rule/SKILL.md), register TCGC rules in the `client-sdk` ruleset in `packages/typespec-azure-rulesets` (and `best-practices:csharp` for C#-only rules). In rules, skip uninstantiated templates for endpoint checks and avoid repeated uncached `getLroMetadata` calls (which can duplicate diagnostics).
+- **Testing pitfalls**: Omit redundant tests for standard decorator scope precedence. `createLinterRuleTester` runs only the rule (no `createSdkContext` errors) and bypasses `#suppress` filtering—test `#suppress` through full compilation with `linterRuleSet`.
