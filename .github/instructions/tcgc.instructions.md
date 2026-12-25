@@ -36,7 +36,3 @@ These instructions supplement [`.github/copilot-instructions.md`](../copilot-ins
 - **Errors vs. linter warnings**: Report structural invalidity as TCGC errors and extend existing shared diagnostics before adding a new code. Keep valid-but-discouraged authoring or compatibility overrides as suppressible linter warnings.
 - **Linter ruleset and caveats**: Unlike [`create-linter-rule/SKILL.md`](../skills/create-linter-rule/SKILL.md), register TCGC rules in the `client-sdk` ruleset in `packages/typespec-azure-rulesets` (and `best-practices:csharp` for C#-only rules). In rules, skip uninstantiated templates for endpoint checks and avoid repeated uncached `getLroMetadata` calls (which can duplicate diagnostics).
 - **Testing pitfalls**: Omit redundant tests for standard decorator scope precedence. `createLinterRuleTester` runs only the rule (no `createSdkContext` errors) and bypasses `#suppress` filtering—test `#suppress` through full compilation with `linterRuleSet`.
-
-
-
-
