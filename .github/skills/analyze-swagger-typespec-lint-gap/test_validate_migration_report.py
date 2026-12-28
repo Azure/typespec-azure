@@ -103,7 +103,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
     def test_filled_authoring_template_matches_validator(self):
         template = SCRIPT.parent / "report-authoring" / "migration.md"
         replacements = {
-            "TYPESPEC_RULE": "example-rule",
+            "ASSESSMENT_NAME": "example-rule",
             "PUBLISHED_GUIDANCE_URL": "evidence-details.md",
             "VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY": "",
             "OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT": "",
@@ -121,9 +121,27 @@ class ValidateMigrationReportTests(unittest.TestCase):
                 "Not assessed" if token.endswith(("_OR_NA", "_OR_STATUS")) else "Recorded evidence",
             )
 
-        filled = re.sub(r"\{\{([^{}]+)\}\}", fill, template.read_text(encoding="utf-8"))
-        with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), filled)), [])
+        for rule_count in (1, 3):
+            with self.subTest(rule_count=rule_count), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                rule_dir = root / "rules"
+                rule_dir.mkdir()
+                targets = [rule_dir / f"rule-{i}.md" for i in range(1, rule_count + 1)]
+                for target in targets:
+                    target.write_text("# Rule source\n", encoding="utf-8")
+                replacements["LINK_EVERY_ASSESSED_TYPESPEC_RULE_TO_PINNED_SOURCE"] = ", ".join(
+                    f"[`example-rule-{i}`](rules/{target.name})"
+                    for i, target in enumerate(targets, 1)
+                )
+                filled = re.sub(
+                    r"\{\{([^{}]+)\}\}", fill, template.read_text(encoding="utf-8")
+                )
+                md_path = write_fixture(root, filled)
+                self.assertEqual(MODULE.validate_report(md_path), [])
+                if rule_count > 1:
+                    targets[-1].unlink()
+                    errors = MODULE.validate_report(md_path)
+                    self.assertTrue(any("rules/rule-3.md" in error for error in errors), errors)
 
     def test_missing_manifest_link_fails(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,11 +1,11 @@
-# Migration report: `{{TYPESPEC_RULE}}`
+# Migration report: `{{ASSESSMENT_NAME}}`
 
 ## Scope
 
 _If any terminology in this report is unfamiliar, refer to the [shared glossary]({{PUBLISHED_GUIDANCE_URL}}#terminology) for definitions._
 
 - **Swagger rules:** {{LINK_EVERY_ORIGINAL_RULE_NAME_AND_CODE_TO_PINNED_SOURCE}}.
-- **TypeSpec rule:** [{{TYPESPEC_RULE}}]({{PINNED_TYPESPEC_SOURCE_URL}}).
+- **TypeSpec rules:** {{LINK_EVERY_ASSESSED_TYPESPEC_RULE_TO_PINNED_SOURCE}}.
 - **Implementation PR:** {{VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY}}
 {{OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT}}
 

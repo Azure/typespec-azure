@@ -116,6 +116,27 @@ Decide source changes through semantic analysis and focused regressions.
 Treat full coverage as an expensive, justified checkpoint after coherent edits
 stabilize, not a per-edit debugger. Preserve all final verification/review gates.
 
+## One-to-many gap analysis and report refresh
+
+The coverage analyzer already supports **one Swagger rule to several TypeSpec
+rules**, using repeated `--tsp-rule` selectors. Follow the
+[one-to-many assessment procedure](native-first.md#one-to-many-gap-assessments)
+when the original Swagger checks are distributed across existing TypeSpec rules.
+Keep one original-rule assessment and report, with an explicit check-to-rule
+matrix; do not run unrelated singleton comparisons and add their coverage.
+
+Separate the implementation owner from the assessed rule set. The queue's
+`nativeRule` still selects at most one implementation owner; the comparison
+profile/ledger records all assessed native IDs and their predicates. Do not
+invent a `nativeRules` task-file field, consolidate released rules, start a new
+implementation cycle or expand into general many-to-many analysis.
+An explicitly requested existing-PR/report assessment can use the standalone
+coverage/gap skills for an unmerged candidate; it is not the merged-and-enabled
+`--mode evidence-only` backfill queue. Both retain their applicable validation,
+budget, recovery and publication gates. A skill-edit request launches neither.
+
+## Shared report authoring
+
 Both flows must create or refresh `migration.md` under the shared
 [six-section report contract](../analyze-swagger-typespec-lint-gap/SKILL.md#migration-note).
 Before authoring, read its [guide and glossary](../analyze-swagger-typespec-lint-gap/report-authoring/GUIDANCE.md),

@@ -22,7 +22,7 @@ formatting-only unless the user explicitly limits it to formatting.
 ## Authoring sequence
 
 1. Pin the source report and its detailed evidence before a refresh. Establish
-   the applicable requirement, all Swagger members, the TypeSpec rule, selection
+   the applicable requirement, all Swagger members, every assessed TypeSpec rule, selection
    and version policy, suppression capture, assessed revisions and grouping key.
 2. Audit validity independently for each linter and captured occurrence:
    **valid**, **false positive** or **unresolved**, with comparison scope recorded
@@ -64,6 +64,26 @@ the pinned source report. A whole-report refresh replaces stale conclusions
 and duplication; it does not erase useful analysis. `evidence-details.md` or
 `cases.md` supports the report, not a reason to make every explanation a link.
 
+## One-to-many assessment scope
+
+When one Swagger rule's checks are split across several TypeSpec rules, use the
+[one-to-many procedure](../../do-linter-development-task-one-by-one/native-first.md#one-to-many-gap-assessments).
+Keep one original-rule assessment, not separate singleton totals added together.
+Name every assessed TypeSpec rule in Scope and link the supporting check-to-owner
+matrix with each rule's actual predicates, traversal, controls and observed
+configured/suppressed contribution. A smaller selected-rule slice remains
+separately labeled; expanding the mapping does not relabel old counts.
+
+The combined count basis must preserve actual diagnostics and per-rule groups,
+exclude only unrelated checks, and justify any overlap normalization. Two
+TypeSpec warnings can correspond to one original check: count the proven shared
+overlap once in each Equivalent cases column without deleting either raw warning.
+Impacted projects and spec-file inventories use their declared union, not the
+sum of overlapping per-rule counts. Unowned branches, skipped custom routes,
+authored suppressions and unresolved contract differences remain distinct.
+The presence of plausible owners is not evidence that the whole rule is covered.
+Do not treat explicit allowed sets as approved replacement requirements.
+
 ## Required presentation
 
 Use these six unnumbered H2 headings, in order: **Scope**, **Coverage**,
@@ -78,8 +98,11 @@ Start with the template's italic glossary sentence and link to
 [Terminology](#terminology). Use an accessible pinned public URL if this guide
 is not published beside the evidence; do not link to an author's local checkout.
 
-Name and hyperlink every original Swagger rule/code and the assessed TypeSpec
-rule. Do not add a separate `original requirement` link in Scope; retain
+Name and hyperlink every original Swagger rule/code and every assessed TypeSpec
+rule. Use a TypeSpec rules list for a one-to-many assessment, not only the rule
+changed by its implementation PR. Keep the responsibility/control matrix in
+linked supporting evidence; do not add report sections or Coverage rows.
+Do not add a separate `original requirement` link in Scope; retain
 requirement citations where the behavior is analyzed.
 **Implementation PR** contains only an actual implementation PR link or stays
 empty when none is verified. Include the entire **Enablement PR** bullet only
