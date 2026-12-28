@@ -388,54 +388,54 @@ export class ClientAdapter {
                 endpointType = param.type.variantTypes[0];
             }
 
-            for (let i = 0; i < endpointType.templateArguments.length; ++i) {
-              const templateArg = endpointType.templateArguments[i];
-              if (i === 0) {
-                // the first template arg is always the endpoint parameter.
-                // NOTE: we force the endpoint param to be a required string,
-                // ignoring any authored type or client-side default.
-                const adaptedParam = this.adaptURIParam(templateArg, true);
-                adaptedParam.docs.summary = param.summary;
-                adaptedParam.docs.description = param.doc;
-                goClient.parameters.push(adaptedParam);
-                if (constructable) {
-                  constructable.endpoint = new go.ClientEndpoint(adaptedParam);
+            if (endpointType.templateArguments.length > 0) {
+              const leading = findLeadingEndpointPlaceholder(endpointType);
+              const leadingIdx = leading?.index ?? 0;
+              const leadingArg = endpointType.templateArguments[leadingIdx];
+              // NOTE: we force the endpoint param to be a required string,
+              // ignoring any authored type or client-side default.
+              const adaptedEndpoint = this.adaptURIParam(leadingArg, true);
+              adaptedEndpoint.docs.summary = param.summary;
+              adaptedEndpoint.docs.description = param.doc;
+              goClient.parameters.push(adaptedEndpoint);
+              if (constructable) {
+                constructable.endpoint = new go.ClientEndpoint(adaptedEndpoint);
 
-                  // if the server's URL is *only* the endpoint parameter then we're done.
-                  // this is the param.type.kind === 'endpoint' case.
-                  if (endpointType.serverUrl === `{${templateArg.serializedName}}`) {
-                    break;
-                  }
-
+                // if the server's URL is *only* the endpoint parameter then we're done.
+                // this is the param.type.kind === 'endpoint' case.
+                if (endpointType.serverUrl !== `{${leadingArg.serializedName}}`) {
                   // there's either a suffix on the endpoint param, more template arguments, or both.
                   // either way we need to create supplemental info on the constructable.
                   // strip off the first segment which corresponds to the endpoint param as it's not needed.
-                  const serverUrl = endpointType.serverUrl.replace(
-                    `{${templateArg.serializedName}}/`,
-                    "",
-                  );
+                  const serverUrl =
+                    leading !== undefined
+                      ? leading.suffix
+                      : endpointType.serverUrl.replace(`{${leadingArg.serializedName}}/`, "");
                   constructable.endpoint.supplemental = new go.SupplementalEndpoint(serverUrl);
-                }
-                continue;
-              }
 
-              if (constructable) {
-                const adaptedParam = this.adaptURIParam(templateArg, false);
-                adaptedParam.docs.summary = templateArg.summary;
-                adaptedParam.docs.description = templateArg.doc;
-                adaptedParam.isApiVersion = templateArg.isApiVersionParam;
-                if (constructable.endpoint?.kind === "clientEndpoint") {
-                  constructable.endpoint.supplemental?.parameters.push(adaptedParam);
-                }
-                if (!go.isRequiredParameter(adaptedParam.style)) {
-                  if (constructable.options.kind === "clientOptions") {
-                    constructable.options.parameters.push(adaptedParam);
-                  } else {
-                    throw new AdapterError(
-                      "UnsupportedTsp",
-                      "optional client parameters for ARM is not supported",
-                      templateArg.__raw?.node,
-                    );
+                  for (let i = 0; i < endpointType.templateArguments.length; ++i) {
+                    if (i === leadingIdx) {
+                      continue;
+                    }
+                    const templateArg = endpointType.templateArguments[i];
+                    const adaptedParam = this.adaptURIParam(templateArg, false);
+                    adaptedParam.docs.summary = templateArg.summary;
+                    adaptedParam.docs.description = templateArg.doc;
+                    adaptedParam.isApiVersion = templateArg.isApiVersionParam;
+                    if (constructable.endpoint?.kind === "clientEndpoint") {
+                      constructable.endpoint.supplemental?.parameters.push(adaptedParam);
+                    }
+                    if (!go.isRequiredParameter(adaptedParam.style)) {
+                      if (constructable.options.kind === "clientOptions") {
+                        constructable.options.parameters.push(adaptedParam);
+                      } else {
+                        throw new AdapterError(
+                          "UnsupportedTsp",
+                          "optional client parameters for ARM is not supported",
+                          templateArg.__raw?.node,
+                        );
+                      }
+                    }
                   }
                 }
               }
@@ -583,25 +583,14 @@ export class ClientAdapter {
     const resolveCloudEndpoint = (
       endpoint: tcgc.SdkEndpointType,
     ): ResolvedCloudEndpoint | undefined => {
-      // templateArguments preserves parameter declaration order, not URL order,
-      // so match the leading placeholder by name rather than assuming index 0.
-      const leadingMatch = /^\{([^/{}]+)\}(?:\/(.*))?$/.exec(endpoint.serverUrl);
-      if (!leadingMatch) {
+      const leading = findLeadingEndpointPlaceholder(endpoint);
+      if (!leading) {
         return {
           endpointUrl: endpoint.serverUrl,
           templateArguments: endpoint.templateArguments,
         };
       }
-      const [, leadingName, suffix = ""] = leadingMatch;
-      const leadingIdx = endpoint.templateArguments.findIndex(
-        (arg) => arg.serializedName === leadingName,
-      );
-      if (leadingIdx === -1) {
-        return {
-          endpointUrl: endpoint.serverUrl,
-          templateArguments: endpoint.templateArguments,
-        };
-      }
+      const { index: leadingIdx, suffix } = leading;
       const leadingArg = endpoint.templateArguments[leadingIdx];
       if (
         leadingArg.isApiVersionParam ||
@@ -663,6 +652,10 @@ export class ClientAdapter {
 
     if (!usesCloudEndpoint) {
       const baseEndpoint = defaultConfig.endpoint;
+      const baseLeadingIdx = findLeadingEndpointPlaceholder(baseEndpoint)?.index ?? 0;
+      const baseRemaining = baseEndpoint.templateArguments.filter(
+        (_, idx) => idx !== baseLeadingIdx,
+      );
       for (const config of catalog.configurations.slice(1)) {
         const candidate = config.endpoint;
         if (
@@ -675,9 +668,25 @@ export class ClientAdapter {
             sdkClient.__raw.type,
           );
         }
-        for (let i = 0; i < baseEndpoint.templateArguments.length; ++i) {
-          const baseParam = this.adaptURIParam(baseEndpoint.templateArguments[i], i === 0);
-          const candidateParam = this.adaptURIParam(candidate.templateArguments[i], i === 0);
+        const candidateLeadingIdx = findLeadingEndpointPlaceholder(candidate)?.index ?? 0;
+        if (
+          !areURIParamsEquivalent(
+            this.adaptURIParam(baseEndpoint.templateArguments[baseLeadingIdx], true),
+            this.adaptURIParam(candidate.templateArguments[candidateLeadingIdx], true),
+          )
+        ) {
+          throw new AdapterError(
+            "UnsupportedTsp",
+            "caller-supplied endpoint service configurations must use an identical endpoint template and parameters across clouds",
+            sdkClient.__raw.type,
+          );
+        }
+        const candidateRemaining = candidate.templateArguments.filter(
+          (_, idx) => idx !== candidateLeadingIdx,
+        );
+        for (let i = 0; i < baseRemaining.length; ++i) {
+          const baseParam = this.adaptURIParam(baseRemaining[i], false);
+          const candidateParam = this.adaptURIParam(candidateRemaining[i], false);
           if (!areURIParamsEquivalent(baseParam, candidateParam)) {
             throw new AdapterError(
               "UnsupportedTsp",
@@ -4121,6 +4130,25 @@ const reservedClientOptionsFields = new Set<string>([
   "PerCallPolicies",
   "PerRetryPolicies",
 ]);
+
+/**
+ * locates the leading `{name}` placeholder in `endpoint.serverUrl` and returns
+ * its index in `endpoint.templateArguments` along with any trailing suffix after `/`.
+ * returns `undefined` when `serverUrl` does not start with a template parameter segment.
+ */
+function findLeadingEndpointPlaceholder(
+  endpoint: tcgc.SdkEndpointType,
+): { index: number; suffix: string } | undefined {
+  // templateArguments preserves parameter declaration order, not URL order,
+  // so match the leading placeholder by name rather than assuming index 0.
+  const match = /^\{([^/{}]+)\}(?:\/(.*))?$/.exec(endpoint.serverUrl);
+  if (!match) {
+    return undefined;
+  }
+  const [, leadingName, suffix = ""] = match;
+  const index = endpoint.templateArguments.findIndex((arg) => arg.serializedName === leadingName);
+  return index === -1 ? undefined : { index, suffix };
+}
 
 /** returns true if a placeholder's style in a configuration matches the specified parameter style */
 function areBindingStylesEqual(

@@ -776,6 +776,8 @@ describe("Recursive type adaptation", () => {
         hierarchyFiles,
         defaultedEndpointFiles,
         varyingSuffixFiles,
+        uniformSuffixPerCloudDefaultFiles,
+        reorderedCallerEndpointFiles,
       ] = await Promise.all([
         emitGoFor(
           `
@@ -1103,6 +1105,92 @@ describe("Recursive type adaptation", () => {
             module: "testmodule/varyingsuffixpkg",
           },
         ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/public/token";
+      scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/government/token";
+      scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+      public: #{
+        endpoint: "{endpoint}/{region}",
+        parameters: typeref({
+          endpoint: url = "https://public.example.com",
+          region?: string = "public",
+        }),
+        authentication: typeref(PublicAuth),
+      },
+      government: #{
+        endpoint: "{endpoint}/{region}",
+        parameters: typeref({
+          endpoint: url = "https://government.example.us",
+          region?: string = "gov",
+        }),
+        authentication: typeref(GovernmentAuth),
+      },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/uniformsuffixdefaultpkg",
+          },
+        ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/public/token";
+      scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/government/token";
+      scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+      public: #{
+        endpoint: "{endpoint}/{tenant}",
+        parameters: typeref({
+          tenant: string,
+          endpoint: url,
+        }),
+        authentication: typeref(PublicAuth),
+      },
+      government: #{
+        endpoint: "{endpoint}/{tenant}",
+        parameters: typeref({
+          tenant: string,
+          endpoint: url,
+        }),
+        authentication: typeref(GovernmentAuth),
+      },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/reorderedcallerpkg",
+          },
+        ),
       ]);
 
       const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsp-go-svccfg-"));
@@ -1117,6 +1205,8 @@ describe("Recursive type adaptation", () => {
           ["hierarchypkg", hierarchyFiles],
           ["defaultedendpointpkg", defaultedEndpointFiles],
           ["varyingsuffixpkg", varyingSuffixFiles],
+          ["uniformsuffixdefaultpkg", uniformSuffixPerCloudDefaultFiles],
+          ["reorderedcallerpkg", reorderedCallerEndpointFiles],
         ] as const) {
           for (const [relPath, content] of files) {
             if (relPath === "go.mod") {
@@ -1141,7 +1231,9 @@ import (
 	"testmodule/defaultedendpointpkg"
 	"testmodule/escapepkg"
 	"testmodule/hierarchypkg"
+	"testmodule/reorderedcallerpkg"
 	"testmodule/supplementalpkg"
+	"testmodule/uniformsuffixdefaultpkg"
 	"testmodule/varyingsuffixpkg"
 	"time"
 
@@ -1511,6 +1603,94 @@ func TestDefaultedLeadingEndpointWithVaryingSuffixes(t *testing.T) {
 	})
 	if err == nil || !strings.Contains(err.Error(), "unsupported Endpoint") {
 		t.Fatalf("expected unsupported Endpoint error, got %v", err)
+	}
+}
+
+func TestUniformSupplementalPathAudienceFallback(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	proxyGovCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			uniformsuffixdefaultpkg.ServiceName: {
+				Audience: "https://government.example.us",
+				Endpoint: "https://proxy.example",
+			},
+		},
+	}
+	proxyGovClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     proxyGovCloud,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = proxyGovClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://proxy.example/gov/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	customCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			uniformsuffixdefaultpkg.ServiceName: {
+				Audience: "https://custom.example",
+				Endpoint: "https://custom.example",
+			},
+		},
+	}
+	customClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     customCloud,
+			Transport: tr,
+		},
+		Region: to.Ptr("west"),
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = customClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/west/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	customDefaultClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     customCloud,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = customDefaultClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestReorderedCallerSuppliedEndpointParameters(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	client, err := reorderedcallerpkg.NewTestClient("https://custom.example", "contoso", cred, &reorderedcallerpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/contoso/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }`,
           "utf8",

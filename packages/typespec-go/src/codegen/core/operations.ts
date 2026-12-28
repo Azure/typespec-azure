@@ -648,6 +648,8 @@ function generateConstructors(
         const hasVaryingSupplementalPath =
           uniformSupplementalPath === undefined &&
           bindings.some((binding) => binding.supplementalPath !== undefined);
+        const hasSupplementalPath =
+          uniformSupplementalPath !== undefined || hasVaryingSupplementalPath;
         const switchTarget =
           uniformSupplementalPath !== undefined ? scope.declare("host") : targetVar;
         if (uniformSupplementalPath !== undefined) {
@@ -655,8 +657,8 @@ function generateConstructors(
         }
         const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
         const uniqueEndpoints = endpointSet.size === bindings.length;
-        // an audience can unambiguously select a cloud's suffix for a custom host only when
-        // no other binding shares that audience
+        // an audience can unambiguously select a cloud's suffix or per-cloud defaults for
+        // a custom host only when no other binding shares that audience
         const audienceCounts = new Map<string, number>();
         for (const binding of bindings) {
           audienceCounts.set(
@@ -671,7 +673,7 @@ function generateConstructors(
         );
 
         let switchExpr = `${cloudCfg}.Endpoint`;
-        if (hasVaryingSupplementalPath && uniqueEndpoints) {
+        if (hasSupplementalPath && uniqueEndpoints) {
           const audienceFallbackBindings = bindings.filter((binding) =>
             unambiguousAudiences.has(binding.configuration.audience),
           );
@@ -700,10 +702,7 @@ function generateConstructors(
           let caseExpr: string;
           if (uniqueEndpoints) {
             caseExpr = JSON.stringify(configuration.endpoint);
-          } else if (
-            hasVaryingSupplementalPath &&
-            unambiguousAudiences.has(configuration.audience)
-          ) {
+          } else if (hasSupplementalPath && unambiguousAudiences.has(configuration.audience)) {
             const otherEndpoints = [...endpointSet].filter((ep) => ep !== configuration.endpoint);
             caseExpr =
               otherEndpoints.length === 0
