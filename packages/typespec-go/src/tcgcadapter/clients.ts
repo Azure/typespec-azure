@@ -583,45 +583,45 @@ export class ClientAdapter {
     const resolveCloudEndpoint = (
       endpoint: tcgc.SdkEndpointType,
     ): ResolvedCloudEndpoint | undefined => {
-      if (endpoint.templateArguments.length === 0) {
+      // templateArguments preserves parameter declaration order, not URL order,
+      // so match the leading placeholder by name rather than assuming index 0.
+      const leadingMatch = /^\{([^/{}]+)\}(?:\/(.*))?$/.exec(endpoint.serverUrl);
+      if (!leadingMatch) {
         return {
           endpointUrl: endpoint.serverUrl,
           templateArguments: endpoint.templateArguments,
         };
       }
-      const firstArg = endpoint.templateArguments[0];
-      const firstPlaceholder = `{${firstArg.serializedName}}`;
-      const hasLeadingPlaceholder =
-        endpoint.serverUrl === firstPlaceholder ||
-        endpoint.serverUrl.startsWith(`${firstPlaceholder}/`);
-      if (!hasLeadingPlaceholder) {
+      const [, leadingName, suffix = ""] = leadingMatch;
+      const leadingIdx = endpoint.templateArguments.findIndex(
+        (arg) => arg.serializedName === leadingName,
+      );
+      if (leadingIdx === -1) {
         return {
           endpointUrl: endpoint.serverUrl,
           templateArguments: endpoint.templateArguments,
         };
       }
+      const leadingArg = endpoint.templateArguments[leadingIdx];
       if (
-        firstArg.isApiVersionParam ||
-        typeof firstArg.clientDefaultValue !== "string" ||
-        firstArg.clientDefaultValue.trim().length === 0
+        leadingArg.isApiVersionParam ||
+        typeof leadingArg.clientDefaultValue !== "string" ||
+        leadingArg.clientDefaultValue.trim().length === 0
       ) {
         return undefined;
       }
-      const suffix =
-        endpoint.serverUrl.length > firstPlaceholder.length
-          ? endpoint.serverUrl.slice(firstPlaceholder.length + 1)
-          : "";
-      if (suffix.includes(firstPlaceholder)) {
+      const leadingPlaceholder = `{${leadingArg.serializedName}}`;
+      if (suffix.includes(leadingPlaceholder)) {
         throw new AdapterError(
           "UnsupportedTsp",
-          `defaulted endpoint parameter "${firstArg.serializedName}" cannot also appear in the trailing path "${suffix}"`,
-          firstArg.__raw?.node ?? sdkClient.__raw.type,
+          `defaulted endpoint parameter "${leadingArg.serializedName}" cannot also appear in the trailing path "${suffix}"`,
+          leadingArg.__raw?.node ?? sdkClient.__raw.type,
         );
       }
       return {
-        endpointUrl: firstArg.clientDefaultValue,
+        endpointUrl: leadingArg.clientDefaultValue,
         supplementalPath: suffix.length > 0 ? suffix : undefined,
-        templateArguments: endpoint.templateArguments.slice(1),
+        templateArguments: endpoint.templateArguments.filter((_, idx) => idx !== leadingIdx),
       };
     };
 

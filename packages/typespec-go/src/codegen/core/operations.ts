@@ -645,6 +645,9 @@ function generateConstructors(
         }
       } else {
         const uniformSupplementalPath = cloudEndpoint.supplementalPath;
+        const hasVaryingSupplementalPath =
+          uniformSupplementalPath === undefined &&
+          bindings.some((binding) => binding.supplementalPath !== undefined);
         const switchTarget =
           uniformSupplementalPath !== undefined ? scope.declare("host") : targetVar;
         if (uniformSupplementalPath !== undefined) {
@@ -652,11 +655,63 @@ function generateConstructors(
         }
         const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
         const uniqueEndpoints = endpointSet.size === bindings.length;
-        ctorText += `${indent.get()}switch${uniqueEndpoints ? ` ${cloudCfg}.Endpoint` : ""} {\n`;
+        // an audience can unambiguously select a cloud's suffix for a custom host only when
+        // no other binding shares that audience
+        const audienceCounts = new Map<string, number>();
+        for (const binding of bindings) {
+          audienceCounts.set(
+            binding.configuration.audience,
+            (audienceCounts.get(binding.configuration.audience) ?? 0) + 1,
+          );
+        }
+        const unambiguousAudiences = new Set(
+          [...audienceCounts.entries()]
+            .filter(([, count]) => count === 1)
+            .map(([audience]) => audience),
+        );
+
+        let switchExpr = `${cloudCfg}.Endpoint`;
+        if (hasVaryingSupplementalPath && uniqueEndpoints) {
+          const audienceFallbackBindings = bindings.filter((binding) =>
+            unambiguousAudiences.has(binding.configuration.audience),
+          );
+          if (audienceFallbackBindings.length > 0) {
+            const endpointKey = scope.declare("endpointKey");
+            switchExpr = endpointKey;
+            ctorText += `${indent.get()}${endpointKey} := ${cloudCfg}.Endpoint\n`;
+            ctorText += `${indent.get()}switch ${endpointKey} {\n`;
+            ctorText += `${indent.get()}case ${bindings.map((b) => JSON.stringify(b.configuration.endpoint)).join(", ")}:\n`;
+            ctorText += `${indent.get()}default:\n`;
+            indent.push();
+            ctorText += `${indent.get()}switch ${cloudCfg}.Audience {\n`;
+            for (const { configuration } of audienceFallbackBindings) {
+              ctorText += `${indent.get()}case ${JSON.stringify(configuration.audience)}:\n`;
+              ctorText += `${indent.push().get()}${endpointKey} = ${JSON.stringify(configuration.endpoint)}\n`;
+              indent.pop();
+            }
+            ctorText += `${indent.get()}}\n`;
+            indent.pop();
+            ctorText += `${indent.get()}}\n`;
+          }
+        }
+
+        ctorText += `${indent.get()}switch${uniqueEndpoints ? ` ${switchExpr}` : ""} {\n`;
         for (const { configuration, parameters, supplementalPath } of bindings) {
-          const caseExpr = uniqueEndpoints
-            ? JSON.stringify(configuration.endpoint)
-            : `${cloudCfg}.Endpoint == ${JSON.stringify(configuration.endpoint)} && ${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`;
+          let caseExpr: string;
+          if (uniqueEndpoints) {
+            caseExpr = JSON.stringify(configuration.endpoint);
+          } else if (
+            hasVaryingSupplementalPath &&
+            unambiguousAudiences.has(configuration.audience)
+          ) {
+            const otherEndpoints = [...endpointSet].filter((ep) => ep !== configuration.endpoint);
+            caseExpr =
+              otherEndpoints.length === 0
+                ? `${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`
+                : `${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)} && ${otherEndpoints.map((ep) => `${cloudCfg}.Endpoint != ${JSON.stringify(ep)}`).join(" && ")}`;
+          } else {
+            caseExpr = `${cloudCfg}.Endpoint == ${JSON.stringify(configuration.endpoint)} && ${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`;
+          }
           ctorText += `${indent.get()}case ${caseExpr}:\n`;
           if (uniformSupplementalPath === undefined && supplementalPath !== undefined) {
             indent.push();
@@ -677,29 +732,36 @@ function generateConstructors(
             indent.pop();
           }
         }
-        const emittedDefaultSegments = new Set<string>();
-        const defaultBindings = new Array<go.CloudEndpointParameterBinding>();
-        for (const { parameters } of bindings) {
-          for (const binding of parameters) {
-            const key = `${binding.parameter.name}:${binding.uriPathSegment}`;
-            if (!emittedDefaultSegments.has(key)) {
-              emittedDefaultSegments.add(key);
-              defaultBindings.push(binding);
+        if (hasVaryingSupplementalPath) {
+          imports.add("fmt");
+          ctorText += `${indent.get()}default:\n`;
+          ctorText += `${indent.push().get()}return nil, fmt.Errorf("provided Cloud field has unsupported Endpoint %q for %s", ${cloudCfg}.Endpoint, ServiceName)\n`;
+          indent.pop();
+        } else {
+          const emittedDefaultSegments = new Set<string>();
+          const defaultBindings = new Array<go.CloudEndpointParameterBinding>();
+          for (const { parameters } of bindings) {
+            for (const binding of parameters) {
+              const key = `${binding.parameter.name}:${binding.uriPathSegment}`;
+              if (!emittedDefaultSegments.has(key)) {
+                emittedDefaultSegments.add(key);
+                defaultBindings.push(binding);
+              }
             }
           }
-        }
-        if (defaultBindings.length > 0) {
-          imports.add("strings");
-          ctorText += `${indent.get()}default:\n`;
-          indent.push();
-          for (const binding of defaultBindings) {
-            emitEndpointTemplateReplacement(
-              switchTarget,
-              binding.parameter,
-              binding.uriPathSegment,
-            );
+          if (defaultBindings.length > 0) {
+            imports.add("strings");
+            ctorText += `${indent.get()}default:\n`;
+            indent.push();
+            for (const binding of defaultBindings) {
+              emitEndpointTemplateReplacement(
+                switchTarget,
+                binding.parameter,
+                binding.uriPathSegment,
+              );
+            }
+            indent.pop();
           }
-          indent.pop();
         }
         ctorText += `${indent.get()}}\n`;
         if (uniformSupplementalPath !== undefined) {
