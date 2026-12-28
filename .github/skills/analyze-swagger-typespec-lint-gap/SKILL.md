@@ -11,6 +11,11 @@ Produce reproducible evidence, assess coverage, then recommend the smallest
 justified action through **Gap analysis and decision**. Analysis does not
 authorize production edits; keep report-only tasks report-only.
 
+For an explicitly requested refresh of several existing reports, follow
+[bulk report refresh](bulk-refresh.md) before starting per-rule analysis or
+corpus execution. Include a check-and-skip gate and the evidence/capture decisions
+in the plan; a report list is not an instruction to rewrite or rerun every entry.
+
 Follow the shared [analysis-first policy](../shared/analysis-first-lint-migration.md).
 Investigate upstream/native code and saved project diagnostics before requesting
 new coverage. Form a semantic hypothesis and focused reproducer first; do not

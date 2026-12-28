@@ -1,0 +1,116 @@
+# Refresh a collection of existing migration reports
+
+Use this route for an explicitly requested refresh of several published reports.
+It is not a new migration queue, permission to repair production rules, or a
+reason to run the corpus once per report. Preserve the existing assessment,
+publication, confidentiality, recovery and acceptance gates.
+
+## Inventory and plan before execution
+
+Resolve the supplied list to exact repository, evidence branch, file and commit
+identities. Compare a pinned list link with the branch's current report; do not
+edit an older report merely because it was the latest when the list was written.
+Freeze selected identities before analysis. Retain previous reports and runs.
+
+Record one ledger row per main report, with its member notes, original Swagger
+rules, actual TypeSpec owners/checks, measured source/core/closure, baseline,
+version/activation/suppression policy, saved run directories, and tracking links.
+Count the requested original Swagger rules separately from distinct native owners
+and additional members already present in shared reports.
+
+The plan must state the meaning of refresh and include these gates:
+
+1. **Check and skip:** inspect the latest main/member reports against the current
+   authoring contract, links and declared evidence scope. Skip already compliant
+   reports when no requested evidence/source/analytical change is needed. Record
+   checks, revision and reason. Format compliance alone cannot certify stale
+   current-source claims; a known gap does not automatically require a rewrite.
+2. **Saved reanalysis:** recover and recount diagnostics, source/schema witnesses,
+   controls and inventories before classifying evidence as unavailable. A new
+   presentation does not by itself require new diagnostics.
+3. **Bounded probe or new capture:** identify the exact unresolved question or
+   invalidated source/closure and the smallest supported execution that answers
+   it. A newer SHA alone is not a new-run trigger. Obtain required authorization
+   and record the population, estimate and runtime budget before execution.
+4. **Publication:** declare how changed and skipped reports, member notes,
+   evidence branches and shared tracker/index links will be verified and reported.
+
+Do not begin expensive corpus work until the complete report list has an initial
+evidence/capture disposition. An early single-report gap must not trigger repeated
+setup while later reports have not been inventoried.
+
+## Reuse shared captures without merging assessment scopes
+
+Reports can share an owning rule without requiring separate executions. Inspect
+newer sibling captures before rerunning an older report. Reuse only observations
+with matching content, population and policy, and retain each original member's
+predicate, attribution and conclusion. Do not add the shared native total once
+per report or silently broaden a mapping into general many-to-many analysis.
+
+Separate configured findings, captured suppressed findings, unfiltered owner
+totals, scoped checks and independently justified correspondence. Preserve both
+directions of project-level differences. A newer shared capture is not proof
+that an older report's different closure or member scope was also tested.
+
+Keep production and staging baselines separate. A missing staging supplement does
+not erase a supported production assessment or authorize regenerating Swagger.
+
+## Candidate-safe capture grouping
+
+Group new capture requests only when the exact candidate, source-to-build/package
+identity, compiler/library closure, frozen specs/baseline, activation/alignment
+and suppression policy agree. Within one approved head, compile once for the
+union of required targets and retain independent supported mapping entries and
+message/check slices. Keep `1:1`, `1:M` and `M:1` entry restrictions.
+
+Different PR heads remain separate runs. Matching rule files, a common ancestor,
+or a shared core gitlink alone does not prove closure or execution equivalence.
+Never label combined-candidate results as standalone tests of contributing heads.
+A synthetic combined candidate needs explicit authorization and its own controls,
+provenance and claim boundary; it is not an automatic optimization.
+
+Before and after execution, verify the full indexed read-only Swagger baseline.
+The supported prepared-runtime backend may avoid a large Windows dataset copy
+only with its existing source/build, compiler, controls and integrity gates.
+Record metadata needed for attribution while the compiled program is available,
+after original capture, rather than starting another full pass by default.
+Keep the original diagnostics and canonical/instrumented control reconciliation.
+
+Every run gets a new output directory and durable success/failure inventory.
+At a budget cutoff retain partial receipts and an incomplete gate. Do not retry
+failed corpora automatically, silently switch to more expensive per-head runs,
+regenerate Swagger, or waive unexplained behavior because time is running out.
+
+## Parallel report authoring after evidence is frozen
+
+Parallel authoring is appropriate for independent rule families when requested
+or authorized. Give each worker a bounded objective, current contract hashes,
+frozen read-only evidence, and a separate worktree/output area. Assign a complete
+owning-rule family, including main/member notes and its count ledger, to one writer.
+Do not split shared-rule reports into independent authors with inconsistent totals.
+
+Workers do not start corpus runs, change frozen inputs, edit other branches,
+or mutate the shared tracker or skill-update PR. The coordinator owns cross-report
+consistency, validation handoffs and publication. Keep one writer per branch and
+serialize shared tracker/index edits. Native capture concurrency is a separate
+resource decision; simultaneous candidates need separate writable specs runtimes.
+Do not use parallelism to reset retry budgets or bypass a failed gate.
+
+## Refresh and final handoff
+
+For changed reports, rewrite all required sections coherently under the current
+guide; preserve explanations, examples, limitations and existing issue links.
+Keep report-only work report-only. Run the current presentation/member/committed-
+link validator, independently verify counts and claims, and inspect the complete
+changed/staged inventory before pushing. Verify remote blobs and report links.
+
+Report every requested entry as refreshed, verified unchanged/skipped, or
+specifically blocked. Include skip reasons and exact assessed revisions. Do not
+claim that every report was refreshed or every PR was fully validated when some
+were intentionally unchanged or only scoped evidence was collected.
+
+For reusable workflow defects, the coordinator maintains one independent
+skill-only PR under the applicable publication contract. An explicit request to
+maintain that PR during the report task permits incremental updates outside active
+review/fix loops; otherwise follow the normal post-run timing. Keep skill edits out
+of evidence/code branches and preserve all validation and ownership guarantees.
