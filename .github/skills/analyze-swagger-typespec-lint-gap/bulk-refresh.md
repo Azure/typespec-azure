@@ -127,6 +127,13 @@ Keep report-only work report-only. Run the current presentation/member/committed
 link validator, independently verify counts and claims, and inspect the complete
 changed/staged inventory before pushing. Verify remote blobs and report links.
 
+Normalize new mutable publication text, including JSON and CSV, to UTF-8/LF before
+freezing hashes; `-text` attributes preserve CRLF rather than repairing it. Keep
+immutable raw inputs unchanged. Force-add only explicitly inventoried sanitized
+receipts when ignore rules omit them. Verify every file indexed by a capture
+manifest against its committed Git blob, even when Markdown links do not reference
+it; a passing report-link validator cannot prove a complete replay packet.
+
 Report every requested entry as refreshed, verified unchanged/skipped, or
 specifically blocked. Include skip reasons and exact assessed revisions. Do not
 claim that every report was refreshed or every PR was fully validated when some
