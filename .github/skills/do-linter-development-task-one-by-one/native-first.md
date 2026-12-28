@@ -334,6 +334,11 @@ original requirement scope distinct from a selected-native-rule-only slice.
    Reject incomplete replay and compare regenerated metrics with the published
    expected assessment; retain a missing-payload negative control.
 
+For separately authorized implementation-tracking issues, follow the
+[report-case linking guidance](../analyze-swagger-typespec-lint-gap/report-authoring/diagnostic-gap-cases.md#issue-follow-ups-from-report-cases).
+Link the exact verified example instead of copying its details into the issue;
+keep the cause, expected behavior, acceptance criteria and material limits.
+
 For example, `PostResponseCodes` has candidate responsibilities in
 `no-empty-post-response`, `arm-post-operation-response-codes` and
 `no-response-body`, all in `@azure-tools/typespec-azure-resource-manager`.

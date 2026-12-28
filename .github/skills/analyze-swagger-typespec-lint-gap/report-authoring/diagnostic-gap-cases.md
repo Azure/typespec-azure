@@ -201,6 +201,19 @@ under Functional issues - Swagger. External-reference approval remains under
 Needs investigation, without inventing an engine owner. Parent totals and child
 breakdowns are not additive.
 
+## Issue follow-ups from report cases
+
+When issue creation or editing is authorized, keep the issue focused on the
+problem, cause, expected behavior and acceptance criteria. If the migration
+report already contains the verified example, link directly to that exact
+public case/anchor and guide the reader there for source, Swagger and diagnostic
+details. Do not copy the example's project, route, source excerpt or diagnostic
+list into another "Verified example" section. Retain necessary affected-count
+and assessed-revision limits without turning the issue into a second report.
+Prefer a pinned evidence link; a generic report homepage is not a case link.
+Do not change the evidence, issue assignment or native hierarchy merely to
+shorten the body. This guidance does not authorize creating issues by itself.
+
 ## Feed the lesson back into the skill
 
 On every feedback item, check this catalog, the owning skill, authoring guide,
