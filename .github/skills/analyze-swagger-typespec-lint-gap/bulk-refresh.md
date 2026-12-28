@@ -57,6 +57,13 @@ not erase a supported production assessment or authorize regenerating Swagger.
 
 ## Candidate-safe capture grouping
 
+Check local invocation details before preparation. Derive the integration suite
+key from the candidate's `.typespec-integration/config.yaml`, not the repository
+name, and materialize that config in a sparse candidate checkout. Use the owning
+package's Vitest config when the root config references packages omitted by sparse
+checkout. A linked core checkout is not a valid `git clone --reference` target;
+resolve its physical Git common directory before submodule initialization.
+
 Group new capture requests only when the exact candidate, source-to-build/package
 identity, compiler/library closure, frozen specs/baseline, activation/alignment
 and suppression policy agree. Within one approved head, compile once for the
@@ -75,6 +82,14 @@ only with its existing source/build, compiler, controls and integrity gates.
 Record metadata needed for attribution while the compiled program is available,
 after original capture, rather than starting another full pass by default.
 Keep the original diagnostics and canonical/instrumented control reconciliation.
+
+Artifact controls must use the installed compiler's configuration schema; inspect
+whether disabled-rule values require reason strings instead of Boolean values.
+Do not assume an internal compiler helper is exported by its public entrypoint.
+Validate metadata hooks against canonical diagnostics before a full capture.
+Packages exposing only named subpaths may reject CommonJS root resolution; verify
+their declared installed package root and archive payload without changing package
+exports or substituting another runtime.
 
 Every run gets a new output directory and durable success/failure inventory.
 At a budget cutoff retain partial receipts and an incomplete gate. Do not retry
@@ -108,6 +123,12 @@ Report every requested entry as refreshed, verified unchanged/skipped, or
 specifically blocked. Include skip reasons and exact assessed revisions. Do not
 claim that every report was refreshed or every PR was fully validated when some
 were intentionally unchanged or only scoped evidence was collected.
+
+For a requested collection HTML index, include every main report with a stable ID,
+clickable report link, coverage value and metric/scope, update disposition and
+whether new corpus execution occurred. Sort supported coverage values as requested
+and keep unknown or inapplicable measurements explicit. Do not average incompatible
+metrics, treat unknown as zero, or call a partial capture a completed run.
 
 For reusable workflow defects, the coordinator maintains one independent
 skill-only PR under the applicable publication contract. An explicit request to
