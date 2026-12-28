@@ -108,20 +108,20 @@ extern dec externalTypeRef(entity: Model | ModelProperty, jsonRef: valueof strin
 /**
  * Signifies that an operation is an Azure Resource Manager operation
  * and optionally associates the operation with a route template.
- * @param target The operation to associate the model with
+ * @param target The operation to associate the route with
  * @param route Optional route to associate with the operation
  */
 extern dec armOperationRoute(target: Operation, route?: valueof ArmOperationOptions);
 
 /**
  * Signifies that a Resource is represented using a library type in generated SDKs.
- * @param target The model to that is an external resource
+ * @param target The model that is an external resource
  */
 extern dec armExternalType(target: Model);
 
 /**
  * Renames a path parameter in an Azure Resource Manager operation.
- * @param target The operation or interface to modify
+ * @param target The operation to modify
  * @param sourceParameterName The name of the parameter to rename
  * @param targetParameterName The new name for the parameter
  */

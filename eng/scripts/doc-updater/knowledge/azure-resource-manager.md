@@ -38,13 +38,15 @@ model Employee is TrackedResource<EmployeeProperties> {
 
 Rule documentation is authored beside each rule in `packages/typespec-azure-resource-manager/src/rules/*.md` and associated with the rule through its `docs` field. `pnpm regen-docs` passes `--rules-dir ../rules` and generates the website rule pages under `website/src/content/docs/docs/libraries/azure-resource-manager/rules/`. That website directory is ignored by Git and must not be edited manually.
 
-The `use-relationship-required-properties`, `use-api-version`, `use-operation-decorator`, and `use-interface` rules currently have adjacent Markdown source but no `docs` field in their TypeScript rule definitions. `regen-docs` therefore warns that their documentation is missing and emits description-only rule pages. Fixing those associations requires an edit under `src/`.
+The `use-relationship-required-properties`, `use-api-version`, and `use-interface` rules currently have adjacent Markdown source but no `docs` field in their TypeScript rule definitions. `regen-docs` therefore warns that their documentation is missing and emits description-only rule pages. Fixing those associations requires an edit under `src/`. `use-operation-decorator` has a `docs` association.
 
 ## Reference Documentation Generation
 
 - `pnpm regen-docs` from `packages/typespec-azure-resource-manager/` generates reference files (data-types.md, decorators.md, interfaces.md, index.mdx, linter.md) and ignored rule pages under `rules/`.
-- Rule content changes must be made in `packages/typespec-azure-resource-manager/src/rules/*.md`, not in the generated website pages.
+- Rule content changes must be made in `packages/typespec-azure-resource-manager/src/rules/*.md`, not in the generated website pages. If these sources are outside the allowed paths, report that limitation rather than editing the generated pages.
 - The package must be built before running `pnpm regen-docs`.
+- Regenerate the linter reference after rule additions, renames, and promotions even when no `.tsp` comments change; use current prebuilt outputs when available.
+- Regeneration also updates the package `README.md`. When that path is outside the run's allowed paths, discard only those incidental generated changes while retaining allowed website reference updates.
 
 ## Sample Paths
 
@@ -79,7 +81,8 @@ Old paths like `dynatrace/`, `tenantResource/`, `arm-scenarios/singleton/`, `ope
 - Node.js >= 22 is required for `pnpm install` and `pnpm build`.
 - Build the ARM package with: `pnpm -r --filter "@azure-tools/typespec-azure-resource-manager..." build`
 - Format with: `pnpm format`
-- If the default Node.js is too old, download Node 22 manually and prepend to PATH.
+- Prefer repository-pinned tools through `mise exec --` when mise is installed. In provisioned workflow environments, use the supplied tools and existing build outputs; do not download replacement tools or reinstall dependencies unless validation identifies a missing dependency.
+- If `pnpm run change add` reports no changed packages on an uncommitted documentation branch, use `--since` with the prior analyzed source commit and specify the package, `--kind`, and `--message` explicitly.
 
 ## Operation Templates (Not Deprecated)
 
@@ -154,16 +157,16 @@ The former multi-purpose `arm-resource-operation` checks are represented by thre
 
 ## Resource Identity Resolution
 
-Concrete ARM resource identities are seeded only by registered read or createOrUpdate operations with valid ARM resource instance paths. List, action, update, delete, and check-existence operations can attach to an existing resolved resource but do not create resource identities by themselves.
+Concrete ARM resource identities are established from registered read, createOrUpdate, update, or delete operations with valid ARM resource instance paths. Read and createOrUpdate are processed as primary identity operations; update and delete can establish an occurrence when no matching primary identity exists. List, action, and check-existence operations do not create resource identities by themselves.
 
-Identity paths are matched case-insensitively for literal segments and by position for variable segments. A createOrUpdate operation can establish a resource without a read operation; list-only and action-only operation sets cannot.
+Identity paths are matched case-insensitively for literal segments and by position for variable segments. Lists attach to every eligible occurrence, with subscription-level matching additionally supported for resource-group-scoped tracked resources. Explicit nonempty list names select matching logical names; omitted or empty names use automatic matching. Consumer naming callbacks run after association and do not change identity.
 
 ## ARM Request and Response Rules
 
 - `no-query-in-collection` allows only `api-version` and case-sensitive `$filter` on collection GET operations.
 - `no-query-in-point-op` allows only `api-version` (case-insensitively) on GET, PUT, PATCH, and DELETE resource-instance paths.
 - `no-query-in-post` allows only `api-version` on POST operations; other inputs belong in the request body.
-- `list-response-envelope` requires collection GET operations to use `@list` and checks paging metadata and the standard `value` array and `nextLink` response envelope. Standard ARM list templates supply these. The former `list-operation-missing-pageable` rule ID is retired; migrate configurations and suppressions to `list-response-envelope`.
+- `list-response-envelope` validates list operations have an array-typed `value` and `nextLink` with appropriate decoration. Standard ARM list templates supply these. The former `list-operation-missing-pageable` rule ID is retired; migrate configurations and suppressions to `list-response-envelope`.
 - `resource-missing-read` requires a resource with a registered createOrUpdate or update operation to also have a registered read operation.
 - `scope-path-segment-casing` checks every complete path segment case-insensitively and requires exact `subscriptions` and `resourceGroups` casing.
 - `use-application-json-content-type` requires `application/json` request and response bodies in ARM provider namespaces.
@@ -192,3 +195,27 @@ The internal `getFeatureFileSet` accessor returns the enum configured by `@featu
 ## Documentation Feedback
 
 Use rendered documentation URLs for canonical sample links and link to canonical samples through the published samples site (`https://azure.github.io/typespec-azure/docs/samples/...`) rather than the repository source tree. In examples, omit every template argument that is equal to its declared default, including inferred `ResourceNameParameter` key, segment, and name-pattern values.
+
+Keep service-facing rule summaries focused on the observable contract, not traversal algorithms or diagnostic implementation details. Preserve precise scope without expanding a short summary into an implementation specification: `resource-missing-read` requires a resource with registered createOrUpdate or update to have a registered read; `scope-path-segment-casing` checks every complete path segment case-insensitively and requires exact `subscriptions` and `resourceGroups` casing.
+
+## Nonstandard Resource Registration
+
+- `@providerOperation` explicitly classifies provider APIs. Standard provider action, name availability, operation-status, and operations-list templates apply it automatically. Do not combine it with resource-operation registration.
+- `@Legacy.customAzureResource` marks a model as custom but does not register it as an ARM resource.
+- `@Legacy.nonStandardResource` registers an existing nonstandard model without adding fields or changing name visibility or emitted schema. Its `isAzureResource` option defaults to false and controls the OpenAPI resource marker independently of registration.
+- `Legacy.NonStandardResource`, `Legacy.NonStandardProxyResource`, `Legacy.NonStandardTrackedResource`, and `Legacy.NonStandardExtensionResource` accept `IsAzureResource` and `IncludeInapplicableMetadataInPayload`, both defaulting to false. Use them with `is` for existing stable APIs; new resources should use standard templates.
+- `@Legacy.nonStandardResourceOperation` replaces an operation's ARM association but does not register its resource model. Its options include `operationType`, optional `resourceName`, and `appendActionSegment`, which defaults to false. Omit that option when preserving an existing route.
+
+## Linter Configuration and Coverage
+
+- The ARM library `all` ruleset excludes `model-as-resource`, `resource-missing-list`, `tracked-resource-required-operations`, `use-provider-operation-verb`, `use-scope-for-extension-routing`, and `use-standard-resource-path`. These need explicit enablement.
+- The shared Azure `resource-manager` ruleset disables additional rules. Check both `packages/typespec-azure-resource-manager/src/linter.ts` and `packages/typespec-azure-rulesets/src/rulesets/resource-manager.ts` before describing a rule as enabled or disabled by default.
+- `resource-missing-list` checks containing or immediate-parent lists, not the complete subscription-list requirement for tracked resources. `tracked-resource-required-operations` checks PUT and PATCH on tracked resources with a read operation. Do not describe parent-list coverage as an unimplemented rule.
+- `no-unsafe-patch-body-properties` checks partial resource shapes with compatible types, optional fields, no immutable input fields, and no defaults. Registered ARM resource PATCH operations also need a nonempty object body.
+- `resource-envelope-schema` checks read-only `id`, `name`, and `type`, plus string-valued tags. `no-tags-on-proxy-resource` separately rejects envelope tags on non-tracked resources.
+- `private-endpoint-apis-missing` checks the connection point API, connection collection, and private link resource collection together. `private-link-resource-schema` checks their expected GET response properties.
+- Keep evaluation-table rows inside the appropriate table and avoid duplicate rows when adding coverage. Regenerate references instead of editing generated rule pages or their frontmatter.
+
+## Provisioning State Examples
+
+`ResourceProvisioningState` is a union, not a model that can be spread into a properties bag. Use `...DefaultProvisioningStateProperty` for the standard optional read-only property. For custom state unions, declare `provisioningState?` with `@visibility(Lifecycle.Read)`. The provisioning-state rule accepts enums or string unions with Succeeded, Failed, and Canceled; it does not require the type to be an open union.

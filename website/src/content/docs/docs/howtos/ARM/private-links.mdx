@@ -10,6 +10,8 @@ Private Link resources allow users to discover which connection types are availa
 Resource providers that support private link resources must declare a private link resource type in
 their provider namespace and use the standard `PrivateLinks` interface to expose operations.
 
+Private link discovery is part of the private endpoint API set: expose the private link resource collection together with the private endpoint connection instance and collection APIs for the same parent. See [Private Endpoints](./private-endpoints.mdx). The `private-endpoint-apis-missing` rule checks for missing companion APIs, and `private-link-resource-schema` checks the expected response properties.
+
 ## Defining a Private Link Resource
 
 To define a private link resource, create a model in your provider namespace that extends

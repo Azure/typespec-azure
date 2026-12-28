@@ -28,6 +28,8 @@ model AddressResourceProperties {
 
   /** The zip code of the address */
   zip: int32;
+
+  ...DefaultProvisioningStateProperty;
 }
 
 @armResourceOperations

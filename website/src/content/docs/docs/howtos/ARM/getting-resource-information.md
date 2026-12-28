@@ -85,7 +85,7 @@ for (const operation of provider.providerOperations ?? []) {
 
 ## How list operations are associated
 
-The resolver detects resource occurrences from registered read, create-or-update (PUT), update (PATCH), and delete operations with valid instance paths. Lists, actions, and check-existence operations do not establish resource identities. The resolver associates each registered list with existing occurrences of its resource model:
+The resolver detects resource occurrences from registered read, create-or-update (PUT), update (PATCH), and delete operations with valid instance paths. Read and PUT operations establish the primary identities; PATCH and DELETE operations can establish an occurrence when no matching primary identity exists. Lists, actions, and check-existence operations do not establish resource identities. The resolver associates each registered list with existing occurrences of its resource model:
 
 - Every resource kind matches its immediate parent collection: the instance path with its final resource-name segment removed. A parent resource's collection does not automatically match a child or auxiliary resource.
 - Resource-group-scoped tracked resources also match the corresponding subscription collection, with the resource-group scope segment removed and the remaining provider, complete resource-type path, and parent identities preserved. Proxy, extension, and other resource kinds do not automatically match across scopes.

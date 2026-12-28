@@ -66,6 +66,7 @@ model UserProperties {
   emailAddress: string;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 
@@ -120,6 +121,7 @@ model AddressResourceProperties {
   zip: int32;
 
   /** The status of the last operation */
+  @visibility(Lifecycle.Read)
   provisioningState?: ProvisioningState;
 }
 

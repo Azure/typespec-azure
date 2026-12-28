@@ -58,14 +58,24 @@ interface Employees {
 ```
 
 The standard operations use the concrete model name, `Employee`, as the default logical resource
-name. A resolved occurrence needs a read or create-or-update operation to establish its instance
-path. Several operations on that same occurrence do not create several resources.
+name. Registered read and create-or-update operations establish the primary instance paths; update
+and delete operations can establish an occurrence when no matching primary operation exists.
+Lists, actions, and check-existence operations do not establish resource identities. Several
+operations on that same occurrence do not create several resources.
 
 ### Registration and provider operations
 
-An operation's resource decorator must reference a registered resource model. Standard resource templates register their concrete models; `@Legacy.customAzureResource` only marks a model as custom and does not register it. The optional [`provider-or-resource-operation`](../../libraries/azure-resource-manager/rules/provider-or-resource-operation.md) rule checks this distinction and detects undecorated operations with ARM resource-shaped paths, including registered singletons.
+An operation's resource decorator must reference a registered resource model. Standard resource templates register their concrete models; `@Legacy.customAzureResource` only marks a model as custom and does not register it. The [`provider-or-resource-operation`](../../libraries/azure-resource-manager/rules/provider-or-resource-operation.md) rule checks this distinction and detects undecorated operations with ARM resource-shaped paths, including registered singletons. It is enabled in the ARM library's `all` ruleset but disabled in the shared Azure `resource-manager` ruleset.
 
 Mark custom provider-level APIs with `@providerOperation` rather than a resource-operation decorator. The standard provider action, name availability, operation-status, and provider operations-list templates supply this marker automatically. Do not combine provider registration with a resource-model operation decorator.
+
+### Preserve an existing nonstandard resource shape
+
+For existing stable APIs that cannot adopt a standard resource shape without a breaking change, `@Azure.ResourceManager.Legacy.nonStandardResource` registers the model without adding properties or changing its `name` visibility or emitted schema. Its optional `isAzureResource` option controls the OpenAPI `x-ms-azure-resource` marker and defaults to false. Registration does not exempt the model from other operation-template requirements or ARM linting checks. Use `TrackedResource`, `ProxyResource`, or `ExtensionResource` for new resources.
+
+Alternatively, instantiate `Legacy.NonStandardResource` with `is` while keeping the existing model body. `Legacy.NonStandardProxyResource`, `Legacy.NonStandardTrackedResource`, and `Legacy.NonStandardExtensionResource` retain the corresponding `Foundations` base shape. Each template accepts `IsAzureResource` and `IncludeInapplicableMetadataInPayload`, both defaulting to false. The latter controls whether metadata such as an `@path` name property is retained in the payload.
+
+Model registration and operation association are separate: register the model first, then use resource operation templates or decorators to associate its operations. `@Legacy.nonStandardResourceOperation` corrects an operation's ARM association; it does not register an otherwise unregistered model.
 
 ### Override an occurrence's logical name
 
@@ -293,7 +303,7 @@ object:
 The decorator changes ARM metadata only. It does not change the HTTP verb, route, serialized
 payload, or ARM resource type.
 
-### Register unregistered resources
+### Register unregistered resource operations
 
 Add `@nonStandardResourceOperation` when a resource has an instance route but no operation decorator that
 registers it in ARM metadata. Register its read or create-or-update operation so the resource has
@@ -344,10 +354,7 @@ example, a GET route below an existing resource can be an action rather than the
 lifecycle read:
 
 ```typespec
-@Azure.ResourceManager.Legacy.nonStandardResourceOperation(
-  Employee,
-  #{ operationType: "action", appendActionSegment: false }
-)
+@Azure.ResourceManager.Legacy.nonStandardResourceOperation(Employee, #{ operationType: "action" })
 @armResourceRead(Employee)
 @autoRoute
 @get
