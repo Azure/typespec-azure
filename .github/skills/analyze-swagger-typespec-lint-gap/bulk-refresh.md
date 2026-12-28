@@ -39,6 +39,14 @@ Do not begin expensive corpus work until the complete report list has an initial
 evidence/capture disposition. An early single-report gap must not trigger repeated
 setup while later reports have not been inventoried.
 
+Check evidence granularity, not merely the presence of a run directory. Read the
+exact run's `archive.json`, asset descriptors and source/payload bindings before
+searching unrelated local caches or declaring individual diagnostics unavailable.
+An archived slice named `excluded-*` may have been excluded from one report's
+selected check while still retaining captured findings needed by another member.
+Recover it read-only, verify its declared hash and execution scope, and retain
+known subtotals before narrowing the remaining attribution limitation.
+
 ## Reuse shared captures without merging assessment scopes
 
 Reports can share an owning rule without requiring separate executions. Inspect

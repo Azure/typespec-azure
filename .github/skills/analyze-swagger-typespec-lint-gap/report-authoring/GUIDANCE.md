@@ -329,6 +329,10 @@ separately and do not confuse it with valid grouped findings.
 - Read the whole report, member reports and linked conclusions against the pinned
   source. Preserve analysis, examples, cause mechanisms, issues and overlapping
   limits, not merely headings. Replace stale conclusions throughout.
+  Check `evidence-details.md`, case notes and their backlinks after rewriting the
+  main report: old totals and opposite scope classifications must be corrected
+  or explicitly marked superseded. Main/member presentation validation alone is
+  not a recursive consistency check of those supporting conclusions.
 - Check the five Coverage metrics and project/file bases, exact seven-row order,
   symmetric common overlap, plain comparison count cells, glossary sentence,
   link-only present PR fields, omission of empty Enablement PR, Notes placement, independent validity,

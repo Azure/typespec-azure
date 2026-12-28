@@ -38,6 +38,13 @@ pattern to another rule.
 
 ## Patterns and distinguishing checks
 
+When proving response reachability, follow the actual retained discriminator and
+supported subtype relationships. A response referencing a discriminated base can
+contain properties declared only on an advertised subtype. Do not classify those
+properties as input-only merely because a forward `$ref` walk reaches the base.
+Conversely, this does not authorize expanding every derived model from an external
+common-type base without a discriminator or another evidenced payload relation.
+
 | Symptom                                                    | Evidence to inspect                                                                               | Reusable conclusion and limit                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A resource's dictionary warning has no project-owned field | Actual resource model, inherited `properties` type and library/project location contexts          | Chaos authors `Target is ProxyResource<Record<unknown>, false>`, which emits `Target.properties.properties`. Attribute the resource-body fallback to the authored model; do not invent a project field location or another warning.                                  |
