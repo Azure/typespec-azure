@@ -133,6 +133,10 @@ immutable raw inputs unchanged. Force-add only explicitly inventoried sanitized
 receipts when ignore rules omit them. Verify every file indexed by a capture
 manifest against its committed Git blob, even when Markdown links do not reference
 it; a passing report-link validator cannot prove a complete replay packet.
+Exclude compressed packet files from inherited forced-text conversion with
+task-scoped `-text` attributes. After changing attributes, use
+`git add --renormalize` on only the owned capture paths to refresh cached index
+bytes, and compare staged blobs with intended file bytes before committing.
 
 Report every requested entry as refreshed, verified unchanged/skipped, or
 specifically blocked. Include skip reasons and exact assessed revisions. Do not
