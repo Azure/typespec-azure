@@ -283,6 +283,66 @@ describe("@azureServiceConfigurations", () => {
     deepStrictEqual(res.security, [{ PublicLogsAuth: ["https://api.loganalytics.io/.default"] }]);
   });
 
+  it("keeps fixed catalog endpoints containing paths in x-ms-parameterized-host", async () => {
+    const res = await compileOpenAPI(
+      `
+      model PublicAuth is OAuth2Auth<[
+        {
+          type: OAuth2FlowType.implicit;
+          authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize";
+          scopes: ["https://example.azure.com/.default"];
+        }
+      ]>;
+      model GovernmentAuth is OAuth2Auth<[
+        {
+          type: OAuth2FlowType.implicit;
+          authorizationUrl: "https://login.microsoftonline.us/common/oauth2/authorize";
+          scopes: ["https://example.azure.us/.default"];
+        }
+      ]>;
+
+      const Configurations: AzureServiceConfigurations = #{
+        public: #{
+          endpoint: "http://localhost:3000/public",
+          description: "Public endpoint with path",
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "http://localhost:3000/government",
+          description: "Government endpoint with path",
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace MyService {
+        @route("/ping")
+        @get
+        op ping(): void;
+      }
+      `,
+      { preset: "azure" },
+    );
+    strictEqual(res.host, undefined);
+    deepStrictEqual(res["x-ms-parameterized-host"], {
+      hostTemplate: "http://localhost:3000/public",
+      useSchemePrefix: false,
+      parameters: [],
+    });
+    deepStrictEqual(res.securityDefinitions, {
+      PublicAuth: {
+        type: "oauth2",
+        flow: "implicit",
+        authorizationUrl: "https://login.microsoftonline.com/common/oauth2/authorize",
+        scopes: {
+          "https://example.azure.com/.default": "",
+        },
+      },
+    });
+    deepStrictEqual(res.security, [{ PublicAuth: ["https://example.azure.com/.default"] }]);
+  });
+
   it("preserves parameterized endpoint template and public auth across clouds", async () => {
     const res = await compileOpenAPI(
       `

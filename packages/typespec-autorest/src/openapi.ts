@@ -495,10 +495,13 @@ export async function getOpenAPIForService(
     const server = defaultServiceConfig?.server ?? servers[0];
     if (server.parameters.size === 0) {
       const [scheme, host] = server.url.split("://");
-      return {
-        host,
-        schemes: [scheme],
-      };
+      // Swagger 2.0 forbids paths in `host`; fall through to `x-ms-parameterized-host` when a path is present.
+      if (scheme && host && !host.includes("/")) {
+        return {
+          host,
+          schemes: [scheme],
+        };
+      }
     }
     const parameters: OpenAPI2PathParameter[] = [];
     for (const prop of server.parameters.values()) {
