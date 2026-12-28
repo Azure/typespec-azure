@@ -410,3 +410,33 @@ namespace (@clientNamespace), naming (@clientName), overload, structure (@client
 - `unsupported-scope` recognizes `csharp`, `java`, `python`, `javascript`, `go`, `rust`, `cpp`, and `autorest`. It checks positive/negative names and options bags, including uninstantiated templates. Custom emitters can disable this linter without changing scope resolution. `client` is not an all-client scope.
 - Shared `@dynamicModel` targets models/namespaces and requires a positive `csharp` scope. Emitters opt in with `additionalDecorators`; namespace metadata is not copied to contained models. It is separate from the legacy C# decorator.
 - `SdkClientInitializationType.serviceConfigurations` contains paired endpoint/authentication/credential entries and `defaultConfiguration`, separately from unchanged HTTP-derived constructor parameters. It uses each client's first service only and does not fall back to later services. Authentication grouping and scopes remain local to each entry; serialized compiler model references are removed.
+
+## ARM Resource Provider Metadata
+
+- `SdkPackage.metadata.resourceProviders` is optional and ARM-only. `src/package.ts` resolves original service namespaces and original version objects before calling `resolveArmResources`; metadata must not depend on version-mutation realm iteration order.
+- Provider names come from `@armProviderNamespace`, not necessarily the service's TypeSpec namespace. Resource paths include children and singletons, exclude actions and external parents, and respect the selected version's additions/removals. Single-service `all` includes all declarations. Entries merge by provider/version pair and sort deterministically.
+- `test/package/resource-providers-metadata.test.ts` covers these mappings and mutation isolation. This is package metadata, not new wire behavior; existing ARM Spector specs already exercise the resource shapes.
+
+## Wire Names for Renamed URI Parameters and LRO Links
+
+- HTTP parameter `serializedName` falls back from the HTTP decorator name to the resolved HTTP parameter name and then the original TypeSpec property name, never the SDK `name`. This includes implicit URI-template path/query parameters and renamed server URL template arguments.
+- `client/naming/uri-template` combines these wire regressions in one HTTP request: SDK `endpoint` fills `{service_url}`, SDK `itemId` fills `{item_id}`, and SDK `filterBy` serializes as `filter_by`. Keep implicit parameters undecorated so explicit HTTP names cannot mask the fallback regression.
+- `SdkOperationLink` is a location-discriminated union. `ResponseHeader` uses `SdkServiceResponseHeader` with `serializedName`; `ResponseBody` and `Self` use `SdkModelPropertyType`. Do not describe every link property as a model property or derive header names from SDK names.
+- LRO response headers retain the declaring operation's API versions. Body-link and selected operation-ID properties have JSON serialization names even when convenience methods are disabled. Regressions are covered in `test/methods/lro-operation-id.test.ts`; existing LRO Spector flows cover the HTTP protocol.
+
+## Audience Enum Customization
+
+- `@clientServiceAudience` is scoped service-level naming metadata. Type-name and member-map overrides resolve independently, so a scoped member override can retain a global type-name override. `exact()` controls casing; naming does not change audience values or default-name-based cross-language IDs.
+- Audience synthesis deduplicates OAuth2 scope strings across options, schemes, and flows per configuration. Repeated identical scopes and API-key alternatives qualify. Any OAuth2 configuration without exactly one nonempty `<audience>/.default` scope suppresses the enum, not the catalog. Only the final `/.default` is removed, preserving preceding slashes.
+- The public input-only extensible string enum is shared per service and is not in `SdkPackage.enums`. Members retain catalog order and endpoint descriptions. Existing source PR documentation already covers the basic decorator and defaults; extend it rather than duplicating examples.
+
+## Literal Placeholders in Unified Examples
+
+- YAML examples escape literal braces with doubled braces: `{{upload-token}}/{{api-version}}` materializes as `{upload-token}/{api-version}` even in unversioned services. Only unescaped API-version placeholders require versioning.
+- TCGC delegates placeholder validation to `validateExampleFiles` with `allowApiVersionPlaceholder`; a string search for `{api-version}` would wrongly reject escaped literals. The regression lives in `test/examples/unified.test.ts` and does not require Spector wire coverage.
+
+## C# Naming Rule Documentation Boundaries
+
+- `csharp-no-banned-suffix` replaces `csharp-model-suffix`; do not reintroduce the old rule. It additionally checks public project DTOs ending in `Operation` and non-resource ARM models ending in `Data`; the older `Options`, `Request`, and `Response` checks retain their broader behavior.
+- `csharp-use-bool-prefix`, `csharp-name-availability`, and `csharp-timestamp-suffix` already have source rule docs and tracked linter-index entries. C# timestamp checks use generator-normalized names unless exact; `suffix: At` requires exact overrides to avoid `At` becoming `On`.
+- These rules are in `best-practices:csharp` and affect diagnostics only. Keep semantic naming and compatibility cases in unit tests rather than adding metadata-only Spector carriers.

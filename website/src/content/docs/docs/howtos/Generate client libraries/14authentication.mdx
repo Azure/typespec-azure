@@ -75,6 +75,8 @@ TCGC keeps the existing HTTP-based client initialization unchanged: the endpoint
 
 When `audience` is synthesized, TCGC names the enum `<ServiceName>Audience` and maps canonical cloud keys to standard member names (`public` -> `AzurePublicCloud`, `government` -> `AzureGovernment`, `china` -> `AzureChina`; custom keys keep their key name). The same `SdkEnumType` instance is shared across all clients and sub-clients of that `@service` and is not added to `sdkPackage.enums`.
 
+Repeated occurrences of the same OAuth2 scope across flows still qualify, and API-key alternatives do not prevent audience synthesis. If any configuration has multiple distinct OAuth2 scopes or a scope that is not a nonempty audience followed by `/.default`, TCGC omits the audience enum but preserves the endpoint and authentication catalog. Removing `/.default` preserves the rest of the scope exactly, including any preceding trailing slash.
+
 Use `@clientServiceAudience` in `client.tsp` to override the generated audience enum name or member names without duplicating URLs. Both global and language-scoped overrides are supported:
 
 ```typespec title=client.tsp
@@ -89,6 +91,8 @@ using Azure.ClientGenerator.Core;
   "java"
 );
 ```
+
+Type-name and member-name overrides resolve independently: a language-scoped member override can be combined with a global type-name override. Member overrides are keyed by configuration name, not URL. As with `@clientName`, wrapping an override in `exact()` requests that emitters preserve its spelling and casing. These overrides affect names only; they do not change endpoints or OAuth scopes.
 
 An adopting emitter must select the endpoint and authentication from the same entry. For Government, that means `https://api.loganalytics.us`, the `login.microsoftonline.us` OAuth URLs, and `https://api.loganalytics.us/.default`; it must not combine the Government endpoint with Public scopes.
 

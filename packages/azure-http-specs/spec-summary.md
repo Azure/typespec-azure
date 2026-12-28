@@ -6008,6 +6008,14 @@ Expected request body:
   "value1"
   ```
 
+### Client_Naming_UriTemplate_getItem
+
+- Endpoint: `get {service_url}/client/naming/uri-template/items/{item_id}{?filter_by}`
+
+Set the SDK endpoint parameter to http://localhost:3000 and call getItem with itemId="item-1" and filterBy="active" (using language-specific casing).
+The endpoint must replace the server's service_url placeholder. The operation's path and query parameters are inferred from the URI template without @path or @query decorators.
+Expect GET /client/naming/uri-template/items/item-1?filter_by=active and a 204 response. SDK renames must not change the item_id path placeholder or filter_by query key.
+
 ### Client_Overload_list
 
 - Endpoint: `get /client/overload/resources`
