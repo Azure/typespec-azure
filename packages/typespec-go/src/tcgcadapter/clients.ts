@@ -574,28 +574,74 @@ export class ClientAdapter {
       return undefined;
     }
 
-    const isCallerSuppliedEndpoint = (endpoint: tcgc.SdkEndpointType): boolean => {
+    interface ResolvedCloudEndpoint {
+      endpointUrl: string;
+      supplementalPath?: string;
+      templateArguments: ReadonlyArray<tcgc.SdkPathParameter>;
+    }
+
+    const resolveCloudEndpoint = (
+      endpoint: tcgc.SdkEndpointType,
+    ): ResolvedCloudEndpoint | undefined => {
       if (endpoint.templateArguments.length === 0) {
-        return false;
+        return {
+          endpointUrl: endpoint.serverUrl,
+          templateArguments: endpoint.templateArguments,
+        };
       }
-      const firstPlaceholder = `{${endpoint.templateArguments[0].serializedName}}`;
-      return (
+      const firstArg = endpoint.templateArguments[0];
+      const firstPlaceholder = `{${firstArg.serializedName}}`;
+      const hasLeadingPlaceholder =
         endpoint.serverUrl === firstPlaceholder ||
-        endpoint.serverUrl.startsWith(`${firstPlaceholder}/`)
-      );
+        endpoint.serverUrl.startsWith(`${firstPlaceholder}/`);
+      if (!hasLeadingPlaceholder) {
+        return {
+          endpointUrl: endpoint.serverUrl,
+          templateArguments: endpoint.templateArguments,
+        };
+      }
+      if (
+        firstArg.isApiVersionParam ||
+        typeof firstArg.clientDefaultValue !== "string" ||
+        firstArg.clientDefaultValue.trim().length === 0
+      ) {
+        return undefined;
+      }
+      const suffix =
+        endpoint.serverUrl.length > firstPlaceholder.length
+          ? endpoint.serverUrl.slice(firstPlaceholder.length + 1)
+          : "";
+      if (suffix.includes(firstPlaceholder)) {
+        throw new AdapterError(
+          "UnsupportedTsp",
+          `defaulted endpoint parameter "${firstArg.serializedName}" cannot also appear in the trailing path "${suffix}"`,
+          firstArg.__raw?.node ?? sdkClient.__raw.type,
+        );
+      }
+      return {
+        endpointUrl: firstArg.clientDefaultValue,
+        supplementalPath: suffix.length > 0 ? suffix : undefined,
+        templateArguments: endpoint.templateArguments.slice(1),
+      };
     };
 
     const defaultConfig = catalog.configurations[0];
-    const usesCloudEndpoint = !isCallerSuppliedEndpoint(defaultConfig.endpoint);
+    const defaultResolved = resolveCloudEndpoint(defaultConfig.endpoint);
+    const usesCloudEndpoint = defaultResolved !== undefined;
+    const resolvedEndpoints = new Map<tcgc.SdkServiceConfiguration, ResolvedCloudEndpoint>();
 
     // verify that all configurations use a consistent endpoint mode
     for (const config of catalog.configurations) {
-      if (!isCallerSuppliedEndpoint(config.endpoint) !== usesCloudEndpoint) {
+      const resolved = resolveCloudEndpoint(config.endpoint);
+      if ((resolved !== undefined) !== usesCloudEndpoint) {
         throw new AdapterError(
           "UnsupportedTsp",
           "service configurations must consistently use either cloud endpoints or an explicit endpoint parameter",
           sdkClient.__raw.type,
         );
+      }
+      if (resolved) {
+        resolvedEndpoints.set(config, resolved);
       }
     }
 
@@ -739,22 +785,24 @@ export class ClientAdapter {
         );
       }
       const targetKey = getServiceConfigurationTargetKey(target);
+      const resolved = resolvedEndpoints.get(config);
       const entry = new go.ServiceConfiguration(
         config.name,
         target,
         configAudience!,
-        usesCloudEndpoint ? config.endpoint.serverUrl : undefined,
+        resolved?.endpointUrl,
       );
       const existing = seenTargets.get(targetKey);
       if (existing) {
+        const existingResolved = resolvedEndpoints.get(existing.config);
         const sameTemplateArgs =
-          !usesCloudEndpoint ||
-          (existing.config.endpoint.templateArguments.length ===
-            config.endpoint.templateArguments.length &&
-            existing.config.endpoint.templateArguments.every((baseArg, idx) =>
+          !resolved ||
+          (existingResolved!.supplementalPath === resolved.supplementalPath &&
+            existingResolved!.templateArguments.length === resolved.templateArguments.length &&
+            existingResolved!.templateArguments.every((baseArg, idx) =>
               areURIParamsEquivalent(
                 this.adaptURIParam(baseArg, false),
-                this.adaptURIParam(config.endpoint.templateArguments[idx], false),
+                this.adaptURIParam(resolved.templateArguments[idx], false),
               ),
             ));
         if (
@@ -793,12 +841,14 @@ export class ClientAdapter {
     const occurrencesByParam = new Map<string, Array<AdaptedTemplateArgOccurrence>>();
     const perConfigOccurrences = new Array<{
       entry: go.ServiceConfiguration;
+      supplementalPath?: string;
       occurrences: Array<AdaptedTemplateArgOccurrence>;
     }>();
 
     for (const { config, entry } of dedupedConfigs) {
+      const resolved = resolvedEndpoints.get(config)!;
       const configOccurrences = new Array<AdaptedTemplateArgOccurrence>();
-      for (const templateArg of config.endpoint.templateArguments) {
+      for (const templateArg of resolved.templateArguments) {
         const adapted = this.adaptURIParam(templateArg, false);
         const unwrapped = go.unwrapPtr(adapted.type);
         const occurrence: AdaptedTemplateArgOccurrence = {
@@ -819,7 +869,11 @@ export class ClientAdapter {
         }
         group.push(occurrence);
       }
-      perConfigOccurrences.push({ entry, occurrences: configOccurrences });
+      perConfigOccurrences.push({
+        entry,
+        supplementalPath: resolved.supplementalPath,
+        occurrences: configOccurrences,
+      });
     }
 
     // identifiers declared by the generated constructor, the packages and package-level
@@ -989,22 +1043,31 @@ export class ClientAdapter {
       }
     }
 
-    // per-configuration bindings are only needed when a placeholder's segment or style varies by cloud
-    const hasUniformBindings = perConfigOccurrences.every(
-      ({ occurrences }) =>
-        occurrences.length === templateParams.length &&
-        occurrences.every((occ) => {
-          const merged = mergedParamByName.get(occ.param.name)!;
-          return (
-            occ.param.uriPathSegment === merged.uriPathSegment &&
-            areBindingStylesEqual(occ.style, merged.style)
-          );
-        }),
+    const firstSupplementalPath = perConfigOccurrences[0]?.supplementalPath;
+    const hasUniformSupplementalPath = perConfigOccurrences.every(
+      ({ supplementalPath }) => supplementalPath === firstSupplementalPath,
     );
+    const uniformSupplementalPath = hasUniformSupplementalPath ? firstSupplementalPath : undefined;
+
+    // per-configuration bindings are only needed when a placeholder's segment, style,
+    // or supplemental path varies by cloud
+    const hasUniformBindings =
+      hasUniformSupplementalPath &&
+      perConfigOccurrences.every(
+        ({ occurrences }) =>
+          occurrences.length === templateParams.length &&
+          occurrences.every((occ) => {
+            const merged = mergedParamByName.get(occ.param.name)!;
+            return (
+              occ.param.uriPathSegment === merged.uriPathSegment &&
+              areBindingStylesEqual(occ.style, merged.style)
+            );
+          }),
+      );
     let bindings: Array<go.CloudEndpointBindings> | undefined;
     if (!hasUniformBindings) {
       bindings = new Array<go.CloudEndpointBindings>();
-      for (const { entry, occurrences } of perConfigOccurrences) {
+      for (const { entry, supplementalPath, occurrences } of perConfigOccurrences) {
         const configBindings: go.CloudEndpointBindings = {
           configuration: entry,
           parameters: occurrences.map((occ) => ({
@@ -1012,6 +1075,7 @@ export class ClientAdapter {
             uriPathSegment: occ.param.uriPathSegment,
             style: occ.style,
           })),
+          supplementalPath,
         };
         // the constructor selects bindings by matching c.Endpoint and c.Audience, so
         // configurations that share both must also share their bindings.
@@ -1023,9 +1087,13 @@ export class ClientAdapter {
         if (!sameSelector) {
           bindings.push(configBindings);
         } else if (!areCloudEndpointBindingsEqual(sameSelector, configBindings)) {
+          const reason =
+            sameSelector.supplementalPath !== configBindings.supplementalPath
+              ? "have conflicting supplemental paths"
+              : "bind its placeholders differently";
           throw new AdapterError(
             "UnsupportedTsp",
-            `service configurations "${sameSelector.configuration.name}" and "${entry.name}" share endpoint "${entry.endpoint}" and audience "${entry.audience}" but bind its placeholders differently`,
+            `service configurations "${sameSelector.configuration.name}" and "${entry.name}" share endpoint "${entry.endpoint}" and audience "${entry.audience}" but ${reason}`,
             sdkClient.__raw.type,
           );
         }
@@ -1052,7 +1120,12 @@ export class ClientAdapter {
       );
     }
 
-    return new go.CloudEndpoint(endpointFieldParam, templateParams, bindings);
+    return new go.CloudEndpoint(
+      endpointFieldParam,
+      templateParams,
+      bindings,
+      uniformSupplementalPath,
+    );
   }
 
   /**
@@ -4061,12 +4134,13 @@ function areBindingStylesEqual(
   return bindingStyle === style;
 }
 
-/** returns true if both bindings substitute the same parameters into the same placeholders with the same styles */
+/** returns true if both bindings share the same supplemental path and substitute the same parameters with the same styles */
 function areCloudEndpointBindingsEqual(
   a: go.CloudEndpointBindings,
   b: go.CloudEndpointBindings,
 ): boolean {
   return (
+    a.supplementalPath === b.supplementalPath &&
     a.parameters.length === b.parameters.length &&
     a.parameters.every((aParam) =>
       b.parameters.some(

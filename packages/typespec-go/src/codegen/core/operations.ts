@@ -582,80 +582,128 @@ function generateConstructors(
     } else if (cloudEndpoint) {
       const targetVar = scope.declareFor(cloudEndpoint.parameter, cloudEndpoint.parameter.name);
       ctorText += `${indent.get()}${targetVar} := ${cloudCfg}.Endpoint\n`;
-      if (cloudEndpoint.parameters.length > 0) {
-        imports.add("strings");
-        const bindings = cloudEndpoint.bindings;
-        if (!bindings) {
+      const emitBindingReplacements = function (
+        replaceTarget: string,
+        parameters: Array<go.CloudEndpointParameterBinding>,
+      ): void {
+        for (const binding of parameters) {
+          const param = binding.parameter;
+          if (go.isRequiredParameter(param.style) || go.isClientSideDefault(param.style)) {
+            ctorText += `${indent.get()}${replaceTarget} = strings.ReplaceAll(${replaceTarget}, "{${binding.uriPathSegment}}", ${helpers.formatValue(localFor(param), param.type, imports)})\n`;
+            continue;
+          }
+          const fieldName = go.isAPIVersionParameter(param)
+            ? "APIVersion"
+            : naming.ensureNameCase(param.name);
+          const optionField = `${options}.${fieldName}`;
+          const formattedOption = go.isAPIVersionParameter(param)
+            ? optionField
+            : helpers.formatValue(optionField, param.type, imports);
+          if (binding.style === "required") {
+            imports.add("errors");
+            ctorText += `${indent.get()}if ${optionField} == ${helpers.zeroValue(param)} {\n`;
+            // the message names the public options field, not the local
+            ctorText += `${indent.push().get()}return nil, errors.New("options.${fieldName} is required for the selected cloud configuration")\n`;
+            ctorText += `${indent.pop().get()}}\n`;
+            ctorText += `${indent.get()}${replaceTarget} = strings.ReplaceAll(${replaceTarget}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
+          } else {
+            const fallbackValue = go.isClientSideDefault(binding.style)
+              ? helpers.formatValue(
+                  helpers.formatLiteralValue(helpers.getLiteralDefaultValue(binding.style), false),
+                  go.unwrapPtr(param.type),
+                  imports,
+                )
+              : '""';
+            ctorText += `${indent.get()}if ${optionField} != ${helpers.zeroValue(param)} {\n`;
+            ctorText += `${indent.push().get()}${replaceTarget} = strings.ReplaceAll(${replaceTarget}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
+            ctorText += `${indent.pop().get()}} else {\n`;
+            ctorText += `${indent.push().get()}${replaceTarget} = strings.ReplaceAll(${replaceTarget}, "{${binding.uriPathSegment}}", ${fallbackValue})\n`;
+            ctorText += `${indent.pop().get()}}\n`;
+          }
+        }
+      };
+
+      const bindings = cloudEndpoint.bindings;
+      if (!bindings) {
+        if (cloudEndpoint.supplementalPath !== undefined) {
+          if (cloudEndpoint.parameters.length > 0) {
+            imports.add("strings");
+            const host = scope.declare("host");
+            ctorText += `${indent.get()}${host} := ${JSON.stringify(cloudEndpoint.supplementalPath)}\n`;
+            for (const param of cloudEndpoint.parameters) {
+              emitEndpointTemplateReplacement(host, param);
+            }
+            ctorText += `${indent.get()}${targetVar} = runtime.JoinPaths(${targetVar}, ${host})\n`;
+          } else {
+            ctorText += `${indent.get()}${targetVar} = runtime.JoinPaths(${targetVar}, ${JSON.stringify(cloudEndpoint.supplementalPath)})\n`;
+          }
+        } else if (cloudEndpoint.parameters.length > 0) {
+          imports.add("strings");
           for (const param of cloudEndpoint.parameters) {
             emitEndpointTemplateReplacement(targetVar, param);
           }
-        } else {
-          const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
-          const uniqueEndpoints = endpointSet.size === bindings.length;
-          ctorText += `${indent.get()}switch${uniqueEndpoints ? ` ${cloudCfg}.Endpoint` : ""} {\n`;
-          for (const { configuration, parameters } of bindings) {
-            const caseExpr = uniqueEndpoints
-              ? JSON.stringify(configuration.endpoint)
-              : `${cloudCfg}.Endpoint == ${JSON.stringify(configuration.endpoint)} && ${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`;
-            ctorText += `${indent.get()}case ${caseExpr}:\n`;
+        }
+      } else {
+        const uniformSupplementalPath = cloudEndpoint.supplementalPath;
+        const switchTarget =
+          uniformSupplementalPath !== undefined ? scope.declare("host") : targetVar;
+        if (uniformSupplementalPath !== undefined) {
+          ctorText += `${indent.get()}${switchTarget} := ${JSON.stringify(uniformSupplementalPath)}\n`;
+        }
+        const endpointSet = new Set(bindings.map((binding) => binding.configuration.endpoint));
+        const uniqueEndpoints = endpointSet.size === bindings.length;
+        ctorText += `${indent.get()}switch${uniqueEndpoints ? ` ${cloudCfg}.Endpoint` : ""} {\n`;
+        for (const { configuration, parameters, supplementalPath } of bindings) {
+          const caseExpr = uniqueEndpoints
+            ? JSON.stringify(configuration.endpoint)
+            : `${cloudCfg}.Endpoint == ${JSON.stringify(configuration.endpoint)} && ${cloudCfg}.Audience == ${JSON.stringify(configuration.audience)}`;
+          ctorText += `${indent.get()}case ${caseExpr}:\n`;
+          if (uniformSupplementalPath === undefined && supplementalPath !== undefined) {
+            indent.push();
             if (parameters.length > 0) {
-              indent.push();
-              for (const binding of parameters) {
-                const param = binding.parameter;
-                if (go.isRequiredParameter(param.style) || go.isClientSideDefault(param.style)) {
-                  ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${helpers.formatValue(localFor(param), param.type, imports)})\n`;
-                  continue;
-                }
-                const fieldName = go.isAPIVersionParameter(param)
-                  ? "APIVersion"
-                  : naming.ensureNameCase(param.name);
-                const optionField = `${options}.${fieldName}`;
-                const formattedOption = go.isAPIVersionParameter(param)
-                  ? optionField
-                  : helpers.formatValue(optionField, param.type, imports);
-                if (binding.style === "required") {
-                  imports.add("errors");
-                  ctorText += `${indent.get()}if ${optionField} == ${helpers.zeroValue(param)} {\n`;
-                  // the message names the public options field, not the local
-                  ctorText += `${indent.push().get()}return nil, errors.New("options.${fieldName} is required for the selected cloud configuration")\n`;
-                  ctorText += `${indent.pop().get()}}\n`;
-                  ctorText += `${indent.get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
-                } else {
-                  const fallbackValue = go.isClientSideDefault(binding.style)
-                    ? helpers.formatValue(
-                        helpers.formatLiteralValue(
-                          helpers.getLiteralDefaultValue(binding.style),
-                          false,
-                        ),
-                        go.unwrapPtr(param.type),
-                        imports,
-                      )
-                    : '""';
-                  ctorText += `${indent.get()}if ${optionField} != ${helpers.zeroValue(param)} {\n`;
-                  ctorText += `${indent.push().get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${formattedOption})\n`;
-                  ctorText += `${indent.pop().get()}} else {\n`;
-                  ctorText += `${indent.push().get()}${targetVar} = strings.ReplaceAll(${targetVar}, "{${binding.uriPathSegment}}", ${fallbackValue})\n`;
-                  ctorText += `${indent.pop().get()}}\n`;
-                }
-              }
-              indent.pop();
+              imports.add("strings");
+              const caseHost = scope.child().declare("host");
+              ctorText += `${indent.get()}${caseHost} := ${JSON.stringify(supplementalPath)}\n`;
+              emitBindingReplacements(caseHost, parameters);
+              ctorText += `${indent.get()}${targetVar} = runtime.JoinPaths(${targetVar}, ${caseHost})\n`;
+            } else {
+              ctorText += `${indent.get()}${targetVar} = runtime.JoinPaths(${targetVar}, ${JSON.stringify(supplementalPath)})\n`;
+            }
+            indent.pop();
+          } else if (parameters.length > 0) {
+            imports.add("strings");
+            indent.push();
+            emitBindingReplacements(switchTarget, parameters);
+            indent.pop();
+          }
+        }
+        const emittedDefaultSegments = new Set<string>();
+        const defaultBindings = new Array<go.CloudEndpointParameterBinding>();
+        for (const { parameters } of bindings) {
+          for (const binding of parameters) {
+            const key = `${binding.parameter.name}:${binding.uriPathSegment}`;
+            if (!emittedDefaultSegments.has(key)) {
+              emittedDefaultSegments.add(key);
+              defaultBindings.push(binding);
             }
           }
+        }
+        if (defaultBindings.length > 0) {
+          imports.add("strings");
           ctorText += `${indent.get()}default:\n`;
           indent.push();
-          const emittedDefaultSegments = new Set<string>();
-          for (const { parameters } of bindings) {
-            for (const binding of parameters) {
-              const key = `${binding.parameter.name}:${binding.uriPathSegment}`;
-              if (emittedDefaultSegments.has(key)) {
-                continue;
-              }
-              emittedDefaultSegments.add(key);
-              emitEndpointTemplateReplacement(targetVar, binding.parameter, binding.uriPathSegment);
-            }
+          for (const binding of defaultBindings) {
+            emitEndpointTemplateReplacement(
+              switchTarget,
+              binding.parameter,
+              binding.uriPathSegment,
+            );
           }
           indent.pop();
-          ctorText += `${indent.get()}}\n`;
+        }
+        ctorText += `${indent.get()}}\n`;
+        if (uniformSupplementalPath !== undefined) {
+          ctorText += `${indent.get()}${targetVar} = runtime.JoinPaths(${targetVar}, ${switchTarget})\n`;
         }
       }
     }
