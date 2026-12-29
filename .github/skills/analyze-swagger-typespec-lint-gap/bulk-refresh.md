@@ -138,6 +138,9 @@ of enumerating every possible rooted payload path. Keep complete lightweight
 operation inventories when collecting rich metadata for a specific check. Stream
 large JSON rather than constructing one oversized string; never truncate required
 nodes, edges or diagnostics to make serialization succeed.
+Read and write saved JSON as UTF-8 explicitly. On Windows, use `python -X utf8`
+or process-local `PYTHONUTF8=1`; a locale-dependent decoding failure is a reader
+failure, not evidence that a completed capture must be rerun.
 
 Every run gets a new output directory and durable success/failure inventory.
 At a budget cutoff retain partial receipts and an incomplete gate. Do not retry
