@@ -73,6 +73,20 @@ remaining artifact/relationship/decision and next action. Keep unfinished analys
 unavailable evidence and zero-denominator inapplicability distinct. Do not force
 every unknown into a percentage or rerun a corpus merely to remove a status label.
 
+When a user requests numerical completion, do not stop at a generic
+`not-attributed` case ledger. Enumerate the finite cases that determine the
+numerator and denominator, finish their check-level decisions, and test the
+claimed identity. Read original by-rule shards for equal-count projects as well
+as differing-project appendices. A missing row in an appendix is not missing
+capture data. Unknown matching does not establish a timeout or an inherent
+assessment limit; identify the actual missing artifact or decision before
+calling the work blocked.
+
+Use the [numeric-coverage recovery cases](report-authoring/numeric-coverage-cases.md)
+for selected-operation/schema recovery, repeated validator inputs and known
+uncovered cases. These examples supply investigation methods, not automatic
+matches, approved exclusions or reusable fixed percentages.
+
 ## Reuse shared captures without merging assessment scopes
 
 Reports can share an owning rule without requiring separate executions. Inspect
@@ -88,6 +102,32 @@ that an older report's different closure or member scope was also tested.
 
 Keep production and staging baselines separate. A missing staging supplement does
 not erase a supported production assessment or authorize regenerating Swagger.
+
+## Refresh the impacted-file metric from existing observations
+
+Use **TypeSpec impacted spec files**, not the total assessed TypeSpec input
+inventory. Count distinct canonical authored diagnostic-bearing paths under the
+same observed configured/suppressed, check/member and exclusion scope as
+**TypeSpec impacted projects**. Include false positives when the project metric
+does. Normalize project-relative paths and `..` before deduplicating shared
+physical imports; do not add project/file pairs or overlapping member counts.
+Retain the source witnesses, complete project set and original input totals as
+separate provenance.
+
+A whole-rule exclusion can establish an empty scoped set without recovering
+irrelevant individual locations only when the complete captured rule set is
+bounded, its predicates/messages are proved outside the original check, and the
+report explicitly selects that narrower scope. Preserve the unfiltered
+observations and impacted projects. This is not evidence that a missing check
+executed or that its behavior is enforced. Otherwise recover missing source
+locations and retain a precise unavailable status, not an invented zero.
+
+Before freezing publication hashes, check all new report, JSON, helper and recipe
+copies. Scan decoded JSON keys/values as well as text. Parameterize private input
+and output roots. Run copied tests with their published hash-bound fixtures and
+no machine-local fallback; missing/tampered prerequisites must fail. Keep raw
+originals and raw/public hashes, with any path-only transformation independently
+verified to preserve case/source identities and all numerical operands.
 
 ## Candidate-safe capture grouping
 

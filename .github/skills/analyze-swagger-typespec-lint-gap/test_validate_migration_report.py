@@ -24,9 +24,9 @@ _If any terminology in this report is unfamiliar, refer to the [shared glossary]
 
 ## Coverage
 
-| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec spec files |
+| Swagger valid grouped findings | TypeSpec valid grouped findings | Percentage | TypeSpec impacted projects | TypeSpec impacted spec files |
 | ---: | ---: | ---: | ---: | ---: |
-| 5 | 7 | 100% | 6 | 1,200 |
+| 5 | 7 | 100% | 6 | 4 |
 
 ## Why diagnostic counts differ
 
@@ -68,7 +68,7 @@ do not establish operation-level, path-level, or API-version-level parity.
 ## Notes
 
 - **Count basis:** Distinct `(project, target)` keys with confirmed violations; no unresolved validity.
-- **TypeSpec impact and files:** 6 compiling projects with observed diagnostics out of 490 assessed; 1,200 unique assessed input files.
+- **TypeSpec impact and files:** 6 compiling projects with observed diagnostics out of 490 assessed; 4 canonical diagnostic-bearing spec files after shared-import deduplication.
 - **Percentage:** Swagger baseline recall, 5 / (5 + 0) = 100%, with equivalent valid source witnesses.
 - **Difference:** Complete valid Swagger groups minus TypeSpec groups: 5 - 7 = -2.
 - **Raw difference:** Swagger minus TypeSpec: 10 - 12 = -2; source-only occurrences explain the entire gap.
@@ -100,6 +100,12 @@ class ValidateMigrationReportTests(unittest.TestCase):
             md_path = write_fixture(Path(tmp))
             self.assertEqual(MODULE.validate_report(md_path), [])
 
+    def test_retired_total_input_file_header_fails(self):
+        report = VALID_REPORT.replace("TypeSpec impacted spec files", "TypeSpec spec files")
+        with tempfile.TemporaryDirectory() as tmp:
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("TypeSpec impacted spec files" in error for error in errors), errors)
+
     def test_filled_authoring_template_matches_validator(self):
         template = SCRIPT.parent / "report-authoring" / "migration.md"
         replacements = {
@@ -111,7 +117,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
             "TYPESPEC_VALID_TOTAL_OR_PARTIAL_OR_STATUS": "5 confirmed; 2 pending",
             "PERCENTAGE_OR_BOUNDS_OR_STATUS": "80%-100% (valid-key coverage)",
             "IMPACTED_TYPESPEC_PROJECTS_OR_STATUS": "6",
-            "ASSESSED_TYPESPEC_INPUT_FILES_OR_STATUS": "1,200",
+            "IMPACTED_TYPESPEC_SPEC_FILES_OR_STATUS": "4",
         }
 
         def fill(match):
@@ -168,7 +174,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
 
     def test_unknown_totals_and_partial_subtotals_pass(self):
         partial = (
-            VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", "| N/A | N/A | N/A | 6 | N/A |")
+            VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 4 |", "| N/A | N/A | N/A | 6 | N/A |")
             .replace("| Equivalent cases | 5 | 5 |", "| Equivalent cases | N/A | N/A |")
             .replace("Two valid source-only groups;", "Known subtotal of two valid source-only groups; remaining cases need assessment;")
             .replace("5 - 7 = -2", "N/A because complete validity is unresolved")
@@ -179,23 +185,23 @@ class ValidateMigrationReportTests(unittest.TestCase):
 
     def test_coverage_schema_and_values_fail(self):
         for replacement, expected in [
-            ("| 5 | 7 | 100% | 6 | 1,200 |\n| 1 | 2 | N/A | 3 | 4 |", "exactly 1 data row"),
-            ("| 10 / 5 | 7 | 100% | 6 | 1,200 |", "valid grouped findings"),
-            ("| 5 | 7 | 101% | 6 | 1,200 |", "Percentage"),
-            ("| 5 | 7 | 100% | - | 1,200 |", "impacted projects"),
+            ("| 5 | 7 | 100% | 6 | 4 |\n| 1 | 2 | N/A | 3 | 4 |", "exactly 1 data row"),
+            ("| 10 / 5 | 7 | 100% | 6 | 4 |", "valid grouped findings"),
+            ("| 5 | 7 | 101% | 6 | 4 |", "Percentage"),
+            ("| 5 | 7 | 100% | - | 4 |", "impacted projects"),
         ]:
             with self.subTest(replacement=replacement), tempfile.TemporaryDirectory() as tmp:
-                bad = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", replacement)
+                bad = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 4 |", replacement)
                 errs = MODULE.validate_report(write_fixture(Path(tmp), bad))
                 self.assertTrue(any(expected in e for e in errs), errs)
-        bad_header = VALID_REPORT.replace("TypeSpec spec files |", "Diagnostic files |")
+        bad_header = VALID_REPORT.replace("TypeSpec impacted spec files |", "Diagnostic files |")
         with tempfile.TemporaryDirectory() as tmp:
             errs = MODULE.validate_report(write_fixture(Path(tmp), bad_header))
             self.assertTrue(any("5-column" in e for e in errs), errs)
 
     def test_independent_valid_totals_do_not_require_completed_matching(self):
         report = VALID_REPORT.replace(
-            "| 5 | 7 | 100% | 6 | 1,200 |", "| 5 | 7 | Not assessed | 6 | 1,200 |"
+            "| 5 | 7 | 100% | 6 | 4 |", "| 5 | 7 | Not assessed | 6 | 4 |"
         ).replace(
             "5 / (5 + 0) = 100%, with equivalent valid source witnesses.",
             "Not assessed: independent validity is established, but cross-linter matching is pending.",
@@ -207,7 +213,7 @@ class ValidateMigrationReportTests(unittest.TestCase):
         for value in ["5 confirmed; 2 pending", "5-7", "1,005-1,007"]:
             with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
                 report = VALID_REPORT.replace(
-                    "| 5 | 7 | 100% | 6 | 1,200 |", f"| 5 | {value} | 100% | 6 | 1,200 |"
+                    "| 5 | 7 | 100% | 6 | 4 |", f"| 5 | {value} | 100% | 6 | 4 |"
                 )
                 self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
 
@@ -221,25 +227,25 @@ class ValidateMigrationReportTests(unittest.TestCase):
         ]:
             with self.subTest(percentage=percentage), tempfile.TemporaryDirectory() as tmp:
                 report = VALID_REPORT.replace(
-                    "| 5 | 7 | 100% | 6 | 1,200 |",
-                    f"| 5 | 7 | {percentage} | 6 | 1,200 |",
+                    "| 5 | 7 | 100% | 6 | 4 |",
+                    f"| 5 | 7 | {percentage} | 6 | 4 |",
                 )
                 self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
         report = VALID_REPORT.replace(
-            "| 5 | 7 | 100% | 6 | 1,200 |", "| 5 | 7 | Not assessed | 6 | Unavailable |"
+            "| 5 | 7 | 100% | 6 | 4 |", "| 5 | 7 | Not assessed | 6 | Unavailable |"
         )
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
 
     def test_inverted_or_unlabeled_partial_metrics_fail(self):
         for row, expected in [
-            ("| 5 | 7-5 | 100% | 6 | 1,200 |", "TypeSpec valid grouped findings"),
-            ("| 5 | 5 + 2 | 100% | 6 | 1,200 |", "TypeSpec valid grouped findings"),
-            ("| 5 | 7 | 100%-80% | 6 | 1,200 |", "Percentage"),
-            ("| 5 | 7 | 80%-101% | 6 | 1,200 |", "Percentage"),
+            ("| 5 | 7-5 | 100% | 6 | 4 |", "TypeSpec valid grouped findings"),
+            ("| 5 | 5 + 2 | 100% | 6 | 4 |", "TypeSpec valid grouped findings"),
+            ("| 5 | 7 | 100%-80% | 6 | 4 |", "Percentage"),
+            ("| 5 | 7 | 80%-101% | 6 | 4 |", "Percentage"),
         ]:
             with self.subTest(row=row), tempfile.TemporaryDirectory() as tmp:
-                report = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", row)
+                report = VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 4 |", row)
                 errors = MODULE.validate_report(write_fixture(Path(tmp), report))
                 self.assertTrue(any(expected in error for error in errors), errors)
 
