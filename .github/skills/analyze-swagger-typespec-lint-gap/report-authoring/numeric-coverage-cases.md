@@ -230,6 +230,46 @@ review checked this transformation; it was not a new capture or recount.
 
 ## Evidence and validation requirements
 
+### Shared physical imports are not project/file pairs
+
+The documentation assessment's
+[source inventory](https://github.com/msyyc/typespec-azure/blob/fe9d641df554d972570bb0a3b9ec88668b979abe/migration-evidence/tasks/documentation-required-5663/numeric-resolution/impacted-source-files.json)
+retains 301 project-qualified source observations for the main report and 196
+for its name-quality member. Canonical physical paths deduplicate these to 247
+and 142 files. Every repeated physical path has the same retained source hash.
+
+For example, `ApplicationInsights/common/main.tsp` reports through both
+`ComponentLinkedStorageAccountApi` and `Components`. Keep both compiling
+projects; count the shared file once. Normalize project-relative `..` paths
+before deduplication. Do not reuse an author's project/file-pair count as the
+impacted-file metric, or change impacted projects to the smaller file-owner set.
+
+### Reject sibling-property matches before reporting recall
+
+The [reviewed Secret report](https://github.com/msyyc/typespec-azure/blob/09e321afce5448d30de443fc4c8b09edcbf01be2/migration-evidence/tasks/xms-secret-in-response/migration.md)
+required concrete declaring-property, receiving-model, selected-operation,
+advertised-discriminator, and Read-response identities. Pooling same-named
+properties across subtype branches credited unrelated warnings.
+
+The DataFactory AmazonMWS case uses its own source/selected property and warning,
+not the AzureStorage sibling. The Telephony wrapper/direct cases use their
+actual selected property, not an unrelated DirectLineSpeech property with
+secret metadata. Additional advertised wrappers can share a declaring property
+only when the actual source-property/model AST identity and response paths
+prove that relationship. Do not expand arbitrary descendants.
+
+The [published branch controls and fixture](https://github.com/msyyc/typespec-azure/blob/09e321afce5448d30de443fc4c8b09edcbf01be2/migration-evidence/tasks/xms-secret-in-response/controls/README.md)
+retain positive and wrong-sibling/context controls. Seven self-contained tests
+pass with the adjacent hash-bound fixture; missing or tampered fixtures fail.
+They remain separate from historical full-metadata validation. The corrected
+assessment still reports `403 / 417 = 96.64%` with fourteen required gaps;
+unchanged headline numbers did not establish that the earlier matching was safe.
+
+Check optional producer/audit helpers too. The published Python helpers require
+explicit verified input/output roots, not private profile or working-directory
+fallbacks. Eighteen missing-root/directory/input guards failed without writes.
+Parameterizing a historical producer is not a successful rerun or new capture.
+
 ### PATCH field and ancestor identity controls
 
 The [reviewed PATCH assessment](https://github.com/msyyc/typespec-azure/blob/710967ab4563708ae4249fede928286af5729cb9/migration-evidence/tasks/pr5294/migration.md)
