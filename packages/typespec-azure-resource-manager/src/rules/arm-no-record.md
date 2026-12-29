@@ -32,6 +32,42 @@ model Address {
 }
 ```
 
+## ❌ Incorrect
+
+```tsp
+model Address is Record<string>;
+```
+
+## ✅ Correct
+
+```tsp
+model Address {
+  street: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+}
+```
+
+## ❌ Incorrect
+
+```tsp
+model Address extends Record<string> {}
+```
+
+## ✅ Correct
+
+```tsp
+model Address {
+  street: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+}
+```
+
 ## ❌ Incorrect: Resource dictionary property
 
 ```tsp
@@ -73,42 +109,6 @@ model Address {
 @armResourceOperations
 interface Widgets {
   get is ArmResourceRead<Widget>;
-}
-```
-
-## ❌ Incorrect: Dictionary alias
-
-```tsp
-model Address is Record<string>;
-```
-
-## ✅ Correct: Dictionary alias
-
-```tsp
-model Address {
-  street: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-}
-```
-
-## ❌ Incorrect: Dictionary inheritance
-
-```tsp
-model Address extends Record<string> {}
-```
-
-## ✅ Correct: Dictionary inheritance
-
-```tsp
-model Address {
-  street: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
 }
 ```
 
