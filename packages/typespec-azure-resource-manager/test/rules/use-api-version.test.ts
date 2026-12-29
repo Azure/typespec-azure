@@ -15,7 +15,7 @@ const missingApiVersion = {
   code: "@azure-tools/typespec-azure-resource-manager/use-api-version",
   severity: "warning" as const,
   message:
-    "All Resource operations must use an api-version parameter. Please include Azure.ResourceManager.ApiVersionParameter in the operation parameter list using the spread (...ApiVersionParameter) operator, or using one of the common resource parameter models.",
+    "ARM resource operations must include exactly one standard api-version parameter. Use the standard Azure.ResourceManager operation templates, which provide this parameter automatically.",
 };
 
 beforeEach(async () => {
@@ -61,7 +61,7 @@ it("Detects missing api-version parameters", async () => {
     .toEmitDiagnostics({
       code: "@azure-tools/typespec-azure-resource-manager/use-api-version",
       message:
-        "All Resource operations must use an api-version parameter. Please include Azure.ResourceManager.ApiVersionParameter in the operation parameter list using the spread (...ApiVersionParameter) operator, or using one of the common resource parameter models.",
+        "ARM resource operations must include exactly one standard api-version parameter. Use the standard Azure.ResourceManager operation templates, which provide this parameter automatically.",
     });
 });
 
