@@ -101,7 +101,7 @@ it("targets the authored interface for an inherited provider operation with a cu
     });
 });
 
-it("accepts the standard error on an inherited provider operation", async () => {
+it("accepts the default standard error on an inherited provider operation", async () => {
   await tester
     .expect(
       `
@@ -110,9 +110,7 @@ it("accepts the standard error on an inherited provider operation", async () => 
         @armCommonTypesVersion(CommonTypes.Versions.v5)
         namespace Microsoft.Contoso;
 
-        interface Operations extends Azure.ResourceManager.Legacy.Operations<
-          ArmResponse<CommonTypes.OperationListResult>, CommonTypes.ErrorResponse
-        > {}
+        interface Operations extends Azure.ResourceManager.Legacy.Operations {}
       `,
     )
     .toBeValid();
@@ -155,9 +153,7 @@ it.each([false, true])(
       @service @armProviderNamespace
       @armCommonTypesVersion(CommonTypes.Versions.v5)
       namespace Microsoft.Valid {
-        interface Operations extends Azure.ResourceManager.Legacy.Operations<
-          ArmResponse<CommonTypes.OperationListResult>, CommonTypes.ErrorResponse
-        > {}
+        interface Operations extends Azure.ResourceManager.Legacy.Operations {}
       }
     `;
     const invalid = `
