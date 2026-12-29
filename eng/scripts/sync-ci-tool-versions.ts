@@ -1,10 +1,15 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const actionPath = ".github/actions/setup-python/action.yml";
 const tools = [
-  { tool: "python", action: "actions/setup-python", input: "python-version" },
-  { tool: "uv", action: "astral-sh/setup-uv", input: "version" },
+  {
+    tool: "python",
+    setup: "setup-python",
+    action: "actions/setup-python",
+    input: "python-version",
+  },
+  { tool: "uv", setup: "setup-python", action: "astral-sh/setup-uv", input: "version" },
+  { tool: "java", setup: "setup-java", action: "actions/setup-java", input: "java-version" },
 ];
 
 interface ToolVersionMismatch {
@@ -22,18 +27,31 @@ export function syncCiToolVersions(root: string, mode: "check" | "fix"): ToolVer
     throw new Error("Missing [tools] section in mise.toml.");
   }
 
-  const file = resolve(root, actionPath);
-  const content = readFileSync(file, "utf8");
-  // Edit only the matching step's input, preserving action SHAs, comments and formatting.
-  const steps = content.split(/(?=^ *- )/m);
+  const actionSteps = new Map<string, string[]>();
+  const changedFiles = new Set<string>();
   const mismatches: ToolVersionMismatch[] = [];
 
-  for (const { tool, action, input } of tools) {
-    const expectedVersion = toolsSection.match(
+  for (const { tool, setup, action, input } of tools) {
+    const miseVersion = toolsSection.match(
       new RegExp(`^${tool}[ \\t]*=[ \\t]*(["'])([^"'\\r\\n]+)\\1[ \\t]*(?:#.*)?\\r?$`, "m"),
     )?.[2];
-    if (expectedVersion === undefined) {
+    if (miseVersion === undefined) {
       throw new Error(`Expected a quoted ${tool} version in mise.toml [tools].`);
+    }
+    // setup-java takes the distribution and version separately.
+    const expectedVersion =
+      tool === "java" ? miseVersion.match(/^microsoft-(\d.*)$/)?.[1] : miseVersion;
+    if (expectedVersion === undefined) {
+      throw new Error("Expected a microsoft-prefixed Java version in mise.toml [tools].");
+    }
+
+    const actionPath = `.github/actions/${setup}/action.yml`;
+    const file = resolve(root, actionPath);
+    let steps = actionSteps.get(file);
+    if (steps === undefined) {
+      // Edit only the matching step's input, preserving action SHAs, comments and formatting.
+      steps = readFileSync(file, "utf8").split(/(?=^ *- )/m);
+      actionSteps.set(file, steps);
     }
 
     const matchingSteps = steps
@@ -61,11 +79,16 @@ export function syncCiToolVersions(root: string, mode: "check" | "fix"): ToolVer
         versionPattern,
         () => `${match[1]}"${expectedVersion}"${match[5]}`,
       );
+      changedFiles.add(file);
     }
   }
 
-  if (mode === "fix" && mismatches.length > 0) {
-    writeFileSync(file, steps.join(""));
+  if (mode === "fix") {
+    for (const [file, steps] of actionSteps) {
+      if (changedFiles.has(file)) {
+        writeFileSync(file, steps.join(""));
+      }
+    }
   }
   return mismatches;
 }
