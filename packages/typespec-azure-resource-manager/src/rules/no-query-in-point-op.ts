@@ -1,5 +1,11 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  isTemplateDeclarationOrInstance,
+  paramMessage,
+} from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+import { isTemplatedInterfaceOperation } from "./utils.js";
 
 const pointOperationVerbs = new Set(["get", "put", "patch", "delete"]);
 const providerAndNamespace = "/providers/[^/]+";
@@ -22,6 +28,13 @@ export const noQueryInPointOpRule = createRule({
   create(context) {
     return {
       operation: (operation) => {
+        if (
+          isTemplateDeclarationOrInstance(operation) ||
+          isTemplatedInterfaceOperation(operation)
+        ) {
+          return;
+        }
+
         const [httpOperation] = getHttpOperation(context.program, operation);
         if (
           !pointOperationVerbs.has(httpOperation.verb) ||
