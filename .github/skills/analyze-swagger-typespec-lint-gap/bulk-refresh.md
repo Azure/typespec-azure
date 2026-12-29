@@ -125,6 +125,20 @@ Packages exposing only named subpaths may reject CommonJS root resolution; verif
 their declared installed package root and archive payload without changing package
 exports or substituting another runtime.
 
+Actual-rule replay must mirror the installed compiler's option-default resolution
+and terminal listener lifecycle. `navigateProgram` alone may omit an `exit`
+callback that the linter invokes after traversal. Preserve raw configured and
+suppressed arrays, quarantine incidental helper diagnostics, and restore the
+original reporting functions. Negative results returned by a semantic metadata
+probe are evidence, not automatically collector execution failures.
+
+Verify metadata scalability on a large real project before full capture. Share
+semantic type/visibility/context nodes and retain distinct operation roots instead
+of enumerating every possible rooted payload path. Keep complete lightweight
+operation inventories when collecting rich metadata for a specific check. Stream
+large JSON rather than constructing one oversized string; never truncate required
+nodes, edges or diagnostics to make serialization succeed.
+
 Every run gets a new output directory and durable success/failure inventory.
 At a budget cutoff retain partial receipts and an incomplete gate. Do not retry
 failed corpora automatically, silently switch to more expensive per-head runs,
