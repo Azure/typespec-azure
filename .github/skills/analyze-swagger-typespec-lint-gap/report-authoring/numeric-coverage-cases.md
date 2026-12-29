@@ -97,6 +97,37 @@ Windows, a bounded attached asynchronous supervisor can retain the worker and
 enforce its budget without changing the producer, rules or parent. Do not retry
 a partially evaluated corpus silently or remove failures.
 
+## Recover only the missing original-runtime metadata
+
+The query report had complete native observations but endpoint metadata for only
+42 projects. The missing scope was concrete: 97 retained diagnostics in 25 other
+projects. Repeating the full 490-project native capture was unnecessary.
+
+The current writable runtime used a different compiler/library closure. The
+recovery reused the exact original 15 archived packages in an isolated runtime
+and verified both JavaScript compiler peers and TypeSpec source-library imports.
+Matching one entrypoint or package version was not enough; an earlier
+duplicate-versioning setup failure was retained and corrected before capture.
+
+After a one-project diagnostic-multiset preflight, all 25 metadata-only
+compilations reproduced the 97 original configured diagnostics. The complete
+selected-wire comparison then established 379 matching original groups. Six
+removed-version and ten C#-scoped source endpoint/query groups stayed distinct;
+shared diagnostic source sites did not merge separate endpoint checks.
+
+The [immutable query metadata packet](https://github.com/msyyc/typespec-azure/releases/tag/migration-numeric-query-metadata-20261229)
+retains all original/replayed inputs, outputs, binding checks and complete case
+ledgers. Fresh public recovery verified all 202 indexed files, the 25 original
+diagnostic multisets and exact staging-case keys without another compilation.
+These example-specific counts do not waive an exact runtime/input match or
+authorize a full corpus or arbitrary metadata replay.
+
+Use this recovery only after identifying the missing projects and fields,
+exhausting saved observations, recording authorization/cost/budgets, and verifying
+an isolated original closure. Preserve failures and compare original diagnostic
+multisets before adding metadata. Replayed source metadata is not automatically
+version-projected evidence or a matching decision.
+
 ## Evidence and validation requirements
 
 The starting-state evidence is pinned in the
