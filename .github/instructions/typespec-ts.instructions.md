@@ -8,11 +8,8 @@ These notes supplement the repo-level `.github/copilot-instructions.md` with cod
 
 ## Scope and generation defaults
 
-- **Azure-only scope:** This emitter generates only Azure-branded packages. The `branded` / `flavor` emitter options and `PackageFlavor` type were removed; unbranded emit lives in `@typespec/http-client-js`. Keep all code paths, options, tests, and baselines Azure-only.
-- **Collapsed defaults:** Several options were removed because only one mode is supported. Keep generation targeting these defaults without reintroducing removed options or branches:
-  - `module-kind` — always **ESM** (no CommonJS output path).
-  - `azure-sdk-for-js` — always **Azure SDK for JS monorepo** layout (no standalone-package path).
-  - `source-from` — always **TypeSpec** (no `"Swagger"`/`sourceFrom`/`specSource` branches).
+- **Azure-only scope:** Keep code paths, options, tests, and baselines Azure-only. Unbranded generation belongs in `@typespec/http-client-js`.
+- **Generation defaults:** The emitter takes TypeSpec input and generates ESM packages for the Azure SDK for JS monorepo.
 
 ## Architecture and coding conventions
 
@@ -51,7 +48,7 @@ The package is tested through vitest projects (see `vitest.config.ts`):
 - `unit-modular` — `test/modular-unit/**` (modular unit tests; Azure). Run with `pnpm unit-test`.
 - `integration-azure-modular` — `test/azure-modular-integration/**` (modular Spector e2e). Run with `pnpm integration-test-ci`.
 
-There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within `test/azure-modular-integration`. Test legacy or compatibility emitter flags in `test-next` or `unit-modular` rather than adding duplicate Spector e2e fixtures.
+The Azure integration project also covers scenarios from `@typespec/http-specs`. Test compatibility emitter flags in `test-next` or `unit-modular` rather than adding duplicate Spector e2e fixtures.
 
 ### Scenario snapshots vs. plain unit tests
 
@@ -63,7 +60,7 @@ There is intentionally no non-Azure integration project — coverage for those s
 
 `unit-modular` tests compile through `test/util/test-util.ts` (`rlcEmitterFor`, `compileTypeSpecFor`, wrapped by `emit-util.ts`'s `emitModular*FromTypeSpec`). Follow these conventions to keep the suite fast:
 
-- **One shared `createTester`, not `createTestHost`:** A module-level `createTester` loads TypeSpec libraries once and clones an in-memory filesystem per compile. Compile new tests through the helpers (or `compileTypeSpecFor` for raw inline content, as in `diagnostics.test.ts`) instead of reintroducing `createTestHost` / `*TestLibrary` objects.
+- **One shared `createTester`:** A module-level `createTester` loads TypeSpec libraries once and clones an in-memory filesystem per compile. Use the helpers above, or call `compileTypeSpecFor` directly for raw inline content, as in `diagnostics.test.ts`.
 - **Trimmed import/`using` prefix per scenario:** The helpers inject only the libraries a scenario references (regex usage detectors near the top of `test-util.ts`). Keep detectors deliberately over-inclusive — a false positive only keeps an unused import, while a false negative fails compilation loudly.
 - **Per-scenario `compileCache`:** Identical repeat compilations within a scenario are memoized and cleared in the scenario runner's `afterAll` (`clearCompileCache`) to bound retained programs. Run new scenario suites through the scenario runner so cleanup stays wired up.
 - **Focused scenario directives:** Keep `test/modular-unit/scenario-runner.ts` code-block directives narrowly scoped to the specific declaration or artifact under test instead of bundling unrelated generated helpers into the same block.
@@ -80,11 +77,11 @@ Integration (Spector) tests generate real clients from specs, then assert on the
 
 Run `pnpm regen-test-baselines` (alias of `generate-tsp-only`, running both phases) to regenerate all Azure baselines.
 
-- **Keep fixture `tspconfig.yaml` files minimal:** Add a `tspconfig.yaml` under a generated Spector fixture only when the scenario needs non-default emitter options that cannot be inferred from `spector.config.yaml`. Omit default or removed options, and keep fixture configs non-project so the compiler inherits project-level features from the source scenario's entrypoint config.
+- **Keep fixture `tspconfig.yaml` files minimal:** Add a `tspconfig.yaml` under a generated Spector fixture only when the scenario needs non-default emitter options that cannot be inferred from `spector.config.yaml`. Keep fixture configs non-project so the compiler inherits project-level features from the source scenario's entrypoint config.
 - **Only `src/index.d.ts` is tracked per generated package:** Each generated package's `.gitignore` ignores everything except `src/index.d.ts`, `.gitignore`, and `tspconfig.yaml`. Because `--phase=client` rewrites `src/` and removes `src/index.d.ts` while `--phase=declarations` restores it, both phases must run before `check:tree`.
 - **CI `e2e-test` (`check:tree`):** `.github/workflows/ci-typescript.yml` runs `copy:typespec` → `spector-test` → `pnpm check:tree` (`test/commands/check-clean-tree.ts`), which fails if regeneration leaves the git tree dirty. Any changed, missing, or added `src/index.d.ts` breaks CI even when tests pass.
 
 ## Gotchas
 
-- **Command scripts run on `node`, not `tsx`:** Scripts in `test/commands/*` (`copy:typespec`, `gen-spector.js`, `check:tree`, `gen:scenario-suites`) execute directly on `node` using native TypeScript stripping (**Node >= 22.18**). Import sibling `.ts` files with explicit `.ts` specifiers, and use `import type` for type-only names from CommonJS deps such as `typescript` (`CompilerOptions`) and `@microsoft/api-extractor` (`IExtractorConfigPrepareOptions`) so Node does not try to load them as runtime exports.
+- **Command scripts run on `node`:** Scripts in `test/commands/*` (`copy:typespec`, `gen-spector.js`, `check:tree`, `gen:scenario-suites`) execute directly on `node` using native TypeScript stripping (**Node >= 22.18**). Import sibling `.ts` files with explicit `.ts` specifiers, and use `import type` for type-only names from CommonJS deps such as `typescript` (`CompilerOptions`) and `@microsoft/api-extractor` (`IExtractorConfigPrepareOptions`) so Node does not try to load them as runtime exports.
 - **Stage baseline changes explicitly (never `git add -A`):** Concurrent `gen-spector` workers share an api-extractor temp workspace per package and can intermittently fail to rewrite `src/index.d.ts` for a few specs, leaving tracked rollups missing on disk. Review `git status` for unexpected deletions/additions, restore accidentally deleted baselines from the previous commit, and stage baseline updates by explicit path.
