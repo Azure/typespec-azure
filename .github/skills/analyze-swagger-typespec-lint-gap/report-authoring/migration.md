@@ -7,13 +7,13 @@ _If any terminology in this report is unfamiliar, refer to the [shared glossary]
 - **Swagger rules:** {{LINK_EVERY_ORIGINAL_RULE_NAME_AND_CODE_TO_PINNED_SOURCE}}.
 - **TypeSpec rules:** {{LINK_EVERY_ASSESSED_TYPESPEC_RULE_TO_PINNED_SOURCE}}.
 - **Implementation PR:** {{VERIFIED_IMPLEMENTATION_PR_LINK_OR_EMPTY}}
-{{OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT}}
+  {{OPTIONAL_VERIFIED_ENABLEMENT_PR_BULLET_OR_OMIT}}
 
 ## Coverage
 
-|               Swagger valid grouped findings |               TypeSpec valid grouped findings |                         Percentage |               TypeSpec impacted projects |                         TypeSpec spec files |
-| -------------------------------------------: | --------------------------------------------: | ---------------------------------: | ---------------------------------------: | ------------------------------------------: |
-| {{SWAGGER_VALID_TOTAL_OR_PARTIAL_OR_STATUS}} | {{TYPESPEC_VALID_TOTAL_OR_PARTIAL_OR_STATUS}} | {{PERCENTAGE_OR_BOUNDS_OR_STATUS}} | {{IMPACTED_TYPESPEC_PROJECTS_OR_STATUS}} | {{ASSESSED_TYPESPEC_INPUT_FILES_OR_STATUS}} |
+|               Swagger valid grouped findings |               TypeSpec valid grouped findings |                         Percentage |               TypeSpec impacted projects |               TypeSpec impacted spec files |
+| -------------------------------------------: | --------------------------------------------: | ---------------------------------: | ---------------------------------------: | -----------------------------------------: |
+| {{SWAGGER_VALID_TOTAL_OR_PARTIAL_OR_STATUS}} | {{TYPESPEC_VALID_TOTAL_OR_PARTIAL_OR_STATUS}} | {{PERCENTAGE_OR_BOUNDS_OR_STATUS}} | {{IMPACTED_TYPESPEC_PROJECTS_OR_STATUS}} | {{IMPACTED_TYPESPEC_SPEC_FILES_OR_STATUS}} |
 
 ## Why diagnostic counts differ
 
@@ -71,7 +71,7 @@ _Comparison limit (overlapping, not additional cases):_
 ## Notes
 
 - **Count basis:** {{GROUP_KEY_REQUIREMENT_SCOPE_INDEPENDENT_VALIDITY_CONFIRMED_PENDING_GROUPS_BOUNDS_AND_PRECISE_REMAINING_EVIDENCE_OR_DECISION}}.
-- **TypeSpec impact and files:** {{IMPACTED_PROJECT_COUNT_MAPPING_AND_ASSESSED_DENOMINATOR}}; {{UNIQUE_ASSESSED_INPUT_FILE_COUNT_BASIS_AND_OPTIONAL_DISTINCT_DIAGNOSTIC_SOURCE_FILE_SUBSET_WITH_EVIDENCE}}.
+- **TypeSpec impact and files:** {{IMPACTED_PROJECT_COUNT_MAPPING_AND_ASSESSED_DENOMINATOR}}; {{UNIQUE_CANONICAL_DIAGNOSTIC_BEARING_SPEC_FILES_SAME_OBSERVED_SCOPE_SHARED_IMPORT_DEDUP_AND_LINKED_EVIDENCE}}.
 - **Percentage:** {{NAMED_METRIC_FRACTION_OR_JUSTIFIED_BOUNDS_SCOPE_VALIDITY_MATCHING_PROVENANCE_OR_EXPLICIT_STATUS_AND_REASON}}.
 - **Difference:** Swagger minus TypeSpec, using Coverage's same valid grouped population; {{SIGNED_EQUATION_OR_INTERVAL_WITH_COMPLETE_AND_PARTIAL_POPULATIONS_KEPT_DISTINCT}}.
 - **Raw difference:** {{RAW_SWAGGER_MINUS_RAW_TYPESPEC_EQUATION_AND_LINKED_COMPLETE_RECONCILIATION_OR_PRECISE_REASON_NA}}; not a valid-grouped difference.

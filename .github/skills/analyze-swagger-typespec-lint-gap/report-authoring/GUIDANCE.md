@@ -124,7 +124,7 @@ Material release, availability, merge or enablement qualifications go in Notes.
 
 Use exactly one five-column table and one data row:
 
-|      Swagger valid grouped findings |     TypeSpec valid grouped findings |                      Percentage |        TypeSpec impacted projects |               TypeSpec spec files |
+|      Swagger valid grouped findings |     TypeSpec valid grouped findings |                      Percentage |        TypeSpec impacted projects |      TypeSpec impacted spec files |
 | ----------------------------------: | ----------------------------------: | ------------------------------: | --------------------------------: | --------------------------------: |
 | Complete count or confirmed/pending | Complete count or confirmed/pending | Named value or justified bounds | Measured count or explicit status | Measured count or explicit status |
 
@@ -147,15 +147,24 @@ positives, not all assessed projects or services. Explain the project/entrypoint
 mapping, assessed denominator, and whether this counts source-owning projects
 or all compiling projects that emit diagnostics through imports.
 
-Count unique spec-owned TypeSpec input files under a stated inventory basis,
-for example the frozen project-source snapshots. Recover and filter an existing
-file manifest before declaring this unavailable. State how shared imports,
-library files and generated files are treated. A scoped project snapshot count
-is useful and must be labeled; it need not wait for an unrelated complete
-installed-library/compiler-input closure. Diagnostic-source files are a separate
-subset, not raw occurrences. Do not silently call a partial lexical catalog an
-exhaustive compiler-input inventory. Put population and execution details in
-Notes and linked inventories, not extra Coverage columns or rows.
+Count distinct canonical authored spec-file paths bearing the same scoped
+observed diagnostics used for impacted projects. Include configured and captured
+suppressed findings, false positives, and pending validity where the project
+impact measurement includes them. Do not count all source snapshots/compiler
+inputs, or silently restrict files to valid or matched groups.
+
+Resolve project-relative locations against the actual project root and normalize
+`..` before deduplication. A shared physical import counts once even when several
+compiling projects report it. Preserve those projects separately; project/file
+pairs are not unique physical files. State library/generated-file exclusions and
+retain per-file diagnostic witnesses and source hashes where available. Recover
+missing source locations from saved diagnostics/metadata before declaring a
+count unavailable; missing locations are not zero.
+
+Use the exact member/check/message scope for member reports and a deduplicated
+union for groups. Keep total assessed input counts only in provenance. Changing
+this metric does not require a new compilation or Swagger generation when the
+selected saved observations already supply its source identities.
 
 ### Why diagnostic counts differ
 
@@ -378,7 +387,7 @@ retrospectively adjudicate evidence or approve a universal formula.
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Population                        | Inputs under a pinned selection/version policy, with exclusions and unassessed boundaries.                                                              |
 | TypeSpec impacted projects        | Distinct projects with observed diagnostics, including false positives, under a stated entrypoint/source-owner mapping; not all assessed projects.      |
-| TypeSpec spec files               | Unique TypeSpec input files in the assessed population; diagnostic-source files are a separate subset.                                                  |
+| TypeSpec impacted spec files      | Distinct canonical authored spec files bearing the same scoped observed diagnostics used for impacted projects; shared physical imports count once.     |
 | Raw diagnostic                    | One emitted occurrence before declared normalization; preserve suppression and secondary-root attribution policy.                                       |
 | Group / case key                  | A declared grouping unit, such as service/model; one key can contain several diagnostics or violations.                                                 |
 | Observed grouped cases            | Distinct emitted keys before validity filtering; not confirmed valid totals or a recall denominator.                                                    |

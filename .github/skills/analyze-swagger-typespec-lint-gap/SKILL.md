@@ -465,7 +465,10 @@ analytical depth, not reusable counts or approved policy.
 Use six unnumbered sections, in order: **Scope**, **Coverage**,
 **Why diagnostic counts differ**, **One-sided cases**, **Function-level coverage**,
 **Notes**. Coverage has one five-column row of valid grouped totals, a supported
-percentage, impacted TypeSpec projects and assessed TypeSpec input files.
+percentage, impacted TypeSpec projects and impacted TypeSpec spec files. Count
+distinct canonical authored files bearing the same scoped observed diagnostics
+used for impacted projects, including false positives. Shared physical imports
+count once; total assessed/compiler inputs belong only in provenance.
 The seven-row difference table keeps observed grouped cases and raw diagnostics
 separate from validity. Equivalent cases repeats one proven common overlap
 count in both linter columns, not different engine endpoint totals. Use plain

@@ -25,7 +25,7 @@ COVERAGE_HEADERS = [
     "TypeSpec valid grouped findings",
     "Percentage",
     "TypeSpec impacted projects",
-    "TypeSpec spec files",
+    "TypeSpec impacted spec files",
 ]
 COMPARISON_ROWS = [
     "Equivalent cases",

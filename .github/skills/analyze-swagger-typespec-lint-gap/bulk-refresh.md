@@ -103,6 +103,32 @@ that an older report's different closure or member scope was also tested.
 Keep production and staging baselines separate. A missing staging supplement does
 not erase a supported production assessment or authorize regenerating Swagger.
 
+## Refresh the impacted-file metric from existing observations
+
+Use **TypeSpec impacted spec files**, not the total assessed TypeSpec input
+inventory. Count distinct canonical authored diagnostic-bearing paths under the
+same observed configured/suppressed, check/member and exclusion scope as
+**TypeSpec impacted projects**. Include false positives when the project metric
+does. Normalize project-relative paths and `..` before deduplicating shared
+physical imports; do not add project/file pairs or overlapping member counts.
+Retain the source witnesses, complete project set and original input totals as
+separate provenance.
+
+A whole-rule exclusion can establish an empty scoped set without recovering
+irrelevant individual locations only when the complete captured rule set is
+bounded, its predicates/messages are proved outside the original check, and the
+report explicitly selects that narrower scope. Preserve the unfiltered
+observations and impacted projects. This is not evidence that a missing check
+executed or that its behavior is enforced. Otherwise recover missing source
+locations and retain a precise unavailable status, not an invented zero.
+
+Before freezing publication hashes, check all new report, JSON, helper and recipe
+copies. Scan decoded JSON keys/values as well as text. Parameterize private input
+and output roots. Run copied tests with their published hash-bound fixtures and
+no machine-local fallback; missing/tampered prerequisites must fail. Keep raw
+originals and raw/public hashes, with any path-only transformation independently
+verified to preserve case/source identities and all numerical operands.
+
 ## Candidate-safe capture grouping
 
 Check local invocation details before preparation. Derive the integration suite
