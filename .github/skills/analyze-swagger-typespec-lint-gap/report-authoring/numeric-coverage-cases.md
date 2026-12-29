@@ -77,6 +77,23 @@ and [Network source/schema example](https://github.com/msyyc/typespec-azure/blob
 These records retain their historical assessment and are not relabeled as a
 newly accepted final percentage.
 
+The [completed numerical report](https://github.com/msyyc/typespec-azure/blob/88fb97b560a1403c20e4b050ef1c118faa584468/migration-evidence/tasks/avoid-anonymous-types/migration.md)
+records the independently reviewed resolution: five common response groups,
+fourteen known uncovered original groups and forty-one additional source groups.
+Selected-Core baseline recall is `5 / 19 = 26.32%`; the types member is
+`5 / 14 = 35.71%`, and the parameter member is `0 / 5 = 0%`.
+These are example-specific results, not reusable default percentages.
+
+The [portable recount](https://github.com/msyyc/typespec-azure/blob/88fb97b560a1403c20e4b050ef1c118faa584468/migration-evidence/tasks/avoid-anonymous-types/numeric-correspondence.py),
+[complete source/original inputs](https://github.com/msyyc/typespec-azure/blob/88fb97b560a1403c20e4b050ef1c118faa584468/migration-evidence/tasks/avoid-anonymous-types/numeric-correspondence.json)
+and [seven identity regressions](https://github.com/msyyc/typespec-azure/blob/88fb97b560a1403c20e4b050ef1c118faa584468/migration-evidence/tasks/avoid-anonymous-types/test_numeric_correspondence.py)
+retain the equal-count case, two operations sharing one model and raw input
+repetition. Negative controls reject different versions, missing semantic
+operation relationships, multiple bodies, unrelated message families and
+different methods. The independent review also checked the actual selected
+payloads and original predicates; the extraction script alone did not establish
+semantic equivalence.
+
 Before publishing a numerical result, retain the complete original/source case
 partition, predicate/exclusion decisions, matched numerator and original valid
 denominator, raw and grouped reconciliation, applicable violating/compliant
