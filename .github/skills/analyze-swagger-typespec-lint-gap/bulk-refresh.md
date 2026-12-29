@@ -47,6 +47,32 @@ selected check while still retaining captured findings needed by another member.
 Recover it read-only, verify its declared hash and execution scope, and retain
 known subtotals before narrowing the remaining attribution limitation.
 
+## Follow up unassessed measurements
+
+Inventory the individual Coverage, comparison and Function-level measurements
+in the latest main and member reports, not only reports with an unknown percentage.
+Classify the precise blocker as missing individual diagnostics, unverified
+output-to-producer provenance, or unfinished semantic/check/member attribution.
+Keep unrelated CI, default-activation and approval claims outside a scoped
+comparison. A successful project inventory is not a complete case-level assessment.
+
+Matching counts, package versions or entrypoint hashes do not admit an unbound
+cache. Recover that output's own source/core/build/profile evidence; a different
+folder's manifest cannot certify it. When events are already recovered, investigate
+semantic owners and source-to-wire relationships before requesting more diagnostics.
+Preserve independently proven totals and bounds even when exact recall is pending.
+
+Batch shared recovery and compatible capture preparation, then analyze independent
+owning-rule families in parallel. Case-specific reasoning does not require serial
+execution. An explicitly requested historical backfill retains its exact recorded
+candidate and closure; a current-main assessment is separate evidence, not a
+retrospective seal for the old run.
+
+Each measurement ends with a supported value, justified bounds, or an exact
+remaining artifact/relationship/decision and next action. Keep unfinished analysis,
+unavailable evidence and zero-denominator inapplicability distinct. Do not force
+every unknown into a percentage or rerun a corpus merely to remove a status label.
+
 ## Reuse shared captures without merging assessment scopes
 
 Reports can share an owning rule without requiring separate executions. Inspect

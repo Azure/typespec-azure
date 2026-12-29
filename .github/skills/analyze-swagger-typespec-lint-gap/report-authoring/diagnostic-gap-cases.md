@@ -45,6 +45,13 @@ properties as input-only merely because a forward `$ref` walk reaches the base.
 Conversely, this does not authorize expanding every derived model from an external
 common-type base without a discriminator or another evidenced payload relation.
 
+An expected common-types result is not automatically a pointer-identity check.
+At [the pinned operations-response source](https://github.com/Azure/typespec-azure/blob/d38fce3a4eba573615eaa2e78bb739c588a8f1f7/packages/typespec-azure-resource-manager/src/rules/use-standard-operations-response.ts),
+the predicate checks model kind, name and full namespace. Keep that actual predicate
+separate from analysis-only canonical-object identity, structural Swagger checks
+and literal `$ref` requirements. Verify aliases, copies and same-named models
+against the source instead of attributing a stronger identity test to it.
+
 | Symptom                                                    | Evidence to inspect                                                                               | Reusable conclusion and limit                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A resource's dictionary warning has no project-owned field | Actual resource model, inherited `properties` type and library/project location contexts          | Chaos authors `Target is ProxyResource<Record<unknown>, false>`, which emits `Target.properties.properties`. Attribute the resource-body fallback to the authored model; do not invent a project field location or another warning.                                  |
