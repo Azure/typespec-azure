@@ -148,6 +148,70 @@ Fresh public Git-blob recovery ran all twelve source/portable controls with no
 skips. Synthetic guards do not recertify the original compilation or replace
 the complete saved-input multiset audit.
 
+## HTTP reachability alone can omit emitted named-model cases
+
+The [reviewed casing assessment](https://github.com/msyyc/typespec-azure/blob/82613111e3505f7d556fbfce8aab0ec05ac0fa18/migration-evidence/tasks/definitions-properties-names-camel-case/migration.md)
+recovered four findings from one unused Commerce model,
+`RateCardQueryParameters`: `OfferDurableId`, `Currency`, `Locale`, and
+`RegionInfo`. They are four properties, not four models.
+
+The [emission proof](https://github.com/msyyc/typespec-azure/blob/82613111e3505f7d556fbfce8aab0ec05ac0fa18/migration-evidence/tasks/definitions-properties-names-camel-case/normalization-emission-proof.json)
+binds the actual `omit-unreachable-types: false` option, selected service
+namespace, named-model identity, complete saved schema signatures, and the
+four property warnings. The separate
+[source/schema examples](https://github.com/msyyc/typespec-azure/blob/82613111e3505f7d556fbfce8aab0ec05ac0fa18/migration-evidence/tasks/definitions-properties-names-camel-case/current-gap-examples.md)
+retain wire-name and underscore gaps. HTTP-only traversal would wrongly
+exclude these emitted checks.
+
+Inspect actual emitter options and named-schema emission before classifying
+an unused source model as out of scope. Do not credit an arbitrary unused model
+from its name alone. Require selected namespace, source-to-schema identity,
+original predicate, and retained warning evidence. Keep nonselected property
+shapes separate: a bare `_` is selected out, not a missing casing case.
+
+## Compiler-text hashes can differ from unchanged source bytes
+
+The documentation recovery preserved two failed precompile attempts for
+SecurityInsights and SQL. Their source files were unchanged. The original
+collector hashed `SourceFile.text`; the prerequisite reader hashed raw UTF-8
+bytes, including the initial BOM.
+
+The [portable documentation packet](https://github.com/msyyc/typespec-azure/releases/tag/migration-numeric-doc-metadata-20261229)
+retains exact frozen Git bytes, separate compiler-text hashes, the failures, and
+the NodeHost proof for 161 source-text hashes. Removing only the initial BOM
+for the compiler-text basis resolved the mismatch; line endings and raw
+source bytes were not rewritten. The authorized isolated metadata captures
+preserved all original selected-rule diagnostic multisets.
+
+Compare the exact producer's hashing basis before asserting source drift.
+Preserve raw-byte provenance and compiler-text identity separately. Never
+normalize source files merely to make a prerequisite pass.
+
+### An evolved filename does not identify the historical collector
+
+DataFactory's historical preflight retained raw input, result, metadata, and
+package/source receipts, but did not separately seal the then-current collector
+bytes. The supplied filename later contained an evolved collector. Do not call
+that file the original producer or claim a historical runtime replay.
+
+After bounded exact-source recovery failed, one separately authorized
+DataFactory provenance control used the frozen current collector with the
+original runtime/input. It reproduced the original sixteen-rule configured and
+suppressed diagnostic multisets before metadata collection, plus all 79
+case-relevant namespace, type, naming, source-owner, and AST facts. The old
+preflight stays historical; the new control has its own tool hash, receipts,
+input/output, and packet revision. Numerical cases did not change.
+
+The raw runner catalog records explicit library loads, not the entire runtime
+closure. This control lists thirteen raw catalog entries while fourteen
+packages, including REST and its compiler peer, are independently byte-bound.
+Preserve that distinction rather than claiming equal package arrays.
+
+Publish the complete packet and verify fresh public recovery before using its
+links in a report. The Python-only audit checks all 1,883 indexed files and
+saved-data correspondence without Node.js, dependencies, or a new compilation.
+That audit does not become a full corpus or historical producer replay.
+
 ## Evidence and validation requirements
 
 ### PATCH field and ancestor identity controls
