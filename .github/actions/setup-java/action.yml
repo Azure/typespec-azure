@@ -6,7 +6,7 @@ runs:
 
   steps:
     - name: Setup mise
-      uses: jdx/mise-action@1648a7812b9aeae629881980618f079932869151 # v4.0.1
+      uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
       with:
         version: "2026.10.19"
         install_args: "java maven"
