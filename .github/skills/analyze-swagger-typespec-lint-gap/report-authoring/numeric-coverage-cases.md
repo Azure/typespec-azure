@@ -212,6 +212,22 @@ links in a report. The Python-only audit checks all 1,883 indexed files and
 saved-data correspondence without Node.js, dependencies, or a new compilation.
 That audit does not become a full corpus or historical producer replay.
 
+### Check decoded publication copies, not only raw path strings
+
+The [published documentation assessment](https://github.com/msyyc/typespec-azure/blob/fe9d641df554d972570bb0a3b9ec88668b979abe/migration-evidence/tasks/documentation-required-5663/migration.md)
+needed six public JSON copies with portable source/receipt/tool-root aliases.
+A literal byte scan missed escaped Windows paths in nested lineage fields.
+Compare each file with the frozen publication head: unchanged within an author's
+latest review does not mean unchanged in the new public commit.
+
+Preserve raw originals and both raw/public hashes. Verify that only declared
+path fields change, with all relative coordinates, case identities, AST facts,
+predicates, counts, and accounting intact. Scan decoded JSON keys and values
+across every actually changed publication file. The
+[transformation receipt](https://github.com/msyyc/typespec-azure/blob/fe9d641df554d972570bb0a3b9ec88668b979abe/migration-evidence/tasks/documentation-required-5663/numeric-resolution/public-path-alias-transform.json)
+retains the six mappings. Eight focused identity/privacy controls and independent
+review checked this transformation; it was not a new capture or recount.
+
 ## Evidence and validation requirements
 
 ### PATCH field and ancestor identity controls
