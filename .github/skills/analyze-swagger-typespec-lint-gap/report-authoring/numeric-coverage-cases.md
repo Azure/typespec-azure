@@ -68,6 +68,35 @@ checked recovery locations, affected metric and smallest required action.
 If the artifacts exist, complete the analysis rather than presenting missing
 analysis results as an inherent technical limitation.
 
+## Missing staging observations do not require a new TypeSpec corpus
+
+The query and PATCH member reports lacked executed staging-only Swagger
+observations. Their production baseline was not evidence that the staging rules
+had zero findings. A separately authorized `arm-staging-spectral` producer
+evaluated the two selected ARM/common rules over the unchanged saved Swagger.
+It completed all 652 inputs across 490 projects with no failures and verified
+the full parent inventory before and after execution. No TypeSpec compilation,
+Swagger generation or production-baseline update occurred.
+
+The [immutable staging packet](https://github.com/msyyc/azure-rest-api-specs/releases/tag/migration-numeric-staging-20261229)
+retains the complete manifest/data, parent descriptor and exact producer-source/
+runtime provenance. Its recovery checked the fresh archive, every indexed file,
+the existing strict consumer and representative positive/zero raw replays.
+The observed 379 query and 1,367 PATCH diagnostics are specific to this selected
+parent and execution profile, not reusable expected totals or recall.
+
+Recover a matching sealed supplement first. If one is absent, obtain the
+selected-rule producer authorization and record its cost/budget. Keep staging
+and production original populations separate, then finish same-check validity
+and correspondence; producing observations does not itself establish coverage.
+
+An interrupted prerequisite verification with no manifest or diagnostics is
+not a completed or failed diagnostic corpus. Preserve its exit/log receipts and
+distinguish launch/verification recovery from reevaluating failed inputs. On
+Windows, a bounded attached asynchronous supervisor can retain the worker and
+enforce its budget without changing the producer, rules or parent. Do not retry
+a partially evaluated corpus silently or remove failures.
+
 ## Evidence and validation requirements
 
 The starting-state evidence is pinned in the
