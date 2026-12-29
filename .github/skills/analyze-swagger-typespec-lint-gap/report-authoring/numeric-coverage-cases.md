@@ -128,6 +128,26 @@ an isolated original closure. Preserve failures and compare original diagnostic
 multisets before adding metadata. Replayed source metadata is not automatically
 version-projected evidence or a matching decision.
 
+The [published query report](https://github.com/msyyc/typespec-azure/blob/8f3fc94756860b9d48ba205095654299242d3b11/migration-evidence/tasks/no-query-in-point-op/members/ValidQueryParametersForPointOperations/migration.md)
+records the independently reviewed `379 / 379 = 100%` staging same-check recall.
+The 395 source groups retain all sixteen additional source cases instead of
+deduplicating them by shared source position or forcing their total to match.
+The separately scoped production GET member remains unchanged.
+
+### Keep published controls reproducible
+
+A recovery test that loads an unpublished `replay-1` fixture is not portable
+merely because it passed in the author's runtime. Publish the required
+hash-bound fixture and instructions, or use self-contained guards while retaining
+the actual runtime validation as a separate, explicitly scoped receipt.
+Missing or tampered fixtures must fail, not silently skip and count as passes.
+
+The query report's [portable controls and fixture recipe](https://github.com/msyyc/typespec-azure/blob/8f3fc94756860b9d48ba205095654299242d3b11/migration-evidence/tasks/no-query-in-point-op/numeric-query-recovery/runtime-binding-controls.md)
+separate four synthetic resolver guards from the original live binding evidence.
+Fresh public Git-blob recovery ran all twelve source/portable controls with no
+skips. Synthetic guards do not recertify the original compilation or replace
+the complete saved-input multiset audit.
+
 ## Evidence and validation requirements
 
 The starting-state evidence is pinned in the
