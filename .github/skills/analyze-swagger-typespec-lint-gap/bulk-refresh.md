@@ -170,6 +170,19 @@ Keep report-only work report-only. Run the current presentation/member/committed
 link validator, independently verify counts and claims, and inspect the complete
 changed/staged inventory before pushing. Verify remote blobs and report links.
 
+Keep predicate execution separate from independently adjudicated validity:
+a fresh warning does not approve a previously unresolved policy conflict.
+Show the signed subtraction of the same Coverage operands, including bounds,
+with a different-domain caveat when necessary. Preserve known scope and pending
+subtotals numerically. For every differing project, reconcile signed repetition,
+shared-member, scope and source-only contributions plus a precisely bounded
+unmatched residual; a subtraction alone is not a cause ledger.
+
+Read and validate the full main/member/support closure. Label superseded smoke
+and cached investigations at their own boundaries, retain source examples, and
+check fragments in every retained Markdown appendix, not only changed reports.
+Filter shared ledgers to each member before claiming complete member accounting.
+
 Normalize new mutable publication text, including JSON and CSV, to UTF-8/LF before
 freezing hashes; `-text` attributes preserve CRLF rather than repairing it. Keep
 immutable raw inputs unchanged. Force-add only explicitly inventoried sanitized
