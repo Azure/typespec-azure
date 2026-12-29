@@ -1,9 +1,8 @@
-import { createRule, fileRef, isTemplateDeclarationOrInstance } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef } from "@typespec/compiler";
 import { getArmProviderNamespace } from "../namespace.js";
-import { isTemplatedInterfaceOperation } from "./utils.js";
 
-export const useScopePathStandardNameRule = createRule({
+export const useScopePathStandardNameRule = createHttpRule({
   name: "use-scope-path-standard-name",
   description: "ARM scope paths must use the resourceGroupName and subscriptionId path parameters.",
   severity: "warning",
@@ -15,14 +14,8 @@ export const useScopePathStandardNameRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
         const namespace = operation.interface?.namespace ?? operation.namespace;
         if (
           namespace === undefined ||
@@ -31,7 +24,6 @@ export const useScopePathStandardNameRule = createRule({
           return;
         }
 
-        const [httpOperation] = getHttpOperation(context.program, operation);
         if (
           httpOperation.verb !== "get" &&
           httpOperation.verb !== "put" &&

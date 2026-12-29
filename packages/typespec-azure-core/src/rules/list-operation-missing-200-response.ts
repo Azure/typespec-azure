@@ -1,7 +1,7 @@
-import { createRule, fileRef, isList, isTemplateDeclarationOrInstance } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef, isList } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 
-export const listOperationMissing200ResponseRule = createRule({
+export const listOperationMissing200ResponseRule = createHttpRule({
   name: "list-operation-missing-200-response",
   description: "List operations must define a 200 response.",
   severity: "warning",
@@ -12,18 +12,13 @@ export const listOperationMissing200ResponseRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          (operation.interface && isTemplateDeclarationOrInstance(operation.interface)) ||
-          !isList(context.program, operation)
-        ) {
+      httpOperation: (httpOperation) => {
+        if (!isList(context.program, httpOperation.operation)) {
           return;
         }
 
-        const [httpOperation] = getHttpOperation(context.program, operation);
         if (!httpOperation.responses.some((response) => response.statusCodes === 200)) {
-          context.reportDiagnostic({ target: operation });
+          context.reportDiagnostic({ target: httpOperation.operation });
         }
       },
     };

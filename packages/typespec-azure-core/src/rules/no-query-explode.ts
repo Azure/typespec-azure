@@ -1,7 +1,7 @@
-import { createRule, fileRef, ignoreDiagnostics, type Operation } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef } from "@typespec/compiler";
+import { createHttpRule } from "./http-rule.js";
 
-export const noQueryExplodeRule = createRule({
+export const noQueryExplodeRule = createHttpRule({
   name: "no-query-explode",
   docs: fileRef.fromPackageRoot("src/rules/no-query-explode.md"),
   description: "It is recommended to serialize query parameter without explode: true",
@@ -12,8 +12,7 @@ export const noQueryExplodeRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation: Operation) => {
-        const httpOperation = ignoreDiagnostics(getHttpOperation(context.program, operation));
+      httpOperation: (httpOperation) => {
         for (const prop of httpOperation.parameters.properties.filter((x) => x.kind === "query")) {
           if (prop.options.explode === true) {
             context.reportDiagnostic({

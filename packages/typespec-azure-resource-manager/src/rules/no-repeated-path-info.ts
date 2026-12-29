@@ -1,16 +1,9 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import type { Model } from "@typespec/compiler";
-import {
-  createRule,
-  fileRef,
-  getProperty,
-  isTemplateDeclarationOrInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { fileRef, getProperty, paramMessage } from "@typespec/compiler";
 import { walkJsonProperties } from "./model-utils.js";
-import { isTemplatedInterfaceOperation } from "./utils.js";
 
-export const noRepeatedPathInfoRule = createRule({
+export const noRepeatedPathInfoRule = createHttpRule({
   name: "no-repeated-path-info",
   docs: fileRef.fromPackageRoot("src/rules/no-repeated-path-info.md"),
   description:
@@ -22,15 +15,7 @@ export const noRepeatedPathInfoRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         if (httpOperation.verb !== "put") {
           return;
         }

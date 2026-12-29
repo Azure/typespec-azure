@@ -1,11 +1,11 @@
-import { createRule, fileRef, isTemplateInstance, type Operation } from "@typespec/compiler";
-import { getHttpOperation, type HttpOperationResponse } from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef } from "@typespec/compiler";
+import type { HttpOperationResponse } from "@typespec/http";
 /**
  * verify that 202, 204 and DELETE 200 responses do not contain a response body.
  * verify that success (2XX) responses other than 202 and 204 contain a response body.
  */
-export const noResponseBodyRule = createRule({
+export const noResponseBodyRule = createHttpRule({
   name: "no-response-body",
   docs: fileRef.fromPackageRoot("src/rules/no-response-body.md"),
   description:
@@ -20,12 +20,10 @@ export const noResponseBodyRule = createRule({
   },
   create(context) {
     return {
-      operation: (op: Operation) => {
-        if (isTemplateInstance(op) || isTemplatedInterfaceOperation(op)) return;
-
-        const [httpOperation] = getHttpOperation(context.program, op);
+      httpOperation: (httpOperation) => {
         if (httpOperation.verb === "head") return;
 
+        const op = httpOperation.operation;
         const responses = httpOperation.responses;
         const response = responses.find((v) => v.statusCodes !== 204 && v.statusCodes !== 202);
 

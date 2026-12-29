@@ -1,5 +1,4 @@
 import {
-  createRule,
   fileRef,
   getLocationContext,
   isArrayModelType,
@@ -25,7 +24,7 @@ import {
   type ArmOperationKind,
   type ArmResourceOperation,
 } from "../operations.js";
-import { resolveArmResources } from "../resource.js";
+import { createArmRule } from "./arm-rule.js";
 import { containsStatusCode } from "./http-response-utils.js";
 import { getSingleNonNullMember } from "./model-utils.js";
 import { isInternalTypeSpec } from "./utils.js";
@@ -36,7 +35,7 @@ import {
   parseArmRoute,
 } from "./utils/arm-routes.js";
 
-export const modelAsResourceRule = createRule({
+export const modelAsResourceRule = createArmRule({
   name: "model-as-resource",
   description: "Model resource-shaped ARM operations as resource operations.",
   severity: "warning",
@@ -49,8 +48,14 @@ export const modelAsResourceRule = createRule({
     const program = context.program;
     const metadata = createMetadataInfo(program);
     const candidates = new Set<Operation>();
+    const operations = new Map<
+      Operation,
+      { kind: ArmOperationKind; httpOperation: HttpOperation }
+    >();
 
     return {
+      armResourceOperation: collectOperation,
+      armProviderOperation: collectOperation,
       operation(operation) {
         if (
           !isTemplateOperation(operation) &&
@@ -63,21 +68,6 @@ export const modelAsResourceRule = createRule({
         }
       },
       exit() {
-        const provider = resolveArmResources(program);
-        const operations = new Map<
-          Operation,
-          { kind: ArmOperationKind; httpOperation: HttpOperation }
-        >();
-        for (const resource of provider.resources ?? []) {
-          collect([
-            ...Object.values(resource.operations.lifecycle).flatMap((items) => items ?? []),
-            ...resource.operations.lists,
-            ...resource.operations.actions,
-            ...(resource.associatedOperations ?? []),
-          ]);
-        }
-        collect(provider.providerOperations ?? []);
-
         // Actions without an identity operation and standalone provider operations can be
         // absent from the resolved resource graph.
         for (const operation of candidates) {
@@ -158,17 +148,15 @@ export const modelAsResourceRule = createRule({
             format: { verb: httpOperation.verb.toUpperCase(), decorator },
           });
         }
-
-        function collect(items: readonly ArmResourceOperation[]) {
-          for (const item of items) {
-            const existing = operations.get(item.operation);
-            if (existing === undefined || !isRegisteredResourceKind(existing.kind)) {
-              operations.set(item.operation, item);
-            }
-          }
-        }
       },
     };
+
+    function collectOperation(item: ArmResourceOperation) {
+      const existing = operations.get(item.operation);
+      if (existing === undefined || !isRegisteredResourceKind(existing.kind)) {
+        operations.set(item.operation, item);
+      }
+    }
 
     /**
      * `resource` has serialized `id`, `name` and `type`. `untyped` marks collection items with

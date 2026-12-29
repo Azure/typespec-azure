@@ -1,5 +1,5 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 
 const pointOperationVerbs = new Set(["get", "put", "patch", "delete"]);
 const providerAndNamespace = "/providers/[^/]+";
@@ -10,7 +10,7 @@ const pointOperationPathRegExp = new RegExp(
   "i",
 );
 
-export const noQueryInPointOpRule = createRule({
+export const noQueryInPointOpRule = createHttpRule({
   name: "no-query-in-point-op",
   docs: fileRef.fromPackageRoot("src/rules/no-query-in-point-op.md"),
   description: "Point operations must not declare query parameters beyond api-version.",
@@ -21,8 +21,7 @@ export const noQueryInPointOpRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation: (httpOperation) => {
         if (
           !pointOperationVerbs.has(httpOperation.verb) ||
           !isPointOperationPath(httpOperation.path)

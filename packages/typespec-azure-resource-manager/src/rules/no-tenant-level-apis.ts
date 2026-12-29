@@ -1,8 +1,8 @@
-import { createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getAllHttpServices } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, paramMessage } from "@typespec/compiler";
 import { getArmProviderNamespace } from "../namespace.js";
 
-export const noTenantLevelApisRule = createRule({
+export const noTenantLevelApisRule = createHttpRule({
   name: "no-tenant-level-apis",
   docs: fileRef.fromPackageRoot("src/rules/no-tenant-level-apis.md"),
   severity: "warning",
@@ -14,21 +14,16 @@ export const noTenantLevelApisRule = createRule({
   },
   create(context) {
     return {
-      root: (program) => {
-        const [services] = getAllHttpServices(program);
-        for (const service of services) {
-          if (!getArmProviderNamespace(program, service.namespace)) {
-            continue;
-          }
+      httpOperation: (httpOperation, service) => {
+        if (!getArmProviderNamespace(context.program, service.namespace)) {
+          return;
+        }
 
-          for (const httpOperation of service.operations) {
-            if (httpOperation.verb === "put" && isTenantLevelPath(httpOperation.path)) {
-              context.reportDiagnostic({
-                target: httpOperation.operation,
-                format: { name: httpOperation.operation.name },
-              });
-            }
-          }
+        if (httpOperation.verb === "put" && isTenantLevelPath(httpOperation.path)) {
+          context.reportDiagnostic({
+            target: httpOperation.operation,
+            format: { name: httpOperation.operation.name },
+          });
         }
       },
     };

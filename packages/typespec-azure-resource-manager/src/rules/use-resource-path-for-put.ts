@@ -1,16 +1,9 @@
-import {
-  createRule,
-  fileRef,
-  getLocationContext,
-  isTemplateInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
-import { isTemplatedInterfaceOperation } from "./utils.js";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, getLocationContext, paramMessage } from "@typespec/compiler";
 
 const evenSegmentedArmPutPathPattern = /.*\/providers\/\w+\.\w+(\/\w+\/(default|\{\w+\}))+$/;
 
-export const useResourcePathForPutRule = createRule({
+export const useResourcePathForPutRule = createHttpRule({
   name: "use-resource-path-for-put",
   description: "ARM PUT paths must end in resource type and resource name pairs.",
   severity: "warning",
@@ -21,16 +14,12 @@ export const useResourcePathForPutRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
-        if (
-          isTemplateInstance(operation) ||
-          isTemplatedInterfaceOperation(operation) ||
-          getLocationContext(context.program, operation).type !== "project"
-        ) {
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
+        if (getLocationContext(context.program, operation).type !== "project") {
           return;
         }
 
-        const [httpOperation] = getHttpOperation(context.program, operation);
         if (
           httpOperation.verb !== "put" ||
           evenSegmentedArmPutPathPattern.test(httpOperation.path)

@@ -1,5 +1,5 @@
-import { type ModelProperty, type Operation, createRule, fileRef } from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { type ModelProperty, fileRef } from "@typespec/compiler";
 
 function getCaseInsensitiveHeader(
   headers: Record<string, ModelProperty> | undefined,
@@ -19,7 +19,7 @@ function getCaseInsensitiveHeader(
 /**
  * Ensure that LRO 202 responses have a Location Header.
  */
-export const lroLocationHeaderRule = createRule({
+export const lroLocationHeaderRule = createHttpRule({
   name: "lro-location-header",
   docs: fileRef.fromPackageRoot("src/rules/lro-location-header.md"),
   severity: "warning",
@@ -30,8 +30,7 @@ export const lroLocationHeaderRule = createRule({
   },
   create(context) {
     return {
-      operation: (op: Operation) => {
-        const [httpOperation, _] = getHttpOperation(context.program, op);
+      httpOperation: (httpOperation) => {
         const responses = httpOperation.responses;
         for (const response of responses) {
           if (response.statusCodes !== 202) {
@@ -40,7 +39,7 @@ export const lroLocationHeaderRule = createRule({
           for (const resp of response.responses) {
             if (getCaseInsensitiveHeader(resp.headers, "Location") === undefined) {
               context.reportDiagnostic({
-                target: op,
+                target: httpOperation.operation,
               });
               return;
             }

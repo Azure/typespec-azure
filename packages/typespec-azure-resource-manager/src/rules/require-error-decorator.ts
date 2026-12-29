@@ -1,15 +1,8 @@
-import {
-  createRule,
-  fileRef,
-  isErrorModel,
-  isTemplateDeclarationOrInstance,
-  paramMessage,
-} from "@typespec/compiler";
-import { getHttpOperation } from "@typespec/http";
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
+import { fileRef, isErrorModel, paramMessage } from "@typespec/compiler";
 import { matchesStatusCode } from "./http-response-utils.js";
-import { isTemplatedInterfaceOperation } from "./utils.js";
 
-export const requireErrorDecoratorRule = createRule({
+export const requireErrorDecoratorRule = createHttpRule({
   name: "require-error-decorator",
   description: "Require @error on 4xx and 5xx response models, except HEAD 404 responses.",
   severity: "warning",
@@ -20,15 +13,7 @@ export const requireErrorDecoratorRule = createRule({
   },
   create(context) {
     return {
-      operation(operation) {
-        if (
-          isTemplateDeclarationOrInstance(operation) ||
-          isTemplatedInterfaceOperation(operation)
-        ) {
-          return;
-        }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
+      httpOperation(httpOperation) {
         for (const response of httpOperation.responses) {
           const status = response.statusCodes;
           if (
@@ -43,7 +28,7 @@ export const requireErrorDecoratorRule = createRule({
           const end = typeof status === "number" ? status : status.end;
           if (start <= 599 && end >= 400) {
             context.reportDiagnostic({
-              target: operation,
+              target: httpOperation.operation,
               format: { statusCode: start === end ? String(start) : `${start}-${end}` },
             });
           }

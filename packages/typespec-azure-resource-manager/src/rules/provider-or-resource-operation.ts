@@ -1,5 +1,5 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getKeyName,
   getNamespaceFullName,
@@ -10,7 +10,7 @@ import {
   type Namespace,
 } from "@typespec/compiler";
 import { unsafe_Realm as Realm } from "@typespec/compiler/experimental";
-import { getHttpOperation, type HttpOperation } from "@typespec/http";
+import type { HttpOperation } from "@typespec/http";
 import { getParentResource, getSegment } from "@typespec/rest";
 import { isArmProviderNamespace } from "../namespace.js";
 import {
@@ -48,7 +48,7 @@ function createNode(): ResourceNode {
   return { children: new Map(), singletonKeys: new Set() };
 }
 
-export const providerOrResourceOperationRule = createRule({
+export const providerOrResourceOperationRule = createHttpRule({
   name: "provider-or-resource-operation",
   description:
     "Ensure ARM operations are associated with registered resources or explicitly marked as provider operations.",
@@ -92,7 +92,8 @@ export const providerOrResourceOperationRule = createRule({
     }
 
     return {
-      operation(operation) {
+      httpOperation(httpOperation) {
+        const { operation } = httpOperation;
         const container = operation.interface ?? operation.namespace;
         if (
           Realm.realmForType.has(operation) ||
@@ -137,7 +138,6 @@ export const providerOrResourceOperationRule = createRule({
         }
         if (provider) return;
 
-        const [httpOperation] = getHttpOperation(program, operation);
         const kind = classifyOperation(httpOperation, roots.get(service));
         if (kind !== undefined) {
           context.reportDiagnostic({

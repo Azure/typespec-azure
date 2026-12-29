@@ -280,9 +280,9 @@ it("ignores missing bodies, non-model bodies, and missing or non-model propertie
     .toBeValid();
 });
 
-it("checks ordinary project namespaces without provider metadata", async () => {
+it("checks ordinary service namespaces without provider metadata", async () => {
   await tester
-    .expect(`namespace Contoso; ${operation} model Properties { widgetName?: string; }`)
+    .expect(`@service namespace Contoso; ${operation} model Properties { widgetName?: string; }`)
     .toEmitDiagnostics([diagnostic()]);
 });
 

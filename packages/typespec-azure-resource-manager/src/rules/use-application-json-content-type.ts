@@ -1,5 +1,5 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getLocationContext,
   type Interface,
@@ -7,10 +7,10 @@ import {
   type Operation,
   type Program,
 } from "@typespec/compiler";
-import { getHttpOperation, type HttpPayloadBody } from "@typespec/http";
+import type { HttpPayloadBody } from "@typespec/http";
 import { isArmProviderNamespace } from "../namespace.js";
 
-export const useApplicationJsonContentTypeRule = createRule({
+export const useApplicationJsonContentTypeRule = createHttpRule({
   name: "use-application-json-content-type",
   docs: fileRef.fromPackageRoot("src/rules/use-application-json-content-type.md"),
   description:
@@ -22,13 +22,12 @@ export const useApplicationJsonContentTypeRule = createRule({
   },
   create(context) {
     return {
-      operation: (operation) => {
+      httpOperation: (httpOperation) => {
+        const operation = httpOperation.operation;
         const namespace = operation.interface?.namespace ?? operation.namespace;
         if (!isArmProviderNamespace(context.program, namespace)) {
           return;
         }
-
-        const [httpOperation] = getHttpOperation(context.program, operation);
 
         reportInvalidBody(context, operation, httpOperation.parameters.body);
 

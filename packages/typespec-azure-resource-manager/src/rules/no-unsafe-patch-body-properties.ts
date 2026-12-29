@@ -1,5 +1,5 @@
+import { createHttpRule } from "@azure-tools/typespec-azure-core";
 import {
-  createRule,
   fileRef,
   getLifecycleVisibilityEnum,
   getLocationContext,
@@ -14,20 +14,18 @@ import {
   type DiagnosticTarget,
   type Model,
   type ModelProperty,
-  type Operation,
   type Program,
   type Type,
 } from "@typespec/compiler";
 import { $ } from "@typespec/compiler/typekit";
 import {
   createMetadataInfo,
-  getAllHttpServices,
-  getHttpOperation,
   isOrExtendsHttpFile,
   resolveRequestVisibility,
   Visibility,
   type HttpOperation,
   type HttpOperationResponse,
+  type HttpService,
 } from "@typespec/http";
 import { getResourceOperation } from "@typespec/rest";
 import { getArmResource } from "../resource.js";
@@ -40,7 +38,7 @@ import {
 import { getSingleNonNullMember, walkJsonProperties } from "./model-utils.js";
 import { isInternalTypeSpec, isTemplatedInterfaceOperation } from "./utils.js";
 
-export const noUnsafePatchBodyPropertiesRule = createRule({
+export const noUnsafePatchBodyPropertiesRule = createHttpRule({
   name: "no-unsafe-patch-body-properties",
   docs: fileRef.fromPackageRoot("src/rules/no-unsafe-patch-body-properties.md"),
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/no-unsafe-patch-body-properties",
@@ -66,8 +64,6 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
     const lifecycle = getLifecycleVisibilityEnum(program);
     const update = lifecycle.members.get("Update")!;
     const modelProperties = new Map<Model, [string, ModelProperty][]>();
-    const checked = new Set<Operation>();
-    let services: ReturnType<typeof getAllHttpServices>[0] | undefined;
 
     function* propertiesOf(model: Model, visibility: Visibility, isExplicit: boolean) {
       let candidates = modelProperties.get(model);
@@ -86,7 +82,10 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
       }
     }
 
-    function comparisonBody(operation: HttpOperation): ComparisonBody | undefined {
+    function comparisonBody(
+      operation: HttpOperation,
+      service: HttpService,
+    ): ComparisonBody | undefined {
       const associated = getResourceOperation(program, operation.operation)?.resourceType;
       if (associated !== undefined) {
         return { type: associated, isExplicit: false };
@@ -97,11 +96,6 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
           ? response.body
           : undefined;
       }
-      services ??= getAllHttpServices(program)[0];
-      const service = services.find((s) =>
-        s.operations.some((o) => o.operation === operation.operation),
-      );
-      if (service === undefined) return undefined;
       const responses = service.operations
         .filter((o) => o.verb === "get" && o.path === operation.path)
         .flatMap((o) => o.responses);
@@ -147,9 +141,9 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
       return typekit.type.isAssignableTo(patch, resource);
     }
 
-    function checkOperation(operation: Operation) {
-      if (checked.has(operation)) return;
-      checked.add(operation);
+    function checkOperation(http: HttpOperation, service: HttpService) {
+      if (http.verb !== "patch") return;
+      const { operation } = http;
       if (isTemplateDeclarationOrInstance(operation) || isTemplatedInterfaceOperation(operation)) {
         return;
       }
@@ -164,8 +158,6 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
       ) {
         return;
       }
-      const [http] = getHttpOperation(program, operation);
-      if (http.verb !== "patch") return;
       const associated = getResourceOperation(program, operation)?.resourceType;
       const isArmResourcePatch =
         associated !== undefined && getArmResource(program, associated) !== undefined;
@@ -200,7 +192,7 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
           return;
         }
       }
-      const resource = comparisonBody(http);
+      const resource = comparisonBody(http, service);
       const active: TraversalFrame[] = [];
 
       function report(
@@ -423,11 +415,7 @@ export const noUnsafePatchBodyPropertiesRule = createRule({
     }
 
     return {
-      interface: (iface) => {
-        if (isTemplateDeclarationOrInstance(iface)) return;
-        for (const operation of iface.operations.values()) checkOperation(operation);
-      },
-      operation: checkOperation,
+      httpOperation: checkOperation,
     };
   },
 });
