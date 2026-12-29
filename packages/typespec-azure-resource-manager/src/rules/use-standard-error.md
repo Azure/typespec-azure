@@ -52,9 +52,8 @@ interface Widgets {
 
 ## Customizing the provider operations interface
 
-When supplying an error type to `Legacy.Operations`, use the standard
-`CommonTypes.ErrorResponse`. A custom error produces a warning on the interface
-that exposes the provider operations.
+`Legacy.Operations` uses the standard `CommonTypes.ErrorResponse` by default.
+A custom error produces a warning on the interface that exposes the provider operations.
 
 ### ❌ Incorrect
 
@@ -71,8 +70,7 @@ interface Operations extends Azure.ResourceManager.Legacy.Operations<Error = Leg
 ### ✅ Correct
 
 ```tsp
-interface Operations
-  extends Azure.ResourceManager.Legacy.Operations<Error = CommonTypes.ErrorResponse> {}
+interface Operations extends Azure.ResourceManager.Legacy.Operations {}
 ```
 
 ## LintDiff Equivalent
