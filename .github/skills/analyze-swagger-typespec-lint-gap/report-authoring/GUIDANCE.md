@@ -314,6 +314,21 @@ When the denominator is established but some matching is pending, a conservative
 coverage interval is allowed only with separately justified minimum and maximum
 matches. Name it accurately: valid-key coverage is not operation-level recall.
 
+An unfinished matching ledger is not proof that a numerical assessment is
+impossible. Complete the bounded case investigation before retaining an unknown
+percentage. When `N` valid original groups and `U` confirmed uncovered groups use
+the same scope, `(N - U) / N` supplies an upper bound, not an exact result.
+Known gaps remain in the denominator; fixing them is not a prerequisite to
+measuring current coverage.
+
+For a proposed same-check match, inspect the actual source semantic target,
+selected operation or payload relationship, API version, original predicate and
+retained Swagger node. Exact target recovery is supporting evidence, not the
+validity decision itself. A complete global source/emitter bijection is not
+required when the claimed individual violation has a demonstrated unambiguous
+relationship. Preserve unrelated findings and raw multiplicity. See the
+[numeric-coverage recovery cases](numeric-coverage-cases.md).
+
 **Grouped difference** is valid Swagger groups minus valid
 TypeSpec groups, using Coverage's same populations. For supported intervals
 `Smin..Smax` and `Tmin..Tmax`, the count-difference interval is
