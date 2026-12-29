@@ -26,9 +26,9 @@ Several emitter options were removed because only one value was ever supported. 
 
 The package is tested through vitest projects (see `vitest.config.ts`):
 
-- `test-next` — `test-next/**` (modern unit tests).
-- `unit-modular` — `test/modular-unit/**` (Modular unit tests; Azure).
-- `integration-azure-modular` — `test/azure-modular-integration/**` (Modular spector e2e).
+- `test-next` — `test-next/**` (unit tests for helpers and runtime behavior).
+- `unit-modular` — `test/modular-unit/**` (modular codegen scenario tests; Azure).
+- `integration-azure-modular` — `test/azure-modular-integration/**` (Spector mock-server e2e tests only; no custom `httpClient` mocks or non-Spector cases).
 
 Run them with `pnpm test-next`, `pnpm unit-test` (runs the modular unit project), and `pnpm integration-test-ci`. There is intentionally no non-Azure integration project — coverage for those scenarios is a superset within `test/azure-modular-integration`. Prefer testing legacy or compatibility emitter flags in `test-next` or `unit-modular` tests rather than adding duplicate Spector e2e fixtures.
 
