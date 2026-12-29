@@ -10,6 +10,28 @@ ARM resource providers must use explicitly defined property types instead of dic
 
 This rule corresponds to the LintDiff rule [AvoidAdditionalProperties](https://github.com/Azure/azure-openapi-validator/blob/main/docs/avoid-additional-properties.md).
 
+## ❌ Incorrect
+
+```tsp
+model Address {
+  address: Record<string>;
+  city: string;
+  state: string;
+}
+```
+
+## ✅ Correct
+
+```tsp
+model Address {
+  street: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+}
+```
+
 ## ❌ Incorrect: Resource dictionary property
 
 ```tsp
