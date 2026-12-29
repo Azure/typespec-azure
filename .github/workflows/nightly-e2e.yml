@@ -27,9 +27,8 @@ concurrency:
 # 1. Add a `test:<lang>:e2e` script to your emitter's package.json
 # 2. Add an entry to the matrix below with:
 #    - name, lang, package-filter, working-directory
-#    - mise-install-args: tools to install via mise (e.g., "python uv")
-#      Java uses the shared setup-java action for runtime setup and Maven caching.
 #    - run-prepare / run-regenerate: set to true if the package has those scripts
+# 3. Add a language-specific setup step if needed, using a shared action when available.
 # ============================================================================
 
 jobs:
@@ -44,7 +43,6 @@ jobs:
             lang: python
             package-filter: "@azure-tools/typespec-python"
             working-directory: packages/typespec-python
-            mise-install-args: "python uv"
             run-prepare: true
             run-regenerate: true
             # Core packages excluded from the pnpm workspace that must be
@@ -88,17 +86,8 @@ jobs:
         with:
           node-version: "22.x"
 
-      # --- Language-specific setup via mise ---
-
-      - name: Setup language runtime
-        if: matrix.mise-install-args
-        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
-        with:
-          version: "2026.10.19"
-          install_args: ${{ matrix.mise-install-args }}
-        env:
-          # Install selected tools without regenerating cross-platform lock entries.
-          MISE_LOCKFILE_MODE: merge
+      - uses: ./.github/actions/setup-python
+        if: matrix.lang == 'python'
 
       - uses: ./.github/actions/setup-java
         if: matrix.lang == 'java'
