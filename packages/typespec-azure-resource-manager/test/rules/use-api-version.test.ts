@@ -11,6 +11,13 @@ import { useApiVersionRule } from "../../src/rules/use-api-version.js";
 let runner: TesterInstance;
 let tester: LinterRuleTester;
 
+const missingApiVersion = {
+  code: "@azure-tools/typespec-azure-resource-manager/use-api-version",
+  severity: "warning" as const,
+  message:
+    "All Resource operations must use an api-version parameter. Please include Azure.ResourceManager.ApiVersionParameter in the operation parameter list using the spread (...ApiVersionParameter) operator, or using one of the common resource parameter models.",
+};
+
 beforeEach(async () => {
   runner = await Tester.createInstance();
   tester = createLinterRuleTester(
@@ -113,4 +120,111 @@ it("doesn't emit diagnostic for operation templates", async () => {
     `,
     )
     .toBeValid();
+});
+
+it("reports an inherited endpoint with no API-version parameter", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      interface Reads<T> {
+        /*target*/@get read(@path name: string): T;
+      }
+
+      @route("/providers/Microsoft.Contoso/widgets/{name}")
+      interface Widgets extends Reads<string> {}
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      ...missingApiVersion,
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("reports an inherited endpoint with only an API-version header", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      interface Reads<T> {
+        /*target*/@get read(
+          @path name: string,
+          @header("api-version") apiVersion: string
+        ): T;
+      }
+
+      @route("/providers/Microsoft.Contoso/widgets/{name}")
+      interface Widgets extends Reads<string> {}
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      ...missingApiVersion,
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("accepts an inherited endpoint using the common ApiVersionParameter", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      interface Reads<T> {
+        @get read(@path name: string, ...ApiVersionParameter): T;
+      }
+
+      @route("/providers/Microsoft.Contoso/widgets/{name}")
+      interface Widgets extends Reads<string> {}
+      `,
+    )
+    .toBeValid();
+});
+
+it("reports a concrete operation alias without reporting its template source", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      @get
+      @route("/providers/Microsoft.Contoso/widgets/{name}")
+      op Read<T>(@path name: string): T;
+
+      /*target*/op read is Read<string>;
+      `,
+    )
+    .toEmitDiagnostics((result) => ({
+      ...missingApiVersion,
+      pos: result.pos.target.pos,
+    }));
+});
+
+it("reports each inherited endpoint even when they share an authored target", async () => {
+  await tester
+    .expect(
+      `
+      @armProviderNamespace
+      namespace Microsoft.Contoso;
+
+      interface Reads<T> {
+        /*target*/@get read(@path name: string): T;
+      }
+
+      @route("/providers/Microsoft.Contoso/widgets/{name}")
+      interface Widgets extends Reads<string> {}
+
+      @route("/providers/Microsoft.Contoso/gadgets/{name}")
+      interface Gadgets extends Reads<string> {}
+      `,
+    )
+    .toEmitDiagnostics((result) => [
+      { ...missingApiVersion, pos: result.pos.target.pos },
+      { ...missingApiVersion, pos: result.pos.target.pos },
+    ]);
 });

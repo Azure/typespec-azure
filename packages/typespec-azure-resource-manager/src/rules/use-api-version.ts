@@ -1,5 +1,5 @@
 import type { Model, ModelProperty, Operation, Program } from "@typespec/compiler";
-import { createRule, isTemplateInstance } from "@typespec/compiler";
+import { createRule, isTemplateDeclarationOrInstance } from "@typespec/compiler";
 import { getNamespaceName, getSourceModel, isTemplatedInterfaceOperation } from "./utils.js";
 
 export const useApiVersionRule = createRule({
@@ -15,7 +15,10 @@ export const useApiVersionRule = createRule({
   create(context) {
     return {
       operation: (operation: Operation) => {
-        if (!isTemplateInstance(operation) && !isTemplatedInterfaceOperation(operation)) {
+        if (
+          !isTemplateDeclarationOrInstance(operation) &&
+          !isTemplatedInterfaceOperation(operation)
+        ) {
           const parameters: Model = operation.parameters;
           if (
             parameters === undefined ||
