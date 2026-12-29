@@ -150,6 +150,35 @@ the complete saved-input multiset audit.
 
 ## Evidence and validation requirements
 
+### PATCH field and ancestor identity controls
+
+The [reviewed PATCH assessment](https://github.com/msyyc/typespec-azure/blob/710967ab4563708ae4249fede928286af5729cb9/migration-evidence/tasks/pr5294/migration.md)
+required correcting three numerical-admission errors before publication:
+
+- Preserve distinct original parent scopes. A reduced parent/scope key merged
+  28 separate reported check groups; equal normalized names were not evidence of
+  the same original target.
+- Compare complete field paths and their actual source/body owners. SQL
+  `currentSku` must not receive coverage credit from an unrelated `sku.name`
+  warning on the same operation.
+- Assess request applicability through the whole schema ancestry. A child can
+  be non-Read-only while its containing property is Read-only. Inspect actual
+  selected visibility, references and ancestor annotations before counting the
+  original request violation as valid or a missing TypeSpec check.
+
+The [verified source/schema cases](https://github.com/msyyc/typespec-azure/blob/710967ab4563708ae4249fede928286af5729cb9/migration-evidence/tasks/pr5294/verified-reusable-cases.json),
+[complete case ledger](https://github.com/msyyc/typespec-azure/blob/710967ab4563708ae4249fede928286af5729cb9/migration-evidence/tasks/pr5294/numeric-cases.json)
+and [case analysis](https://github.com/msyyc/typespec-azure/blob/710967ab4563708ae4249fede928286af5729cb9/migration-evidence/tasks/pr5294/case-analysis.md)
+retain the distinctions and remaining required gaps. Twenty-six focused
+regressions and independent review supported the corrected scoped report.
+These case controls do not approve a universal normalization or individual-field
+parity from reported-check-group recall.
+
+Complete the case records as well as the headline table: a confirmed warning
+must not retain a stale pending label or active blocker. Source-only examples
+must use their own source/scope witness; do not transplant a different emitted
+schema or claim absent annotations to explain them.
+
 The starting-state evidence is pinned in the
 [anonymous main report](https://github.com/msyyc/typespec-azure/blob/d4e37e4b359abd3ccd33443d2a113943152ed1e6/migration-evidence/tasks/avoid-anonymous-types/migration.md),
 [complete source cases](https://github.com/msyyc/typespec-azure/blob/d4e37e4b359abd3ccd33443d2a113943152ed1e6/migration-evidence/tasks/avoid-anonymous-types/complete-cases.json)
