@@ -1,6 +1,8 @@
 import { Tester } from "#test/tester.js";
+import { getSourceLocation } from "@typespec/compiler";
 import {
   createLinterRuleTester,
+  t,
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
@@ -76,6 +78,128 @@ it("accepts the standard error from ARM templates", async () => {
       `,
     )
     .toBeValid();
+});
+
+it("targets the authored interface for an inherited provider operation with a custom error", async () => {
+  await tester
+    .expect(
+      t.code`
+        @service
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        @error model LegacyError { code: string; message: string; }
+        interface ${t.interface("Operations")} extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, LegacyError
+        > {}
+      `,
+    )
+    .toEmitDiagnostics(({ Operations }) => {
+      const { pos, end } = getSourceLocation(Operations);
+      return { ...diagnostic, pos, end };
+    });
+});
+
+it("accepts the standard error on an inherited provider operation", async () => {
+  await tester
+    .expect(
+      `
+        @service
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        interface Operations extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, CommonTypes.ErrorResponse
+        > {}
+      `,
+    )
+    .toBeValid();
+});
+
+it("reports independent inherited provider operations sharing a library declaration", async () => {
+  await tester
+    .expect(
+      t.code`
+        @service @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.First {
+          @error model LegacyError { code: string; message: string; }
+          interface ${t.interface("First")} extends Azure.ResourceManager.Legacy.Operations<
+            ArmResponse<CommonTypes.OperationListResult>, LegacyError
+          > {}
+        }
+        @service @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Second {
+          @error model LegacyError { code: string; message: string; }
+          interface ${t.interface("Second")} extends Azure.ResourceManager.Legacy.Operations<
+            ArmResponse<CommonTypes.OperationListResult>, LegacyError
+          > {}
+        }
+      `,
+    )
+    .toEmitDiagnostics(({ First, Second }) =>
+      [First, Second].map((target) => {
+        const { pos, end } = getSourceLocation(target);
+        return { ...diagnostic, pos, end };
+      }),
+    );
+});
+
+it.each([false, true])(
+  "reports only the malformed inherited provider operation, valid first: %s",
+  async (validFirst) => {
+    const valid = `
+      @service @armProviderNamespace
+      @armCommonTypesVersion(CommonTypes.Versions.v5)
+      namespace Microsoft.Valid {
+        interface Operations extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, CommonTypes.ErrorResponse
+        > {}
+      }
+    `;
+    const invalid = `
+      @service @armProviderNamespace
+      @armCommonTypesVersion(CommonTypes.Versions.v5)
+      namespace Microsoft.Invalid {
+        @error model LegacyError { code: string; message: string; }
+        /*target*/interface Operations extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, LegacyError
+        > {}
+      }
+    `;
+    await tester
+      .expect(validFirst ? valid + invalid : invalid + valid)
+      .toEmitDiagnostics(({ pos }) => ({ ...diagnostic, pos: pos.target.pos }));
+  },
+);
+
+it("targets the authored interface when an inherited provider operation has no marked error", async () => {
+  await tester
+    .expect(
+      t.code`
+        @service
+        @armProviderNamespace
+        @armCommonTypesVersion(CommonTypes.Versions.v5)
+        namespace Microsoft.Contoso;
+
+        model Unmarked { @statusCode status: 400; @body body: string; }
+        interface ${t.interface("Operations")} extends Azure.ResourceManager.Legacy.Operations<
+          ArmResponse<CommonTypes.OperationListResult>, Unmarked
+        > {}
+      `,
+    )
+    .toEmitDiagnostics(({ Operations }) => {
+      const { pos, end } = getSourceLocation(Operations);
+      return {
+        ...diagnostic,
+        message: useStandardErrorRule.messages.missingErrorResponse,
+        pos,
+        end,
+      };
+    });
 });
 
 it.each(["SpreadError", "CopiedError"])(
@@ -340,13 +464,16 @@ it("checks operations without a service decorator", async () => {
 it("reports a shared operation declaration once across template instantiations", async () => {
   await tester
     .expect(
-      `${header}
-        interface Actions<T> { @route("/run") op run is Request<T>; }
+      t.code`${header}
+        interface Actions<T> { @route("/run") op ${t.op("run")} is Request<T>; }
         @route("/one") interface One extends Actions<string> {}
         @route("/two") interface Two extends Actions<int32> {}
       `,
     )
-    .toEmitDiagnostics([diagnostic]);
+    .toEmitDiagnostics(({ run }) => {
+      const { pos, end } = getSourceLocation(run);
+      return { ...diagnostic, pos, end };
+    });
 });
 
 it.each([
