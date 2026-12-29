@@ -284,6 +284,116 @@ describe("DELETE response bodies", () => {
   });
 });
 
+describe("operation templates and inherited endpoints", () => {
+  it("reports once on a concrete operation-template alias", async () => {
+    await tester
+      .expect(
+        `
+          @armProviderNamespace
+          namespace Microsoft.Contoso;
+
+          model Widget { name: string; }
+
+          @put
+          op Write<T>(@body body: T): { @statusCode _: 200 };
+
+          /*target*/@route("/providers/Microsoft.Contoso/widgets")
+          op write is Write<Widget>;
+        `,
+      )
+      .toEmitDiagnostics((result) => ({
+        code: "@azure-tools/typespec-azure-resource-manager/no-response-body",
+        message:
+          "The body of responses with success (2xx) status codes other than 202 and 204 should not be empty.",
+        pos: result.pos.target.pos,
+      }));
+  });
+
+  it("reports an empty 200 response on a PUT inherited from a generic interface", async () => {
+    await tester
+      .expect(
+        `
+          @armProviderNamespace
+          namespace Microsoft.Contoso;
+
+          model Widget { name: string; }
+
+          interface Writes<T> {
+            /*target*/@put write(@path name: string, @body body: T): { @statusCode _: 200 };
+          }
+
+          @route("/providers/Microsoft.Contoso/widgets/{name}")
+          interface Widgets extends Writes<Widget> {}
+        `,
+      )
+      .toEmitDiagnostics((result) => ({
+        code: "@azure-tools/typespec-azure-resource-manager/no-response-body",
+        message:
+          "The body of responses with success (2xx) status codes other than 202 and 204 should not be empty.",
+        pos: result.pos.target.pos,
+      }));
+  });
+
+  it("accepts a body-bearing 200 response on an inherited PUT", async () => {
+    await tester
+      .expect(
+        `
+          @armProviderNamespace
+          namespace Microsoft.Contoso;
+
+          model Widget { name: string; }
+
+          interface Writes<T> {
+            @put write(@path name: string, @body body: T): {
+              @statusCode _: 200;
+              @body body: T;
+            };
+          }
+
+          @route("/providers/Microsoft.Contoso/widgets/{name}")
+          interface Widgets extends Writes<Widget> {}
+        `,
+      )
+      .toBeValid();
+  });
+
+  it("reports independently on inherited endpoints sharing an operation declaration", async () => {
+    await tester
+      .expect(
+        `
+          @armProviderNamespace
+          namespace Microsoft.Contoso;
+
+          model Widget { name: string; }
+
+          interface Writes<T> {
+            /*target*/@put write(@path name: string, @body body: T): { @statusCode _: 200 };
+          }
+
+          @route("/providers/Microsoft.Contoso/widgets/{name}")
+          interface Widgets extends Writes<Widget> {}
+
+          @route("/providers/Microsoft.Contoso/otherWidgets/{name}")
+          interface OtherWidgets extends Writes<Widget> {}
+        `,
+      )
+      .toEmitDiagnostics((result) => [
+        {
+          code: "@azure-tools/typespec-azure-resource-manager/no-response-body",
+          message:
+            "The body of responses with success (2xx) status codes other than 202 and 204 should not be empty.",
+          pos: result.pos.target.pos,
+        },
+        {
+          code: "@azure-tools/typespec-azure-resource-manager/no-response-body",
+          message:
+            "The body of responses with success (2xx) status codes other than 202 and 204 should not be empty.",
+          pos: result.pos.target.pos,
+        },
+      ]);
+  });
+});
+
 it.each([
   ["delete", 202],
   ["delete", 204],

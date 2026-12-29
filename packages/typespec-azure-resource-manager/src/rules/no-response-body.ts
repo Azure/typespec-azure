@@ -1,4 +1,9 @@
-import { createRule, fileRef, isTemplateInstance, type Operation } from "@typespec/compiler";
+import {
+  createRule,
+  fileRef,
+  isTemplateDeclarationOrInstance,
+  type Operation,
+} from "@typespec/compiler";
 import { getHttpOperation, type HttpOperationResponse } from "@typespec/http";
 import { isTemplatedInterfaceOperation } from "./utils.js";
 /**
@@ -21,7 +26,7 @@ export const noResponseBodyRule = createRule({
   create(context) {
     return {
       operation: (op: Operation) => {
-        if (isTemplateInstance(op) || isTemplatedInterfaceOperation(op)) return;
+        if (isTemplateDeclarationOrInstance(op) || isTemplatedInterfaceOperation(op)) return;
 
         const [httpOperation] = getHttpOperation(context.program, op);
         if (httpOperation.verb === "head") return;
