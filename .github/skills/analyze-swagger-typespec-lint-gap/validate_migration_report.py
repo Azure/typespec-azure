@@ -314,7 +314,9 @@ def validate_report(
         errors.append("Reader-facing prose uses 'native'; use 'TypeSpec linter' instead.")
 
     # Relative link integrity checks
-    for _, target in MD_LINK_RE.findall(text):
+    link_text = FENCED_CODE_RE.sub(lambda match: " " * len(match[0]), text)
+    link_text = INLINE_CODE_RE.sub(lambda match: " " * len(match[0]), link_text)
+    for _, target in MD_LINK_RE.findall(link_text):
         if target.startswith("http://") or target.startswith("https://"):
             continue
         clean, _, fragment = target.partition("#")

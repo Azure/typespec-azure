@@ -78,6 +78,11 @@ For qualifying improvements:
    an ordinary worktree and discover publication incompatibility afterward. Leave
    primary rule, promotion, and review worktrees untouched. Do not carry over
    primary-workflow commits or cherry-pick a mixed commit.
+   For a skill-only checkout, prefer `git worktree add --no-checkout` followed by
+   a sparse checkout of the required `.github/skills/` paths and instruction/config
+   files. A full checkout can materialize tens of thousands of unrelated fixtures.
+   Verify the fetched base and clean index after population; sparse checkout must
+   not hide a changed file or waive complete-diff checks.
 3. Read the current skills and supporting documents in that worktree and
    recheck the evidence gate. Skip improvements already present or no longer
    applicable. Change only relevant skill instructions and supporting skill

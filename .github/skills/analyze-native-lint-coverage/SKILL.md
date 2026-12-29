@@ -77,12 +77,22 @@ Explicit acceptance in native code is not approval to retire a different
 original requirement. Do not infer full coverage from a smaller rule's matched
 slice or from the presence of several plausible rule IDs.
 
-For already-merged rules that share the exact same candidate, frozen specs
-commit, and pinned shared Swagger baseline, pass `--batch-manifest <json-path>`
+For already-merged rules, or explicitly requested standalone assessments of
+unmerged rules, that share the exact same candidate, injected compiler/library
+closure, frozen specs commit, activation/alignment policy, and pinned shared
+Swagger baseline, pass `--batch-manifest <json-path>`
 with `--scope source` to compile each project once and emit independent
 per-entry `coverage.json` / `coverage.md` reports under `entries/<id>/`. Each
 entry still obeys the strict `1:1`, `1:M`, or `M:1` rule (general many-to-many
 entries remain rejected).
+
+This does not change the merged-and-enabled eligibility of the queue's
+`--mode evidence-only` flow. Different PR heads are separate candidate groups,
+even when their target rule files or specs commits match. Do not silently create
+a combined synthetic candidate to reduce compilation time. Capture each approved
+head once for its required target set and reuse its scoped results across reports.
+Use [bulk report refresh](../analyze-swagger-typespec-lint-gap/bulk-refresh.md)
+to inventory saved captures and justified new runs before execution.
 
 For already-enabled rules whose violations in `azure-rest-api-specs` are hidden
 behind authored `#suppress` directives, pass `--capture-suppressed true`. The

@@ -149,6 +149,23 @@ class ValidateMigrationReportTests(unittest.TestCase):
             errs = MODULE.validate_report(md_path)
             self.assertTrue(any("runs/run-1/manifest.json" in e for e in errs))
 
+    def test_code_examples_do_not_create_relative_links(self):
+        example = (
+            '\n```json\n{"pattern": "^[a-zA-Z](?:[a-zA-Z0-9]*[a-zA-Z])?$"}\n```\n'
+            '`[example](not-a-link.md)`\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            report = VALID_REPORT.replace("## Notes", example + "\n## Notes")
+            self.assertEqual(MODULE.validate_report(write_fixture(Path(tmp), report)), [])
+
+    def test_real_relative_link_with_code_label_still_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = VALID_REPORT.replace(
+                "## Notes", "[`missing`](missing.md)\n\n## Notes"
+            )
+            errors = MODULE.validate_report(write_fixture(Path(tmp), report))
+            self.assertTrue(any("missing.md" in error for error in errors), errors)
+
     def test_unknown_totals_and_partial_subtotals_pass(self):
         partial = (
             VALID_REPORT.replace("| 5 | 7 | 100% | 6 | 1,200 |", "| N/A | N/A | N/A | 6 | N/A |")

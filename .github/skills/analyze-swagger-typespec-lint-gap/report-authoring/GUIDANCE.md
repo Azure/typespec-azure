@@ -21,6 +21,16 @@ formatting-only unless the user explicitly limits it to formatting.
 
 ## Authoring sequence
 
+Before authoring, check the latest report and all member notes against this
+contract and their declared evidence scope. Leave an already compliant report
+unchanged when no requested source, evidence or analytical change is needed.
+Record its pinned revision, checks and skip reason in the task ledger. Six
+headings alone do not establish compliance or current-source validity.
+For a collection refresh, put this check-and-skip gate in the plan and follow
+[bulk report refresh](../bulk-refresh.md) before requesting new corpus work.
+The whole-report rewrite requirements below apply to reports that need changes,
+not to verified unchanged entries.
+
 1. Pin the source report and its detailed evidence before a refresh. Establish
    the applicable requirement, all Swagger members, every assessed TypeSpec rule, selection
    and version policy, suppression capture, assessed revisions and grouping key.
@@ -319,6 +329,10 @@ separately and do not confuse it with valid grouped findings.
 - Read the whole report, member reports and linked conclusions against the pinned
   source. Preserve analysis, examples, cause mechanisms, issues and overlapping
   limits, not merely headings. Replace stale conclusions throughout.
+  Check `evidence-details.md`, case notes and their backlinks after rewriting the
+  main report: old totals and opposite scope classifications must be corrected
+  or explicitly marked superseded. Main/member presentation validation alone is
+  not a recursive consistency check of those supporting conclusions.
 - Check the five Coverage metrics and project/file bases, exact seven-row order,
   symmetric common overlap, plain comparison count cells, glossary sentence,
   link-only present PR fields, omission of empty Enablement PR, Notes placement, independent validity,
