@@ -5,7 +5,7 @@ import {
   type LinterRuleTester,
   type TesterInstance,
 } from "@typespec/compiler/testing";
-import { beforeEach, it } from "vitest";
+import { beforeEach, describe, it } from "vitest";
 import { noEmptyPostResponseRule } from "../../src/rules/no-empty-post-response.js";
 
 const header = `
@@ -146,4 +146,181 @@ it("rejects an explicit void body in the synchronous ARM action response", async
       `,
     )
     .toEmitDiagnostics(({ hire }) => expected(hire));
+});
+
+describe("custom ARM operations", () => {
+  const provider = `
+    @service @armProviderNamespace
+    namespace Microsoft.Contoso;
+  `;
+
+  it("reports an empty 200 on a custom namespace POST", async () => {
+    await tester
+      .expect(
+        `${provider}
+        @post @route("/providers/Microsoft.Contoso/start")
+        op /*invoke*/invoke(): { @statusCode statusCode: 200; } | ErrorResponse;
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("checks custom POSTs in child ARM namespaces", async () => {
+    await tester
+      .expect(
+        `${provider}
+        namespace Custom {
+          @post @route("/providers/Microsoft.Contoso/start")
+          op /*invoke*/invoke(): OkResponse | ErrorResponse;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("checks a custom interface POST without a resource association", async () => {
+    await tester
+      .expect(
+        `${provider}
+        interface CustomActions {
+          @post @route("/providers/Microsoft.Contoso/start")
+          /*invoke*/invoke(): OkResponse | ErrorResponse;
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it.each([
+    ["a payload", "{ @statusCode statusCode: 200; result: string; }"],
+    ["a bodyless 204", "NoContentResponse"],
+  ])("accepts custom POSTs with %s", async (_name, response) => {
+    await tester
+      .expect(
+        `${provider}
+        @post @route("/providers/Microsoft.Contoso/start")
+        op invoke(): ${response} | ErrorResponse;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("excludes a non-ARM service POST", async () => {
+    await tester
+      .expect(
+        `
+        @service namespace Contoso.DataPlane;
+        @post @route("/start")
+        op invoke(): OkResponse | ErrorResponse;
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("checks a concrete operation template alias once", async () => {
+    await tester
+      .expect(
+        `${provider}
+        @post @route("/providers/Microsoft.Contoso/start")
+        op Start<Response>(): Response | ErrorResponse;
+        op /*invoke*/invoke is Start<OkResponse>;
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("checks a concrete alias of a generic interface operation once", async () => {
+    await tester
+      .expect(
+        `${provider}
+        interface Actions<Response> {
+          @post @route("/providers/Microsoft.Contoso/start")
+          invoke(): Response | ErrorResponse;
+        }
+        alias ConcreteActions = Actions<OkResponse>;
+        op /*invoke*/invoke is ConcreteActions.invoke;
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("checks an exposed operation inherited from a templated interface", async () => {
+    await tester
+      .expect(
+        `${provider}
+        interface Actions<Response> {
+          @post @route("/providers/Microsoft.Contoso/start")
+          /*invoke*/invoke(): Response | ErrorResponse;
+        }
+        interface CustomActions extends Actions<OkResponse> {}
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("checks an operation inherited into an ARM interface from another namespace", async () => {
+    await tester
+      .expect(
+        `
+        namespace Shared {
+          interface Actions<Response> {
+            @post @route("/providers/Microsoft.Contoso/start")
+            /*invoke*/invoke(): Response | ErrorResponse;
+          }
+        }
+        @service @armProviderNamespace
+        namespace Microsoft.Contoso {
+          interface CustomActions extends Shared.Actions<OkResponse> {}
+        }
+      `,
+      )
+      .toEmitDiagnostics(({ invoke }) => expected(invoke));
+  });
+
+  it("excludes an operation inherited into a non-ARM interface", async () => {
+    await tester
+      .expect(
+        `
+        @service @armProviderNamespace
+        namespace Microsoft.Contoso {
+          interface Actions<Response> {
+            @post @route("/providers/Microsoft.Contoso/start")
+            invoke(): Response | ErrorResponse;
+          }
+        }
+        @service
+        namespace Contoso.DataPlane {
+          interface CustomActions extends Microsoft.Contoso.Actions<OkResponse> {}
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("excludes a custom provider LRO with a bodyless 200", async () => {
+    await tester
+      .expect(
+        `${provider}
+        @armResourceOperations
+        interface CustomActions {
+          invoke is ArmProviderActionAsync<Response = OkResponse>;
+        }
+      `,
+      )
+      .toBeValid();
+  });
+
+  it("reports both operations sharing a bodyless response", async () => {
+    await tester
+      .expect(
+        `${provider}
+        model EmptyResponse { @statusCode statusCode: 200; }
+        @post @route("/providers/Microsoft.Contoso/start")
+        op /*start*/start(): EmptyResponse | ErrorResponse;
+        @post @route("/providers/Microsoft.Contoso/stop")
+        op /*stop*/stop(): EmptyResponse | ErrorResponse;
+      `,
+      )
+      .toEmitDiagnostics(({ start, stop }) => [expected(start), expected(stop)]);
+  });
 });
