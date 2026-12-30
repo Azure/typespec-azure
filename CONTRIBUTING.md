@@ -24,16 +24,29 @@ mise is recommended but not required; if you use another version manager,
 install the versions declared in `mise.toml` and the pnpm version declared by
 the `packageManager` field in `package.json`.
 
-The Python CI setup action uses the Python and uv versions declared in
-`mise.toml`. After updating either version, run `pnpm deps fix` to sync the
-action. `pnpm deps check` reports version drift as part of the CI consistency
+This repository pins pnpm independently of `core`; `pnpm deps fix` syncs dependency
+versions and overrides from `core` without replacing the package manager pin.
+
+Use the pinned pnpm version when updating dependencies. `pnpm install` and
+`pnpm add` automatically deduplicate the lockfile across the workspace, including
+`core`. After resolving a lockfile merge, run `pnpm install` and commit the
+updated `pnpm-lock.yaml`. CI checks this with `pnpm dedupe --check`; run
+`pnpm dedupe` to fix a failure.
+
+Use `pnpm run change` for Chronus commands; `pnpm change` is a built-in pnpm
+command as of pnpm 12.
+
+The shared CI setup actions use the Python, uv, and Java versions declared in
+`mise.toml`. After updating any of these versions, run `pnpm deps fix` to sync
+the actions. `pnpm deps check` reports version drift as part of the CI consistency
 checks.
 
 Java builds in GitHub Actions use the shared `.github/actions/setup-java` action
-to select the JDK and Maven versions from mise without changing the job's Node.js
-version. Maven dependencies are cached by OS, architecture, tool configuration,
-the pinned Java generator sources and patch, and package POMs. CI also runs on
-`main` pushes to populate caches that pull requests can restore.
+to install Microsoft OpenJDK without changing the job's Node.js version, and use
+the Maven preinstalled on GitHub-hosted runners.
+Maven dependencies are cached by OS, architecture, the setup action, the pinned
+Java generator sources and patch, and package POMs. CI also runs on `main` pushes
+to populate caches that pull requests can restore.
 
 Workspace builds use native TypeScript 7 through the root `typescript-native`
 dependency, which provides `tsc` to package scripts. The `typescript` catalog entry
@@ -330,6 +343,7 @@ Do the following to publish a new release:
    - Review and edit the notes in the resulting TypeSpec and TypeSpec-Azure publish PRs.
    - This creates `publish/xxxxxx` branches for TypeSpec-Azure and TypeSpec repos.
    - If it works you'll get a message like this: `Success! Push publish/kvd01q9v branches and send PRs.`
+   - Progress headings identify each phase, and command output is labeled with its repository. Success is reported only after builds, sample regeneration, and commits finish.
 
    - Double-check that updated version numbers are correct. Running the tool multiple times will increment the version number multiple times as well.
 
@@ -380,7 +394,7 @@ Depending on the package where the fix needs to go do this on the `Microsoft/typ
 
 1. (only have not done for this sprint yet) Find the commit from the last release and make a new branch called `release/<sprint-name>` at that commit. For example `release/october-2022`. Push the branch to `upstream`.
 1. Make a new branch with your fix like any other bug fix or new feature
-1. Run `pnpm change add` or use the link in the PR comment to make the comment
+1. Run `pnpm run change add` or use the link in the PR comment to make the comment
 1. Make a new PR from that branch targeting the `release/xyz` branch
 1. Wait for CI & approval, then squash merge
 

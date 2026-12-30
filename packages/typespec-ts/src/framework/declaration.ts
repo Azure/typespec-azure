@@ -13,7 +13,7 @@ import {
   TypeAliasDeclaration,
   type TypeAliasDeclarationStructure,
 } from "ts-morph";
-import { useBinder } from "./hooks/binder.js";
+import { type TrackDeclarationOptions, useBinder } from "./hooks/binder.js";
 import { refkey as getRefKey } from "./refkey.js";
 import { enqueueStatement } from "./source-file-batch.js";
 export type DeclarationStructures =
@@ -34,36 +34,47 @@ export function addDeclaration(
   sourceFile: SourceFile,
   declaration: ClassDeclarationStructure,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void;
 
 export function addDeclaration(
   sourceFile: SourceFile,
   declaration: EnumDeclarationStructure,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void;
 
 export function addDeclaration(
   sourceFile: SourceFile,
   declaration: FunctionDeclarationStructure,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void;
 
 export function addDeclaration(
   sourceFile: SourceFile,
   declaration: InterfaceDeclarationStructure,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void;
 
 export function addDeclaration(
   sourceFile: SourceFile,
   declaration: TypeAliasDeclarationStructure,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void;
-export function addDeclaration(sourceFile: SourceFile, declaration: string, refkey: unknown): void;
+export function addDeclaration(
+  sourceFile: SourceFile,
+  declaration: string,
+  refkey: unknown,
+  options?: TrackDeclarationOptions,
+): void;
 export function addDeclaration(
   sourceFile: SourceFile,
   input: DeclarationStructures | string,
   refkey: unknown,
+  options?: TrackDeclarationOptions,
 ): void {
   const binder = useBinder();
   const declaration: DeclarationStructures =
@@ -77,6 +88,7 @@ export function addDeclaration(
     stringRefkey,
     declaration.name,
     sourceFile,
+    options,
   );
 
   // Update the declaration name to be unique

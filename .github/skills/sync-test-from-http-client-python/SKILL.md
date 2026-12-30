@@ -117,6 +117,7 @@ For every newly added or modified test file under `packages/typespec-python/test
 3. For `eng/scripts/ci/regenerate-common.ts` and other non-test synced files:
    - Keep them in sync when they remain compatible with the installed `@typespec/compiler` and `@typespec/http-client-python` versions.
    - Revert only specific hunks that break regeneration or CI with the currently installed versions, and note the reason in the final report.
+4. Some files under upstream `tests/mock_api/` are generator unit tests, not Spector tests. If they import `pygen` or load templates from the upstream `generator/` source tree, exclude them through `EXCLUDED_FILES` in `eng/scripts/sync.ts`: the wrapper has neither that source tree nor an installed `pygen` module. For example, `tests/mock_api/azure/test_polling_template.py` is upstream-only. Do not copy generator sources into the wrapper or weaken the test.
 
 Never weaken test assertions or edit synced upstream tests just to force them to pass.
 

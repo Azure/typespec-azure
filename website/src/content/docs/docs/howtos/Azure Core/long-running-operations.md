@@ -15,6 +15,39 @@ Note that, for many APIs, the Url of the StatusMonitor (or resource GET) endpoin
 
 The `@azure-tools/typespec-azure-core` library contains specific operation templates for long-running operation patterns recommended by the api review board. Using these templates will ensure that a service has the widest range of compatibility with Azure SDKs and Azure tooling for long-running operations. Service teams **should** use these templates to define their long-running operations. Existing services that have LROs that do not comply with API guidelines should discuss their operations with the Api review board, or the TypeSpec team.
 
+## Fixing missing final-state response headers
+
+When `@Azure.Core.useFinalStateVia` selects a header-based value, an operation response must include the corresponding HTTP header:
+
+| Value                   | Response header        |
+| ----------------------- | ---------------------- |
+| `operation-location`    | `Operation-Location`   |
+| `location`              | `Location`             |
+| `azure-async-operation` | `Azure-AsyncOperation` |
+
+If that header is missing, the compiler reports `@azure-tools/typespec-azure-core/invalid-final-state`. The way to add it depends on whether the operation uses a custom response model or an ARM operation template.
+
+### Data-plane APIs
+
+For custom response models, spread `Azure.Core.Foundations.LongRunningStatusLocation` into the response for `Operation-Location`, or `TypeSpec.Http.LocationHeader` for `Location`. For example:
+
+```typespec
+model StartResponse {
+  ...TypeSpec.Http.AcceptedResponse;
+  ...Azure.Core.Foundations.LongRunningStatusLocation;
+}
+
+@Azure.Core.useFinalStateVia("operation-location")
+@TypeSpec.Http.post
+op start(): StartResponse;
+```
+
+### ARM APIs
+
+For asynchronous ARM operation templates, customize the template's `LroHeaders` parameter instead of replacing its response model. Use `Azure.ResourceManager.ArmLroLocationHeader` for `Location`, `Azure.ResourceManager.ArmAsyncOperationHeader` for `Azure-AsyncOperation`, or `Azure.ResourceManager.ArmCombinedLroHeaders` for both. These models also provide polling and final-result metadata.
+
+For examples for each operation type, see [Customizing Long-Running Operations](../../arm/long-running-operations/).
+
 ## Long-running Operation Helpers for Emitters and Libraries
 
 ### Protocol analysis and client results

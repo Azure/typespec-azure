@@ -290,19 +290,6 @@ describe("Recursive type adaptation", () => {
     expect(child).toContain("ElementID *string");
   });
 
-  it("rejects a discriminated base type as a union variant", async () => {
-    await expect(
-      emitGoFor(`
-        @service namespace Test;
-        @discriminator("kind")
-        model Fish { kind: string; }
-        model Shark extends Fish { kind: "shark"; }
-        model Tank { resident: Fish | string; }
-        @route("/tank") @get op getTank(): Tank;
-      `),
-    ).rejects.toThrow("discriminated base type Fish is not supported as a union variant");
-  });
-
   it("adapts a discriminated hierarchy without JSON usage", async () => {
     const files = await emitGoFor(`
       @service namespace Test;

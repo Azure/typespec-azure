@@ -18,6 +18,7 @@ import { buildOperationFiles } from "../../src/modular/build-operations.js";
 import { getModuleExports } from "../../src/modular/build-project-files.js";
 import { buildSubpathIndexFile } from "../../src/modular/build-subpath-index.js";
 import { buildApiOptions } from "../../src/modular/emit-models-options.js";
+import { emitNonModelResponseTypes, emitTypes } from "../../src/modular/emit-models.js";
 import { transformClientOptions } from "../../src/transform/transform-client-options.js";
 import { getClientHierarchyMap } from "../../src/utils/client-utils.js";
 import { createMockModel } from "../../test-next/unit/metadata/mock-helper.js";
@@ -182,5 +183,108 @@ describe("API subpath exports", () => {
         );
       }
     });
+  });
+
+  it.each([
+    ["internal-only", "@access(Access.internal)", undefined],
+    ["public", "", "./src/models/index.ts"],
+  ])(
+    "matches the flat models export to the emitted barrel for a %s model",
+    async (_, access, expected) => {
+      const { program } = await compileTypeSpecFor(
+        imports +
+          `
+        @service namespace TestService {
+          model Widget { name: string; }
+          @get @route("/ping") op ping(): void;
+          @get @route("/widget") ${access} op getWidget(): Widget;
+        }
+      `,
+      );
+      expect(program.diagnostics).toEqual([]);
+      const context = await createDpgContextTestHelper(program);
+      const sourceRoot = "/package/src";
+      context.generationPathDetail = {
+        rootDir: "/package",
+        metadataDir: "/package",
+        sourcesDir: sourceRoot,
+      };
+      context.emitterOptions = transformClientOptions({ "hierarchy-client": false }, context);
+      const options = transformModularEmitterOptions(context, sourceRoot);
+      emitTypes(context, { sourceRoot });
+      emitNonModelResponseTypes(context, { sourceRoot });
+      buildSubpathIndexFile(options, "models", undefined, { recursive: true });
+
+      const project = useContext("outputProject");
+      expect(project.getSourceFile(`${sourceRoot}/models/models.ts`)).toBeDefined();
+      expect(project.getSourceFile(`${sourceRoot}/models/index.ts`) !== undefined).toBe(
+        expected !== undefined,
+      );
+      expect(getModuleExports(context, options)["./models"]).toBe(expected);
+    },
+  );
+
+  it("omits all-internal operation groups from subpath exports and barrel files", async () => {
+    const { program } = await compileTypeSpecFor(
+      imports +
+        `
+        @service namespace TestService {
+          interface MixedGroup {
+            @get @route("/mixed/public") publicItem(): void;
+            @get @route("/mixed/internal") @access(Access.internal) internalItem(): void;
+          }
+
+          interface AllInternalGroup {
+            @get @route("/internal/only") @access(Access.internal) secretOp(): void;
+          }
+
+          namespace ParentGroup {
+            interface PublicSubGroup {
+              @get @route("/parent/public") list(): void;
+            }
+
+            interface InternalSubGroup {
+              @get @route("/parent/internal") @access(Access.internal) hidden(): void;
+            }
+          }
+        }
+      `,
+    );
+    expect(program.diagnostics).toEqual([]);
+    const context = await createDpgContextTestHelper(program);
+    expect(context.diagnostics.filter((diagnostic) => diagnostic.severity === "error")).toEqual([]);
+    context.generationPathDetail = {
+      rootDir: "/package",
+      metadataDir: "/package",
+      sourcesDir: "/package/src",
+    };
+    context.emitterOptions = transformClientOptions({ "hierarchy-client": true }, context);
+    const options = transformModularEmitterOptions(context, "/package/src");
+    for (const client of getClientHierarchyMap(context)) {
+      buildApiOptions(context, client, options);
+      buildOperationFiles(context, client, options);
+      buildClientContext(context, client, options);
+      buildSubpathIndexFile(options, "api", client, { recursive: true });
+    }
+
+    const exports = getModuleExports(context, options);
+    expect(exports).toEqual({
+      ".": "./src/index.ts",
+      "./api": "./src/api/index.ts",
+      "./api/mixedGroup": "./src/api/mixedGroup/index.ts",
+      "./api/parentGroup/publicSubGroup": "./src/api/parentGroup/publicSubGroup/index.ts",
+    });
+
+    const project = useContext("outputProject");
+    const mixedApiIndexText = project
+      .getSourceFile("/package/src/api/mixedGroup/index.ts")!
+      .getFullText();
+    expect(mixedApiIndexText).toContain("publicItem");
+    expect(mixedApiIndexText).not.toContain("internalItem");
+    expect(project.getSourceFile("/package/src/api/allInternalGroup/operations.ts")).toBeDefined();
+    expect(project.getSourceFile("/package/src/api/allInternalGroup/index.ts")).toBeUndefined();
+    expect(
+      project.getSourceFile("/package/src/api/parentGroup/internalSubGroup/index.ts"),
+    ).toBeUndefined();
   });
 });

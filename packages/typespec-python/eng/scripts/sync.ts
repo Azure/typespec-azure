@@ -135,6 +135,8 @@ const EXCLUDED_SEGMENTS: ReadonlySet<string> = new Set([
  * handled via EXCLUDED_SEGMENTS instead.
  */
 const EXCLUDED_FILES: ReadonlySet<string> = new Set([
+  // Generator unit tests require the upstream Python source tree.
+  "tests/mock_api/azure/test_polling_template.py",
   // Unbranded-only mock test that doesn't apply to the Azure wrapper.
   "tests/mock_api/unbranded/test_unbranded.py",
   "tests/mock_api/unbranded/asynctests/test_unbranded_async.py",

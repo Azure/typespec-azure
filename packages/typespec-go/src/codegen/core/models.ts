@@ -661,19 +661,25 @@ function generateToMultipartForm(modelDef: ModelDef, indent: helpers.Indentation
   method += `${indent.get()}${objectMap} := make(map[string]any)\n`;
   for (const field of modelDef.Model.fields) {
     const star = helpers.deref(field.type);
-    if (field.type.kind === "ptr") {
+    const isJSONPart = helpers.isMultipartJSONPart(field.type);
+    // optional slices/maps aren't pointer-to-type, but an absent value must not be sent as JSON null
+    const nilCheck =
+      field.type.kind === "ptr" ||
+      (isJSONPart &&
+        !field.annotations.required &&
+        (field.type.kind === "slice" || field.type.kind === "map"));
+    if (nilCheck) {
       method += `${indent.get()}if ${receiver}.${field.name} != nil {\n`;
       indent.push();
     }
-    const fieldType = helpers.recursiveUnwrapMapSlice(field.type);
-    if (fieldType.kind === "model" && !fieldType.annotations.multipartFormData) {
+    if (isJSONPart) {
       method += `${indent.get()}if ${err} := populateMultipartJSON(${objectMap}, "${field.serializedName}", ${star}${receiver}.${field.name}); ${err} != nil {\n`;
       method += `${indent.push().get()}return nil, ${err}\n`;
       method += `${indent.pop().get()}}\n`;
     } else {
       method += `${indent.get()}${objectMap}["${field.serializedName}"] = ${star}${receiver}.${field.name}\n`;
     }
-    if (field.type.kind === "ptr") {
+    if (nilCheck) {
       indent.pop();
       method += `${indent.get()}}\n`;
     }

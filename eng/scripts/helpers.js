@@ -1,4 +1,4 @@
-import { spawn, spawnSync } from "child_process";
+import { spawn, spawnSync } from "cross-spawn";
 import { lstatSync, readdirSync } from "fs";
 import { dirname, resolve } from "path";
 import { fileURLToPath } from "url";
@@ -6,11 +6,6 @@ import { fileURLToPath } from "url";
 export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 export const coreRepoRoot = resolve(repoRoot, "core");
 export const autorest = resolve(repoRoot, "eng/scripts/node_modules/.bin/autorest");
-
-// We could use { shell: true } to let Windows find .cmd, but that causes other issues.
-// It breaks ENOENT checking for command-not-found and also handles command/args with spaces
-// poorly.
-const isCmdOnWindows = ["pnpm", "npm", "code", "code-insiders", autorest];
 
 export class CommandFailedError extends Error {
   constructor(msg, proc) {
@@ -31,10 +26,6 @@ export function run(command, args, options) {
     throwOnNonZeroExit: true,
     ...options,
   };
-
-  if (process.platform === "win32" && isCmdOnWindows.includes(command)) {
-    command += ".cmd";
-  }
 
   const proc = (options.sync ? spawnSync : spawn)(command, args, options);
   if (proc.error) {

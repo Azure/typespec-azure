@@ -17,7 +17,7 @@ import { reportDiagnostic } from "../lib.js";
 import { getClientModuleInfo } from "../utils/client-utils.js";
 import type { SdkContext } from "../utils/interfaces.js";
 import { NameType, normalizeName } from "../utils/name-utils.js";
-import { getMethodHierarchiesMap } from "../utils/operation-util.js";
+import { getPublicMethodHierarchiesMap } from "../utils/operation-util.js";
 import { partitionAndEmitExports } from "./build-subpath-index.js";
 import { AzureCoreDependencies } from "./external-dependencies.js";
 import { getClassicalClientName } from "./helpers/naming-helpers.js";
@@ -158,7 +158,7 @@ function exportPagingTypes(context: SdkContext, rootIndexFile: SourceFile) {
 
 function hasPaging(context: SdkContext): boolean {
   return context.sdkPackage.clients.some((client) => {
-    const methodMap = getMethodHierarchiesMap(context, client);
+    const methodMap = getPublicMethodHierarchiesMap(context, client);
     for (const [_, operations] of methodMap) {
       if (operations.some((op) => op.kind === "paging" || op.kind === "lropaging")) {
         return true;
@@ -169,8 +169,12 @@ function hasPaging(context: SdkContext): boolean {
 }
 
 function exportFileContentsType(context: SdkContext, rootIndexFile: SourceFile) {
-  const hasMultipartFileParts = context.sdkPackage.models.some((x) =>
-    x.properties.some((y) => y.kind === "property" && y.serializationOptions.multipart?.isFilePart),
+  const hasMultipartFileParts = context.sdkPackage.models.some(
+    (x) =>
+      x.access !== "internal" &&
+      x.properties.some(
+        (y) => y.kind === "property" && y.serializationOptions.multipart?.isFilePart,
+      ),
   );
 
   if (hasMultipartFileParts) {
@@ -220,7 +224,7 @@ function exportSimplePollerLike(
 ) {
   const [_, client] = clientMap;
 
-  const methodMap = getMethodHierarchiesMap(context, client);
+  const methodMap = getPublicMethodHierarchiesMap(context, client);
   const hasLro = Array.from(methodMap.values()).some((operations) => {
     return operations.some(isLroOnlyOperation);
   });

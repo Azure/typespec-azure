@@ -137,9 +137,9 @@ pnpm cspell && pnpm format && pnpm lint
 
 You should only reach this step after completing Steps 1–3.
 
-> ⚠️ **IMPORTANT:** If you added or modified any Spector specs in `packages/azure-http-specs/specs/`, you **MUST** run `pnpm change add` from the repo root and add a changeset for `@azure-tools/azure-http-specs` with type `feature`. The CI will fail without this changeset.
+> ⚠️ **IMPORTANT:** If you added or modified any Spector specs in `packages/azure-http-specs/specs/`, you **MUST** run `pnpm run change add` from the repo root and add a changeset for `@azure-tools/azure-http-specs` with type `feature`. The CI will fail without this changeset.
 
-Run `pnpm change add` from the repo root if any non-Markdown files in versioned packages (such as `lib/*.tsp` or `packages/azure-http-specs/specs/`) were modified.
+Run `pnpm run change add` from the repo root if any non-Markdown files in versioned packages (such as `lib/*.tsp` or `packages/azure-http-specs/specs/`) were modified.
 
 ## Quality Guidelines
 

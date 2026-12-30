@@ -1081,6 +1081,32 @@ export function getDiscriminatorUnmarshallerName(type: go.WireType): string {
   }
 }
 
+/**
+ * determines if a multipart part's value is sent as JSON. this is the case for models
+ * (or slices/maps of models), and for slices/maps whose elements aren't file content.
+ * e.g. HttpPart<Address>, HttpPart<Address[]>, and HttpPart<string[]> are single JSON parts.
+ *
+ * @param type the part's type
+ * @returns true if the part is sent as JSON
+ */
+export function isMultipartJSONPart(type: go.WireType): boolean {
+  const unwrapped = go.unwrapPtr(type);
+  const element = recursiveUnwrapMapSlice(unwrapped);
+  switch (element.kind) {
+    case "interface":
+    case "polymorphicModel":
+      return true;
+    case "model":
+      return !element.annotations.multipartFormData;
+    case "multipartContent":
+    case "readSeekCloser":
+      // file content is sent as one part per element
+      return false;
+    default:
+      return unwrapped.kind === "map" || unwrapped.kind === "slice";
+  }
+}
+
 // returns the underlying map/slice element/value type
 // if item isn't a map or slice, item is returned
 export function recursiveUnwrapMapSlice(item: go.WireType): go.WireType {

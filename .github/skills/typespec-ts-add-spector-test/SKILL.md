@@ -166,6 +166,8 @@ Use port `3002`, allow insecure HTTP, and disable retries where the client optio
 
 Write tests that invoke every mock API scenario and assert meaningful response values when a response exists.
 
+Keep each test file strictly scoped to the Spector mock-server scenarios; do not add custom `httpClient` mocks or non-Spector edge-case tests.
+
 Match request values exactly to `mockapi.ts`.
 
 Use generated model and options types rather than casts or `any`.
@@ -226,7 +228,7 @@ pnpm lint
 If the changes will be submitted in a pull request, add a Chronus change description for `@azure-tools/typespec-ts`:
 
 ```bash
-pnpm change add
+pnpm run change add
 ```
 
 Use the `internal` change kind for test-only Spector coverage unless the changes have a user-facing impact requiring another kind. Do not add a change description when no implementation pull request will be created.

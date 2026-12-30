@@ -1,5 +1,12 @@
 # Change Log - @azure-tools/typespec-ts
 
+## 0.58.3
+
+### Bug Fixes
+
+- [#6449](https://github.com/Azure/typespec-azure/pull/6449) Respect `@access(Access.internal)` on operations and internal-only types so internal operations, all-internal operation groups, and internal-only models, enums, and unions are excluded from public client surfaces, barrel `index.ts` re-exports, and `package.json` subpath exports while still being generated in internal implementation files.
+
+
 ## 0.58.2
 
 ### Bug Fixes

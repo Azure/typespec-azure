@@ -26,7 +26,7 @@ import {
   type SdkName,
 } from "../utils/name-utils.js";
 import {
-  getMethodHierarchiesMap,
+  getPublicMethodHierarchiesMap,
   isTenantLevelOperation,
   type ServiceOperation,
 } from "../utils/operation-util.js";
@@ -79,7 +79,7 @@ function emitClientSamples(
   client: SdkClientType<SdkServiceOperation>,
   options: EmitSampleOptions,
 ) {
-  const methodMap = getMethodHierarchiesMap(dpgContext, client);
+  const methodMap = getPublicMethodHierarchiesMap(dpgContext, client);
   for (const [prefixKey, operations] of methodMap) {
     const hierarchies = prefixKey ? prefixKey.split("/") : [];
     const prefix = hierarchies

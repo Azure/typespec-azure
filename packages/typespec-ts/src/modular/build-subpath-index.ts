@@ -6,7 +6,7 @@ import { joinPaths } from "@typespec/compiler";
 import type { ModularEmitterOptions } from "./interfaces.js";
 
 import { Node, SourceFile, StructureKind } from "ts-morph";
-import { useContext } from "../context-manager.js";
+import { contextManager, useContext } from "../context-manager.js";
 import {
   beginSourceFileBatch,
   enqueueStatement,
@@ -62,6 +62,7 @@ function buildSubpathIndexFileImpl(
   } else {
     folders = [joinPaths(srcPath, subfolder, subpath).replace(/\\/g, "/")];
   }
+  const binder = contextManager.getContext("binder");
   for (const folder of folders) {
     const apiFilePattern = subpath === "models" ? joinPaths(folder, "models.ts") : folder;
     const apiFiles = project.getSourceFiles().filter((file) => {
@@ -78,7 +79,9 @@ function buildSubpathIndexFileImpl(
     if (apiFiles.length === 0) {
       continue;
     }
-    const indexFile = project.createSourceFile(`${folder}/index.ts`);
+    const indexFilePath = `${folder}/index.ts`;
+    const existingIndexFile = project.getSourceFile(indexFilePath);
+    let indexFile: SourceFile | undefined;
     for (const file of apiFiles) {
       const filePath = file.getFilePath();
       const serializerOrDeserializerRegex = /.*(Serializer|Deserializer)(_\d+)?$/;
@@ -89,13 +92,16 @@ function buildSubpathIndexFileImpl(
       if (skipFiles.some((skipFile) => filePath.endsWith(skipFile))) {
         continue;
       }
-      if (filePath === indexFile.getFilePath()) {
+      if (file === existingIndexFile) {
         continue;
       }
 
       let filteredDeclarations = [...file.getExportedDeclarations().entries()].filter(
         (exDeclaration) => {
           if (exDeclaration[0].startsWith("_")) {
+            return false;
+          }
+          if (binder?.isInternalDeclaration(file, exDeclaration[0])) {
             return false;
           }
           return exDeclaration[1].some((ex) => {
@@ -123,6 +129,9 @@ function buildSubpathIndexFileImpl(
         );
       }
       if (filteredDeclarations.length > 0) {
+        if (!indexFile) {
+          indexFile = project.createSourceFile(indexFilePath);
+        }
         const moduleSpecifier = `.${filePath
           .replace(indexFile.getDirectoryPath(), "")
           .replace(/\\/g, "/")

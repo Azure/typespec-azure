@@ -34,6 +34,11 @@ export { getParameterizedNextLinkArguments } from "./decorators/private/paramete
 export { getUnionAsEnum, type UnionEnum } from "./helpers/union-enums.js";
 export { AzureCoreStateKeys as BreakingChangeStateKeys } from "./lib.js";
 export * from "./lro-helpers.js";
+export {
+  createHttpRule,
+  type HttpRuleDefinition,
+  type HttpRuleNodeListener,
+} from "./rules/http-rule.js";
 export * from "./rules/prevent-rest-library.js";
 export * from "./rules/use-standard-operations.js";
 export { FinalStateValue } from "./state/final-state.js";

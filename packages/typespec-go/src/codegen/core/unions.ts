@@ -130,12 +130,15 @@ function generateSerdeSumType(
       continue;
     }
 
-    imports.add("errors");
     imports.add("encoding/json");
     imports.add("fmt");
     content += generateMarshalJson(goUnion, indent);
     const result = generateUnmarshalJson(goUnion, indent);
     content += result.content;
+    // an object-only union whose variants always match (e.g. via a fallback) has no error branch
+    if (result.content.includes("errors.New(")) {
+      imports.add("errors");
+    }
 
     // don't overwrite an existing true with false
     emitProbe = emitProbe ? true : result.emitProbe;
@@ -288,10 +291,30 @@ function generateUnmarshalObjects(goUnion: go.UnionStruct, indent: helpers.Inden
     goUnion,
     groupJsonObjects(goUnion.fields),
     indent,
-    (field, indent) => `${indent.get()}err = json.Unmarshal(data, &${receiver}.${field.name})\n`,
+    (field, indent) => generateUnmarshalVariant(receiver, field, indent),
     (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
   );
   return text;
+}
+
+/**
+ * generates the statement that unmarshals the JSON into the specified variant.
+ * discriminated types, and slices/maps of them, are decoded by their interface's unmarshaller.
+ *
+ * @param receiver the name of the union's receiver
+ * @param field the variant into which the JSON is unmarshalled
+ * @param indent the indentation helper currently in scope
+ * @returns the text for the statement
+ */
+function generateUnmarshalVariant(
+  receiver: string,
+  field: go.UnionField,
+  indent: helpers.Indentation,
+): string {
+  if (helpers.recursiveUnwrapMapSlice(field.type).kind === "interface") {
+    return `${indent.get()}${receiver}.${field.name}, err = ${helpers.getDiscriminatorUnmarshallerName(field.type)}(data)\n`;
+  }
+  return `${indent.get()}err = json.Unmarshal(data, &${receiver}.${field.name})\n`;
 }
 
 /**
@@ -370,6 +393,120 @@ function generateUnmarshalStrings(
 }
 
 /**
+ * generates the unmarshalling code for a JSON array when multiple variants are slices.
+ * the variant is chosen by the JSON kind of the array's first non-null element. when multiple
+ * variants contain JSON objects, that element is matched like an object variant
+ * (e.g. by its discriminator value). an empty or all-null array matches any variant so it's
+ * unmarshalled into the first one whose elements can be null, else the first one.
+ *
+ * @param goUnion the type for which to emit the code
+ * @param fields the variants that are unmarshalled from a JSON array
+ * @param indent the indentation helper currently in scope
+ * @returns the text for unmarshalling JSON arrays
+ */
+function generateUnmarshalArrays(
+  goUnion: go.UnionStruct,
+  fields: Array<go.UnionField>,
+  indent: helpers.Indentation,
+): string {
+  const receiver = getReceiverName(goUnion);
+  const fieldsByKind = new Map<string, Array<go.UnionField>>();
+  for (const field of fields) {
+    const elementKind = getJsonArrayElementProbeKind(field.type);
+    const kindFields = elementKind ? (fieldsByKind.get(elementKind) ?? []) : [];
+    // only elements that are JSON objects can be told apart by their content
+    if (!elementKind || (kindFields.length > 0 && elementKind !== "jsonObject")) {
+      throw new CodegenError(
+        "UnsupportedTsp",
+        `union ${goUnion.name} has multiple slice variants whose elements can't be distinguished`,
+      );
+    }
+    kindFields.push(field);
+    fieldsByKind.set(elementKind, kindFields);
+  }
+
+  const cases = new Array<helpers.caseStatement>();
+  for (const [elementKind, kindFields] of fieldsByKind) {
+    if (kindFields.length === 1) {
+      cases.push({
+        expression: elementKind,
+        clause: (indent) => generateUnmarshalVariant(receiver, kindFields[0], indent),
+      });
+      continue;
+    }
+    cases.push({
+      expression: elementKind,
+      clause: (indent) => {
+        let text = `${indent.get()}var rawMsg map[string]json.RawMessage\n`;
+        text += `${indent.get()}${helpers.buildIfBlock(indent, {
+          condition: "err = json.Unmarshal(element, &rawMsg); err != nil",
+          body: (indent) => `${indent.get()}return\n`,
+        })}\n`;
+        text += generateObjectMatch(
+          goUnion,
+          groupJsonObjects(kindFields, getSliceElementType),
+          indent,
+          (field, indent) => generateUnmarshalVariant(receiver, field, indent),
+          (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
+          getSliceElementType,
+        );
+        return text;
+      },
+    });
+  }
+  cases.sort((a, b) => helpers.sortAscending(a.expression, b.expression));
+
+  let text = `${indent.get()}var elements []json.RawMessage\n`;
+  text += `${indent.get()}${helpers.buildIfBlock(indent, {
+    condition: "err = json.Unmarshal(data, &elements); err != nil",
+    body: (indent) => `${indent.get()}return\n`,
+  })}\n`;
+  // null elements don't identify the variant so the first non-null element is probed
+  text += `${indent.get()}var element json.RawMessage\n`;
+  text += `${indent.get()}for _, each := range elements {\n`;
+  text += `${indent.push().get()}${helpers.buildIfBlock(indent, {
+    condition: "probeJSONKind(each) != jsonNull",
+    body: (indent) => `${indent.get()}element = each\n${indent.get()}break\n`,
+  })}\n`;
+  text += `${indent.pop().get()}}\n`;
+  // an empty or all-null array matches any variant, so prefer one whose elements can be null
+  const emptyTarget = fields.find((field) => getSliceElementType(field).kind === "ptr") ?? fields[0];
+  text += `${indent.get()}${helpers.buildIfBlock(indent, {
+    condition: "element == nil",
+    body: (indent) =>
+      `${generateUnmarshalVariant(receiver, emptyTarget, indent)}${indent.get()}return\n`,
+  })}\n`;
+  text += `${indent.get()}${helpers.buildSwitchCase(indent, "probeJSONKind(element)", cases, {
+    clause: (indent) => `${indent.get()}err = errors.New("could not determine variant")\n`,
+  })}`;
+  return text;
+}
+
+/**
+ * returns the element type of a slice variant
+ *
+ * @param field the slice variant
+ * @returns the slice's element type, or the variant's type if it isn't a slice
+ */
+function getSliceElementType(field: go.UnionField): go.WireType {
+  return field.type.kind === "slice" ? field.type.itemType : field.type;
+}
+
+/**
+ * returns the jsonKind value for the elements of a slice variant
+ *
+ * @param variantType the slice variant to inspect
+ * @returns the constant value or undefined if the elements' JSON kind can't be determined
+ */
+function getJsonArrayElementProbeKind(variantType: go.UnionVariantType): string | undefined {
+  if (variantType.kind !== "slice") {
+    return undefined;
+  }
+  const elementType = go.unwrapPtr(variantType.itemType);
+  return go.isUnionVariantType(elementType) ? getJsonProbeKindForType(elementType) : undefined;
+}
+
+/**
  * creates the conditional logic for matching JSON object variants.
  * models are probed for literal values and field presence, with a map as the fallback.
  *
@@ -401,46 +538,34 @@ function generateObjectMatch(
     );
   }
 
+  const fallback = getObjectFallback(jsonObjects, getType);
+  const candidates = jsonObjects.filter((field) => getType(field).kind !== "map");
+  if (fallback && candidates[candidates.length - 1] === fallback) {
+    // the fallback receives the object regardless so it doesn't need its own condition
+    candidates.pop();
+  }
+  if (candidates.length === 0) {
+    return fallback ? onMatch(fallback, indent) : onNoMatch(indent);
+  }
+
   let ifBlock: helpers.ifBlock = { condition: "", body: () => "" };
   const elseIfBlocks = new Array<helpers.ifBlock>();
-  for (let i = 0; i < jsonObjects.length; ++i) {
-    const field = jsonObjects[i];
+  for (let i = 0; i < candidates.length; ++i) {
+    const field = candidates[i];
     const type = getType(field);
-    if (type.kind === "map") {
-      break;
-    }
-    const model = getObjectModel(type);
-    if (!model) {
-      // we already validated this earlier. however it lets
-      // the compiler treat field.type as a model type.
-      throw new CodegenError("InternalError", `unexpected union type ${type.kind}`);
-    }
 
-    const conditions = getLiteralFields(model).map((modelField) => {
-      const literal = go.unwrapPtr(modelField.type);
-      if (literal.kind !== "literal") {
-        throw new CodegenError("InternalError", `expected literal for ${modelField.name}`);
+    let condition: string;
+    if (type.kind === "interface") {
+      condition = getInterfaceMatchCondition(goUnion, type, jsonObjects, getType, requiredOnly);
+    } else {
+      const model = getObjectModel(type);
+      if (!model) {
+        // we already validated this earlier. however it lets
+        // the compiler treat field.type as a model type.
+        throw new CodegenError("InternalError", `unexpected union type ${type.kind}`);
       }
-      return `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(modelField.serializedName)}, ${helpers.formatLiteralValue(literal, false)})`;
-    });
-    if (model.kind === "polymorphicModel") {
-      const literal = getDiscriminatorValue(model);
-      conditions.unshift(
-        `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(model.interface.discriminatorField)}, ${helpers.formatLiteralValue(literal, false)})`,
-      );
+      condition = getModelMatchCondition(goUnion, model, jsonObjects, getType, requiredOnly);
     }
-    // a discriminator value that's unique within the union identifies the subtype
-    // so field presence isn't probed. otherwise fall back to probing the shape.
-    if (model.kind === "model" || !isUniquelyDiscriminated(model, jsonObjects, getType)) {
-      const probeFields = getJsonFieldsForProbe(model, requiredOnly);
-      const probeArgs = ["rawMsg", ...probeFields].join(", ");
-      conditions.push(
-        requiredOnly && probeFields.length === 0
-          ? "rawMsg != nil"
-          : `hasRequiredFields(${probeArgs})`,
-      );
-    }
-    const condition = conditions.join(" && ");
     const body = (indent: helpers.Indentation) => onMatch(field, indent);
     if (i === 0) {
       ifBlock = {
@@ -455,25 +580,192 @@ function generateObjectMatch(
     }
   }
 
-  const elseBlock: helpers.elseBlock = { body: () => "" };
-  // if the last field is a map then it's the fallback
-  if (getType(jsonObjects[jsonObjects.length - 1]).kind === "map") {
-    elseBlock.body = (indent) => onMatch(jsonObjects[jsonObjects.length - 1], indent);
-  } else {
-    elseBlock.body = onNoMatch;
-  }
+  const elseBlock: helpers.elseBlock = {
+    body: fallback ? (indent) => onMatch(fallback, indent) : onNoMatch,
+  };
 
   return `${indent.get()}${helpers.buildIfBlock(indent, ifBlock, elseIfBlocks, elseBlock)}\n`;
+}
+
+/**
+ * creates the condition that matches a JSON object to the specified model
+ *
+ * @param goUnion the union type containing the variants
+ * @param model the model to match
+ * @param jsonObjects the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @param requiredOnly omit optional fields for SSE payload matching
+ * @returns the text for the condition
+ */
+function getModelMatchCondition(
+  goUnion: go.UnionStruct,
+  model: go.Model | go.PolymorphicModel,
+  jsonObjects: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+  requiredOnly: boolean,
+): string {
+  const conditions = getLiteralFields(model).map((modelField) => {
+    const literal = go.unwrapPtr(modelField.type);
+    if (literal.kind !== "literal") {
+      throw new CodegenError("InternalError", `expected literal for ${modelField.name}`);
+    }
+    return formatHasLiteralValue(goUnion, modelField.serializedName, literal);
+  });
+  if (model.kind === "polymorphicModel") {
+    conditions.unshift(
+      formatHasLiteralValue(
+        goUnion,
+        model.interface.discriminatorField,
+        getDiscriminatorValue(model),
+      ),
+    );
+  }
+  // a discriminator value that's unique within the union identifies the subtype
+  // so field presence isn't probed. otherwise fall back to probing the shape.
+  if (model.kind === "model" || !isUniquelyDiscriminated(model, jsonObjects, getType)) {
+    const probeFields = getJsonFieldsForProbe(model, requiredOnly);
+    const probeArgs = ["rawMsg", ...probeFields].join(", ");
+    conditions.push(
+      requiredOnly && probeFields.length === 0
+        ? "rawMsg != nil"
+        : `hasRequiredFields(${probeArgs})`,
+    );
+  }
+  return conditions.join(" && ");
+}
+
+/**
+ * creates the condition that matches a JSON object to the specified discriminated type.
+ * the object matches when its discriminator contains the value of any known subtype.
+ * when another variant can carry one of those values, the base model's shape is also probed.
+ *
+ * @param goUnion the union type containing the variant
+ * @param iface the interface for the discriminated type
+ * @param jsonObjects the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @param requiredOnly omit optional fields for SSE payload matching
+ * @returns the text for the condition
+ */
+function getInterfaceMatchCondition(
+  goUnion: go.UnionStruct,
+  iface: go.Interface,
+  jsonObjects: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+  requiredOnly: boolean,
+): string {
+  const values = getInterfaceDiscriminatorValues(iface);
+  if (values.length === 0) {
+    // a base type without subtypes can only be identified by its discriminator's presence
+    return `hasRequiredFields(rawMsg, ${JSON.stringify(iface.discriminatorField)})`;
+  }
+  const condition = values
+    .map((value) => formatHasLiteralValue(goUnion, iface.discriminatorField, value))
+    .join(" || ");
+  if (!iface.rootType || isInterfaceUniquelyDiscriminated(iface, jsonObjects, getType)) {
+    return condition;
+  }
+  const probeFields = getJsonFieldsForProbe(iface.rootType, requiredOnly);
+  const probe = `hasRequiredFields(${["rawMsg", ...probeFields].join(", ")})`;
+  return values.length > 1 ? `(${condition}) && ${probe}` : `${condition} && ${probe}`;
+}
+
+/**
+ * determines if no other variant can carry any of the interface's discriminator values
+ *
+ * @param iface the interface to inspect
+ * @param fields the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @returns true if the discriminator values identify the interface
+ */
+function isInterfaceUniquelyDiscriminated(
+  iface: go.Interface,
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): boolean {
+  return getInterfaceDiscriminatorValues(iface).every((value) =>
+    isDiscriminatorValueUnique(
+      iface.discriminatorField,
+      getLiteralWireValue(value),
+      iface,
+      fields,
+      getType,
+    ),
+  );
+}
+
+/**
+ * returns the distinct discriminator values of the interface's known subtypes
+ *
+ * @param iface the interface to inspect
+ * @returns the discriminator values
+ */
+function getInterfaceDiscriminatorValues(iface: go.Interface): Array<go.Literal> {
+  const seen = new Set<unknown>();
+  const values = new Array<go.Literal>();
+  for (const possibleType of iface.possibleTypes) {
+    const value = getDiscriminatorValue(possibleType);
+    const wireValue = getLiteralWireValue(value);
+    if (!seen.has(wireValue)) {
+      seen.add(wireValue);
+      values.push(value);
+    }
+  }
+  return values;
+}
+
+/**
+ * creates the condition that checks if a JSON object's field contains a literal value
+ *
+ * @param goUnion the union type containing the variant
+ * @param fieldName the serialized name of the field to check
+ * @param literal the expected value
+ * @returns the text for the condition
+ */
+function formatHasLiteralValue(
+  goUnion: go.UnionStruct,
+  fieldName: string,
+  literal: go.Literal,
+): string {
+  return `hasLiteralValue[${go.getTypeDeclaration(literal.type, goUnion.pkg)}](rawMsg, ${JSON.stringify(fieldName)}, ${helpers.formatLiteralValue(literal, false)})`;
+}
+
+/**
+ * returns the variant that receives a JSON object that matches no other variant.
+ * a map is preferred, followed by a discriminated type with a base model, which
+ * receives any discriminator value that's unknown to the union.
+ *
+ * @param jsonObjects the ordered object variants, with any map last
+ * @param getType returns each variant's wire payload type
+ * @returns the fallback variant or undefined if there isn't one
+ */
+function getObjectFallback(
+  jsonObjects: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): go.UnionField | undefined {
+  const last = jsonObjects[jsonObjects.length - 1];
+  if (getType(last).kind === "map") {
+    return last;
+  }
+  const withBase = jsonObjects.filter((field) => {
+    const type = getType(field);
+    return type.kind === "interface" && type.rootType !== undefined;
+  });
+  // with more than one base type, there's no way to choose between them
+  return withBase.length === 1 ? withBase[0] : undefined;
 }
 
 /**
  * returns the model for a JSON object variant
  *
  * @param type the variant's wire payload type
- * @returns the model or undefined if the type isn't pointer-to-model
+ * @returns the model or undefined if the type isn't a model or pointer-to-model
  */
 function getObjectModel(type: go.WireType): go.Model | go.PolymorphicModel | undefined {
-  return go.isPtr(type, "model", "polymorphicModel") ? type.ptrType : undefined;
+  if (go.isPtr(type, "model", "polymorphicModel")) {
+    return type.ptrType;
+  }
+  // slice elements can be held by value
+  return type.kind === "model" || type.kind === "polymorphicModel" ? type : undefined;
 }
 
 /**
@@ -521,7 +813,11 @@ function hasLiteralFields(
   getType: (field: go.UnionField) => go.WireType = (field) => field.type,
 ): boolean {
   return fields.some((field) => {
-    const model = getObjectModel(getType(field));
+    const type = getType(field);
+    if (type.kind === "interface") {
+      return type.possibleTypes.length > 0;
+    }
+    const model = getObjectModel(type);
     return (
       model !== undefined &&
       (model.kind === "polymorphicModel" || getLiteralFields(model).length > 0)
@@ -541,7 +837,14 @@ function hasProbeFields(
   getType: (field: go.UnionField) => go.WireType = (field) => field.type,
 ): boolean {
   return fields.some((field) => {
-    const model = getObjectModel(getType(field));
+    const type = getType(field);
+    if (type.kind === "interface") {
+      return (
+        type.possibleTypes.length === 0 ||
+        (type.rootType !== undefined && !isInterfaceUniquelyDiscriminated(type, fields, getType))
+      );
+    }
+    const model = getObjectModel(type);
     return (
       model?.kind === "model" ||
       (model?.kind === "polymorphicModel" && !isUniquelyDiscriminated(model, fields, getType))
@@ -577,11 +880,48 @@ function isUniquelyDiscriminated(
   fields: Array<go.UnionField>,
   getType: (field: go.UnionField) => go.WireType,
 ): boolean {
-  const discriminatorField = model.interface.discriminatorField;
-  const value = getLiteralWireValue(getDiscriminatorValue(model));
+  return isDiscriminatorValueUnique(
+    model.interface.discriminatorField,
+    getLiteralWireValue(getDiscriminatorValue(model)),
+    model,
+    fields,
+    getType,
+  );
+}
+
+/**
+ * determines if no variant other than self can carry the discriminator field and value
+ *
+ * @param discriminatorField the serialized name of the discriminator field
+ * @param value the discriminator's wire value
+ * @param self the variant type that owns the value
+ * @param fields the object variants within the union
+ * @param getType returns each variant's wire payload type
+ * @returns true if the discriminator value identifies self
+ */
+function isDiscriminatorValueUnique(
+  discriminatorField: string,
+  value: unknown,
+  self: go.WireType,
+  fields: Array<go.UnionField>,
+  getType: (field: go.UnionField) => go.WireType,
+): boolean {
   return !fields.some((field) => {
-    const other = getObjectModel(getType(field));
-    if (!other || other === model) {
+    const type = getType(field);
+    if (type.kind === "interface") {
+      if (type === self) {
+        return false;
+      } else if (type.discriminatorField === discriminatorField) {
+        return getInterfaceDiscriminatorValues(type).some(
+          (other) => getLiteralWireValue(other) === value,
+        );
+      }
+      // a different hierarchy can still have an ordinary field with the same name
+      const models = type.rootType ? [type.rootType, ...type.possibleTypes] : type.possibleTypes;
+      return models.some((model) => canFieldCarryValue(model, discriminatorField, value));
+    }
+    const other = getObjectModel(type);
+    if (!other || other === self) {
       return false;
     }
     if (
@@ -590,14 +930,30 @@ function isUniquelyDiscriminated(
     ) {
       return getLiteralWireValue(getDiscriminatorValue(other)) === value;
     }
-    const otherField = other.fields.find((f) => f.serializedName === discriminatorField);
-    if (!otherField) {
-      return false;
-    }
-    // only a field with a different literal value can't carry the discriminator value
-    const otherType = go.unwrapPtr(otherField.type);
-    return otherType.kind !== "literal" || getLiteralWireValue(otherType) === value;
+    return canFieldCarryValue(other, discriminatorField, value);
   });
+}
+
+/**
+ * determines if the model has a field with the specified name that can contain the value
+ *
+ * @param model the model to inspect
+ * @param fieldName the serialized name of the field
+ * @param value the wire value
+ * @returns true if the field exists and isn't a literal with a different value
+ */
+function canFieldCarryValue(
+  model: go.Model | go.PolymorphicModel,
+  fieldName: string,
+  value: unknown,
+): boolean {
+  const field = model.fields.find((f) => f.serializedName === fieldName);
+  if (!field) {
+    return false;
+  }
+  // only a field with a different literal value can't carry the value
+  const fieldType = go.unwrapPtr(field.type);
+  return fieldType.kind !== "literal" || getLiteralWireValue(fieldType) === value;
 }
 
 /**
@@ -671,6 +1027,9 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
   const mixedStrings = goUnion.fields.filter(
     (field) => getJsonProbeKindForType(field.type) === "jsonString",
   );
+  const mixedArrays = goUnion.fields.filter(
+    (field) => getJsonProbeKindForType(field.type) === "jsonArray",
+  );
 
   const mixedTypes = new Array<helpers.caseStatement>();
   const receiver = getReceiverName(goUnion);
@@ -678,6 +1037,7 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     if (
       (mixedNumbers.length > 1 && mixedNumbers.includes(field)) ||
       (mixedStrings.length > 1 && mixedStrings.includes(field)) ||
+      (mixedArrays.length > 1 && mixedArrays.includes(field)) ||
       (groupedObjects.length > 1 && groupedObjects.includes(field))
     ) {
       // will process after since they will collapse into a single case statement
@@ -686,7 +1046,7 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
 
     mixedTypes.push({
       expression: getJsonProbeKindForType(field.type),
-      clause: (indent) => `${indent.get()}err = json.Unmarshal(data, &${receiver}.${field.name})\n`,
+      clause: (indent) => generateUnmarshalVariant(receiver, field, indent),
     });
   }
 
@@ -720,6 +1080,13 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     });
   }
 
+  if (mixedArrays.length > 1) {
+    mixedTypes.push({
+      expression: "jsonArray",
+      clause: (indent) => generateUnmarshalArrays(goUnion, mixedArrays, indent),
+    });
+  }
+
   if (groupedObjects.length > 1) {
     mixedTypes.push({
       expression: "jsonObject",
@@ -727,7 +1094,12 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     });
   }
 
-  if (mixedNumbers.length > 1 || mixedStrings.length > 1 || groupedObjects.length > 1) {
+  if (
+    mixedNumbers.length > 1 ||
+    mixedStrings.length > 1 ||
+    mixedArrays.length > 1 ||
+    groupedObjects.length > 1
+  ) {
     mixedTypes.sort((a, b) => helpers.sortAscending(a.expression, b.expression));
   }
 
@@ -741,11 +1113,20 @@ function getForMixedTypes(goUnion: go.UnionStruct): mixedTypesInfo | undefined {
     clause: (indent) => `${indent.get()}err = nil\n`,
   });
 
+  // slice variants with object elements are matched on their first element
+  const objectArrays = mixedArrays.filter(
+    (field) => getJsonArrayElementProbeKind(field.type) === "jsonObject",
+  );
+
   return {
     cases: mixedTypes,
     emitFloat: mixedNumbers.length > 1,
-    emitRequired: groupedObjects.length > 1 && hasProbeFields(groupedObjects),
-    emitLiteral: groupedObjects.length > 1 && hasLiteralFields(groupedObjects),
+    emitRequired:
+      (groupedObjects.length > 1 && hasProbeFields(groupedObjects)) ||
+      (objectArrays.length > 1 && hasProbeFields(objectArrays, getSliceElementType)),
+    emitLiteral:
+      (groupedObjects.length > 1 && hasLiteralFields(groupedObjects)) ||
+      (objectArrays.length > 1 && hasLiteralFields(objectArrays, getSliceElementType)),
   };
 }
 
@@ -794,31 +1175,50 @@ function groupJsonObjects(
   const objectFields = new Array<go.UnionField>();
   for (const field of fields) {
     const type = getType(field);
-    if (type.kind === "map" || getObjectModel(type)) {
+    if (type.kind === "map" || type.kind === "interface" || getObjectModel(type)) {
       objectFields.push(field);
     }
   }
+
+  // returns the count of literal values and fields used to match an object
+  const getMatchWeight = (type: go.WireType): [number, number] | undefined => {
+    if (type.kind === "interface") {
+      // matched by its discriminator value, then ranked by its base model's fields.
+      // a hierarchy without subtypes has no values so tagged variants are tried first.
+      const rootFields = type.rootType?.fields ?? [];
+      return [
+        type.possibleTypes.length > 0 ? 1 : 0,
+        requiredOnly
+          ? rootFields.filter((field) => field.annotations.required).length
+          : rootFields.length,
+      ];
+    }
+    const model = getObjectModel(type);
+    if (!model) {
+      return undefined;
+    }
+    return [
+      getMatchLiteralCount(model),
+      requiredOnly
+        ? model.fields.filter((field) => field.annotations.required).length
+        : model.fields.length,
+    ];
+  };
 
   // Discriminator values and literal constraints are stronger evidence than field presence.
   // Probe field count breaks ties; maps remain the fallback.
   objectFields.sort((a, b) => {
     const aType = getType(a);
     const bType = getType(b);
-    const aModel = getObjectModel(aType);
-    const bModel = getObjectModel(bType);
-    if (aModel && bModel) {
-      return (
-        getMatchLiteralCount(bModel) - getMatchLiteralCount(aModel) ||
-        (requiredOnly
-          ? bModel.fields.filter((field) => field.annotations.required).length -
-            aModel.fields.filter((field) => field.annotations.required).length
-          : bModel.fields.length - aModel.fields.length)
-      );
+    const aWeight = getMatchWeight(aType);
+    const bWeight = getMatchWeight(bType);
+    if (aWeight && bWeight) {
+      return bWeight[0] - aWeight[0] || bWeight[1] - aWeight[1];
     } else if (aType.kind === "map" && bType.kind === "map") {
       return 0;
     } else if (aType.kind === "map") {
       return 1;
-    } else if (aModel) {
+    } else if (aWeight) {
       return -1;
     }
     throw new CodegenError("InternalError", `unexpected union types ${a.type.kind} ${b.type.kind}`);
@@ -873,7 +1273,9 @@ function isJsonNumberType(variantType: go.UnionVariantType): go.ScalarType | und
  * @param variantType the type to inspect
  * @returns the constant value
  */
-function getJsonProbeKindForType(variantType: go.UnionVariantType): string {
+function getJsonProbeKindForType(
+  variantType: go.UnionVariantType | go.UnionVariantWireType,
+): string {
   const getScalarProbe = function (scalar: go.ScalarType): string {
     switch (scalar) {
       case "bool":
@@ -902,6 +1304,7 @@ function getJsonProbeKindForType(variantType: go.UnionVariantType): string {
           return "jsonString";
       }
     case "map":
+    case "interface":
     case "model":
     case "polymorphicModel":
       return "jsonObject";
