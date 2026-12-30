@@ -96,7 +96,11 @@ describe("expect all rules to be defined", () => {
       strictEqual($linter.ruleSets?.[name].disable?.[ruleName], undefined);
     }
     for (const ruleset of Object.values($linter.ruleSets ?? {})) {
-      for (const name of ["csharp-no-operation-suffix", "csharp-resource-data-suffix"]) {
+      for (const name of [
+        "csharp-no-operation-suffix",
+        "csharp-resource-data-suffix",
+        "csharp-no-definition-suffix",
+      ]) {
         strictEqual(
           ruleset.enable?.[`@azure-tools/typespec-client-generator-core/${name}`],
           undefined,
