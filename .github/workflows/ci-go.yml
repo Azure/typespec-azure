@@ -21,7 +21,7 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm --filter "@azure-tools/typespec-go" run build:deps
+        run: pnpm run-all build --filter "@azure-tools/typespec-go..."
 
   test:
     name: "Mock API Tests (Go ${{ matrix.go-version }})"
@@ -46,11 +46,11 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm --filter "@azure-tools/typespec-go" run build:deps
+        run: pnpm run-all build --filter "@azure-tools/typespec-go..."
 
       - name: Build spector and specs
         run: |
-          pnpm turbo run --filter "@typespec/spector..." build
+          pnpm run-all build --filter "@typespec/spector..."
           pnpm --filter "@typespec/http-specs" exec tsc -p ./tsconfig.build.json
           pnpm --filter "@azure-tools/azure-http-specs" exec tsc -p ./tsconfig.build.json
 
@@ -91,7 +91,7 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm --filter "@azure-tools/typespec-go" run build:deps
+        run: pnpm run-all build --filter "@azure-tools/typespec-go..."
 
       - name: Test
         run: pnpm run test:ci
@@ -112,7 +112,7 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm --filter "@azure-tools/typespec-go" run build:deps
+        run: pnpm run-all build --filter "@azure-tools/typespec-go..."
 
       - name: Regenerate emitter docs
         run: pnpm run regen-docs

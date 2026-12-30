@@ -1,6 +1,6 @@
 packages:
   - packages/*
-  - core/ # Install core workspace dependencies too. Needed for prettier plugins
+  - core/ # Install Core root tooling (such as Prettier plugins); Azure's build skips this project.
   - website/
   - eng/feeds/
   - core/packages/*

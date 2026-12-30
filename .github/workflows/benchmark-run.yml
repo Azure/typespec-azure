@@ -103,7 +103,7 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm -r --filter "@azure-tools/typespec-benchmark..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-benchmark..."
 
       - name: Install C# emitter from npm
         run: node packages/benchmark/scripts/setup-csharp.ts

@@ -35,7 +35,19 @@ jobs:
         run: pnpm install
 
       - name: Build
-        run: pnpm run --filter "internal-build-utils" --filter "[origin/main]..." --filter='!@typespec/website' --filter='!@azure-tools/typespec-azure-website' --filter='!@azure-tools/typespec-azure-monorepo' build
+        shell: bash
+        run: |
+          build_scope='[origin/main]...'
+          core_changes=$(git diff --name-only --ignore-submodules=none origin/main...HEAD -- core)
+          # A new Core gitlink can affect any Azure package without a changed path in that package.
+          if [[ -n "$core_changes" ]]; then
+            build_scope='*'
+          fi
+
+          pnpm run-all build \
+            --filter="$build_scope" \
+            --filter='@typespec/internal-build-utils' \
+            --filter='!@azure-tools/typespec-azure-website'
 
       - name: Bump version to prerelease targets
         run: pnpm run change version --prerelease "{nextVersion}-pr.${{ github.event.pull_request.number }}.${{ github.run_number }}"

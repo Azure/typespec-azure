@@ -91,7 +91,7 @@ jobs:
       - run: pnpm install
         name: Install dependencies
 
-      - run: pnpm --filter="@typespec/prettier-plugin-typespec..." run  build
+      - run: pnpm run-all build --filter "@typespec/prettier-plugin-typespec..."
         name: Build prettier plugin
 
       - run: pnpm run format:check
