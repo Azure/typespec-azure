@@ -1741,7 +1741,7 @@ function getLroStatusMonitorValue(
 
 export function getLroOperationMetadataDeclarations(
   context: SdkContext,
-  method: [string[], ServiceOperation],
+  method: [SdkName[], ServiceOperation],
 ):
   | {
       extractor: OptionalKind<FunctionDeclarationStructure>;
