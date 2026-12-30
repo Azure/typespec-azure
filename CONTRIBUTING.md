@@ -27,6 +27,14 @@ the `packageManager` field in `package.json`.
 This repository pins pnpm independently of `core`; `pnpm deps fix` syncs dependency
 versions and overrides from `core` without replacing the package manager pin.
 
+Use `pnpm build` for a full build, or `pnpm run-all build --filter "<package>..."`
+to build a package and its dependencies. Both use Azure's Turbo workspace, so
+Core source packages build directly alongside Azure packages. The `core/` root
+is installed for tooling such as Prettier plugins, but the runner excludes its
+standalone build. Preview CI widens its build scope when the pinned Core commit
+changes, since the Azure diff cannot identify the individual Core packages that
+changed.
+
 Use the pinned pnpm version when updating dependencies. `pnpm install` and
 `pnpm add` automatically deduplicate the lockfile across the workspace, including
 `core`. After resolving a lockfile merge, run `pnpm install` and commit the

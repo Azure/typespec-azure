@@ -126,7 +126,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Build
-        run: pnpm turbo run --filter "${{ matrix.package-filter }}..." build
+        run: pnpm run-all build --filter "${{ matrix.package-filter }}..."
 
       - name: Log package versions
         shell: bash

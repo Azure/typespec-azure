@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Build typespec-ts package
-        run: pnpm turbo run --filter "@azure-tools/typespec-ts..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-ts..."
   unit-test:
     name: Run unit tests
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Build typespec-ts package
-        run: pnpm turbo run --filter "@azure-tools/typespec-ts..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-ts..."
       - name: Run unit tests
         working-directory: packages/typespec-ts
         run: pnpm unit-test && pnpm test-next
@@ -47,7 +47,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install
       - name: Build typespec-ts package
-        run: pnpm turbo run --filter "@azure-tools/typespec-ts..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-ts..."
       - name: Copy TypeSpec files
         working-directory: packages/typespec-ts
         run: pnpm copy:typespec

@@ -26,7 +26,7 @@ jobs:
       # generator after applying core.patch; build:emitter copies sources + tsc)
       # together with the peer packages it compiles against.
       - name: Build
-        run: pnpm turbo run --filter "@azure-tools/typespec-java..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-java..."
 
       - name: Test (emitter unit tests)
         run: pnpm run test
@@ -52,7 +52,7 @@ jobs:
       # (eng/scripts/generate.ts) runs `pnpm build` for the emitter, which needs them already
       # built.
       - name: Build dependencies
-        run: pnpm turbo run --filter "@azure-tools/typespec-java^..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-java^..."
 
       # The e2e tests live in the same @azure-tools/typespec-java package (Maven+tsp
       # assets under emitter-tests/). `pnpm run regenerate` builds the emitter and

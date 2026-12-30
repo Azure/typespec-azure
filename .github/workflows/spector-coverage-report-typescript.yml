@@ -43,7 +43,7 @@ jobs:
         timeout-minutes: 15
 
       - name: Build typespec-ts package
-        run: pnpm turbo run --filter "@azure-tools/typespec-ts..." build
+        run: pnpm run-all build --filter "@azure-tools/typespec-ts..."
         timeout-minutes: 20
 
       - name: Copy TypeSpec files

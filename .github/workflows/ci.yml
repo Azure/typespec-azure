@@ -83,7 +83,7 @@ jobs:
         run: pnpm exec playwright install
 
       - name: Build website
-        run: pnpm --filter "@azure-tools/typespec-azure-website..." run build
+        run: pnpm run-all build --filter "@azure-tools/typespec-azure-website..."
 
       - name: Check Git Status For Changed Files
         run: node eng/scripts/check-for-changed-files.js
