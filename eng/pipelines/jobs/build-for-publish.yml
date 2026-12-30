@@ -46,7 +46,7 @@ jobs:
           inlineScript: "pnpm upload-manifest"
 
       # Update version for next version publish
-      - script: pnpm change version --prerelease
+      - script: pnpm run change version --prerelease
         displayName: Bump version to prerelease targets
 
       - template: /eng/pipelines/templates/pack.yml

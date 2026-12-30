@@ -49,15 +49,19 @@ it("emits diagnostic for invalid PUT override", async () => {
   `);
   expectDiagnostics(diagnostics, {
     code: "@azure-tools/typespec-azure-core/invalid-final-state",
+    severity: "warning",
     message:
-      "There was no header corresponding to the desired final-state-via value 'operation-location'.",
+      "The response is missing the 'Operation-Location' header required by final-state-via 'operation-location'. Add it through the operation template's header customization parameter or the response model.",
   });
 });
 
-it("emits error for missing header", async () => {
+it.each([
+  ["location", "Location"],
+  ["azure-async-operation", "Azure-AsyncOperation"],
+])("identifies the missing header for %s", async (finalState, header) => {
   const diagnostics = await Tester.diagnose(`
     @pollingOperation(bar)
-    @useFinalStateVia("location")
+    @useFinalStateVia("${finalState}")
     @post op foo(): {};
 
     @route("/polling")
@@ -65,7 +69,8 @@ it("emits error for missing header", async () => {
   `);
   expectDiagnostics(diagnostics, {
     code: "@azure-tools/typespec-azure-core/invalid-final-state",
-    message: `There was no header corresponding to the desired final-state-via value 'location'.`,
+    severity: "warning",
+    message: `The response is missing the '${header}' header required by final-state-via '${finalState}'. Add it through the operation template's header customization parameter or the response model.`,
   });
 });
 it("emits error for original-uri on non-PUT/PATCH/POST request", async () => {

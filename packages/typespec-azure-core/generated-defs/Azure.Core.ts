@@ -412,6 +412,9 @@ export type FinalOperationDecorator = (
 /**
  * Overrides the final state value for an operation
  *
+ * Header-based values require the corresponding header in an operation response.
+ * Add it through the operation template's header customization parameter or the response model.
+ *
  * @param finalState The desired final state value
  */
 export type UseFinalStateViaDecorator = (

@@ -157,6 +157,9 @@ jobs:
       - run: pnpm run check-lockfile
         name: Check lockfile has no tarball URLs
 
+      - run: pnpm dedupe --check
+        name: Check lockfile is deduplicated
+
   # Verify Arm OpenAPI common types are up to date
   common-types-up-to-date:
     name: Common types up to date

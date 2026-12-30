@@ -25,6 +25,73 @@ const diagnostic = {
     "Request bodies must use plain models. Replace this body type with a model without an indexer.",
 };
 
+it("reports a project-template alias once at the authored body property", async () => {
+  await tester
+    .expect(
+      `
+      @post
+      @route("/upload")
+      op Upload<T>(/*target*/@body body: T): void;
+
+      op upload is Upload<bytes>;
+    `,
+    )
+    .toEmitDiagnostics((result) => ({ ...diagnostic, pos: result.pos.target.pos }));
+});
+
+it("reports an invalid body on an endpoint inherited from a generic interface", async () => {
+  await tester
+    .expect(
+      `
+      interface Writes<T> {
+        @post write(/*target*/@body body: T): void;
+      }
+
+      @route("/upload")
+      interface Uploads extends Writes<bytes> {}
+    `,
+    )
+    .toEmitDiagnostics((result) => ({ ...diagnostic, pos: result.pos.target.pos }));
+});
+
+it("allows a project-template alias with a plain-model body", async () => {
+  await tester
+    .expect(
+      `
+      model UploadRequest {
+        value: string;
+      }
+
+      @post
+      @route("/upload")
+      op Upload<T>(@body body: T): void;
+
+      op upload is Upload<UploadRequest>;
+    `,
+    )
+    .toBeValid();
+});
+
+it("preserves independent endpoint warnings sharing an authored body property", async () => {
+  await tester
+    .expect(
+      `
+      @post
+      op Upload<T>(/*target*/@body body: T): void;
+
+      @route("/first")
+      op first is Upload<bytes>;
+
+      @route("/second")
+      op second is Upload<bytes>;
+    `,
+    )
+    .toEmitDiagnostics((result) => [
+      { ...diagnostic, pos: result.pos.target.pos },
+      { ...diagnostic, pos: result.pos.target.pos },
+    ]);
+});
+
 it("reports primitive request bodies", async () => {
   await tester
     .expect(
@@ -119,12 +186,12 @@ it("reports a named array model used by an ARM action", async () => {
         delete is ArmResourceDeleteWithoutOkAsync<Widget>;
         listByResourceGroup is ArmResourceListByParent<Widget>;
 
-        @action("submitItems")
+        /*target*/@action("submitItems")
         submitItems is ArmResourceActionSync<Widget, StringList, ArmResponse<Widget>>;
       }
     `,
     )
-    .toEmitDiagnostics(diagnostic);
+    .toEmitDiagnostics((result) => ({ ...diagnostic, pos: result.pos.target.pos }));
 });
 
 it("allows named and inline model request bodies", async () => {
