@@ -5,6 +5,7 @@ C# SDK model names should avoid banned suffixes:
 - Use `Result` instead of `Response`.
 - Reserve `Operation` for SDK operation objects, not DTOs, on both data and management planes.
 - On the management plane only, reserve `Data` for established ARM resource-data roles.
+- Avoid `Definition` on public models on both data and management planes (excluding ARM resources).
 
 #### ❌ Incorrect
 
@@ -23,6 +24,10 @@ model CreateWidgetResponse {
 
 model WidgetDeploymentOperation {
   progress: int32;
+}
+
+model IconDefinition {
+  url: string;
 }
 
 // In an ARM service:
@@ -51,6 +56,10 @@ model WidgetDeploymentStatus {
   progress: int32;
 }
 
+model HealthModelEntityIcon {
+  url: string;
+}
+
 // In an ARM service:
 model WidgetSettings {
   size: int32;
@@ -66,6 +75,7 @@ Or using `@@clientName` in `client.tsp` to override just the C# name:
 @@clientName(CreateWidgetRequest, "CreateWidgetContent", "csharp");
 @@clientName(CreateWidgetResponse, "CreateWidgetResult", "csharp");
 @@clientName(WidgetDeploymentOperation, "WidgetDeploymentStatus", "csharp");
+@@clientName(IconDefinition, "HealthModelEntityIcon", "csharp");
 @@clientName(WidgetSettingsData, "WidgetSettings", "csharp");
 ```
 
