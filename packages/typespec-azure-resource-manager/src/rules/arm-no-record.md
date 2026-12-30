@@ -1,4 +1,4 @@
-ARM requires Resource provider teams to define types explicitly. This is to ensure good customer experience in terms of the discoverability of concrete type definitions.
+ARM resource providers must use explicitly defined property types instead of dictionaries (`Record`). Concrete types make API shapes and generated SDKs easier for customers to discover and use.
 
 ## Impact
 
@@ -65,6 +65,67 @@ model Address {
   state: string;
   country: string;
   postalCode: string;
+}
+```
+
+## ❌ Incorrect: Resource dictionary property
+
+```tsp
+@armProviderNamespace
+namespace Microsoft.Contoso;
+
+model Widget is TrackedResource<Record<unknown>> {
+  ...ResourceNameParameter<Widget>;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
+```
+
+## ✅ Correct: Resource dictionary property
+
+```tsp
+@armProviderNamespace
+namespace Microsoft.Contoso;
+
+model Widget is TrackedResource<WidgetProperties> {
+  ...ResourceNameParameter<Widget>;
+}
+
+model WidgetProperties {
+  addresses: Address[];
+}
+
+model Address {
+  street: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+}
+
+@armResourceOperations
+interface Widgets {
+  get is ArmResourceRead<Widget>;
+}
+```
+
+## ❌ Incorrect: Dictionary spread
+
+```tsp
+model Address {
+  ...Record<string>;
+}
+```
+
+## ✅ Correct: Dictionary spread
+
+```tsp
+model Address {
+  street: string;
+  city: string;
 }
 ```
 
