@@ -645,7 +645,7 @@ Signifies that a Resource is represented using a library type in generated SDKs.
 
 #### Target
 
-The model to that is an external resource
+The model that is an external resource
 `Model`
 
 #### Parameters
@@ -663,7 +663,7 @@ and optionally associates the operation with a route template.
 
 #### Target
 
-The operation to associate the model with
+The operation to associate the route with
 `Operation`
 
 #### Parameters
@@ -842,7 +842,7 @@ Renames a path parameter in an Azure Resource Manager operation.
 
 #### Target
 
-The operation or interface to modify
+The operation to modify
 `Operation`
 
 #### Parameters

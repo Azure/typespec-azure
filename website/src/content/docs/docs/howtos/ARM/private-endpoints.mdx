@@ -11,6 +11,8 @@ providers that support private endpoint connections must declare a private endpo
 resource type in their provider namespace and use the standard `PrivateEndpoints` interface to
 expose operations.
 
+Expose both the connection instance and collection APIs, together with the private link resource collection for the same parent. The [`private-endpoint-apis-missing`](../../libraries/azure-resource-manager/rules/private-endpoint-apis-missing.md) rule checks that this API set is complete. Add the companion collection using the [Private Links](./private-links.mdx) guide. The [`private-link-resource-schema`](../../libraries/azure-resource-manager/rules/private-link-resource-schema.md) rule checks the expected connection and private link response properties; use the standard resource models to supply them.
+
 ## Defining a Private Endpoint Connection Resource
 
 To define a private endpoint connection resource, create a model in your provider namespace that

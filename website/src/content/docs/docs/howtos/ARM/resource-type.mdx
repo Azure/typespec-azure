@@ -409,6 +409,7 @@ model EmployeeProperties {
   @visibility(Lifecycle.Create)
   password: Password;
 
+  @visibility(Lifecycle.Read)
   provisioningState?: EmployeeProvisioningState;
 }
 ```
@@ -419,11 +420,11 @@ Note that _documentation comments on all models and model properties are require
 
 ### The `provisioningState` Property for Tracked Resources
 
-All Tracked Resources are required to implement a 'provisioningState' property in their rp-specific property bag. This is used by ARM and some ARM clients to track the provisioning state of a resource as it is created and deleted. At minimum, the provisioning state must contain the standard terminal values that ARM is looking for. There are contained in the `ResourceProvisioningState` enumeration in the Azure.ResourceManager library. If RPs have other provisioning states they would like to track, they can define their own provisioning state enum, and mix in the value, as shown in the sample above, or they may simply use the standard provisioning state as shown in the sample below:
+Tracked resources must declare an optional, read-only `provisioningState` property in their resource-specific properties bag. ARM and its clients use it to track resource provisioning. Its enum or string union must include the terminal states `Succeeded`, `Failed`, and `Canceled`. The `ResourceProvisioningState` union supplies these values and can be included in a custom state union. If no custom states are needed, spread `DefaultProvisioningStateProperty` to add the standard property:
 
 ```typespec
 model ResourceProperties {
-  ...ResourceProvisioningState;
+  ...DefaultProvisioningStateProperty;
 }
 ```
 

@@ -70,7 +70,7 @@ decorator instance:
 
 ```typespec
 @visibility(Lifecycle.Read)
-provisioningState: ProvisioningState;
+provisioningState?: ProvisioningState;
 ```
 
 ### Resource Get Operations

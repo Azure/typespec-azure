@@ -26,6 +26,8 @@ model UserProperties {
 
   /** The user's email address */
   emailAddress: string;
+
+  ...DefaultProvisioningStateProperty;
 }
 ```
 

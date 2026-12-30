@@ -16,7 +16,7 @@ using Azure.ResourceManager.Private;
  * @example
  * ```typespec
  * model Employee is TrackedResourceWithOptionalLocation<EmployeeProperties> {
- *  ...ResourceNameParameter<Employee>
+ *  ...ResourceNameParameter<Employee>;
  * }
  * ```
  */
@@ -46,8 +46,8 @@ model TrackedResourceWithOptionalLocation<
  *
  * ```typespec
  * model Foo is TrackedResource<FooProperties> {
- *   // Only have standard Succeeded, Failed, Cancelled states
- *   ...ETagProperty;
+ *   ...ResourceNameParameter<Foo>;
+ *   ...Azure.ResourceManager.Legacy.EntityTagProperty;
  * }
  * ```
  */
