@@ -14,17 +14,25 @@ it("registers banned-suffix guidance under its renamed rule and C# preset", asyn
     "csharp-model-suffix",
     "csharp-no-operation-suffix",
     "csharp-resource-data-suffix",
+    "csharp-no-definition-suffix",
   ]) {
     expect($linter.rules.some((rule) => rule.name === otherName)).toBe(false);
   }
-  const diagnostics = await SimpleTester.diagnose(`model WidgetOperation { id: string; }`, {
-    compilerOptions: {
-      linterRuleSet: {
-        extends: ["@azure-tools/typespec-client-generator-core/best-practices:csharp"],
+  const diagnostics = await SimpleTester.diagnose(
+    `
+      model WidgetOperation { id: string; }
+      model WidgetDefinition { id: string; }
+    `,
+    {
+      compilerOptions: {
+        linterRuleSet: {
+          extends: ["@azure-tools/typespec-client-generator-core/best-practices:csharp"],
+        },
       },
     },
-  });
+  );
   expect(diagnostics.map(({ code }) => code)).toEqual([
+    "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix",
     "@azure-tools/typespec-client-generator-core/csharp-no-banned-suffix",
   ]);
 });
