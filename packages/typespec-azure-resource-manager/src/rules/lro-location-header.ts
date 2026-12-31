@@ -1,5 +1,12 @@
-import { type ModelProperty, type Operation, createRule, fileRef } from "@typespec/compiler";
+import {
+  type ModelProperty,
+  type Operation,
+  createRule,
+  fileRef,
+  isTemplateDeclarationOrInstance,
+} from "@typespec/compiler";
 import { getHttpOperation } from "@typespec/http";
+import { isTemplatedInterfaceOperation } from "./utils.js";
 
 function getCaseInsensitiveHeader(
   headers: Record<string, ModelProperty> | undefined,
@@ -31,6 +38,10 @@ export const lroLocationHeaderRule = createRule({
   create(context) {
     return {
       operation: (op: Operation) => {
+        if (isTemplateDeclarationOrInstance(op) || isTemplatedInterfaceOperation(op)) {
+          return;
+        }
+
         const [httpOperation, _] = getHttpOperation(context.program, op);
         const responses = httpOperation.responses;
         for (const response of responses) {

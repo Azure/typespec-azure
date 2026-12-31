@@ -537,29 +537,20 @@ describe("Data", () => {
       .toEmitDiagnostics({ code, message: /model 'WidgetData'/ });
   });
 
-  it("accepts custom registered ARM resources without assuming their CLR base", async () => {
+  it("accepts non-standard resolved ARM resources without assuming their CLR base", async () => {
     await tester
       .expect(
         `
-    @Azure.ResourceManager.Legacy.customAzureResource
-    model CustomData {
-      @key("customName") @segment("customs") name: string;
+    @Azure.ResourceManager.Legacy.nonStandardResource
+    model NonStandardData {
+      @key("customName") @segment("customs") @path name: string;
       @visibility(Lifecycle.Read) id: string;
     }
-    @armResourceOperations interface Customs { get is ArmResourceRead<CustomData>; }
-  `,
-      )
-      .toBeValid();
-  });
-
-  it("excludes virtual ARM resources and their transitive subtypes", async () => {
-    await tester
-      .expect(
-        `
-    @armVirtualResource("Microsoft.External")
-    model VirtualData { @path @key("virtualName") @segment("resources") name: string; }
-    model DerivedData extends VirtualData {}
-    @get @route("/resources") op read(): DerivedData;
+    interface Customs {
+      @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/customs/{customName}")
+      @get @armResourceRead(NonStandardData)
+      get(@path subscriptionId: string, @path resourceGroupName: string, @path customName: string): NonStandardData;
+    }
   `,
       )
       .toBeValid();
@@ -850,5 +841,207 @@ describe("Data", () => {
     );
     expect(diagnostics.map(({ code }) => code)).toEqual([code]);
     expect(diagnostics[0].codefixes?.filter((fix) => fix.id !== "suppress") ?? []).toEqual([]);
+  });
+});
+
+describe("Definition", () => {
+  const code = `${libraryName}/csharp-no-banned-suffix`;
+
+  it("reports a public Definition model and offers no auto-fix", async () => {
+    const [{ WidgetDefinition }, diagnostics] = await SimpleTesterWithService.compileAndDiagnose(
+      t.code`
+      model ${t.model("WidgetDefinition")} { id: string; }
+      @get op read(): WidgetDefinition;
+    `,
+      { compilerOptions: { linterRuleSet: { enable: { [code]: true } } } },
+    );
+
+    expectDiagnostics(diagnostics, {
+      code,
+      severity: "warning",
+      file: /main\.tsp$/,
+      pos: getSourceLocation(WidgetDefinition).pos,
+      end: getSourceLocation(WidgetDefinition).end,
+      message:
+        "The C# model name 'WidgetDefinition' ends in 'Definition'. Choose a descriptive domain- or role-appropriate name, avoid single-word names, naming collisions, and reserved suffixes, and use @clientName(\"<chosen name>\", \"csharp\") if needed.",
+    });
+    expect(diagnostics[0].codefixes?.filter((fix) => fix.id !== "suppress") ?? []).toEqual([]);
+  });
+
+  it("checks unused declarations, snake_case normalization, and only matches the Definition suffix", async () => {
+    const tester = createLinterRuleTester(
+      await SimpleTesterWithService.createInstance(),
+      csharpNoBannedSuffixRule,
+      libraryName,
+    );
+    await tester
+      .expect(
+        `
+      model Definition { id: string; }
+      model UnusedDefinition { id: string; }
+      model widget_definition { id: string; }
+      model WidgetDefinitions { id: string; }
+      model DefinitionInfo { id: string; }
+      model Predefinition { id: string; }
+    `,
+      )
+      .toEmitDiagnostics([
+        { code, message: /'Definition'/ },
+        { code, message: /'UnusedDefinition'/ },
+        { code, message: /'widget_definition'/ },
+      ]);
+  });
+
+  it("respects C# clientName overrides in both directions, language scopes, and exact() casing", async () => {
+    const tester = createLinterRuleTester(
+      await SimpleTesterWithService.createInstance(),
+      csharpNoBannedSuffixRule,
+      libraryName,
+    );
+    await tester
+      .expect(
+        `
+      model IconDefinition { url: string; }
+      @@clientName(IconDefinition, "HealthModelEntityIcon", "csharp");
+
+      @clientName("WidgetDefinition", "csharp")
+      model WidgetSpec { id: string; }
+
+      @clientName("GlobalDefinition")
+      model GlobalSpec { id: string; }
+
+      @clientName("PythonWidget", "python")
+      model ScopedDefinition { id: string; }
+
+      @clientName("JavaDefinition", "java")
+      model JavaSpec { id: string; }
+
+      @clientName(exact("widget_definition"), "csharp")
+      model ExactSnakeSpec { id: string; }
+
+      @clientName(exact("widgetdefinition"), "csharp")
+      model ExactLowerSpec { id: string; }
+
+      @clientName(exact("ExactDefinition"), "csharp")
+      model ExactPascalSpec { id: string; }
+    `,
+      )
+      .toEmitDiagnostics([
+        { code, message: /'WidgetDefinition'/ },
+        { code, message: /'GlobalDefinition'/ },
+        { code, message: /'ScopedDefinition'/ },
+        { code, message: /'ExactDefinition'/ },
+      ]);
+  });
+
+  it("checks named template copies and excludes internal, alternate-type, template, and imported declarations", async () => {
+    const runner = await SimpleTesterWithService.files({
+      "node_modules/third-party/package.json": JSON.stringify({
+        name: "third-party",
+        version: "1.0.0",
+        tspMain: "main.tsp",
+      }),
+      "node_modules/third-party/main.tsp":
+        "namespace ThirdParty; model ImportedDefinition { id: string; }",
+    })
+      .import("third-party")
+      .createInstance();
+    const importedTester = createLinterRuleTester(runner, csharpNoBannedSuffixRule, libraryName);
+
+    await importedTester
+      .expect(
+        `
+      @access(Access.internal, "csharp")
+      model InternalDefinition { id: string; }
+
+      @access(Access.internal, "csharp")
+      namespace Hidden {
+        model NestedHiddenDefinition { id: string; }
+      }
+
+      @alternateType({ identity: "External.Definition" }, "csharp")
+      model ExternalDefinition { id: string; }
+
+      model TemplateDefinition<T> { value: T; }
+      model CopiedDefinition is TemplateDefinition<string>;
+
+      @get @route("/template") op readTemplate(): TemplateDefinition<string>;
+      @get @route("/imported") op readImported(): ThirdParty.ImportedDefinition;
+    `,
+      )
+      .toEmitDiagnostics({ code, message: /'CopiedDefinition'/ });
+  });
+
+  describe("ARM", () => {
+    let armTester: LinterRuleTester;
+
+    beforeEach(async () => {
+      armTester = createLinterRuleTester(
+        await ArmTesterWithService.createInstance(),
+        csharpNoBannedSuffixRule,
+        libraryName,
+      );
+    });
+
+    it.each(["TrackedResource", "ProxyResource", "ExtensionResource"])(
+      "accepts registered ARM %s resources whose TypeSpec name ends in Definition",
+      async (base) => {
+        await armTester
+          .expect(
+            `
+        model RoleProps { description?: string; }
+        model RoleDefinition is ${base}<RoleProps> {
+          ...ResourceNameParameter<RoleDefinition>;
+        }
+        @armResourceOperations interface Roles { get is ArmResourceRead<RoleDefinition>; }
+      `,
+          )
+          .toBeValid();
+      },
+    );
+
+    it("accepts non-standard resolved ARM resources ending in Definition", async () => {
+      await armTester
+        .expect(
+          `
+      @Azure.ResourceManager.Legacy.nonStandardResource
+      model NonStandardDefinition {
+        @key("customName") @segment("customs") @path name: string;
+        @visibility(Lifecycle.Read) id: string;
+      }
+      interface Customs {
+        @route("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Test/customs/{customName}")
+        @get @armResourceRead(NonStandardDefinition)
+        get(@path subscriptionId: string, @path resourceGroupName: string, @path customName: string): NonStandardDefinition;
+      }
+    `,
+        )
+        .toBeValid();
+    });
+
+    it("reports plain ARM models ending in Definition, including in nested data-plane services", async () => {
+      await armTester
+        .expect(
+          `
+      model WidgetProps { size?: int32; }
+      model Widget is TrackedResource<WidgetProps> {
+        ...ResourceNameParameter<Widget>;
+      }
+      @armResourceOperations interface Widgets { get is ArmResourceRead<Widget>; }
+
+      model WidgetDefinition { id: string; }
+
+      namespace Nested {
+        @service namespace DataPlane {
+          model EventDefinition { id: string; }
+        }
+      }
+    `,
+        )
+        .toEmitDiagnostics([
+          { code, message: /'WidgetDefinition'/ },
+          { code, message: /'EventDefinition'/ },
+        ]);
+    });
   });
 });
