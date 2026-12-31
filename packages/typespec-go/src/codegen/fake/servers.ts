@@ -1287,6 +1287,11 @@ function dispatchForLROBody(
   const resp = scope.declare("resp");
   const err = scope.declare("err");
   content += `${indent.get()}${resp}, ${err} := server.PollerResponderNext(${localVarName}, req)\n`;
+  // remove exhausted responders before returning errors (e.g. SetTerminalError),
+  // while keeping queued responses for non-terminal polling errors
+  content += `${indent.get()}if !server.PollerResponderMore(${localVarName}) {\n`;
+  content += `${indent.push().get()}${operationStateMachine}.remove(req)\n`;
+  content += `${indent.pop().get()}}\n`;
   content += `${indent.get()}if ${err} != nil {\n`;
   content += `${indent.push().get()}return nil, ${err}\n`;
   content += `${indent.pop().get()}}\n\n`;
@@ -1297,10 +1302,6 @@ function dispatchForLROBody(
   indent.push();
   content += `${indent.get()}${operationStateMachine}.remove(req)\n`;
   content += `${indent.get()}return nil, &nonRetriableError{fmt.Errorf("unexpected status code %d. acceptable values are ${formattedStatusCodes}", ${resp}.StatusCode)}\n`;
-  content += `${indent.pop().get()}}\n`;
-
-  content += `${indent.get()}if !server.PollerResponderMore(${localVarName}) {\n`;
-  content += `${indent.push().get()}${operationStateMachine}.remove(req)\n`;
   content += `${indent.pop().get()}}\n\n`;
   content += `${indent.get()}return ${resp}, nil\n`;
   return content;
@@ -1351,7 +1352,10 @@ function dispatchForPagerBody(
   const err = scope.declare("err");
   content += `${indent.get()}${resp}, ${err} := server.PagerResponderNext(${localVarName}, req)\n`;
   content += `${indent.get()}if ${err} != nil {\n`;
-  content += `${indent.push().get()}return nil, ${err}\n`;
+  indent.push();
+  // runtime.Pager enters a terminal state on any page error, so discard the responder
+  content += `${indent.get()}${operationStateMachine}.remove(req)\n`;
+  content += `${indent.get()}return nil, ${err}\n`;
   content += `${indent.pop().get()}}\n`;
 
   imports.add("slices");
