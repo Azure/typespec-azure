@@ -25,7 +25,7 @@ model PartProperties {
 
 ## ❌ Incorrect
 
-The legacy PUT derives the resource name `WidgetsParts`, while the standard read and list use `Part`. Both records have the same resource type and instance path.
+The legacy PUT derives the resource name `WidgetPart`, while the standard read and list use `Part`. Both records have the same resource type and instance path.
 
 ```typespec
 @armResourceOperations
