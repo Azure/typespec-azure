@@ -29,6 +29,10 @@ import { NameType, normalizeName } from "../utils/name-utils.js";
 import { buildEnumTypes, getApiVersionEnum } from "./emit-models.js";
 import { getDocsFromDescription, getInputDocs } from "./helpers/docs-helpers.js";
 import { getClassicalClientName, getClientName } from "./helpers/naming-helpers.js";
+import {
+  emitOrReuseServiceAudienceEnum,
+  getClientServiceConfigurations,
+} from "./helpers/service-configuration-helpers.js";
 import { CloudSettingHelpers } from "./static-helpers-metadata.js";
 import { getTypeExpression } from "./type-expressions/get-type-expression.js";
 
@@ -70,6 +74,9 @@ export function buildClientContext(
   const clientContextFile = project.createSourceFile(
     getClientContextPath(clientMap, emitterOptions),
   );
+
+  const classicalClientName = getClassicalClientName(client);
+  const serviceConfigs = getClientServiceConfigurations(client, dpgContext);
 
   // Get all client parameters (both required and optional) for the interface
   const requiredInterfaceProperties = getClientParameters(client, dpgContext, {
@@ -122,10 +129,22 @@ export function buildClientContext(
     properties: [...requiredInterfaceProperties, ...optionalInterfaceProperties],
   });
 
+  const credentialsEnabled = emitterOptions.options.addCredentials !== false;
+  if (serviceConfigs?.knownAudienceEnumName && credentialsEnabled) {
+    emitOrReuseServiceAudienceEnum(project, clientContextFile, serviceConfigs, classicalClientName);
+  }
+
   const propertiesInOptions = getClientParameters(client, dpgContext, {
     optionalOnly: true,
   })
-    .filter((p) => getClientParameterName(p) !== "endpoint")
+    .filter(
+      (p) =>
+        getClientParameterName(p) !== "endpoint" &&
+        !(
+          serviceConfigs?.defaultEndpointUrl !== undefined &&
+          getClientParameterName(p) === "endpointParam"
+        ),
+    )
     .map((p) => {
       return {
         name: getClientParameterName(p),
@@ -155,8 +174,26 @@ export function buildClientContext(
     }
     existingOptionNames.add(property.name);
   }
+  let hasAudienceOption = false;
+  if (
+    serviceConfigs?.knownAudienceEnumName &&
+    credentialsEnabled &&
+    !existingOptionNames.has("audience") &&
+    !requiredParams.some((rp) => rp.name === "audience")
+  ) {
+    propertiesInOptions.push({
+      name: "audience",
+      type: "string",
+      hasQuestionToken: true,
+      docs: [
+        `The Microsoft Entra audience to use for authentication. {@link ${serviceConfigs.knownAudienceEnumName}} can be used interchangeably with audience.`,
+      ],
+    });
+    existingOptionNames.add("audience");
+    hasAudienceOption = true;
+  }
   clientContextFile.addInterface({
-    name: `${getClassicalClientName(client)}OptionalParams`,
+    name: `${classicalClientName}OptionalParams`,
     isExported: true,
     extends: [resolveReference(dependencies.ClientOptions)],
     properties: propertiesInOptions,
@@ -184,8 +221,22 @@ export function buildClientContext(
     factoryFunction,
     dpgContext,
     client,
+    serviceConfigs,
   );
-  const credentialParam = buildGetClientCredentialParam(client, emitterOptions);
+  const hasCustomHttpAuth = Boolean(
+    serviceConfigs?.defaultCustomHttpAuthHeaderName &&
+    serviceConfigs?.defaultCustomHttpAuthSharedKeyPrefix,
+  );
+  const isKeyCredentialExpr =
+    hasCustomHttpAuth && credentialsEnabled
+      ? resolveReference(dependencies.isKeyCredential)
+      : undefined;
+  const credentialParam = buildGetClientCredentialParam(
+    client,
+    emitterOptions,
+    serviceConfigs,
+    isKeyCredentialExpr,
+  );
 
   // Get api version param early so we can use its name when building options
   const apiVersionParam = getClientParameters(client, dpgContext).find((x) => x.isApiVersionParam);
@@ -196,6 +247,12 @@ export function buildClientContext(
     emitterOptions,
     endpointParam,
     apiVersionParamName,
+    serviceConfigs
+      ? {
+          serviceConfigs,
+          hasAudienceOption,
+        }
+      : undefined,
   );
 
   factoryFunction.addStatements(
@@ -206,7 +263,23 @@ export function buildClientContext(
 
   const { customHttpAuthHeaderName, customHttpAuthSharedKeyPrefix } = emitterOptions.options;
 
-  if (customHttpAuthHeaderName && customHttpAuthSharedKeyPrefix) {
+  if (serviceConfigs && hasCustomHttpAuth && credentialsEnabled) {
+    const credParam = client.clientInitialization.parameters.find(
+      (x): x is SdkCredentialParameter => x.kind === "credential",
+    );
+    const credVarName = credParam ? getClientParameterName(credParam) : "credential";
+    factoryFunction.addStatements(`
+      if (${resolveReference(dependencies.isKeyCredential)}(${credVarName})) {
+        clientContext.pipeline.addPolicy({
+          name: "customKeyCredentialPolicy",
+          sendRequest(request, next) {
+            request.headers.set(${JSON.stringify(serviceConfigs.defaultCustomHttpAuthHeaderName)}, ${JSON.stringify(`${serviceConfigs.defaultCustomHttpAuthSharedKeyPrefix} `)} + ${credVarName}.key);
+            return next(request);
+          }
+        });
+      }
+      `);
+  } else if (!serviceConfigs && customHttpAuthHeaderName && customHttpAuthSharedKeyPrefix) {
     factoryFunction.addStatements(`
       if(${resolveReference(dependencies.isKeyCredential)}(credential)) {
         clientContext.pipeline.addPolicy({ 
@@ -235,7 +308,11 @@ export function buildClientContext(
           : [];
     const apiVersionInEndpoint =
       templateArguments && templateArguments.find((p) => p.isApiVersionParam);
-    if (!apiVersionInEndpoint && apiVersionParam.clientDefaultValue) {
+    if (
+      !apiVersionInEndpoint &&
+      !(apiVersionParamName && assignedOptionalParams?.has(apiVersionParamName)) &&
+      apiVersionParam.clientDefaultValue
+    ) {
       apiVersionStatement += `const ${apiVersionParamName} = options.${apiVersionParamName};`;
     }
   } else {
