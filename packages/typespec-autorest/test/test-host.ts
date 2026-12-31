@@ -10,6 +10,7 @@ import type { AutorestEmitterOptions } from "../src/lib.js";
 import type { OpenAPI2Document, OpenAPI2Schema } from "../src/openapi2-document.js";
 
 export const ApiTester = createTester(resolvePath(import.meta.dirname, ".."), {
+  features: ["typeref"],
   libraries: [
     "@typespec/http",
     "@typespec/xml",

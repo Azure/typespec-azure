@@ -5,6 +5,7 @@ import {
   extractLroStates,
   getArmResourceIdentifierConfig,
   getAsEmbeddingVector,
+  getAzureServiceConfigurations,
   getEffectiveApiVersionOverride,
   getLroMetadata,
   getUnionAsEnum,
@@ -452,6 +453,15 @@ export async function getOpenAPIForService(
     ? documents.map((document) => ({ ...document, examplesGenerated: true }))
     : documents;
 
+  function getDefaultAzureServiceConfiguration(namespace: Namespace) {
+    const catalog = getAzureServiceConfigurations(program, namespace);
+    const defaultConfig = catalog?.configurations[0];
+    // Do not inherit a catalog whose server is not declared on this service.
+    return defaultConfig && getServers(program, namespace)?.[0] === defaultConfig.server
+      ? defaultConfig
+      : undefined;
+  }
+
   function resolveHost(
     program: Program,
     namespace: Namespace,
@@ -461,8 +471,10 @@ export async function getOpenAPIForService(
       return {};
     }
 
+    const defaultServiceConfig = getDefaultAzureServiceConfiguration(namespace);
+
     // If there is more than one server we then just make a custom host with a parameter asking for the full url.
-    if (servers.length > 1) {
+    if (!defaultServiceConfig && servers.length > 1) {
       return {
         "x-ms-parameterized-host": {
           hostTemplate: "{url}",
@@ -480,13 +492,16 @@ export async function getOpenAPIForService(
         },
       };
     }
-    const server = servers[0];
+    const server = defaultServiceConfig?.server ?? servers[0];
     if (server.parameters.size === 0) {
       const [scheme, host] = server.url.split("://");
-      return {
-        host,
-        schemes: [scheme],
-      };
+      // Swagger 2.0 forbids paths in `host`; fall through to `x-ms-parameterized-host` when a path is present.
+      if (scheme && host && !host.includes("/")) {
+        return {
+          host,
+          schemes: [scheme],
+        };
+      }
     }
     const parameters: OpenAPI2PathParameter[] = [];
     for (const prop of server.parameters.values()) {
@@ -2797,7 +2812,21 @@ export async function getOpenAPIForService(
         security: Record<string, string[]>[];
       }
     | undefined {
-    const authentication = resolveAuthentication(httpService);
+    const defaultServiceConfig = getDefaultAzureServiceConfiguration(serviceNamespace);
+    const authentication = resolveAuthentication(
+      defaultServiceConfig
+        ? {
+            ...httpService,
+            authentication: defaultServiceConfig.authentication,
+            // Operations without their own @useAuth inherit the combined catalog auth from the service namespace.
+            operations: httpService.operations.map((op) =>
+              op.authentication === httpService.authentication
+                ? { ...op, authentication: defaultServiceConfig.authentication }
+                : op,
+            ),
+          }
+        : httpService,
+    );
     if (authentication) {
       return processServiceAuthentication(authentication, serviceNamespace);
     }
