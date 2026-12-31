@@ -117,6 +117,7 @@ alias BaseParams2 = {
 };
 
 /** Subscription operations */
+#suppress "@azure-tools/typespec-azure-resource-manager/no-resource-delete-operation" "Static route override on delete produces a distinct route path in this sample."
 @armResourceOperations(#{ allowStaticRoutes: true })
 interface EmployeeSubscriptions {
   get is EmplOps.Read<Employee>;
