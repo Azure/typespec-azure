@@ -557,6 +557,137 @@ describe("Recursive type adaptation", () => {
     );
   });
 
+  it("resolves a defaulted leading endpoint regardless of parameter declaration order", async () => {
+    const files = await emitGoFor(`
+      @service
+      @versioned(Versions)
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      enum Versions {
+        v1: "v1",
+      }
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://api.loganalytics.io/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/government/token";
+        scopes: ["https://api.loganalytics.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "{endpoint}/{apiVersion}",
+          parameters: typeref({
+            apiVersion: Versions,
+            endpoint: url = "https://api.loganalytics.io",
+          }),
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "{endpoint}/{apiVersion}",
+          parameters: typeref({
+            apiVersion: Versions,
+            endpoint: url = "https://api.loganalytics.us",
+          }),
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+
+      @route("/query")
+      @get op query(): void;
+    `);
+    const client = files.get("zz_test_client.go")!;
+    expect(client).toContain(
+      "func NewTestClient(credential azcore.TokenCredential, options *TestClientOptions)",
+    );
+    expect(client).toContain("endpoint = runtime.JoinPaths(endpoint, host)");
+    const cloudConfig = files.get("zz_cloud_config.go")!;
+    expect(cloudConfig).toContain('Endpoint: "https://api.loganalytics.io"');
+    expect(cloudConfig).toContain('Endpoint: "https://api.loganalytics.us"');
+    expect(cloudConfig).not.toContain("{endpoint}");
+  });
+
+  it("rejects mixed defaulted and caller-supplied leading endpoint service configurations", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @versioned(Versions)
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        enum Versions {
+          v1: "v1",
+        }
+
+        model PublicAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/public/token";
+          scopes: ["https://public.example.com/.default"];
+        }]>;
+        model GovernmentAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/government/token";
+          scopes: ["https://government.example.us/.default"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "{endpoint}/{apiVersion}",
+            parameters: typeref({ apiVersion: Versions, endpoint: url = "https://public.example.com" }),
+            authentication: typeref(PublicAuth),
+          },
+          government: #{
+            endpoint: "{endpoint}/{apiVersion}",
+            parameters: typeref({ apiVersion: Versions, endpoint: url }),
+            authentication: typeref(GovernmentAuth),
+          },
+        };
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /service configurations must consistently use either cloud endpoints or an explicit endpoint parameter/,
+    );
+  });
+
+  it("rejects defaulted endpoint service configurations sharing endpoint and audience with conflicting trailing paths", async () => {
+    await expect(
+      emitGoFor(`
+        @service
+        @azureServiceConfigurations(Configurations)
+        namespace Test;
+
+        model SharedAuth is OAuth2Auth<[{
+          type: OAuth2FlowType.clientCredentials;
+          tokenUrl: "https://login.example.com/token";
+          scopes: ["https://api.example.com/.default"];
+        }]>;
+
+        const Configurations: Record<AzureServiceConfiguration> = #{
+          public: #{
+            endpoint: "{endpoint}/v1",
+            parameters: typeref({ endpoint: url = "https://api.example.com" }),
+            authentication: typeref(SharedAuth),
+          },
+          government: #{
+            endpoint: "{endpoint}/v2",
+            parameters: typeref({ endpoint: url = "https://api.example.com" }),
+            authentication: typeref(SharedAuth),
+          },
+        };
+
+        @get op read(): void;
+      `),
+    ).rejects.toThrow(
+      /service configurations "public" and "government" share endpoint "https:\/\/api.example.com" and audience "https:\/\/api.example.com" but have conflicting supplemental paths/,
+    );
+  });
+
   it("rejects a token-auth client whose audience conflicts with another client's public service configuration", async () => {
     await expect(
       emitGoFor(`
@@ -637,10 +768,19 @@ describe("Recursive type adaptation", () => {
       );
       const goSum = readFileSync(path.join(templateModDir, "go.sum"), "utf8");
 
-      const [cloudFiles, supplementalTokenFiles, collisionFiles, escapeFiles, hierarchyFiles] =
-        await Promise.all([
-          emitGoFor(
-            `
+      const [
+        cloudFiles,
+        supplementalTokenFiles,
+        collisionFiles,
+        escapeFiles,
+        hierarchyFiles,
+        defaultedEndpointFiles,
+        varyingSuffixFiles,
+        uniformSuffixPerCloudDefaultFiles,
+        reorderedCallerEndpointFiles,
+      ] = await Promise.all([
+        emitGoFor(
+          `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -698,12 +838,12 @@ describe("Recursive type adaptation", () => {
       @route("/internal")
       @get op hostEndpoint1(): void;
     `,
-            {
-              module: "testmodule/cloudpkg",
-            },
-          ),
-          emitGoFor(
-            `
+          {
+            module: "testmodule/cloudpkg",
+          },
+        ),
+        emitGoFor(
+          `
       @service
       @server("{endpoint}/v1", "Versioned endpoint", { endpoint: url })
       @useAuth(OAuth2Auth<[{
@@ -716,12 +856,12 @@ describe("Recursive type adaptation", () => {
       @route("/items")
       @get op list(): void;
     `,
-            {
-              module: "testmodule/supplementalpkg",
-            },
-          ),
-          emitGoFor(
-            `
+          {
+            module: "testmodule/supplementalpkg",
+          },
+        ),
+        emitGoFor(
+          `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -773,12 +913,12 @@ describe("Recursive type adaptation", () => {
       @route("/ping")
       @get op ping(): void;
     `,
-            {
-              module: "testmodule/collisionpkg",
-            },
-          ),
-          emitGoFor(
-            `
+          {
+            module: "testmodule/collisionpkg",
+          },
+        ),
+        emitGoFor(
+          `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -810,12 +950,12 @@ describe("Recursive type adaptation", () => {
       @route("/ping")
       @get op ping(): void;
     `,
-            {
-              module: "testmodule/escapepkg",
-            },
-          ),
-          emitGoFor(
-            `
+          {
+            module: "testmodule/escapepkg",
+          },
+        ),
+        emitGoFor(
+          `
       @service
       @azureServiceConfigurations(Configurations)
       namespace Test;
@@ -852,11 +992,206 @@ describe("Recursive type adaptation", () => {
         @get op ping(): void;
       }
     `,
-            {
-              module: "testmodule/hierarchypkg",
-            },
-          ),
-        ]);
+          {
+            module: "testmodule/hierarchypkg",
+          },
+        ),
+        emitGoFor(
+          `
+      @service
+      @versioned(Versions)
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      enum Versions {
+        v1: "v1",
+      }
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://api.loganalytics.io/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/government/token";
+        scopes: ["https://api.loganalytics.us/.default"];
+      }]>;
+      model ChinaAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/china/token";
+        scopes: ["https://api.loganalytics.azure.cn/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "{endpoint}/{apiVersion}",
+          parameters: typeref({
+            endpoint: url = "https://api.loganalytics.io",
+            apiVersion: Versions,
+          }),
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "{endpoint}/{apiVersion}",
+          parameters: typeref({
+            endpoint: url = "https://api.loganalytics.us",
+            apiVersion: Versions,
+          }),
+          authentication: typeref(GovernmentAuth),
+        },
+        china: #{
+          endpoint: "{endpoint}/{apiVersion}",
+          parameters: typeref({
+            endpoint: url = "https://api.loganalytics.azure.cn",
+            apiVersion: Versions,
+          }),
+          authentication: typeref(ChinaAuth),
+        },
+      };
+
+      @route("/query")
+      @get op query(): void;
+    `,
+          {
+            module: "testmodule/defaultedendpointpkg",
+          },
+        ),
+        emitGoFor(
+          `
+      @service
+      @versioned(Versions)
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      enum Versions {
+        v1: "v1",
+      }
+
+      model PublicAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/public/token";
+        scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+        type: OAuth2FlowType.clientCredentials;
+        tokenUrl: "https://login.example.com/government/token";
+        scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+        public: #{
+          endpoint: "{endpoint}/v1",
+          parameters: typeref({
+            endpoint: url = "https://public.example.com",
+          }),
+          authentication: typeref(PublicAuth),
+        },
+        government: #{
+          endpoint: "{endpoint}/gov/{tenant}/{apiVersion}",
+          parameters: typeref({
+            endpoint: url = "https://government.example.us",
+            tenant: string,
+            apiVersion: Versions,
+          }),
+          authentication: typeref(GovernmentAuth),
+        },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/varyingsuffixpkg",
+          },
+        ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/public/token";
+      scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/government/token";
+      scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+      public: #{
+        endpoint: "{endpoint}/{region}",
+        parameters: typeref({
+          endpoint: url = "https://public.example.com",
+          region?: string = "public",
+        }),
+        authentication: typeref(PublicAuth),
+      },
+      government: #{
+        endpoint: "{endpoint}/{region}",
+        parameters: typeref({
+          endpoint: url = "https://government.example.us",
+          region?: string = "gov",
+        }),
+        authentication: typeref(GovernmentAuth),
+      },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/uniformsuffixdefaultpkg",
+          },
+        ),
+        emitGoFor(
+          `
+      @service
+      @azureServiceConfigurations(Configurations)
+      namespace Test;
+
+      model PublicAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/public/token";
+      scopes: ["https://public.example.com/.default"];
+      }]>;
+      model GovernmentAuth is OAuth2Auth<[{
+      type: OAuth2FlowType.clientCredentials;
+      tokenUrl: "https://login.example.com/government/token";
+      scopes: ["https://government.example.us/.default"];
+      }]>;
+
+      const Configurations: Record<AzureServiceConfiguration> = #{
+      public: #{
+        endpoint: "{endpoint}/{tenant}",
+        parameters: typeref({
+          tenant: string,
+          endpoint: url,
+        }),
+        authentication: typeref(PublicAuth),
+      },
+      government: #{
+        endpoint: "{endpoint}/{tenant}",
+        parameters: typeref({
+          tenant: string,
+          endpoint: url,
+        }),
+        authentication: typeref(GovernmentAuth),
+      },
+      };
+
+      @route("/ping")
+      @get op ping(): void;
+    `,
+          {
+            module: "testmodule/reorderedcallerpkg",
+          },
+        ),
+      ]);
 
       const tmpDir = mkdtempSync(path.join(os.tmpdir(), "tsp-go-svccfg-"));
       try {
@@ -868,6 +1203,10 @@ describe("Recursive type adaptation", () => {
           ["collisionpkg", collisionFiles],
           ["escapepkg", escapeFiles],
           ["hierarchypkg", hierarchyFiles],
+          ["defaultedendpointpkg", defaultedEndpointFiles],
+          ["varyingsuffixpkg", varyingSuffixFiles],
+          ["uniformsuffixdefaultpkg", uniformSuffixPerCloudDefaultFiles],
+          ["reorderedcallerpkg", reorderedCallerEndpointFiles],
         ] as const) {
           for (const [relPath, content] of files) {
             if (relPath === "go.mod") {
@@ -889,9 +1228,13 @@ import (
 	"testing"
 	"testmodule/cloudpkg"
 	"testmodule/collisionpkg"
+	"testmodule/defaultedendpointpkg"
 	"testmodule/escapepkg"
 	"testmodule/hierarchypkg"
+	"testmodule/reorderedcallerpkg"
 	"testmodule/supplementalpkg"
+	"testmodule/uniformsuffixdefaultpkg"
+	"testmodule/varyingsuffixpkg"
 	"time"
 
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
@@ -1110,6 +1453,243 @@ func TestIndividuallyAndParentInitializedChildEndpoint(t *testing.T) {
 		t.Fatalf("unexpected error: %v", err)
 	}
 	if tr.lastURL != "https://government.example.us/child" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestDefaultedLeadingEndpointWithSuffix(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	pubClient, err := defaultedendpointpkg.NewTestClient(cred, &defaultedendpointpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = pubClient.Query(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://api.loganalytics.io/v1/query" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+	if len(cred.scopes) != 1 || cred.scopes[0] != "https://api.loganalytics.io/.default" {
+		t.Fatalf("got scopes %v", cred.scopes)
+	}
+
+	govClient, err := defaultedendpointpkg.NewTestClient(cred, &defaultedendpointpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     cloud.AzureGovernment,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = govClient.Query(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://api.loganalytics.us/v1/query" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	customCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			defaultedendpointpkg.ServiceName: {
+				Audience: "https://custom.example",
+				Endpoint: "https://custom.example",
+			},
+		},
+	}
+	customClient, err := defaultedendpointpkg.NewTestClient(cred, &defaultedendpointpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			APIVersion: "v2",
+			Cloud:      customCloud,
+			Transport:  tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = customClient.Query(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/v2/query" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestDefaultedLeadingEndpointWithVaryingSuffixes(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	pubClient, err := varyingsuffixpkg.NewTestClient(cred, &varyingsuffixpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = pubClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://public.example.com/v1/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	_, err = varyingsuffixpkg.NewTestClient(cred, &varyingsuffixpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     cloud.AzureGovernment,
+			Transport: tr,
+		},
+	})
+	if err == nil || !strings.Contains(err.Error(), "options.Tenant is required") {
+		t.Fatalf("expected missing Tenant error, got %v", err)
+	}
+
+	govClient, err := varyingsuffixpkg.NewTestClient(cred, &varyingsuffixpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     cloud.AzureGovernment,
+			Transport: tr,
+		},
+		Tenant: to.Ptr("contoso"),
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = govClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://government.example.us/gov/contoso/v1/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	proxyCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			varyingsuffixpkg.ServiceName: {
+				Audience: "https://public.example.com",
+				Endpoint: "https://proxy.example",
+			},
+		},
+	}
+	proxyClient, err := varyingsuffixpkg.NewTestClient(cred, &varyingsuffixpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     proxyCloud,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = proxyClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://proxy.example/v1/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	unknownCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			varyingsuffixpkg.ServiceName: {
+				Audience: "https://unknown.example",
+				Endpoint: "https://unknown.example",
+			},
+		},
+	}
+	_, err = varyingsuffixpkg.NewTestClient(cred, &varyingsuffixpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     unknownCloud,
+			Transport: tr,
+		},
+	})
+	if err == nil || !strings.Contains(err.Error(), "unsupported Endpoint") {
+		t.Fatalf("expected unsupported Endpoint error, got %v", err)
+	}
+}
+
+func TestUniformSupplementalPathAudienceFallback(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	proxyGovCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			uniformsuffixdefaultpkg.ServiceName: {
+				Audience: "https://government.example.us",
+				Endpoint: "https://proxy.example",
+			},
+		},
+	}
+	proxyGovClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     proxyGovCloud,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = proxyGovClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://proxy.example/gov/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	customCloud := cloud.Configuration{
+		Services: map[cloud.ServiceName]cloud.ServiceConfiguration{
+			uniformsuffixdefaultpkg.ServiceName: {
+				Audience: "https://custom.example",
+				Endpoint: "https://custom.example",
+			},
+		},
+	}
+	customClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     customCloud,
+			Transport: tr,
+		},
+		Region: to.Ptr("west"),
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = customClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/west/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+
+	customDefaultClient, err := uniformsuffixdefaultpkg.NewTestClient(cred, &uniformsuffixdefaultpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{
+			Cloud:     customCloud,
+			Transport: tr,
+		},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = customDefaultClient.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/ping" {
+		t.Fatalf("got URL %q", tr.lastURL)
+	}
+}
+
+func TestReorderedCallerSuppliedEndpointParameters(t *testing.T) {
+	cred := &captureCred{}
+	tr := &captureTransport{}
+
+	client, err := reorderedcallerpkg.NewTestClient("https://custom.example", "contoso", cred, &reorderedcallerpkg.TestClientOptions{
+		ClientOptions: azcore.ClientOptions{Transport: tr},
+	})
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if _, err = client.Ping(context.Background(), nil); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if tr.lastURL != "https://custom.example/contoso/ping" {
 		t.Fatalf("got URL %q", tr.lastURL)
 	}
 }`,

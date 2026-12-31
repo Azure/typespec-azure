@@ -68,8 +68,14 @@ export interface CloudEndpointBindings {
   /** the module-level service configuration these bindings apply to */
   configuration: module.ServiceConfiguration;
 
-  /** the placeholder bindings in configuration.endpoint. empty when the endpoint has no placeholders */
+  /** the placeholder bindings in configuration.endpoint or supplementalPath. empty when there are no placeholders */
   parameters: Array<CloudEndpointParameterBinding>;
+
+  /**
+   * the trailing path suffix joined onto c.Endpoint for this configuration,
+   * when the configuration uses a defaulted leading `{endpoint}/<suffix>` template.
+   */
+  supplementalPath?: string;
 }
 
 /** a client endpoint that's resolved from the service configuration in options.Cloud */
@@ -79,12 +85,18 @@ export interface CloudEndpoint {
   /** the client struct field parameter that stores the resolved service endpoint */
   parameter: param.URIParameter;
 
-  /** ephemeral URI template parameters substituted into c.Endpoint during construction */
+  /** ephemeral URI template parameters substituted into c.Endpoint or supplementalPath during construction */
   parameters: Array<param.URIParameter>;
 
   /**
+   * the trailing path suffix joined onto c.Endpoint when every configuration uses the same suffix
+   * (derived from a defaulted leading `{endpoint}/<suffix>` template).
+   */
+  supplementalPath?: string;
+
+  /**
    * the placeholder bindings for each service configuration that can supply the endpoint.
-   * present only when the placeholders or their styles differ across configurations.
+   * present only when the placeholders, their styles, or supplementalPath differ across configurations.
    * when absent, parameters are substituted as-is regardless of the selected configuration.
    */
   bindings?: Array<CloudEndpointBindings>;
@@ -475,11 +487,13 @@ export class CloudEndpoint implements CloudEndpoint {
     parameter: param.URIParameter,
     parameters: Array<param.URIParameter>,
     bindings?: Array<CloudEndpointBindings>,
+    supplementalPath?: string,
   ) {
     this.kind = "cloudEndpoint";
     this.parameter = parameter;
     this.parameters = parameters;
     this.bindings = bindings;
+    this.supplementalPath = supplementalPath;
   }
 }
 
