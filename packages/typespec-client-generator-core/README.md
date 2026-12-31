@@ -987,6 +987,11 @@ model FoundryCreateResponseOptions {}
 Customizes the name and member names of the service-level extensible audience enum synthesized
 from `@azureServiceConfigurations` without duplicating audience URLs in `client.tsp`.
 
+TCGC only synthesizes the audience enum when every OAuth2 configuration defines a single unique
+scope across its flows ending in `/.default` with a non-empty prefix (non-OAuth2 configurations
+are skipped). If any OAuth2 configuration does not meet this requirement, no audience enum is
+synthesized and `@clientServiceAudience` overrides are ignored.
+
 ```typespec
 @Azure.ClientGenerator.Core.clientServiceAudience(options: valueof Azure.ClientGenerator.Core.ClientServiceAudienceOptions, scope?: valueof Azure.ClientGenerator.Core.DecoratorOptions | string)
 ```
