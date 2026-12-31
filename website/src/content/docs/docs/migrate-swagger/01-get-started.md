@@ -31,14 +31,16 @@ We have created a OpenAPI to TypeSpec conversion tool to help take on the bulk o
   - Convert a **data-plane** specification:
 
     ```shell
-    tsp-client convert --swagger-readme [path to readme.md]
+    npx autorest --openapi-to-typespec --csharp=false --use=@autorest/openapi-to-typespec --output-folder="." "[path to readme.md]"
     ```
 
   - Convert a **control-plane** specification:
 
     ```shell
-    tsp-client convert --swagger-readme [path to readme.md] --arm --fully-compatible
+    npx autorest --openapi-to-typespec --csharp=false --use=@autorest/openapi-to-typespec --output-folder="." "[path to readme.md]" --isArm --isFullCompatible
     ```
+
+  > **Note:** `tsp-client convert` was removed in `tsp-client` 0.34.0. Invoke AutoRest directly as shown above (for control-plane specs, remove the generated `resources.json` file afterward if not needed).
 
 ### Review and adjust the TypeSpec
 

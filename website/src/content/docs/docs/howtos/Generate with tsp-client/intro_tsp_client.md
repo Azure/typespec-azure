@@ -16,6 +16,8 @@ npm install -g @azure-tools/typespec-client-generator-cli
 
 ## Prerequisites
 
+- [Node.js 22.13](https://nodejs.org/en/download/) or later is required.
+
 Users working with a repository that already accepts this tool can continue to the [Usage](#usage) section.
 
 Repo owners should follow the steps in the [tsp-client repo setup](./repo_setup.md) doc.
@@ -100,24 +102,10 @@ Example:
 tsp-client generate
 ```
 
-### convert
-
-Convert an existing swagger specification to a TypeSpec project. This command should only be run once to get started working on a TypeSpec project. TypeSpec projects will need to be optimized manually and fully reviewed after conversion. When using this command a path or url to a swagger README file is required through the `--swagger-readme` flag. By default, the converted TypeSpec project will leverage TypeSpec built-in libraries with standard patterns and templates (highly recommended), which will cause discrepancies between the generated TypeSpec and original swagger. If you really don't want this intended discrepancy, add `--fully-compatible` flag to generate a TypeSpec project that is fully compatible with the swagger.
-
-Example:
-
-```bash
-tsp-client convert -o ./Contoso.WidgetManager --swagger-readme < path-to > /readme.md
-```
-
 ### compare
 
 Compares two Swagger definitions to identify the relevant differences between them. This command is useful when comparing an existing Swagger definition with a TypeSpec generated one. The `compare` command requires two parameters: `--lhs` which will typically be the original hand-authored Swagger and `--rhs` which will usually be the folder containing your TypeSpec. The command will generate the Swagger and compare the two definitions. The command will ignore differences in the Swagger that don't
 correspond to differences in the service, allowing you to focus only on differences that are relevant.
-
-### sort-swagger
-
-Sort an existing swagger specification to be the same content order with TypeSpec generated swagger. This will allow you to easily compare and identify differences between the existing swagger and TypeSpec generated one. You should run this command on existing swagger files and check them in prior to creating converted TypeSpec PRs.
 
 ### generate-config-files
 
