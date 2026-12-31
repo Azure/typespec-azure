@@ -35,6 +35,11 @@ model C is TrackedResource<{}> {
 model D is TrackedResource<{}> {
   ...ResourceNameParameter<D>;
 }
+
+@armResourceOperations
+interface Ds {
+  get is ArmResourceRead<D>;
+}
 ```
 
 ## ✅ Correct
@@ -56,6 +61,11 @@ model B is TrackedResource<{}> {
 @parentResource(B)
 model C is TrackedResource<{}> {
   ...ResourceNameParameter<C>;
+}
+
+@armResourceOperations
+interface Cs {
+  get is ArmResourceRead<C>;
 }
 ```
 
