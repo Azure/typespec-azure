@@ -274,7 +274,7 @@ export const EmitterOptionsSchema: JSONSchemaType<EmitterOptions> = {
       nullable: true,
       description: [
         "Only for Modular generation",
-        "By default, code generation uses the titles specified in the `@client` and `@service` decorators in TypeSpec to name modular clients. If you need to override these names, you can configure the `typespec-title-map`. The map's keys represent the original client names from TypeSpec, and the values are the desired client names. This configuration supports renaming multiple clients.",
+        "By default, code generation uses the client names resolved by TCGC (from `@clientName`, `@client`, or the `@service` namespace leaf name with a `Client` suffix — not `@service({ title })`). If you need to override these names, you can configure the `typespec-title-map`. The map's keys represent the original TCGC-resolved client names, and the values are the desired client names. This configuration supports renaming multiple clients.",
         "",
         "```yaml",
         "typespec-title-map:",
