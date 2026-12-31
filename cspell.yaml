@@ -45,6 +45,8 @@ ignorePaths:
   # Round-trip proof fixtures are copied verbatim from azure-rest-api-specs
   # (Microsoft.Contoso) and carry randomized example data, not real words.
   - packages/typespec-azure-examples/test/roundtrip/fixtures/**
+  # Generated upstream .NET metadata names.
+  - packages/typespec-client-generator-core/src/rules/azc0034-reserved-type-names.generated.json
 useGitignore: true
 enableFiletypes:
   - tsp
