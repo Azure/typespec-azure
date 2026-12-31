@@ -1,11 +1,12 @@
-import { type Model, createRule, fileRef, paramMessage } from "@typespec/compiler";
-import { getArmResources } from "../resource.js";
-import { getInterface } from "./utils.js";
+import { fileRef, paramMessage } from "@typespec/compiler";
+import { normalizeArmResourcePath } from "../utils.js";
+import { createArmRule } from "./arm-rule.js";
+import { isInternalTypeSpec } from "./utils.js";
 
 /**
- * verify an resource should have delete operation
+ * Verify that an ARM resource with a create/update operation also has a delete operation.
  */
-export const deleteOperationMissingRule = createRule({
+export const deleteOperationMissingRule = createArmRule({
   name: "no-resource-delete-operation",
   docs: fileRef.fromPackageRoot("src/rules/no-resource-delete-operation.md"),
   severity: "warning",
@@ -16,19 +17,38 @@ export const deleteOperationMissingRule = createRule({
   },
   create(context) {
     return {
-      model: (model: Model) => {
-        const resources = getArmResources(context.program);
-        const armResource = resources.find((re) => re.typespecType === model);
-        if (
-          armResource &&
-          armResource.operations.lifecycle.createOrUpdate &&
-          !armResource.operations.lifecycle.delete
-        ) {
-          const resourceInterface = getInterface(armResource);
+      armProvider: (provider) => {
+        const resources = provider.resources ?? [];
+        const deletePaths = new Set<string>();
+        for (const resource of resources) {
+          for (const deleteOp of resource.operations.lifecycle.delete ?? []) {
+            if (deleteOp.httpOperation.verb.toLowerCase() === "delete") {
+              deletePaths.add(normalizeArmResourcePath(deleteOp.path));
+            }
+          }
+        }
+
+        const reportedPaths = new Set<string>();
+        for (const resource of resources) {
+          const model = resource.type;
+          const createOrUpdate = resource.operations.lifecycle.createOrUpdate?.filter(
+            (op) => op.httpOperation.verb.toLowerCase() === "put",
+          );
+          if (isInternalTypeSpec(context.program, model) || !createOrUpdate?.length) {
+            continue;
+          }
+
+          const normalizedPath = normalizeArmResourcePath(resource.resourceInstancePath);
+          if (deletePaths.has(normalizedPath) || reportedPaths.has(normalizedPath)) {
+            continue;
+          }
+
+          reportedPaths.add(normalizedPath);
+          const createOp = createOrUpdate[0].operation;
           context.reportDiagnostic({
-            target: resourceInterface ?? model,
+            target: createOp.interface ?? createOp ?? model,
             format: {
-              name: armResource.name,
+              name: model.name,
             },
           });
         }
