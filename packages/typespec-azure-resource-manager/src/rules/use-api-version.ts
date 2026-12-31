@@ -1,5 +1,5 @@
 import type { Model, ModelProperty, Operation, Program } from "@typespec/compiler";
-import { createRule, isTemplateInstance } from "@typespec/compiler";
+import { createRule, isTemplateDeclarationOrInstance } from "@typespec/compiler";
 import { getNamespaceName, getSourceModel, isTemplatedInterfaceOperation } from "./utils.js";
 
 export const useApiVersionRule = createRule({
@@ -10,12 +10,15 @@ export const useApiVersionRule = createRule({
   url: "https://azure.github.io/typespec-azure/docs/libraries/azure-resource-manager/rules/use-api-version",
   messages: {
     default:
-      "All Resource operations must use an api-version parameter. Please include Azure.ResourceManager.ApiVersionParameter in the operation parameter list using the spread (...ApiVersionParameter) operator, or using one of the common resource parameter models.",
+      "ARM resource operations must include exactly one standard api-version parameter. Use the standard Azure.ResourceManager operation templates, which provide this parameter automatically.",
   },
   create(context) {
     return {
       operation: (operation: Operation) => {
-        if (!isTemplateInstance(operation) && !isTemplatedInterfaceOperation(operation)) {
+        if (
+          !isTemplateDeclarationOrInstance(operation) &&
+          !isTemplatedInterfaceOperation(operation)
+        ) {
           const parameters: Model = operation.parameters;
           if (
             parameters === undefined ||
