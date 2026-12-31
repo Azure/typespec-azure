@@ -167,7 +167,7 @@ export function isValidKey(key: string): boolean {
 }
 
 function getDecorator(type: Model | ModelProperty, name: string): DecoratorApplication | undefined {
-  const decorator = type.decorators.filter((d) => `$${"name"}` === d.decorator.name);
+  const decorator = type.decorators.filter((d) => `$${name}` === d.decorator.name);
   if (decorator && decorator.length === 1) return decorator[0];
   return undefined;
 }
@@ -178,6 +178,5 @@ export function getDecoratorParam(
 ): DecoratorArgument | undefined {
   const call = getDecorator(type, name);
   if (call === undefined) return undefined;
-  if (call.args && call.args.length > 2) return call.args[2];
-  return undefined;
+  return call.args?.[0];
 }
