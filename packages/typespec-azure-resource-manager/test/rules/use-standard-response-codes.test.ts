@@ -166,6 +166,26 @@ it("checks global HTTP operations when no service is declared", async () => {
     ]);
 });
 
+it("reports once for an operation in nested services", async () => {
+  await tester
+    .expect(
+      `
+      @service namespace Outer {
+        @service namespace Inner {
+          @get op read(): { @statusCode _: 204; };
+        }
+      }
+    `,
+    )
+    .toEmitDiagnostics([
+      {
+        code: "@azure-tools/typespec-azure-resource-manager/use-standard-response-codes",
+        message:
+          "GET operations must include a 200 response and may only use 202 as an additional success response code.",
+      },
+    ]);
+});
+
 it("rejects an explicit error response on a standard ARM action", async () => {
   await tester
     .expect(

@@ -115,9 +115,13 @@ export const useStandardResponseCodesRule = createRule({
     return {
       root: (program) => {
         const [services] = getAllHttpServices(program);
+        const visitedOperations = new Set<Operation>();
         for (const service of services) {
           for (const httpOperation of service.operations) {
             const { operation, responses } = httpOperation;
+            if (visitedOperations.has(operation)) continue;
+            visitedOperations.add(operation);
+
             const policy = getResponsePolicy(program, operation, httpOperation);
             if (policy) {
               if (!matchesPolicy(responses, policy)) {
