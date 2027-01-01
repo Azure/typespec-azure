@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "id": "d33dc916-adcb-4982-b5cd-c49dc417b855",
+  "observedAt": "2026-12-16T22:31:59.650Z",
+  "identity": "java:azure-ai-openai-assistants:module-v1",
+  "target": {
+    "language": "java",
+    "package": "azure-ai-openai-assistants",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-java",
+    "root": "sdk/openai/azure-ai-openai-assistants"
+  },
+  "commit": "f80910027302ec5a286a9abd2722ad7d194abbcf",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "2117ca1e36b3ace67ea705dcba6775104a89e596"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 281,
+    "eligibleFiles": 207,
+    "capturedFiles": 17,
+    "skipped": [
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/Assistant.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantCreationOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiResponseFormat.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CodeInterpreterToolDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateAndRunThreadOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateFileSearchToolResourceVectorStoreOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateRunOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateToolResourcesOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/FileDetails.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/FunctionDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/MessageContent.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RequiredAction.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RequiredToolCall.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepCodeInterpreterToolCallOutput.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepDetails.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepToolCall.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/ThreadRun.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/ToolDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/UpdateAssistantOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/UpdateFileSearchToolResourceOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/accesshelpers/PageableListAccessHelper.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/OpenAIUtils.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/streaming/OpenAIServerSentEvents.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/streaming/StreamTypeFactory.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiResponseFormatOption.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiToolChoiceOption.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateFileSearchToolResourceOptions.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/PageableList.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamMessageCreation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamMessageUpdate.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRequiredAction.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRunCreation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRunStepUpdate.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamThreadCreation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamThreadRunCreation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamUpdate.java",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Creates a new assistant.\n     * <p>\n     * <strong>Request Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     model: String (Required)\n     *     name: String (Optional)\n     *     description: String (Optional)\n     *     instructions: String (Optional)\n     *     tools (Optional): [\n     *          (Optional){\n     *         }\n     *     ]\n     *     file_ids (Optional): [\n     *         String (Optional)\n     *     ]\n     *     metadata (Optional): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     name: String (Required)\n     *     description: String (Required)\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param assistantCreationOptions The request details to use when creating a new assistant.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return represents an assistant that can call the model and use tools along with {@link Response} on successful\n     * completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> createAssistantWithResponse(BinaryData assistantCreationOptions,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.createAssistantWithResponseAsync(assistantCreationOptions, requestOptions);\n    }",
+      "contentHash": "a68fe04323631156c7218857203b66d4bd31e17ffde8c0f5974651c2d9edefd4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 87,
+      "endLine": 156,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3482b3ee19172b083cc88cc498ef4d8a80a9d7dd457e17ee9fc7e70b5af9245e"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets a list of assistants that were previously created.\n     * <p>\n     * <strong>Query Parameters</strong>\n     * </p>\n     * <table border=\"1\">\n     * <caption>Query Parameters</caption>\n     * <tr>\n     * <th>Name</th>\n     * <th>Type</th>\n     * <th>Required</th>\n     * <th>Description</th>\n     * </tr>\n     * <tr>\n     * <td>limit</td>\n     * <td>Integer</td>\n     * <td>No</td>\n     * <td>A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is\n     * 20.</td>\n     * </tr>\n     * <tr>\n     * <td>order</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>Sort order by the created_at timestamp of the objects. asc for ascending order and desc for descending order.\n     * Allowed values: \"asc\", \"desc\".</td>\n     * </tr>\n     * <tr>\n     * <td>after</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. after is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * after=obj_foo in order to fetch the next page of the list.</td>\n     * </tr>\n     * <tr>\n     * <td>before</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. before is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * before=obj_foo in order to fetch the previous page of the list.</td>\n     * </tr>\n     * </table>\n     * You can add these to a request with {@link RequestOptions#addQueryParam}\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     object: String (Required)\n     *     data (Required): [\n     *          (Required){\n     *             id: String (Required)\n     *             object: String (Required)\n     *             created_at: long (Required)\n     *             name: String (Required)\n     *             description: String (Required)\n     *             model: String (Required)\n     *             instructions: String (Required)\n     *             tools (Required): [\n     *                  (Required){\n     *                 }\n     *             ]\n     *             file_ids (Required): [\n     *                 String (Required)\n     *             ]\n     *             metadata (Required): {\n     *                 String: String (Required)\n     *             }\n     *         }\n     *     ]\n     *     first_id: String (Required)\n     *     last_id: String (Required)\n     *     has_more: boolean (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return a list of assistants that were previously created along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> listAssistantsWithResponse(RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.listAssistantsWithResponseAsync(requestOptions);\n    }",
+      "contentHash": "1386e95378cc9cefc5a2fef9fe04ff22addc4271ff1f226f5449ea13a59f210a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 158,
+      "endLine": 251,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "049343888c7a0ff81937a0ac8951572541e4642141fdfe00c83cda292a941efd"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Deletes an assistant.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     deleted: boolean (Required)\n     *     object: String (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param assistantId The ID of the assistant to delete.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return the status of an assistant deletion operation along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> deleteAssistantWithResponse(String assistantId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.deleteAssistantWithResponseAsync(assistantId, requestOptions);\n    }",
+      "contentHash": "197550cd5de31994f2de576007c3affcb4e14958b0e05a13c1be75c9c466e6b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 253,
+      "endLine": 282,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "119a7100d6634820179c3afb76d97b6651ad664c1b9128598b1fe05c03d54bcd"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets a list of assistants that were previously created.\n     *\n     * @param limit A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default\n     * is 20.\n     * @param order Sort order by the created_at timestamp of the objects. asc for ascending order and desc for\n     * descending order.\n     * @param after A cursor for use in pagination. after is an object ID that defines your place in the list. For\n     * instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can\n     * include after=obj_foo in order to fetch the next page of the list.\n     * @param before A cursor for use in pagination. before is an object ID that defines your place in the list. For\n     * instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can\n     * include before=obj_foo in order to fetch the previous page of the list.\n     * @throws IllegalArgumentException thrown if parameters fail the validation.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return a list of assistants that were previously created on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<PageableList<Assistant>> listAssistants(Integer limit, ListSortOrder order, String after,\n        String before) {\n        RequestOptions requestOptions = new RequestOptions();\n        if (limit != null) {\n            requestOptions.addQueryParam(\"limit\", String.valueOf(limit), false);\n        }\n        if (order != null) {\n            requestOptions.addQueryParam(\"order\", order.toString(), false);\n        }\n        if (after != null) {\n            requestOptions.addQueryParam(\"after\", after, false);\n        }\n        if (before != null) {\n            requestOptions.addQueryParam(\"before\", before, false);\n        }\n        return listAssistantsWithResponse(requestOptions).flatMap(FluxUtil::toMono)\n            .map(protocolMethodData -> protocolMethodData.toObject(OpenAIPageableListOfAssistant.class))\n            .map(assistantList -> PageableListAccessHelper.create(assistantList.getData(), assistantList.getFirstId(),\n                assistantList.getLastId(), assistantList.isHasMore()));\n    }",
+      "contentHash": "d45e9c440f46657e0879d4202705be1a2cc692617296d2fddb80a945f271c1bf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 306,
+      "endLine": 347,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "790f18aa33310713480e3275b0d5ee9f5a2cd9089750ae5185e7649cee986847"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets a list of assistants that were previously created.\n     *\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent.\n     * @return a list of assistants that were previously created on successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<PageableList<Assistant>> listAssistants() {\n        RequestOptions requestOptions = new RequestOptions();\n        return listAssistantsWithResponse(requestOptions).flatMap(FluxUtil::toMono)\n            .map(protocolMethodData -> protocolMethodData.toObject(OpenAIPageableListOfAssistant.class))\n            .map(assistantList -> PageableListAccessHelper.create(assistantList.getData(), assistantList.getFirstId(),\n                assistantList.getLastId(), assistantList.isHasMore()));\n    }",
+      "contentHash": "b90a6ad7c38a24713ceed6dcad0e22be5724af2a0ae6778759ad2b68e7c991ce",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 349,
+      "endLine": 366,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "fef8cbb984c7207a11c1e69b81e308140b9b5771227695964fd44705c8d12c02"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Retrieves an existing assistant.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     name: String (Required)\n     *     description: String (Required)\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param assistantId The ID of the assistant to retrieve.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return represents an assistant that can call the model and use tools along with {@link Response} on successful\n     * completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> getAssistantWithResponse(String assistantId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.getAssistantWithResponseAsync(assistantId, requestOptions);\n    }",
+      "contentHash": "e7046e333bc8b3560ea8d12f769bfc505ce9fe9f7e5f0a62ee7738eaf824dbbd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 399,
+      "endLine": 442,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "dde57395a73a00f714624da5dd98fb6f68c9f60021ab95afe90a4aa06becc649"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Creates a new thread. Threads contain messages and can be run by assistants.\n     * <p>\n     * <strong>Request Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     messages (Optional): [\n     *          (Optional){\n     *             role: String(user/assistant) (Required)\n     *             content: String (Required)\n     *             file_ids (Optional): [\n     *                 String (Optional)\n     *             ]\n     *             metadata (Optional): {\n     *                 String: String (Required)\n     *             }\n     *         }\n     *     ]\n     *     metadata (Optional): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param assistantThreadCreationOptions The details used to create a new assistant thread.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return information about a single thread associated with an assistant along with {@link Response} on successful\n     * completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> createThreadWithResponse(BinaryData assistantThreadCreationOptions,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.createThreadWithResponseAsync(assistantThreadCreationOptions, requestOptions);\n    }",
+      "contentHash": "8295753322cc309e2aff4b80a07decedd93ffbaf8c22b93ff69b71df0ff33a75",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 444,
+      "endLine": 503,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "232a4f9e1243b143f9b77b51f45a4fe47655bb8395273295d9840b945ac34e0a"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets information about an existing thread.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to retrieve information about.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return information about an existing thread along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> getThreadWithResponse(String threadId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.getThreadWithResponseAsync(threadId, requestOptions);\n    }",
+      "contentHash": "a1cab571869d3e34938b6d41ac7f667c8f019fe3b130ded904df29a28399c64f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 505,
+      "endLine": 537,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3b6888aeb83fa4a7f5ff7ec2401f189da72a4fe4d3d27716835d39a580932b1d"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Deletes an existing thread.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     deleted: boolean (Required)\n     *     object: String (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to delete.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return the status of a thread deletion operation along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> deleteThreadWithResponse(String threadId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.deleteThreadWithResponseAsync(threadId, requestOptions);\n    }",
+      "contentHash": "bd941a80dafab9eb920091c9bad4585fde156d56868f5af4c419cf2299286b21",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 539,
+      "endLine": 568,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "f9dc0955ad213e5f688af21394ccdce83f452d557b091ca706118b96d13965d7"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Creates a new message on a specified thread.\n     * <p>\n     * <strong>Request Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     role: String(user/assistant) (Required)\n     *     content: String (Required)\n     *     file_ids (Optional): [\n     *         String (Optional)\n     *     ]\n     *     metadata (Optional): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     thread_id: String (Required)\n     *     role: String(user/assistant) (Required)\n     *     content (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     assistant_id: String (Optional)\n     *     run_id: String (Optional)\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to create the new message on.\n     * @param request The request parameter.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return a single, existing message within an assistant thread along with {@link Response} on successful\n     * completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> createMessageWithResponse(String threadId, BinaryData request,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.createMessageWithResponseAsync(threadId, request, requestOptions);\n    }",
+      "contentHash": "23954f475d41bddf9809ef5e543d763e5f77898443db5ee77cf9d3c1afa280fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 570,
+      "endLine": 634,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3cf0f04ce0b1964a3d15ec7171025d3ca3ebdf69d956c86f9a2b69c0edb99657"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets a list of messages that exist on a thread.\n     * <p>\n     * <strong>Query Parameters</strong>\n     * </p>\n     * <table border=\"1\">\n     * <caption>Query Parameters</caption>\n     * <tr>\n     * <th>Name</th>\n     * <th>Type</th>\n     * <th>Required</th>\n     * <th>Description</th>\n     * </tr>\n     * <tr>\n     * <td>limit</td>\n     * <td>Integer</td>\n     * <td>No</td>\n     * <td>A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is\n     * 20.</td>\n     * </tr>\n     * <tr>\n     * <td>order</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>Sort order by the created_at timestamp of the objects. asc for ascending order and desc for descending order.\n     * Allowed values: \"asc\", \"desc\".</td>\n     * </tr>\n     * <tr>\n     * <td>after</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. after is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * after=obj_foo in order to fetch the next page of the list.</td>\n     * </tr>\n     * <tr>\n     * <td>before</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. before is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * before=obj_foo in order to fetch the previous page of the list.</td>\n     * </tr>\n     * </table>\n     * You can add these to a request with {@link RequestOptions#addQueryParam}\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     object: String (Required)\n     *     data (Required): [\n     *          (Required){\n     *             id: String (Required)\n     *             object: String (Required)\n     *             created_at: long (Required)\n     *             thread_id: String (Required)\n     *             role: String(user/assistant) (Required)\n     *             content (Required): [\n     *                  (Required){\n     *                 }\n     *             ]\n     *             assistant_id: String (Optional)\n     *             run_id: String (Optional)\n     *             file_ids (Required): [\n     *                 String (Required)\n     *             ]\n     *             metadata (Required): {\n     *                 String: String (Required)\n     *             }\n     *         }\n     *     ]\n     *     first_id: String (Required)\n     *     last_id: String (Required)\n     *     has_more: boolean (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to list messages from.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return a list of messages that exist on a thread along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> listMessagesWithResponse(String threadId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.listMessagesWithResponseAsync(threadId, requestOptions);\n    }",
+      "contentHash": "7fc2dd1239cfe54a5f3574b7479557d8d4a24685481904de1373e97f5daa1e96",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 636,
+      "endLine": 730,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "20387ce1e93b1c6f35066780f51628a1f5a3ca2a927174fc98f4e66bdd95b957"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets an existing message from an existing thread.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     created_at: long (Required)\n     *     thread_id: String (Required)\n     *     role: String(user/assistant) (Required)\n     *     content (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     assistant_id: String (Optional)\n     *     run_id: String (Optional)\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to retrieve the specified message from.\n     * @param messageId The ID of the message to retrieve from the specified thread.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return an existing message from an existing thread along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> getMessageWithResponse(String threadId, String messageId,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.getMessageWithResponseAsync(threadId, messageId, requestOptions);\n    }",
+      "contentHash": "f8372a66d4a28cdef617019f24488d03392db039de3c4d37d9ec52e42f32e5f4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 732,
+      "endLine": 777,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "247481607a9cadae7fb45572ac6146ee443c56c218a338a2e0b38386fd2ba4a7"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Creates a new run for an assistant thread.\n     * <p>\n     * <strong>Request Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     assistant_id: String (Required)\n     *     model: String (Optional)\n     *     instructions: String (Optional)\n     *     additional_instructions: String (Optional)\n     *     tools (Optional): [\n     *          (Optional){\n     *         }\n     *     ]\n     *     metadata (Optional): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     thread_id: String (Required)\n     *     assistant_id: String (Required)\n     *     status: String(queued/in_progress/requires_action/cancelling/cancelled/failed/completed/expired) (Required)\n     *     required_action (Optional): {\n     *     }\n     *     last_error (Required): {\n     *         code: String (Required)\n     *         message: String (Required)\n     *     }\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     created_at: long (Required)\n     *     expires_at: OffsetDateTime (Required)\n     *     started_at: OffsetDateTime (Required)\n     *     completed_at: OffsetDateTime (Required)\n     *     cancelled_at: OffsetDateTime (Required)\n     *     failed_at: OffsetDateTime (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to run.\n     * @param createRunOptions The details for the run to create.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return data representing a single evaluation run of an assistant thread along with {@link Response} on\n     * successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> createRunWithResponse(String threadId, BinaryData createRunOptions,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.createRunWithResponseAsync(threadId, createRunOptions, requestOptions);\n    }",
+      "contentHash": "f4439afe4c42dd554863e03465d7cc6c1ea581698dc3d47a582f24360a2c3cd5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 779,
+      "endLine": 858,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "35b16b3ecb5a3d13d1dcab7a4562016f0ddb090c6d75e62b0ca369336c243d67"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets a list of runs for a specified thread.\n     * <p>\n     * <strong>Query Parameters</strong>\n     * </p>\n     * <table border=\"1\">\n     * <caption>Query Parameters</caption>\n     * <tr>\n     * <th>Name</th>\n     * <th>Type</th>\n     * <th>Required</th>\n     * <th>Description</th>\n     * </tr>\n     * <tr>\n     * <td>limit</td>\n     * <td>Integer</td>\n     * <td>No</td>\n     * <td>A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is\n     * 20.</td>\n     * </tr>\n     * <tr>\n     * <td>order</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>Sort order by the created_at timestamp of the objects. asc for ascending order and desc for descending order.\n     * Allowed values: \"asc\", \"desc\".</td>\n     * </tr>\n     * <tr>\n     * <td>after</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. after is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * after=obj_foo in order to fetch the next page of the list.</td>\n     * </tr>\n     * <tr>\n     * <td>before</td>\n     * <td>String</td>\n     * <td>No</td>\n     * <td>A cursor for use in pagination. before is an object ID that defines your place in the list. For instance, if\n     * you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include\n     * before=obj_foo in order to fetch the previous page of the list.</td>\n     * </tr>\n     * </table>\n     * You can add these to a request with {@link RequestOptions#addQueryParam}\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     object: String (Required)\n     *     data (Required): [\n     *          (Required){\n     *             id: String (Required)\n     *             object: String (Required)\n     *             thread_id: String (Required)\n     *             assistant_id: String (Required)\n     *             status: String(queued/in_progress/requires_action/cancelling/cancelled/failed/completed/expired) (Required)\n     *             required_action (Optional): {\n     *             }\n     *             last_error (Required): {\n     *                 code: String (Required)\n     *                 message: String (Required)\n     *             }\n     *             model: String (Required)\n     *             instructions: String (Required)\n     *             tools (Required): [\n     *                  (Required){\n     *                 }\n     *             ]\n     *             file_ids (Required): [\n     *                 String (Required)\n     *             ]\n     *             created_at: long (Required)\n     *             expires_at: OffsetDateTime (Required)\n     *             started_at: OffsetDateTime (Required)\n     *             completed_at: OffsetDateTime (Required)\n     *             cancelled_at: OffsetDateTime (Required)\n     *             failed_at: OffsetDateTime (Required)\n     *             metadata (Required): {\n     *                 String: String (Required)\n     *             }\n     *         }\n     *     ]\n     *     first_id: String (Required)\n     *     last_id: String (Required)\n     *     has_more: boolean (Required)\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to list runs from.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return a list of runs for a specified thread along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> listRunsWithResponse(String threadId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.listRunsWithResponseAsync(threadId, requestOptions);\n    }",
+      "contentHash": "c8b5e349d60e9b9da9b8775390f71f0721c08778e638ea75507989addab87a18",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 860,
+      "endLine": 966,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "091fd8887da4d2396fd3510104c2dac8b08b260b6d1c7b3963e757c828697b3a"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Gets an existing run from an existing thread.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     thread_id: String (Required)\n     *     assistant_id: String (Required)\n     *     status: String(queued/in_progress/requires_action/cancelling/cancelled/failed/completed/expired) (Required)\n     *     required_action (Optional): {\n     *     }\n     *     last_error (Required): {\n     *         code: String (Required)\n     *         message: String (Required)\n     *     }\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     created_at: long (Required)\n     *     expires_at: OffsetDateTime (Required)\n     *     started_at: OffsetDateTime (Required)\n     *     completed_at: OffsetDateTime (Required)\n     *     cancelled_at: OffsetDateTime (Required)\n     *     failed_at: OffsetDateTime (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread to retrieve run information from.\n     * @param runId The ID of the thread to retrieve information about.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return an existing run from an existing thread along with {@link Response} on successful completion of\n     * {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> getRunWithResponse(String threadId, String runId, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.getRunWithResponseAsync(threadId, runId, requestOptions);\n    }",
+      "contentHash": "e3271147e384d319ba5c0cc900eaa4de58154e47ccb41d24164c370f1f1a8d6f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 968,
+      "endLine": 1024,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "bf6a5a7469152674a072221cb9d07b95d3f18b0e1ada528510803d59fe6f86f4"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Submits outputs from tools as requested by tool calls in a run. Runs that need submitted tool outputs will have a\n     * status of 'requires_action' with a required_action.type of 'submit_tool_outputs'.\n     * <p>\n     * <strong>Request Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     tool_outputs (Required): [\n     *          (Required){\n     *             tool_call_id: String (Optional)\n     *             output: String (Optional)\n     *         }\n     *     ]\n     * }\n     * }\n     * </pre>\n     *\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     thread_id: String (Required)\n     *     assistant_id: String (Required)\n     *     status: String(queued/in_progress/requires_action/cancelling/cancelled/failed/completed/expired) (Required)\n     *     required_action (Optional): {\n     *     }\n     *     last_error (Required): {\n     *         code: String (Required)\n     *         message: String (Required)\n     *     }\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     created_at: long (Required)\n     *     expires_at: OffsetDateTime (Required)\n     *     started_at: OffsetDateTime (Required)\n     *     completed_at: OffsetDateTime (Required)\n     *     cancelled_at: OffsetDateTime (Required)\n     *     failed_at: OffsetDateTime (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread that was run.\n     * @param runId The ID of the run that requires tool outputs.\n     * @param request The request parameter.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return data representing a single evaluation run of an assistant thread along with {@link Response} on\n     * successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> submitToolOutputsToRunWithResponse(String threadId, String runId,\n        BinaryData request, RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.submitToolOutputsToRunWithResponseAsync(threadId, runId, request, requestOptions);\n    }",
+      "contentHash": "1f6bbb541e940635b34d7ba5413b4da03386a906b6016037e55c1da1200adf7b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 1026,
+      "endLine": 1102,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9fca873008c64773ea5ff7324ddd5351641b655b22f18a1b0977df69a13bfd82"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "text": "    /**\n     * Cancels a run of an in progress thread.\n     * <p>\n     * <strong>Response Body Schema</strong>\n     * </p>\n     *\n     * <pre>\n     * {@code\n     * {\n     *     id: String (Required)\n     *     object: String (Required)\n     *     thread_id: String (Required)\n     *     assistant_id: String (Required)\n     *     status: String(queued/in_progress/requires_action/cancelling/cancelled/failed/completed/expired) (Required)\n     *     required_action (Optional): {\n     *     }\n     *     last_error (Required): {\n     *         code: String (Required)\n     *         message: String (Required)\n     *     }\n     *     model: String (Required)\n     *     instructions: String (Required)\n     *     tools (Required): [\n     *          (Required){\n     *         }\n     *     ]\n     *     file_ids (Required): [\n     *         String (Required)\n     *     ]\n     *     created_at: long (Required)\n     *     expires_at: OffsetDateTime (Required)\n     *     started_at: OffsetDateTime (Required)\n     *     completed_at: OffsetDateTime (Required)\n     *     cancelled_at: OffsetDateTime (Required)\n     *     failed_at: OffsetDateTime (Required)\n     *     metadata (Required): {\n     *         String: String (Required)\n     *     }\n     * }\n     * }\n     * </pre>\n     *\n     * @param threadId The ID of the thread being run.\n     * @param runId The ID of the run to cancel.\n     * @param requestOptions The options to configure the HTTP request before HTTP client sends it.\n     * @throws HttpResponseException thrown if the request is rejected by server.\n     * @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401.\n     * @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404.\n     * @throws ResourceModifiedException thrown if the request is rejected by server on status code 409.\n     * @return data representing a single evaluation run of an assistant thread along with {@link Response} on\n     * successful completion of {@link Mono}.\n     */\n    @ServiceMethod(returns = ReturnType.SINGLE)\n    public Mono<Response<BinaryData>> cancelRunWithResponse(String threadId, String runId,\n        RequestOptions requestOptions) {\n        addAzureVersionToRequestOptions(serviceClient.getEndpoint(), requestOptions, serviceClient.getServiceVersion());\n        return this.serviceClient.cancelRunWithResponseAsync(threadId, runId, requestOptions);\n    }",
+      "contentHash": "5dd9af4265ecdfe62540a03b75c5a090074e2610890b29021c39728f9089eca6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 1104,
+      "endLine": 1161,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "94911bc727cfb6002237ea484d829ad12ddaed631f86fb72e2cde64ec13e86fc"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/pom.xml",
+      "text": "<!--\n ~ Copyright (c) Microsoft Corporation. All rights reserved.\n ~ Licensed under the MIT License.\n ~ Code generated by Microsoft (R) TypeSpec Code Generator.\n -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-client-sdk-parent</artifactId>\n    <version>1.7.0</version> <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->\n    <relativePath>../../parents/azure-client-sdk-parent</relativePath>\n  </parent>\n\n  <groupId>com.azure</groupId>\n  <artifactId>azure-ai-openai-assistants</artifactId>\n  <version>1.0.0-beta.6</version> <!-- {x-version-update;com.azure:azure-ai-openai-assistants;current} -->\n  <packaging>jar</packaging>\n\n  <name>Microsoft Azure Client Library for OpenAI Assistants</name>\n  <description>This package contains Microsoft Azure OpenAI Assistants client library.</description>\n  <url>https://github.com/Azure/azure-sdk-for-java</url>\n\n  <licenses>\n    <license>\n      <name>The MIT License (MIT)</name>\n      <url>http://opensource.org/licenses/MIT</url>\n      <distribution>repo</distribution>\n    </license>\n  </licenses>\n\n  <scm>\n    <url>https://github.com/Azure/azure-sdk-for-java</url>\n    <connection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</connection>\n    <developerConnection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</developerConnection>\n    <tag>HEAD</tag>\n  </scm>\n  <developers>\n    <developer>\n      <id>microsoft</id>\n      <name>Microsoft</name>\n    </developer>\n  </developers>\n  <properties>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    <!-- Configures the Java 9+ run to perform the required module exports, opens, and reads that are necessary for testing but shouldn't be part of the module-info. -->\n    <javaModulesSurefireArgLine>\n      --add-exports com.azure.core/com.azure.core.implementation.http=ALL-UNNAMED\n      --add-exports com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n      --add-opens com.azure.ai.openai.assistants/com.azure.ai.openai.assistants=ALL-UNNAMED\n     </javaModulesSurefireArgLine>\n\n    <spotbugs.skip>false</spotbugs.skip>\n  </properties>\n  <dependencies>\n\n    <!-- compile dependencies -->\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-json</artifactId>\n      <version>1.5.1</version> <!-- {x-version-update;com.azure:azure-json;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core</artifactId>\n      <version>1.62.0</version> <!-- {x-version-update;com.azure:azure-core;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-netty</artifactId>\n      <version>1.18.0</version> <!-- {x-version-update;com.azure:azure-core-http-netty;dependency} -->\n    </dependency>\n\n    <!-- provided scope -->\n    <dependency>\n      <groupId>com.google.code.findbugs</groupId>\n      <artifactId>jsr305</artifactId>\n      <version>3.0.2</version> <!-- {x-version-update;com.google.code.findbugs:jsr305;external_dependency} -->\n      <scope>provided</scope>\n    </dependency>\n\n    <!-- test dependencies -->\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-test</artifactId>\n      <version>1.27.0-beta.21</version> <!-- {x-version-update;com.azure:azure-core-test;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-identity</artifactId>\n      <version>1.19.1</version> <!-- {x-version-update;com.azure:azure-identity;dependency} -->\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n</project>\n",
+      "contentHash": "a1ce17a5f423b60422bd7813718c2101a4e52e152ed8bfcdd3029142b9d10c9f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/pom.xml"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/tsp-location.yaml",
+      "text": "directory: specification/ai/OpenAI.Assistants\ncommit: 6267b64842af3d744c5b092a3f3beef49729ad6d\nrepo: Azure/azure-rest-api-specs\n",
+      "contentHash": "4908833b9a58853db88ca5153e7c8d7e1b29571f61ff5df24127cac219c223e4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/openai/azure-ai-openai-assistants/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "d1ef74469a4785bcedd430fdc2ac9cb82bc884a491d6c3b734a57e050f236794",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [
+      "All seventeen supplied evidence items are unknown-provenance excerpts from AssistantsAsyncClient.java, not seventeen independent files. None includes a generated-file header, an adjacent @Generated member, a customization script, or another positive ownership signal establishing which methods are handwritten. Unannotated methods are candidates under the Java guidelines, but unknown provenance alone is not proof; no finding is promoted on that basis.",
+      "Fifteen supplied protocol-method excerpts visibly call addAzureVersionToRequestOptions with the service endpoint, request options and service version before delegating to the service client. The helper implementation is not supplied, so its endpoint conditions, exact query changes and null handling cannot be established from its name.",
+      "The two listAssistants overloads visibly convert protocol data into OpenAIPageableListOfAssistant and then PageableList using data, firstId, lastId and hasMore. The parameterized overload maps limit, order, after and before into query parameters. These are candidate paging/model adaptations, but their handwritten provenance is not established by the supplied excerpts; the access-helper implementation is also absent.",
+      "Coverage is explicitly partial: 207 eligible files, seventeen captured excerpt records of one path, and thirty-eight budget-skipped paths including the synchronous client, builder, models, OpenAIUtils, streaming helpers and PageableListAccessHelper. No conclusions about missing files or package-wide absence are warranted.",
+      "No runtime polling, streaming parsing, authentication implementation or error translation is shown. Response-schema descriptions of run states and documented exceptions do not establish such customizations.",
+      "Library metadata lists latestRelease 1.0.0-beta.5 while the supplied pom.xml declares 1.0.0-beta.6; build dependencies and generation metadata are context, not proof of handwritten SDK behavior.",
+      "The empty findings array means no sufficiently provenance-supported customization in this limited evidence, not that this SDK has no customizations.",
+      "The request contains no analyst proposals, so there are no proposed keys to decide; this does not establish that the library has no customizations.",
+      "All 17 captured excerpts come from AssistantsAsyncClient.java and have kind 'unknown'. The protocol delegations with addAzureVersionToRequestOptions and the two listAssistants overloads show behavior but no evidence that those members were handwritten: the excerpts do not show adjacent @Generated members, a customization-script edit, or other member-level provenance. In particular, constructing PageableList from a response is not by itself evidence of a custom pager.",
+      "The generated header in the supplied pom.xml is package-level context, not proof that each client method is generated or handwritten. The version-injection helper and pageable conversion/access helper implementations are not captured, so their provenance and behavior cannot be assessed from these excerpts.",
+      "Coverage is partial: 17 captured files out of 207 eligible and 281 discovered files; the listed skipped client, builder, models, and streaming/access helper files were not supplied. No conclusion about uncaptured behavior or the whole package follows from this response."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsAsyncClient.java",
+      "startLine": 152,
+      "endLine": 3941,
+      "provenance": "Java members without @Generated: createAssistantWithResponse, listAssistantsWithResponse, deleteAssistantWithResponse, listAssistants, getAssistantWithResponse, createThreadWithResponse, +46 more",
+      "contentHash": "add0bf63650e957a409792ccdcdd71f36e4bcb4737fc330bae4ed1d5e7228a51"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsClient.java",
+      "startLine": 150,
+      "endLine": 3950,
+      "provenance": "Java members without @Generated: createAssistantWithResponse, listAssistantsWithResponse, deleteAssistantWithResponse, listAssistants, getAssistantWithResponse, createThreadWithResponse, +45 more",
+      "contentHash": "4ddcf6a08ec86b4124af52e8e1cd46344b8f8aa409ae39c0a5569c432ebf2226"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/AssistantsClientBuilder.java",
+      "startLine": 257,
+      "endLine": 363,
+      "provenance": "Java members without @Generated: createHttpPipeline, buildInnerClient, validateClient",
+      "contentHash": "8a7af22501cbbd23ad15ce1905cde16e519408ad87a526252f3f066fe369e93c"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/OpenAIUtils.java",
+      "startLine": 1,
+      "endLine": 63,
+      "provenance": "Java handwritten source",
+      "contentHash": "e287d904776e0d4383d926fd0995a7359fb2dbc1c902e2ad7ccac2665f8dd502"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/accesshelpers/PageableListAccessHelper.java",
+      "startLine": 1,
+      "endLine": 107,
+      "provenance": "Java handwritten source",
+      "contentHash": "461c6f4ed5b7edaa8fb1678744a049949dfdf9543562030f87b24d6a9864ce51"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/streaming/OpenAIServerSentEvents.java",
+      "startLine": 1,
+      "endLine": 180,
+      "provenance": "Java handwritten source",
+      "contentHash": "f0506a90aefd6c0bb1fcfdcc23aaf31dfc2c6d5f2db2f74bfd424665b8eb3462"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/implementation/streaming/StreamTypeFactory.java",
+      "startLine": 1,
+      "endLine": 96,
+      "provenance": "Java handwritten source",
+      "contentHash": "56afbe4d8a0f319a1c80d0526b944a19e0fa7d7a6964abd40876b872ed702a5f"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/Assistant.java",
+      "startLine": 373,
+      "endLine": 373,
+      "provenance": "Java members without @Generated: getResponseFormat",
+      "contentHash": "9cf37ba727f7c45dd03a8c4fe8caba373ac6f011dd2e50b274c6323d5c5696e1"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantCreationOptions.java",
+      "startLine": 287,
+      "endLine": 297,
+      "provenance": "Java members without @Generated: getResponseFormat, setResponseFormat",
+      "contentHash": "8d09fdf2491800569b064d4d25d1254a95c254947fec646adfcc065a35fd64be"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiResponseFormat.java",
+      "startLine": 40,
+      "endLine": 40,
+      "provenance": "Java members without @Generated: AssistantsApiResponseFormat",
+      "contentHash": "bdffb3f1eea4bb2342d3c01aba00c8cfe0a980d75ed30cb12849d443b8ea90f6"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiResponseFormatOption.java",
+      "startLine": 1,
+      "endLine": 98,
+      "provenance": "Java handwritten source",
+      "contentHash": "b473f8f0308947d26174a404df7877fa7815892a3162e219e16c52135c458f2f"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/AssistantsApiToolChoiceOption.java",
+      "startLine": 1,
+      "endLine": 92,
+      "provenance": "Java handwritten source",
+      "contentHash": "6dfd290e87bb16de156a4b15692950c1954a27c7579e25374731e95a4bd17eed"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CodeInterpreterToolDefinition.java",
+      "startLine": 27,
+      "endLine": 27,
+      "provenance": "Java members without @Generated: toJson",
+      "contentHash": "ca38770086a235baadcabde9986464b4782aefe810905f7fbddeeae4119c5b1d"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateAndRunThreadOptions.java",
+      "startLine": 579,
+      "endLine": 615,
+      "provenance": "Java members without @Generated: getToolChoice, setToolChoice, getResponseFormat, setResponseFormat",
+      "contentHash": "16708fe2efcc17e974343b8e6e6294fb55e2c8e4d8ffbd3458ba642debfad0ec"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateFileSearchToolResourceOptions.java",
+      "startLine": 1,
+      "endLine": 94,
+      "provenance": "Java handwritten source",
+      "contentHash": "7f0a11a62914afd2aded36351eac1728db623cb68447e6b23c00c69a4343bb6c"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateFileSearchToolResourceVectorStoreOptions.java",
+      "startLine": 133,
+      "endLine": 133,
+      "provenance": "Java members without @Generated: CreateFileSearchToolResourceVectorStoreOptions",
+      "contentHash": "9b009785d2da6c5e3195c52e42ed790c74ef217095832c8f22b67e35bc011f22"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateRunOptions.java",
+      "startLine": 582,
+      "endLine": 618,
+      "provenance": "Java members without @Generated: getToolChoice, setToolChoice, getResponseFormat, setResponseFormat",
+      "contentHash": "924b3739290477d7dcc51d691435d94b38f8005e78f5fefd129775122c851349"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/CreateToolResourcesOptions.java",
+      "startLine": 73,
+      "endLine": 83,
+      "provenance": "Java members without @Generated: getFileSearch, setFileSearch",
+      "contentHash": "5280db5a43d4b26a69519bf8c7299630e75c26caa9461deb91945eeffe5255d8"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/FileDetails.java",
+      "startLine": 49,
+      "endLine": 49,
+      "provenance": "Java members without @Generated: FileDetails",
+      "contentHash": "827ad622667e3d66d8c6bcfb320b75bf2f0992c98b94bff3f9df4b70e77dcf48"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/FunctionDefinition.java",
+      "startLine": 64,
+      "endLine": 132,
+      "provenance": "Java members without @Generated: getParameters, toJson, fromJson, FunctionDefinition",
+      "contentHash": "994217c84f5311258db93009564eaf782db753687dab50311ae56df43256ea33"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/MessageContent.java",
+      "startLine": 75,
+      "endLine": 75,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "30efc1d4c2c0f49d9e1c683bf8c2c107a20fa0f2596f6e3d60f375f15c45a0eb"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/PageableList.java",
+      "startLine": 1,
+      "endLine": 118,
+      "provenance": "Java handwritten source",
+      "contentHash": "697bca51e478de174821d5be62652e108a708e5db9f6e23534a24c51a60bd932"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RequiredAction.java",
+      "startLine": 73,
+      "endLine": 73,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "7de11f56feccc19d80fe2ea44b32ed381ef7732bcd9072504320f6d67d559d77"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RequiredToolCall.java",
+      "startLine": 94,
+      "endLine": 94,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "89f873899bb14dd5227fc12cdc11048050775d84624896081ae18f28d7129aa7"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepCodeInterpreterToolCallOutput.java",
+      "startLine": 75,
+      "endLine": 75,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "4793e79308a3d1b983070f802b3988b8dbf780f96c45ffc87720ce135c36a845"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepDetails.java",
+      "startLine": 27,
+      "endLine": 27,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "972c03528b57232d5ed5e842a5aa5be717167f0accf65b42fa666134ba2b1fcf"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/RunStepToolCall.java",
+      "startLine": 98,
+      "endLine": 98,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "3e25debdaf13c27250389e5d3a6c3d41046d4fb8564a312df77ccfb3e1e4fd8e"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamMessageCreation.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "9a3f8d92f6c0253c1d13847cdb91c22e7a4df3d625542aea5edea85020cf24cb"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamMessageUpdate.java",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "Java handwritten source",
+      "contentHash": "f01ebbe10e89b7ce5e785bd5c69adfc0d29895cfe882a039ff7798e0c7e23551"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRequiredAction.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "3c4e92e3b1eabf7edccd65283184ab304a9f99b63df7b60e6bed14c6c0d50b1f"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRunCreation.java",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "Java handwritten source",
+      "contentHash": "5eb9719e565991ca5a73bb79b79e2f625468f4709da2f32b4a10f9d26d81e50d"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamRunStepUpdate.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "a4d614094a0819460113906d7aebfdc241ed1b0b026b1b171b44ac6c2775e842"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamThreadCreation.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "c0c567a46f8d55aed859644ba563d27a712bc4341be69790c31adc2ec022b5b5"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamThreadRunCreation.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "4d0e24941b04f926f27bb960d4d21730a21dd0ef1cad81674bcb1c14799e4039"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/StreamUpdate.java",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "Java handwritten source",
+      "contentHash": "2c959e55a2437315d332cf42e5b02d83e8f02fa4a4b047491a6dc5fd96f02531"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/ThreadRun.java",
+      "startLine": 619,
+      "endLine": 628,
+      "provenance": "Java members without @Generated: getToolChoice, getResponseFormat",
+      "contentHash": "1ae64fbb43d18975b9e3ecc549e3389394835a9138c5d9a0d4a7506b2b20d327"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/ToolDefinition.java",
+      "startLine": 77,
+      "endLine": 77,
+      "provenance": "Java members without @Generated: fromJsonKnownDiscriminator",
+      "contentHash": "78f23362dad03c3aa0713ca4afe8bfaa40fbe814190c84efc283964a9997d189"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/UpdateAssistantOptions.java",
+      "startLine": 388,
+      "endLine": 398,
+      "provenance": "Java members without @Generated: getResponseFormat, setResponseFormat",
+      "contentHash": "f3f72697c3fb291bcc797f1d35836ab52dfa46501d8fd1f884508b4970a5ae6b"
+    },
+    {
+      "path": "sdk/openai/azure-ai-openai-assistants/src/main/java/com/azure/ai/openai/assistants/models/UpdateFileSearchToolResourceOptions.java",
+      "startLine": 60,
+      "endLine": 60,
+      "provenance": "Java members without @Generated: toJson",
+      "contentHash": "b407424b2b9bef892e7f324910b8a976795be31c98eff84e2470d478dd13e385"
+    }
+  ]
+}

@@ -1,0 +1,1573 @@
+{
+  "schemaVersion": 1,
+  "id": "686537f7-652c-4f85-9f57-7d1eed42539c",
+  "observedAt": "2026-12-16T21:39:52.376Z",
+  "identity": "dotnet:azure.provisioning.storage:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.Storage",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/storage/Azure.Provisioning.Storage"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "e0d50088697742005f6cf9b6433a5d4d30fe74fc"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 316,
+    "eligibleFiles": 301,
+    "capturedFiles": 18,
+    "skipped": [
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountIPRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKey.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKeyPermission.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKeyVaultProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountNetworkRuleSet.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountResourceAccessRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountSasPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountVirtualNetworkRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageActiveDirectoryProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageCustomDomain.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageEncryptionService.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StoragePrivateEndpointConnectionData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageProvisioningState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageServiceAccessPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageSku.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageTableAccessPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageTaskAssignmentProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/ObjectReplicationPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/QueueService.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccount.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccountLocalUser.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccountManagementPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StoragePrivateEndpointConnection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageQueue.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageResources.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageTable.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageTaskAssignment.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/TableService.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobContainer.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class BlobContainer\n{\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n    }\n}\n",
+      "contentHash": "3f2ea19d999e19d877905a7ff52f5b6bb5117f6a1ff76c0ceb2f1567da8e438a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobContainer.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "kind": "handwritten-marker",
+      "id": "e645d23bf2654d0a192dc9c4c2bd89a26c8e8d0249123ee097f09a9965469cec"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobInventoryPolicy.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class BlobInventoryPolicy\n{\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n        /// <summary>2016-01-01.</summary>\n        public static readonly string V2016_01_01 = \"2016-01-01\";\n        /// <summary>2015-06-15.</summary>\n        public static readonly string V2015_06_15 = \"2015-06-15\";\n    }\n}\n",
+      "contentHash": "b604312be96776e7c72fc2ad292b5fced68be0b888fdc2a388a861f8b80d6e7f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobInventoryPolicy.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "kind": "handwritten-marker",
+      "id": "5fb27a7fcb2badf0ab3384cb75e9b8f63ceb461d0b6d6a880121010eb94b2fb2"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobService.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing Azure.Core;\nusing Azure.Provisioning.Primitives;\n#if EXPERIMENTAL_PROVISIONING\nusing Azure.Storage.Blobs;\n#endif\n\nnamespace Azure.Provisioning.Storage;\n\n// TypeSpec does not emit the experimental IClientCreator integration; retain the shipped deployment-output client factory.\npublic partial class BlobService\n#if EXPERIMENTAL_PROVISIONING\n    : IClientCreator<BlobServiceClient, BlobClientOptions>\n#endif\n{\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n    }\n\n#if EXPERIMENTAL_PROVISIONING\n    /// <inheritdoc/>\n    IEnumerable<ProvisioningOutput> IClientCreator.GetOutputs()\n    {\n        yield return new ProvisioningOutput($\"{BicepIdentifier}_endpoint\", typeof(string))\n        {\n            Value = Parent.PrimaryEndpoints.Value.BlobUri\n        };\n    }\n\n    /// <summary>\n    /// Create a <see cref=\"BlobServiceClient\"/> after deploying a\n    /// <see cref=\"BlobService\"/> resource.\n    /// </summary>\n    /// <param name=\"deploymentOutputs\">The deployment outputs.</param>\n    /// <param name=\"credential\">A credential to use for creating the client.</param>\n    /// <param name=\"options\">\n    /// Optional <see cref=\"BlobClientOptions\"/> to use for configuring the\n    /// <see cref=\"BlobServiceClient\"/>.\n    /// </param>\n    /// <returns>\n    /// A <see cref=\"BlobServiceClient\"/> client for the provisioned\n    /// <see cref=\"BlobService\"/> resource.\n    /// </returns>\n    BlobServiceClient IClientCreator<BlobServiceClient, BlobClientOptions>.CreateClient(\n        IReadOnlyDictionary<string, object> deploymentOutputs,\n        TokenCredential credential,\n        BlobClientOptions options)\n    {\n        // TODO: Move into a shared helper off ProvCtx's namescoping\n        string qualifiedName = $\"{BicepIdentifier}_endpoint\";\n        string endpoint = (deploymentOutputs.TryGetValue(qualifiedName, out object raw) && raw is string value) ?\n            value :\n            throw new InvalidOperationException($\"Could not find output value {qualifiedName} to construct {GetType().Name} resource {BicepIdentifier}.\");\n        return new BlobServiceClient(new Uri(endpoint), credential, options);\n    }\n#endif\n}\n",
+      "contentHash": "074fc6ef8759c366d9250ab311342b238c2a2d931f7371db91c02942a4b477c9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobService.cs",
+      "startLine": 1,
+      "endLine": 108,
+      "kind": "handwritten-marker",
+      "id": "5fc27c1b4962424decff69ac4c1ce518d241609b155a8dbadca46cc3bff889ec"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/EncryptionScope.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class EncryptionScope\n{\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n    }\n}\n",
+      "contentHash": "00863e45714e022ca57ae5e86a2da4bc32dcf86967f0cb6af624afe951a9cddf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/EncryptionScope.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "handwritten-marker",
+      "id": "d85d68c376669ae19ceb3430bbdbe2a255681e836b27a11253a12cc797d5241a"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/EnumValueCustomizations.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\n// TypeSpec orders these values differently; preserve the shipped numeric values.\n[assembly: CodeGenEnumValue(\"StoragePublicAccessType\", \"None\", 0)]\n[assembly: CodeGenEnumValue(\"StoragePublicAccessType\", \"Container\", 1)]\n[assembly: CodeGenEnumValue(\"StoragePublicAccessType\", \"Blob\", 2)]\n\n// TypeSpec emits the replacement Tls10-Tls13 names only; retain the shipped Tls1_0-Tls1_3 aliases and ordinals.\n[assembly: CodeGenEnumValue(\n    \"StorageMinimumTlsVersion\",\n    \"Tls1_0\",\n    0,\n    WireName = \"TLS1_0\",\n    EditorBrowsableNever = true,\n    ObsoleteMessage = \"Use Tls10 instead.\")]\n[assembly: CodeGenEnumValue(\n    \"StorageMinimumTlsVersion\",\n    \"Tls1_1\",\n    1,\n    WireName = \"TLS1_1\",\n    EditorBrowsableNever = true,\n    ObsoleteMessage = \"Use Tls11 instead.\")]\n[assembly: CodeGenEnumValue(\n    \"StorageMinimumTlsVersion\",\n    \"Tls1_2\",\n    2,\n    WireName = \"TLS1_2\",\n    EditorBrowsableNever = true,\n    ObsoleteMessage = \"Use Tls12 instead.\")]\n[assembly: CodeGenEnumValue(\n    \"StorageMinimumTlsVersion\",\n    \"Tls1_3\",\n    3,\n    WireName = \"TLS1_3\",\n    EditorBrowsableNever = true,\n    ObsoleteMessage = \"Use Tls13 instead.\")]\n",
+      "contentHash": "557a10dcbce0e0bd69495bdb3b144a16cca1d3394e1cdc83e9b3b93077f70ebe",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/EnumValueCustomizations.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "handwritten-marker",
+      "id": "ad23c439b189d65ab4c4edfc221679c3d096be2670e8aa1436fe4ab0e4aac4ec"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/FileService.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class FileService\n{\n    // TypeSpec exposes SMB settings as ProtocolSettings.SmbSetting; retain the shipped flattened ProtocolSmbSetting property.\n    /// <summary> Gets or sets the SMB protocol settings. </summary>\n    public SmbSetting ProtocolSmbSetting\n    {\n        get\n        {\n            return ProtocolSettings is null ? default : ProtocolSettings.SmbSetting;\n        }\n        set\n        {\n            ProtocolSettings ??= new FileServiceProtocolSettings();\n            ProtocolSettings.SmbSetting = value;\n        }\n    }\n\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n    }\n}\n",
+      "contentHash": "ed660246c791329da4f7c365df384cdc20fa60a263bafb7dad76f47c6cd1ada5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/FileService.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "kind": "handwritten-marker",
+      "id": "64661f83eb9107d20f796e4ae398ba6939f2da7460e668888026c81eb7cfb055"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/FileShare.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Provisioning;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class FileShare\n{\n    // TypeSpec generates AccessTierChangedOn; retain the shipped AccessTierChangeOn compatibility alias.\n    /// <summary> Gets the last modification time for the share access tier. </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsoleted and will be removed in a future version. Please use AccessTierChangedOn instead.\")]\n    public BicepValue<DateTimeOffset> AccessTierChangeOn => AccessTierChangedOn;\n\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n    }\n}\n",
+      "contentHash": "05cad8ed7fe36cee1e4fe09d643146dcd0036cb97a585711eefb09754364fa34",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/FileShare.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "kind": "handwritten-marker",
+      "id": "7b6c926955b59ba6ae81f84fe0d618e2da632e599507e6ec547e8e4df200d256"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/ImmutabilityPolicy.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class ImmutabilityPolicy\n{\n    public static partial class ResourceVersions\n    {\n        /// <summary>2024-01-01.</summary>\n        public static readonly string V2024_01_01 = \"2024-01-01\";\n        /// <summary>2023-05-01.</summary>\n        public static readonly string V2023_05_01 = \"2023-05-01\";\n        /// <summary>2023-04-01.</summary>\n        public static readonly string V2023_04_01 = \"2023-04-01\";\n        /// <summary>2023-01-01.</summary>\n        public static readonly string V2023_01_01 = \"2023-01-01\";\n        /// <summary>2022-09-01.</summary>\n        public static readonly string V2022_09_01 = \"2022-09-01\";\n        /// <summary>2022-05-01.</summary>\n        public static readonly string V2022_05_01 = \"2022-05-01\";\n        /// <summary>2021-09-01.</summary>\n        public static readonly string V2021_09_01 = \"2021-09-01\";\n        /// <summary>2021-08-01.</summary>\n        public static readonly string V2021_08_01 = \"2021-08-01\";\n        /// <summary>2021-06-01.</summary>\n        public static readonly string V2021_06_01 = \"2021-06-01\";\n        /// <summary>2021-05-01.</summary>\n        public static readonly string V2021_05_01 = \"2021-05-01\";\n        /// <summary>2021-04-01.</summary>\n        public static readonly string V2021_04_01 = \"2021-04-01\";\n        /// <summary>2021-02-01.</summary>\n        public static readonly string V2021_02_01 = \"2021-02-01\";\n        /// <summary>2021-01-01.</summary>\n        public static readonly string V2021_01_01 = \"2021-01-01\";\n        /// <summary>2019-06-01.</summary>\n        public static readonly string V2019_06_01 = \"2019-06-01\";\n        /// <summary>2019-04-01.</summary>\n        public static readonly string V2019_04_01 = \"2019-04-01\";\n        /// <summary>2018-11-01.</summary>\n        public static readonly string V2018_11_01 = \"2018-11-01\";\n        /// <summary>2018-07-01.</summary>\n        public static readonly string V2018_07_01 = \"2018-07-01\";\n        /// <summary>2018-02-01.</summary>\n        public static readonly string V2018_02_01 = \"2018-02-01\";\n        /// <summary>2017-10-01.</summary>\n        public static readonly string V2017_10_01 = \"2017-10-01\";\n        /// <summary>2017-06-01.</summary>\n        public static readonly string V2017_06_01 = \"2017-06-01\";\n        /// <summary>2016-12-01.</summary>\n        public static readonly string V2016_12_01 = \"2016-12-01\";\n        /// <summary>2016-05-01.</summary>\n        public static readonly string V2016_05_01 = \"2016-05-01\";\n    }\n}\n",
+      "contentHash": "d30733621a7017d105f2a6cc6e5b1c7718bd3517d232d91af164785faf1cdcf9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/ImmutabilityPolicy.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "kind": "handwritten-marker",
+      "id": "2d134913ae8d3e2d1636d3aa8e701ea0e2bde102285971238cc5430d3535e180"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreContent.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class BlobRestoreContent\n{\n    private BicepValue<DateTimeOffset> _timeToRestore;\n    private BicepList<BlobRestoreRange> _blobRanges;\n\n    // The generator omits writable TimeToRestore because BlobRestoreContent is also reachable through an output model graph.\n    /// <summary> Gets or sets the restore time. </summary>\n    [CodeGenMember(\"TimeToRestore\")]\n    public BicepValue<DateTimeOffset> TimeToRestore\n    {\n        get { Initialize(); return _timeToRestore; }\n        set { Initialize(); _timeToRestore.Assign(value); }\n    }\n\n    // The generator omits writable BlobRanges because BlobRestoreContent is also reachable through an output model graph.\n    /// <summary> Gets or sets the blob ranges to restore. </summary>\n    [CodeGenMember(\"BlobRanges\")]\n    public BicepList<BlobRestoreRange> BlobRanges\n    {\n        get { Initialize(); return _blobRanges; }\n        set { Initialize(); _blobRanges.Assign(value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _timeToRestore = DefineProperty<DateTimeOffset>(nameof(TimeToRestore), new string[] { \"timeToRestore\" }, format: \"O\");\n        _blobRanges = DefineListProperty<BlobRestoreRange>(nameof(BlobRanges), new string[] { \"blobRanges\" });\n    }\n}\n",
+      "contentHash": "6ab4c8f5d90c7960498fbd27439ed2468635d0a4a0ef46835359385e5815728f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreContent.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "handwritten-marker",
+      "id": "51f08f7e58365fba50cb6d0d4d8bcb8f53769afd6ee9725a504541ebae3b5528"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreRange.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class BlobRestoreRange\n{\n    private BicepValue<string> _startRange;\n    private BicepValue<string> _endRange;\n\n    // The generator omits writable StartRange because BlobRestoreRange is also reachable through an output model graph.\n    /// <summary> Gets or sets the start of the blob range. </summary>\n    [CodeGenMember(\"StartRange\")]\n    public BicepValue<string> StartRange\n    {\n        get { Initialize(); return _startRange; }\n        set { Initialize(); _startRange.Assign(value); }\n    }\n\n    // The generator omits writable EndRange because BlobRestoreRange is also reachable through an output model graph.\n    /// <summary> Gets or sets the end of the blob range. </summary>\n    [CodeGenMember(\"EndRange\")]\n    public BicepValue<string> EndRange\n    {\n        get { Initialize(); return _endRange; }\n        set { Initialize(); _endRange.Assign(value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _startRange = DefineProperty<string>(nameof(StartRange), new string[] { \"startRange\" });\n        _endRange = DefineProperty<string>(nameof(EndRange), new string[] { \"endRange\" });\n    }\n}\n",
+      "contentHash": "75d16a454d914ba2b800e7a004ce26101c02d137b979e6ff2ebaa40195ba4b0a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreRange.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "kind": "handwritten-marker",
+      "id": "1b2e576bb323e0eb40b45ca7c701c26414081ec33519a53ff12ffd897e6ceadd"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTrigger.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing Azure.Provisioning.Primitives;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class ExecutionTrigger : ProvisionableConstruct\n{\n    // TypeSpec uses the TaskExecutionTriggerType name and enum; retain the shipped TriggerType compatibility view.\n    /// <summary>\n    /// The trigger type of the storage task assignment execution.\n    ///\n    /// This property is obsoleted and will be removed in future versions. Please use\n    /// <see cref=\"ExecutionTrigger.TaskExecutionTriggerType\"/> instead.\n    /// </summary>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    [Obsolete(\"This property is obsoleted and will be removed in a future version. Please use TaskExecutionTriggerType with TaskExecutionTriggerType.RunOnce or TaskExecutionTriggerType.OnSchedule instead.\")]\n#pragma warning disable CS0618 // Compatibility property intentionally uses the obsolete shipped enum.\n    public BicepValue<ExecutionTriggerType> TriggerType\n#pragma warning restore CS0618\n    {\n        get { Initialize(); return _triggerType; }\n        set { Initialize(); _triggerType.Assign(value); }\n    }\n#pragma warning disable CS0618 // Compatibility field intentionally uses the obsolete shipped enum.\n    private BicepValue<ExecutionTriggerType> _triggerType;\n#pragma warning restore CS0618\n\n    partial void DefineAdditionalProperties()\n    {\n#pragma warning disable CS0618 // Compatibility property registration intentionally uses the obsolete shipped enum.\n        _triggerType = DefineProperty<ExecutionTriggerType>(\"TriggerType\", [\"type\"]);\n#pragma warning restore CS0618\n    }\n}\n",
+      "contentHash": "4dda0c39a80a953fbc2caeb84580929410687895e91bcb3c507279c73587cc2b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTrigger.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "kind": "handwritten-marker",
+      "id": "02bd565d49aa770901b48e56770bac5fb507b58d90ee3784bd8c1592a90f2df5"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTriggerType.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\n\nnamespace Azure.Provisioning.Storage;\n\n// TypeSpec generates TaskExecutionTriggerType instead; retain this shipped enum for obsolete TriggerType compatibility.\n/// <summary> The trigger type of the storage task assignment execution. </summary>\n[EditorBrowsable(EditorBrowsableState.Never)]\n[Obsolete(\"This type is obsoleted and will be removed in a future version. Please use TaskExecutionTriggerType instead.\")]\npublic enum ExecutionTriggerType\n{\n    /// <summary>\n    /// RunOnce.\n    /// </summary>\n    RunOnce = 0,\n\n    /// <summary>\n    /// OnSchedule.\n    /// </summary>\n    OnSchedule = 1,\n}\n",
+      "contentHash": "8037a9b627ecaa443a07d042bdf25e50342fca5eeb7bf2845d17a89301d03d97",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTriggerType.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "kind": "handwritten-marker",
+      "id": "a511a55ae3f8ab68cadad8f36d04f03f2bfbb84619151cdfce29049e4f947df3"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/KeyPolicy.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\ninternal partial class KeyPolicy\n{\n    private BicepValue<int> _keyExpirationPeriodInDays;\n\n    // The generator omits writable KeyExpirationPeriodInDays because this model is reached through both the create body and a read-only resource graph.\n    [CodeGenMember(\"KeyExpirationPeriodInDays\")]\n    public BicepValue<int> KeyExpirationPeriodInDays\n    {\n        get { Initialize(); return _keyExpirationPeriodInDays; }\n        set { Initialize(); _keyExpirationPeriodInDays.Assign(value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _keyExpirationPeriodInDays = DefineProperty<int>(nameof(KeyExpirationPeriodInDays), new string[] { \"keyExpirationPeriodInDays\" });\n    }\n}\n",
+      "contentHash": "b5cd14939da60564d5c265c187a71dd87ea8dbde6cc78a51cd1faf47d458c2d4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/KeyPolicy.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "kind": "handwritten-marker",
+      "id": "d84608d0e24ab1cc7eb48b2e292d97113adb3cbbcbee58e825668acc40237e67"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/LocalUserKeys.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Azure.Provisioning.Primitives;\n\nnamespace Azure.Provisioning.Storage;\n\n// Provisioning generation omits custom ARM actions and their result models; retain the shipped listKeys result shape.\n// Remove this type when action generation is supported: https://github.com/Azure/azure-sdk-for-net/issues/56753.\n/// <summary> The Storage Account Local User keys. </summary>\npublic partial class LocalUserKeys : ProvisionableConstruct\n{\n    private BicepList<StorageSshPublicKey> _sshAuthorizedKeys;\n    private BicepValue<string> _sharedKey;\n\n    // Provisioning generation omits the listKeys result model; retain the shipped SshAuthorizedKeys output property.\n    /// <summary>\n    /// Optional, local user SSH authorized keys for SFTP.\n    /// </summary>\n    public BicepList<StorageSshPublicKey> SshAuthorizedKeys\n    {\n        get { Initialize(); return _sshAuthorizedKeys; }\n    }\n\n    // Provisioning generation omits the listKeys result model; retain the shipped SharedKey output property.\n    /// <summary>\n    /// Auto generated by the server for SMB authentication.\n    /// </summary>\n    public BicepValue<string> SharedKey\n    {\n        get { Initialize(); return _sharedKey; }\n    }\n\n    /// <summary>\n    /// Creates a new LocalUserKeys.\n    /// </summary>\n    public LocalUserKeys()\n    {\n    }\n\n    /// <summary>\n    /// Define all the provisionable properties of LocalUserKeys.\n    /// </summary>\n    protected override void DefineProvisionableProperties()\n    {\n        base.DefineProvisionableProperties();\n        _sshAuthorizedKeys = DefineListProperty<StorageSshPublicKey>(nameof(SshAuthorizedKeys), [\"sshAuthorizedKeys\"], isOutput: true);\n        _sharedKey = DefineProperty<string>(nameof(SharedKey), [\"sharedKey\"], isOutput: true, isSecure: true);\n    }\n}\n",
+      "contentHash": "41a142798ee4beaaea50c02bec889c840119292deed49557d58f6bb9f65b006f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/LocalUserKeys.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "kind": "handwritten-marker",
+      "id": "ff6a4d1d243846f23009840d3274742e2c5bb7336cf5c73f5b4102e8155995d9"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/SmbSetting.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class SmbSetting\n{\n    // TypeSpec flattens this as MultichannelIsMultiChannelEnabled; retain the shipped IsMultiChannelEnabled name.\n    /// <summary> Gets or sets whether multichannel is enabled. </summary>\n    [CodeGenMember(\"MultichannelIsMultiChannelEnabled\")]\n    public BicepValue<bool> IsMultiChannelEnabled\n    {\n        get\n        {\n            return Multichannel is null ? default : Multichannel.IsMultiChannelEnabled;\n        }\n        set\n        {\n            if (Multichannel is null)\n            {\n                Multichannel = new Multichannel();\n            }\n            Multichannel.IsMultiChannelEnabled = value;\n        }\n    }\n}\n",
+      "contentHash": "ee2cb387d4fef591ee148643acb25ddac8183180ecff543828ed048d116a0108",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/SmbSetting.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "kind": "handwritten-marker",
+      "id": "bb6ef54d6cd5b171659cc4a1d3d0dfe6f709cc8ccc874be6c7bab866a2f8eaa5"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryption.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class StorageAccountEncryption\n{\n    private StorageAccountEncryptionServices _services;\n    private BicepValue<StorageAccountKeySource> _keySource;\n    private BicepValue<bool> _requireInfrastructureEncryption;\n    private StorageAccountKeyVaultProperties _keyVaultProperties;\n    private StorageAccountEncryptionIdentity _encryptionIdentity;\n\n    // The generator omits writable Services because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the encryption services. </summary>\n    [CodeGenMember(\"Services\")]\n    public StorageAccountEncryptionServices Services\n    {\n        get { Initialize(); return _services; }\n        set { Initialize(); AssignOrReplace(ref _services, value); }\n    }\n\n    // The generator omits writable KeySource because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the encryption key source. </summary>\n    [CodeGenMember(\"KeySource\")]\n    public BicepValue<StorageAccountKeySource> KeySource\n    {\n        get { Initialize(); return _keySource; }\n        set { Initialize(); _keySource.Assign(value); }\n    }\n\n    // The generator omits writable RequireInfrastructureEncryption because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets whether infrastructure encryption is required. </summary>\n    [CodeGenMember(\"RequireInfrastructureEncryption\")]\n    public BicepValue<bool> RequireInfrastructureEncryption\n    {\n        get { Initialize(); return _requireInfrastructureEncryption; }\n        set { Initialize(); _requireInfrastructureEncryption.Assign(value); }\n    }\n\n    // The generator omits writable KeyVaultProperties because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the key vault properties. </summary>\n    [CodeGenMember(\"KeyVaultProperties\")]\n    public StorageAccountKeyVaultProperties KeyVaultProperties\n    {\n        get { Initialize(); return _keyVaultProperties; }\n        set { Initialize(); AssignOrReplace(ref _keyVaultProperties, value); }\n    }\n\n    // The generator omits writable EncryptionIdentity because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the encryption identity. </summary>\n    [CodeGenMember(\"EncryptionIdentity\")]\n    public StorageAccountEncryptionIdentity EncryptionIdentity\n    {\n        get { Initialize(); return _encryptionIdentity; }\n        set { Initialize(); AssignOrReplace(ref _encryptionIdentity, value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _services = DefineModelProperty<StorageAccountEncryptionServices>(nameof(Services), new string[] { \"services\" });\n        _keySource = DefineProperty<StorageAccountKeySource>(nameof(KeySource), new string[] { \"keySource\" });\n        _requireInfrastructureEncryption = DefineProperty<bool>(nameof(RequireInfrastructureEncryption), new string[] { \"requireInfrastructureEncryption\" });\n        _keyVaultProperties = DefineModelProperty<StorageAccountKeyVaultProperties>(nameof(KeyVaultProperties), new string[] { \"keyvaultproperties\" });\n        _encryptionIdentity = DefineModelProperty<StorageAccountEncryptionIdentity>(nameof(EncryptionIdentity), new string[] { \"identity\" });\n    }\n}\n",
+      "contentHash": "6c8fd31671f31abf190bc3ca112ef38ba362a0db53066fec7afb34664b09d151",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryption.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "kind": "handwritten-marker",
+      "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionIdentity.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class StorageAccountEncryptionIdentity\n{\n    private BicepValue<string> _encryptionUserAssignedIdentity;\n    private BicepValue<string> _encryptionFederatedIdentityClientId;\n\n    // The generator omits writable EncryptionUserAssignedIdentity because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the user-assigned identity used for encryption. </summary>\n    [CodeGenMember(\"EncryptionUserAssignedIdentity\")]\n    public BicepValue<string> EncryptionUserAssignedIdentity\n    {\n        get { Initialize(); return _encryptionUserAssignedIdentity; }\n        set { Initialize(); _encryptionUserAssignedIdentity.Assign(value); }\n    }\n\n    // The generator omits writable EncryptionFederatedIdentityClientId because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the federated identity client ID used for encryption. </summary>\n    [CodeGenMember(\"EncryptionFederatedIdentityClientId\")]\n    public BicepValue<string> EncryptionFederatedIdentityClientId\n    {\n        get { Initialize(); return _encryptionFederatedIdentityClientId; }\n        set { Initialize(); _encryptionFederatedIdentityClientId.Assign(value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _encryptionUserAssignedIdentity = DefineProperty<string>(nameof(EncryptionUserAssignedIdentity), new string[] { \"userAssignedIdentity\" });\n        _encryptionFederatedIdentityClientId = DefineProperty<string>(nameof(EncryptionFederatedIdentityClientId), new string[] { \"federatedIdentityClientId\" });\n    }\n}\n",
+      "contentHash": "151361ef899bbdd037c7b9cee28f1c3f792bdfd6c1369bed278df1e611fd45ab",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionIdentity.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "kind": "handwritten-marker",
+      "id": "5ef395ab4d72288b1619095e0eec2f35c49a30b82d9f9cd5d5286e94537b6563"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionServices.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing Azure.Provisioning.Primitives;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Provisioning.Storage;\n\npublic partial class StorageAccountEncryptionServices\n{\n    private StorageEncryptionService _blob;\n    private StorageEncryptionService _file;\n    private StorageEncryptionService _table;\n    private StorageEncryptionService _queue;\n\n    // The generator omits writable Blob because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the blob encryption service. </summary>\n    [CodeGenMember(\"Blob\")]\n    public StorageEncryptionService Blob\n    {\n        get { Initialize(); return _blob; }\n        set { Initialize(); AssignOrReplace(ref _blob, value); }\n    }\n\n    // The generator omits writable File because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the file encryption service. </summary>\n    [CodeGenMember(\"File\")]\n    public StorageEncryptionService File\n    {\n        get { Initialize(); return _file; }\n        set { Initialize(); AssignOrReplace(ref _file, value); }\n    }\n\n    // The generator omits writable Table because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the table encryption service. </summary>\n    [CodeGenMember(\"Table\")]\n    public StorageEncryptionService Table\n    {\n        get { Initialize(); return _table; }\n        set { Initialize(); AssignOrReplace(ref _table, value); }\n    }\n\n    // The generator omits writable Queue because this model is reached through both the create body and a read-only resource graph.\n    /// <summary> Gets or sets the queue encryption service. </summary>\n    [CodeGenMember(\"Queue\")]\n    public StorageEncryptionService Queue\n    {\n        get { Initialize(); return _queue; }\n        set { Initialize(); AssignOrReplace(ref _queue, value); }\n    }\n\n    partial void DefineAdditionalProperties()\n    {\n        // Remove these registrations when https://github.com/Azure/azure-sdk-for-net/issues/61011 is fixed.\n        _blob = DefineModelProperty<StorageEncryptionService>(nameof(Blob), new string[] { \"blob\" });\n        _file = DefineModelProperty<StorageEncryptionService>(nameof(File), new string[] { \"file\" });\n        _table = DefineModelProperty<StorageEncryptionService>(nameof(Table), new string[] { \"table\" });\n        _queue = DefineModelProperty<StorageEncryptionService>(nameof(Queue), new string[] { \"queue\" });\n    }\n}\n",
+      "contentHash": "414a4ea592b59aaead5e7b100d3561fc115fee190bb000d9f8c460aa0d9a1cc1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionServices.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "kind": "handwritten-marker",
+      "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/README.md",
+      "text": "# Azure Provisioning Storage client library for .NET\n\nAzure.Provisioning.Storage simplifies declarative resource provisioning in .NET for Azure Storage.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/ ):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.Storage\n```\n\n### Prerequisites\n\n> You must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\n## Key concepts\n\nThis library allows you to specify your infrastructure in a declarative style using dotnet.  You can then use azd to deploy your infrastructure to Azure directly without needing to write or maintain bicep or arm templates.\n\n## Examples\n\n### Create a Basic Storage Account\n\nThis example demonstrates how to create a storage account with recommended security settings and hierarchical namespace enabled for Azure Data Lake Storage Gen2.\n\n```C# Snippet:StorageAccountBasic\nInfrastructure infra = new();\n\nStorageAccount storage = new(\"storage\", StorageAccount.ResourceVersions.V2023_01_01)\n{\n    Kind = StorageKind.StorageV2,\n    Sku = { Name = StorageSkuName.StandardLrs },\n    IsHnsEnabled = true,\n    AllowBlobPublicAccess = false\n};\ninfra.Add(storage);\n```\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n\n",
+      "contentHash": "b2242c1cbf8ba432d65803e528dbf092f5d1a5d86875d348c494e1283c475eba",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/README.md"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Azure.Provisioning.Storage.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.Storage simplifies declarative resource provisioning in .NET for Azure Storage.</Description>\n    <Version>1.3.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.2.0</ApiCompatVersion>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n  </PropertyGroup>\n\n  <ItemGroup Condition=\"$('EXPERIMENTAL_PROVISIONING') == true\">\n    <PackageReference Include=\"Azure.Storage.Blobs\" />\n    <PackageReference Include=\"Azure.Storage.Queues\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "5edb6fefa447f0476f686ff25eec7ec52fe84d11529dc7a8bc40007b22376cf5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/src/Azure.Provisioning.Storage.csproj"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/tsp-location.yaml",
+      "text": "directory: specification/storage/resource-manager/Microsoft.Storage/Storage\ncommit: 3b386d94c8a520fb6bb626b8e667e0b69a9df96a\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\"\n",
+      "contentHash": "00d13999793e0fc1c692b2e979fd2d1a6faef766600326fd89097914b2c40c3e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/storage/Azure.Provisioning.Storage/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "a535f02f99fda24b2c509a5d1c8f0e78224092f68a7d6eada0f73fe75d900394",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "0b28a79515bef56b4c0ef60d519a7bb5b8e0e653a37ac457132c24960036a138",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public BlobContainer API-version string constants ranging from 2016-05-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The ResourceVersions partial is implemented in src/Custom outside Generated.",
+        "symbols": [
+          "BlobContainer.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "e645d23bf2654d0a192dc9c4c2bd89a26c8e8d0249123ee097f09a9965469cec",
+            "startLine": 10,
+            "endLine": 55
+          }
+        ]
+      },
+      {
+        "key": "9f7dc5a45574ca3a365116d28921fb4c73539f75d12e2a8d9a4baee43e706caa",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public BlobInventoryPolicy API-version string constants ranging from 2015-06-15 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This ResourceVersions partial is supplied under src/Custom, not Generated.",
+        "symbols": [
+          "BlobInventoryPolicy.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "5fb27a7fcb2badf0ab3384cb75e9b8f63ceb461d0b6d6a880121010eb94b2fb2",
+            "startLine": 10,
+            "endLine": 59
+          }
+        ]
+      },
+      {
+        "key": "352ae16482962600c8e956e6fe88508106fd6d411cff6de494f0b31abd831e1c",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public BlobService API-version string constants ranging from 2016-05-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The version declarations reside in src/Custom outside Generated.",
+        "symbols": [
+          "BlobService.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "5fc27c1b4962424decff69ac4c1ce518d241609b155a8dbadca46cc3bff889ec",
+            "startLine": 23,
+            "endLine": 68
+          }
+        ]
+      },
+      {
+        "key": "55e8a53cb9d898966ad10478a911110110e9caa272841eeb053ee548b67b4807",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Under EXPERIMENTAL_PROVISIONING, retains the shipped IClientCreator integration: emits the parent's BlobUri as a named deployment output, requires a string output when creating the client, and constructs BlobServiceClient with the supplied credential and options.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial outside Generated explicitly says it retains the shipped deployment-output factory and implements both interface methods under a conditional compilation flag.",
+        "symbols": [
+          "BlobService",
+          "IClientCreator.GetOutputs",
+          "IClientCreator<BlobServiceClient, BlobClientOptions>.CreateClient"
+        ],
+        "evidence": [
+          {
+            "id": "5fc27c1b4962424decff69ac4c1ce518d241609b155a8dbadca46cc3bff889ec",
+            "startLine": 17,
+            "endLine": 21
+          },
+          {
+            "id": "5fc27c1b4962424decff69ac4c1ce518d241609b155a8dbadca46cc3bff889ec",
+            "startLine": 71,
+            "endLine": 106
+          }
+        ]
+      },
+      {
+        "key": "a79bbd2967f8b7453f131c812e7428d4d1623cc4e26c3a5fbab5339daff0b09e",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public EncryptionScope API-version string constants ranging from 2019-06-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The ResourceVersions partial is in src/Custom outside Generated.",
+        "symbols": [
+          "EncryptionScope.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "d85d68c376669ae19ceb3430bbdbe2a255681e836b27a11253a12cc797d5241a",
+            "startLine": 10,
+            "endLine": 39
+          }
+        ]
+      },
+      {
+        "key": "381b2a1513f8ef84501a78bfa8db00b21e29349984bc7f7f893944424f81b84e",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the shipped StoragePublicAccessType ordinals None=0, Container=1 and Blob=2 through CodeGenEnumValue attributes.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The assembly attributes are outside Generated and explicitly identify preservation of shipped numeric values.",
+        "symbols": [
+          "StoragePublicAccessType.None",
+          "StoragePublicAccessType.Container",
+          "StoragePublicAccessType.Blob"
+        ],
+        "evidence": [
+          {
+            "id": "ad23c439b189d65ab4c4edfc221679c3d096be2670e8aa1436fe4ab0e4aac4ec",
+            "startLine": 8,
+            "endLine": 11
+          }
+        ]
+      },
+      {
+        "key": "da7e4de6897d3d97a47e7c13bc06a3c888b88f2b38576dc62540b860c26ca96e",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the shipped Tls1_0 through Tls1_3 enum aliases and ordinals, with explicit wire names, hidden browsing visibility and obsolete messages pointing to Tls10 through Tls13.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The non-Generated assembly attributes explicitly restore shipped enum aliases rather than defining newly generated names.",
+        "symbols": [
+          "StorageMinimumTlsVersion.Tls1_0",
+          "StorageMinimumTlsVersion.Tls1_1",
+          "StorageMinimumTlsVersion.Tls1_2",
+          "StorageMinimumTlsVersion.Tls1_3"
+        ],
+        "evidence": [
+          {
+            "id": "ad23c439b189d65ab4c4edfc221679c3d096be2670e8aa1436fe4ab0e4aac4ec",
+            "startLine": 13,
+            "endLine": 41
+          }
+        ]
+      },
+      {
+        "key": "70e771fee5910bc821461087658832e9325bd985fab0cc362d59c0e1ffde33b9",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the shipped flattened ProtocolSmbSetting property over ProtocolSettings.SmbSetting, returning default for a missing envelope and allocating that envelope when assigned.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial outside Generated explicitly identifies the shipped alias and implements its nested access.",
+        "symbols": [
+          "FileService.ProtocolSmbSetting"
+        ],
+        "evidence": [
+          {
+            "id": "64661f83eb9107d20f796e4ae398ba6939f2da7460e668888026c81eb7cfb055",
+            "startLine": 10,
+            "endLine": 23
+          }
+        ]
+      },
+      {
+        "key": "ec267797eeb0906a85437b96a8fb6fb994ffb3c2e7d87d7327dd810589b930ad",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public FileService API-version string constants ranging from 2016-05-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The declarations are in the ResourceVersions partial under src/Custom.",
+        "symbols": [
+          "FileService.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "64661f83eb9107d20f796e4ae398ba6939f2da7460e668888026c81eb7cfb055",
+            "startLine": 25,
+            "endLine": 70
+          }
+        ]
+      },
+      {
+        "key": "d731d7aaebfe0ee33dbcc6c2dc752372a3b324d1cd333acb3778472e1deee440",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the obsolete, hidden AccessTierChangeOn property as a read-only alias for AccessTierChangedOn.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial outside Generated explicitly calls this the shipped compatibility alias and supplies the forwarding property.",
+        "symbols": [
+          "FileShare.AccessTierChangeOn"
+        ],
+        "evidence": [
+          {
+            "id": "7b6c926955b59ba6ae81f84fe0d618e2da632e599507e6ec547e8e4df200d256",
+            "startLine": 14,
+            "endLine": 18
+          }
+        ]
+      },
+      {
+        "key": "1b389abdee607f0f62f30dedaba50c236b46c467a05055ff704012f9483a104a",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public FileShare API-version string constants ranging from 2016-05-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The ResourceVersions declarations are outside Generated in src/Custom.",
+        "symbols": [
+          "FileShare.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "7b6c926955b59ba6ae81f84fe0d618e2da632e599507e6ec547e8e4df200d256",
+            "startLine": 20,
+            "endLine": 65
+          }
+        ]
+      },
+      {
+        "key": "4f2ad7d7659f60aac169e2855fa7be0e2cfe12d18f1ac81abe40a19f59060517",
+        "category": "Model overrides",
+        "subtype": "Resource API-version constants",
+        "explanation": "Adds public ImmutabilityPolicy API-version string constants ranging from 2016-05-01 through 2024-01-01.",
+        "pattern": "resource-api-version-constants",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This ResourceVersions partial lives under src/Custom outside Generated.",
+        "symbols": [
+          "ImmutabilityPolicy.ResourceVersions"
+        ],
+        "evidence": [
+          {
+            "id": "2d134913ae8d3e2d1636d3aa8e701ea0e2bde102285971238cc5430d3535e180",
+            "startLine": 10,
+            "endLine": 55
+          }
+        ]
+      },
+      {
+        "key": "819e3c7470b2a2acb2f8bfab53e5b835dd58faaa947e84c808470d8f2c4703b3",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides an assignable BicepValue<DateTimeOffset> TimeToRestore and registers it at timeToRestore with O formatting.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Custom partial uses CodeGenMember, explicit getter/setter code and an additional property registration outside Generated.",
+        "symbols": [
+          "BlobRestoreContent.TimeToRestore"
+        ],
+        "evidence": [
+          {
+            "id": "51f08f7e58365fba50cb6d0d4d8bcb8f53769afd6ee9725a504541ebae3b5528",
+            "startLine": 17,
+            "endLine": 24
+          },
+          {
+            "id": "51f08f7e58365fba50cb6d0d4d8bcb8f53769afd6ee9725a504541ebae3b5528",
+            "startLine": 38,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "1cd2647d7450ede691de235a3dfe246349823c00cebc2059a05a16531e50a228",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning list property",
+        "explanation": "Provides an assignable BicepList<BlobRestoreRange> BlobRanges and registers the blobRanges list property.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "CodeGenMember and explicit Assign-based accessors in src/Custom replace this property outside Generated.",
+        "symbols": [
+          "BlobRestoreContent.BlobRanges"
+        ],
+        "evidence": [
+          {
+            "id": "51f08f7e58365fba50cb6d0d4d8bcb8f53769afd6ee9725a504541ebae3b5528",
+            "startLine": 26,
+            "endLine": 33
+          },
+          {
+            "id": "51f08f7e58365fba50cb6d0d4d8bcb8f53769afd6ee9725a504541ebae3b5528",
+            "startLine": 39,
+            "endLine": 39
+          }
+        ]
+      },
+      {
+        "key": "a883d084c05366cf711b9af7eb88c090d843ccbf41d3af34df555efb16f9cc23",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides an assignable StartRange Bicep string value and registers its startRange wire path.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial supplies CodeGenMember accessors and DefineProperty registration.",
+        "symbols": [
+          "BlobRestoreRange.StartRange"
+        ],
+        "evidence": [
+          {
+            "id": "1b2e576bb323e0eb40b45ca7c701c26414081ec33519a53ff12ffd897e6ceadd",
+            "startLine": 16,
+            "endLine": 23
+          },
+          {
+            "id": "1b2e576bb323e0eb40b45ca7c701c26414081ec33519a53ff12ffd897e6ceadd",
+            "startLine": 37,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "438c05d5f05ee06bfb6699d772ade614790363fc293e1bbde343eeaa9c9495f8",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides an assignable EndRange Bicep string value and registers its endRange wire path.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial supplies CodeGenMember accessors and the corresponding property registration.",
+        "symbols": [
+          "BlobRestoreRange.EndRange"
+        ],
+        "evidence": [
+          {
+            "id": "1b2e576bb323e0eb40b45ca7c701c26414081ec33519a53ff12ffd897e6ceadd",
+            "startLine": 25,
+            "endLine": 32
+          },
+          {
+            "id": "1b2e576bb323e0eb40b45ca7c701c26414081ec33519a53ff12ffd897e6ceadd",
+            "startLine": 38,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "a5748601410359c7c4adb180ed9631c17455c8f4adf1efdcf5f6961cb846c097",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the hidden obsolete TriggerType property using ExecutionTriggerType and registers it against the type wire field while directing callers to TaskExecutionTriggerType.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial outside Generated explicitly retains the shipped compatibility view and implements its accessors and registration.",
+        "symbols": [
+          "ExecutionTrigger.TriggerType"
+        ],
+        "evidence": [
+          {
+            "id": "02bd565d49aa770901b48e56770bac5fb507b58d90ee3784bd8c1592a90f2df5",
+            "startLine": 14,
+            "endLine": 31
+          },
+          {
+            "id": "02bd565d49aa770901b48e56770bac5fb507b58d90ee3784bd8c1592a90f2df5",
+            "startLine": 34,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "e4ad8e1f2f40eae08445bc24c9f63a73eabf56ba21f25038554e7f187b6072d2",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Keeps the hidden obsolete ExecutionTriggerType enum with RunOnce=0 and OnSchedule=1 for the shipped TriggerType API.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The enum is declared under src/Custom, and its comment and Obsolete attribute explicitly identify the retained API and replacement.",
+        "symbols": [
+          "ExecutionTriggerType"
+        ],
+        "evidence": [
+          {
+            "id": "a511a55ae3f8ab68cadad8f36d04f03f2bfbb84619151cdfce29049e4f947df3",
+            "startLine": 11,
+            "endLine": 26
+          }
+        ]
+      },
+      {
+        "key": "ad96f1f40ea905ee49cb299d0b2d10057c48a001a5c70aec7fb6b0390ddd7a04",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Defines assignable KeyExpirationPeriodInDays on the internal KeyPolicy partial and registers the keyExpirationPeriodInDays wire field.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Custom CodeGenMember property and DefineProperty call explicitly supply the writable member outside Generated.",
+        "symbols": [
+          "KeyPolicy.KeyExpirationPeriodInDays"
+        ],
+        "evidence": [
+          {
+            "id": "d84608d0e24ab1cc7eb48b2e292d97113adb3cbbcbee58e825668acc40237e67",
+            "startLine": 15,
+            "endLine": 26
+          }
+        ]
+      },
+      {
+        "key": "2f32fccff9bb37b85cdc6621470eee17f8c405726358473f37dbc59f9ab956cc",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the shipped LocalUserKeys provisioning action-result model with read-only SSH-key and shared-key outputs; the shared key is registered as secure.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The non-Generated ProvisionableConstruct explicitly describes retaining the shipped listKeys result and defines its output properties and secure registration.",
+        "symbols": [
+          "LocalUserKeys",
+          "LocalUserKeys.SshAuthorizedKeys",
+          "LocalUserKeys.SharedKey",
+          "LocalUserKeys.DefineProvisionableProperties"
+        ],
+        "evidence": [
+          {
+            "id": "ff6a4d1d243846f23009840d3274742e2c5bb7336cf5c73f5b4102e8155995d9",
+            "startLine": 11,
+            "endLine": 35
+          },
+          {
+            "id": "ff6a4d1d243846f23009840d3274742e2c5bb7336cf5c73f5b4102e8155995d9",
+            "startLine": 47,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "cfc350087057f5b6a3b9487e4c20e3eaf496005c4cc494828514a004706ce736",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains IsMultiChannelEnabled in place of the generated MultichannelIsMultiChannelEnabled name and bridges the nested Multichannel member, allocating it on writes when absent.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Custom partial explicitly retains the shipped name and uses CodeGenMember to replace the generated flattened member.",
+        "symbols": [
+          "SmbSetting.IsMultiChannelEnabled"
+        ],
+        "evidence": [
+          {
+            "id": "bb6ef54d6cd5b171659cc4a1d3d0dfe6f709cc8ccc874be6c7bab866a2f8eaa5",
+            "startLine": 13,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "dba36c68886f3ee3217a6a574c1064f510ce9ac9705e43757305969ea4c4976e",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable Services using AssignOrReplace and registers a nested model at services.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The CodeGenMember property and model registration are implemented in src/Custom outside Generated.",
+        "symbols": [
+          "StorageAccountEncryption.Services"
+        ],
+        "evidence": [
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 19,
+            "endLine": 26
+          },
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 67,
+            "endLine": 67
+          }
+        ]
+      },
+      {
+        "key": "179873d97a6e210dbbf9c39b1a4e0bf3fe70ec62f099d555491b4521921ee4fa",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable KeySource using BicepValue.Assign and registers the keySource wire field.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial supplies CodeGenMember accessors and the property registration.",
+        "symbols": [
+          "StorageAccountEncryption.KeySource"
+        ],
+        "evidence": [
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 28,
+            "endLine": 35
+          },
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 68,
+            "endLine": 68
+          }
+        ]
+      },
+      {
+        "key": "9ec68326a9c5c35270300b77149aadfd474ff13d95cd539a915c153b3c4014f7",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable RequireInfrastructureEncryption as a Bicep boolean and registers requireInfrastructureEncryption.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The CodeGenMember replacement and registration are in src/Custom rather than Generated.",
+        "symbols": [
+          "StorageAccountEncryption.RequireInfrastructureEncryption"
+        ],
+        "evidence": [
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 37,
+            "endLine": 44
+          },
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 69,
+            "endLine": 69
+          }
+        ]
+      },
+      {
+        "key": "9696df4cf24be00999ebd9ed06f6ef7476d9c720953bc740852be8f750bbb2e3",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable KeyVaultProperties with AssignOrReplace and registers its model at the keyvaultproperties wire path.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated CodeGenMember property and DefineModelProperty call supply this writable member.",
+        "symbols": [
+          "StorageAccountEncryption.KeyVaultProperties"
+        ],
+        "evidence": [
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 46,
+            "endLine": 53
+          },
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 70,
+            "endLine": 70
+          }
+        ]
+      },
+      {
+        "key": "e472d2cca70703933a0eda50b12fc6b2a09fa1be18629681969474f66bbc0a32",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable EncryptionIdentity with AssignOrReplace and registers its nested model at identity.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The CodeGenMember property and model registration are explicitly supplied outside Generated in src/Custom.",
+        "symbols": [
+          "StorageAccountEncryption.EncryptionIdentity"
+        ],
+        "evidence": [
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 55,
+            "endLine": 62
+          },
+          {
+            "id": "9b7b461b71a420b747df21f215af20aeceddd3a274577ef8c0bcabd7fda93d62",
+            "startLine": 71,
+            "endLine": 71
+          }
+        ]
+      },
+      {
+        "key": "76bb3f2fa88c7d522320ab3091cdca9b1b4165fd251b5cc1a10e9047b23116d7",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides assignable EncryptionUserAssignedIdentity and registers the userAssignedIdentity string field.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The replacement CodeGenMember property and additional registration reside outside Generated.",
+        "symbols": [
+          "StorageAccountEncryptionIdentity.EncryptionUserAssignedIdentity"
+        ],
+        "evidence": [
+          {
+            "id": "5ef395ab4d72288b1619095e0eec2f35c49a30b82d9f9cd5d5286e94537b6563",
+            "startLine": 16,
+            "endLine": 23
+          },
+          {
+            "id": "5ef395ab4d72288b1619095e0eec2f35c49a30b82d9f9cd5d5286e94537b6563",
+            "startLine": 37,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "38dd3c3f00add064f918bcc21ab6ceac60e326f50b72d330301fdb52ff97ef50",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides assignable EncryptionFederatedIdentityClientId and registers the federatedIdentityClientId string field.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "CodeGenMember, explicit Assign-based accessors and registration in src/Custom implement this member outside Generated.",
+        "symbols": [
+          "StorageAccountEncryptionIdentity.EncryptionFederatedIdentityClientId"
+        ],
+        "evidence": [
+          {
+            "id": "5ef395ab4d72288b1619095e0eec2f35c49a30b82d9f9cd5d5286e94537b6563",
+            "startLine": 25,
+            "endLine": 32
+          },
+          {
+            "id": "5ef395ab4d72288b1619095e0eec2f35c49a30b82d9f9cd5d5286e94537b6563",
+            "startLine": 38,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "55a9946ad7af2374b88b587565eead25b4427745035680a0acd84eb96a5cbb0b",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable Blob encryption-service configuration through AssignOrReplace and a blob nested-model registration.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Custom CodeGenMember replacement and DefineModelProperty call are outside Generated.",
+        "symbols": [
+          "StorageAccountEncryptionServices.Blob"
+        ],
+        "evidence": [
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 18,
+            "endLine": 25
+          },
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 57,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "b2d50a17b9d98a55e17f1ecea5e55fa57c4dcdf4b49cb5918e12958bc818e62f",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable File encryption-service configuration through AssignOrReplace and a file nested-model registration.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The replacement CodeGenMember property and registration are implemented under src/Custom.",
+        "symbols": [
+          "StorageAccountEncryptionServices.File"
+        ],
+        "evidence": [
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 27,
+            "endLine": 34
+          },
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 58,
+            "endLine": 58
+          }
+        ]
+      },
+      {
+        "key": "0ee2e281eccb25bd68276b15138a8440f47dfecdcbcd515367cc7ea28ffab51a",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable Table encryption-service configuration through AssignOrReplace and a table nested-model registration.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial supplies the CodeGenMember replacement and model registration.",
+        "symbols": [
+          "StorageAccountEncryptionServices.Table"
+        ],
+        "evidence": [
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 36,
+            "endLine": 43
+          },
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 59,
+            "endLine": 59
+          }
+        ]
+      },
+      {
+        "key": "2cf9980fb263cf08b8ce89b9fa963b66df92dc9ee1504ba4c3c5bb5bb1cc135a",
+        "category": "Model overrides",
+        "subtype": "Writable provisioning model property",
+        "explanation": "Provides writable Queue encryption-service configuration through AssignOrReplace and a queue nested-model registration.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Custom partial implements this CodeGenMember replacement and property registration outside Generated.",
+        "symbols": [
+          "StorageAccountEncryptionServices.Queue"
+        ],
+        "evidence": [
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 45,
+            "endLine": 52
+          },
+          {
+            "id": "f754f3f4c46a8ae44a9012d35509297baaeb14d5facbc3dc05d2179860eb00b8",
+            "startLine": 60,
+            "endLine": 60
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "0b28a79515bef56b4c0ef60d519a7bb5b8e0e653a37ac457132c24960036a138",
+        "status": "accepted",
+        "reason": "BlobContainer.ResourceVersions publicly defines the cited version strings in src/Custom; the reusable version-constants pattern and possible generator support fit this evidence."
+      },
+      {
+        "key": "9f7dc5a45574ca3a365116d28921fb4c73539f75d12e2a8d9a4baee43e706caa",
+        "status": "accepted",
+        "reason": "BlobInventoryPolicy.ResourceVersions contains the cited public constants, including both endpoint dates, outside Generated."
+      },
+      {
+        "key": "352ae16482962600c8e956e6fe88508106fd6d411cff6de494f0b31abd831e1c",
+        "status": "accepted",
+        "reason": "BlobService.ResourceVersions defines the stated public version constants separately from the service's conditional client factory."
+      },
+      {
+        "key": "55e8a53cb9d898966ad10478a911110110e9caa272841eeb053ee548b67b4807",
+        "status": "accepted",
+        "reason": "The conditional interface implementation emits the parent blob endpoint, checks the named deployment output, and creates a BlobServiceClient; the supplied source explicitly identifies this as retained shipped integration. Earlier-API compatibility is correctly classified as Backcompat with generatorAddressable no."
+      },
+      {
+        "key": "a79bbd2967f8b7453f131c812e7428d4d1623cc4e26c3a5fbab5339daff0b09e",
+        "status": "accepted",
+        "reason": "EncryptionScope.ResourceVersions contains the cited constants in a non-Generated partial; the dates and reusable pattern match."
+      },
+      {
+        "key": "381b2a1513f8ef84501a78bfa8db00b21e29349984bc7f7f893944424f81b84e",
+        "status": "accepted",
+        "reason": "The three CodeGenEnumValue attributes specify the stated StoragePublicAccessType ordinals, and the adjacent comment identifies preservation of shipped values; compatibility is not a generally generator-addressable replacement."
+      },
+      {
+        "key": "da7e4de6897d3d97a47e7c13bc06a3c888b88f2b38576dc62540b860c26ca96e",
+        "status": "accepted",
+        "reason": "The four attributes explicitly retain the prior TLS member spellings and numeric values with wire names, hidden visibility, and obsolete guidance; the Backcompat pattern and no judgment fit."
+      },
+      {
+        "key": "70e771fee5910bc821461087658832e9325bd985fab0cc362d59c0e1ffde33b9",
+        "status": "accepted",
+        "reason": "The handwritten ProtocolSmbSetting property reads the nested setting and creates its envelope on assignment; its source comment identifies the earlier flattened public API, supporting Backcompat."
+      },
+      {
+        "key": "ec267797eeb0906a85437b96a8fb6fb994ffb3c2e7d87d7327dd810589b930ad",
+        "status": "accepted",
+        "reason": "FileService.ResourceVersions publicly supplies the cited API versions outside Generated, distinct from its compatibility property."
+      },
+      {
+        "key": "d731d7aaebfe0ee33dbcc6c2dc752372a3b324d1cd333acb3778472e1deee440",
+        "status": "accepted",
+        "reason": "The obsolete AccessTierChangeOn member directly forwards to AccessTierChangedOn and is hidden from browsing; this is a concrete previous-name compatibility shim."
+      },
+      {
+        "key": "1b389abdee607f0f62f30dedaba50c236b46c467a05055ff704012f9483a104a",
+        "status": "accepted",
+        "reason": "FileShare.ResourceVersions separately defines the cited public API-version constants in src/Custom."
+      },
+      {
+        "key": "4f2ad7d7659f60aac169e2855fa7be0e2cfe12d18f1ac81abe40a19f59060517",
+        "status": "accepted",
+        "reason": "ImmutabilityPolicy.ResourceVersions defines the stated range of public constants in handwritten source."
+      },
+      {
+        "key": "819e3c7470b2a2acb2f8bfab53e5b835dd58faaa947e84c808470d8f2c4703b3",
+        "status": "accepted",
+        "reason": "TimeToRestore has an explicit assigning setter and a matching DefineProperty registration with O format; a generator could plausibly provide writable members here."
+      },
+      {
+        "key": "1cd2647d7450ede691de235a3dfe246349823c00cebc2059a05a16531e50a228",
+        "status": "accepted",
+        "reason": "BlobRanges has its own assigning BicepList setter and matching list registration, distinct from TimeToRestore."
+      },
+      {
+        "key": "a883d084c05366cf711b9af7eb88c090d843ccbf41d3af34df555efb16f9cc23",
+        "status": "accepted",
+        "reason": "The StartRange replacement has explicit assignable accessors and a startRange property-path registration in the cited non-Generated source."
+      },
+      {
+        "key": "438c05d5f05ee06bfb6699d772ade614790363fc293e1bbde343eeaa9c9495f8",
+        "status": "accepted",
+        "reason": "The distinct EndRange replacement has explicit assignable accessors and an endRange property-path registration."
+      },
+      {
+        "key": "a5748601410359c7c4adb180ed9631c17455c8f4adf1efdcf5f6961cb846c097",
+        "status": "accepted",
+        "reason": "The obsolete TriggerType member retains the earlier enum and registers the type path; the comment and obsolete annotation identify the replacement API, making Backcompat and no appropriate."
+      },
+      {
+        "key": "e4ad8e1f2f40eae08445bc24c9f63a73eabf56ba21f25038554e7f187b6072d2",
+        "status": "accepted",
+        "reason": "The separate handwritten ExecutionTriggerType enum declares the two stated ordinal values and is marked obsolete in favor of TaskExecutionTriggerType; it retains an earlier public type."
+      },
+      {
+        "key": "ad96f1f40ea905ee49cb299d0b2d10057c48a001a5c70aec7fb6b0390ddd7a04",
+        "status": "accepted",
+        "reason": "KeyPolicy.KeyExpirationPeriodInDays is explicitly assignable and registered under the matching property path in handwritten source; internal accessibility does not make its provisioning-model behavior generated."
+      },
+      {
+        "key": "2f32fccff9bb37b85cdc6621470eee17f8c405726358473f37dbc59f9ab956cc",
+        "status": "accepted",
+        "reason": "LocalUserKeys hand-defines the retained listKeys result shape, registers both output fields, and marks SharedKey secure; the explicit shipped-API rationale supports Backcompat rather than treating the model as generated."
+      },
+      {
+        "key": "cfc350087057f5b6a3b9487e4c20e3eaf496005c4cc494828514a004706ce736",
+        "status": "accepted",
+        "reason": "CodeGenMember maps the earlier IsMultiChannelEnabled spelling, and its accessors read or initialize nested Multichannel; the supplied comment supports compatibility classification."
+      },
+      {
+        "key": "dba36c68886f3ee3217a6a574c1064f510ce9ac9705e43757305969ea4c4976e",
+        "status": "accepted",
+        "reason": "StorageAccountEncryption.Services is explicitly replaceable and registered as a nested model in src/Custom."
+      },
+      {
+        "key": "179873d97a6e210dbbf9c39b1a4e0bf3fe70ec62f099d555491b4521921ee4fa",
+        "status": "accepted",
+        "reason": "StorageAccountEncryption.KeySource has an Assign-based setter and its own keySource registration outside Generated."
+      },
+      {
+        "key": "9ec68326a9c5c35270300b77149aadfd474ff13d95cd539a915c153b3c4014f7",
+        "status": "accepted",
+        "reason": "RequireInfrastructureEncryption is explicitly assignable and registered under its named property path, independently of other encryption members."
+      },
+      {
+        "key": "9696df4cf24be00999ebd9ed06f6ef7476d9c720953bc740852be8f750bbb2e3",
+        "status": "accepted",
+        "reason": "KeyVaultProperties has a handwritten AssignOrReplace setter and its own nested-model registration at keyvaultproperties."
+      },
+      {
+        "key": "e472d2cca70703933a0eda50b12fc6b2a09fa1be18629681969474f66bbc0a32",
+        "status": "accepted",
+        "reason": "EncryptionIdentity has a handwritten AssignOrReplace setter and a nested-model registration at identity."
+      },
+      {
+        "key": "76bb3f2fa88c7d522320ab3091cdca9b1b4165fd251b5cc1a10e9047b23116d7",
+        "status": "accepted",
+        "reason": "EncryptionUserAssignedIdentity is an assignable BicepValue registered at userAssignedIdentity in the handwritten identity partial."
+      },
+      {
+        "key": "38dd3c3f00add064f918bcc21ab6ceac60e326f50b72d330301fdb52ff97ef50",
+        "status": "accepted",
+        "reason": "EncryptionFederatedIdentityClientId is independently assignable and registered at federatedIdentityClientId in the same handwritten partial."
+      },
+      {
+        "key": "55a9946ad7af2374b88b587565eead25b4427745035680a0acd84eb96a5cbb0b",
+        "status": "accepted",
+        "reason": "The Blob encryption-service member has a handwritten replacement setter and matching nested-model registration."
+      },
+      {
+        "key": "b2d50a17b9d98a55e17f1ecea5e55fa57c4dcdf4b49cb5918e12958bc818e62f",
+        "status": "accepted",
+        "reason": "The File encryption-service member separately has a replacement setter and matching nested-model registration."
+      },
+      {
+        "key": "0ee2e281eccb25bd68276b15138a8440f47dfecdcbcd515367cc7ea28ffab51a",
+        "status": "accepted",
+        "reason": "The Table encryption-service member separately has a replacement setter and matching nested-model registration."
+      },
+      {
+        "key": "2cf9980fb263cf08b8ce89b9fa963b66df92dc9ee1504ba4c3c5bb5bb1cc135a",
+        "status": "accepted",
+        "reason": "The Queue encryption-service member separately has a replacement setter and matching nested-model registration."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only 18 of 301 eligible files were captured; the listed omitted resource, model and action files were not assessed.",
+      "The public API-version constants are directly observable, but the request supplies no earlier release comparison establishing that those declarations specifically preserve an earlier SDK API.",
+      "The experimental client factory is conditional on EXPERIMENTAL_PROVISIONING; no unconditional BlobServiceClient integration is claimed.",
+      "Comments describe generator omissions and link issues, but neither issue contents nor generator implementation was inspected; generator-addressability is a plausibility judgment, not a verified capability or root cause.",
+      "LocalUserKeys exposes a secure output model; the action invoking listKeys is not included in the supplied evidence.",
+      "Library metadata reports latest release 1.2.0 while the supplied project declares 1.3.0-beta.1 with ApiCompatVersion 1.2.0.",
+      "Only 18 of 301 eligible source files were captured; 29 named files were skipped for review budget. No conclusion about uncaptured customizations follows from this assessment.",
+      "The request does not include generated counterparts, historical API listings, or runtime tests. The earlier-API compatibility classification rests on the explicit obsolete members and supplied source comments; claimed generator behavior and historical details cannot be independently corroborated here.",
+      "The conditional BlobService client factory is compiled only when EXPERIMENTAL_PROVISIONING is set; these excerpts do not show whether consumers enable that flag."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobContainer.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3f2ea19d999e19d877905a7ff52f5b6bb5117f6a1ff76c0ceb2f1567da8e438a"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobInventoryPolicy.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b604312be96776e7c72fc2ad292b5fced68be0b888fdc2a388a861f8b80d6e7f"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/BlobService.cs",
+      "startLine": 1,
+      "endLine": 108,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "074fc6ef8759c366d9250ab311342b238c2a2d931f7371db91c02942a4b477c9"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/EncryptionScope.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "00863e45714e022ca57ae5e86a2da4bc32dcf86967f0cb6af624afe951a9cddf"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/EnumValueCustomizations.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "557a10dcbce0e0bd69495bdb3b144a16cca1d3394e1cdc83e9b3b93077f70ebe"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/FileService.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ed660246c791329da4f7c365df384cdc20fa60a263bafb7dad76f47c6cd1ada5"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/FileShare.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "05cad8ed7fe36cee1e4fe09d643146dcd0036cb97a585711eefb09754364fa34"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/ImmutabilityPolicy.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d30733621a7017d105f2a6cc6e5b1c7718bd3517d232d91af164785faf1cdcf9"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreContent.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6ab4c8f5d90c7960498fbd27439ed2468635d0a4a0ef46835359385e5815728f"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/BlobRestoreRange.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "75d16a454d914ba2b800e7a004ce26101c02d137b979e6ff2ebaa40195ba4b0a"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTrigger.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4dda0c39a80a953fbc2caeb84580929410687895e91bcb3c507279c73587cc2b"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/ExecutionTriggerType.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8037a9b627ecaa443a07d042bdf25e50342fca5eeb7bf2845d17a89301d03d97"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/KeyPolicy.cs",
+      "startLine": 1,
+      "endLine": 28,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5cd14939da60564d5c265c187a71dd87ea8dbde6cc78a51cd1faf47d458c2d4"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/LocalUserKeys.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "41a142798ee4beaaea50c02bec889c840119292deed49557d58f6bb9f65b006f"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/SmbSetting.cs",
+      "startLine": 1,
+      "endLine": 31,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ee2cb387d4fef591ee148643acb25ddac8183180ecff543828ed048d116a0108"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryption.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6c8fd31671f31abf190bc3ca112ef38ba362a0db53066fec7afb34664b09d151"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionIdentity.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "151361ef899bbdd037c7b9cee28f1c3f792bdfd6c1369bed278df1e611fd45ab"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountEncryptionServices.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "414a4ea592b59aaead5e7b100d3561fc115fee190bb000d9f8c460aa0d9a1cc1"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountIPRule.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "154d74cd11e9377c3185e2ca3cb26f8f59528a90d8ad505d284988a754138e0d"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKey.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cccb36151b381f3e382ff59d13c97142e1e39ecfde7527c30632bcdb64b1d51c"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKeyPermission.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a68dcf37760c166f816464f1ec980064347729187aae36760b37f0ba960b2eb4"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountKeyVaultProperties.cs",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7200f79565ddc1283abb62c8b132436f95aea5fbdff6d56184723c2a708b4996"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountNetworkRuleSet.cs",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "98a1a2331a97ed8bf37269dff13390124091ba5ac0573c8270081a419348cfd8"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountProperties.cs",
+      "startLine": 1,
+      "endLine": 128,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ce1640f37a43201145a9409d618fc53fb9052ba1c12c06b616b2af98d7997a10"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountResourceAccessRule.cs",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "151d2cf54d23f573b7db6b308af2cd8e64687a50afb1c353474b1bd0d198f13b"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountSasPolicy.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b06e25e86429eb926794133cbf1de1b666ad3db0ab427fcd78caccb23f575923"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageAccountVirtualNetworkRule.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b67de32d3e66afa287a0fd9e46eae8b6fdff6b7e94eba7d17c1f7d986fd90b9"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageActiveDirectoryProperties.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "302e966c8533f6c565ce4ed46f6f29f738e82ef1758ecff4619520da9d9fbf98"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageCustomDomain.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a9dcfa1de9de361a1a7d0d39f6c66b3f3bb44a5f7d5674ea0e8fcc64fac2dddf"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageEncryptionService.cs",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "61e78bc0623c1a2c165f148914deec3ec2f58b40944f4bb05711b5e1e033e749"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StoragePrivateEndpointConnectionData.cs",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "59eeadc81ea157367aaff898334f929fafd757ca84539eb1b776ac72cf706550"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageProvisioningState.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cc788cd0ceed50398526a33539cb24d3812e83e77409a9d9c9d1acc97dfc8e05"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageServiceAccessPolicy.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "122cc5769b33ee396c50e09b8cff48268c6173d146572500cba384bad32badc0"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageSku.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7d819d8a7191570faae3fb7aedddc852972139b20efced2aa5bd0a58259dcdf9"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageTableAccessPolicy.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6af571377687cf931dcf72e59cc6f395e7592285a1ccf4f0b8aee4d71e4376ee"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/Models/StorageTaskAssignmentProperties.cs",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "62fa1f07618e558faf122eedb0b5324e9230db4fd1923a424c7d57ee8aea6769"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/ObjectReplicationPolicy.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "efa96afc69b45dfa373f23bcbf612752dc095e209668872083f2cadfe10c14e7"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/QueueService.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "13cd938938a1ca70dcf4c90d73c03cd5ca3444c6035deac51fac2f74317328ae"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccount.cs",
+      "startLine": 1,
+      "endLine": 235,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1aa1db8ad61ed5204582964c0070aada5595dc2c7ef522b7badebacb20d18062"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccountLocalUser.cs",
+      "startLine": 1,
+      "endLine": 80,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9edbe6fee919f6eac04d5b4f9e43c47f55b71203962d4747dd8d0eef8a1e19b7"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageAccountManagementPolicy.cs",
+      "startLine": 1,
+      "endLine": 62,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "23d42ca6e7210e835882a59f78db0ce7a3c7ad17da582cf7846507cad5bf7b07"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StoragePrivateEndpointConnection.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c07d4a93ee123add69fcf3a4aa288d2f3314391587e10a82a32327b924003814"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageQueue.cs",
+      "startLine": 1,
+      "endLine": 57,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2e21d73bce546d492cc52303c6b2f7841e257c34273da6e3d4e8c6da8b9e1c7a"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageResources.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a9942506bcc896ba67f6ca0a1affe4fbf2d29c427bebd51de3db1ba05ee0aa8f"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageTable.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c221109b55eaadb4e69a135a6787cfc0a4858d83813c387400ad150f485546a7"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/StorageTaskAssignment.cs",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "45a25bc5839772b38eb46516fdb01c045f87b1ef7179573e04265cf0d23b532d"
+    },
+    {
+      "path": "sdk/storage/Azure.Provisioning.Storage/src/Custom/TableService.cs",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9567f17ec0dd70f8bbcc35d072300d869e41a7537f81f4f5adc0a397e1924379"
+    }
+  ]
+}

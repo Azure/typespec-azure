@@ -1,0 +1,757 @@
+{
+  "schemaVersion": 1,
+  "id": "004d6b83-2d8e-40a9-9743-12fb066d8a93",
+  "observedAt": "2026-12-16T22:31:59.638Z",
+  "identity": "dotnet:azure.resourcemanager.containerservicefleet:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.ContainerServiceFleet",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "e1f22d3c439f74ecf604f8fd87e48b7fb56c9052"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 390,
+    "eligibleFiles": 363,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetMemberResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetUpdateRunCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetUpdateRunResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Extensions/ContainerServiceFleetExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Extensions/MockableContainerServiceFleetSubscriptionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/FleetUpdateStrategyCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/FleetUpdateStrategyResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/AutoUpgradeProfileProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/ContainerServiceFleetManagedClusterUpdate.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/ContainerServiceFleetPropagationPolicy.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/FleetCredentialResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Utils/ETagHelper.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ArmContainerServiceFleetModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.ContainerServiceFleet.Models\n{\n    /// <summary> A factory class for creating instances of the models for mocking. </summary>\n    [CodeGenSuppress(\"ContainerServiceFleetUpdateGroup\", typeof(string), typeof(string), typeof(string), typeof(string), typeof(IEnumerable<ContainerServiceFleetGateConfiguration>), typeof(IEnumerable<ContainerServiceFleetGateConfiguration>))]\n    [CodeGenSuppress(\"ContainerServiceFleetUpdateStage\", typeof(string), typeof(IEnumerable<ContainerServiceFleetUpdateGroup>), typeof(string), typeof(int?), typeof(string), typeof(string), typeof(IEnumerable<ContainerServiceFleetGateConfiguration>), typeof(IEnumerable<ContainerServiceFleetGateConfiguration>))]\n    [CodeGenSuppress(\"ContainerServiceFleetUpdateGroupStatus\", typeof(ContainerServiceFleetUpdateStatus), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<MemberUpdateStatus>), typeof(IEnumerable<ContainerServiceFleetUpdateRunGateStatus>), typeof(IEnumerable<ContainerServiceFleetUpdateRunGateStatus>))]\n    [CodeGenSuppress(\"ContainerServiceFleetUpdateStageStatus\", typeof(ContainerServiceFleetUpdateStatus), typeof(string), typeof(int?), typeof(int?), typeof(int?), typeof(IEnumerable<ContainerServiceFleetUpdateGroupStatus>), typeof(IEnumerable<ContainerServiceFleetUpdateRunGateStatus>), typeof(IEnumerable<ContainerServiceFleetUpdateRunGateStatus>), typeof(ContainerServiceFleetWaitStatus))]\n    public static partial class ArmContainerServiceFleetModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"T:Azure.ResourceManager.ContainerServiceFleet.AutoUpgradeProfileData\" />. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"eTag\"> If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>\n        /// <param name=\"provisioningState\"> The provisioning state of the AutoUpgradeProfile resource. </param>\n        /// <param name=\"updateStrategyId\"> The resource id of the UpdateStrategy resource to reference. If not specified, the auto upgrade will run on all clusters which are members of the fleet. </param>\n        /// <param name=\"channel\"> Configures how auto-upgrade will be run. </param>\n        /// <param name=\"selectionType\"> The node image upgrade to be applied to the target clusters in auto upgrade. </param>\n        /// <param name=\"disabled\">\n        /// If set to False: the auto upgrade has effect - target managed clusters will be upgraded on schedule.\n        /// If set to True: the auto upgrade has no effect - no upgrade will be run on the target managed clusters.\n        /// This is a boolean and not an enum because enabled/disabled are all available states of the auto upgrade profile.\n        /// By default, this is set to False.\n        /// </param>\n        /// <param name=\"autoUpgradeProfileStatus\"> The status of the auto upgrade profile. </param>\n        /// <returns> A new <see cref=\"T:Azure.ResourceManager.ContainerServiceFleet.AutoUpgradeProfileData\" /> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static AutoUpgradeProfileData AutoUpgradeProfileData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, ETag? eTag = default, AutoUpgradeProfileProvisioningState? provisioningState = default, ResourceIdentifier updateStrategyId = null, ContainerServiceFleetUpgradeChannel? channel = default, AutoUpgradeNodeImageSelectionType? selectionType = default, bool? disabled = default, AutoUpgradeProfileStatus autoUpgradeProfileStatus = null)\n        {\n            return new AutoUpgradeProfileData(id, name, resourceType, systemData, new AutoUpgradeProfileProperties(provisioningState, updateStrategyId, channel, nodeImageSelection: default, disabled, autoUpgradeProfileStatus, targetKubernetesVersion: default, isLongTermSupport: default, additionalBinaryDataProperties: default), eTag, additionalBinaryDataProperties: null);\n        }\n\n        // Keep new optional parameters after the released 1.3.0 parameters so positional calls retain their meaning.\n\n        /// <summary> A group to be updated. </summary>\n        /// <param name=\"name\"> Name of the group. </param>\n        /// <param name=\"maxConcurrency\"> The max number of upgrades that can run concurrently in this specific group. </param>\n        /// <param name=\"memberSelectorByLabel\"> Kubernetes-style label selector for selecting Fleet members. </param>\n        /// <param name=\"beforeGates\"> A list of Gates that will be created before this Group is executed. </param>\n        /// <param name=\"afterGates\"> A list of Gates that will be created after this Group is executed. </param>\n        /// <param name=\"maxAllowedFailures\"> The maximum number or percentage of failures allowed in the group. </param>\n        /// <returns> A new <see cref=\"Models.ContainerServiceFleetUpdateGroup\"/> instance for mocking. </returns>\n        public static ContainerServiceFleetUpdateGroup ContainerServiceFleetUpdateGroup(string name = default, string maxConcurrency = default, string memberSelectorByLabel = default, IEnumerable<ContainerServiceFleetGateConfiguration> beforeGates = default, IEnumerable<ContainerServiceFleetGateConfiguration> afterGates = default, string maxAllowedFailures = default)\n        {\n            return new ContainerServiceFleetUpdateGroup(\n                name,\n                maxAllowedFailures,\n                maxConcurrency,\n                memberSelectorByLabel is null ? default : new MemberSelector(memberSelectorByLabel, default),\n                (beforeGates ?? new ChangeTrackingList<ContainerServiceFleetGateConfiguration>()).ToList(),\n                (afterGates ?? new ChangeTrackingList<ContainerServiceFleetGateConfiguration>()).ToList(),\n                default);\n        }\n\n        /// <summary> A stage within an update run. </summary>\n        /// <param name=\"name\"> The name of the stage. </param>\n        /// <param name=\"groups\"> A list of group names that compose the stage. </param>\n        /// <param name=\"memberSelectorByLabel\"> Kubernetes-style label selector for selecting Fleet members. </param>\n        /// <param name=\"afterStageWaitInSeconds\"> The time in seconds to wait at the end of this stage before starting the next one. </param>\n        /// <param name=\"maxConcurrency\"> The max number of upgrades that can run concurrently across all groups in this stage. </param>\n        /// <param name=\"beforeGates\"> A list of Gates that will be created before this Stage is executed. </param>\n        /// <param name=\"afterGates\"> A list of Gates that will be created after this Stage is executed. </param>\n        /// <param name=\"maxAllowedFailures\"> The maximum number or percentage of failures allowed in the stage. </param>\n        /// <returns> A new <see cref=\"Models.ContainerServiceFleetUpdateStage\"/> instance for mocking. </returns>\n        public static ContainerServiceFleetUpdateStage ContainerServiceFleetUpdateStage(string name = default, IEnumerable<ContainerServiceFleetUpdateGroup> groups = default, string memberSelectorByLabel = default, int? afterStageWaitInSeconds = default, string maxConcurrency = default, IEnumerable<ContainerServiceFleetGateConfiguration> beforeGates = default, IEnumerable<ContainerServiceFleetGateConfiguration> afterGates = default, string maxAllowedFailures = default)\n        {\n            return new ContainerServiceFleetUpdateStage(\n                name,\n                (groups ?? new ChangeTrackingList<ContainerServiceFleetUpdateGroup>()).ToList(),\n                memberSelectorByLabel is null ? default : new MemberSelector(memberSelectorByLabel, default),\n                afterStageWaitInSeconds,\n                maxAllowedFailures,\n                maxConcurrency,\n                (beforeGates ?? new ChangeTrackingList<ContainerServiceFleetGateConfiguration>()).ToList(),\n                (afterGates ?? new ChangeTrackingList<ContainerServiceFleetGateConfiguration>()).ToList(),\n                default);\n        }\n\n        /// <summary> The status of a UpdateStage. </summary>\n        /// <param name=\"status\"> The status of the UpdateStage. </param>\n        /// <param name=\"name\"> The name of the UpdateStage. </param>\n        /// <param name=\"maxConcurrency\"> The max number of upgrades that can run concurrently across all groups in this stage. </param>\n        /// <param name=\"groups\"> The list of groups to be updated as part of this UpdateStage. </param>\n        /// <param name=\"beforeGates\"> The list of Gates that will run before this UpdateStage. </param>\n        /// <param name=\"afterGates\"> The list of Gates that will run after this UpdateStage. </param>\n        /// <param name=\"afterStageWaitStatus\"> The status of the wait period configured on the UpdateStage. </param>\n        /// <param name=\"failureCount\"> The number of failed members in the stage. </param>\n        /// <param name=\"maxAllowedFailures\"> The resolved maximum number of failures allowed in the stage. </param>\n        /// <returns> A new <see cref=\"Models.ContainerServiceFleetUpdateStageStatus\"/> instance for mocking. </returns>\n        public static ContainerServiceFleetUpdateStageStatus ContainerServiceFleetUpdateStageStatus(ContainerServiceFleetUpdateStatus status = default, string name = default, int? maxConcurrency = default, IEnumerable<ContainerServiceFleetUpdateGroupStatus> groups = default, IEnumerable<ContainerServiceFleetUpdateRunGateStatus> beforeGates = default, IEnumerable<ContainerServiceFleetUpdateRunGateStatus> afterGates = default, ContainerServiceFleetWaitStatus afterStageWaitStatus = default, int? failureCount = default, int? maxAllowedFailures = default)\n        {\n            return new ContainerServiceFleetUpdateStageStatus(\n                status,\n                name,\n                failureCount,\n                maxAllowedFailures,\n                maxConcurrency,\n                (groups ?? new ChangeTrackingList<ContainerServiceFleetUpdateGroupStatus>()).ToList(),\n                (beforeGates ?? new ChangeTrackingList<ContainerServiceFleetUpdateRunGateStatus>()).ToList(),\n                (afterGates ?? new ChangeTrackingList<ContainerServiceFleetUpdateRunGateStatus>()).ToList(),\n                afterStageWaitStatus,\n                default);\n        }\n\n        /// <summary> The status of a UpdateGroup. </summary>\n        /// <param name=\"status\"> The status of the UpdateGroup. </param>\n        /// <param name=\"name\"> The name of the UpdateGroup. </param>\n        /// <param name=\"maxConcurrency\"> The max number of upgrades that can run concurrently in this group. </param>\n        /// <param name=\"members\"> The list of member this UpdateGroup updates. </param>\n        /// <param name=\"beforeGates\"> The list of Gates that will run before this UpdateGroup. </param>\n        /// <param name=\"afterGates\"> The list of Gates that will run after this UpdateGroup. </param>\n        /// <param name=\"failureCount\"> The number of failed members in the group. </param>\n        /// <param name=\"maxAllowedFailures\"> The resolved maximum number of failures allowed in the group. </param>\n        /// <returns> A new <see cref=\"Models.ContainerServiceFleetUpdateGroupStatus\"/> instance for mocking. </returns>\n        public static ContainerServiceFleetUpdateGroupStatus ContainerServiceFleetUpdateGroupStatus(ContainerServiceFleetUpdateStatus status = default, string name = default, int? maxConcurrency = default, IEnumerable<MemberUpdateStatus> members = default, IEnumerable<ContainerServiceFleetUpdateRunGateStatus> beforeGates = default, IEnumerable<ContainerServiceFleetUpdateRunGateStatus> afterGates = default, int? failureCount = default, int? maxAllowedFailures = default)\n        {\n            return new ContainerServiceFleetUpdateGroupStatus(\n                status,\n                name,\n                failureCount,\n                maxAllowedFailures,\n                maxConcurrency,\n                (members ?? new ChangeTrackingList<MemberUpdateStatus>()).ToList(),\n                (beforeGates ?? new ChangeTrackingList<ContainerServiceFleetUpdateRunGateStatus>()).ToList(),\n                (afterGates ?? new ChangeTrackingList<ContainerServiceFleetUpdateRunGateStatus>()).ToList(),\n                default);\n        }\n    }\n}\n",
+      "contentHash": "64427d8eecfb141a4ba8c3ffe51344f76af78df38d130dd7f044aa91083ac2fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ArmContainerServiceFleetModelFactory.cs",
+      "startLine": 1,
+      "endLine": 143,
+      "kind": "unknown",
+      "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.ContainerServiceFleet\n{\n    // Because of a breaking change, it was manually added back to ensure compatibility.\n    public partial class AutoUpgradeProfileCollection\n    {\n        /// <summary>\n        /// Create a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"autoUpgradeProfileName\"> The name of the AutoUpgradeProfile resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"autoUpgradeProfileName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"autoUpgradeProfileName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<AutoUpgradeProfileResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string autoUpgradeProfileName, AutoUpgradeProfileData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return await CreateOrUpdateAsync(waitUntil, autoUpgradeProfileName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Create a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"autoUpgradeProfileName\"> The name of the AutoUpgradeProfile resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"autoUpgradeProfileName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"autoUpgradeProfileName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<AutoUpgradeProfileResource> CreateOrUpdate(WaitUntil waitUntil, string autoUpgradeProfileName, AutoUpgradeProfileData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return CreateOrUpdate(waitUntil, autoUpgradeProfileName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken);\n        }\n\n        /// <summary>\n        /// List AutoUpgradeProfile resources by Fleet\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_ListByFleet</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> An async collection of <see cref=\"AutoUpgradeProfileResource\"/> that may take multiple service requests to iterate over. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<AutoUpgradeProfileResource> GetAllAsync(CancellationToken cancellationToken)\n        {\n            return GetAllAsync(null, null, cancellationToken);\n        }\n\n        /// <summary>\n        /// List AutoUpgradeProfile resources by Fleet\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_ListByFleet</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"AutoUpgradeProfileResource\"/> that may take multiple service requests to iterate over. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<AutoUpgradeProfileResource> GetAll(CancellationToken cancellationToken)\n        {\n            return GetAll(null, null, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "353a0d11e3692885266b80d8694fd157fb01b3a4b78a4d9b4e30286f5ad9750e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "kind": "unknown",
+      "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.ContainerServiceFleet\n{\n    // Because of a breaking change, it was manually added back to ensure compatibility.\n    public partial class AutoUpgradeProfileResource\n    {\n        /// <summary>\n        /// Delete a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_Delete</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation> DeleteAsync(WaitUntil waitUntil, string ifMatch = null, CancellationToken cancellationToken = default)\n        {\n            return await DeleteAsync(waitUntil, ETagHelper.ToETag(ifMatch), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Delete a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_Delete</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation Delete(WaitUntil waitUntil, string ifMatch = null, CancellationToken cancellationToken = default)\n        {\n            return Delete(waitUntil, ETagHelper.ToETag(ifMatch), cancellationToken);\n        }\n\n        /// <summary>\n        /// Create a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<AutoUpgradeProfileResource>> UpdateAsync(WaitUntil waitUntil, AutoUpgradeProfileData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return await UpdateAsync(waitUntil, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Create a AutoUpgradeProfile\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/autoUpgradeProfiles/{autoUpgradeProfileName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AutoUpgradeProfiles_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"AutoUpgradeProfileResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<AutoUpgradeProfileResource> Update(WaitUntil waitUntil, AutoUpgradeProfileData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return Update(waitUntil, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "8c9043d0edbe9b638c8393208c71d31edd2f9b6adc4c1632dd51cd5b7c5f577c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileResource.cs",
+      "startLine": 1,
+      "endLine": 142,
+      "kind": "unknown",
+      "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.ContainerServiceFleet\n{\n    // Because of a breaking change, it was manually added back to ensure compatibility.\n    public partial class ContainerServiceFleetCollection\n    {\n        /// <summary>\n        /// Creates or updates a Fleet.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>Fleets_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"fleetName\"> The name of the Fleet resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"fleetName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"fleetName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<ContainerServiceFleetResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string fleetName, ContainerServiceFleetData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return await CreateOrUpdateAsync(waitUntil, fleetName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Creates or updates a Fleet.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>Fleets_CreateOrUpdate</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"fleetName\"> The name of the Fleet resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"fleetName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"fleetName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<ContainerServiceFleetResource> CreateOrUpdate(WaitUntil waitUntil, string fleetName, ContainerServiceFleetData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return CreateOrUpdate(waitUntil, fleetName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "22aae05397e16c8a3b9ee85509098e3f66f3f51d7ed32bafaf85b27b7c92e9ba",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetCollection.cs",
+      "startLine": 1,
+      "endLine": 86,
+      "kind": "unknown",
+      "id": "7be3a8866e2d3f9faf03ad5644a7101b797e4f4bc21ca73810af0411457cad3d"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetMemberCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.ContainerServiceFleet\n{\n    // Because of a breaking change, it was manually added back to ensure compatibility.\n    public partial class ContainerServiceFleetMemberCollection\n    {\n        /// <summary>\n        /// Create a FleetMember\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/members/{fleetMemberName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>FleetMembers_Create</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetMemberResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"fleetMemberName\"> The name of the Fleet member resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"fleetMemberName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"fleetMemberName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<ContainerServiceFleetMemberResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string fleetMemberName, ContainerServiceFleetMemberData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return await CreateOrUpdateAsync(waitUntil, fleetMemberName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Create a FleetMember\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/members/{fleetMemberName}</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>FleetMembers_Create</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetMemberResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"fleetMemberName\"> The name of the Fleet member resource. </param>\n        /// <param name=\"data\"> Resource create parameters. </param>\n        /// <param name=\"ifMatch\"> The request should only proceed if an entity matches this string. </param>\n        /// <param name=\"ifNoneMatch\"> The request should only proceed if no entity matches this string. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"fleetMemberName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"fleetMemberName\"/> or <paramref name=\"data\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<ContainerServiceFleetMemberResource> CreateOrUpdate(WaitUntil waitUntil, string fleetMemberName, ContainerServiceFleetMemberData data, string ifMatch = null, string ifNoneMatch = null, CancellationToken cancellationToken = default)\n        {\n            return CreateOrUpdate(waitUntil, fleetMemberName, data, ETagHelper.ToMatchConditions(ifMatch, ifNoneMatch), cancellationToken);\n        }\n\n        /// <summary>\n        /// List FleetMember resources by Fleet\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/members</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>FleetMembers_ListByFleet</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetMemberResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> An async collection of <see cref=\"ContainerServiceFleetMemberResource\"/> that may take multiple service requests to iterate over. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<ContainerServiceFleetMemberResource> GetAllAsync(CancellationToken cancellationToken)\n        {\n            return GetAllAsync(null, null, null, cancellationToken);\n        }\n\n        /// <summary>\n        /// List FleetMember resources by Fleet\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerService/fleets/{fleetName}/members</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>FleetMembers_ListByFleet</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2025-04-01-preview</description>\n        /// </item>\n        /// <item>\n        /// <term>Resource</term>\n        /// <description><see cref=\"ContainerServiceFleetMemberResource\"/></description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"ContainerServiceFleetMemberResource\"/> that may take multiple service requests to iterate over. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<ContainerServiceFleetMemberResource> GetAll(CancellationToken cancellationToken)\n        {\n            return GetAll(null, null, null, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "ec03412b605ca69f3f07740aad0b095543f36763a2c8c93fa82394241a0cf1e4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetMemberCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "kind": "unknown",
+      "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/README.md",
+      "text": "# Microsoft Azure Kubernetes Fleet Manager management client library for .NET\n\nMicrosoft Azure Kubernetes Fleet Manager (Fleet) enables multi-cluster and at-scale scenarios for Azure Kubernetes Service (AKS) clusters. A Fleet resource creates a cluster that can be used to manage other member clusters.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Kubernetes Fleet Manager management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.ContainerServiceFleet\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "619fe03e3a06b2b9bf7f088fc39c2f531b5bc3919bae9569d119f1560a58fb32",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/README.md"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Azure.ResourceManager.ContainerServiceFleet.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.4.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.3.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.ContainerServiceFleet</PackageId>\n    <Description>Azure Resource Manager client SDK for Azure resource provider Container Service Fleet.</Description>\n    <PackageTags>azure;management;arm;resource manager;fleet</PackageTags>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "e98f46952ace27a024b3955c283a2175783dc2dddd06b2191ae49d888df8110e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Azure.ResourceManager.ContainerServiceFleet.csproj"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/tsp-location.yaml",
+      "text": "directory: specification/containerservice/resource-manager/Microsoft.ContainerService/fleet\ncommit: 00f083f4efcbfe54730b7af700a50327232c199a\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "136a47cc523126e208b1f2a1982d0e077c980c5ec74dbed4d52788d2405a68d6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "6dd60b1a49e9f3bc7da8e4c8ddd36f408bed3af17fd6f3f3efcafb6a2ca47936",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b7e2dc45de56cdb90b5a88cf86f1e91bd30b4bedafa5b5d64efd3fdf21a4abe6",
+        "category": "Model overrides",
+        "subtype": "Hidden mocking factory overload",
+        "explanation": "Adds an EditorBrowsable.Never factory constructing AutoUpgradeProfileData through a nested properties object; selectionType is accepted but not passed through, and nodeImageSelection, targetKubernetesVersion and isLongTermSupport are defaulted.",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The implemented factory is in src/Customized outside Generated/, which the supplied .NET guidelines identify as handwritten.",
+        "symbols": [
+          "ArmContainerServiceFleetModelFactory.AutoUpgradeProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 41,
+            "endLine": 45
+          }
+        ]
+      },
+      {
+        "key": "f9835cac1aac3b30777a4a4963b9680bab8bd57ee8c6963c7244e9cbb2c22f74",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Suppresses the generated group factory signature and keeps the released positional parameter order, appending maxAllowedFailures; converts the selector string to MemberSelector and materializes gate collections for construction.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "CodeGenSuppress and the replacement implementation outside Generated/ explicitly preserve released 1.3.0 parameter positions.",
+        "symbols": [
+          "ArmContainerServiceFleetModelFactory.ContainerServiceFleetUpdateGroup"
+        ],
+        "evidence": [
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 17,
+            "endLine": 17
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 47,
+            "endLine": 67
+          }
+        ]
+      },
+      {
+        "key": "2ba641574ff12a8b67067eb4a67d23d2d2e9fe1e9dfe267bcab22131f4e844eb",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Replaces the generated stage factory with the released parameter order followed by maxAllowedFailures, mapping the selector and normalizing null group and gate collections before construction.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The suppression and executable replacement are outside Generated/ and accompany an explicit released-parameter-order preservation comment.",
+        "symbols": [
+          "ArmContainerServiceFleetModelFactory.ContainerServiceFleetUpdateStage"
+        ],
+        "evidence": [
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 18,
+            "endLine": 18
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 47,
+            "endLine": 47
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 79,
+            "endLine": 91
+          }
+        ]
+      },
+      {
+        "key": "386e5865f66ba098a0de1c2d954f398b1af535d2eeee82f110a935baa2243d46",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the stage-status factory's released positional arguments and appends failureCount and maxAllowedFailures, reordering them for the current model constructor and materializing collections.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "A generated signature is suppressed and replaced in src/Customized with an implementation covered by the released 1.3.0 ordering comment.",
+        "symbols": [
+          "ArmContainerServiceFleetModelFactory.ContainerServiceFleetUpdateStageStatus"
+        ],
+        "evidence": [
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 20,
+            "endLine": 20
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 47,
+            "endLine": 47
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 104,
+            "endLine": 117
+          }
+        ]
+      },
+      {
+        "key": "2fdf9bcf21ac57df6fde87f23e1eb6ec19085d94e45b33d5892c91c03d95c36a",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the group-status factory's released positional arguments and appends failureCount and maxAllowedFailures, adapting their order and collection inputs to the current constructor.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The replacement outside Generated/ has a matching CodeGenSuppress and explicitly retains released 1.3.0 positional semantics.",
+        "symbols": [
+          "ArmContainerServiceFleetModelFactory.ContainerServiceFleetUpdateGroupStatus"
+        ],
+        "evidence": [
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 19,
+            "endLine": 19
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 47,
+            "endLine": 47
+          },
+          {
+            "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+            "startLine": 129,
+            "endLine": 141
+          }
+        ]
+      },
+      {
+        "key": "29002ff107cb45aae9a9781dd1c995b6c921209237982be2b2b3ce7ed6d7b915",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Retains hidden synchronous and asynchronous CreateOrUpdate overloads taking string ifMatch and ifNoneMatch and forwards them through ETagHelper.ToMatchConditions.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Customized partial class explicitly restores compatibility and implements EditorBrowsable.Never overloads outside Generated/.",
+        "symbols": [
+          "AutoUpgradeProfileCollection.CreateOrUpdate",
+          "AutoUpgradeProfileCollection.CreateOrUpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 45,
+            "endLine": 49
+          },
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 80,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "a75fba44871f72336bb18bd5dbbb20e8c2e7c3c19a452431150d87f509f9c262",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Keeps hidden cancellation-token-only GetAll and GetAllAsync overloads by forwarding null for two added list parameters.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These implemented overloads are in the compatibility partial class outside Generated/, not generated pagination logic.",
+        "symbols": [
+          "AutoUpgradeProfileCollection.GetAll",
+          "AutoUpgradeProfileCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 109,
+            "endLine": 113
+          },
+          {
+            "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+            "startLine": 138,
+            "endLine": 142
+          }
+        ]
+      },
+      {
+        "key": "4e335b6b6b6adf70a4f67988a43eaafe6eba2660278b1eb94318411641cf84e6",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores hidden Delete and DeleteAsync string-ifMatch overloads and adapts the string using ETagHelper.ToETag before delegation.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Compatibility restoration is explicit on the partial resource class in src/Customized; both overload bodies are outside Generated/.",
+        "symbols": [
+          "AutoUpgradeProfileResource.Delete",
+          "AutoUpgradeProfileResource.DeleteAsync"
+        ],
+        "evidence": [
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 40,
+            "endLine": 44
+          },
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 70,
+            "endLine": 74
+          }
+        ]
+      },
+      {
+        "key": "5176249432f3d5881a2a540474b0f2f00c23a6bbdf638b761bbcf0c6e253cc52",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores hidden Update and UpdateAsync overloads accepting string match headers and delegates after conversion through ETagHelper.ToMatchConditions.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Implemented outside Generated/ in the explicitly compatibility-preserving resource partial class.",
+        "symbols": [
+          "AutoUpgradeProfileResource.Update",
+          "AutoUpgradeProfileResource.UpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 103,
+            "endLine": 107
+          },
+          {
+            "id": "58566cb7066760c361fd4052133dedd4b60e019e3400b4444d8371d43fbfacf1",
+            "startLine": 136,
+            "endLine": 140
+          }
+        ]
+      },
+      {
+        "key": "276040f48a2150683c47a8635a09366eb54860b129b9269af9d9013a216685b4",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Keeps hidden fleet CreateOrUpdate and CreateOrUpdateAsync signatures with string match arguments, converting them to match conditions for delegation.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Customized class explicitly restores compatibility, with executable EditorBrowsable.Never overloads outside Generated/.",
+        "symbols": [
+          "ContainerServiceFleetCollection.CreateOrUpdate",
+          "ContainerServiceFleetCollection.CreateOrUpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7be3a8866e2d3f9faf03ad5644a7101b797e4f4bc21ca73810af0411457cad3d",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "7be3a8866e2d3f9faf03ad5644a7101b797e4f4bc21ca73810af0411457cad3d",
+            "startLine": 45,
+            "endLine": 49
+          },
+          {
+            "id": "7be3a8866e2d3f9faf03ad5644a7101b797e4f4bc21ca73810af0411457cad3d",
+            "startLine": 80,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "d3695e6cea9777e09ac8161fef3e9ac17a41cc013f63dfb7c3007b6c0c5dbd6b",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Retains hidden member CreateOrUpdate and CreateOrUpdateAsync overloads taking string conditional headers, converted through ETagHelper.ToMatchConditions.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Executable overloads in src/Customized are explicitly described as restored compatibility code.",
+        "symbols": [
+          "ContainerServiceFleetMemberCollection.CreateOrUpdate",
+          "ContainerServiceFleetMemberCollection.CreateOrUpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 45,
+            "endLine": 49
+          },
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 80,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "44f285fe268c6b53d9e08bb6f2efd2502816a9ec8b2f59b54c2e0b3c494a58c3",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Preserves hidden cancellation-token-only member GetAll and GetAllAsync overloads, passing null for three additional arguments.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The compatibility partial class implements these overloads outside Generated/; no separate pager implementation is claimed.",
+        "symbols": [
+          "ContainerServiceFleetMemberCollection.GetAll",
+          "ContainerServiceFleetMemberCollection.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 13,
+            "endLine": 14
+          },
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 109,
+            "endLine": 113
+          },
+          {
+            "id": "650390c0edadaf49c3b0cd95c07dcf825b5049e33091eb8f7f141bf4525e93c1",
+            "startLine": 138,
+            "endLine": 142
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b7e2dc45de56cdb90b5a88cf86f1e91bd30b4bedafa5b5d64efd3fdf21a4abe6",
+        "status": "revised",
+        "reason": "The method is a handwritten mocking factory in src/Customized, but the supplied source does not establish that it overloads another factory method. Its selectionType argument is unused in the shown constructor call; the revised description reports that observation without assigning a cause.",
+        "finding": {
+          "key": "b7e2dc45de56cdb90b5a88cf86f1e91bd30b4bedafa5b5d64efd3fdf21a4abe6",
+          "category": "Model overrides",
+          "subtype": "Hidden model factory method",
+          "explanation": "Defines an EditorBrowsable.Never mocking factory that constructs AutoUpgradeProfileData with nested AutoUpgradeProfileProperties; its selectionType argument is not used in the shown constructor call, where nodeImageSelection, targetKubernetesVersion and isLongTermSupport are defaulted.",
+          "pattern": "model-factory-method",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The implemented factory method is under src/Customized, outside Generated/, which the supplied .NET guidelines classify as handwritten.",
+          "symbols": [
+            "ArmContainerServiceFleetModelFactory.AutoUpgradeProfileData"
+          ],
+          "evidence": [
+            {
+              "id": "5ca1acce5bb5e8b66602fb5e6ca7e69fa5dd1e6518d1ef31cf895d6c68548698",
+              "startLine": 41,
+              "endLine": 45
+            }
+          ]
+        }
+      },
+      {
+        "key": "f9835cac1aac3b30777a4a4963b9680bab8bd57ee8c6963c7244e9cbb2c22f74",
+        "status": "accepted",
+        "reason": "Factory lines 47, 57–67 preserve the documented released parameter order, append maxAllowedFailures, and map selector and gate inputs; line 17 suppresses the generated method. Backcompat and generatorAddressable=no match this historical signature preservation."
+      },
+      {
+        "key": "2ba641574ff12a8b67067eb4a67d23d2d2e9fe1e9dfe267bcab22131f4e844eb",
+        "status": "accepted",
+        "reason": "Factory lines 18, 47, 79–91 show suppression, the released positional-order comment, appended maxAllowedFailures, and adapted group, selector, and gate inputs. This is a handwritten compatibility replacement, not a generated operation."
+      },
+      {
+        "key": "386e5865f66ba098a0de1c2d954f398b1af535d2eeee82f110a935baa2243d46",
+        "status": "accepted",
+        "reason": "Factory lines 20, 47, 104–117 show suppression and a handwritten stage-status factory retaining the documented released parameter positions while placing new failure fields before collections in the constructor call."
+      },
+      {
+        "key": "2fdf9bcf21ac57df6fde87f23e1eb6ec19085d94e45b33d5892c91c03d95c36a",
+        "status": "accepted",
+        "reason": "Factory lines 19, 47, 129–141 show suppression and a handwritten group-status factory preserving the documented released positional order while reordering failure fields for model construction."
+      },
+      {
+        "key": "29002ff107cb45aae9a9781dd1c995b6c921209237982be2b2b3ce7ed6d7b915",
+        "status": "accepted",
+        "reason": "AutoUpgradeProfileCollection lines 13–14, 45–49 and 80–84 explicitly identify restored compatibility and implement hidden synchronous/asynchronous string-condition overloads that forward via ETagHelper.ToMatchConditions; no custom LRO poller is claimed."
+      },
+      {
+        "key": "a75fba44871f72336bb18bd5dbbb20e8c2e7c3c19a452431150d87f509f9c262",
+        "status": "revised",
+        "reason": "The compatibility overloads are directly supported, but the supplied source only shows two null arguments forwarded to another GetAll overload; it does not establish that both parameters were added, or that both are list parameters.",
+        "finding": {
+          "key": "a75fba44871f72336bb18bd5dbbb20e8c2e7c3c19a452431150d87f509f9c262",
+          "category": "Other",
+          "subtype": "Backcompat",
+          "explanation": "Preserves hidden cancellation-token-only GetAll and GetAllAsync overloads, forwarding each call with two null arguments to another overload.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The src/Customized partial class explicitly describes restored compatibility; the implemented overloads are outside Generated/ and do not implement their own pager.",
+          "symbols": [
+            "AutoUpgradeProfileCollection.GetAll",
+            "AutoUpgradeProfileCollection.GetAllAsync"
+          ],
+          "evidence": [
+            {
+              "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+              "startLine": 13,
+              "endLine": 14
+            },
+            {
+              "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+              "startLine": 109,
+              "endLine": 113
+            },
+            {
+              "id": "ae24555d600b57e9575741574945d54ccc1067473d557030a3cdc6078124d0e7",
+              "startLine": 138,
+              "endLine": 142
+            }
+          ]
+        }
+      },
+      {
+        "key": "4e335b6b6b6adf70a4f67988a43eaafe6eba2660278b1eb94318411641cf84e6",
+        "status": "accepted",
+        "reason": "AutoUpgradeProfileResource lines 13–14, 40–44 and 70–74 explicitly identify compatibility and implement the hidden string-ifMatch Delete overloads with ETagHelper.ToETag conversion; no polling behavior is attributed to the wrappers."
+      },
+      {
+        "key": "5176249432f3d5881a2a540474b0f2f00c23a6bbdf638b761bbcf0c6e253cc52",
+        "status": "accepted",
+        "reason": "AutoUpgradeProfileResource lines 13–14, 103–107 and 136–140 show hidden handwritten Update overloads converting string match arguments to conditions before forwarding, consistent with the explicit compatibility comment."
+      },
+      {
+        "key": "276040f48a2150683c47a8635a09366eb54860b129b9269af9d9013a216685b4",
+        "status": "accepted",
+        "reason": "ContainerServiceFleetCollection lines 13–14, 45–49 and 80–84 explicitly identify a compatibility restoration and implement both hidden string-condition CreateOrUpdate overloads with conversion and delegation."
+      },
+      {
+        "key": "d3695e6cea9777e09ac8161fef3e9ac17a41cc013f63dfb7c3007b6c0c5dbd6b",
+        "status": "accepted",
+        "reason": "ContainerServiceFleetMemberCollection lines 13–14, 45–49 and 80–84 show the stated handwritten compatibility overloads and their ETagHelper.ToMatchConditions forwarding."
+      },
+      {
+        "key": "44f285fe268c6b53d9e08bb6f2efd2502816a9ec8b2f59b54c2e0b3c494a58c3",
+        "status": "accepted",
+        "reason": "ContainerServiceFleetMemberCollection lines 13–14, 109–113 and 138–142 explicitly identify restored compatibility and show hidden cancellation-token-only GetAll overloads forwarding three null arguments; the proposal does not claim custom pagination."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial capture: five of 363 eligible files; thirteen named customization files were withheld for budget. Findings do not establish package-wide coverage.",
+      "Evidence kinds are unknown, but all five paths are src/Customized outside Generated/, sufficient handwritten provenance under the supplied .NET rule.",
+      "ETagHelper and delegated operation implementations are not supplied; only visible argument adaptation is assessed, not their conditional-request semantics or LRO/paging internals.",
+      "The AutoUpgradeProfileData factory accepts selectionType without using it; prior-release source is not supplied, so its compatibility purpose is not asserted. The four later factory replacements explicitly retain released 1.3.0 positional ordering.",
+      "Library metadata lists latestRelease 1.4.0-beta.1 while the supplied project version is 1.4.0-beta.2; no external release verification was performed.",
+      "Only five src/Customized files were captured out of 363 eligible files; thirteen further Customized files were explicitly skipped, so no library-wide absence conclusion is possible.",
+      "The delegated methods, generated factory counterparts and ETagHelper implementation are not supplied; exact current target overload signatures, generated alternative behavior and conversion details cannot be independently checked.",
+      "The package metadata identifies an ApiCompatVersion of 1.3.0, but the previous released API is not supplied; compatibility intent is evidenced by comments and implementation, not independently compared against that release.",
+      "The factory's selectionType parameter is unused in the supplied method body; the effect or rationale cannot be established from the captured evidence."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ArmContainerServiceFleetModelFactory.cs",
+      "startLine": 1,
+      "endLine": 143,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "64427d8eecfb141a4ba8c3ffe51344f76af78df38d130dd7f044aa91083ac2fc"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "353a0d11e3692885266b80d8694fd157fb01b3a4b78a4d9b4e30286f5ad9750e"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/AutoUpgradeProfileResource.cs",
+      "startLine": 1,
+      "endLine": 142,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8c9043d0edbe9b638c8393208c71d31edd2f9b6adc4c1632dd51cd5b7c5f577c"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetCollection.cs",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "22aae05397e16c8a3b9ee85509098e3f66f3f51d7ed32bafaf85b27b7c92e9ba"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetMemberCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ec03412b605ca69f3f07740aad0b095543f36763a2c8c93fa82394241a0cf1e4"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetMemberResource.cs",
+      "startLine": 1,
+      "endLine": 141,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "27ce3710f0146982ee70acff957602dcfb60a42e2afc8b72bdfde6e262a7f344"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetResource.cs",
+      "startLine": 1,
+      "endLine": 141,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7ef87aa6f689aad65893f086b0a0d9d3f75a44cc7c1eba3eda59ccf64f33a8b6"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetUpdateRunCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9cd47e597554b82bf486334ff3ea3e04a58eaa127a6c1ed94b97dff5193b7556"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/ContainerServiceFleetUpdateRunResource.cs",
+      "startLine": 1,
+      "endLine": 327,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1a2a6983826ee3693089e19d7a8c5202750ce5b657a2260d31659b1267e658d1"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Extensions/ContainerServiceFleetExtensions.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "56fb68905f7cce74756f7c7218bab036a0e13dbfcdf7085e269e24b8954c8502"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Extensions/MockableContainerServiceFleetSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "566d0123831413653ae0337dff45210b953f59b469a75ba34d9c4ddc08e471ca"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/FleetUpdateStrategyCollection.cs",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "775fe340b2152574a6bc6ce6f56ab71cffe967fc37b9992c06cfca292a27d066"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/FleetUpdateStrategyResource.cs",
+      "startLine": 1,
+      "endLine": 142,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0ec7d40c99c97b4dd064c36f405ced6bf9ab5b38c88b88b2144e3ec61ddbdf2f"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/AutoUpgradeProfileProperties.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "460b91f2b3cac6b68bad951857058e9979b851d4834279b151a832af74941670"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/ContainerServiceFleetManagedClusterUpdate.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "951f6b469c284e0ceeb386bee6d3f0f690714220747d24f68b2332f87dba8403"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/ContainerServiceFleetPropagationPolicy.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "54c15619d6c89682035e85fa53983505bd2b2b99406530f4ecd7dd73ce7bb347"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Models/FleetCredentialResult.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c02376cd6bee6d6df6b36c0cff4da93d4461b2ff0524f0448f5951b3d8d0d8ee"
+    },
+    {
+      "path": "sdk/fleet/Azure.ResourceManager.ContainerServiceFleet/src/Customized/Utils/ETagHelper.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "dee228fdb32105e4e123d9105fbed4873bb370d18348606f161f57f687153764"
+    }
+  ]
+}

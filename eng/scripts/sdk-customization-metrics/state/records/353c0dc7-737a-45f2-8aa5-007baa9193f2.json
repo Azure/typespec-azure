@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "id": "353c0dc7-737a-45f2-8aa5-007baa9193f2",
+  "observedAt": "2026-12-16T22:31:59.651Z",
+  "identity": "dotnet:azure.resourcemanager.devcenter:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.DevCenter",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/devcenter/Azure.ResourceManager.DevCenter"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "23bd89d04ddeb4fcf645c613c9efce30778a1cfd"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 633,
+    "eligibleFiles": 573,
+    "capturedFiles": 8,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/ArmDevCenterModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.DevCenter.Models\n{\n    // Backward-compat factory method for DevCenterOperationStatus to match the baseline SDK.\n    public static partial class ArmDevCenterModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Models.DevCenterOperationStatus\"/>. </summary>\n        public static DevCenterOperationStatus DevCenterOperationStatus(ResourceIdentifier id = default, string name = default, string status = default, float? percentComplete = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, IEnumerable<OperationStatusResult> operations = default, ResponseError error = default, ResourceIdentifier resourceId = default, BinaryData properties = default)\n        {\n            operations ??= new List<OperationStatusResult>();\n            IDictionary<string, BinaryData> additionalProps = new Dictionary<string, BinaryData>();\n            if (resourceId != null)\n            {\n                additionalProps[\"resourceId\"] = new BinaryData(\"\\\"\" + resourceId.ToString() + \"\\\"\");\n            }\n            return new DevCenterOperationStatus(\n                id,\n                name,\n                status,\n                percentComplete,\n                startOn,\n                endOn,\n                operations?.ToList(),\n                error,\n                additionalProps,\n                properties);\n        }\n    }\n}\n",
+      "contentHash": "e14dbb66f993c69b8871c0c614f3689dd55dae63aa108e13afe032c5033c49e5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/ArmDevCenterModelFactory.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "kind": "unknown",
+      "id": "a990235f6817710ac64f4dd6123e81eeb698dc1aa6f06cc37ada34966cf736f0"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterNetworkConnectionData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.ResourceManager.DevCenter.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.DevCenter\n{\n    // Backward compatibility: DomainJoinType was Nullable in the baseline SDK\n    public partial class DevCenterNetworkConnectionData\n    {\n        /// <summary> AAD Join type. </summary>\n        public DomainJoinType? DomainJoinType\n        {\n            get\n            {\n                return Properties is null ? default(DomainJoinType?) : Properties.DomainJoinType;\n            }\n            set\n            {\n                if (Properties is null)\n                {\n                    Properties = new NetworkProperties();\n                }\n                if (value.HasValue)\n                {\n                    Properties.DomainJoinType = value.Value;\n                }\n            }\n        }\n    }\n}\n",
+      "contentHash": "83c23146692c3bd798a9c90b41800e3b37d39b9479a92976ff422dff12267b3c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterNetworkConnectionData.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "kind": "unknown",
+      "id": "f51379b3c51c479102b3c3ad24362db22c79d42953a4af097982bbd31444b717"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.DevCenter.Models\n{\n    // Backward compatibility: restore OperationStatusResult as the base class,\n    // provide the correct BinaryData Properties type, and ensure ResourceId is\n    // inherited from the base class.\n    [CodeGenSuppress(\"DevCenterOperationStatus\")]\n    [CodeGenSuppress(\"DevCenterOperationStatus\", typeof(IReadOnlyDictionary<string, BinaryData>), typeof(IDictionary<string, BinaryData>))]\n    public partial class DevCenterOperationStatus : OperationStatusResult\n    {\n        /// <summary> Keeps track of any properties unknown to the library. </summary>\n        private protected readonly IDictionary<string, BinaryData> _additionalBinaryDataProperties;\n\n        /// <summary> Initializes a new instance of <see cref=\"DevCenterOperationStatus\"/>. </summary>\n        /// <param name=\"status\"> Operation status. </param>\n        internal DevCenterOperationStatus(string status) : base(status)\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"DevCenterOperationStatus\"/>. </summary>\n        /// <param name=\"id\"> Fully qualified ID for the async operation. </param>\n        /// <param name=\"name\"> Name of the async operation. </param>\n        /// <param name=\"status\"> Operation status. </param>\n        /// <param name=\"percentComplete\"> Percent of the operation that is complete. </param>\n        /// <param name=\"startOn\"> The start time of the operation. </param>\n        /// <param name=\"endOn\"> The end time of the operation. </param>\n        /// <param name=\"operations\"> The operations list. </param>\n        /// <param name=\"error\"> If present, details of the operation error. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        /// <param name=\"properties\"> Custom operation properties, populated only for a successful operation. </param>\n        internal DevCenterOperationStatus(ResourceIdentifier id, string name, string status, float? percentComplete, DateTimeOffset? startOn, DateTimeOffset? endOn, IReadOnlyList<OperationStatusResult> operations, ResponseError error, IDictionary<string, BinaryData> additionalBinaryDataProperties, BinaryData properties) : base(id, name, status, percentComplete, startOn, endOn, operations, error)\n        {\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n            Properties = properties;\n        }\n\n        /// <summary> Custom operation properties, populated only for a successful operation. </summary>\n        public BinaryData Properties { get; }\n\n        /// <summary> Fully qualified ID of the resource against which the original async operation was started. </summary>\n        public ResourceIdentifier ResourceId\n        {\n            get\n            {\n                if (_additionalBinaryDataProperties != null && _additionalBinaryDataProperties.TryGetValue(\"resourceId\", out BinaryData value) && value != null)\n                {\n                    using var doc = System.Text.Json.JsonDocument.Parse(value);\n                    string resourceIdStr = doc.RootElement.GetString();\n                    return resourceIdStr != null ? new ResourceIdentifier(resourceIdStr) : null;\n                }\n                return null;\n            }\n        }\n    }\n}\n",
+      "contentHash": "9798c603833727afa62ea5694e8bb1177ef7fbbd66a16671bda62963351d8c8e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "kind": "unknown",
+      "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text;\nusing System.Text.Json;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.DevCenter;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.DevCenter.Models\n{\n    // Backward compatibility: full serialization for DevCenterOperationStatus\n    // to match the baseline SDK's OperationStatusResult inheritance and BinaryData Properties type.\n    public partial class DevCenterOperationStatus : IJsonModel<DevCenterOperationStatus>\n    {\n        /// <summary> Initializes a new instance of <see cref=\"DevCenterOperationStatus\"/> for deserialization. </summary>\n        internal DevCenterOperationStatus()\n        {\n        }\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        void IJsonModel<DevCenterOperationStatus>.Write(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            writer.WriteStartObject();\n            JsonModelWriteCore(writer, options);\n            writer.WriteEndObject();\n        }\n\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<DevCenterOperationStatus>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(DevCenterOperationStatus)} does not support writing '{format}' format.\");\n            }\n            base.JsonModelWriteCore(writer, options);\n            if (options.Format != \"W\" && Properties != null)\n            {\n                writer.WritePropertyName(\"properties\"u8);\n#if NET6_0_OR_GREATER\n                writer.WriteRawValue(Properties);\n#else\n                using (JsonDocument document = JsonDocument.Parse(Properties))\n                {\n                    JsonSerializer.Serialize(writer, document.RootElement);\n                }\n#endif\n            }\n        }\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        DevCenterOperationStatus IJsonModel<DevCenterOperationStatus>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (DevCenterOperationStatus)JsonModelCreateCore(ref reader, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual OperationStatusResult JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<DevCenterOperationStatus>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(DevCenterOperationStatus)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeDevCenterOperationStatus(document.RootElement, options);\n        }\n\n        /// <param name=\"element\"> The JSON element to deserialize. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        internal static DevCenterOperationStatus DeserializeDevCenterOperationStatus(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            string status = default;\n            float? percentComplete = default;\n            DateTimeOffset? startOn = default;\n            DateTimeOffset? endOn = default;\n            IReadOnlyList<OperationStatusResult> operations = default;\n            ResponseError error = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            BinaryData properties = default;\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (prop.NameEquals(\"id\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    id = new ResourceIdentifier(prop.Value.GetString());\n                    continue;\n                }\n                if (prop.NameEquals(\"name\"u8))\n                {\n                    name = prop.Value.GetString();\n                    continue;\n                }\n                if (prop.NameEquals(\"status\"u8))\n                {\n                    status = prop.Value.GetString();\n                    continue;\n                }\n                if (prop.NameEquals(\"percentComplete\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    percentComplete = (float?)prop.Value.GetDouble();\n                    continue;\n                }\n                if (prop.NameEquals(\"startTime\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    startOn = prop.Value.GetDateTimeOffset(\"O\");\n                    continue;\n                }\n                if (prop.NameEquals(\"endTime\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    endOn = prop.Value.GetDateTimeOffset(\"O\");\n                    continue;\n                }\n                if (prop.NameEquals(\"operations\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    List<OperationStatusResult> array = new List<OperationStatusResult>();\n                    foreach (var item in prop.Value.EnumerateArray())\n                    {\n                        array.Add(ModelReaderWriter.Read<OperationStatusResult>(BinaryData.FromString(item.GetRawText()), options, AzureResourceManagerDevCenterContext.Default));\n                    }\n                    operations = array;\n                    continue;\n                }\n                if (prop.NameEquals(\"error\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    error = ModelReaderWriter.Read<ResponseError>(new BinaryData(Encoding.UTF8.GetBytes(prop.Value.GetRawText())), options, AzureResourceManagerDevCenterContext.Default);\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind == JsonValueKind.Null)\n                    {\n                        continue;\n                    }\n                    properties = BinaryData.FromString(prop.Value.GetRawText());\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new DevCenterOperationStatus(\n                id,\n                name,\n                status,\n                percentComplete,\n                startOn,\n                endOn,\n                operations ?? new ChangeTrackingList<OperationStatusResult>(),\n                error,\n                additionalBinaryDataProperties,\n                properties);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual OperationStatusResult PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<DevCenterOperationStatus>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeDevCenterOperationStatus(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(DevCenterOperationStatus)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual BinaryData PersistableModelWriteCore(ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<DevCenterOperationStatus>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    return ModelReaderWriter.Write(this, options, AzureResourceManagerDevCenterContext.Default);\n                default:\n                    throw new FormatException($\"The model {nameof(DevCenterOperationStatus)} does not support writing '{options.Format}' format.\");\n            }\n        }\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        BinaryData IPersistableModel<DevCenterOperationStatus>.Write(ModelReaderWriterOptions options) => PersistableModelWriteCore(options);\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        DevCenterOperationStatus IPersistableModel<DevCenterOperationStatus>.Create(BinaryData data, ModelReaderWriterOptions options) => (DevCenterOperationStatus)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        string IPersistableModel<DevCenterOperationStatus>.GetFormatFromOptions(ModelReaderWriterOptions options) => \"J\";\n\n        /// <param name=\"response\"> The <see cref=\"Response\"/> to deserialize the <see cref=\"DevCenterOperationStatus\"/> from. </param>\n        internal static DevCenterOperationStatus FromResponse(Response response)\n        {\n            using JsonDocument document = JsonDocument.Parse(response.Content, ModelSerializationExtensions.JsonDocumentOptions);\n            return DeserializeDevCenterOperationStatus(document.RootElement, ModelSerializationExtensions.WireOptions);\n        }\n    }\n}\n",
+      "contentHash": "5e8a82d7b5e5c1e2cf06a6aa3dc70398095b55a446cb436de218bb909d79e09c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.Serialization.cs",
+      "startLine": 1,
+      "endLine": 240,
+      "kind": "unknown",
+      "id": "b8fb09dd37e11dc4e4e4a558a736708bf1113e8880172f510e4606dd906fc19c"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterPoolResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.DevCenter\n{\n    // Backward compatibility overloads for getting a Schedule from a Pool resource.\n    // The baseline SDK included a \"top\" (int?) query parameter on the Schedule GET operation.\n    // These overloads accept but ignore the \"top\" parameter to preserve backward API compatibility.\n    public partial class DevCenterPoolResource\n    {\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [ForwardsClientCalls]\n        public virtual async Task<Response<DevCenterScheduleResource>> GetDevCenterScheduleAsync(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return await GetDevCenterScheduleAsync(scheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [ForwardsClientCalls]\n        public virtual Response<DevCenterScheduleResource> GetDevCenterSchedule(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return GetDevCenterSchedule(scheduleName, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "baf44e80de574c1446b8dc7bb160068bcbcb835b2c4dd2b6f624b27fe1e2145f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterPoolResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "unknown",
+      "id": "131e647b593605f323c360587d5b50bb87454da962bf37d3505895153cb69c84"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\n\nnamespace Azure.ResourceManager.DevCenter\n{\n    // Backward compatibility: restore GetImages/GetImagesAsync returning Pageable<DevCenterImageResource>\n    // to match the baseline SDK.\n    public partial class DevCenterResource\n    {\n        /// <summary> Lists images for a devcenter. </summary>\n        /// <param name=\"top\"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"DevCenterImageResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<DevCenterImageResource> GetImagesAsync(int? top = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new AsyncPageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetImagesAsyncCollectionResultOfT(\n                _imagesRestClient,\n                Guid.Parse(Id.SubscriptionId),\n                Id.ResourceGroupName,\n                Id.Name,\n                top,\n                context,\n                \"DevCenterResource.GetImages\"), data => new DevCenterImageResource(Client, data));\n        }\n\n        /// <summary> Lists images for a devcenter. </summary>\n        /// <param name=\"top\"> The maximum number of resources to return from the operation. Example: '$top=10'. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"DevCenterImageResource\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<DevCenterImageResource> GetImages(int? top = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PageableWrapper<DevCenterImageData, DevCenterImageResource>(new Images.GetImagesCollectionResultOfT(\n                _imagesRestClient,\n                Guid.Parse(Id.SubscriptionId),\n                Id.ResourceGroupName,\n                Id.Name,\n                top,\n                context,\n                \"DevCenterResource.GetImages\"), data => new DevCenterImageResource(Client, data));\n        }\n    }\n}\n",
+      "contentHash": "b90b2501bae84e2cc60c8d9e64ae030eec813f478715428b9114ce95b4fa7f73",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterResource.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "kind": "unknown",
+      "id": "b5def5ff3129142433e7b0aecfd20c87dad4f56eaeab4f0af3313be44aecf0cb"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.DevCenter\n{\n    // Backward compatibility overloads for Schedule collection methods.\n    // The baseline SDK included a \"top\" (int?) query parameter on the Schedule GET operation.\n    // These overloads accept but ignore the \"top\" parameter to preserve backward API compatibility.\n    public partial class DevCenterScheduleCollection\n    {\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<DevCenterScheduleResource>> GetAsync(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return await GetAsync(scheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<DevCenterScheduleResource> Get(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return Get(scheduleName, cancellationToken);\n        }\n\n        /// <summary> Checks to see if the resource exists in azure. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<bool>> ExistsAsync(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return await ExistsAsync(scheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Checks to see if the resource exists in azure. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<bool> Exists(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return Exists(scheduleName, cancellationToken);\n        }\n\n        /// <summary> Tries to get details for this resource from the service. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<NullableResponse<DevCenterScheduleResource>> GetIfExistsAsync(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return await GetIfExistsAsync(scheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Tries to get details for this resource from the service. </summary>\n        /// <param name=\"scheduleName\"> The name of the schedule. </param>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual NullableResponse<DevCenterScheduleResource> GetIfExists(string scheduleName, int? top, CancellationToken cancellationToken = default)\n        {\n            return GetIfExists(scheduleName, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "aadb2ca2a62418caa15cc5c3fd50838f898e8a12658e007ba4cd0a8d3e3de074",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleCollection.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "kind": "unknown",
+      "id": "52a226b5de8d1c02bba4838c75ec19ce47500365ea3c520e2fb05ceca1cf9c33"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.DevCenter\n{\n    // Backward compatibility overloads for Schedule resource Get methods.\n    // The baseline SDK included a \"top\" (int?) query parameter on the Schedule GET operation.\n    // These overloads accept but ignore the \"top\" parameter to preserve backward API compatibility.\n    public partial class DevCenterScheduleResource\n    {\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<DevCenterScheduleResource>> GetAsync(int? top, CancellationToken cancellationToken = default)\n        {\n            return await GetAsync(cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Gets a schedule resource. </summary>\n        /// <param name=\"top\"> The maximum number of resources to return. This parameter is accepted for backward compatibility but is not used. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<DevCenterScheduleResource> Get(int? top, CancellationToken cancellationToken = default)\n        {\n            return Get(cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "a37ba46247f697fc5f5d97ae1dce4fc15e83d82329732f9bcdcb33549202d2be",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleResource.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "kind": "unknown",
+      "id": "25644ad0169499740c493d8cae66cd84278c976836c1fd98339c192544f510b8"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/README.md",
+      "text": "# Microsoft Azure Dev Center management client library for .NET\n\nMicrosoft A dev center is a collection of projects that require similar settings. Dev centers enable development infrastructure (dev infra) managers to:\n\n- Use catalogs to manage infrastructure as code (IaC) templates that are available to the projects.\n- Use environment types to configure the types of environments that development teams can create.\n\nThis library supports managing Microsoft Azure Dev Center resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Dev Center management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.DevCenter\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "ed796f3686ad078b8b5f3007edc5dfb53e4661778711b17706be56d0aeb00a48",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/README.md"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Azure.ResourceManager.DevCenter.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.1.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.2</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.DevCenter</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.DevCenter.</Description>\n    <PackageTags>azure;management;arm;resource manager;devcenter</PackageTags>\n\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "51eae4493a4bb434292d85762d76f0a9eee5266b838d5cf22642b27564be08c2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/src/Azure.ResourceManager.DevCenter.csproj"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/tsp-location.yaml",
+      "text": "directory: specification/devcenter/DevCenter.Management\ncommit: 2734f8f32bf5861495eef8b9516aa970da893377\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "6792a8c743a8f0a585c54ba2ea641c35845b507aea6e35a2913bfcb3fc45e571",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.ResourceManager.DevCenter/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "ce9acde92bb6b6e2a805be1c33786181262444a7167ff63fb1bb2e37e04a1c0e",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "8794c2630d74e389c25f5aec982c557d04a5c150e6223a13dd7771d0025e8461",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "The baseline-compatible DevCenterOperationStatus factory accepts flattened status fields and BinaryData properties, defaults operations to an empty list and stores an optional resourceId as JSON in additional properties before model construction.",
+        "handwrittenRationale": "The baseline compatibility factory has an explicit body in src/Customized outside Generated/.",
+        "symbols": [
+          "ArmDevCenterModelFactory.DevCenterOperationStatus"
+        ],
+        "evidence": [
+          {
+            "id": "a990235f6817710ac64f4dd6123e81eeb698dc1aa6f06cc37ada34966cf736f0",
+            "startLine": 12,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "ff3636ba820723e2178b0a6c835b58ad4ac704297d465eb85f8a4e2ee5e86f00",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "DomainJoinType retains the baseline nullable API: its getter returns null without Properties, its setter creates NetworkProperties when missing and assigns the nested value only for a non-null input.",
+        "handwrittenRationale": "The compatibility comment accompanies a concrete property override under src/Customized, outside Generated/.",
+        "symbols": [
+          "DevCenterNetworkConnectionData.DomainJoinType"
+        ],
+        "evidence": [
+          {
+            "id": "f51379b3c51c479102b3c3ad24362db22c79d42953a4af097982bbd31444b717",
+            "startLine": 9,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "a7218ed917824e195ac94ee74e231a0142a1e36e0a864ed2631c592f14d7d718",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "DevCenterOperationStatus explicitly derives from OperationStatusResult, suppresses generated constructors and restores constructors that initialize inherited status fields and retain additional binary data and properties; another partial supplies a deserialization constructor.",
+        "handwrittenRationale": "The compatibility type declaration, suppressions and constructor bodies occur in src/Customized outside Generated/.",
+        "symbols": [
+          "DevCenterOperationStatus",
+          "DevCenterOperationStatus.DevCenterOperationStatus"
+        ],
+        "evidence": [
+          {
+            "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+            "startLine": 15,
+            "endLine": 46
+          },
+          {
+            "id": "b8fb09dd37e11dc4e4e4a558a736708bf1113e8880172f510e4606dd906fc19c",
+            "startLine": 22,
+            "endLine": 25
+          }
+        ]
+      },
+      {
+        "key": "fafecfe37fff0e0b715d2ddb0d0b64db06bf4b29055c41b7c8df49caae136ecd",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "The status model restores its baseline Properties API as a get-only BinaryData value rather than the dictionary shape referenced by the suppressed constructor.",
+        "handwrittenRationale": "An explicit compatibility comment, constructor suppression and BinaryData property declaration are supplied outside Generated/.",
+        "symbols": [
+          "DevCenterOperationStatus.Properties"
+        ],
+        "evidence": [
+          {
+            "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+            "startLine": 48,
+            "endLine": 49
+          }
+        ]
+      },
+      {
+        "key": "088cf767031b77298c094c2deeac99d163e198c5472ff4dc5367fc49786eda9c",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "The baseline-restoring status partial supplies a ResourceId getter that parses the additional binary resourceId property as a JSON string and returns a ResourceIdentifier, or null when absent.",
+        "handwrittenRationale": "The accessor is explicitly implemented in the compatibility partial under src/Customized outside Generated/.",
+        "symbols": [
+          "DevCenterOperationStatus.ResourceId"
+        ],
+        "evidence": [
+          {
+            "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+            "startLine": 15,
+            "endLine": 17
+          },
+          {
+            "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+            "startLine": 51,
+            "endLine": 63
+          }
+        ]
+      },
+      {
+        "key": "13cb5c919da964ffd47dc553d526786d8e353385256eda2e10cd888ea867bce0",
+        "category": "Serialization",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "The baseline-compatible serializer delegates inherited field writing to OperationStatusResult, writes raw BinaryData Properties only outside wire mode, explicitly reads status fields and nested operations/errors, retains unknown fields only outside wire mode, and implements JSON persistence and response parsing for the restored model.",
+        "handwrittenRationale": "Despite generator-like serialization structure, the complete implementation is in src/Customized rather than Generated/ and explicitly accompanies the restored baseline model shape.",
+        "symbols": [
+          "DevCenterOperationStatus.IJsonModel<DevCenterOperationStatus>.Write",
+          "DevCenterOperationStatus.JsonModelWriteCore",
+          "DevCenterOperationStatus.IJsonModel<DevCenterOperationStatus>.Create",
+          "DevCenterOperationStatus.JsonModelCreateCore",
+          "DevCenterOperationStatus.DeserializeDevCenterOperationStatus",
+          "DevCenterOperationStatus.PersistableModelCreateCore",
+          "DevCenterOperationStatus.PersistableModelWriteCore",
+          "DevCenterOperationStatus.IPersistableModel<DevCenterOperationStatus>.Write",
+          "DevCenterOperationStatus.IPersistableModel<DevCenterOperationStatus>.Create",
+          "DevCenterOperationStatus.IPersistableModel<DevCenterOperationStatus>.GetFormatFromOptions",
+          "DevCenterOperationStatus.FromResponse"
+        ],
+        "evidence": [
+          {
+            "id": "b8fb09dd37e11dc4e4e4a558a736708bf1113e8880172f510e4606dd906fc19c",
+            "startLine": 18,
+            "endLine": 20
+          },
+          {
+            "id": "b8fb09dd37e11dc4e4e4a558a736708bf1113e8880172f510e4606dd906fc19c",
+            "startLine": 29,
+            "endLine": 190
+          },
+          {
+            "id": "b8fb09dd37e11dc4e4e4a558a736708bf1113e8880172f510e4606dd906fc19c",
+            "startLine": 195,
+            "endLine": 237
+          }
+        ]
+      },
+      {
+        "key": "cb0dd9198f292dfad8dc27e6ffda17defa53fafc1ae925b65788cb2ae2acf057",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Hidden GetDevCenterSchedule and GetDevCenterScheduleAsync overloads keep the baseline nullable top argument but ignore it when forwarding scheduleName and cancellation to current overloads.",
+        "handwrittenRationale": "The compatibility overloads have explicit forwarding bodies and EditorBrowsable annotations outside Generated/.",
+        "symbols": [
+          "DevCenterPoolResource.GetDevCenterSchedule",
+          "DevCenterPoolResource.GetDevCenterScheduleAsync"
+        ],
+        "evidence": [
+          {
+            "id": "131e647b593605f323c360587d5b50bb87454da962bf37d3505895153cb69c84",
+            "startLine": 11,
+            "endLine": 35
+          }
+        ]
+      },
+      {
+        "key": "25f2b73cd984f1f68e4f4a254a88071e2859668f4ab539ee6fe901f56ebf1dfb",
+        "category": "Pagination",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "GetImages and GetImagesAsync restore baseline resource-valued pageable results by constructing generated image collection results from the current resource scope and projecting each DevCenterImageData into DevCenterImageResource.",
+        "handwrittenRationale": "The baseline-restoring pageable implementations are in src/Customized outside Generated/.",
+        "symbols": [
+          "DevCenterResource.GetImages",
+          "DevCenterResource.GetImagesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b5def5ff3129142433e7b0aecfd20c87dad4f56eaeab4f0af3313be44aecf0cb",
+            "startLine": 9,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "0cb9055b8f18aac3c015b8935c588fa8073f60d9a8b1fecfaa2b32b1a44a8385",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Schedule collection Get and GetAsync preserve the baseline top parameter, hide these overloads from IntelliSense and forward without top.",
+        "handwrittenRationale": "The compatibility overload bodies occur under src/Customized outside Generated/.",
+        "symbols": [
+          "DevCenterScheduleCollection.Get",
+          "DevCenterScheduleCollection.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "52a226b5de8d1c02bba4838c75ec19ce47500365ea3c520e2fb05ceca1cf9c33",
+            "startLine": 10,
+            "endLine": 32
+          }
+        ]
+      },
+      {
+        "key": "f3257d8ecd07ed6ccae7808388223a7295e204cb878f8207e4aee54ba078a73e",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Schedule collection Exists and ExistsAsync retain hidden overloads accepting top but call the current existence-check overloads without that argument.",
+        "handwrittenRationale": "These explicit compatibility forwarders are outside Generated/.",
+        "symbols": [
+          "DevCenterScheduleCollection.Exists",
+          "DevCenterScheduleCollection.ExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "52a226b5de8d1c02bba4838c75ec19ce47500365ea3c520e2fb05ceca1cf9c33",
+            "startLine": 35,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "2c6d4873bdb546205d501e458e4f5f9835913451714f00b729d26c28477054cc",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Schedule collection GetIfExists and GetIfExistsAsync preserve nullable-response overloads with the baseline top argument but omit top when forwarding.",
+        "handwrittenRationale": "The hidden compatibility overloads have concrete bodies outside Generated/.",
+        "symbols": [
+          "DevCenterScheduleCollection.GetIfExists",
+          "DevCenterScheduleCollection.GetIfExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "52a226b5de8d1c02bba4838c75ec19ce47500365ea3c520e2fb05ceca1cf9c33",
+            "startLine": 55,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "28012a098b28b8489f2ab713746af482869b98009ebfe984626c78e8c39c7bfd",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Schedule resource Get and GetAsync retain hidden overloads accepting the baseline nullable top value and forward only cancellation to the current resource GET methods.",
+        "handwrittenRationale": "The compatibility comment and implemented overloads are supplied under src/Customized outside Generated/.",
+        "symbols": [
+          "DevCenterScheduleResource.Get",
+          "DevCenterScheduleResource.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "25644ad0169499740c493d8cae66cd84278c976836c1fd98339c192544f510b8",
+            "startLine": 10,
+            "endLine": 30
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "8794c2630d74e389c25f5aec982c557d04a5c150e6223a13dd7771d0025e8461",
+        "status": "accepted",
+        "reason": "The factory method, its list default, and its resourceId-to-additional-properties conversion are present at the cited lines in src/Customized. The compatibility rationale is explicitly stated in the supplied comment; the prior API itself was not supplied."
+      },
+      {
+        "key": "ff3636ba820723e2178b0a6c835b58ad4ac704297d465eb85f8a4e2ee5e86f00",
+        "status": "accepted",
+        "reason": "The cited handwritten property has a nullable return type, creates a missing nested properties bag on set, and assigns only present values. Its compatibility purpose is stated in the source comment, though no earlier API listing is supplied."
+      },
+      {
+        "key": "a7218ed917824e195ac94ee74e231a0142a1e36e0a864ed2631c592f14d7d718",
+        "status": "accepted",
+        "reason": "The type explicitly inherits OperationStatusResult and supplies suppression attributes and constructor bodies outside Generated; the second partial contains the cited deserialization constructor. The source labels this a compatibility restoration, without an independent baseline comparison."
+      },
+      {
+        "key": "fafecfe37fff0e0b715d2ddb0d0b64db06bf4b29055c41b7c8df49caae136ecd",
+        "status": "revised",
+        "reason": "The BinaryData Properties declaration and compatibility comment support the finding, but the suppressed constructor's dictionary arguments do not by themselves establish the previous or generated Properties type. Remove that unsupported comparison.",
+        "finding": {
+          "key": "fafecfe37fff0e0b715d2ddb0d0b64db06bf4b29055c41b7c8df49caae136ecd",
+          "category": "Model overrides",
+          "subtype": "Backcompat",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "explanation": "The compatibility partial declares a get-only BinaryData Properties member on DevCenterOperationStatus; its constructor assigns the supplied properties value to that member.",
+          "handwrittenRationale": "The property and its constructor assignment are implemented in src/Customized outside Generated/.",
+          "symbols": [
+            "DevCenterOperationStatus.Properties"
+          ],
+          "evidence": [
+            {
+              "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+              "startLine": 15,
+              "endLine": 20
+            },
+            {
+              "id": "d72ab55cb091ae69778ae90ec792177bfcccb9d1213ea0d0a970f91d2de51465",
+              "startLine": 40,
+              "endLine": 49
+            }
+          ]
+        }
+      },
+      {
+        "key": "088cf767031b77298c094c2deeac99d163e198c5472ff4dc5367fc49786eda9c",
+        "status": "accepted",
+        "reason": "The handwritten ResourceId getter looks up the resourceId entry in additional BinaryData, parses it as JSON text and constructs ResourceIdentifier when present; both the identifier and fallback are visible in the cited lines."
+      },
+      {
+        "key": "13cb5c919da964ffd47dc553d526786d8e353385256eda2e10cd888ea867bce0",
+        "status": "accepted",
+        "reason": "The supplied src/Customized serialization partial defines the cited JSON write/read, persistence and response conversion methods, with inherited field writing, BinaryData Properties handling and format-conditional unknown-field retention. Its location outside Generated supports handwritten provenance despite its generator-like structure."
+      },
+      {
+        "key": "cb0dd9198f292dfad8dc27e6ffda17defa53fafc1ae925b65788cb2ae2acf057",
+        "status": "accepted",
+        "reason": "Both cited overloads under src/Customized accept top and forward without it; the annotations and compatibility comment support their previous-signature purpose. This is a shim rather than a new convenience API."
+      },
+      {
+        "key": "25f2b73cd984f1f68e4f4a254a88071e2859668f4ab539ee6fe901f56ebf1dfb",
+        "status": "revised",
+        "reason": "The source supports both pageable wrappers and the data-to-resource projection, but the collection-result helpers' generated provenance cannot be verified from these snippets alone. Keep the compatibility finding while removing that assertion.",
+        "finding": {
+          "key": "25f2b73cd984f1f68e4f4a254a88071e2859668f4ab539ee6fe901f56ebf1dfb",
+          "category": "Pagination",
+          "subtype": "Backcompat",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "explanation": "GetImages and GetImagesAsync return resource-valued pageable wrappers around image collection results, supplying the current resource scope and projecting each DevCenterImageData to DevCenterImageResource.",
+          "handwrittenRationale": "Both pageable methods and the per-item projection are explicitly implemented in src/Customized outside Generated/.",
+          "symbols": [
+            "DevCenterResource.GetImages",
+            "DevCenterResource.GetImagesAsync"
+          ],
+          "evidence": [
+            {
+              "id": "b5def5ff3129142433e7b0aecfd20c87dad4f56eaeab4f0af3313be44aecf0cb",
+              "startLine": 9,
+              "endLine": 50
+            }
+          ]
+        }
+      },
+      {
+        "key": "0cb9055b8f18aac3c015b8935c588fa8073f60d9a8b1fecfaa2b32b1a44a8385",
+        "status": "accepted",
+        "reason": "Both Get overloads have explicit forwarding bodies dropping top and EditorBrowsable annotations in src/Customized; the cited comment explains the prior-signature compatibility purpose."
+      },
+      {
+        "key": "f3257d8ecd07ed6ccae7808388223a7295e204cb878f8207e4aee54ba078a73e",
+        "status": "accepted",
+        "reason": "The Exists overloads are handwritten forwarders that accept top and call same-name overloads without it. Their behavior is API compatibility, not independent HTTP-status translation."
+      },
+      {
+        "key": "2c6d4873bdb546205d501e458e4f5f9835913451714f00b729d26c28477054cc",
+        "status": "accepted",
+        "reason": "The supplied GetIfExists overloads explicitly accept and discard top while forwarding the remaining arguments; the compatibility comment and location outside Generated support this instance."
+      },
+      {
+        "key": "28012a098b28b8489f2ab713746af482869b98009ebfe984626c78e8c39c7bfd",
+        "status": "accepted",
+        "reason": "The resource Get overloads explicitly retain top in their signatures but forward only the cancellation token. They are in src/Customized and marked as compatibility overloads."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only eight of 573 eligible files from 633 discovered files are supplied; findings do not establish exhaustive coverage.",
+      "All C# evidence is labeled unknown, but the supplied .NET folder rule classifies these src/Customized files outside Generated/ as handwritten.",
+      "Compatibility purpose is explicitly stated alongside implemented restored members, but the historical baseline and generated counterpart source were not supplied or independently verified.",
+      "A status-model comment says ResourceId is inherited, while the actual partial explicitly declares a ResourceId getter. The finding follows the implementation rather than that comment.",
+      "The serializer retains unknown fields only outside wire mode, and FromResponse uses wire options; no unconditional ResourceId round-trip claim is made. A status model is not evidence of a customized LRO poller.",
+      "Metadata says stable true while latestRelease is 1.1.0-beta.1; the supplied project version is 1.1.0-beta.2. These values do not verify release history.",
+      "Only eight of 573 eligible source files were captured; this assessment identifies no omissions within the supplied eight snippets, not an absence of other customizations in the library.",
+      "The earlier public API, generated counterparts, and implementations of referenced collection-result helpers are not supplied. Compatibility intent is documented in source comments but the previous signature and generated provenance of those helpers cannot be independently checked from this evidence.",
+      "The supplied source snippets and generation metadata support an AI-reviewed evidence judgment, not runtime behavior, compilation, or human verification."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/ArmDevCenterModelFactory.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e14dbb66f993c69b8871c0c614f3689dd55dae63aa108e13afe032c5033c49e5"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterNetworkConnectionData.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "83c23146692c3bd798a9c90b41800e3b37d39b9479a92976ff422dff12267b3c"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.Serialization.cs",
+      "startLine": 1,
+      "endLine": 240,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5e8a82d7b5e5c1e2cf06a6aa3dc70398095b55a446cb436de218bb909d79e09c"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterOperationStatus.cs",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9798c603833727afa62ea5694e8bb1177ef7fbbd66a16671bda62963351d8c8e"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterPoolResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "baf44e80de574c1446b8dc7bb160068bcbcb835b2c4dd2b6f624b27fe1e2145f"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterResource.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b90b2501bae84e2cc60c8d9e64ae030eec813f478715428b9114ce95b4fa7f73"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleCollection.cs",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "aadb2ca2a62418caa15cc5c3fd50838f898e8a12658e007ba4cd0a8d3e3de074"
+    },
+    {
+      "path": "sdk/devcenter/Azure.ResourceManager.DevCenter/src/Customized/DevCenterScheduleResource.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a37ba46247f697fc5f5d97ae1dce4fc15e83d82329732f9bcdcb33549202d2be"
+    }
+  ]
+}

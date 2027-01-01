@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "d055cd70-6e6b-4370-8db2-faa092559682",
+  "observedAt": "2026-12-16T17:41:46.730Z",
+  "identity": "dotnet:azure.resourcemanager.redisenterprise:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.RedisEnterprise",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "6fdb8aba03066238fc7ba8281d30cba333d497c1"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 249,
+    "eligibleFiles": 220,
+    "capturedFiles": 3,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    // Keep released signatures and append firewallRules to preserve positional calls.\n    // Omitted factory arguments leave rules undefined; empty sequences clear them.\n    // Retain these overrides until generation preserves both parameter order and wire presence.\n    [CodeGenSuppress(\"RedisEnterpriseClusterData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(RedisEnterpriseHighAvailability?), typeof(RedisEnterpriseTlsVersion?), typeof(IEnumerable<RedisEnterpriseFirewallRule>), typeof(string), typeof(RedisEnterpriseProvisioningStatus?), typeof(RedisEnterpriseRedundancyMode?), typeof(RedisEnterpriseClusterResourceState?), typeof(string), typeof(IEnumerable<RedisEnterprisePrivateEndpointConnectionData>), typeof(string), typeof(RedisEnterpriseCustomerManagedKeyEncryption), typeof(IEnumerable<RedisEnterpriseMaintenanceWindow>), typeof(RedisEnterprisePublicNetworkAccess?), typeof(RedisEnterpriseKind?), typeof(RedisEnterpriseSku), typeof(IEnumerable<string>), typeof(ManagedServiceIdentity))]\n    [CodeGenSuppress(\"RedisEnterpriseClusterPatch\", typeof(RedisEnterpriseSku), typeof(RedisEnterpriseHighAvailability?), typeof(RedisEnterpriseTlsVersion?), typeof(IEnumerable<RedisEnterpriseFirewallRule>), typeof(string), typeof(RedisEnterpriseProvisioningStatus?), typeof(RedisEnterpriseRedundancyMode?), typeof(RedisEnterpriseClusterResourceState?), typeof(string), typeof(IEnumerable<RedisEnterprisePrivateEndpointConnectionData>), typeof(string), typeof(RedisEnterpriseCustomerManagedKeyEncryption), typeof(IEnumerable<RedisEnterpriseMaintenanceWindow>), typeof(RedisEnterprisePublicNetworkAccess?), typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>))]\n    public static partial class ArmRedisEnterpriseModelFactory\n    {\n        /// <summary> Initializes cluster data with explicitly supplied firewall rules for mocking. </summary>\n        /// <param name=\"id\"> The resource ID. </param>\n        /// <param name=\"name\"> The resource name. </param>\n        /// <param name=\"resourceType\"> The resource type. </param>\n        /// <param name=\"systemData\"> Resource creation and modification metadata. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The resource location. </param>\n        /// <param name=\"highAvailability\"> The high availability setting. </param>\n        /// <param name=\"minimumTlsVersion\"> The minimum supported TLS version. </param>\n        /// <param name=\"hostName\"> The cluster endpoint DNS name. </param>\n        /// <param name=\"provisioningState\"> The provisioning status. </param>\n        /// <param name=\"redundancyMode\"> The redundancy strategy. </param>\n        /// <param name=\"resourceState\"> The resource status. </param>\n        /// <param name=\"redisVersion\"> The Redis version. </param>\n        /// <param name=\"privateEndpointConnections\"> The private endpoint connections. </param>\n        /// <param name=\"migratedEndpoint\"> The source endpoint pointing to this cluster after migration. </param>\n        /// <param name=\"customerManagedKeyEncryption\"> Customer-managed key encryption settings. </param>\n        /// <param name=\"maintenanceWindows\"> Custom maintenance windows. </param>\n        /// <param name=\"publicNetworkAccess\"> The public network access setting. </param>\n        /// <param name=\"kind\"> The cluster kind. </param>\n        /// <param name=\"sku\"> The cluster SKU. </param>\n        /// <param name=\"zones\"> Availability zones. </param>\n        /// <param name=\"identity\"> Managed service identities. </param>\n        /// <param name=\"firewallRules\"> The complete rule set. An empty sequence sends an empty array to clear existing rules. With public access enabled, no rules allows all public source IPs. </param>\n        /// <returns> Cluster data for mocking. </returns>\n        public static RedisEnterpriseClusterData RedisEnterpriseClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RedisEnterpriseHighAvailability? highAvailability = default, RedisEnterpriseTlsVersion? minimumTlsVersion = default, string hostName = default, RedisEnterpriseProvisioningStatus? provisioningState = default, RedisEnterpriseRedundancyMode? redundancyMode = default, RedisEnterpriseClusterResourceState? resourceState = default, string redisVersion = default, IEnumerable<RedisEnterprisePrivateEndpointConnectionData> privateEndpointConnections = default, string migratedEndpoint = default, RedisEnterpriseCustomerManagedKeyEncryption customerManagedKeyEncryption = default, IEnumerable<RedisEnterpriseMaintenanceWindow> maintenanceWindows = default, RedisEnterprisePublicNetworkAccess? publicNetworkAccess = default, RedisEnterpriseKind? kind = default, RedisEnterpriseSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, IEnumerable<RedisEnterpriseFirewallRule> firewallRules = default)\n        {\n            var data = RedisEnterpriseClusterData(id, name, resourceType, systemData, tags, location, highAvailability, minimumTlsVersion, hostName, provisioningState, redundancyMode, resourceState, redisVersion, privateEndpointConnections, migratedEndpoint, customerManagedKeyEncryption, maintenanceWindows, publicNetworkAccess, kind, sku, zones, identity);\n            if (firewallRules != null)\n            {\n                data.FirewallRules.Clear();\n                foreach (RedisEnterpriseFirewallRule rule in firewallRules)\n                {\n                    data.FirewallRules.Add(rule);\n                }\n            }\n            return data;\n        }\n\n        /// <summary> Initializes a cluster patch with explicitly supplied firewall rules for mocking. </summary>\n        /// <param name=\"sku\"> The cluster SKU. </param>\n        /// <param name=\"highAvailability\"> The high availability setting. </param>\n        /// <param name=\"minimumTlsVersion\"> The minimum supported TLS version. </param>\n        /// <param name=\"hostName\"> The cluster endpoint DNS name. </param>\n        /// <param name=\"provisioningState\"> The provisioning status. </param>\n        /// <param name=\"redundancyMode\"> The redundancy strategy. </param>\n        /// <param name=\"resourceState\"> The resource status. </param>\n        /// <param name=\"redisVersion\"> The Redis version. </param>\n        /// <param name=\"privateEndpointConnections\"> The private endpoint connections. </param>\n        /// <param name=\"migratedEndpoint\"> The source endpoint pointing to this cluster after migration. </param>\n        /// <param name=\"customerManagedKeyEncryption\"> Customer-managed key encryption settings. </param>\n        /// <param name=\"maintenanceWindows\"> Custom maintenance windows. </param>\n        /// <param name=\"publicNetworkAccess\"> The public network access setting. </param>\n        /// <param name=\"identity\"> Managed service identities. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"firewallRules\"> The complete rule set. Omit this argument to leave rules unchanged on PATCH unless public access is being disabled. An empty sequence sends an empty array to clear existing rules. </param>\n        /// <returns> A cluster patch for mocking. </returns>\n        public static RedisEnterpriseClusterPatch RedisEnterpriseClusterPatch(RedisEnterpriseSku sku = default, RedisEnterpriseHighAvailability? highAvailability = default, RedisEnterpriseTlsVersion? minimumTlsVersion = default, string hostName = default, RedisEnterpriseProvisioningStatus? provisioningState = default, RedisEnterpriseRedundancyMode? redundancyMode = default, RedisEnterpriseClusterResourceState? resourceState = default, string redisVersion = default, IEnumerable<RedisEnterprisePrivateEndpointConnectionData> privateEndpointConnections = default, string migratedEndpoint = default, RedisEnterpriseCustomerManagedKeyEncryption customerManagedKeyEncryption = default, IEnumerable<RedisEnterpriseMaintenanceWindow> maintenanceWindows = default, RedisEnterprisePublicNetworkAccess? publicNetworkAccess = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, IEnumerable<RedisEnterpriseFirewallRule> firewallRules = default)\n        {\n            var patch = RedisEnterpriseClusterPatch(sku, highAvailability, minimumTlsVersion, hostName, provisioningState, redundancyMode, resourceState, redisVersion, privateEndpointConnections, migratedEndpoint, customerManagedKeyEncryption, maintenanceWindows, publicNetworkAccess, identity, tags);\n            if (firewallRules != null)\n            {\n                patch.FirewallRules.Clear();\n                foreach (RedisEnterpriseFirewallRule rule in firewallRules)\n                {\n                    patch.FirewallRules.Add(rule);\n                }\n            }\n            return patch;\n        }\n    }\n}\n",
+      "contentHash": "f53fd75383d57eeaefe2259eaaaa0a8a4814bc60f43f488b2cddee5b9c826944",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "kind": "handwritten-marker",
+      "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    internal partial class ClusterProperties\n    {\n        private IList<RedisEnterpriseFirewallRule> _firewallRules = new ChangeTrackingList<RedisEnterpriseFirewallRule>();\n\n        // Generated compatibility factories pass null for rules absent from the released API.\n        // Keep those rules undefined rather than serializing an empty array that clears them.\n        public IList<RedisEnterpriseFirewallRule> FirewallRules\n        {\n            get => _firewallRules;\n            private set => _firewallRules = value ?? new ChangeTrackingList<RedisEnterpriseFirewallRule>();\n        }\n    }\n}\n",
+      "contentHash": "fa9f0438e573293e27d0a3225155006ccff6c7c4f719f397e74e7d68b1ee481b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "cc24689e2bbba77daf5993e5cb1405861e34d65ff72f5e6b3260df5a65950ac1"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    // The 1.3.0 stable package exposed this constructor publicly. Keep it so existing\n    // applications can continue constructing the model, including for mocking and testing,\n    // without introducing a source or binary compatibility break in 1.4.0.\n    public partial class RedisEnterprisePrivateLinkResource\n    {\n        /// <summary> Initializes a new instance of <see cref=\"RedisEnterprisePrivateLinkResource\"/>. </summary>\n        public RedisEnterprisePrivateLinkResource()\n        { }\n    }\n}\n",
+      "contentHash": "0d0893284f87936b2da02f6aa996d623a9b44649e9711f1bb6e84d7a3799ef20",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "handwritten-marker",
+      "id": "68ec54b04ab527b8fb09f190f08f1924a2b2f1c50e6fe428e4c52fff04b44b34"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/README.md",
+      "text": "# Microsoft Azure Redis Enterprise management client library for .NET\n\nThe Microsoft Azure Cache for Redis Enterprise tiers provide fully integrated and managed Redis Enterprise on Azure.\n\nThis library supports managing Microsoft Azure Redis Enterprise resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Redis Enterprise management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.RedisEnterprise\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations:\n\n- [Redis Enterprise generated samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tests/Generated/Samples)\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n### Manage cluster firewall rules\n\nCall `FirewallRules.Clear()` before sending an update to clear all rules. On PATCH, leave the collection untouched to preserve existing rules unless public network access is being disabled. With public network access enabled, an empty rule set allows all public source IPs.\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "ef5c4ab31c8522cc0802fcad2516b5d13bcc927197bef23e86211fd2a4f6d649",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/README.md"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Azure.ResourceManager.RedisEnterprise.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.5.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.4.0</ApiCompatVersion>\n    <TypespecAdditionalOptions>api-version=2026-10-01-preview</TypespecAdditionalOptions>\n    <PackageId>Azure.ResourceManager.RedisEnterprise</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Cache RedisEnterprise.</Description>\n    <PackageTags>azure;management;arm;resource manager;RedisEnterprise</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "18b00ab76172a1392d741ea0a57b4baffe1751e921468fdbbd0a638f48f2421d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Azure.ResourceManager.RedisEnterprise.csproj"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tsp-location.yaml",
+      "text": "directory: specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise\ncommit: aafe6b003c0861b45a9c26d6cdef7217daf072ea\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "428332c035e49caea2e7ea4e4b393d41d2e857f5d71773c329ab26a25c4ce005",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f53fd75383d57eeaefe2259eaaaa0a8a4814bc60f43f488b2cddee5b9c826944"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa9f0438e573293e27d0a3225155006ccff6c7c4f719f397e74e7d68b1ee481b"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0d0893284f87936b2da02f6aa996d623a9b44649e9711f1bb6e84d7a3799ef20"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "461b3d40-6a59-4e9b-976e-a4b8b132439c",
+  "observedAt": "2026-12-16T22:07:32.038Z",
+  "identity": "python:azure-data-ai:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-data-ai",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/dataai/azure-data-ai"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "745e029f47438a625b4d7409de455fb14085aa52"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 56,
+    "eligibleFiles": 27,
+    "capturedFiles": 3,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/_operations/_patch.py",
+      "text": "# coding=utf-8\n# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# --------------------------------------------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\n\nimport json\nfrom typing import Any, IO, Union, overload\n\nfrom .. import models, types\nfrom .._utils.model_base import SdkJSONEncoder, _serialize\nfrom ._operations import _InferenceClientOperationsMixin as _GeneratedOperations\n\n__all__ = [\"_InferenceClientOperationsMixin\"]\n\n\n# TODO: Fix the Python generator to honor @encode(ArrayEncoding.commaDelimited)\n# for TypedDict request bodies. It currently applies this encoding only to models.\n# Remove this workaround once regenerated code passes the dictionary-list regression tests.\ndef _prepare_semantic_rerank_request(\n    request: Union[models.SemanticRerankingInferenceContent, types.SemanticRerankingInferenceContent, bytes, IO[bytes]],\n) -> Union[models.SemanticRerankingInferenceContent, types.SemanticRerankingInferenceContent, bytes, IO[bytes]]:\n    if isinstance(request, dict):\n        target_paths = request.get(\"targetPaths\")\n        if isinstance(target_paths, list):\n            body = {**request, \"targetPaths\": _serialize(target_paths, format=\"commaDelimited\")}\n            return json.dumps(body, cls=SdkJSONEncoder, exclude_readonly=True).encode(\"utf-8\")\n    return request\n\n\nclass _InferenceClientOperationsMixin(_GeneratedOperations):\n    @overload\n    def semantic_rerank(\n        self,\n        request: models.SemanticRerankingInferenceContent,\n        *,\n        content_type: str = \"application/json\",\n        **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    @overload\n    def semantic_rerank(\n        self, request: types.SemanticRerankingInferenceContent, *, content_type: str = \"application/json\", **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    @overload\n    def semantic_rerank(\n        self, request: Union[bytes, IO[bytes]], *, content_type: str = \"application/json\", **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    def semantic_rerank(\n        self,\n        request: Union[\n            models.SemanticRerankingInferenceContent, types.SemanticRerankingInferenceContent, bytes, IO[bytes]\n        ],\n        **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult:\n        return super().semantic_rerank(_prepare_semantic_rerank_request(request), **kwargs)\n\n    semantic_rerank.__doc__ = _GeneratedOperations.semantic_rerank.__doc__\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n",
+      "contentHash": "9e157b1c7af9cee53dcdd17d9674293b4acb66ebbf9079fc84e791efd9b7a081",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/azure/data/ai/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 73,
+      "kind": "handwritten-marker",
+      "id": "d69b1fa24b17ae6b70cb6cb5b71152ea482b188c90a5d4029232f62ebfeeda57"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/aio/_operations/_patch.py",
+      "text": "# coding=utf-8\n# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# --------------------------------------------------------------------------\n\"\"\"Customize generated code here.\n\nFollow our quickstart for examples: https://aka.ms/azsdk/python/dpcodegen/python/customize\n\"\"\"\n\nfrom typing import Any, IO, Union, overload\n\nfrom ... import models, types\nfrom ..._operations._patch import _prepare_semantic_rerank_request\nfrom ._operations import _InferenceClientOperationsMixin as _GeneratedOperations\n\n__all__ = [\"_InferenceClientOperationsMixin\"]\n\n\nclass _InferenceClientOperationsMixin(_GeneratedOperations):\n    @overload\n    async def semantic_rerank(\n        self,\n        request: models.SemanticRerankingInferenceContent,\n        *,\n        content_type: str = \"application/json\",\n        **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    @overload\n    async def semantic_rerank(\n        self, request: types.SemanticRerankingInferenceContent, *, content_type: str = \"application/json\", **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    @overload\n    async def semantic_rerank(\n        self, request: Union[bytes, IO[bytes]], *, content_type: str = \"application/json\", **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult: ...\n\n    async def semantic_rerank(\n        self,\n        request: Union[\n            models.SemanticRerankingInferenceContent, types.SemanticRerankingInferenceContent, bytes, IO[bytes]\n        ],\n        **kwargs: Any\n    ) -> models.SemanticRerankingInferenceResult:\n        return await super().semantic_rerank(_prepare_semantic_rerank_request(request), **kwargs)\n\n    semantic_rerank.__doc__ = _GeneratedOperations.semantic_rerank.__doc__\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n",
+      "contentHash": "cd0084cff25c509ffffa51536e3b1a0f0a767c1ea56da20c78aa8b59ec81d121",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/azure/data/ai/aio/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 58,
+      "kind": "handwritten-marker",
+      "id": "8cd1029a78e1d0e60878e8488578c1af607ca792801bfa56ee14d70bad51f252"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/models/_patch.py",
+      "text": "# coding=utf-8\n# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# --------------------------------------------------------------------------\n\"\"\"Serialization customizations for error details projected by Azure Core.\"\"\"\n\nfrom collections.abc import Mapping\nfrom copy import deepcopy\nfrom typing import Any, Optional\n\nfrom azure.core.exceptions import ODataV4Format\n\nfrom .._utils.model_base import rest_field\nfrom ._models import ProblemDetails as _GeneratedProblemDetails\n\n__all__ = [\"ProblemDetails\"]\n\n\ndef _error_fields(error: ODataV4Format) -> dict[str, Any]:\n    return {\n        \"code\": error.code,\n        \"message\": error.message,\n        \"target\": error.target,\n        \"details\": _json_value(error.details),\n        \"innererror\": _json_value(error.innererror),\n    }\n\n\ndef _json_value(value: Any) -> Any:\n    if isinstance(value, _SerializableError):\n        return value.as_dict()\n    if isinstance(value, ODataV4Format):\n        return {name: field for name, field in _error_fields(value).items() if field is not None}\n    if isinstance(value, Mapping):\n        return {name: _json_value(field) for name, field in value.items()}\n    if isinstance(value, (list, tuple)):\n        return [_json_value(field) for field in value]\n    return value\n\n\nclass _SerializableError(ODataV4Format):\n    def __init__(self, json_object: Mapping[str, Any]) -> None:\n        self._original = deepcopy(dict(json_object))\n        projected = deepcopy(self._original)\n        # A detail's additional \"error\" property is not the outer error envelope.\n        projected.pop(\"error\", None)\n        super().__init__(projected)\n        self._initial_fields = _error_fields(self)\n\n    def as_dict(self, *, exclude_readonly: bool = False) -> dict[str, Any]:  # pylint: disable=unused-argument\n        # Core normalizes absent/null fields and drops extensions. Preserve the\n        # original JSON unless a caller actually changes a projected value.\n        result = deepcopy(self._original)\n        for name, value in _error_fields(self).items():\n            if value != self._initial_fields[name]:\n                result[name] = value\n        return result\n\n\ndef _deserialize_details(values: list[Any]) -> list[Any]:\n    return [\n        (\n            _SerializableError(value)\n            if isinstance(value, Mapping) and (value.get(\"code\") or value.get(\"message\"))\n            else value\n        )\n        for value in values\n    ]\n\n\nclass ProblemDetails(_GeneratedProblemDetails):\n    \"\"\"Details about an HTTP API error.\"\"\"\n\n    details: Optional[list[ODataV4Format]] = rest_field(\n        visibility=[\"read\", \"create\", \"update\", \"delete\", \"query\"],\n        deserializer=_deserialize_details,\n    )\n    \"\"\"An array of details about specific errors that led to this reported error.\"\"\"\n\n    def as_dict(self, *, exclude_readonly: bool = False) -> dict[str, Any]:\n        \"\"\"Return a JSON-compatible dictionary, including projected error details.\n\n        :keyword bool exclude_readonly: Whether to remove readonly properties.\n        :return: A JSON-compatible dictionary.\n        :rtype: dict\n        \"\"\"\n        return _json_value(super().as_dict(exclude_readonly=exclude_readonly))\n\n\ndef patch_sdk():\n    \"\"\"Do not remove from this file.\n\n    `patch_sdk` is a last resort escape hatch that allows you to do customizations\n    you can't accomplish using the techniques described in\n    https://aka.ms/azsdk/python/dpcodegen/python/customize\n    \"\"\"\n",
+      "contentHash": "df99fe9c9364bfc746a3d5773e125e06f518f3555c932461829166380e31fe2a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/azure/data/ai/models/_patch.py",
+      "startLine": 1,
+      "endLine": 97,
+      "kind": "handwritten-marker",
+      "id": "0c1f0d868c48642337b858832a58e6c081018ee0442e6cf7854dc2bd050ff764"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/dataai/azure-data-ai/pyproject.toml",
+      "text": "# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# Code generated by Microsoft (R) Python Code Generator.\n# Changes may cause incorrect behavior and will be lost if the code is regenerated.\n# --------------------------------------------------------------------------\n\n[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-data-ai\"\nauthors = [\n  { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Data AI Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n    \"Programming Language :: Python :: 3.15\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\"azure\", \"azure sdk\"]\n\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.37.0\",\n    \"typing-extensions>=4.6.0; python_version < '3.14'\",\n    \"typing-extensions>=4.14.0; python_version >= '3.14'\",\n]\ndynamic = [\n\"version\", \"readme\"\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python\"\n\n[tool.setuptools.dynamic]\nversion = {attr = \"azure.data.ai._version.VERSION\"}\nreadme = {file = [\"README.md\", \"CHANGELOG.md\"], content-type = \"text/markdown\"}\n\n[tool.setuptools.packages.find]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n    \"azure.data\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\"py.typed\"]\n\n[tool.azure-sdk-conda]\nin_bundle = false\n",
+      "contentHash": "be10a6ad5d2e06a7e863cecb52c4116c19dda27e13e2ef49fb19550cffefddd4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/pyproject.toml"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/README.md",
+      "text": "# Azure Data AI client library for Python\n\n`azure-data-ai` provides access to **Azure Data AI**, hosted by Azure Inference Service. It\nsupports semantic reranking and multimodal embedding of text, search queries, and\ndocument images.\n\nThis preview uses the `2026-11-01-preview` service API by default. Pass\n`api_version=\"2026-10-30\"` to the client to retain the generally available API version.\n\n## Getting started\n\n### Install the package\n\n```bash\npython -m pip install --pre azure-data-ai\n```\n\nFor local development, run `python -m pip install -e .` from this package directory instead.\n\n### Prerequisites\n\n- Python 3.10 or later.\n- An [Azure subscription][azure_sub] and an Azure Data AI endpoint.\n- A key issued for an Azure Data AI endpoint with key-based authentication\n  enabled, or a Microsoft Entra identity with permission to invoke the service.\n\nFor Cosmos-linked reranking, the [Cosmos DB Semantic Reranker setup][cosmos_reranker]\nhandles provisioning when you enable the feature in the portal. Follow that guide\nfor assigning **Semantic Reranker User** at the Cosmos account scope; there is no\nadditional manual inference-resource creation step in that portal workflow.\n\n### Authenticate the client\n\nUse `AzureKeyCredential` for API-key authentication:\n\n```python\nimport os\n\nfrom azure.core.credentials import AzureKeyCredential\nfrom azure.data.ai import InferenceClient\n\nwith InferenceClient(\n    endpoint=os.environ[\"AZURE_DATA_AI_ENDPOINT\"],\n    credential=AzureKeyCredential(os.environ[\"AZURE_DATA_AI_KEY\"]),\n) as client:\n    result = client.semantic_rerank(\n        {\n            \"query\": \"What is the capital of France?\",\n            \"documents\": [\n                \"Paris is the capital of France.\",\n                \"Berlin is the capital of Germany.\",\n            ],\n            \"topK\": 1,\n            \"returnDocuments\": True,\n        }\n    )\n\n    for score in result.get(\"scores\", []):\n        print(score[\"index\"], score[\"score\"], score.get(\"document\"))\n```\n\nThe key is sent in the `Ocp-Apim-Subscription-Key` header using Azure Core's\n`AzureKeyCredentialPolicy`. Wrap key strings in `AzureKeyCredential` for both\nsynchronous and asynchronous clients:\n\n```python\nclient = InferenceClient(endpoint, credential=AzureKeyCredential(key))\n```\n\nUse `AzureKeyCredential` when you need to rotate a key with `credential.update(new_key)`\nwithout recreating the client. Key authentication does not require `azure-identity`\nor a token credential.\n\nPass the endpoint and credential to the constructor. Environment variables in\nthese examples are only an application configuration choice; the SDK does not\nread `AZURE_DATA_AI_ENDPOINT` or `AZURE_DATA_AI_KEY`.\n\nFor Microsoft Entra authentication, install `azure-identity` separately and pass a\ntoken credential:\n\n```python\nimport os\n\nfrom azure.data.ai import InferenceClient\nfrom azure.identity import DefaultAzureCredential\n\nwith DefaultAzureCredential() as credential:\n    with InferenceClient(\n        os.environ[\"AZURE_DATA_AI_ENDPOINT\"], credential\n    ) as client:\n        result = client.semantic_rerank(\n            {\"query\": \"capital of France\", \"documents\": [\"Paris\", \"Berlin\"]}\n        )\n```\n\nThe client requests tokens for `https://dbinference.azure.com/.default`.\n\n## Key concepts\n\n`InferenceClient` is the entry point. Call `client.semantic_rerank(request)`\ndirectly; there is no intermediate inference subclient.\n\nDictionary keys use the service's JSON names, such as `\"topK\"`. Generated model\nattributes use Python names, such as `top_k`. Both response access forms work:\n`result[\"scores\"][0][\"score\"]` and `result.scores[0].score`. Use `result.as_dict()`\nwhen an ordinary nested dictionary is needed.\n\n```python\nfrom azure.data.ai.models import SemanticRerankingDocumentType, SemanticRerankingInferenceContent\n\nrequest = SemanticRerankingInferenceContent(\n    query=\"capital of France\",\n    documents=[\"Paris is the capital of France.\", \"Berlin is the capital of Germany.\"],\n    top_k=1,\n    return_documents=True,\n    return_sentence_score=True,\n    document_type=SemanticRerankingDocumentType.TEXT,\n)\nresult = client.semantic_rerank(request)\nfor score in result.scores or []:\n    print(score.index, score.score, score.document)\n```\n\n| Request key           | Type        | Meaning                                                                                                                                                |\n|-----------------------|-------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|\n| `query`               | `str`       | Required nonempty query string.                                                                                                                        |\n| `documents`           | `list[str]` | Required nonempty list of strings to rank.                                                                                                             |\n| `model`               | `str`       | Optional model name supported by the endpoint. Omit it to use the service's default model.                                                             |\n| `returnDocuments`     | `bool`      | Optional. Include document text in the response.                                                                                                       |\n| `topK`                | `int`       | Optional. Maximum number of results to return, from 1 to 2147483647.                                                                                   |\n| `batchSize`           | `int`       | Optional. Number of documents processed per batch, from 1 to 2147483647.                                                                               |\n| `sort`                | `bool`      | Optional. Return scores sorted by relevance.                                                                                                           |\n| `documentType`        | `str`       | Optional document format, such as `text` or `json`. JSON documents are JSON-encoded strings.                                                           |\n| `targetPaths`         | `list[str]` | Required for JSON documents. Up to 100 paths in dot notation, such as `[\"meta.content\", \"id\"]`. The model's `target_paths` also takes a list.           |\n| `returnSentenceScore` | `bool`      | Optional. Include sentence-level scores.                                                                                                               |\n\nPut these options inside the request dictionary, not in method keyword arguments.\nOmitted options use service-defined defaults. The SDK does not restrict model names\nor filter additional request fields.\n\nResponses expose optional `scores` and `meta` fields. Score entries can include\n`index`, `score`, `document`, and `sentenceScores`. Metadata can include\n`tokenUsage`, `latency`, `modelName`, and `modelVersion` through dictionary access,\nor `token_usage`, `latency`, `model_name`, and `model_version` as model attributes\non `SemanticRerankingMetaResult`.\n\nLatency fields `dataPreprocessTime`, `inferenceTime`, and `postProcessTime` contain\nnumeric milliseconds in the JSON response. The corresponding `LatencyResult` model\nattributes, `data_preprocess_duration`, `inference_duration`, and\n`post_process_duration`, are `datetime.timedelta` values. Dictionary-style access\nand `as_dict()` retain the numeric millisecond representation.\n\nEach sentence score has a nonnegative, zero-based `index` and a `score` in the\ninclusive range 0–1. Sentence indices are not capped at 2.\n\n### Multimodal embedding\n\nCall `client.get_embeddings(inputs=[...], model=\"microsoft-embedding-1-large\", ...)`\nwith plain dictionaries and an explicit model name. A request can contain at most\none text or query item and up to 8 images. Each input produces\nits own embedding; text and images are not fused into a single vector.\n\n```python\nresult = client.get_embeddings(\n    model=\"microsoft-embedding-1-large\",\n    inputs=[{\"id\": \"doc-1\", \"kind\": \"text\", \"content\": \"Invoice terms: net 30.\"}],\n    vector_kind=\"dense\",\n    dimensions=1536,\n    encoding_format=\"float\",\n    delivery=\"inline\",\n)\nprint(result.data[0].embedding)\n```\n\nFor a text-and-image request, supply the blob URL and a read-only, HTTPS-only user\ndelegation SAS signed by the Microsoft Entra identity calling the API:\n\n```python\nresult = client.get_embeddings(\n    model=\"microsoft-embedding-1-large\",\n    inputs=[\n        {\"id\": \"query-1\", \"kind\": \"query\", \"content\": \"When is the invoice due?\"},\n        {\n            \"id\": \"page-1\",\n            \"kind\": \"image\",\n            \"url\": os.environ[\"AZURE_DATA_AI_IMAGE_URL\"],\n            \"sasToken\": os.environ[\"AZURE_DATA_AI_IMAGE_SAS\"],\n        },\n    ],\n    vector_kind=\"dense_multi\",\n    encoding_format=\"float\",\n    delivery=\"inline\",\n)\n```\n\nThe blob URL must not include a query string. Inline image inputs are available\nonly where enabled by the endpoint. SAS values are credentials: never log them.\n\n`vector_kind` selects `\"dense\"`, `\"multi\"`, or `\"dense_multi\"`. Response items use\n`kind` to identify their model (`\"multimodal_dense\"`, `\"multimodal_multi\"`, or\n`\"multimodal_dense_multi\"`) and `vector_kind` for their vector format. Dense results\ncontain `embedding`; multi-vector results contain `multi_embedding` and `shape`.\nWith `encoding_format=\"base64\"`, vectors contain little-endian values of\n`output_data_kind`.\n\nText beyond the model's token limit is truncated with `truncated`, `input_tokens`,\nand a warning in `result.warnings`. Usage is available in `result.usage`.\n\nUse `delivery=\"link\"` to receive a read-only result-file link in `result.output`\ninstead of inline vectors. The link is valid for up to 15 minutes. A request\ncontaining images defaults to linked delivery where the endpoint supports it.\nThe [embedding sample][samples] demonstrates downloading the file and checking\nits `size_in_bytes` and `sha256` before reading the embeddings.\n\n## Examples\n\nSee the [samples][samples] for runnable sync and async examples.\n\n### Model selection and JSON documents\n\nThe TypeSpec example uses `semantic-reranker-v1` as a model name. Model availability\ndepends on the endpoint: use a model your endpoint supports, or omit `model` to use\nits default.\n\n```python\nimport json\n\nresult = client.semantic_rerank(\n    {\n        \"query\": \"capital of France\",\n        \"documents\": [\n            json.dumps({\"description\": \"Paris is the capital of France.\"}),\n            json.dumps({\"description\": \"Berlin is the capital of Germany.\"}),\n        ],\n        \"model\": \"semantic-reranker-v1\",\n        \"documentType\": \"json\",\n        \"targetPaths\": [\"description\"],\n        \"topK\": 1,\n        \"batchSize\": 2,\n        \"sort\": True,\n        \"returnDocuments\": True,\n        \"returnSentenceScore\": True,\n    }\n)\n\nmetadata = result.get(\"meta\", {})\nprint(metadata.get(\"modelName\"), metadata.get(\"modelVersion\"))\n```\n\n### Sentence-level scores\n\n```python\nresult = client.semantic_rerank(\n    {\n        \"query\": \"capital of France\",\n        \"documents\": [\"Paris is the capital of France. It is on the Seine.\"],\n        \"returnDocuments\": True,\n        \"returnSentenceScore\": True,\n    }\n)\n\nfor document in result.get(\"scores\", []):\n    for sentence in document.get(\"sentenceScores\", []):\n        print(document[\"index\"], sentence[\"index\"], sentence[\"score\"])\n```\n\n### Async\n\nInstall `aiohttp` separately to use the default async transport. Use an async\ntoken credential from `azure.identity.aio` if authenticating with Microsoft Entra.\n\n```python\nimport os\n\nfrom azure.core.credentials import AzureKeyCredential\nfrom azure.data.ai.aio import InferenceClient\n\nasync def rerank():\n    async with InferenceClient(\n        os.environ[\"AZURE_DATA_AI_ENDPOINT\"],\n        AzureKeyCredential(os.environ[\"AZURE_DATA_AI_KEY\"]),\n    ) as client:\n        return await client.semantic_rerank(\n            {\"query\": \"capital of France\", \"documents\": [\"Paris\", \"Berlin\"]}\n        )\n```\n\n### Response diagnostics and retries\n\nUse the standard Azure Core response hook to capture `X-Correlation-ID` for\nservice diagnostics:\n\n```python\nfrom azure.core.utils import case_insensitive_dict\n\nresponse_headers = case_insensitive_dict()\nresult = client.semantic_rerank(\n    {\"query\": \"capital of France\", \"documents\": [\"Paris\", \"Berlin\"]},\n    raw_response_hook=lambda response: response_headers.update(\n        response.http_response.headers\n    ),\n)\nprint(response_headers.get(\"X-Correlation-ID\"))\n```\n\nThe generated clients inherit Azure Core's native retry and timeout defaults.\nThese are not necessarily identical to the .NET SDK's defaults. Configure the\ndesired values when constructing the client:\n\n```python\nclient = InferenceClient(\n    endpoint,\n    credential,\n    retry_total=3,          # Use 0 to disable automatic retries.\n    retry_backoff_max=60,\n    connection_timeout=100,\n    read_timeout=100,\n)\n```\n\nAzure Core also supports separate `retry_connect`, `retry_read`, and `retry_status`\nlimits. For reranking POST requests, include `retry_on_methods=[\"POST\"]` on the\noperation call when retries should apply to statuses such as 429 and 502 even\nwithout `Retry-After`:\n\n```python\nresult = client.semantic_rerank(request, retry_on_methods=[\"POST\"])\n```\n\nA service `Retry-After` can require a wait longer than the calculated backoff cap.\nConnection/read timeouts are not an overall deadline including retries. Automatic\nservice-level .NET retry-default customization is not part of this generated baseline.\n\n## Troubleshooting\n\nUnsuccessful service responses raise `azure.core.exceptions.HttpResponseError`\nor a more specific Azure Core exception, such as `ClientAuthenticationError`.\nFor a JSON error response, inspect `error.response.json()[\"error\"]` to retrieve\nthe required `code` and `message` and any additional `ProblemDetails` fields.\nErrors can include a `target`, detailed errors, and nested `innererror` information.\nResponse headers retain `x-ms-error-code`, `X-Correlation-ID`, and `Retry-After`.\n\nDo not log credentials or sensitive document content. For HTTP 401/403, confirm\nthe credential type and that the key belongs to the endpoint with key-based\nauthentication enabled, or that the Entra token has the correct audience and\nresource permissions.\n\n## Next steps\n\nExplore the [samples][samples] to rerank text or JSON documents with API-key or\nMicrosoft Entra authentication. Adapt the request's model, target paths, and\nscoring options to your application's documents and endpoint.\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit https://cla.microsoft.com.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately (e.g., label,\ncomment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the\n[Microsoft Open Source Code of Conduct][code_of_conduct]. For more information,\nsee the Code of Conduct FAQ or contact opencode@microsoft.com with any\nadditional questions or comments.\n\n<!-- LINKS -->\n[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/\n[azure_sub]: https://azure.microsoft.com/free/\n[cosmos_reranker]: https://learn.microsoft.com/azure/cosmos-db/gen-ai/semantic-reranker\n[samples]: https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/dataai/azure-data-ai/samples/README.md\n",
+      "contentHash": "395a3217875593357f0bdd0d59231c53d7cdfabfe10118649e4bb037ebcf15bd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/README.md"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/tsp-location.yaml",
+      "text": "# Regeneration source for the generated Python SDK.\ndirectory: specification/inferenceservice/data-plane/InferenceService\ncommit: f7bbc2373296a6bcf156584abb02c1aa42bcf813\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: []\n",
+      "contentHash": "d67f6437eafd833e5c3ab4f04d7e6321de2c0ced780e7c756f0344186e150f38",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/dataai/azure-data-ai/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "a2870a14ef92a3da1cfe0ea65e1dd6aeaeda10eb003578ea79095bcbadaf1f7b",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "bf7134c85f16afb2727efc1b030c06a262c7c55855d4bb12f4b4ebbf9c242cc6",
+        "category": "Serialization",
+        "subtype": "Delimited array field encoding in dictionary request bodies",
+        "explanation": "The shared request preparer detects dictionary bodies with list-valued targetPaths, copies the dictionary, comma-delimited-serializes that field, and emits UTF-8 JSON bytes using the SDK encoder with read-only fields excluded. Both sync and async semantic_rerank overrides call it before delegating; other request forms pass through unchanged.",
+        "pattern": "delimited-string-model-codec",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Nonempty export lists expose generated-operation subclasses in both marked patch files, and their concrete overrides invoke the explicit serialization helper. The behavior is visible independently of the source TODO's claimed generator cause.",
+        "symbols": [
+          "azure.data.ai._operations._patch._prepare_semantic_rerank_request",
+          "azure.data.ai._operations._patch._InferenceClientOperationsMixin.semantic_rerank",
+          "azure.data.ai.aio._operations._patch._InferenceClientOperationsMixin.semantic_rerank"
+        ],
+        "evidence": [
+          {
+            "id": "d69b1fa24b17ae6b70cb6cb5b71152ea482b188c90a5d4029232f62ebfeeda57",
+            "startLine": 18,
+            "endLine": 32
+          },
+          {
+            "id": "d69b1fa24b17ae6b70cb6cb5b71152ea482b188c90a5d4029232f62ebfeeda57",
+            "startLine": 55,
+            "endLine": 62
+          },
+          {
+            "id": "8cd1029a78e1d0e60878e8488578c1af607ca792801bfa56ee14d70bad51f252",
+            "startLine": 14,
+            "endLine": 17
+          },
+          {
+            "id": "8cd1029a78e1d0e60878e8488578c1af607ca792801bfa56ee14d70bad51f252",
+            "startLine": 40,
+            "endLine": 47
+          }
+        ]
+      },
+      {
+        "key": "b205d281e31d3b6959838264352c8ca9de1f76191a72b6b1cfb68c7e031f7c9c",
+        "category": "Model overrides",
+        "subtype": "Typed error objects for detail entries",
+        "explanation": "The exported ProblemDetails subclass overrides its details field with a deserializer that wraps mapping entries with a truthy code or message in an ODataV4Format-derived _SerializableError and leaves other entries unchanged.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked model patch explicitly exports a subclass of the generated ProblemDetails and replaces its rest_field deserializer.",
+        "symbols": [
+          "ProblemDetails.details",
+          "_deserialize_details"
+        ],
+        "evidence": [
+          {
+            "id": "0c1f0d868c48642337b858832a58e6c081018ee0442e6cf7854dc2bd050ff764",
+            "startLine": 15,
+            "endLine": 17
+          },
+          {
+            "id": "0c1f0d868c48642337b858832a58e6c081018ee0442e6cf7854dc2bd050ff764",
+            "startLine": 61,
+            "endLine": 79
+          }
+        ]
+      },
+      {
+        "key": "9e63ee647ed2d9eb6dff3d61d4c78e214dfe7831b6bbaad4a7b66caac3e0e214",
+        "category": "Serialization",
+        "subtype": "Original error JSON preserved around mutable projections",
+        "explanation": "_SerializableError deep-copies the original JSON, removes an additional error member only from the OData projection input, and snapshots projected fields. Its as_dict starts from the original payload and updates only changed projected values, preserving unchanged extensions and absent/null distinctions. Recursive conversion handles OData errors, mappings, lists, and tuples, and ProblemDetails.as_dict applies it to the generated dictionary output.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete classes and functions in the marked models patch implement JSON round-tripping and override generated model serialization rather than re-exporting the generated type.",
+        "symbols": [
+          "_error_fields",
+          "_json_value",
+          "_SerializableError.__init__",
+          "_SerializableError.as_dict",
+          "ProblemDetails.as_dict"
+        ],
+        "evidence": [
+          {
+            "id": "0c1f0d868c48642337b858832a58e6c081018ee0442e6cf7854dc2bd050ff764",
+            "startLine": 20,
+            "endLine": 58
+          },
+          {
+            "id": "0c1f0d868c48642337b858832a58e6c081018ee0442e6cf7854dc2bd050ff764",
+            "startLine": 81,
+            "endLine": 88
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "bf7134c85f16afb2727efc1b030c06a262c7c55855d4bb12f4b4ebbf9c242cc6",
+        "status": "revised",
+        "reason": "The sync helper and both overrides support the described behavior, but the proposed delimited-string-model-codec pattern describes parsing or building a model from delimited text. Here a list-valued field in a dictionary request is serialized to a comma-delimited wire value before the generated operation is called. A request-field pattern is more precise; a generator could plausibly encode such a field without this patch, independently of the TODO's asserted cause.",
+        "finding": {
+          "key": "bf7134c85f16afb2727efc1b030c06a262c7c55855d4bb12f4b4ebbf9c242cc6",
+          "category": "Serialization",
+          "subtype": "Delimited array field encoding in dictionary request bodies",
+          "explanation": "For a dictionary request with a list-valued targetPaths field, the helper copies the dictionary, comma-delimited-serializes that field, and emits UTF-8 JSON bytes using the SDK encoder with read-only fields excluded. The synchronous and asynchronous semantic_rerank overrides call this helper before delegating to their generated operations; requests without that dictionary-list shape pass through the helper unchanged.",
+          "pattern": "delimited-array-request-field",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The nonempty export lists expose subclasses of generated operation mixins in both patch files. The synchronous patch defines the concrete request conversion helper, and both mixins override semantic_rerank to invoke it before their generated base operations.",
+          "symbols": [
+            "azure.data.ai._operations._patch._prepare_semantic_rerank_request",
+            "azure.data.ai._operations._patch._InferenceClientOperationsMixin.semantic_rerank",
+            "azure.data.ai.aio._operations._patch._InferenceClientOperationsMixin.semantic_rerank"
+          ],
+          "evidence": [
+            {
+              "id": "d69b1fa24b17ae6b70cb6cb5b71152ea482b188c90a5d4029232f62ebfeeda57",
+              "startLine": 18,
+              "endLine": 32
+            },
+            {
+              "id": "d69b1fa24b17ae6b70cb6cb5b71152ea482b188c90a5d4029232f62ebfeeda57",
+              "startLine": 55,
+              "endLine": 62
+            },
+            {
+              "id": "8cd1029a78e1d0e60878e8488578c1af607ca792801bfa56ee14d70bad51f252",
+              "startLine": 14,
+              "endLine": 17
+            },
+            {
+              "id": "8cd1029a78e1d0e60878e8488578c1af607ca792801bfa56ee14d70bad51f252",
+              "startLine": 40,
+              "endLine": 47
+            }
+          ]
+        }
+      },
+      {
+        "key": "b205d281e31d3b6959838264352c8ca9de1f76191a72b6b1cfb68c7e031f7c9c",
+        "status": "accepted",
+        "reason": "The exported ProblemDetails subclass declares a details field with a handwritten deserializer; that deserializer wraps qualifying mappings in the ODataV4Format-derived _SerializableError and leaves other values intact. The model-property-typed-projection pattern fits this changed property representation, and generating such typed projection is plausible. This decision does not assert how the unseen generated field was originally implemented."
+      },
+      {
+        "key": "9e63ee647ed2d9eb6dff3d61d4c78e214dfe7831b6bbaad4a7b66caac3e0e214",
+        "status": "accepted",
+        "reason": "The patch independently implements preservation of original error JSON around mutable OData projections and recursively converts projected values in ProblemDetails.as_dict. These are one coherent round-trip serialization behavior, distinct from the details property's typed deserialization. The model-json-serialization pattern and a plausible generator-addressable judgment fit; the comments about Azure Core are not needed to establish the behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: three patch files were captured from 27 eligible and 56 discovered files. An empty skipped list does not establish exhaustive source coverage.",
+      "The dictionary-field encoding helper is shared by sync and async overrides and is counted once as one behavior, with both call sites cited. Models, bytes, streams, and dictionaries without a list-valued targetPaths visibly pass through; no broader request validation or alternate content-type behavior is inferred.",
+      "The source TODO attributes dictionary encoding to a generator limitation, but that causal claim is not independently established by the supplied generated implementation and is not treated as fact.",
+      "Only the supplied patch implementations support findings. README authentication, embeddings, duration fields, retry settings, and other features are not counted without implementation evidence; dependencies and no-op patch_sdk scaffolding are not customizations.",
+      "The model projection and its JSON round-trip serialization are distinct behaviors with different affected symbol sets. The external ODataV4Format internals and generated ProblemDetails implementation are not supplied, so no additional base-class behavior is assumed.",
+      "Library metadata marks stable true while latestRelease and embedded project documentation indicate a beta/preview. This metadata inconsistency does not affect the source-bound findings.",
+      "Collection is partial: 3 of 27 eligible files were captured, so this assessment cannot establish that the package has no additional customizations.",
+      "Generated operation and generated ProblemDetails implementations, and public import wiring outside the three patch files, are not supplied. The patch subclasses, exports, and concrete overrides show handwritten behavior, but baseline differences and runtime wiring cannot be independently checked from this evidence."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "Python patch",
+      "contentHash": "9e157b1c7af9cee53dcdd17d9674293b4acb66ebbf9079fc84e791efd9b7a081"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/aio/_operations/_patch.py",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "Python patch",
+      "contentHash": "cd0084cff25c509ffffa51536e3b1a0f0a767c1ea56da20c78aa8b59ec81d121"
+    },
+    {
+      "path": "sdk/dataai/azure-data-ai/azure/data/ai/models/_patch.py",
+      "startLine": 1,
+      "endLine": 97,
+      "provenance": "Python patch",
+      "contentHash": "df99fe9c9364bfc746a3d5773e125e06f518f3555c932461829166380e31fe2a"
+    }
+  ]
+}

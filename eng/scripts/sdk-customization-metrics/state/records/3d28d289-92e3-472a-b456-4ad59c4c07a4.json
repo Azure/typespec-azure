@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "3d28d289-92e3-472a-b456-4ad59c4c07a4",
+  "observedAt": "2026-12-16T17:16:02.503Z",
+  "identity": "dotnet:azure.resourcemanager.cloudhealth:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.CloudHealth",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/cloudhealth/Azure.ResourceManager.CloudHealth"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "e531b601aa30c380b1ef99de61968c8897572e25"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 264,
+    "eligibleFiles": 238,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/cloudhealth/Azure.ResourceManager.CloudHealth/README.md",
+      "text": "# Microsoft Azure Cloud Health management client library for .NET\n\nAzure Monitor health models enable customers to monitor the health of their applications with ease and confidence. These models use the Azure-wide workload concept of Service Groups to infer the scope of workloads and provide out-of-the-box health criteria based on platform metrics for Azure resources. \n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Cloud Health management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.CloudHealth\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n* The samples require an existing resource group, the `Microsoft.CloudHealth` resource provider registered at subscription scope, and a region where the service is available.\n* Creating health models, entities, relationships, and submitting health reports requires write/action permissions, such as Contributor on the resource group. Reading health requires read access, such as Reader on the entity or a containing scope. Resource provider registration requires separate subscription-scoped permissions. See the [sample prerequisites](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#prerequisites).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n\n- [API References](https://learn.microsoft.com/rest/api/health-models/operation-groups?view=rest-health-models-2026-11-01).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\n### Create a health model\n\nCreate a health model in an existing resource group. Follow the [sample setup instructions](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#getting-started) to install Azure Identity and authenticate, then replace the placeholders below with your resource details.\n\n```csharp\nusing System;\nusing Azure;\nusing Azure.Core;\nusing Azure.Identity;\nusing Azure.ResourceManager;\nusing Azure.ResourceManager.CloudHealth;\nusing Azure.ResourceManager.Resources;\n\nvar client = new ArmClient(new DefaultAzureCredential());\nvar resourceGroup = client.GetResourceGroupResource(\n    ResourceGroupResource.CreateResourceIdentifier(\"<subscription-id>\", \"<resource-group>\"));\n\nvar model = (await resourceGroup.GetHealthModels().CreateOrUpdateAsync(\n    WaitUntil.Completed,\n    \"<health-model-name>\",\n    new HealthModelData(new AzureLocation(\"<enabled-region>\")))).Value;\n\nConsole.WriteLine($\"Health model ID: {model.Id}\");\n```\n\n`WaitUntil.Completed` waits for resource provisioning, not health evaluation. `Unknown` or unavailable health must not be treated as `Healthy`.\n\n### Full scenario\n\nContinue with the [full health models walkthrough](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md) for setup and all four scenarios:\n\n- [Create a health model](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#create-a-health-model).\n- [Create an entity in a health model and connect it to the root entity](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#create-an-entity-in-a-health-model).\n- [Push health status to an entity](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#push-health-status-to-an-entity).\n- [Get an entity's health](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/samples/Sample1_HealthModels.md#get-an-entitys-health).\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "c4db1e7a133cc4ed68f4f5d741e1e26360917433a3a8fc61ee318c483d976b8f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/README.md"
+    },
+    {
+      "path": "sdk/cloudhealth/Azure.ResourceManager.CloudHealth/src/Azure.ResourceManager.CloudHealth.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.CloudHealth</PackageId>\n    <Description>Azure Resource Manager client SDK for Azure resource provider CloudHealth.</Description>\n    <PackageTags>azure;management;arm;resource manager;cloudhealth</PackageTags>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "cec68fc8b1f2b69a1108dc6360783ecf778fda02c91e069f38410576e7730e43",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/src/Azure.ResourceManager.CloudHealth.csproj"
+    },
+    {
+      "path": "sdk/cloudhealth/Azure.ResourceManager.CloudHealth/tsp-location.yaml",
+      "text": "directory: specification/cloudhealth/resource-manager/Microsoft.CloudHealth/CloudHealth\ncommit: d72ef4244fd7865e0ea08a24e0d27e72f79d6c9d\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "faa0b1e38304f90c5c6a5f5543d83d332c6cc6b7c8b3a75552927faf4a57ad5e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/cloudhealth/Azure.ResourceManager.CloudHealth/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

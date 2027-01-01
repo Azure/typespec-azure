@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "id": "e92a6bc7-eb8e-4a8c-816e-4c1e4f6280c0",
+  "observedAt": "2026-12-16T21:39:52.367Z",
+  "identity": "dotnet:azure.data.ai:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Data.AI",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/dataai/Azure.Data.AI"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "44d787770c4088b563fcba1486a69f639f98786a"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 102,
+    "eligibleFiles": 87,
+    "capturedFiles": 6,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/EmbeddingOutput.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Text.Json;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n    // Uri can be absent; write JSON null instead of dereferencing it.\n    [CodeGenSerialization(nameof(Uri), SerializationValueHook = nameof(WriteUriValue))]\n    public partial class EmbeddingOutput\n    {\n        private void WriteUriValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            if (Uri == null)\n            {\n                writer.WriteNullValue();\n                return;\n            }\n            writer.WriteStringValue(Uri.AbsoluteUri);\n        }\n    }\n}\n",
+      "contentHash": "cd3f1c5049a751e001be16fb5a94d13b97951a4a2a84ef7f0aee6ba200214f24",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/EmbeddingOutput.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "kind": "handwritten-marker",
+      "id": "e54210096d68dfccbfa745d36500952611f2968fbbe702afe7182f69fbd83462"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/InferenceClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Diagnostics.CodeAnalysis;\nusing System.Text.Json;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n#pragma warning disable SCME0002\n    // The generated settings-based constructor assumes token authentication and casts\n    // InferenceClientSettings.CredentialProvider to TokenCredential. This service also\n    // supports API-key authentication, where the key lives in Credential.Key and no\n    // token provider is present, so the generated cast yields null and the bearer policy\n    // throws before a request is ever sent. The replacement below picks the policy that\n    // matches the configured credential.\n    [CodeGenSuppress(\"InferenceClient\", typeof(InferenceClientSettings))]\n    public partial class InferenceClient\n    {\n        /// <summary> Initializes a new instance of InferenceClient from a <see cref=\"InferenceClientSettings\"/>. </summary>\n        /// <param name=\"settings\"> The settings for InferenceClient. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"settings\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"settings\"/> does not carry a usable credential. </exception>\n        [Experimental(\"SCME0002\")]\n        public InferenceClient(InferenceClientSettings settings)\n            : this(CreateAuthenticationPolicy(settings), settings?.Endpoint, settings?.Options)\n        {\n        }\n\n        [Experimental(\"SCME0002\")]\n        private static HttpPipelinePolicy CreateAuthenticationPolicy(InferenceClientSettings settings)\n        {\n            Argument.AssertNotNull(settings, nameof(settings));\n\n            if (settings.CredentialProvider is TokenCredential tokenCredential)\n            {\n                return new BearerTokenAuthenticationPolicy(tokenCredential, AuthorizationScopes);\n            }\n\n            string key = settings.Credential?.Key;\n            if (!string.IsNullOrEmpty(key))\n            {\n                return new AzureKeyCredentialPolicy(new AzureKeyCredential(key), AuthorizationHeader);\n            }\n\n            throw new ArgumentException(\n                $\"The supplied {nameof(InferenceClientSettings)} does not contain a usable credential. Set either \"\n                + $\"{nameof(InferenceClientSettings.Credential)}.{nameof(CredentialSettings.TokenProvider)} for Microsoft Entra ID \"\n                + $\"authentication or {nameof(InferenceClientSettings.Credential)}.{nameof(CredentialSettings.Key)} for API key authentication.\",\n                nameof(settings));\n        }\n\n        /// <summary>\n        /// Embeds text, queries and document images using loosely typed items, for example anonymous objects or dictionaries.\n        /// Each item is serialized to JSON with <see cref=\"JsonSerializer\"/> using camelCase property and dictionary key naming and must produce\n        /// a JSON object with only the wire properties <c>kind</c> (optional, defaults to text), <c>id</c>, <c>content</c>, <c>url</c> and <c>sasToken</c>\n        /// (all optional, string values). C#-cased names such as <c>Content</c> map to the wire names and <see cref=\"EmbeddingContentKind\"/> values\n        /// are written as their string value. <see cref=\"JsonElement\"/> items must use the exact wire names. Unknown or duplicate properties are rejected.\n        /// <see cref=\"EmbeddingInput\"/> instances are used as-is.\n        /// </summary>\n        /// <param name=\"inputs\"> The items to embed. </param>\n        /// <param name=\"model\"> The model to use. </param>\n        /// <param name=\"vectorKind\"> The kind of vectors to return. </param>\n        /// <param name=\"dimensions\"> The number of dimensions of the returned vectors. </param>\n        /// <param name=\"multiVectorDimensions\"> The number of dimensions of multi-vector embeddings. </param>\n        /// <param name=\"maxVectorCount\"> The maximum number of vectors per item. </param>\n        /// <param name=\"outputDataKind\"> The data kind of the returned vectors. </param>\n        /// <param name=\"encodingFormat\"> The encoding format of the returned vectors. </param>\n        /// <param name=\"delivery\"> How results are delivered. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"model\"/>, <paramref name=\"inputs\"/> or one of its items is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"model\"/> is empty. An item is not a JSON object, has an unknown or duplicate property, or supplies a value of the wrong type (for example a <c>kind</c> that is not a non-empty string). A missing <c>kind</c> is allowed. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n#if NET5_0_OR_GREATER\n        [RequiresUnreferencedCode(\"Serializes arbitrary objects with reflection-based System.Text.Json; members of the item types might be trimmed.\")]\n        [RequiresDynamicCode(\"Serializes arbitrary objects with reflection-based System.Text.Json.\")]\n#endif\n        public virtual Response<EmbeddingResult> GetEmbeddings(IEnumerable<object> inputs, string model, EmbeddingVectorKind? vectorKind = default, int? dimensions = default, int? multiVectorDimensions = default, int? maxVectorCount = default, EmbeddingOutputDataKind? outputDataKind = default, EmbeddingEncodingFormat? encodingFormat = default, EmbeddingDelivery? delivery = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(model, nameof(model));\n            IEnumerable<EmbeddingInput> items = ConvertToContentItems(inputs, nameof(inputs));\n            return GetEmbeddings(items, model, vectorKind, dimensions, multiVectorDimensions, maxVectorCount, outputDataKind, encodingFormat, delivery, cancellationToken);\n        }\n\n        /// <summary>\n        /// Embeds text, queries and document images using loosely typed items, for example anonymous objects or dictionaries.\n        /// Each item is serialized to JSON with <see cref=\"JsonSerializer\"/> using camelCase property and dictionary key naming and must produce\n        /// a JSON object with only the wire properties <c>kind</c> (optional, defaults to text), <c>id</c>, <c>content</c>, <c>url</c> and <c>sasToken</c>\n        /// (all optional, string values). C#-cased names such as <c>Content</c> map to the wire names and <see cref=\"EmbeddingContentKind\"/> values\n        /// are written as their string value. <see cref=\"JsonElement\"/> items must use the exact wire names. Unknown or duplicate properties are rejected.\n        /// <see cref=\"EmbeddingInput\"/> instances are used as-is.\n        /// </summary>\n        /// <param name=\"inputs\"> The items to embed. </param>\n        /// <param name=\"model\"> The model to use. </param>\n        /// <param name=\"vectorKind\"> The kind of vectors to return. </param>\n        /// <param name=\"dimensions\"> The number of dimensions of the returned vectors. </param>\n        /// <param name=\"multiVectorDimensions\"> The number of dimensions of multi-vector embeddings. </param>\n        /// <param name=\"maxVectorCount\"> The maximum number of vectors per item. </param>\n        /// <param name=\"outputDataKind\"> The data kind of the returned vectors. </param>\n        /// <param name=\"encodingFormat\"> The encoding format of the returned vectors. </param>\n        /// <param name=\"delivery\"> How results are delivered. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token that can be used to cancel the operation. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"model\"/>, <paramref name=\"inputs\"/> or one of its items is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"model\"/> is empty. An item is not a JSON object, has an unknown or duplicate property, or supplies a value of the wrong type (for example a <c>kind</c> that is not a non-empty string). A missing <c>kind</c> is allowed. </exception>\n        /// <exception cref=\"RequestFailedException\"> Service returned a non-success status code. </exception>\n#if NET5_0_OR_GREATER\n        [RequiresUnreferencedCode(\"Serializes arbitrary objects with reflection-based System.Text.Json; members of the item types might be trimmed.\")]\n        [RequiresDynamicCode(\"Serializes arbitrary objects with reflection-based System.Text.Json.\")]\n#endif\n        public virtual async Task<Response<EmbeddingResult>> GetEmbeddingsAsync(IEnumerable<object> inputs, string model, EmbeddingVectorKind? vectorKind = default, int? dimensions = default, int? multiVectorDimensions = default, int? maxVectorCount = default, EmbeddingOutputDataKind? outputDataKind = default, EmbeddingEncodingFormat? encodingFormat = default, EmbeddingDelivery? delivery = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(model, nameof(model));\n            IEnumerable<EmbeddingInput> items = ConvertToContentItems(inputs, nameof(inputs));\n            return await GetEmbeddingsAsync(items, model, vectorKind, dimensions, multiVectorDimensions, maxVectorCount, outputDataKind, encodingFormat, delivery, cancellationToken).ConfigureAwait(false);\n        }\n\n#if NET5_0_OR_GREATER\n        [RequiresUnreferencedCode(\"Serializes arbitrary objects with reflection-based System.Text.Json; members of the item types might be trimmed.\")]\n        [RequiresDynamicCode(\"Serializes arbitrary objects with reflection-based System.Text.Json.\")]\n#endif\n        private static List<EmbeddingInput> ConvertToContentItems(IEnumerable<object> inputs, string paramName)\n        {\n            Argument.AssertNotNull(inputs, paramName);\n\n            List<EmbeddingInput> items = new();\n            int index = 0;\n            foreach (object item in inputs)\n            {\n                if (item == null)\n                {\n                    throw new ArgumentNullException(paramName, $\"Item at index {index} is null.\");\n                }\n                items.Add(item as EmbeddingInput ?? ConvertToContentItem(item, paramName, index));\n                index++;\n            }\n            return items;\n        }\n\n#if NET5_0_OR_GREATER\n        [RequiresUnreferencedCode(\"Serializes arbitrary objects with reflection-based System.Text.Json; members of the item types might be trimmed.\")]\n        [RequiresDynamicCode(\"Serializes arbitrary objects with reflection-based System.Text.Json.\")]\n#endif\n        private static EmbeddingInput ConvertToContentItem(object item, string paramName, int index)\n        {\n            // Raw JsonElement values must already use the exact wire names; every other object is\n            // serialized with camelCase naming so C#-cased members map to the wire names.\n            byte[] json;\n            try\n            {\n                json = item is JsonElement element\n                    ? JsonSerializer.SerializeToUtf8Bytes(element)\n                    : JsonSerializer.SerializeToUtf8Bytes(item, item.GetType(), s_untypedInputOptions);\n            }\n            catch (InvalidOperationException ex)\n            {\n                throw new ArgumentException($\"Item at index {index} of type '{item.GetType().Name}' could not be serialized. Canonical camelCase property names must be unique.\", paramName, ex);\n            }\n\n            using JsonDocument document = JsonDocument.Parse(json);\n            JsonElement root = document.RootElement;\n            if (root.ValueKind != JsonValueKind.Object)\n            {\n                throw new ArgumentException($\"Item at index {index} must serialize to a JSON object but serialized to {root.ValueKind}.\", paramName);\n            }\n\n            HashSet<string> seen = new(StringComparer.Ordinal);\n            foreach (JsonProperty property in root.EnumerateObject())\n            {\n                if (Array.IndexOf(s_untypedInputProperties, property.Name) < 0)\n                {\n                    throw new ArgumentException($\"Item at index {index} has an unknown property '{property.Name}'. Supported properties are: {string.Join(\", \", s_untypedInputProperties)}.\", paramName);\n                }\n                if (!seen.Add(property.Name))\n                {\n                    throw new ArgumentException($\"Item at index {index} specifies the property '{property.Name}' more than once.\", paramName);\n                }\n            }\n\n            if (root.TryGetProperty(\"kind\", out JsonElement kind) && (kind.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(kind.GetString())))\n            {\n                throw new ArgumentException($\"Item at index {index} has a 'kind' property that must be a non-empty string when supplied.\", paramName);\n            }\n\n            foreach (string name in new[] { \"id\", \"content\", \"url\", \"sasToken\" })\n            {\n                if (root.TryGetProperty(name, out JsonElement value) && value.ValueKind != JsonValueKind.String && value.ValueKind != JsonValueKind.Null)\n                {\n                    throw new ArgumentException($\"Property '{name}' of the item at index {index} must be a string.\", paramName);\n                }\n            }\n\n            return EmbeddingInput.DeserializeEmbeddingInput(root, ModelReaderWriterOptions.Json);\n        }\n\n        private static readonly string[] s_untypedInputProperties = { \"kind\", \"id\", \"content\", \"url\", \"sasToken\" };\n\n        private static readonly JsonSerializerOptions s_untypedInputOptions = new()\n        {\n            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,\n            DictionaryKeyPolicy = JsonNamingPolicy.CamelCase,\n            Converters = { new EmbeddingContentKindJsonConverter() },\n        };\n\n        private sealed class EmbeddingContentKindJsonConverter : System.Text.Json.Serialization.JsonConverter<EmbeddingContentKind>\n        {\n            public override EmbeddingContentKind Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)\n                => throw new NotSupportedException();\n\n            public override void Write(Utf8JsonWriter writer, EmbeddingContentKind value, JsonSerializerOptions options)\n                => writer.WriteStringValue(value.ToString());\n        }\n    }\n\n#pragma warning restore SCME0002\n}\n",
+      "contentHash": "784ecc363d974d5e63bd9deec74027ddc14ebf96d7e4bd739ade05177107bb31",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/InferenceClient.cs",
+      "startLine": 1,
+      "endLine": 225,
+      "kind": "handwritten-marker",
+      "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/InferenceModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n    // The generator derives the model factory name from the package name\n    // (Azure.Data.AI -> AIModelFactory), which is too generic. Rename it to align\n    // with the InferenceClient surface.\n    [CodeGenType(\"AIModelFactory\")]\n    [CodeGenSuppress(\"EmbeddingItem\", typeof(string), typeof(int), typeof(string))]\n    [CodeGenSuppress(\"EmbeddingUsage\", typeof(string), typeof(long?), typeof(long?))]\n    public static partial class InferenceModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Azure.Data.AI.EmbeddingItem\"/>. </summary>\n        /// <param name=\"kind\"> The discriminator value. </param>\n        /// <param name=\"index\"> The index of the embedding. </param>\n        /// <param name=\"id\"> The embedding identifier. </param>\n        /// <returns> A new <see cref=\"Azure.Data.AI.EmbeddingItem\"/> instance for mocking. </returns>\n        public static EmbeddingItem EmbeddingItem(string kind = default, int index = default, string id = default)\n        {\n            return new UnknownEmbeddingItem(kind == null ? default(EmbeddingDataKind) : new EmbeddingDataKind(kind), index, id, additionalBinaryDataProperties: null);\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"Azure.Data.AI.EmbeddingUsage\"/>. </summary>\n        /// <param name=\"kind\"> The discriminator value. </param>\n        /// <param name=\"promptTokens\"> The number of prompt tokens. </param>\n        /// <param name=\"totalTokens\"> The total number of tokens. </param>\n        /// <returns> A new <see cref=\"Azure.Data.AI.EmbeddingUsage\"/> instance for mocking. </returns>\n        public static EmbeddingUsage EmbeddingUsage(string kind = default, long? promptTokens = default, long? totalTokens = default)\n        {\n            return new UnknownEmbeddingUsage(kind == null ? default(EmbeddingUsageKind) : new EmbeddingUsageKind(kind), promptTokens, totalTokens, additionalBinaryDataProperties: null);\n        }\n    }\n}\n",
+      "contentHash": "e2888ca502eb72d51d1f6c52f396f0d91cbde293df9607d9eb0f86b0f72f043e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/InferenceModelFactory.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "kind": "handwritten-marker",
+      "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseAndMultiVectorEmbedding.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Text.Json;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n    [CodeGenSerialization(nameof(Embedding), SerializationValueHook = nameof(WriteEmbeddingValue))]\n    [CodeGenSerialization(nameof(MultiEmbedding), SerializationValueHook = nameof(WriteMultiEmbeddingValue))]\n    public partial class MultimodalDenseAndMultiVectorEmbedding\n    {\n        private void WriteEmbeddingValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n            => WriteRawOrNull(writer, Embedding);\n\n        private void WriteMultiEmbeddingValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n            => WriteRawOrNull(writer, MultiEmbedding);\n\n        private static void WriteRawOrNull(Utf8JsonWriter writer, BinaryData value)\n        {\n            if (value == null)\n            {\n                writer.WriteNullValue();\n                return;\n            }\n#if NET6_0_OR_GREATER\n            writer.WriteRawValue(value);\n#else\n            using (JsonDocument document = JsonDocument.Parse(value))\n            {\n                JsonSerializer.Serialize(writer, document.RootElement);\n            }\n#endif\n        }\n    }\n}\n",
+      "contentHash": "ffb5895d4d0b518de48056927123ac833ff3725c8227baaaf19c0575f60b9e60",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseAndMultiVectorEmbedding.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "handwritten-marker",
+      "id": "7a3d050d3c2279bf46194dc44aee56632ce424e3592cd30f3b9931b7f3068e64"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseEmbedding.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\nusing System.Text.Json;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n    [CodeGenSerialization(nameof(Embedding), SerializationValueHook = nameof(WriteEmbeddingValue))]\n    public partial class MultimodalDenseEmbedding\n    {\n        private void WriteEmbeddingValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            if (Embedding == null)\n            {\n                writer.WriteNullValue();\n                return;\n            }\n#if NET6_0_OR_GREATER\n            writer.WriteRawValue(Embedding);\n#else\n            using (JsonDocument document = JsonDocument.Parse(Embedding))\n            {\n                JsonSerializer.Serialize(writer, document.RootElement);\n            }\n#endif\n        }\n    }\n}\n",
+      "contentHash": "b4484b08ba2a5154b1d9c277056688f042812899d4e2d40d604b8245ba22b3d9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseEmbedding.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "kind": "handwritten-marker",
+      "id": "dffa2cbc1c4de5ac5daf27588f57e116d20845aefd85725d07198b7de29e9974"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalMultiVectorEmbedding.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.ClientModel.Primitives;\nusing System.Text.Json;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Data.AI\n{\n    [CodeGenSerialization(nameof(MultiEmbedding), SerializationValueHook = nameof(WriteMultiEmbeddingValue))]\n    public partial class MultimodalMultiVectorEmbedding\n    {\n        private void WriteMultiEmbeddingValue(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            if (MultiEmbedding == null)\n            {\n                writer.WriteNullValue();\n                return;\n            }\n#if NET6_0_OR_GREATER\n            writer.WriteRawValue(MultiEmbedding);\n#else\n            using (JsonDocument document = JsonDocument.Parse(MultiEmbedding))\n            {\n                JsonSerializer.Serialize(writer, document.RootElement);\n            }\n#endif\n        }\n    }\n}\n",
+      "contentHash": "265bb117e772b35f52479629bb79b89b0e1e127639b402f2c1a15d9d92eb7ec7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Customization/MultimodalMultiVectorEmbedding.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "kind": "handwritten-marker",
+      "id": "cfe0141ba593993f514eddf72f4e964240205f9cefedfce24c6bc59997d2b523"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/dataai/Azure.Data.AI/README.md",
+      "text": "# Azure Data AI client library for .NET\n\nAzure.Data.AI provides semantic reranking and multimodal embedding operations for .NET applications.\n\nVersion `1.1.0-beta.1` is a preview release that defaults to service API version `2026-11-01-preview`.\nFor semantic reranking against the stable API, configure `InferenceClientOptions.ServiceVersion.V2026_10_30`.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Data.AI --prerelease\n```\n\nTo select only stable package versions, omit `--prerelease`:\n\n```dotnetcli\ndotnet add package Azure.Data.AI\n```\n\n### Prerequisites\n\n- `Azure.Core` version 1.64.0 or later. This dependency is installed automatically; if your application references `Azure.Core` directly or pins it through central package management, update that reference to at least 1.64.0.\n- You must have a [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n- A Semantic Reranker endpoint.\n- Either an API key or a Microsoft Entra identity assigned the **Semantic Reranker User** role on the `Microsoft.InferenceService/inferenceAccounts` resource.\n\n### Authenticate the client\n\nCreate a client with an API key:\n\n```C# Snippet:SemanticReranker_CreateClient\nUri endpoint = new Uri(\"<semantic-reranker-endpoint>\");\nAzureKeyCredential credential = new AzureKeyCredential(\"<api-key>\");\nInferenceClient client = new InferenceClient(endpoint, credential);\n```\n\nOr authenticate with a `TokenCredential`, such as `DefaultAzureCredential` from\n[`Azure.Identity`](https://learn.microsoft.com/dotnet/api/overview/azure/identity-readme):\n\n```C#\nUri endpoint = new Uri(\"<semantic-reranker-endpoint>\");\nInferenceClient client = new InferenceClient(endpoint, new DefaultAzureCredential());\n```\n\nThe generated bearer-token policy requests the `https://dbinference.azure.com/.default` scope.\n\n## Key concepts\n\nUse `InferenceClient.SemanticRerank` or `SemanticRerankAsync` to rerank documents directly.\nPass a `SemanticRerankingContent` instance and read the scores and `Metadata` from\nthe returned `SemanticRerankingResult`. For JSON documents, set `DocumentType` to\n`SemanticRerankingDocumentType.Json` and add up to 100 property paths to the\n`TargetPaths` collection; the client serializes them as a comma-separated string.\nThe API contract specifies a maximum of 100 paths.\n\nUse `InferenceClient.GetEmbeddings` or `GetEmbeddingsAsync` to embed text, queries, or document images.\nRequest settings are named method arguments; no request options object is required.\nThe `model` argument is required for both typed and anonymous inputs. Embedding\n`modelVersion` is not part of the embedding API and is omitted from requests;\nlegacy service responses that include it can still be read. These behaviors\nare generated from the preview specification. Semantic reranking's\n`Metadata.ModelVersion` is unchanged.\nEmbedding model availability and image input support depend on the endpoint.\n\n## Examples\n\n### Multimodal embeddings with anonymous inputs\n\nThe .NET overloads accept anonymous objects or dictionaries using the JSON property names\n`kind`, `id`, `content`, `url`, and `sasToken`. Omit `kind` for text, or set it to `query` or `image`.\nAnonymous members and dictionary keys can also use PascalCase, and `kind` accepts\n`EmbeddingContentKind` values. Unknown or duplicate properties are rejected before sending.\n`JsonElement` inputs must use the exact JSON property names.\nSettings stay as named arguments and the response is typed.\nFor image inputs, authenticate `client` with Microsoft Entra ID and provide a caller-signed\nuser-delegation SAS for the image blob.\n\n```C# Snippet:Inference_GetMultimodalEmbeddings\nResponse<EmbeddingResult> response = await client.GetEmbeddingsAsync(\n    inputs: new object[]\n    {\n        new\n        {\n            id = \"map-question\",\n            kind = \"query\",\n            content = \"Which walking route follows the lake?\"\n        },\n        new\n        {\n            id = \"trail-map\",\n            kind = \"image\",\n            url = imageBlobUrl,\n            sasToken = imageSasToken\n        }\n    },\n    model: \"microsoft-embedding-1-large\",\n    dimensions: 2560,\n    delivery: EmbeddingDelivery.Inline);\n\nEmbeddingResult result = response.Value;\n```\n\nUse a model and dimension supported by your endpoint. Omit `dimensions` to use the\nmodel's native width. Each input produces a separate embedding, not a fused query/image embedding.\nAnonymous inputs use reflection-based JSON serialization; trimmed or Native AOT applications\nshould use the typed `EmbeddingInput` overloads instead. These inputs have a parameterless\nconstructor and optional `ContentKind`, so text inputs only need `Content`. `EmbeddingResult` exposes generic\n`EmbeddingItem` and `EmbeddingUsage` bases; cast to the concrete multimodal models to access their\nvector payloads and modality-specific metadata.\n\nSee [Semantic reranking](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/dataai/Azure.Data.AI/samples/Sample1_SemanticReranking.md).\n\n## Troubleshooting\n\nService operations throw `RequestFailedException` when the service returns a non-success status code.\n\n## Next steps\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (for example, label, comment). Follow the instructions provided by the bot. You'll only need to do this action once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any other questions or comments.\n",
+      "contentHash": "46ef09f68ebe11b5ce90aa1741c2349e84668ebda6d4e5ed4efeb2add3caf10d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/README.md"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Azure.Data.AI.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the Azure.Data.AI client library for developing .NET applications with rich experience.</Description>\n    <AssemblyTitle>SDK Code Generation Azure.Data.AI</AssemblyTitle>\n    <Version>1.1.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.0</ApiCompatVersion>\n    <PackageTags>Azure.Data.AI</PackageTags>\n    <GenerateDocumentationFile>true</GenerateDocumentationFile>\n    <GenerateAPIListing>true</GenerateAPIListing>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureKeyCredentialPolicy.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)RawRequestUriBuilder.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)TypeFormatters.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)RequestHeaderExtensions.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AppContextSwitchHelper.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ClientDiagnostics.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)DiagnosticScopeFactory.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)DiagnosticScope.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)HttpMessageSanitizer.cs\" LinkBase=\"Shared/Core\" />\n    <Compile Include=\"$(AzureCoreSharedSources)TrimmingAttribute.cs\" LinkBase=\"Shared/Core\" />\n  </ItemGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n</Project>\n",
+      "contentHash": "b0ec4d88d0cbb205a5d8cdb55b212cf3cbd382747107058ba6ba259899dad8b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/src/Azure.Data.AI.csproj"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/tsp-location.yaml",
+      "text": "directory: specification/inferenceservice/data-plane/InferenceService\ncommit: f7bbc2373296a6bcf156584abb02c1aa42bcf813\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json",
+      "contentHash": "7038a2b3aa98d1baf2b37639a640a288a44c9dd89aa0c0db93df1cac8872db23",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/dataai/Azure.Data.AI/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "957fc41a66fb4039d21ebbeb349008f8bcf2106f57c22796a91c4b4dd7bd7284",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "1c3a72530f0d0425331cdecc2e30e371dd37d96ea6921b45a48bfb476fc2f3b3",
+        "category": "Serialization",
+        "subtype": "Null-aware URI value writer",
+        "explanation": "Overrides serialization of EmbeddingOutput.Uri to emit JSON null when absent and the absolute URI string otherwise.",
+        "pattern": "conditional-field-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The partial outside Generated explicitly attaches a CodeGenSerialization value hook and implements its null check and writer calls.",
+        "symbols": [
+          "EmbeddingOutput.WriteUriValue"
+        ],
+        "evidence": [
+          {
+            "id": "e54210096d68dfccbfa745d36500952611f2968fbbe702afe7182f69fbd83462",
+            "startLine": 11,
+            "endLine": 23
+          }
+        ]
+      },
+      {
+        "key": "b3664093afd19d005c696e3e7d14691c2f5713420025433365a66c9455abd0e4",
+        "category": "Auth",
+        "subtype": "Settings-based credential policy selection",
+        "explanation": "Replaces the settings constructor with an experimental overload that selects bearer-token authentication for a TokenCredential, otherwise API-key header authentication for a nonempty key, and rejects null settings or unusable credentials.",
+        "pattern": "credential-auth-policy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Customization partial suppresses the generated settings constructor and explicitly implements credential-sensitive policy selection.",
+        "symbols": [
+          "InferenceClient.InferenceClient",
+          "InferenceClient.CreateAuthenticationPolicy"
+        ],
+        "evidence": [
+          {
+            "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+            "startLine": 27,
+            "endLine": 61
+          }
+        ]
+      },
+      {
+        "key": "2395f84deeaf732122e436fef1d252d535cf761bf6cf37220cd8bbf23f0b128e",
+        "category": "Convenience methods",
+        "subtype": "Anonymous and dictionary embedding inputs",
+        "explanation": "Adds sync/async GetEmbeddings overloads accepting IEnumerable<object>, validates the required model, materializes typed inputs while rejecting null items, reuses existing EmbeddingInput instances, and forwards named embedding settings and cancellation to typed overloads. Reflection-based overloads carry trimming and dynamic-code warnings on applicable frameworks.",
+        "pattern": "alternative-input-forms",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The overloads and object-to-input materialization helper are explicitly implemented in src/Customization outside Generated.",
+        "symbols": [
+          "InferenceClient.GetEmbeddings",
+          "InferenceClient.GetEmbeddingsAsync",
+          "InferenceClient.ConvertToContentItems"
+        ],
+        "evidence": [
+          {
+            "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+            "startLine": 84,
+            "endLine": 93
+          },
+          {
+            "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+            "startLine": 116,
+            "endLine": 147
+          }
+        ]
+      },
+      {
+        "key": "d36f1a5bc47665d1f7fbb88d14ee99217593b5ac30493b8522cfd2b7c7cbdfb9",
+        "category": "Serialization",
+        "subtype": "JSON input normalization and validation",
+        "explanation": "Serializes arbitrary inputs with camelCase property/dictionary naming and string-valued EmbeddingContentKind conversion, while JsonElement inputs retain exact names. Requires a JSON object; rejects unknown/duplicate properties, empty or non-string kind, and non-string/non-null id/content/url/sasToken values before deserializing EmbeddingInput. Rewraps InvalidOperationException from serialization with indexed argument guidance.",
+        "pattern": "input-validation-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit validator, serializer options and write-only enum converter are implemented outside Generated in the client partial.",
+        "symbols": [
+          "InferenceClient.ConvertToContentItem",
+          "InferenceClient.s_untypedInputProperties",
+          "InferenceClient.s_untypedInputOptions",
+          "InferenceClient.EmbeddingContentKindJsonConverter"
+        ],
+        "evidence": [
+          {
+            "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+            "startLine": 149,
+            "endLine": 203
+          },
+          {
+            "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+            "startLine": 205,
+            "endLine": 221
+          }
+        ]
+      },
+      {
+        "key": "8d068f0e1581fbc4f235c33761fde70cb3147dd658f9ec02135990a6feb759a7",
+        "category": "Model overrides",
+        "subtype": "Model factory type rename",
+        "explanation": "Maps the generated AIModelFactory type to the public InferenceModelFactory name.",
+        "pattern": "model-type-rename",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Customization partial explicitly applies CodeGenType(\"AIModelFactory\") to InferenceModelFactory.",
+        "symbols": [
+          "InferenceModelFactory"
+        ],
+        "evidence": [
+          {
+            "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742",
+            "startLine": 8,
+            "endLine": 14
+          }
+        ]
+      },
+      {
+        "key": "22d7c76f4daa5972f1cd96e95a9279641757c9332e524b40b7cbf728b979297c",
+        "category": "Model overrides",
+        "subtype": "Polymorphic base model factory",
+        "explanation": "Replaces the EmbeddingItem factory signature with construction of UnknownEmbeddingItem, converting a non-null discriminator string to EmbeddingDataKind and using its default value for null.",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial suppresses the exact factory signature and supplies the UnknownEmbeddingItem constructor call.",
+        "symbols": [
+          "InferenceModelFactory.EmbeddingItem"
+        ],
+        "evidence": [
+          {
+            "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742",
+            "startLine": 12,
+            "endLine": 12
+          },
+          {
+            "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742",
+            "startLine": 16,
+            "endLine": 24
+          }
+        ]
+      },
+      {
+        "key": "60299cb62e4a594fb932a4fdf3d3ca3fcaefeac9511baa08f57770f36592ae1e",
+        "category": "Model overrides",
+        "subtype": "Polymorphic base model factory",
+        "explanation": "Replaces the EmbeddingUsage factory signature with construction of UnknownEmbeddingUsage, converting a non-null discriminator string to EmbeddingUsageKind and forwarding nullable token counts.",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory partial outside Generated suppresses the matching generated signature and explicitly constructs the unknown variant.",
+        "symbols": [
+          "InferenceModelFactory.EmbeddingUsage"
+        ],
+        "evidence": [
+          {
+            "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742",
+            "startLine": 13,
+            "endLine": 13
+          },
+          {
+            "id": "6dc850279ac0172dc552d8cc8dbcb5758070d448e32522fd6bb12dcd234c2742",
+            "startLine": 26,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "354f3361d17c1208714b7e216239293fe68a2ac6766406c7c2c34f51514d90df",
+        "category": "Serialization",
+        "subtype": "Raw JSON payload value writers",
+        "explanation": "Overrides both Embedding and MultiEmbedding writers to emit JSON null for absent BinaryData or its raw JSON value otherwise. On older frameworks, parses the value as JsonDocument and serializes its root instead of using WriteRawValue.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Two CodeGenSerialization value hooks and their shared raw-or-null helper are implemented under src/Customization outside Generated.",
+        "symbols": [
+          "MultimodalDenseAndMultiVectorEmbedding.WriteEmbeddingValue",
+          "MultimodalDenseAndMultiVectorEmbedding.WriteMultiEmbeddingValue",
+          "MultimodalDenseAndMultiVectorEmbedding.WriteRawOrNull"
+        ],
+        "evidence": [
+          {
+            "id": "7a3d050d3c2279bf46194dc44aee56632ce424e3592cd30f3b9931b7f3068e64",
+            "startLine": 11,
+            "endLine": 36
+          }
+        ]
+      },
+      {
+        "key": "9e90baeec15aefff86b125bd3d5ceda8f4bff78769e100fb30c98df0af722473",
+        "category": "Serialization",
+        "subtype": "Raw JSON payload value writer",
+        "explanation": "Overrides Embedding serialization to write explicit null or raw JSON; uses JsonDocument plus root serialization on frameworks without the NET6_0_OR_GREATER branch.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-Generated partial explicitly registers and implements the property value hook.",
+        "symbols": [
+          "MultimodalDenseEmbedding.WriteEmbeddingValue"
+        ],
+        "evidence": [
+          {
+            "id": "dffa2cbc1c4de5ac5daf27588f57e116d20845aefd85725d07198b7de29e9974",
+            "startLine": 10,
+            "endLine": 28
+          }
+        ]
+      },
+      {
+        "key": "3b36f08084229c695cefbbbb5a43f913511e8783cb001b1c2cca272972baec08",
+        "category": "Serialization",
+        "subtype": "Raw JSON payload value writer",
+        "explanation": "Overrides MultiEmbedding serialization to write explicit null or raw JSON; uses JsonDocument plus root serialization on frameworks without the NET6_0_OR_GREATER branch.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Customization partial registers a CodeGenSerialization value hook and supplies its writer implementation outside Generated.",
+        "symbols": [
+          "MultimodalMultiVectorEmbedding.WriteMultiEmbeddingValue"
+        ],
+        "evidence": [
+          {
+            "id": "cfe0141ba593993f514eddf72f4e964240205f9cefedfce24c6bc59997d2b523",
+            "startLine": 10,
+            "endLine": 28
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "1c3a72530f0d0425331cdecc2e30e371dd37d96ea6921b45a48bfb476fc2f3b3",
+        "status": "accepted",
+        "reason": "The non-Generated partial registers a value hook for Uri and its writer explicitly emits JSON null for a missing URI or Uri.AbsoluteUri otherwise. The supplied lines support the proposed serialization behavior, symbol, and conditional-field pattern."
+      },
+      {
+        "key": "b3664093afd19d005c696e3e7d14691c2f5713420025433365a66c9455abd0e4",
+        "status": "accepted",
+        "reason": "CodeGenSuppress targets the settings constructor; the replacement chooses a bearer policy for TokenCredential or a key policy for a nonempty Credential.Key and throws for missing credentials. This is a credential-type policy choice, although the generated constructor's alleged failure is not independently established by the supplied code."
+      },
+      {
+        "key": "2395f84deeaf732122e436fef1d252d535cf761bf6cf37220cd8bbf23f0b128e",
+        "status": "accepted",
+        "reason": "Both handwritten IEnumerable<object> overloads validate model, pass their inputs through ConvertToContentItems, and forward settings to the typed overloads; that helper rejects null items and reuses EmbeddingInput instances. The #if-guarded attributes support the trimming/dynamic-code qualification. This finding concerns the additional public input form and dispatch, distinct from the JSON conversion and validation in the next proposal."
+      },
+      {
+        "key": "d36f1a5bc47665d1f7fbb88d14ee99217593b5ac30493b8522cfd2b7c7cbdfb9",
+        "status": "revised",
+        "reason": "The conversion and schema checks are independently visible, but whether a generator could generally emit this bespoke validation for arbitrary object inputs is not established; change generatorAddressable from yes to unclear. This is the JSON normalization/validation behavior, rather than the separate public overload and forwarding behavior.",
+        "finding": {
+          "key": "d36f1a5bc47665d1f7fbb88d14ee99217593b5ac30493b8522cfd2b7c7cbdfb9",
+          "category": "Serialization",
+          "subtype": "Untyped embedding input JSON conversion and validation",
+          "explanation": "Converts non-EmbeddingInput objects to camelCase JSON (preserving JsonElement property names), stringifies EmbeddingContentKind, rejects non-object or unsupported and duplicate properties and invalid property value kinds, then deserializes EmbeddingInput; wraps serialization InvalidOperationException with item-index context.",
+          "pattern": "input-validation-helper",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The non-Generated InferenceClient partial implements the object-to-JSON validator, serializer options, and enum converter explicitly.",
+          "symbols": [
+            "InferenceClient.ConvertToContentItem",
+            "InferenceClient.s_untypedInputProperties",
+            "InferenceClient.s_untypedInputOptions",
+            "InferenceClient.EmbeddingContentKindJsonConverter"
+          ],
+          "evidence": [
+            {
+              "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+              "startLine": 149,
+              "endLine": 203
+            },
+            {
+              "id": "e615d0ef85483be6e770669e69fe5c6cac89a8f4db22509159a63aabf20905f6",
+              "startLine": 205,
+              "endLine": 221
+            }
+          ]
+        }
+      },
+      {
+        "key": "8d068f0e1581fbc4f235c33761fde70cb3147dd658f9ec02135990a6feb759a7",
+        "status": "accepted",
+        "reason": "The non-Generated partial declares InferenceModelFactory with CodeGenType(\"AIModelFactory\"), supporting a public type-name override. The motivation in the source comment is not needed to establish the mapping."
+      },
+      {
+        "key": "22d7c76f4daa5972f1cd96e95a9279641757c9332e524b40b7cbf728b979297c",
+        "status": "accepted",
+        "reason": "A signature-specific CodeGenSuppress precedes a handwritten EmbeddingItem factory method that constructs UnknownEmbeddingItem and handles the optional discriminator. Its distinct factory symbol and cited lines support one model-factory instance."
+      },
+      {
+        "key": "60299cb62e4a594fb932a4fdf3d3ca3fcaefeac9511baa08f57770f36592ae1e",
+        "status": "accepted",
+        "reason": "A separate signature-specific CodeGenSuppress and handwritten EmbeddingUsage factory method construct UnknownEmbeddingUsage with converted discriminator and forwarded token counts. The distinct factory symbol supports a separate instance."
+      },
+      {
+        "key": "354f3361d17c1208714b7e216239293fe68a2ac6766406c7c2c34f51514d90df",
+        "status": "revised",
+        "reason": "These property-specific hooks do not replace a whole model JSON reader or writer as the proposed model-json-serialization pattern describes. Their reusable shape is writing BinaryData fields as raw JSON values (or explicit null), including the older-framework fallback; use one pattern shared with the two following proposals.",
+        "finding": {
+          "key": "354f3361d17c1208714b7e216239293fe68a2ac6766406c7c2c34f51514d90df",
+          "category": "Serialization",
+          "subtype": "BinaryData fields written as raw JSON",
+          "explanation": "The Embedding and MultiEmbedding value hooks share a writer that emits explicit null for absent BinaryData and raw JSON otherwise, parsing and serializing the JSON root on frameworks without WriteRawValue.",
+          "pattern": "raw-json-binarydata-field",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Two CodeGenSerialization value hooks and their shared writer are defined in the partial under src/Customization rather than Generated.",
+          "symbols": [
+            "MultimodalDenseAndMultiVectorEmbedding.WriteEmbeddingValue",
+            "MultimodalDenseAndMultiVectorEmbedding.WriteMultiEmbeddingValue",
+            "MultimodalDenseAndMultiVectorEmbedding.WriteRawOrNull"
+          ],
+          "evidence": [
+            {
+              "id": "7a3d050d3c2279bf46194dc44aee56632ce424e3592cd30f3b9931b7f3068e64",
+              "startLine": 11,
+              "endLine": 36
+            }
+          ]
+        }
+      },
+      {
+        "key": "9e90baeec15aefff86b125bd3d5ceda8f4bff78769e100fb30c98df0af722473",
+        "status": "revised",
+        "reason": "The hook is a single property value writer, not a replacement model reader/writer. The observed raw-JSON BinaryData field behavior is the same shape as the two other multimodal value hooks.",
+        "finding": {
+          "key": "9e90baeec15aefff86b125bd3d5ceda8f4bff78769e100fb30c98df0af722473",
+          "category": "Serialization",
+          "subtype": "BinaryData field written as raw JSON",
+          "explanation": "The Embedding value hook writes explicit null for absent BinaryData and raw JSON otherwise, using parsed JSON root serialization on older frameworks.",
+          "pattern": "raw-json-binarydata-field",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The Embedding CodeGenSerialization value hook and its writer are implemented in a non-Generated src/Customization partial.",
+          "symbols": [
+            "MultimodalDenseEmbedding.WriteEmbeddingValue"
+          ],
+          "evidence": [
+            {
+              "id": "dffa2cbc1c4de5ac5daf27588f57e116d20845aefd85725d07198b7de29e9974",
+              "startLine": 10,
+              "endLine": 28
+            }
+          ]
+        }
+      },
+      {
+        "key": "3b36f08084229c695cefbbbb5a43f913511e8783cb001b1c2cca272972baec08",
+        "status": "revised",
+        "reason": "The hook is a property value writer, not an entire model reader/writer replacement. Its raw-JSON BinaryData field behavior matches the other multimodal value hooks.",
+        "finding": {
+          "key": "3b36f08084229c695cefbbbb5a43f913511e8783cb001b1c2cca272972baec08",
+          "category": "Serialization",
+          "subtype": "BinaryData field written as raw JSON",
+          "explanation": "The MultiEmbedding value hook writes explicit null for absent BinaryData and raw JSON otherwise, using parsed JSON root serialization on older frameworks.",
+          "pattern": "raw-json-binarydata-field",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The MultiEmbedding CodeGenSerialization value hook and its writer are implemented in a non-Generated src/Customization partial.",
+          "symbols": [
+            "MultimodalMultiVectorEmbedding.WriteMultiEmbeddingValue"
+          ],
+          "evidence": [
+            {
+              "id": "cfe0141ba593993f514eddf72f4e964240205f9cefedfce24c6bc59997d2b523",
+              "startLine": 10,
+              "endLine": 28
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial extraction captured six of 87 eligible files; no absence of other customizations is implied.",
+      "The settings constructor's generated predecessor is not supplied. Its replacement's policy branches are directly observable, but the comment's account of the prior failure is not independently verified.",
+      "The typed embedding overloads and generated deserializer are not supplied. Missing-kind defaults and downstream model validation are not established by this client code alone.",
+      "README claims about generated embedding settings, version behavior and authentication are context, not additional handwritten customization findings.",
+      "Library metadata marks stable=true while naming latest release 1.1.0-beta.1; the README calls that release a preview and the project declares 1.1.0-beta.2 with ApiCompatVersion 1.0.0.",
+      "Only six of 87 eligible source files were captured, so this assessment is limited to the supplied evidence and makes no package-wide absence claims.",
+      "The generated counterparts are not supplied. Suppression and serialization attributes establish handwritten overrides in these partial files, but claims about exactly how the generated code would behave without them cannot be independently checked.",
+      "The README reports latest release 1.1.0-beta.1 while the project file declares version 1.1.0-beta.2; neither version difference establishes an additional customization or backward-compatibility shim."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/EmbeddingOutput.cs",
+      "startLine": 1,
+      "endLine": 25,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd3f1c5049a751e001be16fb5a94d13b97951a4a2a84ef7f0aee6ba200214f24"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/InferenceClient.cs",
+      "startLine": 1,
+      "endLine": 225,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "784ecc363d974d5e63bd9deec74027ddc14ebf96d7e4bd739ade05177107bb31"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/InferenceModelFactory.cs",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e2888ca502eb72d51d1f6c52f396f0d91cbde293df9607d9eb0f86b0f72f043e"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseAndMultiVectorEmbedding.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ffb5895d4d0b518de48056927123ac833ff3725c8227baaaf19c0575f60b9e60"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalDenseEmbedding.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b4484b08ba2a5154b1d9c277056688f042812899d4e2d40d604b8245ba22b3d9"
+    },
+    {
+      "path": "sdk/dataai/Azure.Data.AI/src/Customization/MultimodalMultiVectorEmbedding.cs",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "265bb117e772b35f52479629bb79b89b0e1e127639b402f2c1a15d9d92eb7ec7"
+    }
+  ]
+}

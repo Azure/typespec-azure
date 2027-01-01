@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "id": "98dddd96-0889-4dc7-abf7-de0282bc0d65",
+  "observedAt": "2026-12-17T00:53:35.290Z",
+  "identity": "dotnet:azure.resourcemanager.containerinstance:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.ContainerInstance",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "779cf55b18ba2893ea97ba24ff56e31151409f3d"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 313,
+    "eligibleFiles": 288,
+    "capturedFiles": 7,
+    "skipped": [
+      {
+        "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupImageRegistryCredential.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupIPAddress.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupProvisioningState.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerInstanceContainer.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ArmContainerInstanceModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.ContainerInstance.Models\n{\n    // Backward compatibility: generator roll #64026 (following #63832) stripped default parameter values\n    // from restored [EditorBrowsable(Never)] compatibility overloads that shipped with defaults in GA 1.4.0.\n    // Suppress those four generated overloads and re-declare them with their 1.4.0 optional defaults so\n    // existing callers using omitted or positional arguments continue to compile.\n    // Tracking issue: https://github.com/Azure/azure-sdk-for-net/issues/65616\n    [CodeGenSuppress(\n        \"ContainerGroupData\",\n        typeof(ResourceIdentifier),\n        typeof(string),\n        typeof(ResourceType),\n        typeof(SystemData),\n        typeof(IDictionary<string, string>),\n        typeof(AzureLocation),\n        typeof(ManagedServiceIdentity),\n        typeof(ContainerGroupProvisioningState?),\n        typeof(IEnumerable<ContainerGroupSecretReference>),\n        typeof(IEnumerable<ContainerInstanceContainer>),\n        typeof(IEnumerable<ContainerGroupImageRegistryCredential>),\n        typeof(ContainerGroupRestartPolicy?),\n        typeof(ContainerGroupIPAddress),\n        typeof(ContainerInstanceOperatingSystemType?),\n        typeof(IEnumerable<ContainerVolume>),\n        typeof(ContainerGroupInstanceView),\n        typeof(ContainerGroupLogAnalytics),\n        typeof(IEnumerable<ContainerGroupSubnetId>),\n        typeof(ContainerGroupDnsConfiguration),\n        typeof(ContainerGroupSku?),\n        typeof(ContainerGroupEncryptionProperties),\n        typeof(IEnumerable<InitContainerDefinitionContent>),\n        typeof(IEnumerable<DeploymentExtensionSpec>),\n        typeof(string),\n        typeof(ContainerGroupPriority?),\n        typeof(ContainerGroupIdentityAccessControlLevels),\n        typeof(ContainerGroupProfileReferenceDefinition),\n        typeof(StandbyPoolProfileDefinition),\n        typeof(bool?),\n        typeof(IEnumerable<string>))]\n    [CodeGenSuppress(\n        \"ContainerGroupProfileData\",\n        typeof(ResourceIdentifier),\n        typeof(string),\n        typeof(ResourceType),\n        typeof(SystemData),\n        typeof(IDictionary<string, string>),\n        typeof(AzureLocation),\n        typeof(ContainerGroupSku?),\n        typeof(ContainerGroupEncryptionProperties),\n        typeof(IEnumerable<ContainerInstanceContainer>),\n        typeof(IEnumerable<InitContainerDefinitionContent>),\n        typeof(IEnumerable<DeploymentExtensionSpec>),\n        typeof(IEnumerable<ContainerGroupImageRegistryCredential>),\n        typeof(ContainerGroupRestartPolicy?),\n        typeof(DateTimeOffset?),\n        typeof(ContainerGroupIPAddress),\n        typeof(DateTimeOffset?),\n        typeof(ContainerInstanceOperatingSystemType?),\n        typeof(IEnumerable<ContainerVolume>),\n        typeof(ContainerGroupLogAnalytics),\n        typeof(ContainerGroupPriority?),\n        typeof(string),\n        typeof(ContainerSecurityContextDefinition),\n        typeof(int?),\n        typeof(IEnumerable<int>),\n        typeof(bool?),\n        typeof(IEnumerable<string>))]\n    [CodeGenSuppress(\n        \"NGroupData\",\n        typeof(ResourceIdentifier),\n        typeof(string),\n        typeof(ResourceType),\n        typeof(SystemData),\n        typeof(IDictionary<string, string>),\n        typeof(AzureLocation),\n        typeof(ManagedServiceIdentity),\n        typeof(ContainerGroupElasticProfile),\n        typeof(int?),\n        typeof(IEnumerable<ContainerGroupProfileStub>),\n        typeof(NGroupProvisioningState?),\n        typeof(NGroupUpdateProfile),\n        typeof(IEnumerable<string>))]\n    [CodeGenSuppress(\n        \"NGroupPatch\",\n        typeof(SystemData),\n        typeof(ManagedServiceIdentity),\n        typeof(IDictionary<string, string>),\n        typeof(IEnumerable<string>),\n        typeof(ContainerGroupElasticProfile),\n        typeof(int?),\n        typeof(IEnumerable<ContainerGroupProfileStub>),\n        typeof(NGroupProvisioningState?),\n        typeof(NGroupUpdateProfile))]\n    public static partial class ArmContainerInstanceModelFactory\n    {\n        // Preserves the 1.4.0 optional defaults for the compatibility overload that accepts ContainerGroupProvisioningState?.\n        // Tracking issue: https://github.com/Azure/azure-sdk-for-net/issues/65616\n        /// <summary> A container group. </summary>\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"identity\"> The identity of the container group, if configured. </param>\n        /// <param name=\"containerGroupProvisioningState\"> The provisioning state of the container group. </param>\n        /// <param name=\"secretReferences\"> The secret references that will be referenced within the container group. </param>\n        /// <param name=\"containers\"> The containers within the container group. </param>\n        /// <param name=\"imageRegistryCredentials\"> The image registry credentials by which the container group is created from. </param>\n        /// <param name=\"restartPolicy\">\n        /// Restart policy for all containers within the container group.\n        /// <list type=\"bullet\"><item><description>`Always` Always restart</description></item><item><description>`OnFailure` Restart on failure</description></item><item><description>`Never` Never restart</description></item></list>\n        /// </param>\n        /// <param name=\"ipAddress\"> The IP address type of the container group. </param>\n        /// <param name=\"containerGroupOSType\"> The operating system type required by the containers in the container group. </param>\n        /// <param name=\"volumes\"> The list of volumes that can be mounted by containers in this container group. </param>\n        /// <param name=\"instanceView\"> The instance view of the container group. Only valid in response. </param>\n        /// <param name=\"diagnosticsLogAnalytics\"> Container group log analytics information. </param>\n        /// <param name=\"subnetIds\"> The subnet resource IDs for a container group. </param>\n        /// <param name=\"dnsConfig\"> The DNS config information for a container group. </param>\n        /// <param name=\"sku\"> The SKU for a container group. </param>\n        /// <param name=\"encryptionProperties\"> The encryption properties for a container group. </param>\n        /// <param name=\"initContainers\"> The init containers for a container group. </param>\n        /// <param name=\"extensions\"> extensions used by virtual kubelet. </param>\n        /// <param name=\"confidentialComputeCcePolicy\"> The base64 encoded confidential compute enforcement policy. </param>\n        /// <param name=\"priority\"> The priority of the container group. </param>\n        /// <param name=\"identityAcls\"> The access control levels of the identities. </param>\n        /// <param name=\"containerGroupProfile\"> The reference container group profile properties. </param>\n        /// <param name=\"standbyPoolProfile\"> The reference standby pool profile properties. </param>\n        /// <param name=\"isCreatedFromStandbyPool\"> The flag to determine whether the container group is created from standby pool. </param>\n        /// <param name=\"zones\"> The availability zones. </param>\n        /// <returns> A new <see cref=\"ContainerInstance.ContainerGroupData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static ContainerGroupData ContainerGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, ContainerGroupProvisioningState? containerGroupProvisioningState = default, IEnumerable<ContainerGroupSecretReference> secretReferences = default, IEnumerable<ContainerInstanceContainer> containers = default, IEnumerable<ContainerGroupImageRegistryCredential> imageRegistryCredentials = default, ContainerGroupRestartPolicy? restartPolicy = default, ContainerGroupIPAddress ipAddress = default, ContainerInstanceOperatingSystemType? containerGroupOSType = default, IEnumerable<ContainerVolume> volumes = default, ContainerGroupInstanceView instanceView = default, ContainerGroupLogAnalytics diagnosticsLogAnalytics = default, IEnumerable<ContainerGroupSubnetId> subnetIds = default, ContainerGroupDnsConfiguration dnsConfig = default, ContainerGroupSku? sku = default, ContainerGroupEncryptionProperties encryptionProperties = default, IEnumerable<InitContainerDefinitionContent> initContainers = default, IEnumerable<DeploymentExtensionSpec> extensions = default, string confidentialComputeCcePolicy = default, ContainerGroupPriority? priority = default, ContainerGroupIdentityAccessControlLevels identityAcls = default, ContainerGroupProfileReferenceDefinition containerGroupProfile = default, StandbyPoolProfileDefinition standbyPoolProfile = default, bool? isCreatedFromStandbyPool = default, IEnumerable<string> zones = default)\n        {\n            return ContainerGroupData(\n                id,\n                name,\n                resourceType,\n                systemData,\n                tags,\n                location,\n                zones,\n                identity,\n                containerGroupProvisioningState?.ToString(),\n                secretReferences,\n                containers,\n                imageRegistryCredentials,\n                restartPolicy,\n                ipAddress,\n                containerGroupOSType,\n                volumes,\n                instanceView,\n                subnetIds,\n                dnsConfig,\n                sku,\n                encryptionProperties,\n                initContainers,\n                extensions,\n                priority,\n                identityAcls,\n                containerGroupProfile,\n                standbyPoolProfile,\n                isCreatedFromStandbyPool,\n                diagnosticsLogAnalytics,\n                confidentialComputeCcePolicy);\n        }\n\n        // Preserves the 1.4.0 optional defaults for the compatibility overload with diagnosticsLogAnalytics before priority.\n        // Tracking issue: https://github.com/Azure/azure-sdk-for-net/issues/65616\n        /// <summary> A container group profile object. </summary>\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"sku\"> The SKU for a container group. </param>\n        /// <param name=\"encryptionProperties\"> The encryption properties for a container group. </param>\n        /// <param name=\"containers\"> The containers within the container group. </param>\n        /// <param name=\"initContainers\"> The init containers for a container group. </param>\n        /// <param name=\"extensions\"> extensions used by virtual kubelet. </param>\n        /// <param name=\"imageRegistryCredentials\"> The image registry credentials by which the container group is created from. </param>\n        /// <param name=\"restartPolicy\">\n        /// Restart policy for all containers within the container group.\n        /// <list type=\"bullet\"><item><description>`Always` Always restart</description></item><item><description>`OnFailure` Restart on failure</description></item><item><description>`Never` Never restart</description></item></list>\n        /// </param>\n        /// <param name=\"shutdownGracePeriod\"> Shutdown grace period for containers in a container group. </param>\n        /// <param name=\"ipAddress\"> The IP address type of the container group. </param>\n        /// <param name=\"timeToLive\"> Post completion time to live for containers of a CG. </param>\n        /// <param name=\"osType\"> The operating system type required by the containers in the container group. </param>\n        /// <param name=\"volumes\"> The list of volumes that can be mounted by containers in this container group. </param>\n        /// <param name=\"diagnosticsLogAnalytics\"> Container group log analytics information. </param>\n        /// <param name=\"priority\"> The priority of the container group. </param>\n        /// <param name=\"confidentialComputeCcePolicy\"> The base64 encoded confidential compute enforcement policy. </param>\n        /// <param name=\"securityContext\"> The container security properties. </param>\n        /// <param name=\"revision\"> Container group profile current revision number. </param>\n        /// <param name=\"registeredRevisions\"> Registered revisions are calculated at request time based off the records in the table logs. </param>\n        /// <param name=\"useKrypton\"> Gets or sets Krypton use property. </param>\n        /// <param name=\"zones\"> The availability zones. </param>\n        /// <returns> A new <see cref=\"ContainerInstance.ContainerGroupProfileData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static ContainerGroupProfileData ContainerGroupProfileData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ContainerGroupSku? sku = default, ContainerGroupEncryptionProperties encryptionProperties = default, IEnumerable<ContainerInstanceContainer> containers = default, IEnumerable<InitContainerDefinitionContent> initContainers = default, IEnumerable<DeploymentExtensionSpec> extensions = default, IEnumerable<ContainerGroupImageRegistryCredential> imageRegistryCredentials = default, ContainerGroupRestartPolicy? restartPolicy = default, DateTimeOffset? shutdownGracePeriod = default, ContainerGroupIPAddress ipAddress = default, DateTimeOffset? timeToLive = default, ContainerInstanceOperatingSystemType? osType = default, IEnumerable<ContainerVolume> volumes = default, ContainerGroupLogAnalytics diagnosticsLogAnalytics = default, ContainerGroupPriority? priority = default, string confidentialComputeCcePolicy = default, ContainerSecurityContextDefinition securityContext = default, int? revision = default, IEnumerable<int> registeredRevisions = default, bool? useKrypton = default, IEnumerable<string> zones = default)\n        {\n            return ContainerGroupProfileData(\n                id,\n                name,\n                resourceType,\n                systemData,\n                tags,\n                location,\n                sku,\n                encryptionProperties,\n                containers,\n                initContainers,\n                extensions,\n                imageRegistryCredentials,\n                restartPolicy,\n                shutdownGracePeriod,\n                ipAddress,\n                timeToLive,\n                osType,\n                volumes,\n                priority,\n                securityContext,\n                revision,\n                registeredRevisions,\n                useKrypton,\n                diagnosticsLogAnalytics,\n                confidentialComputeCcePolicy,\n                zones);\n        }\n\n        // Preserves the 1.4.0 optional defaults for the compatibility overload with identity before elasticProfile.\n        // Tracking issue: https://github.com/Azure/azure-sdk-for-net/issues/65616\n        /// <summary> Describes the NGroups resource. </summary>\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"identity\"> The identity of the NGroup, if configured. </param>\n        /// <param name=\"elasticProfile\"> The elastic profile. </param>\n        /// <param name=\"placementFaultDomainCount\"> The number of fault domains to be used to spread CGs in the NGroups resource. This can only be specified during NGroup creation and is immutable after that. </param>\n        /// <param name=\"containerGroupProfiles\"> The Container Group Profiles that could be used in the NGroups resource. </param>\n        /// <param name=\"provisioningState\"> The provisioning state, which only appears in the response. </param>\n        /// <param name=\"updateProfile\"> Used by the customer to specify the way to update the Container Groups in NGroup. </param>\n        /// <param name=\"zones\"> The availability zones. </param>\n        /// <returns> A new <see cref=\"ContainerInstance.NGroupData\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static NGroupData NGroupData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, ManagedServiceIdentity identity = default, ContainerGroupElasticProfile elasticProfile = default, int? placementFaultDomainCount = default, IEnumerable<ContainerGroupProfileStub> containerGroupProfiles = default, NGroupProvisioningState? provisioningState = default, NGroupUpdateProfile updateProfile = default, IEnumerable<string> zones = default)\n        {\n            return NGroupData(\n                id,\n                name,\n                resourceType,\n                systemData,\n                tags,\n                location,\n                elasticProfile,\n                containerGroupProfiles,\n                provisioningState,\n                updateProfile,\n                placementFaultDomainCount,\n                zones,\n                identity);\n        }\n\n        // Preserves the 1.4.0 optional defaults for the compatibility overload with identity before elasticProfile.\n        // Tracking issue: https://github.com/Azure/azure-sdk-for-net/issues/65616\n        /// <summary> Describes the NGroups resource. </summary>\n        /// <param name=\"systemData\"> Metadata pertaining to creation and last modification of the resource. </param>\n        /// <param name=\"identity\"> The identity of the NGroup, if configured. </param>\n        /// <param name=\"tags\"> The resource tags. </param>\n        /// <param name=\"zones\"> The zones for the NGroup. </param>\n        /// <param name=\"elasticProfile\"> The elastic profile. </param>\n        /// <param name=\"placementFaultDomainCount\"> The number of fault domains to be used to spread CGs in the NGroups resource. This can only be specified during NGroup creation and is immutable after that. </param>\n        /// <param name=\"containerGroupProfiles\"> The Container Group Profiles that could be used in the NGroups resource. </param>\n        /// <param name=\"provisioningState\"> The provisioning state, which only appears in the response. </param>\n        /// <param name=\"updateProfile\"> Used by the customer to specify the way to update the Container Groups in NGroup. </param>\n        /// <returns> A new <see cref=\"Models.NGroupPatch\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static NGroupPatch NGroupPatch(SystemData systemData = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, IEnumerable<string> zones = default, ContainerGroupElasticProfile elasticProfile = default, int? placementFaultDomainCount = default, IEnumerable<ContainerGroupProfileStub> containerGroupProfiles = default, NGroupProvisioningState? provisioningState = default, NGroupUpdateProfile updateProfile = default)\n        {\n            return NGroupPatch(\n                systemData,\n                elasticProfile,\n                containerGroupProfiles,\n                provisioningState,\n                updateProfile,\n                placementFaultDomainCount,\n                identity,\n                tags,\n                zones);\n        }\n    }\n}\n",
+      "contentHash": "024ea3f6b9b62dfb9d351c31397ffc038c19fa6f0be7f7fc08d69ac530615486",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ArmContainerInstanceModelFactory.cs",
+      "startLine": 1,
+      "endLine": 310,
+      "kind": "unknown",
+      "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.ContainerInstance.Models;\n\nnamespace Azure.ResourceManager.ContainerInstance\n{\n    // Backward compatibility: the old SDK had a 3-param constructor taking (location, containers, osType).\n    // The new generator only produces a 2-param constructor (location, containers).\n    // Also provides OSType (non-nullable) as a wrapper over ContainerGroupOSType (nullable),\n    // and ContainerGroupProvisioningState (typed) as a wrapper over ProvisioningState (string).\n    public partial class ContainerGroupData\n    {\n        /// <summary> Initializes a new instance of <see cref=\"ContainerGroupData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        /// <param name=\"containers\"> The containers within the container group. </param>\n        /// <param name=\"osType\"> The operating system type required by the containers in the container group. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"containers\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public ContainerGroupData(AzureLocation location, IEnumerable<ContainerInstanceContainer> containers, ContainerInstanceOperatingSystemType osType) : this(location, containers)\n        {\n            OSType = osType;\n        }\n\n        /// <summary> The operating system type required by the containers in the container group. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public ContainerInstanceOperatingSystemType OSType\n        {\n            get => ContainerGroupOSType.HasValue ? ContainerGroupOSType.Value.ToString() : default;\n            set => ContainerGroupOSType = value.ToString();\n        }\n\n        /// <summary> The provisioning state of the container group. This only appears in the response. </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public ContainerGroupProvisioningState? ContainerGroupProvisioningState\n        {\n            get\n            {\n                var ps = ProvisioningState;\n                return ps != null ? new ContainerGroupProvisioningState(ps) : null;\n            }\n        }\n    }\n}\n",
+      "contentHash": "1a2b3ec52910d17006810b83ab0e45598dd71ef368025e5d5a71160809239a05",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupData.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "kind": "unknown",
+      "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupProfileData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.ContainerInstance.Models;\n\nnamespace Azure.ResourceManager.ContainerInstance\n{\n    // Backward compatibility: the old SDK had a 3-param constructor taking (location, containers, osType).\n    // The new generator only produces a 1-param constructor (location).\n    // Also provides nullable OSType wrapper since the generated property is non-nullable\n    // (osType is required in ContainerGroupProfileProperties).\n    public partial class ContainerGroupProfileData\n    {\n        /// <summary> Initializes a new instance of <see cref=\"ContainerGroupProfileData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        /// <param name=\"containers\"> The containers within the container group. </param>\n        /// <param name=\"osType\"> The operating system type required by the containers in the container group. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"containers\"/> is null. </exception>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public ContainerGroupProfileData(AzureLocation location, IEnumerable<ContainerInstanceContainer> containers, ContainerInstanceOperatingSystemType osType) : this(location)\n        {\n            Argument.AssertNotNull(containers, nameof(containers));\n\n            foreach (var container in containers)\n            {\n                Containers.Add(container);\n            }\n            OSType = osType;\n        }\n    }\n}\n",
+      "contentHash": "7472f3e194ee7c8129b4d1f0dd74aea131354024c089c4cb80b8125d8490fd86",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupProfileData.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "unknown",
+      "id": "b0bbb8cf68b036d015b998053628dac536c16bb581d24a2885de82720f759e7f"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.ContainerInstance.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.ContainerInstance\n{\n    [CodeGenSuppress(\"Delete\", typeof(WaitUntil), typeof(CancellationToken))]\n    [CodeGenSuppress(\"DeleteAsync\", typeof(WaitUntil), typeof(CancellationToken))]\n    public partial class ContainerGroupResource\n    {\n        /// <summary>\n        /// Delete the specified container group in the specified subscription and resource group. The operation does not delete other resources provided by the user, such as volumes.\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<ContainerGroupResource>> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _containerGroupsClientDiagnostics.CreateScope(\"ContainerGroupResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _containerGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                ContainerInstanceArmOperation<ContainerGroupResource> operation = new ContainerInstanceArmOperation<ContainerGroupResource>(\n                    new ContainerGroupResourceOperationSource(Client),\n                    _containerGroupsClientDiagnostics,\n                    Pipeline,\n                    message.Request,\n                    response,\n                    OperationFinalStateVia.Location);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Delete the specified container group in the specified subscription and resource group. The operation does not delete other resources provided by the user, such as volumes.\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<ContainerGroupResource> Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _containerGroupsClientDiagnostics.CreateScope(\"ContainerGroupResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _containerGroupsRestClient.CreateDeleteRequest(Guid.Parse(Id.SubscriptionId), Id.ResourceGroupName, Id.Name, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                ContainerInstanceArmOperation<ContainerGroupResource> operation = new ContainerInstanceArmOperation<ContainerGroupResource>(\n                    new ContainerGroupResourceOperationSource(Client),\n                    _containerGroupsClientDiagnostics,\n                    Pipeline,\n                    message.Request,\n                    response,\n                    OperationFinalStateVia.Location);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    operation.WaitForCompletion(cancellationToken);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "d09c94676e64b40741ce12c265f39d5d8a770acd2111217b39f371335476ca31",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupResource.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "kind": "unknown",
+      "id": "e3f337812e35edf540354d81071ac23abdded9075d1611e6740111ca7032bd4f"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerInstanceExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.ResourceManager;\nusing Azure.ResourceManager.ContainerInstance.Mocking;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.ContainerInstance\n{\n    public static partial class ContainerInstanceExtensions\n    {\n        // Backward-compat shims: prior generator exposed DeleteSubnetServiceAssociationLink as a ResourceGroupResource\n        // extension taking (virtualNetworkName, subnetName). The new generator scopes the operation to a subnet\n        // ResourceIdentifier on ArmClient. These shims forward to the resource-group mockable so the legacy public\n        // API surface continues to compile.\n        /// <summary> Delete container group virtual network association links. </summary>\n        /// <param name=\"resourceGroupResource\"> The <see cref=\"ResourceGroupResource\"/> instance the method will execute against. </param>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"virtualNetworkName\"> The name of the virtual network. </param>\n        /// <param name=\"subnetName\"> The name of the subnet. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static async Task<ArmOperation> DeleteSubnetServiceAssociationLinkAsync(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string virtualNetworkName, string subnetName, CancellationToken cancellationToken = default)\n        {\n            if (resourceGroupResource == null)\n            {\n                throw new ArgumentNullException(nameof(resourceGroupResource));\n            }\n            return await GetMockableContainerInstanceResourceGroupResource(resourceGroupResource).DeleteSubnetServiceAssociationLinkAsync(waitUntil, virtualNetworkName, subnetName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Delete container group virtual network association links. </summary>\n        /// <param name=\"resourceGroupResource\"> The <see cref=\"ResourceGroupResource\"/> instance the method will execute against. </param>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"virtualNetworkName\"> The name of the virtual network. </param>\n        /// <param name=\"subnetName\"> The name of the subnet. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static ArmOperation DeleteSubnetServiceAssociationLink(this ResourceGroupResource resourceGroupResource, WaitUntil waitUntil, string virtualNetworkName, string subnetName, CancellationToken cancellationToken = default)\n        {\n            if (resourceGroupResource == null)\n            {\n                throw new ArgumentNullException(nameof(resourceGroupResource));\n            }\n            return GetMockableContainerInstanceResourceGroupResource(resourceGroupResource).DeleteSubnetServiceAssociationLink(waitUntil, virtualNetworkName, subnetName, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "41257aceb2005a19fd5c898a95ddb7d8abffefc9781f10d5e4fb4ba252823406",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerInstanceExtensions.cs",
+      "startLine": 1,
+      "endLine": 54,
+      "kind": "unknown",
+      "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/MockableContainerInstanceResourceGroupResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager;\n\nnamespace Azure.ResourceManager.ContainerInstance.Mocking\n{\n    public partial class MockableContainerInstanceResourceGroupResource\n    {\n        // Backward-compat shim: prior generator exposed DeleteSubnetServiceAssociationLink on the resource group\n        // mockable. The new generator classifies the operation as an extension non-resource method scoped to a\n        // subnet ResourceIdentifier and exposes it on MockableContainerInstanceArmClient. These shims preserve the\n        // legacy API surface by constructing the subnet scope from the current resource group identifier and\n        // forwarding to the new ArmClient-scoped implementation.\n        /// <summary> Delete container group virtual network association links. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"virtualNetworkName\"> The name of the virtual network. </param>\n        /// <param name=\"subnetName\"> The name of the subnet. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation> DeleteSubnetServiceAssociationLinkAsync(WaitUntil waitUntil, string virtualNetworkName, string subnetName, CancellationToken cancellationToken = default)\n        {\n            ResourceIdentifier scope = SubnetResourceIdentifier(virtualNetworkName, subnetName);\n            return await GetArmClientMockable().DeleteSubnetServiceAssociationLinkAsync(waitUntil, scope, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary> Delete container group virtual network association links. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. </param>\n        /// <param name=\"virtualNetworkName\"> The name of the virtual network. </param>\n        /// <param name=\"subnetName\"> The name of the subnet. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation DeleteSubnetServiceAssociationLink(WaitUntil waitUntil, string virtualNetworkName, string subnetName, CancellationToken cancellationToken = default)\n        {\n            ResourceIdentifier scope = SubnetResourceIdentifier(virtualNetworkName, subnetName);\n            return GetArmClientMockable().DeleteSubnetServiceAssociationLink(waitUntil, scope, cancellationToken);\n        }\n\n        private MockableContainerInstanceArmClient GetArmClientMockable()\n        {\n            return Client.GetCachedClient(c => new MockableContainerInstanceArmClient(c, ResourceIdentifier.Root));\n        }\n\n        private ResourceIdentifier SubnetResourceIdentifier(string virtualNetworkName, string subnetName)\n        {\n            return new ResourceIdentifier($\"{Id}/providers/Microsoft.Network/virtualNetworks/{virtualNetworkName}/subnets/{subnetName}\");\n        }\n    }\n}\n",
+      "contentHash": "4bdad056a13eb630e7ac6cf00b0e024d8af29616a1898a1123cfc50967a6770d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/MockableContainerInstanceResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "kind": "unknown",
+      "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/AutoGeneratedDomainNameLabelScope.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.ContainerInstance.Models\n{\n    // Backward compatibility: the old SDK used AutoGeneratedDomainNameLabelScope as the type name\n    // for the DnsNameLabelReusePolicy enum. The new generator uses DnsNameLabelReusePolicy (matching the spec).\n    // This custom type alias preserves the old API surface.\n    /// <summary> The value representing the security enum. </summary>\n    public readonly partial struct AutoGeneratedDomainNameLabelScope : IEquatable<AutoGeneratedDomainNameLabelScope>\n    {\n        private readonly string _value;\n\n        /// <summary> Initializes a new instance of <see cref=\"AutoGeneratedDomainNameLabelScope\"/>. </summary>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"value\"/> is null. </exception>\n        public AutoGeneratedDomainNameLabelScope(string value)\n        {\n            _value = value ?? throw new ArgumentNullException(nameof(value));\n        }\n\n        private const string UnsecureValue = \"Unsecure\";\n        private const string TenantReuseValue = \"TenantReuse\";\n        private const string SubscriptionReuseValue = \"SubscriptionReuse\";\n        private const string ResourceGroupReuseValue = \"ResourceGroupReuse\";\n        private const string NoReuseValue = \"Noreuse\";\n\n        /// <summary> Unsecure. </summary>\n        public static AutoGeneratedDomainNameLabelScope Unsecure { get; } = new AutoGeneratedDomainNameLabelScope(UnsecureValue);\n        /// <summary> TenantReuse. </summary>\n        public static AutoGeneratedDomainNameLabelScope TenantReuse { get; } = new AutoGeneratedDomainNameLabelScope(TenantReuseValue);\n        /// <summary> SubscriptionReuse. </summary>\n        public static AutoGeneratedDomainNameLabelScope SubscriptionReuse { get; } = new AutoGeneratedDomainNameLabelScope(SubscriptionReuseValue);\n        /// <summary> ResourceGroupReuse. </summary>\n        public static AutoGeneratedDomainNameLabelScope ResourceGroupReuse { get; } = new AutoGeneratedDomainNameLabelScope(ResourceGroupReuseValue);\n        /// <summary> Noreuse. </summary>\n        public static AutoGeneratedDomainNameLabelScope NoReuse { get; } = new AutoGeneratedDomainNameLabelScope(NoReuseValue);\n        /// <summary> Determines if two <see cref=\"AutoGeneratedDomainNameLabelScope\"/> values are the same. </summary>\n        public static bool operator ==(AutoGeneratedDomainNameLabelScope left, AutoGeneratedDomainNameLabelScope right) => left.Equals(right);\n        /// <summary> Determines if two <see cref=\"AutoGeneratedDomainNameLabelScope\"/> values are not the same. </summary>\n        public static bool operator !=(AutoGeneratedDomainNameLabelScope left, AutoGeneratedDomainNameLabelScope right) => !left.Equals(right);\n        /// <summary> Converts a string to a <see cref=\"AutoGeneratedDomainNameLabelScope\"/>. </summary>\n        public static implicit operator AutoGeneratedDomainNameLabelScope(string value) => new AutoGeneratedDomainNameLabelScope(value);\n\n        /// <inheritdoc />\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override bool Equals(object obj) => obj is AutoGeneratedDomainNameLabelScope other && Equals(other);\n        /// <inheritdoc />\n        public bool Equals(AutoGeneratedDomainNameLabelScope other) => string.Equals(_value, other._value, StringComparison.InvariantCultureIgnoreCase);\n\n        /// <inheritdoc />\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public override int GetHashCode() => _value?.GetHashCode() ?? 0;\n        /// <inheritdoc />\n        public override string ToString() => _value;\n    }\n}\n",
+      "contentHash": "c79da80d077fb8c340908c30eb4a1881d2ec994886e317eb0c27a687f524dae1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/AutoGeneratedDomainNameLabelScope.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "kind": "unknown",
+      "id": "4b9bf7b94193f0256b2954879c4d45a1c81ecb5f3d51ad159fcb9bccf68e99ef"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/README.md",
+      "text": "# Microsoft Azure Container Instances management client library for .NET\n\nMicrosoft Azure Container Instances offers the fastest and simplest way to run a container in Azure, without having to manage any virtual machines and without having to adopt a higher-level service.\n\nThis library supports managing Microsoft Azure Container Instances resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Container Instances management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.ContainerInstance\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "253b72a633157baf74b3bfe7882ae973960451c4e6e4e5f33d240a9460197d7d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/README.md"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Azure.ResourceManager.ContainerInstance.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.4.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.4.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.ContainerInstance</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.ContainerInstance.</Description>\n    <PackageTags>azure;management;arm;resource manager;containerinstance</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>",
+      "contentHash": "de9159dd7f57a2f39badc94bb41208b51a4c267e9ec13ddaf98d19a0eb2ca051",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Azure.ResourceManager.ContainerInstance.csproj"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/tsp-location.yaml",
+      "text": "directory: specification/containerinstance/resource-manager/Microsoft.ContainerInstance/ContainerInstance\ncommit: 88b503dc352c56ec8f765616b78f3f6f031a1317\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\n",
+      "contentHash": "d8badcfa3e55d81f585fa9a359bcad6e690ed879287a19a21c71d613fa4b307d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/containerinstance/Azure.ResourceManager.ContainerInstance/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "0a7fab920ce709701019b838735a583a8fb3bfc80032356a9cc62b1a02b40c63",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "a7ba3a0f19b8b0404ed285e65a963f572aa1cefe56f4d7c85fa6806e139f777d",
+        "category": "Model overrides",
+        "subtype": "GA factory signature and optional defaults",
+        "explanation": "Suppresses the matching generated ContainerGroupData factory overload and redeclares the 1.4.0 signature with optional defaults, including its typed nullable provisioning state. The body converts that state to text and reorders zones, diagnostics and confidential-compute arguments for the current factory.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The src/Customized factory outside Generated contains an explicit suppression plus the hidden implemented overload and a description of its GA signature retention.",
+        "symbols": [
+          "ArmContainerInstanceModelFactory.ContainerGroupData"
+        ],
+        "evidence": [
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 15,
+            "endLine": 51
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 145,
+            "endLine": 179
+          }
+        ]
+      },
+      {
+        "key": "b1ae9361ef6e4867f454ea5cffb67debd4d05c560a54b2463f1c167c5a91da6f",
+        "category": "Model overrides",
+        "subtype": "GA profile factory parameter ordering",
+        "explanation": "Suppresses the generated profile factory overload and restores the 1.4.0 optional-argument signature with diagnosticsLogAnalytics before priority, forwarding to the current factory with its different diagnostics and confidential-compute positions.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit suppression and executable hidden overload are in src/Customized outside Generated, with a specific GA-defaults retention description.",
+        "symbols": [
+          "ArmContainerInstanceModelFactory.ContainerGroupProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 52,
+            "endLine": 79
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 181,
+            "endLine": 182
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 214,
+            "endLine": 244
+          }
+        ]
+      },
+      {
+        "key": "53180fcbbd261d46d9c60d492a068eff529182a5441985d3220debb80b267bed",
+        "category": "Model overrides",
+        "subtype": "GA NGroup factory argument order",
+        "explanation": "Replaces the suppressed NGroupData overload with its optional-default 1.4.0 signature, retaining identity before elasticProfile and forwarding to the current factory with identity last and placementFaultDomainCount moved.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The factory partial outside Generated explicitly suppresses this overload and implements the hidden GA-shaped forwarding method.",
+        "symbols": [
+          "ArmContainerInstanceModelFactory.NGroupData"
+        ],
+        "evidence": [
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 80,
+            "endLine": 94
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 246,
+            "endLine": 247
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 263,
+            "endLine": 280
+          }
+        ]
+      },
+      {
+        "key": "02c4e457c66ad833a03c0281cd50910239b2a56e65212519bbb4cf37b605bd17",
+        "category": "Model overrides",
+        "subtype": "GA patch factory optional arguments",
+        "explanation": "Suppresses and restores the NGroupPatch factory overload with its 1.4.0 optional defaults and identity/tags/zones parameter positions, then rearranges those arguments into the current factory order.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This suppression and hidden forwarding body are in src/Customized outside Generated, accompanied by the specific GA defaults description.",
+        "symbols": [
+          "ArmContainerInstanceModelFactory.NGroupPatch"
+        ],
+        "evidence": [
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 95,
+            "endLine": 104
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 282,
+            "endLine": 283
+          },
+          {
+            "id": "a5515345f59a6fdcbd7f45e42ad4722ef83e2b52b138704114bd2e060180d628",
+            "startLine": 295,
+            "endLine": 308
+          }
+        ]
+      },
+      {
+        "key": "b77e7a65654d8970cc33009d2659af6f5c7830877c2df6916541a28f65f9990a",
+        "category": "Model overrides",
+        "subtype": "Earlier model constructor",
+        "explanation": "Keeps the hidden three-argument ContainerGroupData(location, containers, osType) constructor, delegates collection/location initialization to the two-argument constructor, and assigns the OSType adapter.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The implemented constructor is outside Generated in src/Customized, with a concrete description of the old versus new constructor signatures.",
+        "symbols": [
+          "ContainerGroupData.ContainerGroupData"
+        ],
+        "evidence": [
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 15,
+            "endLine": 18
+          },
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 26,
+            "endLine": 30
+          }
+        ]
+      },
+      {
+        "key": "7f5f5a9f57bf5c2a0238a5a24277323005369a87afc99693aec7cd448dadb504",
+        "category": "Model overrides",
+        "subtype": "Earlier non-nullable OS property",
+        "explanation": "Retains the hidden non-nullable OSType property over nullable ContainerGroupOSType: returns the stored value through its string representation when present or default otherwise, and writes the new property through value.ToString().",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The property accessors are implemented in src/Customized outside Generated under the model's compatibility description.",
+        "symbols": [
+          "ContainerGroupData.OSType"
+        ],
+        "evidence": [
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 15,
+            "endLine": 18
+          },
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 32,
+            "endLine": 38
+          }
+        ]
+      },
+      {
+        "key": "5c7945b0960637198fdba9e7d3e68f75a38b0a6ee6fedbebcb45c2b5b631e7ab",
+        "category": "Model overrides",
+        "subtype": "Earlier typed provisioning-state property",
+        "explanation": "Keeps the hidden get-only ContainerGroupProvisioningState property, converting a non-null ProvisioningState string to the typed value and returning null for a missing string.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The concrete typed wrapper outside Generated in src/Customized is described alongside the model's compatibility API adaptations.",
+        "symbols": [
+          "ContainerGroupData.ContainerGroupProvisioningState"
+        ],
+        "evidence": [
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 15,
+            "endLine": 18
+          },
+          {
+            "id": "2dd9346f62d9b19df5b08891da65ea9a9e1f93887cc6c54569f7bec69d11bb81",
+            "startLine": 40,
+            "endLine": 49
+          }
+        ]
+      },
+      {
+        "key": "52ebb8d96611160f9adc7bdf120c087b265dfcfde2164dddb5c8b9d4aa02301c",
+        "category": "Model overrides",
+        "subtype": "Earlier profile constructor",
+        "explanation": "Retains the hidden profile constructor accepting location, containers and osType, calls the location-only constructor, rejects null containers, copies each input container into Containers, and sets OSType.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The constructor body is in src/Customized outside Generated, and the supplied description explicitly contrasts its old signature with the new generated constructor.",
+        "symbols": [
+          "ContainerGroupProfileData.ContainerGroupProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "b0bbb8cf68b036d015b998053628dac536c16bb581d24a2885de82720f759e7f",
+            "startLine": 15,
+            "endLine": 18
+          },
+          {
+            "id": "b0bbb8cf68b036d015b998053628dac536c16bb581d24a2885de82720f759e7f",
+            "startLine": 26,
+            "endLine": 36
+          }
+        ]
+      },
+      {
+        "key": "c65c878e4a2757bc2b909b3953e4bb01abdad48c75f96724af47375806a88f7c",
+        "category": "LRO / polling",
+        "subtype": "Typed delete operation replacement",
+        "explanation": "Suppresses Delete and DeleteAsync and replaces them with hidden methods returning ArmOperation<ContainerGroupResource>. Each sends the scoped delete request, constructs ContainerInstanceArmOperation with a resource result source and Location final-state strategy, and waits only when WaitUntil.Completed is requested.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Explicit suppressions and replacement operation-construction bodies occur in src/Customized, outside Generated. Configurable typed LRO result shaping and final-state selection are generalizable.",
+        "symbols": [
+          "ContainerGroupResource.Delete",
+          "ContainerGroupResource.DeleteAsync"
+        ],
+        "evidence": [
+          {
+            "id": "e3f337812e35edf540354d81071ac23abdded9075d1611e6740111ca7032bd4f",
+            "startLine": 15,
+            "endLine": 16
+          },
+          {
+            "id": "e3f337812e35edf540354d81071ac23abdded9075d1611e6740111ca7032bd4f",
+            "startLine": 24,
+            "endLine": 48
+          },
+          {
+            "id": "e3f337812e35edf540354d81071ac23abdded9075d1611e6740111ca7032bd4f",
+            "startLine": 62,
+            "endLine": 86
+          }
+        ]
+      },
+      {
+        "key": "8787feb26f25556ac5eba10d0f54a73d2de977321d80b1a7f02303d3b5df6d92",
+        "category": "Convenience methods",
+        "subtype": "Earlier resource-group operation entry point",
+        "explanation": "Keeps hidden resource-group extension methods for DeleteSubnetServiceAssociationLink and its async counterpart, validates the resource group, and forwards virtual-network/subnet names and wait/cancellation options to the resource-group mockable.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Executable extension methods outside Generated in src/Customized accompany an explicit description of retaining the prior generator's public entry point.",
+        "symbols": [
+          "ContainerInstanceExtensions.DeleteSubnetServiceAssociationLink",
+          "ContainerInstanceExtensions.DeleteSubnetServiceAssociationLinkAsync"
+        ],
+        "evidence": [
+          {
+            "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+            "startLine": 18,
+            "endLine": 21
+          },
+          {
+            "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+            "startLine": 28,
+            "endLine": 36
+          },
+          {
+            "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+            "startLine": 44,
+            "endLine": 52
+          }
+        ]
+      },
+      {
+        "key": "3143736b7d22ab1b5d28fb8b0c23d7272e118c22767481a4bf17f5fd6b08863e",
+        "category": "Convenience methods",
+        "subtype": "Earlier mockable methods adapted to subnet scope",
+        "explanation": "Retains the hidden resource-group mockable DeleteSubnetServiceAssociationLink pair, constructs a subnet ResourceIdentifier under the current resource group using network/subnet names, and forwards to a cached root-scoped MockableContainerInstanceArmClient.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The forwarding methods and scope-construction helpers live in src/Customized outside Generated, with an explicit old versus new operation-scope description.",
+        "symbols": [
+          "MockableContainerInstanceResourceGroupResource.DeleteSubnetServiceAssociationLink",
+          "MockableContainerInstanceResourceGroupResource.DeleteSubnetServiceAssociationLinkAsync",
+          "MockableContainerInstanceResourceGroupResource.GetArmClientMockable",
+          "MockableContainerInstanceResourceGroupResource.SubnetResourceIdentifier"
+        ],
+        "evidence": [
+          {
+            "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+            "startLine": 16,
+            "endLine": 20
+          },
+          {
+            "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+            "startLine": 26,
+            "endLine": 31
+          },
+          {
+            "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+            "startLine": 38,
+            "endLine": 53
+          }
+        ]
+      },
+      {
+        "key": "4aa4a1f3a5faf2248d8f99599c3ef1e9bf55035d01239ac1dbc568cc45038c58",
+        "category": "Model overrides",
+        "subtype": "Earlier extensible-enum type name",
+        "explanation": "Preserves AutoGeneratedDomainNameLabelScope as a string-backed value type under its earlier API name, with five named values, arbitrary non-null string construction, implicit string conversion, equality operators and invariant-culture case-insensitive equality. ToString returns the stored string; GetHashCode uses that string's ordinary hash or zero.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The complete value type is implemented outside Generated in src/Customized/Models and explicitly documents retaining the old type name rather than the current spec-derived name.",
+        "symbols": [
+          "AutoGeneratedDomainNameLabelScope"
+        ],
+        "evidence": [
+          {
+            "id": "4b9bf7b94193f0256b2954879c4d45a1c81ecb5f3d51ad159fcb9bccf68e99ef",
+            "startLine": 11,
+            "endLine": 59
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "a7ba3a0f19b8b0404ed285e65a963f572aa1cefe56f4d7c85fa6806e139f777d",
+        "status": "accepted",
+        "reason": "The factory partial outside Generated suppresses the matching overload at lines 20-51 and implements an optional-default overload at 145-179. Its forwarding call converts the typed provisioning state and moves the listed arguments; the supplied 1.4.0 compatibility comment explains the earlier-release API purpose, not an independently inspected release history. Model overrides and the non-addressable backward-compatibility-shim pattern fit."
+      },
+      {
+        "key": "b1ae9361ef6e4867f454ea5cffb67debd4d05c560a54b2463f1c167c5a91da6f",
+        "status": "accepted",
+        "reason": "The profile factory suppression at lines 52-79 and hidden implemented overload at 214-244 establish the handwritten optional-default signature and positional forwarding, including diagnosticsLogAnalytics ahead of priority on input. The supplied 1.4.0 comment supports its earlier-release compatibility purpose; that purpose is not generator-addressable."
+      },
+      {
+        "key": "53180fcbbd261d46d9c60d492a068eff529182a5441985d3220debb80b267bed",
+        "status": "accepted",
+        "reason": "Lines 80-94 suppress this factory overload, and lines 263-280 implement the hidden optional-default NGroupData signature and forward its arguments in a different order. The outside-Generated source and 1.4.0 compatibility comment support this model-factory API shim, not any assertion about unseen generated implementations."
+      },
+      {
+        "key": "02c4e457c66ad833a03c0281cd50910239b2a56e65212519bbb4cf37b605bd17",
+        "status": "accepted",
+        "reason": "Lines 95-105 suppress the NGroupPatch overload and lines 295-308 supply optional defaults and visibly forward the arguments in another order. The outside-Generated factory and supplied 1.4.0 compatibility comment support a model-factory signature shim; preserving an earlier public signature is not generator-addressable."
+      },
+      {
+        "key": "b77e7a65654d8970cc33009d2659af6f5c7830877c2df6916541a28f65f9990a",
+        "status": "accepted",
+        "reason": "ContainerGroupData.cs is outside Generated; its lines 26-30 implement the three-argument constructor, delegate to the two-argument constructor and assign OSType. The adjacent comment identifies the earlier API signature. The constructor is a separate model-API preservation behavior from the property's accessors."
+      },
+      {
+        "key": "7f5f5a9f57bf5c2a0238a5a24277323005369a87afc99693aec7cd448dadb504",
+        "status": "accepted",
+        "reason": "The outside-Generated partial implements the hidden OSType property at lines 32-38 with the stated nullable-to-non-nullable accessors; the comment at 15-18 identifies its earlier API role. This model member preservation is separate from the constructor and is not an addressable future-generation opportunity."
+      },
+      {
+        "key": "5c7945b0960637198fdba9e7d3e68f75a38b0a6ee6fedbebcb45c2b5b631e7ab",
+        "status": "accepted",
+        "reason": "The outside-Generated ContainerGroupData partial has a hidden typed, nullable get-only ContainerGroupProvisioningState at lines 40-49, constructed from a non-null ProvisioningState string and otherwise returning null. The supplied comment identifies the older typed member; it is distinct from the OSType wrapper."
+      },
+      {
+        "key": "52ebb8d96611160f9adc7bdf120c087b265dfcfde2164dddb5c8b9d4aa02301c",
+        "status": "accepted",
+        "reason": "The outside-Generated ContainerGroupProfileData.cs constructor at lines 26-36 takes three arguments, delegates to the location constructor, checks and copies containers and sets OSType. Lines 15-18 identify its earlier-release signature; no separate OSType property implementation is present in this supplied excerpt."
+      },
+      {
+        "key": "c65c878e4a2757bc2b909b3953e4bb01abdad48c75f96724af47375806a88f7c",
+        "status": "accepted",
+        "reason": "ContainerGroupResource.cs lies outside Generated, suppresses both Delete variants at lines 15-16 and implements sync/async replacements at 24-48 and 62-86. The replacements visibly create a typed operation using the Location final-state strategy and conditionally wait. This is handwritten LRO shaping; nothing here establishes the behavior of the operation source or poller internals."
+      },
+      {
+        "key": "8787feb26f25556ac5eba10d0f54a73d2de977321d80b1a7f02303d3b5df6d92",
+        "status": "revised",
+        "reason": "The extension methods and forwarding are supported, but their stated purpose is preservation of an earlier public entry point, not convenience. Use Other rather than Convenience methods and keep the catalog's non-addressable earlier-release compatibility pattern. The implementation is outside Generated; the claim about a prior generator is supported only by the supplied comment.",
+        "finding": {
+          "key": "8787feb26f25556ac5eba10d0f54a73d2de977321d80b1a7f02303d3b5df6d92",
+          "category": "Other",
+          "subtype": "Earlier-release resource-group operation entry point",
+          "explanation": "The hidden ResourceGroupResource extension methods validate a non-null resource group and call the corresponding resource-group mockable delete methods with the virtual-network name, subnet name, wait option and cancellation token. The supplied comment identifies them as preserving an earlier public entry point.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "These implemented extension methods occur in src/Customized outside Generated; lines 18-21 identify the earlier API they preserve.",
+          "symbols": [
+            "ContainerInstanceExtensions.DeleteSubnetServiceAssociationLink",
+            "ContainerInstanceExtensions.DeleteSubnetServiceAssociationLinkAsync"
+          ],
+          "evidence": [
+            {
+              "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+              "startLine": 18,
+              "endLine": 21
+            },
+            {
+              "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+              "startLine": 28,
+              "endLine": 36
+            },
+            {
+              "id": "c8681285e8cf1d24eef10e8152aa12b10fa3987aa57e4d6e2dca4efaa51608c6",
+              "startLine": 44,
+              "endLine": 52
+            }
+          ]
+        }
+      },
+      {
+        "key": "3143736b7d22ab1b5d28fb8b0c23d7272e118c22767481a4bf17f5fd6b08863e",
+        "status": "revised",
+        "reason": "The operation's earlier-release resource-group mockable signature is not primarily a convenience helper, so Other better reflects the purpose. Also, the source calls GetCachedClient with a root-scoped client factory; without inspecting its implementation, do not claim actual cache behavior. Keep the helper symbols and source-path identity unchanged.",
+        "finding": {
+          "key": "3143736b7d22ab1b5d28fb8b0c23d7272e118c22767481a4bf17f5fd6b08863e",
+          "category": "Other",
+          "subtype": "Earlier-release mockable operation scope adapter",
+          "explanation": "The hidden resource-group mockable delete methods construct a subnet ResourceIdentifier from the current resource group identifier and the supplied network and subnet names, then call the corresponding ArmClient-scoped delete methods. Their helper calls Client.GetCachedClient with a root-scoped mockable-client factory; the supplied comment identifies preservation of the earlier public scope.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The methods and scope-construction helpers are implemented in src/Customized outside Generated; lines 16-20 describe the older resource-group entry point.",
+          "symbols": [
+            "MockableContainerInstanceResourceGroupResource.DeleteSubnetServiceAssociationLink",
+            "MockableContainerInstanceResourceGroupResource.DeleteSubnetServiceAssociationLinkAsync",
+            "MockableContainerInstanceResourceGroupResource.GetArmClientMockable",
+            "MockableContainerInstanceResourceGroupResource.SubnetResourceIdentifier"
+          ],
+          "evidence": [
+            {
+              "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+              "startLine": 16,
+              "endLine": 20
+            },
+            {
+              "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+              "startLine": 26,
+              "endLine": 31
+            },
+            {
+              "id": "d090216bacb30c77b80f53dbbee35364cbf4f32a325334d2d28cc2e4b1751c71",
+              "startLine": 38,
+              "endLine": 53
+            }
+          ]
+        }
+      },
+      {
+        "key": "4aa4a1f3a5faf2248d8f99599c3ef1e9bf55035d01239ac1dbc568cc45038c58",
+        "status": "accepted",
+        "reason": "The outside-Generated value type at lines 11-59 implements the old-named string-backed API, values and operators. The source comment identifies the earlier name and the implementation shows invariant-culture case-insensitive equality but ordinary string hashing; the proposal accurately describes both without claiming their consistency or unseen generated type behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 7 captured files from 288 eligible files and 313 discovered files. Four additional customization sources were budget-skipped; findings cannot establish complete package behavior.",
+      "All seven evidence records have kind unknown. Attribution uses the supplied .NET rule that src/Customized sources outside Generated are handwritten, not unknown provenance alone.",
+      "Compatibility comments describe earlier APIs and factory defaults, but earlier releases, the cited tracking issues and generated counterparts were not supplied or accessed. The reported forwarding and declarations are directly visible; historical statements are not independently release-compared.",
+      "ContainerGroupProfileData's comment mentions a nullable OSType wrapper, but no such declaration appears in its supplied body. Only its implemented constructor is assessed.",
+      "ContainerGroupResource visibly suppresses and replaces typed delete methods, but supplies no explicit earlier-release explanation. It is assessed as observable LRO shaping without assuming a historical compatibility cause; poller and operation-source internals are unavailable.",
+      "The retained domain-label type compares strings case-insensitively but hashes the stored string without a matching comparer. This is an observed implementation detail, not a separate PR review or a claim that equality and hashing are consistent.",
+      "Only seven captured source files out of 288 eligible files (313 discovered) were supplied; four specifically listed Customized/Models files were skipped for review budget. No inference about their contents or unprovided code is made.",
+      "Evidence kinds are unknown, but all seven supplied source paths are under src/Customized outside src/Generated, which the supplied .NET guideline identifies as handwritten. Earlier-release intent is supported by supplied comments and the project ApiCompatVersion of 1.4.0; earlier package bodies and generated counterparts were not supplied.",
+      "The profile-model comment mentions a nullable OSType wrapper, but no such property implementation is present in the supplied profile excerpt; do not count a separate property finding on that comment alone. Method-level helpers inside the two subnet-scope shims and the delete operation's diagnostic scope are part of the already assessed behaviors, not independently established omissions."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ArmContainerInstanceModelFactory.cs",
+      "startLine": 1,
+      "endLine": 310,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "024ea3f6b9b62dfb9d351c31397ffc038c19fa6f0be7f7fc08d69ac530615486"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupData.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1a2b3ec52910d17006810b83ab0e45598dd71ef368025e5d5a71160809239a05"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupProfileData.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7472f3e194ee7c8129b4d1f0dd74aea131354024c089c4cb80b8125d8490fd86"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerGroupResource.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d09c94676e64b40741ce12c265f39d5d8a770acd2111217b39f371335476ca31"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/ContainerInstanceExtensions.cs",
+      "startLine": 1,
+      "endLine": 54,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "41257aceb2005a19fd5c898a95ddb7d8abffefc9781f10d5e4fb4ba252823406"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/MockableContainerInstanceResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4bdad056a13eb630e7ac6cf00b0e024d8af29616a1898a1123cfc50967a6770d"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/AutoGeneratedDomainNameLabelScope.cs",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c79da80d077fb8c340908c30eb4a1881d2ec994886e317eb0c27a687f524dae1"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupIPAddress.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7d936504e60f15e1895b9fb73f9b47d8a8760ae260881851f43a51c1ec10925f"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupImageRegistryCredential.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "92ee9dad09b8aad285faf08e040af179027a4d0b5f733348cceba7de477021e6"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerGroupProvisioningState.cs",
+      "startLine": 1,
+      "endLine": 83,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd0b3d7dd778c49ec2f7745bba56314976f035bb120512071915e43198e5e1a1"
+    },
+    {
+      "path": "sdk/containerinstance/Azure.ResourceManager.ContainerInstance/src/Customized/Models/ContainerInstanceContainer.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "296d770c850b5fc68a44edde2075fcfd4fc582ab6b3179ff9951624d412edcc2"
+    }
+  ]
+}

@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "id": "d16389cb-c673-4b37-8cc3-be41f18e697e",
+  "observedAt": "2026-12-16T20:44:25.761Z",
+  "identity": "dotnet:azure.resourcemanager.billingbenefits:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.BillingBenefits",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "13f9de7cd83b132c6c9c980c4f04462d6b803598"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 409,
+    "eligibleFiles": 390,
+    "capturedFiles": 10,
+    "skipped": [
+      {
+        "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Customization/Models/BillingBenefitsSavingsPlanPatch.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Customization/Models/DiscountPatch.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ArmBillingBenefitsModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing Azure.Core;\nusing Azure.ResourceManager.BillingBenefits;\nusing Azure.ResourceManager.Models;\nusing Azure.ResourceManager.Resources.Models;\n\nnamespace Azure.ResourceManager.BillingBenefits.Models\n{\n    public static partial class ArmBillingBenefitsModelFactory\n    {\n        // The following methods are hand-copied from the generated factory to preserve the\n        // original parameter names (`entityType`, `location`). Renaming a parameter is\n        // source-breaking for callers using named arguments.\n        // Remove these customizations once https://github.com/microsoft/typespec/issues/10463\n        // is resolved.\n\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"provisioningState\"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>\n        /// <param name=\"status\"> Represents the current status of the MACC. </param>\n        /// <param name=\"entityType\"> Represents type of the object being operated on. Possible values are primary or contributor. </param>\n        /// <param name=\"displayName\"> Display name. </param>\n        /// <param name=\"productCode\"> Represents catalog UPN. </param>\n        /// <param name=\"billingAccountResourceId\"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <param name=\"commitment\"> Commitment towards the benefit. </param>\n        /// <param name=\"startOn\"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>\n        /// <param name=\"endOn\"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>\n        /// <param name=\"systemId\"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>\n        /// <param name=\"automaticShortfall\"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>\n        /// <param name=\"automaticShortfallSuppressReason\"> Optional field to record suppression reason for automatic shortfall. </param>\n        /// <param name=\"shortfall\"> MACC shortfall. </param>\n        /// <param name=\"milestones\"> List of milestones associated with this MACC. </param>\n        /// <param name=\"resourceId\"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"isAllowContributors\"> Setting this to true means multi-entity. </param>\n        /// <param name=\"primaryResourceId\"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"primaryBillingAccountResourceId\"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <returns> A new <see cref=\"BillingBenefits.ContributorData\"/> instance for mocking. </returns>\n        public static ContributorData ContributorData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)\n        {\n            return new ContributorData(\n                id,\n                name,\n                resourceType,\n                systemData,\n                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startOn is null && endOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(\n                    provisioningState,\n                    status,\n                    entityType.GetValueOrDefault(),\n                    displayName,\n                    productCode,\n                    billingAccountResourceId,\n                    commitment,\n                    startOn,\n                    endOn,\n                    systemId,\n                    automaticShortfall,\n                    automaticShortfallSuppressReason,\n                    shortfall,\n                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),\n                    resourceId,\n                    isAllowContributors,\n                    primaryResourceId,\n                    primaryBillingAccountResourceId,\n                    null),\n                additionalBinaryDataProperties: null);\n        }\n\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"provisioningState\"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>\n        /// <param name=\"status\"> Represents the current status of the MACC. </param>\n        /// <param name=\"entityType\"> Represents type of the object being operated on. Possible values are primary or contributor. </param>\n        /// <param name=\"displayName\"> Display name. </param>\n        /// <param name=\"productCode\"> Represents catalog UPN. </param>\n        /// <param name=\"billingAccountResourceId\"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <param name=\"commitment\"> Commitment towards the benefit. </param>\n        /// <param name=\"startOn\"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>\n        /// <param name=\"endOn\"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>\n        /// <param name=\"systemId\"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>\n        /// <param name=\"automaticShortfall\"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>\n        /// <param name=\"automaticShortfallSuppressReason\"> Optional field to record suppression reason for automatic shortfall. </param>\n        /// <param name=\"shortfall\"> MACC shortfall. </param>\n        /// <param name=\"milestones\"> List of milestones associated with this MACC. </param>\n        /// <param name=\"resourceId\"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"isAllowContributors\"> Setting this to true means multi-entity. </param>\n        /// <param name=\"primaryResourceId\"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"primaryBillingAccountResourceId\"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <param name=\"managedBy\"> The fully qualified resource ID of the resource that manages this resource. Indicates if this resource is managed by another Azure resource. If this is present, complete mode deployment will not delete the resource if it is removed from the template since it is managed by another resource. </param>\n        /// <param name=\"kind\"> Metadata used by portal/tooling/etc to render different UX experiences for resources of the same type. E.g. ApiApps are a kind of Microsoft.Web/sites type.  If supported, the resource provider must validate and persist this value. </param>\n        /// <param name=\"etag\"> The etag field is <i>not</i> required. If it is provided in the response body, it must also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields. </param>\n        /// <param name=\"identity\"> Managed service identity (system assigned and/or user assigned identities). </param>\n        /// <param name=\"sku\"> The resource model definition representing SKU. </param>\n        /// <param name=\"plan\"> Plan for the resource. </param>\n        /// <returns> A new <see cref=\"BillingBenefits.MaccData\"/> instance for mocking. </returns>\n        public static MaccData MaccData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default, string managedBy = default, string kind = default, string etag = default, ManagedServiceIdentity identity = default, BillingBenefitsSku sku = default, BillingBenefitsPlan plan = default)\n        {\n            tags ??= new ChangeTrackingDictionary<string, string>();\n\n            return new MaccData(\n                id,\n                name,\n                resourceType,\n                systemData,\n                tags,\n                location,\n                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startOn is null && endOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(\n                    provisioningState,\n                    status,\n                    entityType.GetValueOrDefault(),\n                    displayName,\n                    productCode,\n                    billingAccountResourceId,\n                    commitment,\n                    startOn,\n                    endOn,\n                    systemId,\n                    automaticShortfall,\n                    automaticShortfallSuppressReason,\n                    shortfall,\n                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),\n                    resourceId,\n                    isAllowContributors,\n                    primaryResourceId,\n                    primaryBillingAccountResourceId,\n                    null),\n                managedBy,\n                kind,\n                etag,\n                identity,\n                sku,\n                plan,\n                additionalBinaryDataProperties: null);\n        }\n\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"resourceType\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"provisioningState\"> Provisioning state of MACC as assigned by RPaaS. This indicates the last operation's status. For all practical purposes, this can be ignored. For current status of MACC resource, refer to MaccStatus. </param>\n        /// <param name=\"status\"> Represents the current status of the MACC. </param>\n        /// <param name=\"entityType\"> Represents type of the object being operated on. Possible values are primary or contributor. </param>\n        /// <param name=\"displayName\"> Display name. </param>\n        /// <param name=\"productCode\"> Represents catalog UPN. </param>\n        /// <param name=\"billingAccountResourceId\"> Fully-qualified identifier of the billing account where the MACC is applied. Present only for Enterprise Agreement customers. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <param name=\"commitment\"> Commitment towards the benefit. </param>\n        /// <param name=\"startOn\"> Must be start of month. Timestamp must be in the ISO date format YYYY-MM-DDT00:00:00Z. </param>\n        /// <param name=\"endOn\"> Must be end of month. Timestamp must be in the ISO date format YYYY-MM-DDT23:59:59Z. </param>\n        /// <param name=\"systemId\"> This is the globally unique identifier of the MACC which will not change for the lifetime of the MACC. </param>\n        /// <param name=\"automaticShortfall\"> Setting this to 'Enable' enables automatic shortfall charging when commitment is not met. </param>\n        /// <param name=\"automaticShortfallSuppressReason\"> Optional field to record suppression reason for automatic shortfall. </param>\n        /// <param name=\"shortfall\"> MACC shortfall. </param>\n        /// <param name=\"milestones\"> List of milestones associated with this MACC. </param>\n        /// <param name=\"resourceId\"> This is the resource identifier of either the primary MACC or the contributor. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"isAllowContributors\"> Setting this to true means multi-entity. </param>\n        /// <param name=\"primaryResourceId\"> Fully-qualified resource identifier of the primary MACC. Format: /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}. </param>\n        /// <param name=\"primaryBillingAccountResourceId\"> Fully-qualified billing account resource identifier of the primary MACC. Format must be Azure Resource ID: /providers/Microsoft.Billing/billingAccounts/{acctId:orgId}. </param>\n        /// <returns> A new <see cref=\"ApplicableMacc\"/> instance for mocking. </returns>\n        public static ApplicableMacc ApplicableMacc(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, string provisioningState = default, MaccStatus? status = default, MaccEntityType? entityType = default, string displayName = default, string productCode = default, ResourceIdentifier billingAccountResourceId = default, BillingBenefitsCommitment commitment = default, DateTimeOffset? startOn = default, DateTimeOffset? endOn = default, string systemId = default, EnablementMode? automaticShortfall = default, AutomaticShortfallSuppressReason automaticShortfallSuppressReason = default, Shortfall shortfall = default, IEnumerable<MaccMilestone> milestones = default, ResourceIdentifier resourceId = default, bool? isAllowContributors = default, ResourceIdentifier primaryResourceId = default, ResourceIdentifier primaryBillingAccountResourceId = default)\n        {\n            return new ApplicableMacc(\n                id,\n                name,\n                resourceType,\n                systemData,\n                provisioningState is null && status is null && entityType is null && displayName is null && productCode is null && billingAccountResourceId is null && commitment is null && startOn is null && endOn is null && systemId is null && automaticShortfall is null && automaticShortfallSuppressReason is null && shortfall is null && milestones is null && resourceId is null && isAllowContributors is null && primaryResourceId is null && primaryBillingAccountResourceId is null ? default : new MaccModelProperties(\n                    provisioningState,\n                    status,\n                    entityType.GetValueOrDefault(),\n                    displayName,\n                    productCode,\n                    billingAccountResourceId,\n                    commitment,\n                    startOn,\n                    endOn,\n                    systemId,\n                    automaticShortfall,\n                    automaticShortfallSuppressReason,\n                    shortfall,\n                    (milestones ?? new ChangeTrackingList<MaccMilestone>()).ToList(),\n                    resourceId,\n                    isAllowContributors,\n                    primaryResourceId,\n                    primaryBillingAccountResourceId,\n                    null),\n                additionalBinaryDataProperties: null);\n        }\n\n        /// <param name=\"displayName\"> Display name. </param>\n        /// <param name=\"savingsPlanOrderId\"> Identifier of the savings plan created. </param>\n        /// <param name=\"provisioningState\"> Provisioning state. </param>\n        /// <param name=\"billingScopeId\"> Subscription that will be charged for purchasing the benefit. </param>\n        /// <param name=\"term\"> Represent benefit term in ISO 8601 format. </param>\n        /// <param name=\"billingPlan\"> Represents the billing plan in ISO 8601 format. Required only for monthly billing plans. </param>\n        /// <param name=\"appliedScopeType\"> Type of the Applied Scope. </param>\n        /// <param name=\"appliedScopeProperties\"> Properties specific to applied scope type. Not required if not applicable. </param>\n        /// <param name=\"commitment\"> Commitment towards the benefit. </param>\n        /// <param name=\"isRenewed\"> Setting this to true will automatically purchase a new benefit on the expiration date time. </param>\n        /// <param name=\"id\"> Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}. </param>\n        /// <param name=\"name\"> The name of the resource. </param>\n        /// <param name=\"type\"> The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or \"Microsoft.Storage/storageAccounts\". </param>\n        /// <param name=\"systemData\"> Azure Resource Manager metadata containing createdBy and modifiedBy information. </param>\n        /// <param name=\"skuName\"> Gets or sets the Name. </param>\n        /// <param name=\"kind\"> Resource provider kind. </param>\n        /// <returns> A new <see cref=\"Models.SavingsPlanValidateModel\"/> instance for mocking. </returns>\n        public static SavingsPlanValidateModel SavingsPlanValidateModel(string displayName = default, ResourceIdentifier savingsPlanOrderId = default, BillingBenefitsProvisioningState? provisioningState = default, ResourceIdentifier billingScopeId = default, BillingBenefitsTerm? term = default, BillingBenefitsBillingPlan? billingPlan = default, BillingBenefitsAppliedScopeType? appliedScopeType = default, BillingBenefitsAppliedScopeProperties appliedScopeProperties = default, BillingBenefitsCommitment commitment = default, bool? isRenewed = default, ResourceIdentifier id = default, string name = default, ResourceType? type = default, SystemData systemData = default, string skuName = default, string kind = default)\n        {\n            return new SavingsPlanValidateModel(\n                BenefitType.SavingsPlan,\n                additionalBinaryDataProperties: null,\n                displayName is null && savingsPlanOrderId is null && provisioningState is null && billingScopeId is null && term is null && billingPlan is null && appliedScopeType is null && appliedScopeProperties is null && commitment is null && isRenewed is null ? default : new SavingsPlanOrderAliasProperties(\n                    displayName,\n                    savingsPlanOrderId,\n                    provisioningState,\n                    billingScopeId,\n                    term,\n                    billingPlan,\n                    appliedScopeType,\n                    appliedScopeProperties,\n                    commitment,\n                    isRenewed,\n                    null),\n                id,\n                name,\n                type,\n                systemData,\n                skuName is null ? default : new ResourceSku(skuName, additionalBinaryDataProperties: null),\n                kind);\n        }\n    }\n}\n",
+      "contentHash": "66a1399f70c56f2a9a7a46368ccce4d5c54396d61086776a4bdaf55c4ac83868",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ArmBillingBenefitsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 241,
+      "kind": "handwritten-marker",
+      "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ContributorData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing Azure.ResourceManager.BillingBenefits.Models;\n\nnamespace Azure.ResourceManager.BillingBenefits\n{\n    public partial class ContributorData\n    {\n        /// <summary>\n        /// Represents type of the object being operated on. Possible values are primary or contributor.\n        /// </summary>\n        // Backward-compatibility shim. Use MaccEntityType instead.\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is obsolete and will be removed in a future release. Use MaccEntityType instead.\")]\n        public MaccEntityType EntityType => MaccEntityType.GetValueOrDefault();\n    }\n}\n",
+      "contentHash": "ef620dd85e71057cf2851571783c18da0b95aded4da3b80c1d2f61c77c3487be",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ContributorData.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "kind": "handwritten-marker",
+      "id": "aac5d8aabbc2c27d8308e13a37ce526b4b21170bf4e098ab02e2b20fd591bbbe"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/BillingBenefitsExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager.BillingBenefits.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.BillingBenefits\n{\n    // Preserve previous extension signatures while exposing resource-specific operation names.\n    public static partial class BillingBenefitsExtensions\n    {\n        /// <inheritdoc cref=\"GetApplicableMaccsAsync(ArmClient, ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableMaccsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static AsyncPageable<ApplicableMacc> GetAllAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(client, nameof(client));\n            return GetMockableBillingBenefitsArmClient(client).GetAllAsync(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableMaccs(ArmClient, ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableMaccs instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Pageable<ApplicableMacc> GetAll(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(client, nameof(client));\n            return GetMockableBillingBenefitsArmClient(client).GetAll(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableCreditsAsync(ArmClient, ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableCreditsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static AsyncPageable<CreditResource> GetApplicableAsync(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(client, nameof(client));\n            return GetMockableBillingBenefitsArmClient(client).GetApplicableAsync(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableCredits(ArmClient, ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableCredits instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Pageable<CreditResource> GetApplicable(this ArmClient client, ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(client, nameof(client));\n            return GetMockableBillingBenefitsArmClient(client).GetApplicable(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetMaccsAsync(TenantResource, SellerResourceListContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetMaccsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static AsyncPageable<MaccResource> GetAllAsync(this TenantResource tenantResource, SellerResourceListContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return GetMockableBillingBenefitsTenantResource(tenantResource).GetAllAsync(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetMaccs(TenantResource, SellerResourceListContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetMaccs instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Pageable<MaccResource> GetAll(this TenantResource tenantResource, SellerResourceListContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return GetMockableBillingBenefitsTenantResource(tenantResource).GetAll(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"ValidateBillingBenefitsSavingsPlanPurchaseAsync(TenantResource, BenefitValidateContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use ValidateBillingBenefitsSavingsPlanPurchaseAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Task<Response<BenefitValidateResult>> ValidateAsync(this TenantResource tenantResource, BenefitValidateContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return GetMockableBillingBenefitsTenantResource(tenantResource).ValidateAsync(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"ValidateBillingBenefitsSavingsPlanPurchase(TenantResource, BenefitValidateContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use ValidateBillingBenefitsSavingsPlanPurchase instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Response<BenefitValidateResult> Validate(this TenantResource tenantResource, BenefitValidateContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(tenantResource, nameof(tenantResource));\n            return GetMockableBillingBenefitsTenantResource(tenantResource).Validate(content, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "29ba41aa16f249ab63c4cce4cc2c0b309f2c9c3aa188efbd5f65c84285a94ce8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/BillingBenefitsExtensions.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "kind": "handwritten-marker",
+      "id": "cc1d39d2e961aed74816bed9a1dd5ca6294162d31e7bc00ba942da72b7f4a965"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsArmClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing Azure.Core;\nusing Azure.ResourceManager.BillingBenefits.Models;\n\nnamespace Azure.ResourceManager.BillingBenefits.Mocking\n{\n    // Preserve the beta.5 virtual methods so existing extension-method mocks continue to work.\n    public partial class MockableBillingBenefitsArmClient\n    {\n        /// <inheritdoc cref=\"GetApplicableMaccsAsync(ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableMaccsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<ApplicableMacc> GetAllAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            return GetApplicableMaccsAsync(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableMaccs(ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableMaccs instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<ApplicableMacc> GetAll(ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            return GetApplicableMaccs(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableCreditsAsync(ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableCreditsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<CreditResource> GetApplicableAsync(ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            return GetApplicableCreditsAsync(scope, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetApplicableCredits(ResourceIdentifier, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetApplicableCredits instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<CreditResource> GetApplicable(ResourceIdentifier scope, CancellationToken cancellationToken = default)\n        {\n            return GetApplicableCredits(scope, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "90d0513259674d5463777c35617f3c79b0d0f81cd1d657e10fbfcfb4e0c8a37e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsArmClient.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "kind": "handwritten-marker",
+      "id": "e677bea62706fa7c418f58fe68f909f9e4cdaf2e850c089425d0038e58771b43"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsTenantResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.ResourceManager.BillingBenefits.Models;\n\nnamespace Azure.ResourceManager.BillingBenefits.Mocking\n{\n    // Preserve the previous virtual methods so existing extension-method mocks continue to work.\n    public partial class MockableBillingBenefitsTenantResource\n    {\n        /// <inheritdoc cref=\"GetMaccsAsync(SellerResourceListContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetMaccsAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<MaccResource> GetAllAsync(SellerResourceListContent content, CancellationToken cancellationToken = default)\n        {\n            return GetMaccsAsync(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetMaccs(SellerResourceListContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use GetMaccs instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<MaccResource> GetAll(SellerResourceListContent content, CancellationToken cancellationToken = default)\n        {\n            return GetMaccs(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"ValidateBillingBenefitsSavingsPlanPurchaseAsync(BenefitValidateContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use ValidateBillingBenefitsSavingsPlanPurchaseAsync instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Task<Response<BenefitValidateResult>> ValidateAsync(BenefitValidateContent content, CancellationToken cancellationToken = default)\n        {\n            return ValidateBillingBenefitsSavingsPlanPurchaseAsync(content, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"ValidateBillingBenefitsSavingsPlanPurchase(BenefitValidateContent, CancellationToken)\"/>\n        [Obsolete(\"This method is obsolete and will be removed in a future version. Please use ValidateBillingBenefitsSavingsPlanPurchase instead.\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<BenefitValidateResult> Validate(BenefitValidateContent content, CancellationToken cancellationToken = default)\n        {\n            return ValidateBillingBenefitsSavingsPlanPurchase(content, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "7ff91b90105386f3203dc6cd49b3315ec5461daf43d1a02f8ebfa5332d3d7ad7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsTenantResource.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "kind": "handwritten-marker",
+      "id": "ba9a010c9bd4fae9565c649c9ae5be09facd5b96f9d5f791af59d383d2b2e1ec"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/MaccData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing Azure.ResourceManager.BillingBenefits.Models;\n\nnamespace Azure.ResourceManager.BillingBenefits\n{\n    public partial class MaccData\n    {\n        /// <summary>\n        /// Represents type of the object being operated on. Possible values are primary or contributor.\n        /// </summary>\n        // Backward-compatibility shim. Use MaccEntityType instead.\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is obsolete and will be removed in a future release. Use MaccEntityType instead.\")]\n        public MaccEntityType EntityType\n        {\n            get => MaccEntityType.GetValueOrDefault();\n            set => MaccEntityType = value;\n        }\n    }\n}\n",
+      "contentHash": "161cc3fdb044e31753889361edb4c402d6e30c9d2a4b1cae40bd883dbca80651",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/MaccData.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "kind": "handwritten-marker",
+      "id": "a03ba429bc3b3b3fabd51bc1f35753c1dab1fd79f2d678dc851a861516d69686"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/ApplicableMacc.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.BillingBenefits.Models\n{\n    public partial class ApplicableMacc\n    {\n        /// <summary>\n        /// Represents type of the object being operated on. Possible values are primary or contributor.\n        /// </summary>\n        // Backward-compatibility shim. Use MaccEntityType instead.\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is obsolete and will be removed in a future release. Use MaccEntityType instead.\")]\n        public MaccEntityType EntityType => MaccEntityType.GetValueOrDefault();\n    }\n}\n",
+      "contentHash": "4d26f30c030eea20e53f3a35294e41e7d8a62ed2741342a08fd1d80aa2b54858",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/ApplicableMacc.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "kind": "handwritten-marker",
+      "id": "5c2f68dc12707bbac0b3ad5558d26aee6a995adb3f7cfbb03f8aebc34f130e46"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/BillingBenefitsAppliedScopeProperties.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing System.Runtime.CompilerServices;\nusing System.Text.Json;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.BillingBenefits.Models\n{\n    // The service may return empty strings (\"\") for these ResourceIdentifier properties\n    // (e.g., subscriptionId=\"\" when scope is ManagementGroup, resourceGroupId=\"\" when scope is Single subscription).\n    // The default generated deserializer only checks for null, not empty strings, so\n    // new ResourceIdentifier(\"\") would throw ArgumentException at runtime.\n    // These hooks skip empty strings to match the old autorest-generated behavior.\n    [CodeGenSerialization(nameof(ManagementGroupId), DeserializationValueHook = nameof(ReadResourceId))]\n    [CodeGenSerialization(nameof(SubscriptionId), DeserializationValueHook = nameof(ReadResourceId))]\n    [CodeGenSerialization(nameof(ResourceGroupId), DeserializationValueHook = nameof(ReadResourceId))]\n    public partial class BillingBenefitsAppliedScopeProperties : IJsonModel<BillingBenefitsAppliedScopeProperties>\n    {\n        [MethodImpl(MethodImplOptions.AggressiveInlining)]\n        internal static void ReadResourceId(JsonProperty property, ref ResourceIdentifier id)\n        {\n            var value = property.Value.GetString();\n            if (!string.IsNullOrEmpty(value))\n            {\n                id = new ResourceIdentifier(value);\n            }\n        }\n    }\n}\n",
+      "contentHash": "25dc055bebfbabdf87166780cc2b22ec36eab46dd4097559408645b04e41d48e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/BillingBenefitsAppliedScopeProperties.Serialization.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "kind": "handwritten-marker",
+      "id": "f9ffca2d9890add156f5e6ea0c876ddebf8d6467c252cc02883f139cae31fa33"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/MaccValidateModel.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.BillingBenefits.Models\n{\n    public partial class MaccValidateModel\n    {\n        /// <summary>\n        /// Represents type of the object being operated on. Possible values are primary or contributor.\n        /// </summary>\n        // Backward-compatibility shim. Use MaccEntityType instead.\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is obsolete and will be removed in a future release. Use MaccEntityType instead.\")]\n        public MaccEntityType EntityType\n        {\n            get => MaccEntityType.GetValueOrDefault();\n            set => MaccEntityType = value;\n        }\n    }\n}\n",
+      "contentHash": "3f46eb1f587ce4bf6364ed37c49bc211d5330266bcaae46bc3e4503354b0f80f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/MaccValidateModel.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "kind": "handwritten-marker",
+      "id": "d0a054228710495b3a46f20c4a75dc72c6f795a3d03cc27addf9d303864b2716"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/SavingsPlanOrderAliasProperties.Serialization.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ClientModel.Primitives;\nusing System.Runtime.CompilerServices;\nusing System.Text.Json;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.BillingBenefits.Models\n{\n    // The service may return empty strings (\"\") for these ResourceIdentifier properties.\n    // The default generated deserializer only checks for null, not empty strings, so\n    // new ResourceIdentifier(\"\") would throw ArgumentException at runtime.\n    // These hooks skip empty strings to match the old autorest-generated behavior.\n    [CodeGenSerialization(nameof(SavingsPlanOrderId), DeserializationValueHook = nameof(ReadResourceId))]\n    [CodeGenSerialization(nameof(BillingScopeId), DeserializationValueHook = nameof(ReadResourceId))]\n    internal partial class SavingsPlanOrderAliasProperties : IJsonModel<SavingsPlanOrderAliasProperties>\n    {\n        [MethodImpl(MethodImplOptions.AggressiveInlining)]\n        internal static void ReadResourceId(JsonProperty property, ref ResourceIdentifier id)\n        {\n            var value = property.Value.GetString();\n            if (!string.IsNullOrEmpty(value))\n            {\n                id = new ResourceIdentifier(value);\n            }\n        }\n    }\n}\n",
+      "contentHash": "13c871b0b5d0a0a65e7480beb0da8c5d35e7d4370f8c579bd95997a68567f12f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/SavingsPlanOrderAliasProperties.Serialization.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "kind": "handwritten-marker",
+      "id": "a39f85aa55f2260b568ae049a129da23cbd535c2c9f1367a5bf4611da88f9449"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/README.md",
+      "text": "# Microsoft Azure Billing Benefits management client library for .NET\n\nMicrosoft Billing Benefits is a Microsoft-managed service which allows management on Azure savings plan. See here for more details about savings plan: https://learn.microsoft.com/azure/cost-management-billing/savings-plan/savings-plan-compute-overview\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started\n\n### Install the package\n\nInstall the Microsoft Azure BillingBenefits management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.BillingBenefits --prerelease\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html)\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "fab6a859b360f255664dcc6bace8b5589024c0e80bfec131b879f178f7be752a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/README.md"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Azure.ResourceManager.BillingBenefits.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.0.0-beta.6</Version>\n    <PackageId>Azure.ResourceManager.BillingBenefits</PackageId>\n    <Description>Azure Resource Manager client SDK for Azure resource provider BillingBenefits</Description>\n    <PackageTags>azure;management;arm;resource manager;billingbenefits</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "251ec1962a6550a918cfe667dcff5ef54047823c12d1061306ce1f15e8b4794f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Azure.ResourceManager.BillingBenefits.csproj"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/tsp-location.yaml",
+      "text": "directory: specification/billingbenefits/BillingBenefits.Management\ncommit: c9ef113f3a06c88deaf85da63b077451bc7ed0db\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "ac247b13163b08f5fa5ef4e4e6f8c0bf1d390569775700eff2096819feaefc00",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f86ef3faf469ae7cb8ed40e0558c99858d1195726e94d1e9d96c3658b5a9f0c9",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "4f67a3b1a83956011c990130b8a0602f6144688284182e3a7d323adcb76c82c3",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains the entityType parameters and MaccData's location parameter on the three mocking factories, constructing the nested properties models with those inputs.",
+        "handwrittenRationale": "These implementations are outside Generated/; the source explicitly identifies preservation of original named-argument signatures.",
+        "symbols": [
+          "ArmBillingBenefitsModelFactory.ContributorData",
+          "ArmBillingBenefitsModelFactory.MaccData",
+          "ArmBillingBenefitsModelFactory.ApplicableMacc"
+        ],
+        "evidence": [
+          {
+            "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65",
+            "startLine": 16,
+            "endLine": 20
+          },
+          {
+            "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65",
+            "startLine": 45,
+            "endLine": 73
+          },
+          {
+            "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65",
+            "startLine": 106,
+            "endLine": 144
+          },
+          {
+            "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65",
+            "startLine": 169,
+            "endLine": 197
+          }
+        ]
+      },
+      {
+        "key": "ca5d15166a1a584ccc405aad7e92e8f475115552da0333365c5691e6aa8564d6",
+        "category": "Model overrides",
+        "subtype": "Mocking factory",
+        "pattern": "model-factory-method",
+        "generatorAddressable": "yes",
+        "explanation": "Adds a SavingsPlanValidateModel mocking factory that fixes the SavingsPlan discriminator and assembles optional properties and SKU envelopes from flattened arguments.",
+        "handwrittenRationale": "The factory body is in src/Custom/, not Generated/.",
+        "symbols": [
+          "ArmBillingBenefitsModelFactory.SavingsPlanValidateModel"
+        ],
+        "evidence": [
+          {
+            "id": "382afd153014178bc9c594638ca600175b02a2df9cbdaad526077ab610e4ed65",
+            "startLine": 216,
+            "endLine": 238
+          }
+        ]
+      },
+      {
+        "key": "d58bce6777b3b8ec3d47cf3f9e4f87553029d635183b09957e100070c517e1a2",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps obsolete ContributorData.EntityType as a get-only alias returning MaccEntityType.GetValueOrDefault().",
+        "handwrittenRationale": "The alias is explicitly implemented in src/Custom/ and marked as a backward-compatibility shim.",
+        "symbols": [
+          "ContributorData.EntityType"
+        ],
+        "evidence": [
+          {
+            "id": "aac5d8aabbc2c27d8308e13a37ce526b4b21170bf4e098ab02e2b20fd591bbbe",
+            "startLine": 15,
+            "endLine": 18
+          }
+        ]
+      },
+      {
+        "key": "e0d553c916a6654d3d8880f2c7403c628186254892a238a27a67c8bb81a85ada",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps obsolete MaccData.EntityType with get/set forwarding to MaccEntityType and a default-valued getter.",
+        "handwrittenRationale": "The forwarding property is in src/Custom/ with explicit compatibility and obsolete markers.",
+        "symbols": [
+          "MaccData.EntityType"
+        ],
+        "evidence": [
+          {
+            "id": "a03ba429bc3b3b3fabd51bc1f35753c1dab1fd79f2d678dc851a861516d69686",
+            "startLine": 15,
+            "endLine": 22
+          }
+        ]
+      },
+      {
+        "key": "ccd61ea2645e9005e7721bb4eb8640fdc8b0511dcf80dd07c25d3629974876e8",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete ApplicableMacc.EntityType as a get-only alias for the renamed nullable MaccEntityType property.",
+        "handwrittenRationale": "src/Custom/ contains the concrete alias and compatibility marker.",
+        "symbols": [
+          "ApplicableMacc.EntityType"
+        ],
+        "evidence": [
+          {
+            "id": "5c2f68dc12707bbac0b3ad5558d26aee6a995adb3f7cfbb03f8aebc34f130e46",
+            "startLine": 14,
+            "endLine": 17
+          }
+        ]
+      },
+      {
+        "key": "be1d8a262e12cb97ca3aae7c7ae92ca07ca63a15066be897f7beecd8d637fd63",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves obsolete MaccValidateModel.EntityType with getter and setter forwarding to MaccEntityType.",
+        "handwrittenRationale": "The alias is implemented outside Generated/ and explicitly labeled a compatibility shim.",
+        "symbols": [
+          "MaccValidateModel.EntityType"
+        ],
+        "evidence": [
+          {
+            "id": "d0a054228710495b3a46f20c4a75dc72c6f795a3d03cc27addf9d303864b2716",
+            "startLine": 14,
+            "endLine": 21
+          }
+        ]
+      },
+      {
+        "key": "1f1ee69afba60e21704cbf75783630126afdbe763e4f2da212ae92d235327d52",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves obsolete ArmClient GetAll/GetAllAsync extension signatures, forwarding through the legacy virtual mockable methods for applicable MACCs.",
+        "handwrittenRationale": "The forwarding extensions in src/Custom/ explicitly preserve previous signatures and are obsolete.",
+        "symbols": [
+          "BillingBenefitsExtensions.GetAll(ArmClient, ResourceIdentifier, CancellationToken)",
+          "BillingBenefitsExtensions.GetAllAsync(ArmClient, ResourceIdentifier, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "cc1d39d2e961aed74816bed9a1dd5ca6294162d31e7bc00ba942da72b7f4a965",
+            "startLine": 14,
+            "endLine": 33
+          }
+        ]
+      },
+      {
+        "key": "cb770443bd4d82d18cb82abfd1ddbb437e34a888d6c6020f74580f988fada96a",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps obsolete GetApplicable/GetApplicableAsync extensions delegating through the corresponding legacy virtual credit-list methods.",
+        "handwrittenRationale": "Explicit obsolete forwarding bodies are present in src/Custom/.",
+        "symbols": [
+          "BillingBenefitsExtensions.GetApplicable",
+          "BillingBenefitsExtensions.GetApplicableAsync"
+        ],
+        "evidence": [
+          {
+            "id": "cc1d39d2e961aed74816bed9a1dd5ca6294162d31e7bc00ba942da72b7f4a965",
+            "startLine": 35,
+            "endLine": 51
+          }
+        ]
+      },
+      {
+        "key": "a61ae07698d5a80cfdbf2d5f5a0763f9a6f9c774f6028294181368185909b4f7",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete tenant GetAll/GetAllAsync extensions accepting SellerResourceListContent and invoking the old mockable entry points.",
+        "handwrittenRationale": "These obsolete extensions are concrete implementations outside Generated/.",
+        "symbols": [
+          "BillingBenefitsExtensions.GetAll(TenantResource, SellerResourceListContent, CancellationToken)",
+          "BillingBenefitsExtensions.GetAllAsync(TenantResource, SellerResourceListContent, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "cc1d39d2e961aed74816bed9a1dd5ca6294162d31e7bc00ba942da72b7f4a965",
+            "startLine": 53,
+            "endLine": 69
+          }
+        ]
+      },
+      {
+        "key": "7d4e52f4bb8c40da5a4ddb0d8511e508ee303c982b4aa3d4effc768aa9f6afb8",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps obsolete Validate/ValidateAsync tenant extensions forwarding purchase-validation inputs to the legacy mockable signatures.",
+        "handwrittenRationale": "The obsolete forwarding methods are supplied in src/Custom/.",
+        "symbols": [
+          "BillingBenefitsExtensions.Validate",
+          "BillingBenefitsExtensions.ValidateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "cc1d39d2e961aed74816bed9a1dd5ca6294162d31e7bc00ba942da72b7f4a965",
+            "startLine": 71,
+            "endLine": 87
+          }
+        ]
+      },
+      {
+        "key": "473366d73d8621c8e0461dd3bb1dc104692c130fdedf48fbb9184821496e5fd9",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves beta.5 virtual GetAll/GetAllAsync mock points and forwards them to GetApplicableMaccs/GetApplicableMaccsAsync.",
+        "handwrittenRationale": "src/Custom/ implements the obsolete virtual aliases and identifies preservation of existing extension mocks.",
+        "symbols": [
+          "MockableBillingBenefitsArmClient.GetAll",
+          "MockableBillingBenefitsArmClient.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "e677bea62706fa7c418f58fe68f909f9e4cdaf2e850c089425d0038e58771b43",
+            "startLine": 12,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "c6f09e1ac5e19d0c36f556593dd53710f4faa8718fa0ea13143ca65aa71d23b9",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete virtual GetApplicable/GetApplicableAsync methods that forward to the resource-specific credit-list names.",
+        "handwrittenRationale": "The obsolete virtual forwarding methods are outside Generated/.",
+        "symbols": [
+          "MockableBillingBenefitsArmClient.GetApplicable",
+          "MockableBillingBenefitsArmClient.GetApplicableAsync"
+        ],
+        "evidence": [
+          {
+            "id": "e677bea62706fa7c418f58fe68f909f9e4cdaf2e850c089425d0038e58771b43",
+            "startLine": 31,
+            "endLine": 45
+          }
+        ]
+      },
+      {
+        "key": "eb75af2b35e0cef9ae0ea9c67c46e6eb558f6228bfb6c467a1841bbb0409a609",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves virtual tenant GetAll/GetAllAsync methods by forwarding to GetMaccs/GetMaccsAsync.",
+        "handwrittenRationale": "The src/Custom/ file implements obsolete aliases to preserve previous mockable signatures.",
+        "symbols": [
+          "MockableBillingBenefitsTenantResource.GetAll",
+          "MockableBillingBenefitsTenantResource.GetAllAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ba9a010c9bd4fae9565c649c9ae5be09facd5b96f9d5f791af59d383d2b2e1ec",
+            "startLine": 12,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "fa1e6efe26edbd0d41497570a7324b3080c51b0d346e8147a405d1b99202a332",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete virtual Validate/ValidateAsync signatures that forward to the renamed savings-plan purchase-validation operations.",
+        "handwrittenRationale": "The concrete virtual aliases are implemented outside Generated/.",
+        "symbols": [
+          "MockableBillingBenefitsTenantResource.Validate",
+          "MockableBillingBenefitsTenantResource.ValidateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ba9a010c9bd4fae9565c649c9ae5be09facd5b96f9d5f791af59d383d2b2e1ec",
+            "startLine": 31,
+            "endLine": 45
+          }
+        ]
+      },
+      {
+        "key": "3fd5b0ad33964b31f5e18d25ebf32a620ffc04c201955463cbe5bcae23bd42dd",
+        "category": "Serialization",
+        "subtype": "Empty resource IDs treated as missing",
+        "pattern": "empty-string-as-missing",
+        "generatorAddressable": "yes",
+        "explanation": "Deserialization hooks for ManagementGroupId, SubscriptionId and ResourceGroupId assign a ResourceIdentifier only when the JSON string is neither null nor empty.",
+        "handwrittenRationale": "CodeGenSerialization hooks and their implementation are in src/Custom/, outside generated serialization.",
+        "symbols": [
+          "BillingBenefitsAppliedScopeProperties.ReadResourceId",
+          "BillingBenefitsAppliedScopeProperties.ManagementGroupId",
+          "BillingBenefitsAppliedScopeProperties.SubscriptionId",
+          "BillingBenefitsAppliedScopeProperties.ResourceGroupId"
+        ],
+        "evidence": [
+          {
+            "id": "f9ffca2d9890add156f5e6ea0c876ddebf8d6467c252cc02883f139cae31fa33",
+            "startLine": 19,
+            "endLine": 31
+          }
+        ]
+      },
+      {
+        "key": "feb5bce449e8b1b5906621db6e6915f75f11b5e6f135f72cee35d5e04d822433",
+        "category": "Serialization",
+        "subtype": "Empty resource IDs treated as missing",
+        "pattern": "empty-string-as-missing",
+        "generatorAddressable": "yes",
+        "explanation": "Skips null or empty strings when reading SavingsPlanOrderId and BillingScopeId instead of constructing ResourceIdentifier values from them.",
+        "handwrittenRationale": "The explicit deserialization hooks live in src/Custom/.",
+        "symbols": [
+          "SavingsPlanOrderAliasProperties.ReadResourceId",
+          "SavingsPlanOrderAliasProperties.SavingsPlanOrderId",
+          "SavingsPlanOrderAliasProperties.BillingScopeId"
+        ],
+        "evidence": [
+          {
+            "id": "a39f85aa55f2260b568ae049a129da23cbd535c2c9f1367a5bf4611da88f9449",
+            "startLine": 18,
+            "endLine": 29
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "4f67a3b1a83956011c990130b8a0602f6144688284182e3a7d323adcb76c82c3",
+        "status": "accepted",
+        "reason": "The three factory signatures visibly retain entityType, and the MaccData signature includes location; each method constructs the corresponding model with nested MaccModelProperties. The source comments identify named-argument compatibility, and the file is outside Generated/. The historical signatures themselves were not supplied, so their prior existence is not independently verified."
+      },
+      {
+        "key": "ca5d15166a1a584ccc405aad7e92e8f475115552da0333365c5691e6aa8564d6",
+        "status": "accepted",
+        "reason": "The non-Generated factory method constructs SavingsPlanValidateModel with BenefitType.SavingsPlan, an optional SavingsPlanOrderAliasProperties envelope, and an optional ResourceSku; model-factory-method describes this reusable mocking shape, plausibly generator-addressable."
+      },
+      {
+        "key": "d58bce6777b3b8ec3d47cf3f9e4f87553029d635183b09957e100070c517e1a2",
+        "status": "accepted",
+        "reason": "The non-Generated partial model declares an obsolete, hidden EntityType getter forwarding to MaccEntityType.GetValueOrDefault(); this is an explicit older-name compatibility alias, not generated model behavior."
+      },
+      {
+        "key": "e0d553c916a6654d3d8880f2c7403c628186254892a238a27a67c8bb81a85ada",
+        "status": "accepted",
+        "reason": "The non-Generated partial model's obsolete EntityType property reads MaccEntityType with a default and sets MaccEntityType; the cited lines establish a writable compatibility alias."
+      },
+      {
+        "key": "ccd61ea2645e9005e7721bb4eb8640fdc8b0511dcf80dd07c25d3629974876e8",
+        "status": "accepted",
+        "reason": "The obsolete get-only EntityType member directly forwards to nullable MaccEntityType.GetValueOrDefault() in the handwritten partial model, supporting the backcompat model-alias classification."
+      },
+      {
+        "key": "be1d8a262e12cb97ca3aae7c7ae92ca07ca63a15066be897f7beecd8d637fd63",
+        "status": "accepted",
+        "reason": "The handwritten MaccValidateModel partial type defines an obsolete EntityType property forwarding reads and writes to MaccEntityType; the specific symbols and cited range match."
+      },
+      {
+        "key": "1f1ee69afba60e21704cbf75783630126afdbe763e4f2da212ae92d235327d52",
+        "status": "accepted",
+        "reason": "Both obsolete ArmClient GetAll extensions implement the old public method names and forward to same-name virtual mockable methods. Their pageable return types are generated/framework types, but these forwarding extension methods are handwritten compatibility behavior."
+      },
+      {
+        "key": "cb770443bd4d82d18cb82abfd1ddbb437e34a888d6c6020f74580f988fada96a",
+        "status": "accepted",
+        "reason": "The cited handwritten extension methods explicitly retain obsolete GetApplicableAsync and GetApplicable names and call the corresponding virtual mockable methods. The evidence supports a pair of synchronous/asynchronous compatibility wrappers, not a custom pager."
+      },
+      {
+        "key": "a61ae07698d5a80cfdbf2d5f5a0763f9a6f9c774f6028294181368185909b4f7",
+        "status": "accepted",
+        "reason": "Both obsolete TenantResource GetAll overloads accept SellerResourceListContent and forward to legacy mockable GetAll methods. Their signatures, bodies and deprecation markers appear within the cited handwritten range."
+      },
+      {
+        "key": "7d4e52f4bb8c40da5a4ddb0d8511e508ee303c982b4aa3d4effc768aa9f6afb8",
+        "status": "accepted",
+        "reason": "The old ValidateAsync and Validate TenantResource extension names remain as obsolete wrappers taking BenefitValidateContent and forwarding to same-name mockable methods; there is no distinct request or result shaping here."
+      },
+      {
+        "key": "473366d73d8621c8e0461dd3bb1dc104692c130fdedf48fbb9184821496e5fd9",
+        "status": "accepted",
+        "reason": "The non-Generated mockable partial class declares obsolete virtual GetAllAsync and GetAll methods delegating to GetApplicableMaccsAsync and GetApplicableMaccs, respectively. Their virtual nature and the source comment support preservation of previous mock points."
+      },
+      {
+        "key": "c6f09e1ac5e19d0c36f556593dd53710f4faa8718fa0ea13143ca65aa71d23b9",
+        "status": "accepted",
+        "reason": "Both obsolete virtual GetApplicable methods in the handwritten mockable ArmClient type delegate to the corresponding GetApplicableCredits methods; this is the same reusable backward-compatibility shape, distinct from its GetAll aliases."
+      },
+      {
+        "key": "eb75af2b35e0cef9ae0ea9c67c46e6eb558f6228bfb6c467a1841bbb0409a609",
+        "status": "accepted",
+        "reason": "The handwritten TenantResource mockable partial class retains obsolete virtual GetAllAsync and GetAll methods forwarding to GetMaccsAsync and GetMaccs. This is a separate old virtual surface from the proposed public extensions."
+      },
+      {
+        "key": "fa1e6efe26edbd0d41497570a7324b3080c51b0d346e8147a405d1b99202a332",
+        "status": "accepted",
+        "reason": "Obsolete virtual ValidateAsync and Validate implementations forward to their respective named purchase-validation operations in the non-Generated mockable partial class, supporting a distinct compatibility pair."
+      },
+      {
+        "key": "3fd5b0ad33964b31f5e18d25ebf32a620ffc04c201955463cbe5bcae23bd42dd",
+        "status": "accepted",
+        "reason": "Three CodeGenSerialization attributes bind the properties to ReadResourceId, whose code only constructs ResourceIdentifier for non-null, nonempty strings. The handwritten hook is a generic empty-string-as-missing deserialization customization, independently of the unverified claim about particular service responses."
+      },
+      {
+        "key": "feb5bce449e8b1b5906621db6e6915f75f11b5e6f135f72cee35d5e04d822433",
+        "status": "accepted",
+        "reason": "Two CodeGenSerialization attributes on the second handwritten model bind SavingsPlanOrderId and BillingScopeId to a hook that skips null or empty strings before creating ResourceIdentifier. This is distinct from the first model's hook but reuses the same pattern."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only 10 of 390 eligible files were captured; BillingBenefitsSavingsPlanPatch.cs and DiscountPatch.cs are explicitly excluded by the review budget.",
+      "The source identifies the first three factories' original parameter-name preservation; the separate SavingsPlanValidateModel factory has no equally specific compatibility evidence, so it is classified only as a mocking factory.",
+      "The empty-string hooks are classified by their concrete wire-reading behavior, not as preservation of a public API signature; no service response or execution test is supplied.",
+      "Only 10 of 390 eligible files were captured; two additional Customization files were explicitly skipped, and this partial source extraction cannot support package-wide absence claims.",
+      "No generated counterparts or prior-release API definitions were supplied; historical signature claims, comments about prior generator behavior and comments about actual service responses remain unverified beyond the cited handwritten implementations.",
+      "The captured factory and extension bodies establish their local behavior, but the implementations of invoked generated model constructors and renamed operations were not included; no behavior beyond these local wrappers is inferred."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ArmBillingBenefitsModelFactory.cs",
+      "startLine": 1,
+      "endLine": 241,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "66a1399f70c56f2a9a7a46368ccce4d5c54396d61086776a4bdaf55c4ac83868"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/ContributorData.cs",
+      "startLine": 1,
+      "endLine": 20,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ef620dd85e71057cf2851571783c18da0b95aded4da3b80c1d2f61c77c3487be"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/BillingBenefitsExtensions.cs",
+      "startLine": 1,
+      "endLine": 89,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "29ba41aa16f249ab63c4cce4cc2c0b309f2c9c3aa188efbd5f65c84285a94ce8"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsArmClient.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "90d0513259674d5463777c35617f3c79b0d0f81cd1d657e10fbfcfb4e0c8a37e"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Extensions/MockableBillingBenefitsTenantResource.cs",
+      "startLine": 1,
+      "endLine": 47,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7ff91b90105386f3203dc6cd49b3315ec5461daf43d1a02f8ebfa5332d3d7ad7"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/MaccData.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "161cc3fdb044e31753889361edb4c402d6e30c9d2a4b1cae40bd883dbca80651"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/ApplicableMacc.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "4d26f30c030eea20e53f3a35294e41e7d8a62ed2741342a08fd1d80aa2b54858"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/BillingBenefitsAppliedScopeProperties.Serialization.cs",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "25dc055bebfbabdf87166780cc2b22ec36eab46dd4097559408645b04e41d48e"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/MaccValidateModel.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3f46eb1f587ce4bf6364ed37c49bc211d5330266bcaae46bc3e4503354b0f80f"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Custom/Models/SavingsPlanOrderAliasProperties.Serialization.cs",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "13c871b0b5d0a0a65e7480beb0da8c5d35e7d4370f8c579bd95997a68567f12f"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Customization/Models/BillingBenefitsSavingsPlanPatch.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "1a9d3c327487d6b1a7ad475e9c88602ccc7995e5bed14c91e23bdbbaf4c5530e"
+    },
+    {
+      "path": "sdk/billingbenefits/Azure.ResourceManager.BillingBenefits/src/Customization/Models/DiscountPatch.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c33e1740a6de6144f7217d288d757a8562cbe2f6123357bc80ebc01ae42dc70a"
+    }
+  ]
+}

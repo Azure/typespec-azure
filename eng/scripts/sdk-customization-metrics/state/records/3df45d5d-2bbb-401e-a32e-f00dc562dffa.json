@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "id": "3df45d5d-2bbb-401e-a32e-f00dc562dffa",
+  "observedAt": "2026-12-16T20:44:25.751Z",
+  "identity": "java:azure-security-keyvault-administration:module-v1:keyvault",
+  "target": {
+    "language": "java",
+    "package": "azure-security-keyvault-administration",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-java",
+    "root": "sdk/keyvault/azure-security-keyvault-administration",
+    "variant": "keyvault"
+  },
+  "commit": "f80910027302ec5a286a9abd2722ad7d194abbcf",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "9500798a12033318f1b54b46c6b2bed8c16aca6e"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 126,
+    "eligibleFiles": 75,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/customizations/src/main/java/AdministrationCustomizations.java",
+        "reason": "Review budget; only lines 1-367 sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultCredentialPolicy.java",
+        "reason": "Review budget; only lines 1-546 sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultEndpointValidation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationUtil.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsAsyncClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsClient.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsClientBuilder.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultAdministrationError.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultAdministrationException.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultBackupOperation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmConnection.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmProxyClientCertificateInfo.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmProxyInfo.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultGetSettingsResult.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultLongRunningOperation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultPermission.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRestoreOperation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRestoreResult.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleAssignment.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleAssignmentProperties.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleDefinition.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSelectiveKeyRestoreOperation.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSelectiveKeyRestoreResult.java",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSetting.java",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/customizations/src/main/java/AdministrationCustomizations.java",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nimport com.azure.autorest.customization.Customization;\nimport com.azure.autorest.customization.Editor;\nimport com.azure.autorest.customization.LibraryCustomization;\nimport com.azure.autorest.customization.PackageCustomization;\nimport com.github.javaparser.StaticJavaParser;\nimport com.github.javaparser.ast.CompilationUnit;\nimport com.github.javaparser.ast.Modifier;\nimport com.github.javaparser.ast.body.ClassOrInterfaceDeclaration;\nimport com.github.javaparser.ast.body.EnumDeclaration;\nimport com.github.javaparser.ast.comments.LineComment;\nimport com.github.javaparser.ast.expr.MethodCallExpr;\nimport com.github.javaparser.ast.expr.StringLiteralExpr;\nimport com.github.javaparser.javadoc.Javadoc;\nimport org.slf4j.Logger;\n\nimport java.net.MalformedURLException;\nimport java.net.URL;\nimport java.util.Arrays;\n\nimport static com.github.javaparser.javadoc.description.JavadocDescription.parseText;\n\n/**\n * Contains customizations for Azure Key Vault Administration code generation.\n */\npublic class AdministrationCustomizations extends Customization {\n    @Override\n    public void customize(LibraryCustomization libraryCustomization, Logger logger) {\n        removeFiles(libraryCustomization.getRawEditor());\n        customizeKeyVaultRoleScope(libraryCustomization);\n        customizeServiceVersion(libraryCustomization);\n        customizeImplClients(libraryCustomization);\n        customizePaging(libraryCustomization);\n        customizeModuleInfo(libraryCustomization.getRawEditor());\n        customizePackageInfos(libraryCustomization.getRawEditor());\n    }\n\n    private static void removeFiles(Editor editor) {\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationAsyncClient.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationClient.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationClientBuilder.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/KeyVaultServiceVersion.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/RoleAssignmentsAsyncClient.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/RoleAssignmentsClient.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/RoleDefinitionsAsyncClient.java\");\n        editor.removeFile(\"src/main/java/com/azure/security/keyvault/administration/RoleDefinitionsClient.java\");\n    }\n\n    private static void customizeImplClients(LibraryCustomization libraryCustomization) {\n        PackageCustomization packageCustomization = libraryCustomization.getPackage(\n            \"com.azure.security.keyvault.administration.implementation\");\n\n        // Make some implementation methods public to facilitate calling LROs:\n        // KeyVaultAdministrationClientImpl\n        packageCustomization.getClass(\"KeyVaultAdministrationClientImpl\").customizeAst(ast ->\n            ast.getClassByName(\"KeyVaultAdministrationClientImpl\").ifPresent(clazz ->\n                makeAllMethodsPublic(clazz, \"fullBackupWithResponseAsync\", \"fullBackupWithResponse\",\n                    \"preFullBackupWithResponseAsync\", \"preFullBackupWithResponse\",\n                    \"preFullRestoreOperationWithResponseAsync\", \"preFullRestoreOperationWithResponse\",\n                    \"fullRestoreOperationWithResponseAsync\", \"fullRestoreOperationWithResponse\",\n                    \"selectiveKeyRestoreOperationWithResponseAsync\", \"selectiveKeyRestoreOperationWithResponse\")));\n\n        // RoleAssignmentsImpl\n        packageCustomization.getClass(\"RoleAssignmentsImpl\").customizeAst(ast ->\n            ast.getClassByName(\"RoleAssignmentsImpl\").ifPresent(clazz ->\n                makeAllMethodsPublic(clazz, \"listForScopeSinglePageAsync\", \"listForScopeNextSinglePageAsync\")));\n\n        // RoleDefinitionsImpl\n        packageCustomization.getClass(\"RoleDefinitionsImpl\").customizeAst(ast ->\n            ast.getClassByName(\"RoleDefinitionsImpl\").ifPresent(clazz ->\n                makeAllMethodsPublic(clazz, \"listSinglePageAsync\", \"listNextSinglePageAsync\")));\n    }\n\n    private static void makeAllMethodsPublic(ClassOrInterfaceDeclaration clazz, String... methodNames) {\n        for (String methodName : methodNames) {\n            clazz.getMethodsByName(methodName).forEach(method -> method.setModifiers(Modifier.Keyword.PUBLIC));\n        }\n    }\n\n    private static void customizePaging(LibraryCustomization customization) {\n        for (String className : Arrays.asList(\"RoleAssignmentsImpl\", \"RoleDefinitionsImpl\")) {\n            customization.getClass(\"com.azure.security.keyvault.administration.implementation\", className)\n                .customizeAst(ast -> ast.findAll(MethodCallExpr.class).stream()\n                    .filter(call -> call.getScope().map(Object::toString).orElse(\"\").equals(\"service\")\n                        && !call.getArguments().isEmpty() && call.getArgument(0).toString().equals(\"nextLink\"))\n                    .forEach(call -> call.setArgument(0, StaticJavaParser.parseExpression(\n                        \"KeyVaultEndpointValidation.validateNextLink(nextLink, this.client.getVaultBaseUrl())\"))));\n        }\n    }\n\n    private static void customizeKeyVaultRoleScope(LibraryCustomization customization) {\n        customization.getClass(\"com.azure.security.keyvault.administration.models\", \"KeyVaultRoleScope\")\n            .customizeAst(ast ->\n                ast.addImport(IllegalArgumentException.class)\n                    .addImport(URL.class)\n                    .addImport(MalformedURLException.class)\n                    .getClassByName(\"KeyVaultRoleScope\")\n                    .ifPresent(clazz -> {\n                        clazz.addMethod(\"fromUrl\", Modifier.Keyword.PUBLIC, Modifier.Keyword.STATIC)\n                            .setType(\"KeyVaultRoleScope\")\n                            .addParameter(\"String\", \"url\")\n                            .setJavadocComment(new Javadoc(\n                                parseText(\"Creates of finds a {@link KeyVaultRoleScope} from its string representation.\"))\n                                .addBlockTag(\"param\", \"url\", \"A string representing a URL containing the name of the scope to look for.\")\n                                .addBlockTag(\"return\", \"The corresponding {@link KeyVaultRoleScope}.\")\n                                .addBlockTag(\"throws\", \"IllegalArgumentException\", \"If the given {@code url} is malformed.\"))\n                            .setBody(StaticJavaParser.parseBlock(\"{ try { return fromString(new URL(url).getPath()); }\"\n                                + \"catch (MalformedURLException e) { throw new IllegalArgumentException(e); } }\"));\n\n                        clazz.addMethod(\"fromUrl\", Modifier.Keyword.PUBLIC, Modifier.Keyword.STATIC)\n                            .setType(\"KeyVaultRoleScope\")\n                            .addParameter(\"URL\", \"url\")\n                            .setJavadocComment(new Javadoc(\n                                parseText(\"Creates of finds a {@link KeyVaultRoleScope} from its string representation.\"))\n                                .addBlockTag(\"param\", \"url\", \"A URL containing the name of the scope to look for.\")\n                                .addBlockTag(\"return\", \"The corresponding {@link KeyVaultRoleScope}.\"))\n                            .setBody(StaticJavaParser.parseBlock(\"{ return fromString(url.getPath()); }\"));\n                    }));\n    }\n\n    private static void customizeServiceVersion(LibraryCustomization customization) {\n        CompilationUnit compilationUnit = new CompilationUnit();\n\n        compilationUnit.addOrphanComment(new LineComment(\" Copyright (c) Microsoft Corporation. All rights reserved.\"));\n        compilationUnit.addOrphanComment(new LineComment(\" Licensed under the MIT License.\"));\n        compilationUnit.addOrphanComment(new LineComment(\" Code generated by Microsoft (R) TypeSpec Code Generator.\"));\n\n        compilationUnit.setPackageDeclaration(\"com.azure.security.keyvault.administration\")\n            .addImport(\"com.azure.core.util.ServiceVersion\");\n\n        EnumDeclaration enumDeclaration = compilationUnit.addEnum(\"KeyVaultAdministrationServiceVersion\", Modifier.Keyword.PUBLIC)\n            .addImplementedType(\"ServiceVersion\")\n            .setJavadocComment(\"The versions of Azure Key Vault supported by this client library.\");\n\n        for (String version : Arrays.asList(\"7.2\", \"7.3\", \"7.4\", \"7.5\", \"7.6\", \"2025-07-01\", \"2026-04-01\")) {\n            enumDeclaration.addEnumConstant(\"V\" + version.replace('.', '_').replace('-', '_').toUpperCase())\n                .setJavadocComment(\"Service version {@code \" + version + \"}.\")\n                .addArgument(new StringLiteralExpr(version));\n        }\n\n        enumDeclaration.addField(\"String\", \"version\", Modifier.Keyword.PRIVATE, Modifier.Keyword.FINAL);\n\n        enumDeclaration.addConstructor()\n            .addParameter(\"String\", \"version\")\n            .setBody(StaticJavaParser.parseBlock(\"{ this.version = version; }\"));\n\n        enumDeclaration.addMethod(\"getVersion\", Modifier.Keyword.PUBLIC)\n            .setType(\"String\")\n            .setJavadocComment(\"{@inheritDoc}\")\n            .addMarkerAnnotation(\"Override\")\n            .setBody(StaticJavaParser.parseBlock(\"{ return this.version; }\"));\n\n        enumDeclaration.addMethod(\"getLatest\", Modifier.Keyword.PUBLIC, Modifier.Keyword.STATIC)\n            .setType(\"KeyVaultAdministrationServiceVersion\")\n            .setJavadocComment(new Javadoc(\n                parseText(\"Gets the latest service version supported by this client library.\"))\n                .addBlockTag(\"return\", \"The latest {@link KeyVaultAdministrationServiceVersion}.\"))\n            .setBody(StaticJavaParser.parseBlock(\"{ return V2026_04_01; }\"));\n\n        customization.getRawEditor()\n            .addFile(\"src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationServiceVersion.java\",\n                compilationUnit.toString());\n\n        for (String impl : Arrays.asList(\"KeyVaultAdministrationClientImpl\", \"RoleAssignmentsImpl\", \"RoleDefinitionsImpl\")) {\n            String fileName = \"src/main/java/com/azure/security/keyvault/administration/implementation/\" + impl + \".java\";\n            String fileContent = customization.getRawEditor().getFileContent(fileName);\n            fileContent = fileContent.replace(\"KeyVaultServiceVersion\", \"KeyVaultAdministrationServiceVersion\");\n            customization.getRawEditor().replaceFile(fileName, fileContent);\n        }\n    }\n\n    private static void customizeModuleInfo(Editor editor) {\n        editor.replaceFile(\"src/main/java/module-info.java\", joinWithNewline(\n            \"// Copyright (c) Microsoft Corporation. All rights reserved.\",\n            \"// Licensed under the MIT License.\",\n            \"\",\n            \"module com.azure.security.keyvault.administration {\",\n            \"    requires transitive com.azure.core;\",\n            \"\",\n            \"    exports com.azure.security.keyvault.administration;\",\n            \"    exports com.azure.security.keyvault.administration.models;\",\n            \"\",\n            \"    opens com.azure.security.keyvault.administration to com.azure.core;\",\n            \"    opens com.azure.security.keyvault.administration.models to com.azure.core;\",\n            \"    opens com.azure.security.keyvault.administration.implementation.models to com.azure.core;\",\n            \"}\"));\n    }\n\n    private static void customizePackageInfos(Editor editor) {\n        editor.replaceFile(\"src/main/java/com/azure/security/keyvault/administration/package-info.java\",\n            joinWithNewline(\n                \"// Copyright (c) Microsoft Corporation. All rights reserved.\",\n                \"// Licensed under the MIT License.\",\n                \"\",\n                \"/**\",\n                \" * <!-- @formatter:off -->\",\n                \" * <a href=\\\"https://learn.microsoft.com/azure/key-vault/managed-hsm/\\\">Azure Key Vault Managed HSM</a> is a\",\n                \" * fully-managed, highly-available, single-tenant, standards-compliant cloud service that enables you to safeguard\",\n                \" * cryptographic keys for your cloud applications using FIPS 140-2 Level 3 validated HSMs.\",\n                \" *\",\n                \" * <p>\",\n                \" * The Azure Key Vault Administration client library allows developers to interact with the Azure Key Vault Managed\",\n                \" * HSM service from their applications. The library provides a set of APIs that enable developers to perform\",\n                \" * administrative tasks such as full backup/restore, key-level role-based access control (RBAC), and account settings\",\n                \" * management.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Key Concepts:</strong>\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Key Vault Access Control Client?</strong>\",\n                \" * <p>\",\n                \" * The Key Vault Access Control client performs the interactions with the Azure Key Vault service for getting,\",\n                \" * setting, deleting, and listing role assignments, as well as listing role definitions. Asynchronous\",\n                \" * (KeyVaultAccessControlAsyncClient) and synchronous (KeyVaultAccessControlClient) clients exist in the SDK allowing\",\n                \" * for the selection of a client based on an application's use case. Once you've initialized a role assignment, you can\",\n                \" * interact with the primary resource types in Key Vault.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Role Definition?</strong>\",\n                \" * <p>\",\n                \" * A role definition is a collection of permissions. It defines the operations that can be performed, such as read,\",\n                \" * write, and delete. It can also define the operations that are excluded from allowed operations.\",\n                \" *\",\n                \" * <p>\",\n                \" * Role definitions can be listed and specified as part of a role assignment.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Role Assignment?</strong>\",\n                \" * <p>\",\n                \" * A role assignment is the association of a role definition to a service principal. They can be created, listed,\",\n                \" * fetched individually, and deleted.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Key Vault Backup Client</strong>\",\n                \" * <p>\",\n                \" * The Key Vault Backup Client provides both synchronous and asynchronous operations for performing full key backups,\",\n                \" * full key restores, and selective key restores. Asynchronous (KeyVaultBackupAsyncClient) and synchronous\",\n                \" * (KeyVaultBackupClient) clients exist in the SDK allowing for the selection of a client based on an application's use\",\n                \" * case.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>NOTE:</strong> The backing store for key backups is a blob storage container using Shared Access Signature\",\n                \" * authentication. For more details on creating a SAS token using the BlobServiceClient, see the <a\",\n                \" * href=\\\"https://github.com/Azure/azure-sdk-for-java/tree/main/sdk/storage/azure-storage-blob#get-credentials\\\">Azure\",\n                \" * Storage Blobs client README</a>. Alternatively, it is possible to <a\",\n                \" * href=\",\n                \" * \\\"https://docs.microsoft.com/azure/vs-azure-tools-storage-manage-with-storage-explorer?tabs=windows#generate-a-shared-access-signature-in-storage-explorer\\\">\",\n                \" * generate a SAS token in Storage Explorer</a>.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Backup Operation?</strong>\",\n                \" * <p>\",\n                \" * A backup operation represents a long-running operation for a full key backup.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Restore Operation</strong>\",\n                \" * <p>\",\n                \" * A restore operation represents a long-running operation for both a full key and selective key restore.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>What is a Key Vault Settings Client?</strong>\",\n                \" * <p>\",\n                \" * The Key Vault Settings client allows manipulation of an Azure Key Vault account's settings, with operations\",\n                \" * such as: getting, updating, and listing. Asynchronous (KeyVaultSettingsAsyncClient) and synchronous\",\n                \" * (KeyVaultSettingsClient) clients exist in the SDK allowing for the selection of a client based on an application's\",\n                \" * use case.\",\n                \" *\",\n                \" * <h2>Getting Started</h2>\",\n                \" *\",\n                \" * In order to interact with the Azure Key Vault service, you will need to create an instance of the {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlAsyncClient} class, a vault url and a credential\",\n                \" * object.\",\n                \" *\",\n                \" * <p>\",\n                \" * The examples shown in this document use a credential object named DefaultAzureCredential for authentication, which\",\n                \" * is appropriate for most scenarios, including local development and production environments. Additionally, we\",\n                \" * recommend using a <a href=\\\"https://learn.microsoft.com/azure/active-directory/managed-identities-azure-resources/\\\">\",\n                \" * managed identity</a> for authentication in production environments. You can find more information on different ways\",\n                \" * of authenticating and their corresponding credential types in the <a\",\n                \" * href=\\\"https://learn.microsoft.com/java/api/overview/azure/identity-readme?view=azure-java-stable\\\">Azure Identity\",\n                \" * documentation\\\"</a>.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Sample: Construct Synchronous Access Control Client</strong>\",\n                \" *\",\n                \" * <p>\",\n                \" * The following code sample demonstrates the creation of a {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClient}, using the {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClientBuilder} to configure it.\",\n                \" * <!-- src_embed com.azure.security.keyvault.administration.KeyVaultAccessControlClient.instantiation -->\",\n                \" * <pre>\",\n                \" * KeyVaultAccessControlClient keyVaultAccessControlClient = new KeyVaultAccessControlClientBuilder&#40;&#41;\",\n                \" *     .vaultUrl&#40;&quot;&lt;your-managed-hsm-url&gt;&quot;&#41;\",\n                \" *     .credential&#40;new DefaultAzureCredentialBuilder&#40;&#41;.build&#40;&#41;&#41;\",\n                \" *     .buildClient&#40;&#41;;\",\n                \" * </pre>\",\n                \" * <!-- end com.azure.security.keyvault.administration.KeyVaultAccessControlClient.instantiation -->\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Sample: Construct Asynchronous Access Control Client</strong>\",\n                \" *\",\n                \" * <p>\",\n                \" * The following code sample demonstrates the creation of a {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlAsyncClient}, using the {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClientBuilder} to configure it.\",\n                \" * <!-- src_embed com.azure.security.keyvault.administration.KeyVaultAccessControlAsyncClient.instantiation -->\",\n                \" * <pre>\",\n                \" * KeyVaultAccessControlAsyncClient keyVaultAccessControlAsyncClient = new KeyVaultAccessControlClientBuilder&#40;&#41;\",\n                \" *     .vaultUrl&#40;&quot;&lt;your-managed-hsm-url&gt;&quot;&#41;\",\n                \" *     .credential&#40;new DefaultAzureCredentialBuilder&#40;&#41;.build&#40;&#41;&#41;\",\n                \" *     .buildAsyncClient&#40;&#41;;\",\n                \" * </pre>\",\n                \" * <!-- end com.azure.security.keyvault.administration.KeyVaultAccessControlAsyncClient.instantiation -->\",\n                \" * <br>\",\n                \" * <hr/>\",\n                \" *\",\n                \" * <h2>Set a Role Definition</h2>\",\n                \" *\",\n                \" * The {@link com.azure.security.keyvault.administration.KeyVaultAccessControlClient} can be used to set a role\",\n                \" * definition in the key vault.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Code Sample:</strong>\",\n                \" *\",\n                \" * <p>\",\n                \" * The following code sample demonstrates how to asynchronously create a role definition in the key vault, using the\",\n                \" * {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClient#setRoleDefinition(com.azure.security.keyvault.administration.models.KeyVaultRoleScope,\",\n                \" * java.lang.String) KeyVaultAccessControlClient.setRoleDefinition(KeyVaultRoleScope, String)} API.\",\n                \" * <!-- src_embed\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClient.setRoleDefinition#KeyVaultRoleScope -->\",\n                \" *\",\n                \" * <pre>\",\n                \" * KeyVaultRoleDefinition roleDefinition = keyVaultAccessControlClient.setRoleDefinition&#40;KeyVaultRoleScope.GLOBAL&#41;;\",\n                \" *\",\n                \" * System.out.printf&#40;&quot;Created role definition with randomly generated name '%s' and role name '%s'.%n&quot;,\",\n                \" *     roleDefinition.getName&#40;&#41;, roleDefinition.getRoleName&#40;&#41;&#41;;\",\n                \" * </pre>\",\n                \" *\",\n                \" * <!-- end com.azure.security.keyvault.administration.KeyVaultAccessControlClient.setRoleDefinition#KeyVaultRoleScope\",\n                \" * -->\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Note:</strong> For the asynchronous sample, refer to {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlAsyncClient}. <br>\",\n                \" * <hr/>\",\n                \" *\",\n                \" * <h2>Get a Role Definition</h2>\",\n                \" *\",\n                \" * The {@link com.azure.security.keyvault.administration.KeyVaultAccessControlClient} can be used to retrieve a role\",\n                \" * definition from the key vault.\",\n                \" *\",\n                \" * <p>\",\n                \" * <strong>Code Sample:</strong>\",\n                \" *\",\n                \" * <p>\",\n                \" * The following code sample demonstrates how to asynchronously retrieve a role definition from the key vault, using\",\n                \" * the {@link\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClient#getRoleDefinition(com.azure.security.keyvault.administration.models.KeyVaultRoleScope,\",\n                \" * java.lang.String) KeyVaultAccessControlClient.getRoleDefinition(KeyVaultRoleScope, String)} API.\",\n                \" * <!-- src_embed\",\n                \" * com.azure.security.keyvault.administration.KeyVaultAccessControlClient.getRoleDefinition#KeyVaultRoleScope-String -->\",\n                \" *\",\n                \" * <pre>\",",
+      "contentHash": "35fd9af02d1a94271c3f3975b096a63d4e7a46a63f888ebcdfcf8998a929ea91",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/customizations/src/main/java/AdministrationCustomizations.java",
+      "startLine": 1,
+      "endLine": 367,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleScope.java",
+      "text": "    /**\n     * Creates of finds a {@link KeyVaultRoleScope} from its string representation.\n     *\n     * @param url A string representing a URL containing the name of the scope to look for.\n     * @return The corresponding {@link KeyVaultRoleScope}.\n     * @throws IllegalArgumentException If the given {@code url} is malformed.\n     */\n    public static KeyVaultRoleScope fromUrl(String url) {\n        try {\n            return fromString(new URL(url).getPath());\n        } catch (MalformedURLException e) {\n            throw new IllegalArgumentException(e);\n        }\n    }",
+      "contentHash": "72d8bcc197608a9a11b4ca15ea22f53fa6bb6efbbf71c44011bf8ff37c0b95b5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleScope.java",
+      "startLine": 60,
+      "endLine": 73,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c18f607aaddfc5db4a9facc3e9ced431f6dee6574faaecabaab8640241ba3de4"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleScope.java",
+      "text": "    /**\n     * Creates of finds a {@link KeyVaultRoleScope} from its string representation.\n     *\n     * @param url A URL containing the name of the scope to look for.\n     * @return The corresponding {@link KeyVaultRoleScope}.\n     */\n    public static KeyVaultRoleScope fromUrl(URL url) {\n        return fromString(url.getPath());\n    }",
+      "contentHash": "96eac772057ac495bbaee18e2b7a6731c0c4d6d7744cc3ee4a88aeec024e3da6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleScope.java",
+      "startLine": 75,
+      "endLine": 83,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "18d09103becd348c45cba7e94eb79a0e34fdbbd8bd7e5a8259a83f365d7ff062"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultAdministrationUtils.java",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\npackage com.azure.security.keyvault.administration.implementation;\n\nimport com.azure.core.exception.HttpResponseException;\nimport com.azure.security.keyvault.administration.implementation.models.Error;\nimport com.azure.security.keyvault.administration.models.KeyVaultAdministrationError;\nimport com.azure.security.keyvault.administration.models.KeyVaultAdministrationException;\n\n/**\n * A class containing utility methods for the Azure Security Key Vault Administration library.\n */\npublic final class KeyVaultAdministrationUtils {\n    private KeyVaultAdministrationUtils() {\n        throw new UnsupportedOperationException(\"Cannot instantiate KeyVaultAdministrationUtils\");\n    }\n\n    /**\n     * Convert a {@link HttpResponseException} to a {@link KeyVaultAdministrationException}.\n     *\n     * @param exception The {@link HttpResponseException}.\n     *\n     * @return An instance of the public {@link KeyVaultAdministrationException}.\n     */\n    public static KeyVaultAdministrationException toKeyVaultAdministrationException(HttpResponseException exception) {\n        if (exception == null) {\n            return null;\n        }\n\n        return new KeyVaultAdministrationException(exception.getMessage(), exception.getResponse(),\n            toKeyVaultAdministrationError(exception.getValue()));\n    }\n\n    /**\n     * Convert an implementation {@link Error} to a public {@link KeyVaultAdministrationError}.\n     *\n     * @param value The {@link Error} returned by the service.\n     *\n     * @return An instance of the public {@link KeyVaultAdministrationError}.\n     */\n    public static KeyVaultAdministrationError toKeyVaultAdministrationError(Object value) {\n        if (value == null) {\n            return null;\n        } else {\n            if (value instanceof Error) {\n                Error error = (Error) value;\n\n                return new KeyVaultAdministrationError(error.getCode(), error.getMessage(),\n                    toKeyVaultAdministrationError(error.getInnerError()));\n            } else {\n                return new KeyVaultAdministrationError(\"ServiceError\", value.toString(), null);\n            }\n        }\n    }\n\n    /**\n     * Maps a {@link Throwable} to {@link KeyVaultAdministrationException} if it's an instance of\n     * {@link HttpResponseException}, else it returns the original throwable.\n     *\n     * @param throwable A {@link Throwable}.\n     *\n     * @return A {@link Throwable} that is either an instance of the public {@link KeyVaultAdministrationException} or the\n     * original {@link Throwable}.\n     */\n    public static Throwable mapThrowableToKeyVaultAdministrationException(Throwable throwable) {\n        if (throwable instanceof HttpResponseException) {\n            return toKeyVaultAdministrationException((HttpResponseException) throwable);\n        } else {\n            return throwable;\n        }\n    }\n}\n",
+      "contentHash": "5a87995119e8316b8006d23588b99b7448910713490ffa57492887a9ffddd329",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultAdministrationUtils.java",
+      "startLine": 1,
+      "endLine": 73,
+      "kind": "unknown",
+      "id": "56776782d6cf42c81fa23219d24c95ecc1f21c28dd3613aac20c76607e106807"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultCredentialPolicy.java",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\npackage com.azure.security.keyvault.administration.implementation;\n\nimport com.azure.core.credential.AccessToken;\nimport com.azure.core.credential.AccessTokenCache;\nimport com.azure.core.credential.TokenCredential;\nimport com.azure.core.credential.TokenRequestContext;\nimport com.azure.core.http.HttpPipelineCallContext;\nimport com.azure.core.http.HttpPipelineNextPolicy;\nimport com.azure.core.http.HttpPipelineNextSyncPolicy;\nimport com.azure.core.http.HttpRequest;\nimport com.azure.core.http.HttpResponse;\nimport com.azure.core.http.policy.BearerTokenAuthenticationPolicy;\nimport com.azure.core.util.AuthenticateChallenge;\nimport com.azure.core.util.Base64Util;\nimport com.azure.core.util.BinaryData;\nimport com.azure.core.util.CoreUtils;\nimport com.azure.core.util.logging.ClientLogger;\nimport reactor.core.publisher.Flux;\nimport reactor.core.publisher.Mono;\n\nimport java.net.URI;\nimport java.net.URISyntaxException;\nimport java.nio.ByteBuffer;\nimport java.nio.charset.StandardCharsets;\nimport java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.Map;\nimport java.util.Objects;\nimport java.util.Optional;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.concurrent.ConcurrentMap;\n\nimport static com.azure.core.http.HttpHeaderName.AUTHORIZATION;\nimport static com.azure.core.http.HttpHeaderName.CONTENT_LENGTH;\nimport static com.azure.core.http.HttpHeaderName.WWW_AUTHENTICATE;\n\n/**\n * A policy that authenticates requests with the Azure Key Vault service. The content added by this policy is\n * leveraged in {@link TokenCredential} to get and set the correct \"Authorization\" header value.\n *\n * @see TokenCredential\n */\npublic class KeyVaultCredentialPolicy extends BearerTokenAuthenticationPolicy {\n    private static final ClientLogger LOGGER = new ClientLogger(KeyVaultCredentialPolicy.class);\n    private static final String KEY_VAULT_STASHED_CONTENT_KEY = \"KeyVaultCredentialPolicyStashedBody\";\n    private static final String KEY_VAULT_STASHED_CONTENT_LENGTH_KEY = \"KeyVaultCredentialPolicyStashedContentLength\";\n    private static final String KEY_VAULT_REQUEST_ORIGIN_KEY = \"KeyVaultCredentialPolicyRequestOrigin\";\n    private static final String KEY_VAULT_REQUEST_CHALLENGE_KEY = \"KeyVaultCredentialPolicyRequestChallenge\";\n    private static final ConcurrentMap<String, ChallengeParameters> CHALLENGE_CACHE = new ConcurrentHashMap<>();\n    private volatile ChallengeParameters challenge;\n    private final boolean disableChallengeResourceVerification;\n    private final TokenCredential credential;\n    private final ConcurrentMap<String, TokenCache> accessTokenCaches = new ConcurrentHashMap<>();\n\n    /**\n     * Creates a {@link KeyVaultCredentialPolicy}.\n     *\n     * @param credential The token credential to authenticate the request.\n     */\n    public KeyVaultCredentialPolicy(TokenCredential credential, boolean disableChallengeResourceVerification) {\n        super(credential);\n\n        this.disableChallengeResourceVerification = disableChallengeResourceVerification;\n        this.credential = credential;\n    }\n\n    /**\n     * Extracts attributes off the bearer challenge in the authentication header.\n     *\n     * @param authenticateHeader The authentication header containing the challenge.\n     * @return A challenge attributes map.\n     */\n    private static Map<String, String> extractChallengeAttributes(String authenticateHeader) {\n        AuthenticateChallenge bearerChallenge = CoreUtils.parseAuthenticateHeader(authenticateHeader)\n            .stream()\n            .filter(challenge -> \"Bearer\".equalsIgnoreCase(challenge.getScheme()))\n            .findFirst()\n            .orElse(null);\n\n        if (bearerChallenge == null) {\n            return Collections.emptyMap();\n        }\n\n        return bearerChallenge.getParameters();\n    }\n\n    @Override\n    public Mono<Void> authorizeRequest(HttpPipelineCallContext context) {\n        return Mono.defer(() -> {\n            HttpRequest request = context.getHttpRequest();\n\n            ChallengeParameters challenge = getChallenge(context);\n\n            if (challenge != null) {\n                return setAuthorizationHeader(context, challenge.toTokenRequestContext());\n            }\n\n            // The body is removed from the initial request because Key Vault supports other authentication schemes\n            // which also protect the body of the request. As a result, before we know the auth scheme we need to\n            // avoid sending an unprotected body to Key Vault. We don't currently support this enhanced auth scheme\n            // in the SDK, but we still don't want to send any unprotected data to vaults which require it.\n\n            // Do not overwrite previous contents if retrying after initial request failed (e.g. timeout).\n            if (!context.getData(KEY_VAULT_STASHED_CONTENT_KEY).isPresent()) {\n                if (request.getBody() != null) {\n                    context.setData(KEY_VAULT_STASHED_CONTENT_KEY, request.getBody());\n                    context.setData(KEY_VAULT_STASHED_CONTENT_LENGTH_KEY,\n                        request.getHeaders().getValue(CONTENT_LENGTH));\n                    request.setHeader(CONTENT_LENGTH, \"0\");\n                    request.setBody((Flux<ByteBuffer>) null);\n                }\n            }\n\n            return Mono.empty();\n        });\n    }\n\n    @SuppressWarnings(\"unchecked\")\n    @Override\n    public Mono<Boolean> authorizeRequestOnChallenge(HttpPipelineCallContext context, HttpResponse response) {\n        return Mono.defer(() -> {\n            HttpRequest request = context.getHttpRequest();\n            Optional<Object> contentOptional = context.getData(KEY_VAULT_STASHED_CONTENT_KEY);\n            Optional<Object> contentLengthOptional = context.getData(KEY_VAULT_STASHED_CONTENT_LENGTH_KEY);\n\n            if (request.getBody() == null && contentOptional.isPresent() && contentLengthOptional.isPresent()) {\n                request.setBody((Flux<ByteBuffer>) contentOptional.get());\n                request.setHeader(CONTENT_LENGTH, (String) contentLengthOptional.get());\n            }\n\n            String authority = getRequestAuthority(context);\n            Map<String, String> challengeAttributes\n                = extractChallengeAttributes(response.getHeaderValue(WWW_AUTHENTICATE));\n            String scope = challengeAttributes.get(\"resource\");\n\n            if (scope != null) {\n                scope = scope + \"/.default\";\n            } else {\n                scope = challengeAttributes.get(\"scope\");\n            }\n\n            ChallengeParameters challenge;\n            if (scope == null) {\n                challenge = CHALLENGE_CACHE.get(authority);\n\n                if (challenge == null) {\n                    return Mono.just(false);\n                }\n            } else {\n                if (!disableChallengeResourceVerification) {\n                    if (!isChallengeResourceValid(request, scope)) {\n                        throw LOGGER.logExceptionAsError(new RuntimeException(String\n                            .format(\"The challenge resource '%s' does not match the requested domain. If you wish to \"\n                                + \"disable this check for your client, pass 'true' to the SecretClientBuilder\"\n                                + \".disableChallengeResourceVerification() method when building it. See \"\n                                + \"https://aka.ms/azsdk/blog/vault-uri for more information.\", scope)));\n                    }\n                }\n\n                String authorization = challengeAttributes.get(\"authorization\");\n\n                if (authorization == null) {\n                    authorization = challengeAttributes.get(\"authorization_uri\");\n                }\n\n                final URI authorizationUri;\n\n                try {\n                    authorizationUri = new URI(authorization);\n                } catch (URISyntaxException e) {\n                    throw LOGGER.logExceptionAsError(new RuntimeException(\n                        String.format(\"The challenge authorization URI '%s' is invalid.\", authorization), e));\n                }\n\n                challenge = new ChallengeParameters(authority, authorizationUri, new String[] { scope });\n\n                CHALLENGE_CACHE.put(authority, challenge);\n            }\n            this.challenge = challenge;\n\n            return setAuthorizationHeader(context, saveRequestChallenge(context, challenge, challengeAttributes))\n                .then(Mono.just(true));\n        });\n    }\n\n    @Override\n    public void authorizeRequestSync(HttpPipelineCallContext context) {\n        HttpRequest request = context.getHttpRequest();\n\n        ChallengeParameters challenge = getChallenge(context);\n\n        if (challenge != null) {\n            setAuthorizationHeaderSync(context, challenge.toTokenRequestContext());\n\n            return;\n        }\n\n        // The body is removed from the initial request because Key Vault supports other authentication schemes which\n        // also protect the body of the request. As a result, before we know the auth scheme we need to avoid sending an\n        // unprotected body to Key Vault. We don't currently support this enhanced auth scheme in the SDK, but we still\n        // don't want to send any unprotected data to vaults which require it.\n\n        // Do not overwrite previous contents if retrying after initial request failed (e.g. timeout).\n        if (!context.getData(KEY_VAULT_STASHED_CONTENT_KEY).isPresent()) {\n            if (request.getBodyAsBinaryData() != null) {\n                context.setData(KEY_VAULT_STASHED_CONTENT_KEY, request.getBodyAsBinaryData());\n                context.setData(KEY_VAULT_STASHED_CONTENT_LENGTH_KEY, request.getHeaders().getValue(CONTENT_LENGTH));\n                request.setHeader(CONTENT_LENGTH, \"0\");\n                request.setBody((BinaryData) null);\n            }\n        }\n    }\n\n    @Override\n    public boolean authorizeRequestOnChallengeSync(HttpPipelineCallContext context, HttpResponse response) {\n        HttpRequest request = context.getHttpRequest();\n        Optional<Object> contentOptional = context.getData(KEY_VAULT_STASHED_CONTENT_KEY);\n        Optional<Object> contentLengthOptional = context.getData(KEY_VAULT_STASHED_CONTENT_LENGTH_KEY);\n\n        if (request.getBody() == null && contentOptional.isPresent() && contentLengthOptional.isPresent()) {\n            request.setBody((BinaryData) (contentOptional.get()));\n            request.setHeader(CONTENT_LENGTH, (String) contentLengthOptional.get());\n        }\n\n        String authority = getRequestAuthority(context);\n        Map<String, String> challengeAttributes = extractChallengeAttributes(response.getHeaderValue(WWW_AUTHENTICATE));\n        String scope = challengeAttributes.get(\"resource\");\n\n        if (scope != null) {\n            scope = scope + \"/.default\";\n        } else {\n            scope = challengeAttributes.get(\"scope\");\n        }\n\n        ChallengeParameters challenge;\n        if (scope == null) {\n            challenge = CHALLENGE_CACHE.get(authority);\n\n            if (challenge == null) {\n                return false;\n            }\n        } else {\n            if (!disableChallengeResourceVerification) {\n                if (!isChallengeResourceValid(request, scope)) {\n                    throw LOGGER.logExceptionAsError(new RuntimeException(String.format(\n                        \"The challenge resource '%s' does not match the requested domain. If you wish to disable \"\n                            + \"this check for your client, pass 'true' to the SecretClientBuilder\"\n                            + \".disableChallengeResourceVerification() method when building it. See \"\n                            + \"https://aka.ms/azsdk/blog/vault-uri for more information.\",\n                        scope)));\n                }\n            }\n\n            String authorization = challengeAttributes.get(\"authorization\");\n\n            if (authorization == null) {\n                authorization = challengeAttributes.get(\"authorization_uri\");\n            }\n\n            final URI authorizationUri;\n\n            try {\n                authorizationUri = new URI(authorization);\n            } catch (URISyntaxException e) {\n                throw LOGGER.logExceptionAsError(new RuntimeException(\n                    String.format(\"The challenge authorization URI '%s' is invalid.\", authorization), e));\n            }\n\n            challenge = new ChallengeParameters(authority, authorizationUri, new String[] { scope });\n\n            CHALLENGE_CACHE.put(authority, challenge);\n        }\n        this.challenge = challenge;\n\n        setAuthorizationHeaderSync(context, saveRequestChallenge(context, challenge, challengeAttributes));\n\n        return true;\n    }\n\n    @Override\n    public Mono<Void> setAuthorizationHeader(HttpPipelineCallContext context, TokenRequestContext tokenRequestContext) {\n        return Mono.defer(() -> {\n            String authority = getRequestAuthority(context);\n            return getAccessTokenCache(authority, tokenRequestContext).getToken(tokenRequestContext, true)\n                .flatMap(token -> {\n                    // The request is mutable while asynchronous credential acquisition is in progress.\n                    validateRequestAuthority(context, authority);\n                    context.getHttpRequest().setHeader(AUTHORIZATION, \"Bearer \" + token.getToken());\n                    return Mono.empty();\n                });\n        });\n    }\n\n    @Override\n    public void setAuthorizationHeaderSync(HttpPipelineCallContext context, TokenRequestContext tokenRequestContext) {\n        String authority = getRequestAuthority(context);\n        AccessToken token = getAccessTokenCache(authority, tokenRequestContext).getTokenSync(tokenRequestContext, true);\n        validateRequestAuthority(context, authority);\n        context.getHttpRequest().setHeader(AUTHORIZATION, \"Bearer \" + token.getToken());\n    }\n\n    @Override\n    public Mono<HttpResponse> process(HttpPipelineCallContext context, HttpPipelineNextPolicy next) {\n        if (!\"https\".equals(context.getHttpRequest().getUrl().getProtocol())) {\n            return Mono.error(new RuntimeException(\"Token credentials require a URL using the HTTPS protocol scheme.\"));\n        }\n\n        HttpPipelineNextPolicy nextPolicy = next.clone();\n\n        return authorizeRequest(context).then(Mono.defer(next::process)).flatMap(httpResponse -> {\n            String authHeader = httpResponse.getHeaderValue(WWW_AUTHENTICATE);\n\n            if (httpResponse.getStatusCode() == 401 && authHeader != null) {\n                return handleChallenge(context, httpResponse, nextPolicy);\n            }\n\n            return Mono.just(httpResponse);\n        });\n    }\n\n    @Override\n    public HttpResponse processSync(HttpPipelineCallContext context, HttpPipelineNextSyncPolicy next) {\n        if (!\"https\".equals(context.getHttpRequest().getUrl().getProtocol())) {\n            throw LOGGER.logExceptionAsError(\n                new RuntimeException(\"Token credentials require a URL using the HTTPS protocol scheme.\"));\n        }\n\n        HttpPipelineNextSyncPolicy nextPolicy = next.clone();\n\n        authorizeRequestSync(context);\n\n        HttpResponse httpResponse = next.processSync();\n        String authHeader = httpResponse.getHeaderValue(WWW_AUTHENTICATE);\n\n        if (httpResponse.getStatusCode() == 401 && authHeader != null) {\n            return handleChallengeSync(context, httpResponse, nextPolicy);\n        }\n\n        return httpResponse;\n    }\n\n    private Mono<HttpResponse> handleChallenge(HttpPipelineCallContext context, HttpResponse httpResponse,\n        HttpPipelineNextPolicy next) {\n        return authorizeRequestOnChallenge(context, httpResponse).flatMap(authorized -> {\n            if (authorized) {\n                // The body needs to be closed or read to the end to release the connection.\n                httpResponse.close();\n\n                HttpPipelineNextPolicy nextPolicy = next.clone();\n\n                return next.process().flatMap(newResponse -> {\n                    String authHeader = newResponse.getHeaderValue(WWW_AUTHENTICATE);\n\n                    if (newResponse.getStatusCode() == 401\n                        && authHeader != null\n                        && isClaimsPresent(newResponse)\n                        && !isClaimsPresent(httpResponse)) {\n\n                        return handleChallenge(context, newResponse, nextPolicy);\n                    } else {\n                        return Mono.just(newResponse);\n                    }\n                });\n            }\n\n            return Mono.just(httpResponse);\n        });\n    }\n\n    private HttpResponse handleChallengeSync(HttpPipelineCallContext context, HttpResponse httpResponse,\n        HttpPipelineNextSyncPolicy next) {\n        if (authorizeRequestOnChallengeSync(context, httpResponse)) {\n            // The body needs to be closed or read to the end to release the connection.\n            httpResponse.close();\n\n            HttpPipelineNextSyncPolicy nextPolicy = next.clone();\n            HttpResponse newResponse = next.processSync();\n            String authHeader = newResponse.getHeaderValue(WWW_AUTHENTICATE);\n\n            if (newResponse.getStatusCode() == 401\n                && authHeader != null\n                && isClaimsPresent(newResponse)\n                && !isClaimsPresent(httpResponse)) {\n\n                return handleChallengeSync(context, newResponse, nextPolicy);\n            }\n\n            return newResponse;\n        }\n\n        return httpResponse;\n    }\n\n    private boolean isClaimsPresent(HttpResponse httpResponse) {\n        Map<String, String> challengeAttributes\n            = extractChallengeAttributes(httpResponse.getHeaderValue(WWW_AUTHENTICATE));\n\n        String error = challengeAttributes.get(\"error\");\n\n        if (error != null) {\n            String base64Claims = challengeAttributes.get(\"claims\");\n\n            return \"insufficient_claims\".equalsIgnoreCase(error) && base64Claims != null;\n        }\n\n        return false;\n    }\n\n    private static TokenRequestContext saveRequestChallenge(HttpPipelineCallContext context,\n        ChallengeParameters challenge, Map<String, String> attributes) {\n        String claims = null;\n        String error = attributes.get(\"error\");\n        if (error != null) {\n            LOGGER.verbose(\"The challenge response contained an error: {}\", error);\n            if (\"insufficient_claims\".equalsIgnoreCase(error) && attributes.get(\"claims\") != null) {\n                claims = new String(Base64Util.decodeString(attributes.get(\"claims\")), StandardCharsets.UTF_8);\n            }\n        }\n        ChallengeParameters requestChallenge\n            = new ChallengeParameters(challenge.authority, challenge.authorizationUri, challenge.scopes, claims);\n        // Persist an immutable, request-local snapshot before acquisition, including when acquisition fails.\n        context.setData(KEY_VAULT_REQUEST_CHALLENGE_KEY, requestChallenge);\n        return requestChallenge.toTokenRequestContext();\n    }\n\n    private AccessTokenCache getAccessTokenCache(String authority, TokenRequestContext context) {\n        if (context == null) {\n            throw LOGGER.logExceptionAsError(new IllegalArgumentException(\"'tokenRequestContext' cannot be null.\"));\n        }\n        // Keep one current context per origin. A failed refresh must never expose a token from an older context.\n        return accessTokenCaches.compute(authority,\n            (ignored, existing) -> existing != null && existing.matches(context)\n                ? existing\n                : new TokenCache(credential, context)).cache;\n    }\n\n    private static final class TokenCache {\n        private final AccessTokenCache cache;\n        private final List<String> scopes;\n        private final String tenantId;\n        private final String claims;\n        private final boolean caeEnabled;\n\n        private TokenCache(TokenCredential credential, TokenRequestContext context) {\n            cache = new AccessTokenCache(credential);\n            scopes = new ArrayList<>(context.getScopes());\n            tenantId = context.getTenantId();\n            claims = context.getClaims();\n            caeEnabled = context.isCaeEnabled();\n        }\n\n        private boolean matches(TokenRequestContext context) {\n            return scopes.equals(context.getScopes())\n                && Objects.equals(tenantId, context.getTenantId())\n                && Objects.equals(claims, context.getClaims())\n                && caeEnabled == context.isCaeEnabled();\n        }\n    }\n\n    private static class ChallengeParameters {\n        private final String authority;\n        private final URI authorizationUri;\n        private final String tenantId;\n        private final String[] scopes;\n        private final String claims;\n\n        ChallengeParameters(String authority, URI authorizationUri, String[] scopes) {\n            this(authority, authorizationUri, scopes, null);\n        }\n\n        private ChallengeParameters(String authority, URI authorizationUri, String[] scopes, String claims) {\n            this.authority = authority;\n            this.authorizationUri = authorizationUri;\n            tenantId = authorizationUri.getPath().split(\"/\")[1];\n            this.scopes = scopes.clone();\n            this.claims = claims;\n        }\n\n        private TokenRequestContext toTokenRequestContext() {\n            return new TokenRequestContext().addScopes(scopes)\n                .setTenantId(tenantId)\n                .setClaims(claims)\n                .setCaeEnabled(true);\n        }\n\n        /**\n         * Get the {@code authorization} or {@code authorization_uri} parameter from the challenge response.\n         */\n        public URI getAuthorizationUri() {\n            return authorizationUri;\n        }\n\n        /**\n         * Get the {@code resource} or {@code scope} parameter from the challenge response. This should end with\n         * \"/.default\".\n         */\n        public String[] getScopes() {\n            return scopes;\n        }\n\n        /**\n         * Get the tenant ID from {@code authorizationUri}.\n         */\n        public String getTenantId() {\n            return tenantId;\n        }\n    }\n\n    public static void clearCache() {\n        CHALLENGE_CACHE.clear();\n    }\n\n    private ChallengeParameters getChallenge(HttpPipelineCallContext context) {\n        String authority = getRequestAuthority(context);\n        ChallengeParameters requestChallenge\n            = (ChallengeParameters) context.getData(KEY_VAULT_REQUEST_CHALLENGE_KEY).orElse(null);\n        if (requestChallenge != null) {\n            return requestChallenge;\n        }\n        // Use one immutable snapshot so concurrent requests cannot mix origins, scopes, or tenants.\n        ChallengeParameters cachedChallenge = this.challenge;\n        if (cachedChallenge == null || !authority.equals(cachedChallenge.authority)) {\n            cachedChallenge = CHALLENGE_CACHE.get(authority);\n            this.challenge = cachedChallenge;\n        }\n        return cachedChallenge;\n    }\n\n    private static String getRequestAuthority(HttpPipelineCallContext context) {\n        String authority = (String) context.getData(KEY_VAULT_REQUEST_ORIGIN_KEY).orElse(null);\n        if (authority == null) {\n            authority = KeyVaultEndpointValidation.getOrigin(context.getHttpRequest().getUrl().toString());\n            context.setData(KEY_VAULT_REQUEST_ORIGIN_KEY, authority);\n        }\n        validateRequestAuthority(context, authority);\n        return authority;\n    }\n\n    private static void validateRequestAuthority(HttpPipelineCallContext context, String authority) {\n        HttpRequest request = context.getHttpRequest();\n        try {\n            String actual = KeyVaultEndpointValidation.getOrigin(request.getUrl().toString());\n            if (!authority.equals(actual)) {",
+      "contentHash": "e032a48ad768cb0492517e566b53623d69aeeef38d590ba7f88407c30e38b200",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultCredentialPolicy.java",
+      "startLine": 1,
+      "endLine": 546,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/customizations/pom.xml",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-code-customization-parent</artifactId>\n    <version>1.0.0-beta.1</version> <!-- {x-version-update;com.azure:azure-code-customization-parent;current} -->\n    <relativePath>../../../parents/azure-code-customization-parent</relativePath>\n  </parent>\n\n  <modelVersion>4.0.0</modelVersion>\n\n  <name>Microsoft Azure Security Key Vault Administration code generation customization</name>\n  <description>This package contains code generation customization for Microsoft Azure Security Key Vault Administration library</description>\n\n  <groupId>com.azure.tools</groupId>\n  <artifactId>azure-security-keyvault-administration-codegen-customization</artifactId>\n  <version>1.0.0-beta.1</version>\n  <packaging>jar</packaging>\n</project>\n",
+      "contentHash": "58566232b79d7f3ff62252b3c0ebfaf6a5fe74d1a4fa69515f2db39eee2bb5dc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/customizations/pom.xml"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/pom.xml",
+      "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n  <parent>\n    <groupId>com.azure</groupId>\n    <artifactId>azure-client-sdk-parent</artifactId>\n    <version>1.7.0</version> <!-- {x-version-update;com.azure:azure-client-sdk-parent;current} -->\n    <relativePath>../../parents/azure-client-sdk-parent</relativePath>\n  </parent>\n\n  <modelVersion>4.0.0</modelVersion>\n\n  <groupId>com.azure</groupId>\n  <artifactId>azure-security-keyvault-administration</artifactId>\n  <version>4.11.0-beta.1</version> <!-- {x-version-update;com.azure:azure-security-keyvault-administration;current} -->\n\n  <name>Microsoft Azure client library for KeyVault Administration</name>\n  <description>This module contains client library for Microsoft Azure KeyVault Administration.</description>\n  <url>https://github.com/Azure/azure-sdk-for-java</url>\n\n  <distributionManagement>\n    <site>\n      <id>azure-java-build-docs</id>\n      <url>${site.url}/site/${project.artifactId}</url>\n    </site>\n  </distributionManagement>\n\n  <scm>\n    <url>scm:git:https://github.com/Azure/azure-sdk-for-java</url>\n    <connection>scm:git:git@github.com:Azure/azure-sdk-for-java.git</connection>\n    <tag>HEAD</tag>\n  </scm>\n\n  <properties>\n    <!-- Configures the Java 9+ run to perform the required module exports, opens, and reads that are necessary for testing but shouldn't be part of the module-info. -->\n    <javaModulesSurefireArgLine>\n      --add-exports com.azure.core/com.azure.core.implementation.http=ALL-UNNAMED\n      --add-exports com.azure.core/com.azure.core.implementation.util=ALL-UNNAMED\n\n      --add-opens com.azure.security.keyvault.administration/com.azure.security.keyvault.administration=ALL-UNNAMED\n      --add-opens com.azure.security.keyvault.administration/com.azure.security.keyvault.administration.implementation=ALL-UNNAMED\n      --add-opens com.azure.security.keyvault.administration/com.azure.security.keyvault.administration.models=ALL-UNNAMED\n    </javaModulesSurefireArgLine>\n\n    <spotbugs.skip>false</spotbugs.skip>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core</artifactId>\n      <version>1.62.0</version> <!-- {x-version-update;com.azure:azure-core;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-json</artifactId>\n      <version>1.5.1</version> <!-- {x-version-update;com.azure:azure-json;dependency} -->\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-http-netty</artifactId>\n      <version>1.18.0</version> <!-- {x-version-update;com.azure:azure-core-http-netty;dependency} -->\n    </dependency>\n    <!-- Test dependencies -->\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-core-test</artifactId>\n      <version>1.27.0-beta.21</version> <!-- {x-version-update;com.azure:azure-core-test;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-security-keyvault-keys</artifactId>\n      <version>4.14.0-beta.1</version> <!-- {x-version-update;com.azure:azure-security-keyvault-keys;current} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-storage-blob</artifactId>\n      <version>12.37.3</version> <!-- {x-version-update;com.azure:azure-storage-blob;dependency} -->\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>com.azure</groupId>\n      <artifactId>azure-identity</artifactId>\n      <version>1.19.1</version> <!-- {x-version-update;com.azure:azure-identity;dependency} -->\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n</project>\n",
+      "contentHash": "8a794161f659e9fcec820fbb123feadc3ad2dfef125bc9def04c8415ea247b10",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/pom.xml"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/tsp-location.yaml",
+      "text": "directory: specification/keyvault/data-plane/Administration\ncommit: cca7d8aa23da771c2f70457092238b6fbdf6dd17\nrepo: Azure/azure-rest-api-specs\ncleanup: true\n",
+      "contentHash": "ff877dc20b91f191465fe01129913cb613c6bd5cecbaea33af754ae934211f0b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-java/blob/f80910027302ec5a286a9abd2722ad7d194abbcf/sdk/keyvault/azure-security-keyvault-administration/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "01257845b6bb159d93672c719a1cd8b5da39d82eb6ac2a7cd1b342d0db395111",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "fe4d03f9c7c13c9264c01c953706cec925f4c1e549b53a7a1fd5dca896836de6",
+        "category": "Hand-written client",
+        "subtype": "Team-owned public client layer",
+        "pattern": "client-over-generated",
+        "generatorAddressable": "no",
+        "explanation": "The customization removes the generated administration client/builder and role-assignment/definition public clients, retaining the Key Vault team-owned public-client arrangement described by the supplied Java guideline.",
+        "handwrittenRationale": "AdministrationCustomizations extends Customization and explicitly removes these generated public files; the supplied guideline specifically permits one client-layer finding for Key Vault's removeFiles setup.",
+        "symbols": [
+          "AdministrationCustomizations.removeFiles"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 28,
+            "endLine": 48
+          }
+        ]
+      },
+      {
+        "key": "cc85f186ca503bd63c67621750f507c458d7ee80fd76a7f5864b35ee0f65dc6e",
+        "category": "LRO / polling",
+        "subtype": "Public LRO protocol entry points",
+        "pattern": "protocol-method-visibility",
+        "generatorAddressable": "yes",
+        "explanation": "Makes ten sync/async backup, pre-backup, pre-restore, restore and selective-key-restore implementation methods public to facilitate LRO calls.",
+        "handwrittenRationale": "The customization script explicitly changes the selected generated methods' modifiers through makeAllMethodsPublic.",
+        "symbols": [
+          "KeyVaultAdministrationClientImpl.fullBackupWithResponseAsync",
+          "KeyVaultAdministrationClientImpl.fullBackupWithResponse",
+          "KeyVaultAdministrationClientImpl.preFullBackupWithResponseAsync",
+          "KeyVaultAdministrationClientImpl.preFullBackupWithResponse",
+          "KeyVaultAdministrationClientImpl.preFullRestoreOperationWithResponseAsync",
+          "KeyVaultAdministrationClientImpl.preFullRestoreOperationWithResponse",
+          "KeyVaultAdministrationClientImpl.fullRestoreOperationWithResponseAsync",
+          "KeyVaultAdministrationClientImpl.fullRestoreOperationWithResponse",
+          "KeyVaultAdministrationClientImpl.selectiveKeyRestoreOperationWithResponseAsync",
+          "KeyVaultAdministrationClientImpl.selectiveKeyRestoreOperationWithResponse"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 55,
+            "endLine": 63
+          },
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 76,
+            "endLine": 79
+          }
+        ]
+      },
+      {
+        "key": "872ed3cf3d0861ca8b79c3dd9a6ad4a86d6b8148bc80643919bfc3718687b1fa",
+        "category": "Pagination",
+        "subtype": "Public single-page implementation methods",
+        "pattern": "protocol-method-visibility",
+        "generatorAddressable": "yes",
+        "explanation": "Makes the assignment list first-page and next-page async methods public.",
+        "handwrittenRationale": "The script selects these method names and applies PUBLIC modifiers.",
+        "symbols": [
+          "RoleAssignmentsImpl.listForScopeSinglePageAsync",
+          "RoleAssignmentsImpl.listForScopeNextSinglePageAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 65,
+            "endLine": 68
+          },
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 76,
+            "endLine": 79
+          }
+        ]
+      },
+      {
+        "key": "ff005e30146426f9b290a8220299315583288fb2ae8570b4468c53031e572245",
+        "category": "Pagination",
+        "subtype": "Public single-page implementation methods",
+        "pattern": "protocol-method-visibility",
+        "generatorAddressable": "yes",
+        "explanation": "Makes the role-definition list first-page and next-page async methods public.",
+        "handwrittenRationale": "The customization explicitly selects the two methods and changes their visibility.",
+        "symbols": [
+          "RoleDefinitionsImpl.listSinglePageAsync",
+          "RoleDefinitionsImpl.listNextSinglePageAsync"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 70,
+            "endLine": 79
+          }
+        ]
+      },
+      {
+        "key": "e3a21e6927d6746d8be295d78a787c1f8026a098d175dfe731a14fc34f36dedf",
+        "category": "Pagination",
+        "subtype": "Next-link validation adapter",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "explanation": "Rewrites service calls whose first argument is nextLink in role assignment/definition implementations to call KeyVaultEndpointValidation.validateNextLink with the current vault base URL.",
+        "handwrittenRationale": "The AST customization explicitly replaces the selected generated call arguments.",
+        "symbols": [
+          "AdministrationCustomizations.customizePaging"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 82,
+            "endLine": 90
+          }
+        ]
+      },
+      {
+        "key": "6dddec632258edc8f0e14f0d3ba9e529c366365e2f2ef79a7a0b468efd13d2e0",
+        "category": "Convenience methods",
+        "subtype": "Scope from URL path",
+        "pattern": "resource-identifier-parser",
+        "generatorAddressable": "yes",
+        "explanation": "Adds fromUrl overloads accepting String or URL and converts the URL path to KeyVaultRoleScope; the string overload translates malformed URLs to IllegalArgumentException.",
+        "handwrittenRationale": "The script explicitly adds both methods, corroborating the unannotated output excerpts despite their unknown evidence labels.",
+        "symbols": [
+          "KeyVaultRoleScope.fromUrl"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 93,
+            "endLine": 120
+          },
+          {
+            "id": "c18f607aaddfc5db4a9facc3e9ced431f6dee6574faaecabaab8640241ba3de4",
+            "startLine": 67,
+            "endLine": 73
+          },
+          {
+            "id": "18d09103becd348c45cba7e94eb79a0e34fdbbd8bd7e5a8259a83f365d7ff062",
+            "startLine": 81,
+            "endLine": 83
+          }
+        ]
+      },
+      {
+        "key": "62f537a1d352eccfced5468baa94b956670ccff21f865be1703c7dd6828f46f9",
+        "category": "Model overrides",
+        "subtype": "Service-version enumeration and selection",
+        "pattern": "api-version-validation",
+        "generatorAddressable": "yes",
+        "explanation": "Builds KeyVaultAdministrationServiceVersion with seven selected versions, returns V2026_04_01 from getLatest, and rewrites three implementation classes to use that version type.",
+        "handwrittenRationale": "The customization constructs and writes the enum itself; its inserted generated-header text does not negate the explicit script operation.",
+        "symbols": [
+          "AdministrationCustomizations.customizeServiceVersion"
+        ],
+        "evidence": [
+          {
+            "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+            "startLine": 123,
+            "endLine": 171
+          }
+        ]
+      },
+      {
+        "key": "0a09729678311b9fe7349337d82092a0aeef57b142fb78470581bd248f02bb57",
+        "category": "Auth",
+        "subtype": "Challenge discovery with staged request body",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "no",
+        "explanation": "The sync/async authorization overrides stage the body and content length until a challenge is known, restore them on challenge, parse Bearer resource/scope and authorization URI, optionally invoke resource validation, cache challenge parameters by authority and authorize using the resulting tenant/scope context.",
+        "handwrittenRationale": "This standalone unannotated BearerTokenAuthenticationPolicy subclass supplies a service-specific body-staging and challenge flow rather than a generated REST/proxy method; the claim relies on the concrete override implementation, not unknown provenance alone.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.authorizeRequest",
+          "KeyVaultCredentialPolicy.authorizeRequestSync",
+          "KeyVaultCredentialPolicy.authorizeRequestOnChallenge",
+          "KeyVaultCredentialPolicy.authorizeRequestOnChallengeSync",
+          "KeyVaultCredentialPolicy.extractChallengeAttributes",
+          "KeyVaultCredentialPolicy.ChallengeParameters"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 46,
+            "endLine": 68
+          },
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 76,
+            "endLine": 185
+          },
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 189,
+            "endLine": 280
+          },
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 463,
+            "endLine": 487
+          }
+        ]
+      },
+      {
+        "key": "ef6ab6e98743cb0655035592c4a0c9fa475845bbdf080257527884c75a254bfb",
+        "category": "Auth",
+        "subtype": "Challenge replay and claims escalation",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "no",
+        "explanation": "Requires HTTPS, handles 401 WWW-Authenticate responses by authorizing and closing the challenged response before replay, and repeats challenge handling when a subsequent 401 newly introduces insufficient-claims data.",
+        "handwrittenRationale": "The standalone policy explicitly overrides process/processSync and implements its own challenge-replay methods, with no generated-member annotations.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.process",
+          "KeyVaultCredentialPolicy.processSync",
+          "KeyVaultCredentialPolicy.handleChallenge",
+          "KeyVaultCredentialPolicy.handleChallengeSync",
+          "KeyVaultCredentialPolicy.isClaimsPresent"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 305,
+            "endLine": 409
+          }
+        ]
+      },
+      {
+        "key": "3220fe2c7bfdeed8c31afa07738e796a9075b4fa9bf93ae11f8517d22c89bf5b",
+        "category": "Auth",
+        "subtype": "Origin validation before bearer-header assignment",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "no",
+        "explanation": "Acquires a token using the request authority's cache, invokes validateRequestAuthority after token acquisition, then assigns the Bearer header in sync and async paths.",
+        "handwrittenRationale": "The unannotated standalone policy supplies concrete header-setting overrides with an additional post-acquisition authority check.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.setAuthorizationHeader",
+          "KeyVaultCredentialPolicy.setAuthorizationHeaderSync"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 283,
+            "endLine": 303
+          }
+        ]
+      },
+      {
+        "key": "aa01a660ad40c78b1d18c9e94b97268935ba79ad3b0bdbea5e3cfb2470be0d67",
+        "category": "Auth",
+        "subtype": "Request-local claims challenge context",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "yes",
+        "explanation": "Decodes insufficient-claims challenge data from base64 as UTF-8, creates an immutable challenge snapshot and stores it in the request context before returning a token request context.",
+        "handwrittenRationale": "The standalone policy contains an explicit unannotated challenge-snapshot helper with service-specific request-context keys.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.saveRequestChallenge"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 412,
+            "endLine": 427
+          }
+        ]
+      },
+      {
+        "key": "059dffe0bc4ad6f2309ac8db98ec5838e1facf427c429e1b35d7185646c77b6e",
+        "category": "Auth",
+        "subtype": "Token cache partitioned by authority and request context",
+        "pattern": "auth-context-token-cache",
+        "generatorAddressable": "yes",
+        "explanation": "Maintains one token cache per authority, retaining it only when scopes, tenant, claims and CAE match; otherwise replaces it with a new AccessTokenCache.",
+        "handwrittenRationale": "The standalone authentication policy explicitly implements compute-based cache replacement and an immutable comparison snapshot, rather than relying only on a generated authentication policy.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.getAccessTokenCache",
+          "KeyVaultCredentialPolicy.TokenCache"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 429,
+            "endLine": 460
+          }
+        ]
+      },
+      {
+        "key": "d7da7f8da21dabe4d8171c5b660983e002cf49d106e2958625a904a9e6d4f067",
+        "category": "Auth",
+        "subtype": "Authority-bound challenge lookup and clearing",
+        "pattern": "challenge-auth-policy",
+        "generatorAddressable": "yes",
+        "explanation": "Provides shared challenge-cache clearing, prefers a request-local challenge, otherwise resolves an authority-matching policy/shared-cache challenge, and captures the request origin in context while invoking authority validation.",
+        "handwrittenRationale": "The policy explicitly implements unannotated request-local and shared challenge-cache coordination.",
+        "symbols": [
+          "KeyVaultCredentialPolicy.clearCache",
+          "KeyVaultCredentialPolicy.getChallenge",
+          "KeyVaultCredentialPolicy.getRequestAuthority"
+        ],
+        "evidence": [
+          {
+            "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+            "startLine": 512,
+            "endLine": 539
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "fe4d03f9c7c13c9264c01c953706cec925f4c1e549b53a7a1fd5dca896836de6",
+        "status": "accepted",
+        "reason": "The customization script explicitly removes generated public clients and the builder at lines 38-48. The supplied Java guideline specifically identifies this Key Vault removeFiles arrangement as one client-layer finding; the separately owned client implementations themselves are not in the supplied evidence."
+      },
+      {
+        "key": "cc85f186ca503bd63c67621750f507c458d7ee80fd76a7f5864b35ee0f65dc6e",
+        "status": "accepted",
+        "reason": "The script selects the ten named backup/restore implementation methods and sets their modifiers to PUBLIC. The LRO purpose is stated in the adjacent script comment; this is a visibility edit, not an assertion that the underlying generated poller is handwritten."
+      },
+      {
+        "key": "872ed3cf3d0861ca8b79c3dd9a6ad4a86d6b8148bc80643919bfc3718687b1fa",
+        "status": "accepted",
+        "reason": "The customization names the two RoleAssignmentsImpl single-page methods and invokes makeAllMethodsPublic on them; the shared helper explicitly applies PUBLIC."
+      },
+      {
+        "key": "ff005e30146426f9b290a8220299315583288fb2ae8570b4468c53031e572245",
+        "status": "accepted",
+        "reason": "The script applies the same explicit PUBLIC modifier edit to the two named RoleDefinitionsImpl single-page methods. Its distinct implementation-class symbols keep this separate from the role-assignment edit."
+      },
+      {
+        "key": "e3a21e6927d6746d8be295d78a787c1f8026a098d175dfe731a14fc34f36dedf",
+        "status": "revised",
+        "reason": "The AST edit wraps nextLink with an endpoint-validation call; it does not implement a page loop or continuation protocol, which is what the proposed next-link-handling catalog pattern describes. The validator implementation is not supplied.",
+        "finding": {
+          "key": "e3a21e6927d6746d8be295d78a787c1f8026a098d175dfe731a14fc34f36dedf",
+          "category": "Pagination",
+          "subtype": "Next-link endpoint-validation argument",
+          "explanation": "For role-assignment and role-definition service calls whose first argument is nextLink, the script replaces that argument with a call to KeyVaultEndpointValidation.validateNextLink(nextLink, this.client.getVaultBaseUrl()).",
+          "pattern": "next-link-origin-validation",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "A Customization AST edit explicitly replaces selected arguments in the generated implementation methods; the behavior of the validator beyond this invocation is not shown.",
+          "symbols": [
+            "AdministrationCustomizations.customizePaging"
+          ],
+          "evidence": [
+            {
+              "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+              "startLine": 82,
+              "endLine": 90
+            }
+          ]
+        }
+      },
+      {
+        "key": "6dddec632258edc8f0e14f0d3ba9e529c366365e2f2ef79a7a0b468efd13d2e0",
+        "status": "revised",
+        "reason": "These are added static factories on a model type, rather than a client convenience method. They project a URL path onto an existing scope value, not an identifier parser exposing URI components; the old pattern describes a different shape.",
+        "finding": {
+          "key": "6dddec632258edc8f0e14f0d3ba9e529c366365e2f2ef79a7a0b468efd13d2e0",
+          "category": "Model overrides",
+          "subtype": "URL-path scope factories",
+          "explanation": "Adds String and URL fromUrl factories to KeyVaultRoleScope, passing the URL path to fromString and translating a malformed String URL to IllegalArgumentException.",
+          "pattern": "url-path-to-model-factory",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The customization script calls clazz.addMethod twice for the two factories; the resulting methods are also present in the supplied model excerpts.",
+          "symbols": [
+            "KeyVaultRoleScope.fromUrl"
+          ],
+          "evidence": [
+            {
+              "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+              "startLine": 93,
+              "endLine": 120
+            },
+            {
+              "id": "c18f607aaddfc5db4a9facc3e9ced431f6dee6574faaecabaab8640241ba3de4",
+              "startLine": 67,
+              "endLine": 73
+            },
+            {
+              "id": "18d09103becd348c45cba7e94eb79a0e34fdbbd8bd7e5a8259a83f365d7ff062",
+              "startLine": 81,
+              "endLine": 83
+            }
+          ]
+        }
+      },
+      {
+        "key": "62f537a1d352eccfced5468baa94b956670ccff21f865be1703c7dd6828f46f9",
+        "status": "revised",
+        "reason": "The script replaces the generated service-version type with a named public type retaining old 7.2-7.6 choices and rewrites generated implementation references. In this stable, legacy-shaped library that is an earlier-version compatibility shape, not evidence that the generator cannot enumerate API versions generally. The precise earlier public enum declaration is outside the supplied excerpts.",
+        "finding": {
+          "key": "62f537a1d352eccfced5468baa94b956670ccff21f865be1703c7dd6828f46f9",
+          "category": "Model overrides",
+          "subtype": "Backcompat",
+          "explanation": "Removes the generated KeyVaultServiceVersion and writes KeyVaultAdministrationServiceVersion with versions 7.2-7.6 and later choices, a getLatest method, and replacement references in three implementation classes.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The customization script explicitly constructs and writes the replacement public enum and rewrites the implementation references; the generated-looking header is itself inserted by the script.",
+          "symbols": [
+            "AdministrationCustomizations.customizeServiceVersion"
+          ],
+          "evidence": [
+            {
+              "id": "ea40ce81323d7d0fd425e40613ee4855b0fae34f6f5ccdeb7f45f6dad745de8b",
+              "startLine": 123,
+              "endLine": 171
+            }
+          ]
+        }
+      },
+      {
+        "key": "0a09729678311b9fe7349337d82092a0aeef57b142fb78470581bd248f02bb57",
+        "status": "revised",
+        "reason": "The body-staging and challenge extraction are supported, but assigning authority-cache behavior to this instance overlaps the separately proposed challenge lookup/cache finding. The resource validator's implementation is not supplied, so its effects cannot be asserted beyond its invocation.",
+        "finding": {
+          "key": "0a09729678311b9fe7349337d82092a0aeef57b142fb78470581bd248f02bb57",
+          "category": "Auth",
+          "subtype": "Bearer challenge discovery with withheld request body",
+          "explanation": "In sync and async paths, the policy withholds an initial request body and content length until challenge handling, restores them on a challenge, extracts the Bearer resource or scope and authorization URI, invokes optional resource validation, and creates tenant/scope challenge parameters.",
+          "pattern": "challenge-auth-policy",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The standalone unannotated BearerTokenAuthenticationPolicy subclass implements both authorization paths and body staging; it is not a generated REST operation or poller.",
+          "symbols": [
+            "KeyVaultCredentialPolicy.authorizeRequest",
+            "KeyVaultCredentialPolicy.authorizeRequestSync",
+            "KeyVaultCredentialPolicy.authorizeRequestOnChallenge",
+            "KeyVaultCredentialPolicy.authorizeRequestOnChallengeSync",
+            "KeyVaultCredentialPolicy.extractChallengeAttributes",
+            "KeyVaultCredentialPolicy.ChallengeParameters"
+          ],
+          "evidence": [
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 46,
+              "endLine": 68
+            },
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 76,
+              "endLine": 185
+            },
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 189,
+              "endLine": 280
+            },
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 463,
+              "endLine": 487
+            }
+          ]
+        }
+      },
+      {
+        "key": "ef6ab6e98743cb0655035592c4a0c9fa475845bbdf080257527884c75a254bfb",
+        "status": "accepted",
+        "reason": "The policy explicitly requires HTTPS and implements sync/async 401 challenge replay, response closure, and a further retry conditional on newly introduced insufficient-claims data. This replay behavior is distinct from initial body staging and token-cache management."
+      },
+      {
+        "key": "3220fe2c7bfdeed8c31afa07738e796a9075b4fa9bf93ae11f8517d22c89bf5b",
+        "status": "revised",
+        "reason": "The observed customization is a post-acquisition authority guard before adding a bearer header, not general challenge parsing or replay. The actual body of validateRequestAuthority is cut off, so the exact comparison outcome cannot be independently confirmed.",
+        "finding": {
+          "key": "3220fe2c7bfdeed8c31afa07738e796a9075b4fa9bf93ae11f8517d22c89bf5b",
+          "category": "Auth",
+          "subtype": "Post-token-acquisition request authority guard",
+          "explanation": "Both token-header setters obtain the request authority and a cached token, then invoke validateRequestAuthority(context, authority) before setting the Bearer Authorization header.",
+          "pattern": "auth-token-origin-guard",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The standalone unannotated policy explicitly overrides the async and sync bearer-header setters to insert the authority-validation call after credential acquisition.",
+          "symbols": [
+            "KeyVaultCredentialPolicy.setAuthorizationHeader",
+            "KeyVaultCredentialPolicy.setAuthorizationHeaderSync"
+          ],
+          "evidence": [
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 283,
+              "endLine": 303
+            }
+          ]
+        }
+      },
+      {
+        "key": "aa01a660ad40c78b1d18c9e94b97268935ba79ad3b0bdbea5e3cfb2470be0d67",
+        "status": "accepted",
+        "reason": "The helper decodes insufficient-claims data and stores a request-local challenge snapshot before returning its token request context. Unlike the separately proposed replay behavior, this changes what claims are requested for a token."
+      },
+      {
+        "key": "059dffe0bc4ad6f2309ac8db98ec5838e1facf427c429e1b35d7185646c77b6e",
+        "status": "accepted",
+        "reason": "The authority-keyed compute and TokenCache.matches explicitly compare scopes, tenant, claims and CAE before retaining a token cache. This is separate from caching WWW-Authenticate challenge parameters."
+      },
+      {
+        "key": "d7da7f8da21dabe4d8171c5b660983e002cf49d106e2958625a904a9e6d4f067",
+        "status": "revised",
+        "reason": "The distinct behavior is request-local or origin-matching challenge reuse; cache clearing is incidental to that mechanism. The full body of validateRequestAuthority and the remainder of this file are not in the evidence.",
+        "finding": {
+          "key": "d7da7f8da21dabe4d8171c5b660983e002cf49d106e2958625a904a9e6d4f067",
+          "category": "Auth",
+          "subtype": "Request-origin-bound challenge reuse",
+          "explanation": "The policy exposes shared challenge-cache clearing, prefers a request-local challenge when present, otherwise selects an authority-matching policy or shared-cache challenge, and stores the request origin in context before invoking authority validation.",
+          "pattern": "challenge-auth-policy",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The unannotated policy explicitly implements request-local and shared challenge lookup and cache coordination in its own helper methods.",
+          "symbols": [
+            "KeyVaultCredentialPolicy.clearCache",
+            "KeyVaultCredentialPolicy.getChallenge",
+            "KeyVaultCredentialPolicy.getRequestAuthority"
+          ],
+          "evidence": [
+            {
+              "id": "d8353ebb50b6e3418d9fab1f53a818152757b2b464a85b0139b96cffdfec5a75",
+              "startLine": 512,
+              "endLine": 539
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [
+      {
+        "key": "ab4f79b9674b39e3e180080e281704b2697377871bd0c62484f6619ca7f0573e",
+        "category": "Retry / error handling",
+        "subtype": "Public exception and recursive error conversion",
+        "explanation": "KeyVaultAdministrationUtils maps HttpResponseException to a public KeyVaultAdministrationException, recursively converts implementation Error and inner-error values to KeyVaultAdministrationError, and preserves non-HTTP throwables.",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The standalone utility has no generated marker and explicitly converts implementation errors into separate public exception and error types; its precise generation provenance remains unknown, so this is an inconclusive omission.",
+        "symbols": [
+          "KeyVaultAdministrationUtils.toKeyVaultAdministrationException",
+          "KeyVaultAdministrationUtils.toKeyVaultAdministrationError",
+          "KeyVaultAdministrationUtils.mapThrowableToKeyVaultAdministrationException"
+        ],
+        "evidence": [
+          {
+            "id": "56776782d6cf42c81fa23219d24c95ecc1f21c28dd3613aac20c76607e106807",
+            "startLine": 26,
+            "endLine": 33
+          },
+          {
+            "id": "56776782d6cf42c81fa23219d24c95ecc1f21c28dd3613aac20c76607e106807",
+            "startLine": 42,
+            "endLine": 55
+          },
+          {
+            "id": "56776782d6cf42c81fa23219d24c95ecc1f21c28dd3613aac20c76607e106807",
+            "startLine": 66,
+            "endLine": 72
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Only 5 evidence records from 75 eligible files are supplied; two records are excerpts of the same role-scope file. AdministrationCustomizations ends at line 367 inside a package-info string, and the credential policy ends at line 546 inside an authority-validation conditional.",
+      "No exception, return or other outcome is inferred from the missing tail of validateRequestAuthority; the implementation of isChallengeResourceValid is also absent. Findings report the visible validation calls, not proof of their guarantees.",
+      "The generated single-page methods, LRO implementations, endpoint validator and team-owned public clients/builders are not included. No polling algorithm or additional public-client behavior is inferred from their names or deletion wiring.",
+      "KeyVaultAdministrationUtils contains error-adaptation logic but has unknown provenance and no supplied script edit or mixed Generated markers establishing that this implementation helper is handwritten; it is not counted.",
+      "The role-scope methods are supported by explicit AST additions as well as output excerpts and are counted only once. Module-info and package-info replacements are excluded under the Java guideline.",
+      "The credential-policy findings concern a concrete standalone, unannotated service authentication subclass; no source execution or security audit is performed.",
+      "Coverage is partial: 5 of 75 eligible files were captured, the customization script and credential policy are truncated, and numerous public clients, builders, models, and the next-link validator were not supplied. No absence conclusion is possible.",
+      "The public client implementations and prior released service-version enum are not supplied, so their detailed behavior and the exact older signature cannot be independently compared with this generation snapshot.",
+      "The credential policy's authority validator ends mid-method at line 546; only its invocations and preceding request-origin setup are observable, not the complete validation logic.",
+      "The standalone administration error utility has unknown provenance. Its error conversion is therefore reported as an inconclusive omission, not an accepted customization."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/customizations/src/main/java/AdministrationCustomizations.java",
+      "startLine": 1,
+      "endLine": 846,
+      "provenance": "Java customization script",
+      "contentHash": "d102620ab0d4d29b0e9fc582c5e594195ff4f9890d6e92704e2ea386b43ff676"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlAsyncClient.java",
+      "startLine": 1,
+      "endLine": 1053,
+      "provenance": "Java handwritten source",
+      "contentHash": "397bed3d167a4ebfb59af5c8b8ddb58db2f69b11edca95a053bc7c5734f03238"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlClient.java",
+      "startLine": 1,
+      "endLine": 988,
+      "provenance": "Java handwritten source",
+      "contentHash": "da2405f2f43dbd819ac8dfb5a13f5403836d4546dbf39d90cd416bc90a3a68d0"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAccessControlClientBuilder.java",
+      "startLine": 1,
+      "endLine": 522,
+      "provenance": "Java handwritten source",
+      "contentHash": "97f1716c91780ed78e0cbdcfce255053c236fa35c40b1b8fc309ec59cc7adc75"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultAdministrationUtil.java",
+      "startLine": 1,
+      "endLine": 329,
+      "provenance": "Java handwritten source",
+      "contentHash": "552441cff3b6fce94de745df23d96657e44ab7ee466c670242ced77c09fbc1d8"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupAsyncClient.java",
+      "startLine": 1,
+      "endLine": 907,
+      "provenance": "Java handwritten source",
+      "contentHash": "e01e60416bd3dbd4f72039b0f27a9bdd922230b18f24855cbe03f9877486de87"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupClient.java",
+      "startLine": 1,
+      "endLine": 909,
+      "provenance": "Java handwritten source",
+      "contentHash": "5e95594ffae93780751d67f0a942c3b04c320ed0a5f964c3da519969ba0cf493"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultBackupClientBuilder.java",
+      "startLine": 1,
+      "endLine": 512,
+      "provenance": "Java handwritten source",
+      "contentHash": "aa7efb7e27dc6fbb4931388bf3fee18b4f835334991d2afa1eb9330c955d68ec"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmAsyncClient.java",
+      "startLine": 1,
+      "endLine": 526,
+      "provenance": "Java handwritten source",
+      "contentHash": "9c1b583d081c3251e4cfcc8cef08e44be5cf4934a18d15c2b35c51efe84cf12a"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmClient.java",
+      "startLine": 1,
+      "endLine": 535,
+      "provenance": "Java handwritten source",
+      "contentHash": "0a17ebdd432580bda542403ee40d10fa29b8e3b33d49cedc5ab80c203e401ef6"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultEkmClientBuilder.java",
+      "startLine": 1,
+      "endLine": 451,
+      "provenance": "Java handwritten source",
+      "contentHash": "00e63e6f7aa0ea7eb36df5ea280f6a977008381e6938f772ee8fa4452ffb7a3c"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsAsyncClient.java",
+      "startLine": 1,
+      "endLine": 422,
+      "provenance": "Java handwritten source",
+      "contentHash": "acdb223bad2a3576a58670640df406dcbc72fa1f5ac119c8d949fa0d7a1802a4"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsClient.java",
+      "startLine": 1,
+      "endLine": 398,
+      "provenance": "Java handwritten source",
+      "contentHash": "18981b514147f29edde69e7acdf7335cfaffb23dd26895e3da4167cf299da040"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/KeyVaultSettingsClientBuilder.java",
+      "startLine": 1,
+      "endLine": 485,
+      "provenance": "Java handwritten source",
+      "contentHash": "2e9ef715b643c3ca81ca4d361a43fccc20619071c9f88dc62e490fb9eb1583b9"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultAdministrationUtils.java",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "Java handwritten source",
+      "contentHash": "5a87995119e8316b8006d23588b99b7448910713490ffa57492887a9ffddd329"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultCredentialPolicy.java",
+      "startLine": 1,
+      "endLine": 577,
+      "provenance": "Java handwritten source",
+      "contentHash": "a5dab6991dcd09f6db3bf003a2781205669456db5ffeba38a85138a9c6466b5d"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/implementation/KeyVaultEndpointValidation.java",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "Java handwritten source",
+      "contentHash": "018e86f9f0511c53b4e0dd5d2676541dcba7f69c1619dafd1a459d90b93887b0"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultAdministrationError.java",
+      "startLine": 1,
+      "endLine": 56,
+      "provenance": "Java handwritten source",
+      "contentHash": "9dd933de2488cfcf44e3aae69070fd7ad9d54629b1f4358d6d114e2c7aa738b4"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultAdministrationException.java",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "Java handwritten source",
+      "contentHash": "65ac711486e670ed15a3e08060ba2d7f2a69e1cbd762df3c5d36208fe5ba44c1"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultBackupOperation.java",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "Java handwritten source",
+      "contentHash": "44fe91b9988683f309d8f8ea6a39b1005a5165c8bfa9c992cab076bb73ec2f57"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmConnection.java",
+      "startLine": 1,
+      "endLine": 105,
+      "provenance": "Java handwritten source",
+      "contentHash": "e43098a328a54b8cf301b1cc3d44844fbea2b97ba2ea4dc37d3e62af59832e64"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmProxyClientCertificateInfo.java",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Java handwritten source",
+      "contentHash": "439bb3354b7f4df02c3d5a2ae63ef1f5b59bfcf1a5ed19e2366658ce65d33584"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultEkmProxyInfo.java",
+      "startLine": 1,
+      "endLine": 81,
+      "provenance": "Java handwritten source",
+      "contentHash": "87ebf5a574a357ed80946bd88eee4cf902723781baa29014f6115ef9651359da"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultGetSettingsResult.java",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "Java handwritten source",
+      "contentHash": "027e2ed3ba992157bedbdca9ae3747cc357b8a9499be2754183a80be848ab627"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultLongRunningOperation.java",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "Java handwritten source",
+      "contentHash": "b2c3ca6955c00c616007cc7b22644479edb76c27bbc4cb91e2465e112bd83c02"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultPermission.java",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "Java handwritten source",
+      "contentHash": "20c849c00ad96ba94c94a306035d1c4696f1a258efe0f8fdc201605296148ecc"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRestoreOperation.java",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "Java handwritten source",
+      "contentHash": "ad7e8b36e4cf87bcff616aebe8c1b3b537da986cf08e0ea35f95f5341ee28eee"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRestoreResult.java",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "Java handwritten source",
+      "contentHash": "932992614c2cfd3b93ca85f0f8374ce2617b6bf418a48c3080965be2ade41697"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleAssignment.java",
+      "startLine": 1,
+      "endLine": 69,
+      "provenance": "Java handwritten source",
+      "contentHash": "7457eaa29a57d32124b180d8cecc5cf4b1d56b609975d33a30fe481f5e52d6bd"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleAssignmentProperties.java",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "Java handwritten source",
+      "contentHash": "6eba6920efe06b3e1874e8ab560923c8b62cebd5a98c97e8b2fff1accc4a2c3a"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleDefinition.java",
+      "startLine": 1,
+      "endLine": 121,
+      "provenance": "Java handwritten source",
+      "contentHash": "959b20d58e4914eb60dc2c980d174edb1d6b8f382f2240446c4c06a79f0a1748"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultRoleScope.java",
+      "startLine": 67,
+      "endLine": 81,
+      "provenance": "Java members without @Generated: fromUrl",
+      "contentHash": "104380cf417260fcf05c7ee6e3e11f416fd4992f42eb56dcb5d28ff9c4923795"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSelectiveKeyRestoreOperation.java",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "Java handwritten source",
+      "contentHash": "8a6a2fa2af45fb770ac9fca06978553852c5db944e599c6a8046d494a4bb99ab"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSelectiveKeyRestoreResult.java",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "Java handwritten source",
+      "contentHash": "986e2d4985f53607710deb577c221b0e7809c23937a37fc6377e9cefcdd20ff4"
+    },
+    {
+      "path": "sdk/keyvault/azure-security-keyvault-administration/src/main/java/com/azure/security/keyvault/administration/models/KeyVaultSetting.java",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "Java handwritten source",
+      "contentHash": "0ab86fe371b4b71ad890035a8c9a240730f813ca98c1936157fc2d662e33b915"
+    }
+  ]
+}

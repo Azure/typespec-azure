@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "id": "cac38d28-9459-41bd-ac3c-48848d950a26",
+  "observedAt": "2026-12-16T22:07:32.027Z",
+  "identity": "python:azure-ai-finetuningsessions:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-ai-finetuningsessions",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/ai/azure-ai-finetuningsessions"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "aaa5d8726c91d71deef4bcf531e462bf8311296e"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 111,
+    "eligibleFiles": 46,
+    "capturedFiles": 2,
+    "skipped": [
+      {
+        "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/_patch.py",
+        "reason": "Review budget; only lines 1-612 sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/_patch.py",
+        "reason": "Review budget; only lines 1-613 sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/operations/_patch.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/models/_patch.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/operations/_patch.py",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/_patch.py",
+      "text": "# pylint: disable=line-too-long,useless-suppression,too-many-lines\n# coding=utf-8\n# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# --------------------------------------------------------------------------\n\"\"\"Convenience methods for fine-tuning session workflows.\n\n``FineTuningSession`` provides training, sampling, checkpoint, and lifecycle\nmethods. Request-based operations submit work and poll the returned request\nidentifier until completion. Successful submission does not establish that\nthe requested work has completed.\n\nThe raw operation groups also support request-ID polling through their default\n``begin_*`` methods. Convenience methods additionally provide session\nheartbeats, chunking, result normalization, and service-specific error handling.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport concurrent.futures as _futures\nimport json as _json\nimport logging as _logging\nimport math as _math\nimport os as _os\nimport random as _random\nimport re as _re\nimport threading as _threading\nimport time as _time\nfrom typing import TYPE_CHECKING, Any, Callable, List, Literal, Optional, Union, cast\nfrom urllib.request import parse_http_list as _parse_http_list\n\nfrom azure.core.credentials import AzureKeyCredential, TokenCredential\nfrom azure.core.exceptions import AzureError as _AzureError\nfrom azure.core.exceptions import DecodeError as _DecodeError\nfrom azure.core.exceptions import HttpResponseError as _HttpResponseError\nfrom azure.core.exceptions import ServiceRequestError as _ServiceRequestError\nfrom azure.core.exceptions import ServiceResponseError as _ServiceResponseError\nfrom azure.core.rest import HttpRequest as _HttpRequest\n\nfrom ._capabilities import (\n    _CAPABILITIES_REQUEST_HEADER,\n    _AdvertisedCapabilities,\n    _completion_feed_negotiated,\n)\nfrom ._client import FineTuningSessionClient as FineTuningSessionClientGenerated\nfrom ._client_options import _prepare_client_options\nfrom ._completion_feed import _SyncCompletionObserver\nfrom ._exceptions import (\n    BatchTooLargeError,\n    ContentionError,\n    EngineDeadError,\n    FineTuningSessionsError,\n    MalformedDatumError,\n    MalformedResponseError,\n    NoCapacityError,\n    OperationResultUnavailableError,\n    RateLimitedError,\n    RequestRetryableError,\n    RequestValidationError,\n    SubscriptionNotAuthorizedError,\n    TextOnlyTrainingChunkError,\n    TrainingEngineError,\n    _classify_http_error,\n    _classify_poll_failure,\n)\nfrom ._experimental import _check_experimental_request, _resolve_experimental_settings\nfrom ._logging_setup import install_default_logging as _install_default_logging\nfrom ._text_only import (\n    _is_protected_mutation,\n    _operation_result,\n    _text_sample_body,\n    _text_training_body,\n    _text_training_response,\n)\nfrom ._utils.model_base import SdkJSONEncoder as _SdkJSONEncoder\nfrom .models import (\n    AdamParams,\n    CreateSessionRequest,\n    Datum,\n    ForwardBackwardInput,\n    ForwardBackwardOperationResult,\n    ForwardBackwardRequest,\n    FoundryFeaturesOptInKeys,\n    FromCheckpoint,\n    LoRAConfig,\n    LossFn,\n    LossFnConfig,\n    ModelInput,\n    ModelInputChunk,\n    OperationResult,\n    OptimStepRequest,\n    SampleRequest,\n    SamplingParams,\n    SaveCheckpointRequest,\n    SaveSamplerWeightsRequest,\n    TensorData,\n    TextOnlySampleInput,\n    TextOnlyTrainingInput,\n    TrainingType,\n)\n\n_RequestRetryableError = RequestRetryableError\n\nif TYPE_CHECKING:\n    from azure.core.rest import AsyncHttpResponse, HttpResponse\n\n# Preserve the reference initializer's setup before import-time SDK warnings.\n# This installs no handler and is idempotent.\n_install_default_logging()\n\n# ── Wire-format → OperationResult discriminator map ────────────────────────────\n# Maps the last path segment of an action URL to the SDK's \"type\" value.\n# Forward and forward_backward share the same output shape. Forward-only\n# responses omit the aggregate training loss.\n_LOOM_SUBPATH_TO_OP_TYPE: dict[str, str] = {\n    \"forward_backward\": \"forward_backward\",\n    \"forward\": \"forward_backward\",\n    \"optim_step\": \"optim_step\",\n    \"checkpoint\": \"save_checkpoint\",\n    \"checkpoint_sample\": \"save_sampler_weights\",\n    \"sample\": \"sample\",\n}\n\n\n# ---------------------------------------------------------------------------\n# Chunked forward_backward helpers\n# ---------------------------------------------------------------------------\n\n#: Maximum number of datums in a single forward_backward HTTP request.\n_MAX_CHUNK_LEN = 1024\n\n#: Default approximate maximum payload size (bytes) for a single request.\n_DEFAULT_MAX_CHUNK_BYTES = 5_000_000\n\n#: Set before importing the SDK to override the request-size estimator budget.\n_MAX_CHUNK_BYTES_ENV = \"AZURE_AI_FINETUNING_MAX_CHUNK_BYTES\"\n\n\ndef _max_chunk_bytes_from_env() -> int:\n    \"\"\"Resolve a positive request-size estimator budget without changing service limits.\n\n    Unset, non-integer, or non-positive values retain the existing default.\n    Invalid values produce a warning. This runs before the module-level logger\n    is initialized, so it obtains its own logger.\n\n    :return: Maximum estimated bytes in a request chunk.\n    :rtype: int\n    \"\"\"\n    raw = _os.environ.get(_MAX_CHUNK_BYTES_ENV)\n    if raw is None:\n        return _DEFAULT_MAX_CHUNK_BYTES\n    log = _logging.getLogger(__name__)\n    try:\n        value = int(raw)\n    except ValueError:\n        log.warning(\n            \"Invalid %s=%r; must be a positive integer, using default %d\",\n            _MAX_CHUNK_BYTES_ENV,\n            raw,\n            _DEFAULT_MAX_CHUNK_BYTES,\n        )\n        return _DEFAULT_MAX_CHUNK_BYTES\n    if value <= 0:\n        log.warning(\n            \"Invalid %s=%r; must be a positive integer, using default %d\",\n            _MAX_CHUNK_BYTES_ENV,\n            raw,\n            _DEFAULT_MAX_CHUNK_BYTES,\n        )\n        return _DEFAULT_MAX_CHUNK_BYTES\n    return value\n\n\n#: Resolved once at import time; an unset override retains the existing default.\n_MAX_CHUNK_BYTES = _max_chunk_bytes_from_env()\n\n# Bound per-call synchronous fan-out independently of caller batch size.\n_MAX_CONCURRENT_CHUNKS = 32\n\n_TEXT_ONLY_CHUNK_ERRORS = (_AzureError, RuntimeError, ValueError, TimeoutError)\n\n\ndef _chunk_text_training_data(\n    text_only_input: TextOnlyTrainingInput,\n    batch: Optional[List[Datum]],\n    loss_fn: Union[str, LossFn],\n    loss_fn_config: Optional[LossFnConfig],\n) -> List[dict]:\n    \"\"\"Validate the entire reference batch, then pack whole entries by wire size.\n\n    :param text_only_input: Reference-based training input.\n    :type text_only_input: ~azure.ai.finetuningsessions.models.TextOnlyTrainingInput\n    :param batch: Legacy token batch, which must be omitted in reference mode.\n    :type batch: list or None\n    :param loss_fn: Legacy loss argument; reference loss belongs inside the input.\n    :type loss_fn: str or ~azure.ai.finetuningsessions.models.LossFn\n    :param loss_fn_config: Legacy loss configuration, which must be omitted.\n    :type loss_fn_config: ~azure.ai.finetuningsessions.models.LossFnConfig or None\n    :return: Validated whole-reference chunks within the existing request budgets.\n    :rtype: list[dict]\n    \"\"\"\n    data = _text_training_body(text_only_input, batch, loss_fn, loss_fn_config)[\"text_only_input\"]\n    empty_body = {\"text_only_input\": {**data, \"samples\": []}}\n    overhead = len(_json.dumps(empty_body, cls=_SdkJSONEncoder, exclude_readonly=True).encode(\"utf-8\"))\n    chunks: List[dict] = []\n    current: list[dict] = []\n    current_bytes = overhead\n    for sample in data[\"samples\"]:\n        size = len(_json.dumps(sample, cls=_SdkJSONEncoder, exclude_readonly=True).encode(\"utf-8\"))\n        separator = 2 if current else 0\n        if current and (len(current) >= _MAX_CHUNK_LEN or current_bytes + separator + size > _MAX_CHUNK_BYTES):\n            chunks.append({\"text_only_input\": {**data, \"samples\": current}})\n            current = []\n            current_bytes = overhead\n            separator = 0\n        current.append(sample)\n        current_bytes += separator + size\n    chunks.append({\"text_only_input\": {**data, \"samples\": current}})\n    return chunks\n\n\ndef _combine_text_training_results(\n    results: List[OperationResult],\n    chunk_sizes: List[int],\n) -> ForwardBackwardOperationResult:\n    \"\"\"Keep scalar output without inventing metric reduction rules.\n\n    :param results: Completed training results in submission order.\n    :type results: list[~azure.ai.finetuningsessions.models.OperationResult]\n    :param chunk_sizes: Number of sample references in each corresponding chunk.\n    :type chunk_sizes: list[int]\n    :return: Scalar-only combined result with preserved metric labels.\n    :rtype: ~azure.ai.finetuningsessions.models.ForwardBackwardOperationResult\n    \"\"\"\n    typed: List[ForwardBackwardOperationResult] = []\n    for result in results:\n        if not isinstance(result, ForwardBackwardOperationResult):\n            raise MalformedResponseError(\"Protected training returned an unexpected result type\")\n        typed.append(result)\n    combined = _combine_fwd_bwd_results(typed, chunk_sizes)\n    metrics = dict(combined.metrics or {})\n    reduced_keys = set(metrics)\n    for index, result in enumerate(typed):\n        for key, value in (result.metrics or {}).items():\n            if key not in reduced_keys:\n                metric_key = f\"chunk_{index + 1}/{key}\"\n                while metric_key in metrics:\n                    metric_key = f\"chunk_{index + 1}/{metric_key}\"\n                metrics[metric_key] = value\n    return ForwardBackwardOperationResult(\n        total_loss=combined.total_loss,\n        loss_fn_output_type=\"scalar\",\n        loss_fn_outputs=[],\n        metrics=metrics,\n    )\n\n\ndef _estimate_bytes_count(datum: Datum) -> int:\n    \"\"\"Estimate the serialised size of a single Datum.\n\n    :param datum: Training datum whose model input chunks and loss-function\n        tensors contribute to the estimate.\n    :type datum: ~azure.ai.finetuningsessions.models.Datum\n    :return: Approximate payload size in bytes, counting ten bytes per token or\n        tensor element and base64 expansion for image data, excluding JSON\n        property names and punctuation.\n    :rtype: int\n    \"\"\"\n    size = 0\n    # Token IDs average about 10 bytes in JSON; image bytes are base64 encoded.\n    for chunk in datum.model_input.chunks:\n        if hasattr(chunk, \"tokens\"):\n            size += len(cast(Any, chunk).tokens) * 10\n        elif hasattr(chunk, \"data\"):\n            size += 4 * ((len(cast(Any, chunk).data) + 2) // 3)\n    # Loss function inputs — each TensorData field's data list × 10.\n    lfi = datum.loss_fn_inputs\n    for field_name in (\"target_tokens\", \"weights\", \"advantages\", \"logprobs\"):\n        td = getattr(lfi, field_name, None)\n        if td is not None and hasattr(td, \"data\") and td.data is not None:\n            size += len(td.data) * 10\n    return size\n\n\ndef _chunk_data(data: List[Datum]) -> List[List[Datum]]:\n    \"\"\"Split Datum list into chunks respecting size limits.\n\n    :param data: Non-empty training batch to partition without reordering its datums.\n    :type data: list[~azure.ai.finetuningsessions.models.Datum]\n    :return: Consecutive chunks bounded by the datum-count and estimated-byte\n        limits. A single oversized datum is kept intact in its own chunk.\n    :rtype: list[list[~azure.ai.finetuningsessions.models.Datum]]\n    :raises ValueError: If the training batch is empty.\n    \"\"\"\n    if not data:\n        raise ValueError(\"Training batch must not be empty\")\n    chunks: List[List[Datum]] = []\n    current: List[Datum] = []\n    current_bytes = 0\n    for datum in data:\n        est = _estimate_bytes_count(datum)\n        if (len(current) > 0 and current_bytes + est > _MAX_CHUNK_BYTES) or len(current) == _MAX_CHUNK_LEN:\n            chunks.append(current)\n            current = []\n            current_bytes = 0\n        current.append(datum)\n        current_bytes += est\n    if current:\n        chunks.append(current)\n    return chunks\n\n\n# ── Metric reduction ──────────────────────────────────────────────────────\n\n\ndef _reduce_mean(xs: List[float], weights: Optional[List[int]] = None) -> float:\n    if weights is None or sum(weights) == 0:\n        return sum(xs) / len(xs) if xs else 0.0\n    total = sum(x * w for x, w in zip(xs, weights))\n    return total / sum(weights)\n\n\ndef _reduce_sum(xs: List[float]) -> float:\n    return sum(xs)\n\n\ndef _reduce_min(xs: List[float]) -> float:\n    return min(xs)\n\n\ndef _reduce_max(xs: List[float]) -> float:\n    return max(xs)\n\n\ndef _reduce_slack(xs: List[float], weights: Optional[List[int]] = None) -> float:\n    return max(xs) - _reduce_mean(xs, weights)\n\n\ndef _order_insensitive_hash(xs: list) -> int:\n    \"\"\"Order-insensitive hash for metric deduplication.\n\n    :param xs: Metric values convertible to integers, or a list of sets whose\n        elements can be sorted and hashed together.\n    :type xs: list\n    :return: Hash of the sorted integer values, or of the sorted elements\n        flattened from the input sets. Repeated values retain their multiplicity.\n    :rtype: int\n    \"\"\"\n    if xs and isinstance(xs[0], set):\n        return hash(tuple(sorted([y for x in xs for y in x])))\n    return hash(tuple(sorted(int(x) for x in xs)))\n\n\n_REDUCE_MAP: dict[str, Callable[..., Any]] = {\n    \"mean\": _reduce_mean,\n    \"sum\": _reduce_sum,\n    \"min\": _reduce_min,\n    \"max\": _reduce_max,\n    \"slack\": _reduce_slack,\n    \"hash_unordered\": _order_insensitive_hash,\n    \"unique\": lambda xs: xs,\n}\n\n\ndef _metrics_reduction(\n    results: List[ForwardBackwardOperationResult],\n    chunk_sizes: List[int],\n) -> dict:\n    \"\"\"Reduce metrics across chunked forward_backward results.\n\n    Uses ``chunk_sizes`` (number of datums per chunk) as weights.\n\n    :param results: Per-chunk forward/backward results containing the metrics to aggregate.\n    :type results: list[~azure.ai.finetuningsessions.models.ForwardBackwardOperationResult]\n    :param chunk_sizes: Datum counts aligned with ``results``, used by the\n        ``mean`` and ``slack`` reductions.\n    :type chunk_sizes: list[int]\n    :return: Metrics reduced by their ``name:reduction`` suffixes, with token\n        and duration totals, recomputed throughput, and cache-hit counts when\n        available. Empty when ``results`` is empty.\n    :rtype: dict[str, typing.Any]\n    \"\"\"\n    if not results:\n        return {}\n    first_metrics = getattr(results[0], \"metrics\", None) or {}\n    keys = first_metrics.keys()\n    res: dict = {}\n    for key in keys:\n        parts = key.split(\":\")\n        if len(parts) != 2:\n            continue\n        name, reduction = parts\n        if reduction not in _REDUCE_MAP:\n            _logger.debug(\n                \"Invalid reduction=%s for metric name=%s. Expecting one of %s\",\n                reduction,\n                name,\n                list(_REDUCE_MAP.keys()),\n            )\n            continue\n        if not all(key in (getattr(m, \"metrics\", None) or {}) for m in results):\n            continue\n        values = [(getattr(m, \"metrics\", None) or {})[key] for m in results]\n        reduce_fn = _REDUCE_MAP[reduction]\n\n        if reduction in (\"mean\", \"slack\"):\n            res[key] = reduce_fn(values, chunk_sizes)\n        elif reduction == \"unique\":\n            res[key] = values[0]\n            res.update({f\"{key}_{i + 1}\": v for i, v in enumerate(values[1:])})\n        else:\n            res[key] = reduce_fn(values)\n    for prefix in (\"prefill\", \"sample\", \"training\"):\n        tokens_key = f\"{prefix}_tokens\"\n        duration_key = f\"{prefix}_duration_s\"\n        throughput_key = f\"{prefix}_tokens_per_sec\"\n        if all(\n            tokens_key in (getattr(result, \"metrics\", None) or {})\n            and duration_key in (getattr(result, \"metrics\", None) or {})\n            for result in results\n        ):\n            tokens = sum((getattr(result, \"metrics\", None) or {})[tokens_key] for result in results)\n            duration = sum((getattr(result, \"metrics\", None) or {})[duration_key] for result in results)\n            res[tokens_key] = tokens\n            res[duration_key] = duration\n            res[throughput_key] = tokens / duration if duration > 0 and tokens > 0 else None\n\n    cache_key = \"prefill_cache_hit_tokens\"\n    cache_values = [(getattr(result, \"metrics\", None) or {}).get(cache_key) for result in results]\n    if cache_values and all(value is not None for value in cache_values):\n        res[cache_key] = sum(cast(List[float], cache_values))\n    elif any(cache_key in (getattr(result, \"metrics\", None) or {}) for result in results):\n        res[cache_key] = None\n\n    return res\n\n\ndef _combine_fwd_bwd_results(\n    results: List[ForwardBackwardOperationResult],\n    chunk_sizes: List[int],\n) -> ForwardBackwardOperationResult:\n    \"\"\"Combine results from multiple forward_backward chunks.\n\n    :param results: Per-chunk forward/backward results in the original chunk order.\n    :type results: list[~azure.ai.finetuningsessions.models.ForwardBackwardOperationResult]\n    :param chunk_sizes: Datum counts aligned with ``results``, used to weight metric reductions.\n    :type chunk_sizes: list[int]\n    :return: Result with concatenated per-datum outputs and log probabilities,\n        reduced metrics, and summed total loss when every chunk provides one.\n        Empty input produces a result with no loss and an empty output list.\n    :rtype: ~azure.ai.finetuningsessions.models.ForwardBackwardOperationResult\n    \"\"\"\n    if not results:\n        return ForwardBackwardOperationResult(\n            total_loss=None,\n            loss_fn_output_type=None,\n            loss_fn_outputs=[],\n        )\n\n    combined_metrics = _metrics_reduction(results, chunk_sizes)\n    combined_logprobs: List[TensorData] = []\n    for r in results:\n        if r.per_datum_logprobs:\n            combined_logprobs.extend(r.per_datum_logprobs)\n    # Combine loss_fn_outputs (extra JSON field carrying per-datum logprobs\n    # from the service).  The cookbook reads this field first, falling\n    # back to per_datum_logprobs only when it is absent.\n    combined_lfo: list = []\n    for r in results:\n        lfo = r.loss_fn_outputs\n        if lfo:\n            combined_lfo.extend(lfo)\n    losses = [r.total_loss for r in results]\n    total_loss = sum(cast(List[float], losses)) if all(loss is not None for loss in losses) else None\n    combined: dict = {\n        \"total_loss\": total_loss,\n        \"loss_fn_output_type\": next(\n            (r.loss_fn_output_type for r in results if r.loss_fn_output_type is not None),\n            None,\n        ),\n        \"loss_fn_outputs\": combined_lfo or None,\n        \"per_datum_logprobs\": combined_logprobs or None,\n        \"metrics\": combined_metrics or None,\n    }\n    return ForwardBackwardOperationResult(combined)\n\n\ndef _normalize_loom_result(data: dict, op_type: str, request_id: str) -> dict:\n    \"\"\"Normalize a polling result into an OperationResult dictionary.\n\n    Responses can omit the ``\"type\"`` discriminator and report metrics\n    under namespaced keys like ``\"total_loss:sum\"``. This function supplies the\n    discriminator and promotes metric fields so ``_deserialize(OperationResult, ...)``\n    returns the correct typed subclass.\n\n    :param data: Result dictionary returned by the polling endpoint.\n    :type data: dict[str, typing.Any]\n    :param op_type: SDK operation discriminator used to supply missing result\n        fields and select operation-specific normalization.\n    :type op_type: str\n    :param request_id: Request identifier used as ``operation_id`` when that field is absent.\n    :type request_id: str\n    :return: A shallow copy with SDK discriminator, identity, status, and\n        operation-specific fields populated for deserialization.\n    :rtype: dict[str, typing.Any]\n    \"\"\"\n    out = dict(data)\n    out.setdefault(\"type\", op_type)\n    out.setdefault(\"operation_id\", request_id)\n    out.setdefault(\"status\", \"succeeded\")\n\n    metrics: dict = out.get(\"metrics\") or {}\n\n    if op_type == \"forward_backward\":\n        if \"total_loss\" not in out and \"total_loss:sum\" in metrics:\n            out[\"total_loss\"] = float(metrics[\"total_loss:sum\"])\n\n    elif op_type == \"optim_step\":\n        if \"grad_norm\" not in out:\n            out[\"grad_norm\"] = float(metrics.get(\"skyrl.ai/grad_norm\", 0.0))\n        if \"step_count\" not in out:\n            out[\"step_count\"] = int(metrics.get(\"step_count\", 0))\n\n    elif op_type == \"save_sampler_weights\":\n        # Server may return \"type\": \"save_weights_for_sampler\" — normalise to SDK value.\n        out[\"type\"] = \"save_sampler_weights\"\n        out.setdefault(\"checkpoint_id\", out.get(\"checkpoint_id\", \"\"))\n        out.setdefault(\"sampling_session_id\", out.get(\"sampling_session_id\", \"\"))\n\n    elif op_type == \"save_checkpoint\":\n        out[\"type\"] = \"save_checkpoint\"  # force, in case server returns a different value\n        out.setdefault(\"checkpoint_id\", out.get(\"checkpoint_id\", \"\"))\n        out.setdefault(\"path\", out.get(\"path\", \"\"))\n\n    return out\n\n\n_PREVIEW: Literal[FoundryFeaturesOptInKeys.FINETUNING_SESSIONS_V1_PREVIEW] = (\n    FoundryFeaturesOptInKeys.FINETUNING_SESSIONS_V1_PREVIEW\n)\n_API_VERSION = \"v1\"\n_logger = _logging.getLogger(__name__)\n\n\ndef _canonical_session_id(session_id: str) -> str:\n    if session_id.startswith(\"session_\"):\n        return session_id\n    return f\"session_{session_id.removeprefix('model_')}\"\n\n\ndef _parse_checkpoint_path(checkpoint_path: str) -> tuple[str, str]:\n    if checkpoint_path.startswith(\"loom://\"):\n        parts = checkpoint_path.removeprefix(\"loom://\").split(\"/\")\n        if len(parts) == 3 and parts[1] == \"weights\" and parts[0] and parts[2]:\n            return _canonical_session_id(parts[0]), parts[2]\n    else:\n        parts = checkpoint_path.split(\"/\")\n        if len(parts) == 2 and parts[0] and parts[1]:\n            return _canonical_session_id(parts[0]), parts[1]\n    raise ValueError(\n        \"checkpoint_path must be '<source_session_id>/<checkpoint_name>' or \"\n        \"'loom://<source_session_id>/weights/<checkpoint_name>', \"\n        f\"got: {checkpoint_path!r}\"\n    )\n\n\ndef _resource_session_id(session_id: str) -> str:\n    if session_id.startswith((\"session_\", \"model_\")):\n        return session_id\n    return f\"model_{session_id}\"\n\n\n#: Per-call HTTP timeout for the (now short-poll) retrieve-status endpoint.\n#: The server returns immediately, so this only needs to cover network RTT and\n#: a one-shot DB read.\n_RETRIEVE_TIMEOUT = 15.0\n\n#: Adaptive poll backoff bounds (seconds) for the retrieve-status endpoint.\n#: We start at MIN (catches fast operations cheaply) and double up to MAX\n#: (bounds RPS for long-running operations).  Backoff resets on every new\n#: poll loop (i.e. per-request), so each future starts polling at MIN.\n_RETRIEVE_POLL_MIN = 1.0\n_RETRIEVE_POLL_MAX = 15.0\n\n#: Maximum automatic resubmits of a request that failed with a retryable\n#: (``should_retry``) envelope. Each resubmit uses a NEW request id. Kept small\n#: to bound extra load; retries are a safety net for transient, server-signalled\n#: failures (pod restarts, read timeouts, ...), not a substitute for capacity.\n_MAX_REQUEST_RETRIES = 2\n\n#: Fallback wait before a retryable resubmit when the server did not supply a\n#: ``retry_after_sec`` hint.\n_DEFAULT_RESUBMIT_WAIT_SEC = 15.0\n\n_PROXY_JWT_RETRY_TIMEOUT_SEC = 120.0\n\n\nclass _BoundedRetryState:\n    \"\"\"Track exponential retry delays within a wall-clock limit.\"\"\"\n\n    def __init__(\n        self,\n        *,\n        limit_sec: float,\n        base_delay_sec: float,\n        max_delay_sec: float,\n    ) -> None:\n        self._started_at = _time.monotonic()\n        self.limit_sec = limit_sec\n        self.base_delay_sec = base_delay_sec\n        self.max_delay_sec = max_delay_sec",
+      "contentHash": "7eadfbf2c8e227740ec31c13c7d0c8d3d8ab98a669ca50f9a39407d3dfad5fe6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/_patch.py",
+      "startLine": 1,
+      "endLine": 612,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/_patch.py",
+      "text": "# pylint: disable=line-too-long,useless-suppression,too-many-lines\n# coding=utf-8\n# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# --------------------------------------------------------------------------\n\"\"\"Async convenience methods patched onto FineTuningSessionClient.\n\nAll async training operations (create_session, forward_backward, optim_step,\nsave_weights, save_weights_for_sampler, sample, close_session) are added\ndirectly to the generated ``FineTuningSessionClient`` class via ``patch_sdk()``.\n\nConcurrency:\n  - Heartbeat uses an ``asyncio.Task`` per session.\n  - Chunked ``forward_backward`` uses ``asyncio.gather``.\n  - A configurable ``asyncio.Semaphore`` gates concurrent POSTs to prevent\n    connection storms (default: 64).\n\nUsage::\n\n    from azure.ai.finetuningsessions.aio import FineTuningSessionClient\n    from azure.ai.finetuningsessions.models import AdamParams, LoRAConfig\n\n    async with FineTuningSessionClient(endpoint, credential) as client:\n        session_id = await client.create_session(\n            base_model=\"<supported-base-model>\", lora_config=LoRAConfig(rank=16)\n        )\n        fb = await client.forward_backward(session_id, batch, loss_fn=\"cross_entropy\")\n        opt = await client.optim_step(session_id, AdamParams(learning_rate=1e-4))\n        await client.close_session(session_id)\n\"\"\"\n\nfrom __future__ import annotations\n\n# The public API returns asyncio.Task; create_task, shield, semaphores and\n# to_thread require asyncio, not merely a transport-provided sleep method.\nimport asyncio  # pylint: disable=do-not-import-asyncio\nimport contextvars as _contextvars\nimport json as _json\nimport logging as _logging\nimport random as _random\nimport time as _time\nfrom functools import partial as _partial\nfrom typing import (\n    Any,\n    Awaitable,\n    Callable,\n    Dict,\n    List,\n    NamedTuple,\n    Optional,\n    Union,\n    cast,\n)\n\nfrom azure.core.credentials import AzureKeyCredential\nfrom azure.core.credentials_async import AsyncTokenCredential\nfrom azure.core.exceptions import DecodeError as _DecodeError\nfrom azure.core.exceptions import HttpResponseError as _HttpResponseError\nfrom azure.core.exceptions import ServiceRequestError as _ServiceRequestError\nfrom azure.core.exceptions import ServiceResponseError as _ServiceResponseError\nfrom azure.core.rest import HttpRequest as _HttpRequest\n\nfrom .._capabilities import (\n    _CAPABILITIES_REQUEST_HEADER,\n    _AdvertisedCapabilities,\n    _completion_feed_negotiated,\n)\nfrom .._client_options import _default_async_transport, _prepare_client_options\nfrom .._exceptions import (\n    MalformedResponseError,\n    TextOnlyTrainingChunkError,\n    _classify_http_error,\n    _classify_poll_failure,\n)\nfrom .._exceptions import (\n    RequestRetryableError as _RequestRetryableError,\n)\nfrom .._experimental import _check_experimental_request, _resolve_experimental_settings\nfrom .._patch import (\n    _API_VERSION,\n    _DEFAULT_OPERATION_TIMEOUT_SEC,\n    _LOOM_SUBPATH_TO_OP_TYPE,\n    _MAX_CONCURRENT_SAMPLES,\n    _MAX_REQUEST_RETRIES,\n    _RETRIEVE_POLL_MAX,\n    _RETRIEVE_POLL_MIN,\n    _SAMPLE_THROTTLE_TIMEOUT_SEC,\n    _TEXT_ONLY_CHUNK_ERRORS,\n    _base_headers,\n    _BoundedRetryState,\n    _canonical_session_id,\n    _chunk_data,\n    _chunk_text_training_data,\n    _clear_poll_log_state,\n    _combine_fwd_bwd_results,\n    _combine_text_training_results,\n    _creation_wait,\n    _ErrorBudget,\n    _log_http,\n    _maybe_log_poll_progress,\n    _normalize_loom_result,\n    _parse_checkpoint_path,\n    _ProxyJwtRetryState,\n    _resource_session_id,\n    _retryable_resubmit_wait,\n)\nfrom .._text_only import (\n    _is_protected_mutation,\n    _operation_result,\n    _text_sample_body,\n    _text_training_response,\n)\nfrom .._utils.model_base import SdkJSONEncoder as _SdkJSONEncoder\nfrom ..models import (\n    AdamParams,\n    CreateSessionRequest,\n    Datum,\n    ForwardBackwardInput,\n    ForwardBackwardOperationResult,\n    ForwardBackwardRequest,\n    ForwardInput,\n    ForwardRequest,\n    FoundryFeaturesOptInKeys,\n    FromCheckpoint,\n    LoRAConfig,\n    LossFn,\n    LossFnConfig,\n    ModelInput,\n    ModelInputChunk,\n    OperationResult,\n    OptimStepRequest,\n    SampleRequest,\n    SamplingParams,\n    SaveCheckpointRequest,\n    SaveSamplerWeightsRequest,\n    TextOnlySampleInput,\n    TextOnlyTrainingInput,\n    TrainingType,\n)\nfrom ._client import FineTuningSessionClient as _GeneratedClient\nfrom ._completion_feed import _CompletionFeed\n\n\nclass _ClientBase(_GeneratedClient):\n    \"\"\"The generated async client with the tested preview authentication policies.\"\"\"\n\n    _heartbeat_tasks: dict[str, asyncio.Task]\n    _heartbeat_shutdowns: dict[str, asyncio.Task]\n    _post_semaphore: asyncio.Semaphore\n    _sample_semaphore: asyncio.Semaphore\n    _sampling_session_seq: dict[str, int]\n    _session_resource_ids: dict[str, str]\n    _completion_feeds: dict[str, _CompletionFeed]\n    _completion_feed_enabled: dict[str, bool]\n    _observer_closed: bool\n\n    def __init__(\n        self, endpoint: str, credential: Union[AsyncTokenCredential, AzureKeyCredential], **kwargs: Any\n    ) -> None:\n        options = dict(kwargs)\n        settings = _resolve_experimental_settings(options.pop(\"experimental_settings\", None))\n        allow_insecure_http = options.pop(\"allow_insecure_http\", False)\n        options = _prepare_client_options(\n            endpoint,\n            credential,\n            options,\n            allow_insecure_http=allow_insecure_http,\n            asynchronous=True,\n        )\n        if \"connection_pool_limit\" in options:\n            limit = options.pop(\"connection_pool_limit\")\n            if isinstance(limit, bool) or not isinstance(limit, int):\n                raise TypeError(\"connection_pool_limit must be a positive integer.\")\n            if limit <= 0:\n                raise ValueError(\"connection_pool_limit must be a positive integer.\")\n            if any(options.get(name) is not None for name in (\"transport\", \"pipeline\", \"session\")):\n                raise ValueError(\"connection_pool_limit cannot be combined with transport, pipeline or session.\")\n            options[\"transport\"] = _default_async_transport(limit, **options)\n        super().__init__(endpoint=endpoint, credential=cast(AsyncTokenCredential, credential), **options)\n        cast(Any, self._config).allow_insecure_http = allow_insecure_http\n        cast(Any, self._config).api_version = kwargs.get(\"api_version\", \"v1\")\n        cast(Any, self._config).experimental_settings = settings\n\n    async def close(self) -> None:\n        \"\"\"Drain observation and heartbeat tasks before closing the HTTP pipeline.\"\"\"\n        _ensure_async_state(cast(\"FineTuningSessionClient\", self))\n        self._observer_closed = True\n        await asyncio.gather(*(feed.close() for feed in self._completion_feeds.values()))\n        for session_id in tuple(self._heartbeat_tasks):\n            await _stop_heartbeat(cast(\"FineTuningSessionClient\", self), session_id)\n        await super().close()\n\n    async def __aexit__(self, *args: Any) -> None:\n        \"\"\"Close the client and its background heartbeats on context exit.\n\n        :param args: Exception type, value, and traceback supplied by the context manager.\n            These arguments are not used when closing the client.\n        :type args: ~typing.Any\n        \"\"\"\n        await self.close()\n\n\n_PREVIEW = FoundryFeaturesOptInKeys.FINETUNING_SESSIONS_V1_PREVIEW\n_logger = _logging.getLogger(__name__)\n\n\n_POLL_LOG_DEDUP_SEC = 30.0\n\n# Caller-supplied correlation label copied into background tasks at creation.\noperation_label_var: _contextvars.ContextVar[str] = _contextvars.ContextVar(\"loom_operation_label\", default=\"\")\n\n\ndef set_operation_label(label: str) -> \"_contextvars.Token[str]\":\n    \"\"\"Set the operation timeline label for the current context.\n\n    :param label: Correlation label included in operation timeline logs for this context.\n    :type label: str\n    :return: A context token that can restore the previous label with ``reset_operation_label``.\n    :rtype: ~contextvars.Token[str]\n    \"\"\"\n    return operation_label_var.set(label)\n\n\ndef reset_operation_label(token: \"_contextvars.Token[str]\") -> None:\n    \"\"\"Restore the operation timeline label to its previous value.\n\n    :param token: Context token returned by the corresponding ``set_operation_label`` call.\n    :type token: ~contextvars.Token[str]\n    \"\"\"\n    operation_label_var.reset(token)\n\n\ndef _label_suffix() -> str:\n    label = operation_label_var.get()\n    return f\" label={label}\" if label else \"\"\n\n\nasync def _to_thread_and_drain_on_cancel(\n    function: Callable[..., Any],\n    /,\n    *args: Any,\n    task_name: str,\n    **kwargs: Any,\n) -> Any:\n    \"\"\"Run work off-loop without orphaning its thread when the caller is cancelled.\n\n    Calls the synchronous ``function`` in a worker thread, forwarding ``args``\n    and ``kwargs`` to it. Cancellation waits for the worker to finish before\n    propagating to the caller.\n\n    :param args: Positional arguments forwarded to the worker function.\n    :type args: ~typing.Any\n    :keyword task_name: Name assigned to the worker task for diagnostics.\n    :paramtype task_name: str\n    :return: The value returned by the worker function.\n    :rtype: ~typing.Any\n    \"\"\"\n    worker = asyncio.create_task(\n        asyncio.to_thread(function, *args, **kwargs),\n        name=task_name,\n    )\n    try:\n        return await asyncio.shield(worker)\n    except asyncio.CancelledError:\n        try:\n            await worker\n        except Exception:  # pylint: disable=broad-exception-caught\n            # Log any worker failure without replacing the caller's cancellation.\n            _logger.exception(\"[%s] worker failed while draining after cancellation\", task_name)\n        raise\n\n\nasync def _chunk_data_async(batch: List[Datum]) -> List[List[Datum]]:\n    \"\"\"Build chunks off-loop and drain work on cancellation.\n\n    :param batch: Training data to split into request-sized chunks.\n    :type batch: list[~azure.ai.finetuningsessions.models.Datum]\n    :return: The lists of training data produced by the batch chunker.\n    :rtype: list[list[~azure.ai.finetuningsessions.models.Datum]]\n    \"\"\"\n    return await _to_thread_and_drain_on_cancel(\n        _chunk_data,\n        batch,\n        task_name=\"chunk_data\",\n    )\n\n\nasync def _chunk_text_training_data_async(\n    text_only_input: TextOnlyTrainingInput,\n    batch: Optional[List[Datum]],\n    loss_fn: Union[str, LossFn],\n    loss_fn_config: Optional[LossFnConfig],\n) -> List[dict]:\n    return await _to_thread_and_drain_on_cancel(\n        _chunk_text_training_data,\n        text_only_input,\n        batch,\n        loss_fn,\n        loss_fn_config,\n        task_name=\"chunk_text_training_data\",\n    )\n\n\nasync def _completed_result_task(result: OperationResult, name: str) -> \"asyncio.Task[OperationResult]\":\n    \"\"\"Return the promised Task interface for an already-completed wave.\n\n    :param result: Completed operation result to expose through the task.\n    :type result: ~azure.ai.finetuningsessions.models.OperationResult\n    :param name: Name assigned to the completed task for diagnostics.\n    :type name: str\n    :return: An already-completed task whose result is the supplied operation result.\n    :rtype: ~asyncio.Task[~azure.ai.finetuningsessions.models.OperationResult]\n    \"\"\"\n\n    async def completed() -> OperationResult:\n        return result\n\n    task = asyncio.create_task(completed(), name=name)\n    await task\n    return task\n\n\n#: Default maximum concurrent POST requests.\n_DEFAULT_POST_CONCURRENCY = 64\n\n\n# -- Internal state initializer -----------------------------------------------\n\n\ndef _ensure_async_state(self: \"FineTuningSessionClient\") -> None:\n    \"\"\"Lazily initialize async state on the client instance.\"\"\"\n    # This module owns the private state used by its patched client methods;\n    # exposing that state as public attributes would change the API.\n    # pylint: disable=protected-access\n    if not hasattr(self, \"_heartbeat_tasks\"):\n        self._heartbeat_tasks = {}\n    if not hasattr(self, \"_heartbeat_shutdowns\"):\n        self._heartbeat_shutdowns = {}\n    if not hasattr(self, \"_post_semaphore\"):\n        self._post_semaphore = asyncio.Semaphore(_DEFAULT_POST_CONCURRENCY)\n    if not hasattr(self, \"_sampling_session_seq\"):\n        self._sampling_session_seq = {}\n    if not hasattr(self, \"_sample_semaphore\"):\n        # Lifecycle-scoped semaphore bounding concurrent sample() calls across\n        # their full submit+poll lifecycle.\n        self._sample_semaphore = asyncio.Semaphore(_MAX_CONCURRENT_SAMPLES)\n    if not hasattr(self, \"_session_resource_ids\"):\n        self._session_resource_ids = {}\n    if not hasattr(self, \"_completion_feeds\"):\n        self._completion_feeds = {}\n        self._completion_feed_enabled = {}\n        self._observer_closed = False\n\n\ndef _client_resource_session_id(\n    self: \"FineTuningSessionClient\",\n    session_id: str,\n) -> str:\n    _ensure_async_state(self)\n    canonical_session_id = _canonical_session_id(session_id)\n    # This module owns the client's private canonical-to-resource ID cache.\n    return self._session_resource_ids.get(  # pylint: disable=protected-access\n        canonical_session_id,\n        _resource_session_id(session_id),\n    )\n\n\ndef _get_or_create_completion_feed(\n    self: FineTuningSessionClient,\n    session_id: str,\n) -> _CompletionFeed:\n    _ensure_async_state(self)\n    # This module owns the per-session observer cache, including sync adapters.\n    # pylint: disable=protected-access\n    if self._observer_closed:\n        raise RuntimeError(\"Fine-tuning session client is closed\")\n    canonical = _canonical_session_id(session_id)\n    feed = self._completion_feeds.get(canonical)\n    if feed is None:\n        feed = _CompletionFeed(\n            self,\n            _client_resource_session_id(self, session_id),\n            _base_headers({\"Content-Type\": \"application/json\"}),\n            {\"api-version\": _API_VERSION},\n        )\n        self._completion_feeds[canonical] = feed\n    # pylint: enable=protected-access\n    return feed\n\n\ndef _client_resource_subpath(\n    self: \"FineTuningSessionClient\",\n    subpath: str,\n) -> str:\n    prefix = \"/fine_tuning/sessions/\"\n    if not subpath.startswith(prefix):\n        return subpath\n    session_id, separator, suffix = subpath[len(prefix) :].partition(\"/\")\n    resource_session_id = _client_resource_session_id(self, session_id)\n    return f\"{prefix}{resource_session_id}{separator}{suffix}\"\n\n\n# -- Background heartbeat -----------------------------------------------------\n\n\ndef _start_heartbeat(\n    self: \"FineTuningSessionClient\",\n    session_id: str,\n    interval_sec: float = 30.0,\n) -> None:\n    \"\"\"Start an asyncio task that sends heartbeat every interval_sec.\n\n    :param session_id: Identifier of the session to keep alive.\n    :type session_id: str\n    :param interval_sec: Seconds between heartbeat sends. Defaults to 30.0.\n    :type interval_sec: float\n    \"\"\"\n    _ensure_async_state(self)\n    session_id = _canonical_session_id(session_id)\n    resource_session_id = _client_resource_session_id(self, session_id)\n\n    async def _heartbeat_loop() -> None:\n        first_success_logged = False\n        while True:\n            await asyncio.sleep(interval_sec)\n            try:\n                hb_req = _HttpRequest(\n                    \"POST\",\n                    \"{endpoint}\" + f\"/fine_tuning/sessions/{resource_session_id}/heartbeat\",\n                    headers=_base_headers(),\n                    params={\"api-version\": _API_VERSION},\n                )\n                resp = await self.send_request(hb_req)\n                if resp.status_code != 200:\n                    _logger.warning(\n                        \"[heartbeat] HTTP failure. status=%d SessionId=%s\",\n                        resp.status_code,\n                        session_id,\n                    )\n                elif not first_success_logged:\n                    _logger.info(\n                        \"[heartbeat] first HTTP success. SessionId=%s ResourceSessionId=%s status=200\",\n                        session_id,\n                        resource_session_id,\n                    )\n                    first_success_logged = True\n            except asyncio.CancelledError:\n                return\n            except Exception as exc:  # pylint: disable=broad-exception-caught\n                # Keep best-effort heartbeats running after custom transport failures.\n                _logger.warning(\n                    \"[heartbeat] failed. SessionId=%s ErrorType=%s\",\n                    session_id,\n                    type(exc).__name__,\n                )\n\n    task = asyncio.create_task(_heartbeat_loop(), name=f\"fts-heartbeat-{session_id}\")\n    # The client lifecycle helpers in this module own this private task registry.\n    self._heartbeat_tasks[session_id] = task  # pylint: disable=protected-access\n    _logger.info(\n        \"[heartbeat] task registered; not HTTP confirmation. SessionId=%s ResourceSessionId=%s interval=%.0fs\",\n        session_id,\n        resource_session_id,\n        interval_sec,\n    )\n\n\nasync def _stop_heartbeat(self: \"FineTuningSessionClient\", session_id: str) -> None:\n    \"\"\"Cancel once and drain heartbeat cleanup before lifecycle requests.\n\n    Concurrent callers share a shielded shutdown task, so cancelling one waiter\n    cannot interrupt transport cleanup or let another waiter send early.\n\n    :param session_id: Identifier of the session whose heartbeat must be cancelled and drained.\n    :type session_id: str\n    \"\"\"\n    # This lifecycle helper and its drain task own the client's private heartbeat registries.\n    # pylint: disable=protected-access\n    _ensure_async_state(self)\n    session_id = _canonical_session_id(session_id)\n    shutdown = self._heartbeat_shutdowns.get(session_id)\n    if shutdown is None:\n        task = self._heartbeat_tasks.get(session_id)\n        if task is None:\n            return\n        if not task.done():\n            task.cancel()\n\n        async def drain() -> None:\n            try:\n                await task\n            except asyncio.CancelledError:\n                pass\n            except Exception:  # pylint: disable=broad-exception-caught\n                # Log any task failure so registry cleanup and lifecycle shutdown can finish.\n                _logger.exception(\"[heartbeat] failed during shutdown. SessionId=%s\", session_id)\n            finally:\n                if self._heartbeat_tasks.get(session_id) is task:\n                    self._heartbeat_tasks.pop(session_id, None)\n                    _logger.info(\"[heartbeat] task stopped. SessionId=%s\", session_id)\n                self._heartbeat_shutdowns.pop(session_id, None)\n\n        shutdown = asyncio.create_task(drain(), name=f\"fts-heartbeat-shutdown-{session_id}\")\n        if not shutdown.done():\n            self._heartbeat_shutdowns[session_id] = shutdown\n    await asyncio.shield(shutdown)\n\n\n# -- Low-level helpers ---------------------------------------------------------\n\n\ndef _classify_and_raise(resp: Any, sc: int, *, session_id: Optional[str] = None) -> None:\n    \"\"\"Raise a typed exception for an error response, if one applies.\n\n    Reads the response body (tolerating a non-JSON body) and delegates to\n    ``_classify_http_error``. Raises the typed exception when the status is\n    specifically classifiable; otherwise returns so the caller can fall\n    through to its own ``resp.raise_for_status()``.\n\n    :param resp: HTTP response whose body is inspected for a classifiable service error.\n    :type resp: ~typing.Any\n    :param sc: HTTP status code used to classify the error.\n    :type sc: int\n    :keyword session_id: Canonical session identifier to attach to engine errors, if known.\n    :type session_id: str or None\n    \"\"\"\n    try:\n        resp_body = resp.json()\n    except Exception:  # pylint: disable=broad-exception-caught\n        # Custom response JSON errors must not bypass typed or HTTP-status handling.\n        resp_body = None\n    typed = _classify_http_error(sc, resp_body, response=resp, session_id=session_id)\n    if typed is not None:\n        raise typed\n\n\nasync def _post(  # pylint: disable=too-many-locals\n    self: \"FineTuningSessionClient\",\n    subpath: str,\n    body_model: Any,\n    extra_params: Optional[dict] = None,\n    *,\n    on_submit: Optional[Callable[[str], None]] = None,\n) -> tuple[str, str]:\n    \"\"\"POST to enqueue a job.  Returns ``(request_id, op_type)``.\n\n    Gated by ``_post_semaphore`` to prevent connection storms.\n    Retries on 408/429/5xx (and unclassified 409s) with exponential backoff.\n    A 409 that classifies to a terminal typed error (e.g. engine_dead) is\n    non-retryable and raised on the first response.\n\n    :param subpath: Operation path relative to the configured endpoint.\n    :type subpath: str\n    :param body_model: Request model or JSON-serializable body to encode with the SDK JSON encoder.\n    :type body_model: ~typing.Any\n    :param extra_params: Additional query parameters merged with the default API version.\n        Defaults to ``None``.\n    :type extra_params: dict[str, ~typing.Any] or None\n    :keyword on_submit: Capture a protected training acknowledgement before\n        validating the remaining submission fields.\n    :paramtype on_submit: typing.Callable[[str], None] or None\n    :return: The server-assigned request ID and the operation type used to interpret its result.\n    :rtype: tuple[str, str]\n    \"\"\"\n    # Keep the preview submission state machine intact: classification, retry\n    # tracking, semaphore lifetime, and backoff ordering must remain unchanged.\n    # pylint: disable=too-many-statements,too-many-nested-blocks\n    _check_experimental_request(body_model, getattr(getattr(self, \"_config\", None), \"experimental_settings\", None))\n    _ensure_async_state(self)\n    subpath = _client_resource_subpath(self, subpath)\n    body_json = _json.dumps(body_model, cls=_SdkJSONEncoder, exclude_readonly=True)\n    post_params: dict = {\"api-version\": _API_VERSION}\n    if extra_params:\n        post_params.update(extra_params)\n    op_type = _LOOM_SUBPATH_TO_OP_TYPE.get(subpath.rsplit(\"/\", 1)[-1], \"\")\n    timeline_session_id = subpath.split(\"/sessions/\", 1)[1].split(\"/\", 1)[0] if \"/sessions/\" in subpath else \"\"\n    submit_queued = _time.monotonic()\n    _logger.info(\n        \"[operation_timeline] submit_queued session_id=%s op=%s path=%s%s\",\n        timeline_session_id,\n        op_type,\n        subpath,\n        _label_suffix(),\n    )\n    _log_http(\"request\", \"POST\", subpath, body=_json.loads(body_json))\n\n    # Reference-based training POSTs can commit before their response is lost.\n    # Poll retries remain safe, but submission must not be replayed.\n    max_retries = 0 if _is_protected_mutation(subpath, body_model) else 2\n    protected_training = _is_protected_mutation(subpath, body_model)\n    _BASE_TIMEOUT_SEC = 100  # per-request timeout; escalated on each retry\n    _TIMEOUT_MULTIPLIER = 1.5\n    # Non-retryable status codes: deterministic rejections that will\n    # never succeed on retry. Surface a typed exception immediately.\n    _NON_RETRYABLE = frozenset({400, 413, 422})\n\n    # This module-level client implementation owns the private POST gate.\n    async with self._post_semaphore:  # pylint: disable=protected-access\n        submit_started = _time.monotonic()\n        _logger.info(\n            \"[operation_timeline] submit_started session_id=%s op=%s path=%s queue_wait_ms=%.1f%s\",\n            timeline_session_id,\n            op_type,\n            subpath,\n            (submit_started - submit_queued) * 1000.0,\n            _label_suffix(),\n        )\n        last_status: Optional[int] = None\n        consecutive_same_status = 0\n\n        for attempt in range(max_retries + 1):\n            # Escalate per-request timeout on retries so later attempts",
+      "contentHash": "c7a1c19df204a2d350129b1041bb30af93474ff488a7a6788cf431e92eb3c9db",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/_patch.py",
+      "startLine": 1,
+      "endLine": 613,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/pyproject.toml",
+      "text": "# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# Code generated by Microsoft (R) Python Code Generator.\n# Changes may cause incorrect behavior and will be lost if the code is regenerated.\n# --------------------------------------------------------------------------\n\n[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-ai-finetuningsessions\"\nauthors = [\n  { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Finetuning Sessions Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\"azure\", \"azure sdk\"]\n\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.37.0\",\n    \"typing-extensions>=4.6.0\",\n]\ndynamic = [\n\"version\", \"readme\"\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/ai/azure-ai-finetuningsessions\"\n\n[tool.setuptools.dynamic]\nversion = {attr = \"azure.ai.finetuningsessions._version.VERSION\"}\nreadme = {file = [\"README.md\", \"CHANGELOG.md\"], content-type = \"text/markdown\"}\n\n[tool.setuptools.packages.find]\ninclude = [\"azure.ai.finetuningsessions*\"]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n    \"azure.ai\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\"py.typed\"]\n\n[tool.azure-sdk-conda]\nin_bundle = false\n\n[tool.azure-sdk-build]\nmypy = true\npyright = true\npylint = true\n\n[tool.pytest.ini_options]\nasyncio_mode = \"auto\"\ntestpaths = [\"tests\"]\nnorecursedirs = [\"review_tests\", \"build\", \"dist\", \".*\"]\n",
+      "contentHash": "3e91eda88c2baf3fd12c01edd83cfcd584a4c3a1a54013dc4bd79fe7ba5433ea",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/ai/azure-ai-finetuningsessions/pyproject.toml"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/tsp-location.yaml",
+      "text": "directory: specification/ai-foundry/data-plane/Foundry/src/sdk-python-azure-ai-finetuningsessions\ncommit: d105526adca22a7150cdfdf90a80b88b6a3e3cd7\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n- specification/ai-foundry/data-plane/Foundry/src/session-finetuning\n- specification/ai-foundry/data-plane/Foundry/src/common\n\nentrypointFile: client.tsp",
+      "contentHash": "4fb92792f664825e0e5c83ef2280ee0fc77939ffe2057a17ced4072d9a176566",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/ai/azure-ai-finetuningsessions/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "570b18dc71615c870dca5dd9c7fc02061da65b59e0c64a2aa4200fad3a1b4cd3",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "aff27c1208480dda815a6d28f09eedaafe20ed828bd08292767f555180aec8ee",
+        "category": "Convenience methods",
+        "subtype": "Count- and byte-bounded training batch partitioning",
+        "explanation": "The patch prepares ordered training chunks bounded by 1,024 entries and an approximate five-million-byte budget configurable by a positive integer environment value. Token batches estimate token/tensor and base64 image sizes, reject empty batches, and keep oversized datums intact. Reference-based text batches measure UTF-8 JSON with envelope overhead and split only between whole samples.",
+        "pattern": "client-side-request-batching",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Substantive functions in the marked _patch.py implement explicit request partitioning and budget resolution, not an empty generated patch skeleton.",
+        "symbols": [
+          "_max_chunk_bytes_from_env",
+          "_estimate_bytes_count",
+          "_chunk_data",
+          "_chunk_text_training_data"
+        ],
+        "evidence": [
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 130,
+            "endLine": 176
+          },
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 203,
+            "endLine": 220
+          },
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 259,
+            "endLine": 311
+          }
+        ]
+      },
+      {
+        "key": "5d4498f9f62a645890b7b2a7d3bdc74e8290a8bd468cc304b22898ca1a9f2261",
+        "category": "Convenience methods",
+        "subtype": "Chunk result aggregation with metric reduction semantics",
+        "explanation": "The patch combines forward/backward chunk results by concatenating per-datum outputs/logprobs and summing loss only when every result has one. It reduces metrics by recognized suffixes, weights mean/slack by chunk sizes, preserves unique values under numbered keys, sums token/duration totals, recomputes throughput, and handles partially missing cache-hit counts explicitly.",
+        "pattern": "batch-result-metric-reduction",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The marked patch implements domain-specific training-result and metric-reduction algorithms, including its own reduction dispatch table, rather than forwarding a generated operation.",
+        "symbols": [
+          "_metrics_reduction",
+          "_combine_fwd_bwd_results",
+          "_REDUCE_MAP",
+          "_reduce_mean",
+          "_reduce_slack",
+          "_order_insensitive_hash"
+        ],
+        "evidence": [
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 317,
+            "endLine": 363
+          },
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 384,
+            "endLine": 436
+          },
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 454,
+            "endLine": 486
+          }
+        ]
+      },
+      {
+        "key": "5031ffc3c9875b9f0a2d670f6811e24a9dd669fff21393a819f18c9e57b778e5",
+        "category": "Serialization",
+        "subtype": "Scalar-only projection with preserved unreduced metrics",
+        "explanation": "_combine_text_training_results rejects unexpected result types, applies the common chunk combiner, preserves metrics not covered by its reductions under collision-avoiding chunk-prefixed labels, and returns a scalar result with an empty loss_fn_outputs list.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "A concrete function in the marked patch imposes additional protected-training result semantics instead of exposing generated result data unchanged.",
+        "symbols": [
+          "_combine_text_training_results"
+        ],
+        "evidence": [
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 223,
+            "endLine": 256
+          }
+        ]
+      },
+      {
+        "key": "6eb0c83a9998a165b9d29887d9f0dd8849b5d7d56663782798ab81984f506257",
+        "category": "LRO / polling",
+        "subtype": "Polling result discriminator and metric projection",
+        "explanation": "_normalize_loom_result copies a polling result, supplies missing type, operation_id, and succeeded status, promotes namespaced loss/optimizer metrics to result fields, and normalizes checkpoint and sampler-weight result discriminators and defaults.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch contains the explicit normalization body and action-to-operation discriminator mapping; this is additional polling-result shaping, not a generated poller counted on its own.",
+        "symbols": [
+          "_normalize_loom_result",
+          "_LOOM_SUBPATH_TO_OP_TYPE"
+        ],
+        "evidence": [
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 116,
+            "endLine": 123
+          },
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 489,
+            "endLine": 536
+          }
+        ]
+      },
+      {
+        "key": "9556dbca471b28e94e4d188c98ff3c78357a105132bf9fe4e11ca2554534b489",
+        "category": "Convenience methods",
+        "subtype": "Checkpoint path parsing and session ID forms",
+        "explanation": "The patch accepts either session/checkpoint paths or loom://session/weights/checkpoint paths, validates their component shape, and returns a canonical session_ identifier plus checkpoint name. Separate ID helpers preserve known prefixes or convert bare/model-prefixed identifiers into canonical or resource forms.",
+        "pattern": "resource-identifier-parser",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete path parsing and prefix-conversion functions are defined in the marked patch, not generated model accessors.",
+        "symbols": [
+          "_canonical_session_id",
+          "_parse_checkpoint_path",
+          "_resource_session_id"
+        ],
+        "evidence": [
+          {
+            "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+            "startLine": 546,
+            "endLine": 571
+          }
+        ]
+      },
+      {
+        "key": "1611848ac5d592104e70cbf21c8daaeb186d90df2abb37c94e8babcab018dc0a",
+        "category": "Other",
+        "subtype": "Canonical-to-resource session path rewriting",
+        "explanation": "Async helpers look up canonical session IDs in the client's resource-ID cache with a derived fallback and replace the session component of /fine_tuning/sessions/ subpaths before POST submission, preserving other subpaths unchanged.",
+        "pattern": "resource-id-request-rewrite",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete helper bodies in aio/_patch.py own a per-client ID map and rewrite operation paths before request construction.",
+        "symbols": [
+          "_client_resource_session_id",
+          "_client_resource_subpath"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 348,
+            "endLine": 366
+          },
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 392,
+            "endLine": 401
+          },
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 569,
+            "endLine": 576
+          }
+        ]
+      },
+      {
+        "key": "7c9c6a417b15ab6b5ff88dc67f5ba143f666969cc1f3b7062a1ac6f7b1753b3e",
+        "category": "Other",
+        "subtype": "Validated connection-pool transport option",
+        "explanation": "The async generated-client subclass accepts connection_pool_limit, rejects booleans, nonintegers, and nonpositive values, rejects combinations with explicit transport/pipeline/session objects, and constructs the default async transport with the requested limit.",
+        "pattern": "connection-pool-limit-option",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked async patch overrides the generated client's constructor and explicitly handles this extra option before delegating.",
+        "symbols": [
+          "_ClientBase.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 145,
+            "endLine": 183
+          }
+        ]
+      },
+      {
+        "key": "9c13c5b115426f738ec20644efdf11ee0b72ddc644ac50e2196220aa8e531e5b",
+        "category": "Other",
+        "subtype": "Background work drained before pipeline close",
+        "explanation": "_ClientBase.close marks observation closed, awaits completion-feed closure, stops each registered heartbeat, and only then closes the generated client. Async context-manager exit delegates to this cleanup.",
+        "pattern": "owned-resource-disposal",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch subclass overrides close and __aexit__ to add cleanup beyond the inherited generated pipeline lifecycle.",
+        "symbols": [
+          "_ClientBase.close",
+          "_ClientBase.__aexit__"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 185,
+            "endLine": 201
+          }
+        ]
+      },
+      {
+        "key": "e57b3b11349a0f4911b504aef69b832b8b1d295c6cb52da2f97b429a2e2cbe64",
+        "category": "Tracing / telemetry",
+        "subtype": "Context-local operation timeline correlation",
+        "explanation": "The async patch exposes context-variable label set/reset helpers and appends the current label to submission timeline logs containing session, operation, and path. It separately logs queued and semaphore-acquired submission times, including queue wait duration.",
+        "pattern": "diagnostic-logging",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete patch functions maintain a context-local label and emit named operation-timeline log records around custom submission setup.",
+        "symbols": [
+          "set_operation_label",
+          "reset_operation_label",
+          "_label_suffix",
+          "_post"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 210,
+            "endLine": 236
+          },
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 577,
+            "endLine": 586
+          },
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 598,
+            "endLine": 608
+          }
+        ]
+      },
+      {
+        "key": "9a48a64786e21f41ddb4ba7b133b43428a96e9907f02b3fefb75e03302eadaa2",
+        "category": "Other",
+        "subtype": "Thread work drained on cancellation",
+        "explanation": "The async patch runs chunk preparation in a named asyncio.to_thread task, shields it from caller cancellation, waits for the worker after cancellation, logs a worker failure without replacing cancellation, and then propagates cancellation.",
+        "pattern": "cancellation-drained-thread-work",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Substantive async patch helpers implement a cancellation-aware off-loop execution policy around the sync and reference-based chunkers.",
+        "symbols": [
+          "_to_thread_and_drain_on_cancel",
+          "_chunk_data_async",
+          "_chunk_text_training_data_async"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 239,
+            "endLine": 302
+          }
+        ]
+      },
+      {
+        "key": "9101886e9858d2789b859a915b92cbcd13bb1140ee135d9eccfa814f0950a753",
+        "category": "Convenience methods",
+        "subtype": "Completed result Task adapter",
+        "explanation": "_completed_result_task creates a named task returning an already-available OperationResult, awaits its completion, and returns the completed Task rather than the result directly.",
+        "pattern": "completed-result-task-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch adds a concrete adapter for the promised Task-returning API shape.",
+        "symbols": [
+          "_completed_result_task"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 305,
+            "endLine": 321
+          }
+        ]
+      },
+      {
+        "key": "9962770a2e070f7c9941908529da6e58707c11f004d62b51b3f5d9f54b72f3eb",
+        "category": "Convenience methods",
+        "subtype": "Cached session-scoped observer handles",
+        "explanation": "_get_or_create_completion_feed rejects a closed observer lifecycle and lazily creates and caches one _CompletionFeed per canonical session, passing the client, resolved resource session ID, JSON headers, and API version.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked async patch constructs and owns session-scoped helper objects outside the generated client rather than re-exporting generated operation groups.",
+        "symbols": [
+          "_get_or_create_completion_feed"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 369,
+            "endLine": 389
+          }
+        ]
+      },
+      {
+        "key": "b649ee4f018e92620bf995ed1407b983e1abdc1e66a33b7c2a24e0d3fca820b5",
+        "category": "Other",
+        "subtype": "Best-effort session heartbeat with shielded shutdown",
+        "explanation": "The async patch starts a per-session task that periodically POSTs heartbeat requests, logs failures without ending the loop, and records the task. Shutdown cancels and drains it through a shared shielded cleanup task, removes matching registry entries, and tolerates worker failures.",
+        "pattern": "background-polling-worker",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete patch functions implement a background HTTP heartbeat and task lifecycle, not generated LRO polling.",
+        "symbols": [
+          "_start_heartbeat",
+          "_stop_heartbeat"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 407,
+            "endLine": 507
+          }
+        ]
+      },
+      {
+        "key": "f0093c95df44b0848037249533e925f427072164f8498e199a73eab18a1a7c42",
+        "category": "Retry / error handling",
+        "subtype": "Tolerant JSON error classification",
+        "explanation": "_classify_and_raise tolerates response JSON decoding failures by using a null body, delegates HTTP status/body/response/session context to the service classifier, and raises a classified exception only when one is returned.",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked async patch contains explicit error-body fallback and typed-exception dispatch around an imported service classifier.",
+        "symbols": [
+          "_classify_and_raise"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 513,
+            "endLine": 535
+          }
+        ]
+      },
+      {
+        "key": "94c31ab9fe89e50c66b2c818250dcd7623c53195a4fecea24212ee5720688c85",
+        "category": "Retry / error handling",
+        "subtype": "Protected mutation submission retry suppression",
+        "explanation": "The visible POST setup selects zero retries for a protected mutation and two otherwise, then enters a loop bounded by that budget. It also prepares escalating timeout values and a fixed nonretryable status set; the later retry/response branches are outside the excerpt.",
+        "pattern": "retry-policy-tuning",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked async patch explicitly selects and applies a submission-attempt budget rather than relying solely on the generated client's retry policy.",
+        "symbols": [
+          "_post"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 588,
+            "endLine": 612
+          }
+        ]
+      },
+      {
+        "key": "dcea85c185696e03dc940d7557e87ade5a44e074fbc61f28b9725969931f3cdf",
+        "category": "Other",
+        "subtype": "Client-level asynchronous concurrency gates",
+        "explanation": "The async patch lazily creates a 64-permit POST semaphore and a separate sampling semaphore, and the visible POST implementation enters the POST semaphore before submission-loop setup.",
+        "pattern": "client-concurrency-gates",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The marked patch owns semaphore state and explicitly acquires the POST gate around its custom submission path.",
+        "symbols": [
+          "_ensure_async_state",
+          "_post"
+        ],
+        "evidence": [
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 324,
+            "endLine": 353
+          },
+          {
+            "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+            "startLine": 598,
+            "endLine": 612
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "aff27c1208480dda815a6d28f09eedaafe20ed828bd08292767f555180aec8ee",
+        "status": "accepted",
+        "reason": "The nonempty synchronous patch explicitly computes a configurable size budget, estimates token-batch sizes, and splits both token and reference samples on count or byte boundaries at the cited lines. Client-side request batching is a reusable shape; the byte estimates and packing rules are particular to these inputs."
+      },
+      {
+        "key": "5d4498f9f62a645890b7b2a7d3bdc74e8290a8bd468cc304b22898ca1a9f2261",
+        "status": "accepted",
+        "reason": "The cited handwritten reducers dispatch by metric suffix and implement weighted means, per-chunk unique values, throughput recomputation, concatenation, and conditional total-loss summation. The reduction semantics depend on this service's metric names and result fields, supporting the no judgment."
+      },
+      {
+        "key": "5031ffc3c9875b9f0a2d670f6811e24a9dd669fff21393a819f18c9e57b778e5",
+        "status": "accepted",
+        "reason": "The patch checks the result type, calls the shared combiner, preserves previously unreduced metrics under collision-avoiding chunk keys, and constructs a scalar result with empty loss-function outputs. This is a separate result projection from the common metric-reduction algorithm."
+      },
+      {
+        "key": "6eb0c83a9998a165b9d29887d9f0dd8849b5d7d56663782798ab81984f506257",
+        "status": "accepted",
+        "reason": "The patch maps action names to result discriminators and explicitly defaults or projects polling-result fields, including operation ID and optimizer metrics. The known lro-poller pattern includes result shaping; this finding is about handwritten result normalization, not an assertion that the generated poller is customized."
+      },
+      {
+        "key": "9556dbca471b28e94e4d188c98ff3c78357a105132bf9fe4e11ca2554534b489",
+        "status": "revised",
+        "reason": "The parser and ID normalization are handwritten as proposed, but generating this particular loom:// path grammar and session_/model_ prefix conversion from the supplied contract is not established; these are service-specific identifier rules, so the generator-addressability judgment should be no.",
+        "finding": {
+          "key": "9556dbca471b28e94e4d188c98ff3c78357a105132bf9fe4e11ca2554534b489",
+          "category": "Convenience methods",
+          "subtype": "Checkpoint path parsing and session ID forms",
+          "explanation": "The patch parses and validates session/checkpoint and loom://session/weights/checkpoint forms, canonicalizes their session identifier, and converts bare or prefixed session identifiers into canonical or resource forms.",
+          "pattern": "resource-identifier-parser",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Substantive path parsing and prefix-conversion functions appear in the supplied nonempty _patch.py rather than generated model accessors.",
+          "symbols": [
+            "_canonical_session_id",
+            "_parse_checkpoint_path",
+            "_resource_session_id"
+          ],
+          "evidence": [
+            {
+              "id": "2466b6f0a561d78d051b9ba2f16d7efad6f8ca2a94daada7f38b10ec536d6885",
+              "startLine": 546,
+              "endLine": 571
+            }
+          ]
+        }
+      },
+      {
+        "key": "1611848ac5d592104e70cbf21c8daaeb186d90df2abb37c94e8babcab018dc0a",
+        "status": "revised",
+        "reason": "The handwritten async helpers implement the cache lookup and rewrite, but no supplied contract or generator mechanism establishes that the service-specific canonical-to-resource ID mapping could be produced generically. Change generatorAddressable to no; do not infer how the cache is populated outside the excerpt.",
+        "finding": {
+          "key": "1611848ac5d592104e70cbf21c8daaeb186d90df2abb37c94e8babcab018dc0a",
+          "category": "Other",
+          "subtype": "Session resource ID substitution in request paths",
+          "explanation": "Async helpers look up canonical session IDs in a client-held resource-ID map with a derived fallback and replace the session component of matching /fine_tuning/sessions/ subpaths; other subpaths pass through unchanged.",
+          "pattern": "resource-id-request-rewrite",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Substantive functions in the nonempty async patch read a client-held ID map and rewrite a request subpath before the visible POST setup.",
+          "symbols": [
+            "_client_resource_session_id",
+            "_client_resource_subpath"
+          ],
+          "evidence": [
+            {
+              "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+              "startLine": 348,
+              "endLine": 366
+            },
+            {
+              "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+              "startLine": 392,
+              "endLine": 401
+            },
+            {
+              "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+              "startLine": 569,
+              "endLine": 576
+            }
+          ]
+        }
+      },
+      {
+        "key": "7c9c6a417b15ab6b5ff88dc67f5ba143f666969cc1f3b7062a1ac6f7b1753b3e",
+        "status": "accepted",
+        "reason": "The patch subclass checks the pool-limit type and positivity, rejects conflicts with transport, pipeline, or session, and constructs a default async transport before calling the generated constructor. A configurable client transport limit is plausibly generalizable, though the imported transport helper is not visible."
+      },
+      {
+        "key": "9c13c5b115426f738ec20644efdf11ee0b72ddc644ac50e2196220aa8e531e5b",
+        "status": "accepted",
+        "reason": "The async subclass overrides close to mark observation closed, await feed closure and heartbeat shutdown, then close the generated client; __aexit__ calls this override. The owned-resource-disposal pattern matches this lifecycle behavior."
+      },
+      {
+        "key": "e57b3b11349a0f4911b504aef69b832b8b1d295c6cb52da2f97b429a2e2cbe64",
+        "status": "accepted",
+        "reason": "The patch defines context-local label set/reset and reads the label in queued and acquired submission timeline log records; the latter includes the measured queue wait. This is diagnostic logging rather than evidence of tracing spans."
+      },
+      {
+        "key": "9a48a64786e21f41ddb4ba7b133b43428a96e9907f02b3fefb75e03302eadaa2",
+        "status": "accepted",
+        "reason": "The visible helper shields a named to_thread task, drains it after caller cancellation, logs a failed worker without replacing cancellation, and is used by both async chunk preparers. The cancellation policy is handwritten and potentially reusable."
+      },
+      {
+        "key": "9101886e9858d2789b859a915b92cbcd13bb1140ee135d9eccfa814f0950a753",
+        "status": "accepted",
+        "reason": "The async patch constructs, awaits, and returns a completed named Task over an already available result. Its Task-returning adapter is directly visible; no claim about the generated API's signature is needed."
+      },
+      {
+        "key": "9962770a2e070f7c9941908529da6e58707c11f004d62b51b3f5d9f54b72f3eb",
+        "status": "revised",
+        "reason": "The helper constructs and caches an internal _CompletionFeed per canonical session, but the evidence does not establish that it is a sub-client or public factory. Use the more precise session-feed-cache pattern and leave generator addressability unclear because the feed implementation and service contract are not supplied.",
+        "finding": {
+          "key": "9962770a2e070f7c9941908529da6e58707c11f004d62b51b3f5d9f54b72f3eb",
+          "category": "Other",
+          "subtype": "Cached session-scoped completion feed",
+          "explanation": "The async patch rejects creation after observer shutdown, derives a canonical session key, and lazily caches a _CompletionFeed constructed with the client, resolved resource session ID, request headers and API version.",
+          "pattern": "session-feed-cache",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The supplied nonempty async patch contains the explicit closed-state check, cache lookup, and feed construction; the imported feed class itself is not inspected.",
+          "symbols": [
+            "_get_or_create_completion_feed"
+          ],
+          "evidence": [
+            {
+              "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+              "startLine": 369,
+              "endLine": 389
+            }
+          ]
+        }
+      },
+      {
+        "key": "b649ee4f018e92620bf995ed1407b983e1abdc1e66a33b7c2a24e0d3fca820b5",
+        "status": "accepted",
+        "reason": "The patch starts a periodic task that constructs and sends heartbeat POST requests and handles errors without ending its loop; shutdown cancels and drains that task through shielded shared cleanup. This is a background worker, not a generated LRO poller."
+      },
+      {
+        "key": "f0093c95df44b0848037249533e925f427072164f8498e199a73eab18a1a7c42",
+        "status": "accepted",
+        "reason": "The patch tolerates JSON decoding failure, passes the response and context to an imported error classifier, and raises only a returned typed exception. The proposal does not claim to know the classifier's uninspected internal mappings."
+      },
+      {
+        "key": "94c31ab9fe89e50c66b2c818250dcd7623c53195a4fecea24212ee5720688c85",
+        "status": "revised",
+        "reason": "The visible code selects zero or two submission retries and begins a loop over that budget. The definition of protected mutation is imported and the later response and timeout handling are outside the evidence; limit the finding to the observable conditional attempt budget.",
+        "finding": {
+          "key": "94c31ab9fe89e50c66b2c818250dcd7623c53195a4fecea24212ee5720688c85",
+          "category": "Retry / error handling",
+          "subtype": "Mutation-dependent submission attempt budget",
+          "explanation": "The async POST helper sets max_retries to zero when _is_protected_mutation returns true and to two otherwise, then begins a loop bounded by max_retries + 1; later retry and response handling is outside the supplied excerpt.",
+          "pattern": "retry-policy-tuning",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The nonempty async patch selects an attempt budget based on a predicate over the submission path and body and starts the corresponding loop rather than only forwarding a generated operation.",
+          "symbols": [
+            "_post"
+          ],
+          "evidence": [
+            {
+              "id": "fda15921e9c2071d717badd715f63dea2dcfa9dfcfffaaa0b0342015309824bc",
+              "startLine": 588,
+              "endLine": 612
+            }
+          ]
+        }
+      },
+      {
+        "key": "dcea85c185696e03dc940d7557e87ade5a44e074fbc61f28b9725969931f3cdf",
+        "status": "accepted",
+        "reason": "The initializer creates a 64-permit POST semaphore and a separate sampling semaphore, and the visible POST enters the first gate before its attempt loop. Sampling semaphore use is not shown, but the actual POST concurrency gate is established."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only two marked patch excerpts are supplied from 46 eligible files. The sync excerpt ends at line 612 in _BoundedRetryState.__init__; the async excerpt ends at line 613 at the start of the POST attempt loop.",
+      "The main public sync/async training methods, patch registration/export lists, operation patches, model patches, and most request/poll implementation are not visible. The findings assess concrete helper bodies and the visible generated-client subclass, without claiming their complete public wiring.",
+      "Comments/docstrings and imported names mention many additional behaviors, but they are not implementation evidence. No full polling algorithm, heartbeat sync implementation, SSE framing, authentication policy implementation, experimental-validation algorithm, or error-code-to-exception mapping is inferred from those references.",
+      "POST retry budget selection and loop entry are visible; status-specific branches, timeout escalation application, transport sends, and completion behavior after line 613 are not. The separate sampling semaphore is initialized, but its acquisition and capacity value are outside the supplied excerpt.",
+      "Batching findings concern the visible partitioning helpers, not proof of the omitted submission fan-out. The reference chunker delegates input validation to an omitted helper and does not visibly split oversized individual samples.",
+      "The completion-feed factory is visible, but its imported implementation and stream protocol are not; only object creation, session scoping, caching, and the closed-state guard are assessed.",
+      "The service-specific metric-reduction and protected scalar-result conventions are judged not generator-addressable as general client shapes; other yes judgments describe plausible reusable features, not current measured generator capabilities.",
+      "Only two _patch.py excerpts were supplied: synchronous lines 1–612 and asynchronous lines 1–613. Both files continue beyond these excerpts, three additional patch files were not sent, and only 2 of 46 eligible files were captured; this review cannot assert absence of further customizations.",
+      "The generated client, imported helpers, error classifier, transport builder, feed implementation, model definitions and later POST retry/response branches were not supplied. Calls into those components show the local wiring only, not their internal behavior or whether every exposed method uses the helpers.",
+      "The supplied pyproject.toml and tsp-location.yaml provide generation context, not evidence that these particular patch functions were generated. No original generated counterparts or contract-level details were provided to prove a generator currently supports the observed behavior."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/_patch.py",
+      "startLine": 1,
+      "endLine": 2612,
+      "provenance": "Python patch",
+      "contentHash": "9af9e1e93bc557e476719bb120aad9e0ff089518fc4d7e7bafa1b503d6abc919"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/_patch.py",
+      "startLine": 1,
+      "endLine": 3069,
+      "provenance": "Python patch",
+      "contentHash": "eba6eab5ba7dde12353068360730f04b9555032d07d0ba6dfcee838acf6006cb"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/aio/operations/_patch.py",
+      "startLine": 1,
+      "endLine": 570,
+      "provenance": "Python patch",
+      "contentHash": "93e6dded79747120daca1006c04dc03c7fa296b4b24b06b235cbcfee0d5fb804"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/models/_patch.py",
+      "startLine": 1,
+      "endLine": 356,
+      "provenance": "Python patch",
+      "contentHash": "5a3d91e5f19c4296b16358ed8faa98755d4183ad3ae7072081b8179d3464842c"
+    },
+    {
+      "path": "sdk/ai/azure-ai-finetuningsessions/azure/ai/finetuningsessions/operations/_patch.py",
+      "startLine": 1,
+      "endLine": 568,
+      "provenance": "Python patch",
+      "contentHash": "db5ba862d1a36659bbf0ec91ed6ba5d2d52b62ab7348e198a9eae77d39242d0a"
+    }
+  ]
+}

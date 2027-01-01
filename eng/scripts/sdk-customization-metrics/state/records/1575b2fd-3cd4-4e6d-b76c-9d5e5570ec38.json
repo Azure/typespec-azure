@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "1575b2fd-3cd4-4e6d-b76c-9d5e5570ec38",
+  "observedAt": "2026-12-17T00:53:35.282Z",
+  "identity": "dotnet:azure.resourcemanager.redisenterprise:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.RedisEnterprise",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "6fdb8aba03066238fc7ba8281d30cba333d497c1"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 249,
+    "eligibleFiles": 220,
+    "capturedFiles": 3,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\nusing Azure.Core;\nusing Azure.ResourceManager.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    // Keep released signatures and append firewallRules to preserve positional calls.\n    // Omitted factory arguments leave rules undefined; empty sequences clear them.\n    // Retain these overrides until generation preserves both parameter order and wire presence.\n    [CodeGenSuppress(\"RedisEnterpriseClusterData\", typeof(ResourceIdentifier), typeof(string), typeof(ResourceType), typeof(SystemData), typeof(IDictionary<string, string>), typeof(AzureLocation), typeof(RedisEnterpriseHighAvailability?), typeof(RedisEnterpriseTlsVersion?), typeof(IEnumerable<RedisEnterpriseFirewallRule>), typeof(string), typeof(RedisEnterpriseProvisioningStatus?), typeof(RedisEnterpriseRedundancyMode?), typeof(RedisEnterpriseClusterResourceState?), typeof(string), typeof(IEnumerable<RedisEnterprisePrivateEndpointConnectionData>), typeof(string), typeof(RedisEnterpriseCustomerManagedKeyEncryption), typeof(IEnumerable<RedisEnterpriseMaintenanceWindow>), typeof(RedisEnterprisePublicNetworkAccess?), typeof(RedisEnterpriseKind?), typeof(RedisEnterpriseSku), typeof(IEnumerable<string>), typeof(ManagedServiceIdentity))]\n    [CodeGenSuppress(\"RedisEnterpriseClusterPatch\", typeof(RedisEnterpriseSku), typeof(RedisEnterpriseHighAvailability?), typeof(RedisEnterpriseTlsVersion?), typeof(IEnumerable<RedisEnterpriseFirewallRule>), typeof(string), typeof(RedisEnterpriseProvisioningStatus?), typeof(RedisEnterpriseRedundancyMode?), typeof(RedisEnterpriseClusterResourceState?), typeof(string), typeof(IEnumerable<RedisEnterprisePrivateEndpointConnectionData>), typeof(string), typeof(RedisEnterpriseCustomerManagedKeyEncryption), typeof(IEnumerable<RedisEnterpriseMaintenanceWindow>), typeof(RedisEnterprisePublicNetworkAccess?), typeof(ManagedServiceIdentity), typeof(IDictionary<string, string>))]\n    public static partial class ArmRedisEnterpriseModelFactory\n    {\n        /// <summary> Initializes cluster data with explicitly supplied firewall rules for mocking. </summary>\n        /// <param name=\"id\"> The resource ID. </param>\n        /// <param name=\"name\"> The resource name. </param>\n        /// <param name=\"resourceType\"> The resource type. </param>\n        /// <param name=\"systemData\"> Resource creation and modification metadata. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The resource location. </param>\n        /// <param name=\"highAvailability\"> The high availability setting. </param>\n        /// <param name=\"minimumTlsVersion\"> The minimum supported TLS version. </param>\n        /// <param name=\"hostName\"> The cluster endpoint DNS name. </param>\n        /// <param name=\"provisioningState\"> The provisioning status. </param>\n        /// <param name=\"redundancyMode\"> The redundancy strategy. </param>\n        /// <param name=\"resourceState\"> The resource status. </param>\n        /// <param name=\"redisVersion\"> The Redis version. </param>\n        /// <param name=\"privateEndpointConnections\"> The private endpoint connections. </param>\n        /// <param name=\"migratedEndpoint\"> The source endpoint pointing to this cluster after migration. </param>\n        /// <param name=\"customerManagedKeyEncryption\"> Customer-managed key encryption settings. </param>\n        /// <param name=\"maintenanceWindows\"> Custom maintenance windows. </param>\n        /// <param name=\"publicNetworkAccess\"> The public network access setting. </param>\n        /// <param name=\"kind\"> The cluster kind. </param>\n        /// <param name=\"sku\"> The cluster SKU. </param>\n        /// <param name=\"zones\"> Availability zones. </param>\n        /// <param name=\"identity\"> Managed service identities. </param>\n        /// <param name=\"firewallRules\"> The complete rule set. An empty sequence sends an empty array to clear existing rules. With public access enabled, no rules allows all public source IPs. </param>\n        /// <returns> Cluster data for mocking. </returns>\n        public static RedisEnterpriseClusterData RedisEnterpriseClusterData(ResourceIdentifier id = default, string name = default, ResourceType resourceType = default, SystemData systemData = default, IDictionary<string, string> tags = default, AzureLocation location = default, RedisEnterpriseHighAvailability? highAvailability = default, RedisEnterpriseTlsVersion? minimumTlsVersion = default, string hostName = default, RedisEnterpriseProvisioningStatus? provisioningState = default, RedisEnterpriseRedundancyMode? redundancyMode = default, RedisEnterpriseClusterResourceState? resourceState = default, string redisVersion = default, IEnumerable<RedisEnterprisePrivateEndpointConnectionData> privateEndpointConnections = default, string migratedEndpoint = default, RedisEnterpriseCustomerManagedKeyEncryption customerManagedKeyEncryption = default, IEnumerable<RedisEnterpriseMaintenanceWindow> maintenanceWindows = default, RedisEnterprisePublicNetworkAccess? publicNetworkAccess = default, RedisEnterpriseKind? kind = default, RedisEnterpriseSku sku = default, IEnumerable<string> zones = default, ManagedServiceIdentity identity = default, IEnumerable<RedisEnterpriseFirewallRule> firewallRules = default)\n        {\n            var data = RedisEnterpriseClusterData(id, name, resourceType, systemData, tags, location, highAvailability, minimumTlsVersion, hostName, provisioningState, redundancyMode, resourceState, redisVersion, privateEndpointConnections, migratedEndpoint, customerManagedKeyEncryption, maintenanceWindows, publicNetworkAccess, kind, sku, zones, identity);\n            if (firewallRules != null)\n            {\n                data.FirewallRules.Clear();\n                foreach (RedisEnterpriseFirewallRule rule in firewallRules)\n                {\n                    data.FirewallRules.Add(rule);\n                }\n            }\n            return data;\n        }\n\n        /// <summary> Initializes a cluster patch with explicitly supplied firewall rules for mocking. </summary>\n        /// <param name=\"sku\"> The cluster SKU. </param>\n        /// <param name=\"highAvailability\"> The high availability setting. </param>\n        /// <param name=\"minimumTlsVersion\"> The minimum supported TLS version. </param>\n        /// <param name=\"hostName\"> The cluster endpoint DNS name. </param>\n        /// <param name=\"provisioningState\"> The provisioning status. </param>\n        /// <param name=\"redundancyMode\"> The redundancy strategy. </param>\n        /// <param name=\"resourceState\"> The resource status. </param>\n        /// <param name=\"redisVersion\"> The Redis version. </param>\n        /// <param name=\"privateEndpointConnections\"> The private endpoint connections. </param>\n        /// <param name=\"migratedEndpoint\"> The source endpoint pointing to this cluster after migration. </param>\n        /// <param name=\"customerManagedKeyEncryption\"> Customer-managed key encryption settings. </param>\n        /// <param name=\"maintenanceWindows\"> Custom maintenance windows. </param>\n        /// <param name=\"publicNetworkAccess\"> The public network access setting. </param>\n        /// <param name=\"identity\"> Managed service identities. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"firewallRules\"> The complete rule set. Omit this argument to leave rules unchanged on PATCH unless public access is being disabled. An empty sequence sends an empty array to clear existing rules. </param>\n        /// <returns> A cluster patch for mocking. </returns>\n        public static RedisEnterpriseClusterPatch RedisEnterpriseClusterPatch(RedisEnterpriseSku sku = default, RedisEnterpriseHighAvailability? highAvailability = default, RedisEnterpriseTlsVersion? minimumTlsVersion = default, string hostName = default, RedisEnterpriseProvisioningStatus? provisioningState = default, RedisEnterpriseRedundancyMode? redundancyMode = default, RedisEnterpriseClusterResourceState? resourceState = default, string redisVersion = default, IEnumerable<RedisEnterprisePrivateEndpointConnectionData> privateEndpointConnections = default, string migratedEndpoint = default, RedisEnterpriseCustomerManagedKeyEncryption customerManagedKeyEncryption = default, IEnumerable<RedisEnterpriseMaintenanceWindow> maintenanceWindows = default, RedisEnterprisePublicNetworkAccess? publicNetworkAccess = default, ManagedServiceIdentity identity = default, IDictionary<string, string> tags = default, IEnumerable<RedisEnterpriseFirewallRule> firewallRules = default)\n        {\n            var patch = RedisEnterpriseClusterPatch(sku, highAvailability, minimumTlsVersion, hostName, provisioningState, redundancyMode, resourceState, redisVersion, privateEndpointConnections, migratedEndpoint, customerManagedKeyEncryption, maintenanceWindows, publicNetworkAccess, identity, tags);\n            if (firewallRules != null)\n            {\n                patch.FirewallRules.Clear();\n                foreach (RedisEnterpriseFirewallRule rule in firewallRules)\n                {\n                    patch.FirewallRules.Add(rule);\n                }\n            }\n            return patch;\n        }\n    }\n}\n",
+      "contentHash": "f53fd75383d57eeaefe2259eaaaa0a8a4814bc60f43f488b2cddee5b9c826944",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "kind": "handwritten-marker",
+      "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.Collections.Generic;\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    internal partial class ClusterProperties\n    {\n        private IList<RedisEnterpriseFirewallRule> _firewallRules = new ChangeTrackingList<RedisEnterpriseFirewallRule>();\n\n        // Generated compatibility factories pass null for rules absent from the released API.\n        // Keep those rules undefined rather than serializing an empty array that clears them.\n        public IList<RedisEnterpriseFirewallRule> FirewallRules\n        {\n            get => _firewallRules;\n            private set => _firewallRules = value ?? new ChangeTrackingList<RedisEnterpriseFirewallRule>();\n        }\n    }\n}\n",
+      "contentHash": "fa9f0438e573293e27d0a3225155006ccff6c7c4f719f397e74e7d68b1ee481b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "kind": "handwritten-marker",
+      "id": "cc24689e2bbba77daf5993e5cb1405861e34d65ff72f5e6b3260df5a65950ac1"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nnamespace Azure.ResourceManager.RedisEnterprise.Models\n{\n    // The 1.3.0 stable package exposed this constructor publicly. Keep it so existing\n    // applications can continue constructing the model, including for mocking and testing,\n    // without introducing a source or binary compatibility break in 1.4.0.\n    public partial class RedisEnterprisePrivateLinkResource\n    {\n        /// <summary> Initializes a new instance of <see cref=\"RedisEnterprisePrivateLinkResource\"/>. </summary>\n        public RedisEnterprisePrivateLinkResource()\n        { }\n    }\n}\n",
+      "contentHash": "0d0893284f87936b2da02f6aa996d623a9b44649e9711f1bb6e84d7a3799ef20",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "kind": "handwritten-marker",
+      "id": "68ec54b04ab527b8fb09f190f08f1924a2b2f1c50e6fe428e4c52fff04b44b34"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/README.md",
+      "text": "# Microsoft Azure Redis Enterprise management client library for .NET\n\nThe Microsoft Azure Cache for Redis Enterprise tiers provide fully integrated and managed Redis Enterprise on Azure.\n\nThis library supports managing Microsoft Azure Redis Enterprise resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Redis Enterprise management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.RedisEnterprise\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations:\n\n- [Redis Enterprise generated samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tests/Generated/Samples)\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n### Manage cluster firewall rules\n\nCall `FirewallRules.Clear()` before sending an update to clear all rules. On PATCH, leave the collection untouched to preserve existing rules unless public network access is being disabled. With public network access enabled, an empty rule set allows all public source IPs.\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "ef5c4ab31c8522cc0802fcad2516b5d13bcc927197bef23e86211fd2a4f6d649",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/README.md"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Azure.ResourceManager.RedisEnterprise.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.5.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.4.0</ApiCompatVersion>\n    <TypespecAdditionalOptions>api-version=2026-10-01-preview</TypespecAdditionalOptions>\n    <PackageId>Azure.ResourceManager.RedisEnterprise</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Cache RedisEnterprise.</Description>\n    <PackageTags>azure;management;arm;resource manager;RedisEnterprise</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "18b00ab76172a1392d741ea0a57b4baffe1751e921468fdbbd0a638f48f2421d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Azure.ResourceManager.RedisEnterprise.csproj"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tsp-location.yaml",
+      "text": "directory: specification/redisenterprise/resource-manager/Microsoft.Cache/RedisEnterprise\ncommit: aafe6b003c0861b45a9c26d6cdef7217daf072ea\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json",
+      "contentHash": "428332c035e49caea2e7ea4e4b393d41d2e857f5d71773c329ab26a25c4ce005",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "71d41f23b361315963cf914a575d446ea8dc03bfd898d077403f34e6cd59a540",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "401d994b1973a4fd6a16c2589f1011e5bf0e2b8b78bed98c2729e39463770f60",
+        "category": "Model overrides",
+        "subtype": "Released factory parameter order and rule presence",
+        "explanation": "Suppresses the generated cluster-data factory signature with firewallRules inserted after minimumTlsVersion and instead appends optional firewallRules after the released parameters. The implementation delegates to the overload without rules, leaves its collection untouched for null, and clears then copies the supplied sequence for non-null input, including clearing for an empty sequence.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The handwritten-marker src/Customization factory has an explicit suppression and executable replacement that describes retaining released positional calls. Signature preservation and collection-presence handling share the same factory symbol and are assessed together.",
+        "symbols": [
+          "ArmRedisEnterpriseModelFactory.RedisEnterpriseClusterData"
+        ],
+        "evidence": [
+          {
+            "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493",
+            "startLine": 13,
+            "endLine": 16
+          },
+          {
+            "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493",
+            "startLine": 45,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "f90a5fcf57235a9330cea7e34ee84d19c58c91e8286d799a73a80e55ab2e27b2",
+        "category": "Model overrides",
+        "subtype": "Released patch factory order and explicit clearing",
+        "explanation": "Replaces the suppressed patch factory signature with one appending optional firewallRules after tags to preserve released positional arguments. It calls the factory without rules and only clears/repopulates FirewallRules when the caller supplied a non-null sequence; an empty supplied sequence executes Clear without adding items.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The replacement factory body and suppression live in src/Customization outside Generated and are marked handwritten-marker, with a released-signature retention description. Both parameter order and null-versus-empty handling belong to this single method identity.",
+        "symbols": [
+          "ArmRedisEnterpriseModelFactory.RedisEnterpriseClusterPatch"
+        ],
+        "evidence": [
+          {
+            "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493",
+            "startLine": 13,
+            "endLine": 17
+          },
+          {
+            "id": "63c14a1f5cfd0944122970ec43692350eb66a96676647ae855d8b3dd634ab493",
+            "startLine": 77,
+            "endLine": 89
+          }
+        ]
+      },
+      {
+        "key": "853cec5931f58956b8e3d2d752ea382dd11ab77bbee6a8570cee95eb87b74194",
+        "category": "Serialization",
+        "subtype": "Compatibility factory omission state",
+        "explanation": "Uses a ChangeTrackingList-backed FirewallRules property whose private setter replaces null with a fresh tracking list instead of retaining null or creating an explicitly populated collection. The supplied description ties this to compatibility factories passing null for rules absent from the released API and retaining an undefined rather than explicit-clear state.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The field initialization and null-normalizing setter are implemented outside Generated in handwritten-marker src/Customization code; the compatibility factory interaction is described beside the implementation.",
+        "symbols": [
+          "ClusterProperties.FirewallRules"
+        ],
+        "evidence": [
+          {
+            "id": "cc24689e2bbba77daf5993e5cb1405861e34d65ff72f5e6b3260df5a65950ac1",
+            "startLine": 10,
+            "endLine": 20
+          }
+        ]
+      },
+      {
+        "key": "bfc4f2844331893f18af073ca8d323f8070888163b106611f185c078992182f2",
+        "category": "Model overrides",
+        "subtype": "Released public constructor accessibility",
+        "explanation": "Retains the public parameterless RedisEnterprisePrivateLinkResource constructor described as exposed in stable 1.3.0, so callers can continue directly constructing the model.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Although its body is empty, the explicit public constructor is an API-accessibility adaptation, not an empty partial scaffold. It is in handwritten-marker src/Customization code with a specific released-constructor retention description.",
+        "symbols": [
+          "RedisEnterprisePrivateLinkResource.RedisEnterprisePrivateLinkResource"
+        ],
+        "evidence": [
+          {
+            "id": "68ec54b04ab527b8fb09f190f08f1924a2b2f1c50e6fe428e4c52fff04b44b34",
+            "startLine": 8,
+            "endLine": 15
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "401d994b1973a4fd6a16c2589f1011e5bf0e2b8b78bed98c2729e39463770f60",
+        "status": "accepted",
+        "reason": "The handwritten factory has a CodeGenSuppress signature with firewall rules in an earlier position and a replacement overload appending optional firewallRules after identity. Lines 47-55 delegate without that argument and only clear and add rules for non-null input. This is one factory-method adaptation; the stated released-signature intent comes from a comment, not an independently inspected earlier release. Backward compatibility is a pattern, not a category, and preserving an earlier public signature is not generator-addressable here."
+      },
+      {
+        "key": "f90a5fcf57235a9330cea7e34ee84d19c58c91e8286d799a73a80e55ab2e27b2",
+        "status": "accepted",
+        "reason": "The separate patch factory suppression identifies a signature with firewall rules earlier, while the handwritten overload appends optional firewallRules after tags. It delegates to the overload without rules and conditionally clears and copies the supplied sequence. An empty non-null sequence executes Clear. The earlier-release rationale is documented by the supplied comment, but earlier artifacts are not available for comparison. Backward compatibility is a pattern rather than a category and is not generator-addressable for preservation of the released signature."
+      },
+      {
+        "key": "853cec5931f58956b8e3d2d752ea382dd11ab77bbee6a8570cee95eb87b74194",
+        "status": "revised",
+        "reason": "The field initialization, getter and private setter show a handwritten collection-member override that substitutes a new ChangeTrackingList when assigned null. They do not show serialization or prove that this produces an undefined wire field rather than an empty array, so the proposed Serialization category and wire-state assertion overreach. The comment links this override to compatibility factories; that intent supports the existing backward-compatibility pattern and no addressability judgment, subject to the missing serializer and generated call sites.",
+        "finding": {
+          "key": "853cec5931f58956b8e3d2d752ea382dd11ab77bbee6a8570cee95eb87b74194",
+          "category": "Model overrides",
+          "subtype": "Firewall rules collection null fallback",
+          "explanation": "ClusterProperties initializes its private firewall-rules field to a ChangeTrackingList, exposes it through FirewallRules and assigns a new ChangeTrackingList when the private setter receives null. The adjacent comment says compatibility factories pass null for rules absent from the released API; the supplied implementation does not show the resulting wire serialization.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The field and property are implemented in a src/Customization file outside Generated, marked handwritten in the supplied evidence; their null-fallback behavior is visible without relying on the comment's serialization claim.",
+          "symbols": [
+            "ClusterProperties.FirewallRules"
+          ],
+          "evidence": [
+            {
+              "id": "cc24689e2bbba77daf5993e5cb1405861e34d65ff72f5e6b3260df5a65950ac1",
+              "startLine": 10,
+              "endLine": 20
+            }
+          ]
+        }
+      },
+      {
+        "key": "bfc4f2844331893f18af073ca8d323f8070888163b106611f185c078992182f2",
+        "status": "accepted",
+        "reason": "The handwritten partial model explicitly declares a public parameterless constructor. Its empty body does not make the public constructor an empty scaffold: it supplies an API surface, and the adjacent comment identifies preservation of a previously released constructor as its purpose. The previous package is not supplied to verify the historical claim. Backward-compatibility-shim is the catalog pattern, not a category, and preserving the earlier public API is not generator-addressable."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 3 captured files out of 220 eligible and 249 discovered files, even though skipped is empty. No exhaustive discovery or package-wide absence conclusion is supported.",
+      "All supplied evidence records are handwritten-marker and outside Generated. Released APIs and generated factory implementations were not supplied, so compatibility history is attributed to the included descriptions rather than independently compared artifacts.",
+      "No JSON writer or ChangeTrackingList implementation is supplied. The visible distinction between null input and Clear on non-null input is established; actual omission versus empty-array serialization is described intent, not independently traced wire behavior.",
+      "The generation-context README discusses preserving rules on PATCH and an exception when disabling public network access, but no implementing serializer or network-access branch is supplied. No additional finding or claim of that conditional behavior is inferred.",
+      "Only three of 220 eligible source files were captured in this partial scan; no conclusion about customization elsewhere in the package follows.",
+      "Generated factory overloads, generated model members, ChangeTrackingList implementation and serialization paths are not supplied. The actual wire behavior for omitted or empty firewall rules cannot be established from the quoted comments and collection operations alone.",
+      "The earlier published APIs and build outputs are not supplied, so historical signature comparisons, suppression results and compatibility intent cannot be independently verified. The cited handwritten declarations and bodies do establish the local changes assessed here.",
+      "The README describes firewall-rule update semantics, but it does not supply an additional handwritten implementation or a distinct evidence-bound omission."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/ArmRedisEnterpriseModelFactory.cs",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f53fd75383d57eeaefe2259eaaaa0a8a4814bc60f43f488b2cddee5b9c826944"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/ClusterProperties.cs",
+      "startLine": 1,
+      "endLine": 22,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa9f0438e573293e27d0a3225155006ccff6c7c4f719f397e74e7d68b1ee481b"
+    },
+    {
+      "path": "sdk/redisenterprise/Azure.ResourceManager.RedisEnterprise/src/Customization/Models/RedisEnterprisePrivateLinkResource.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0d0893284f87936b2da02f6aa996d623a9b44649e9711f1bb6e84d7a3799ef20"
+    }
+  ]
+}

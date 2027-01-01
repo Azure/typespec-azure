@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "9ef3775e-ab57-4e21-b1b0-41ed3fa246f6",
+  "observedAt": "2026-12-16T17:19:21.670Z",
+  "identity": "dotnet:azure.provisioning.selfhelp:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.SelfHelp",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/selfhelp/Azure.Provisioning.SelfHelp"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "13dd5a087d6eaefb0be9e4ff5aa3de9b9cae4b29"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 68,
+    "eligibleFiles": 58,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/selfhelp/Azure.Provisioning.SelfHelp/README.md",
+      "text": "# Azure Provisioning Self Help client library for .NET\n\nAzure.Provisioning.SelfHelp simplifies declarative resource provisioning for Azure Self Help in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.SelfHelp --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the client\n\n## Key concepts\n\nThis library lets you describe Azure Self Help diagnostics, solutions, simplified solutions, and troubleshooters using .NET. Build an `Infrastructure` definition to generate Bicep for deployment to Azure.\n\nSelf Help resources use API version `2024-03-01-preview`. Extension resources target the deployment scope by default; set their `Scope` property to target another resource.\n\n## Examples\n\n### Create a diagnostic\n\nCreate a diagnostic at the deployment's resource group scope. Supply a diagnostic solution ID returned by the Self Help discovery solutions API when deploying the generated template.\n\n```C# Snippet:SelfHelpBasic\nInfrastructure infra = new();\n\nProvisioningParameter solutionId = new(nameof(solutionId), typeof(string))\n{\n    Description = \"The diagnostic solution ID returned by the discovery solutions API.\",\n};\ninfra.Add(solutionId);\n\nSelfHelpDiagnostic diagnostic =\n    new(nameof(diagnostic), SelfHelpDiagnostic.ResourceVersions.V2024_03_01_PREVIEW)\n    {\n        Name = \"diagnostic\",\n        Insights =\n        {\n            new SelfHelpDiagnosticInvocation\n            {\n                SolutionId = solutionId,\n            },\n        },\n    };\ninfra.Add(diagnostic);\n\ninfra.Add(new ProvisioningOutput(\"diagnosticId\", typeof(string)) { Value = diagnostic.Id });\n```\n\n## Troubleshooting\n\nFile issues via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n\n## Next steps\n\nSee the [Azure Self Help documentation](https://learn.microsoft.com/rest/api/help/) for discovery solutions and diagnostic operations.\n\n## Contributing\n\nSee the [contributing guide](https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md).\n",
+      "contentHash": "ff7ba82babb9e4fc3bcda77130e3419b773c987aebf123f6ede0fa85efd2e787",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/selfhelp/Azure.Provisioning.SelfHelp/README.md"
+    },
+    {
+      "path": "sdk/selfhelp/Azure.Provisioning.SelfHelp/src/Azure.Provisioning.SelfHelp.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.SelfHelp simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "70f41cd1d6c08534002dc992e8df558ee28aa023afcffce344cc29d112dc35bd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/selfhelp/Azure.Provisioning.SelfHelp/src/Azure.Provisioning.SelfHelp.csproj"
+    },
+    {
+      "path": "sdk/selfhelp/Azure.Provisioning.SelfHelp/tsp-location.yaml",
+      "text": "directory: specification/help/resource-manager/Microsoft.Help/Help\ncommit: b49d50a22eda22bec3be610d26f49bf28447327b\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: []\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\n",
+      "contentHash": "6f71b8f53407d76828b6ad4499f88e3de74d53d154170ff569936d4d4631ee2c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/selfhelp/Azure.Provisioning.SelfHelp/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

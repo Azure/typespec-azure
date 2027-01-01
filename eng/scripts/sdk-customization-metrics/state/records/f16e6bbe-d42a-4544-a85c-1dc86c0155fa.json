@@ -1,0 +1,1651 @@
+{
+  "schemaVersion": 1,
+  "id": "f16e6bbe-d42a-4544-a85c-1dc86c0155fa",
+  "observedAt": "2026-12-16T20:08:43.124Z",
+  "identity": "python:azure-storage-file-share:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-storage-file-share",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/storage/azure-storage-file-share"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "c74d9cc357418576f023976cf6dc04a579c6ac36"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 157,
+    "eligibleFiles": 68,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client.py",
+        "reason": "Review budget; only lines 1-482 sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_file_client_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_file_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_lease.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_parser.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_serialize.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_client_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_service_client_helpers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_service_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared_access_signature.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/__init__.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/authentication.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/base_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/base_client.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/parser.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/policies_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/policies.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/request_handlers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/response_handlers.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/shared_access_signature.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/streams_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/streams.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/uploads_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/uploads.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/validation.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_directory_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_download_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_file_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_lease_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_models.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_share_client_async.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_share_service_client_async.py",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/__init__.py",
+      "text": "# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\nimport warnings\n\nfrom ._version import VERSION\nfrom ._file_client import ShareFileClient\nfrom ._directory_client import ShareDirectoryClient\nfrom ._share_client import ShareClient\nfrom ._share_service_client import ShareServiceClient\nfrom ._lease import ShareLeaseClient\nfrom ._shared_access_signature import generate_account_sas, generate_share_sas, generate_file_sas\nfrom ._shared.policies import ExponentialRetry, LinearRetry\nfrom ._shared.models import (\n    AccountSasPermissions,\n    LocationMode,\n    ResourceTypes,\n    UserDelegationKey,\n    StorageErrorCode,\n    Services,\n)\nfrom ._models import (\n    AccessPolicy,\n    ContentSettings,\n    CorsRule,\n    DirectoryProperties,\n    FileProperties,\n    FileRange,\n    FileSasPermissions,\n    Handle,\n    Metrics,\n    HardLink,\n    NfsEncryptionInTransit,\n    NTFSAttributes,\n    RetentionPolicy,\n    ShareNfsSettings,\n    ShareProperties,\n    ShareSasPermissions,\n    ShareSmbSettings,\n    SmbMultichannel,\n    SmbEncryptionInTransit,\n    ShareProtocolSettings,\n    ShareProtocols,\n    SignedIdentifier,\n)\nfrom ._generated.models import ShareAccessTier, ShareRootSquash\n\n__version__ = VERSION\n\n\n__all__ = [\n    \"AccessPolicy\",\n    \"AccountSasPermissions\",\n    \"ContentSettings\",\n    \"CorsRule\",\n    \"DirectoryProperties\",\n    \"ExponentialRetry\",\n    \"FileProperties\",\n    \"FileRange\",\n    \"FileSasPermissions\",\n    \"generate_account_sas\",\n    \"generate_file_sas\",\n    \"generate_share_sas\",\n    \"Handle\",\n    \"HardLink\",\n    \"LinearRetry\",\n    \"LocationMode\",\n    \"Metrics\",\n    \"NfsEncryptionInTransit\",\n    \"NTFSAttributes\",\n    \"ResourceTypes\",\n    \"RetentionPolicy\",\n    \"Services\",\n    \"ShareAccessTier\",\n    \"ShareClient\",\n    \"ShareDirectoryClient\",\n    \"ShareFileClient\",\n    \"ShareLeaseClient\",\n    \"ShareNfsSettings\",\n    \"ShareProperties\",\n    \"ShareProtocolSettings\",\n    \"ShareProtocols\",\n    \"ShareRootSquash\",\n    \"ShareSasPermissions\",\n    \"ShareServiceClient\",\n    \"ShareSmbSettings\",\n    \"SignedIdentifier\",\n    \"SmbEncryptionInTransit\",\n    \"SmbMultichannel\",\n    \"StorageErrorCode\",\n    \"UserDelegationKey\",\n]\n\n\n# This function is added to deal with HandleItem which is a generated model that\n# was mistakenly added to the module exports. It has been removed import and __all__\n# to prevent it from showing in intellisense/docs but we handle it here to prevent\n# breaking any existing code which may have imported it.\ndef __getattr__(name):\n    if name == \"HandleItem\":\n        from ._generated.models import HandleItem\n\n        warnings.warn(\"HandleItem is deprecated and should not be used. Use Handle instead.\", DeprecationWarning)\n        return HandleItem\n\n    raise AttributeError(f\"module 'azure.storage.fileshare' has no attribute {name}\")\n",
+      "contentHash": "63379ef1cc41391a7f0a014a299002d285a67d69adc4b487452dd21399b5bbe7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/azure/storage/fileshare/__init__.py",
+      "startLine": 1,
+      "endLine": 108,
+      "kind": "unknown",
+      "id": "49736b24e37c6017f41f9915bf677ae6c75e132e0f2629fe75cc42f22a51a514"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_deserialize.py",
+      "text": "# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------_\nfrom urllib.parse import unquote\nfrom typing import Any, cast, Dict, List, Optional, Tuple, TYPE_CHECKING\nfrom ._generated.models import HardLinkList, ShareFileRangeList\nfrom ._models import DirectoryProperties, FileProperties, HardLink, ShareProperties\nfrom ._shared.response_handlers import deserialize_metadata\n\nif TYPE_CHECKING:\n    from azure.core.pipeline import PipelineResponse\n    from ._shared.models import LocationMode\n\n\ndef deserialize_share_properties(response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]) -> ShareProperties:\n    metadata = deserialize_metadata(response, obj, headers)\n    share_properties = ShareProperties(metadata=metadata, **headers)\n    return share_properties\n\n\ndef deserialize_directory_properties(\n    response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]\n) -> DirectoryProperties:\n    metadata = deserialize_metadata(response, obj, headers)\n    directory_properties = DirectoryProperties(metadata=metadata, **headers)\n    return directory_properties\n\n\nclass _StreamWrapper:\n    \"\"\"Wraps a bytes iterator (sync or async) so that properties can be attached.\"\"\"\n\n    def __init__(self, stream):\n        self._stream = stream\n        self.properties: Optional[FileProperties] = None\n        self.response: Optional[Any] = None\n\n    def __iter__(self):\n        return iter(self._stream)\n\n    def __next__(self):\n        return next(self._stream)\n\n    def __aiter__(self):\n        return self._stream.__aiter__()\n\n    async def __anext__(self):\n        return await self._stream.__anext__()\n\n\ndef deserialize_file_properties(response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]) -> FileProperties:\n    metadata = deserialize_metadata(response, obj, headers)\n    file_properties = FileProperties(metadata=metadata, **headers)\n    if \"Content-Range\" in headers:\n        if \"x-ms-content-md5\" in headers:\n            file_properties.content_settings.content_md5 = headers[\"x-ms-content-md5\"]\n        else:\n            file_properties.content_settings.content_md5 = None\n    return file_properties\n\n\ndef deserialize_file_stream(\n    response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]\n) -> Tuple[\"LocationMode\", Any]:\n    file_properties = deserialize_file_properties(response, obj, headers)\n    http_response = response.http_response\n    # The TypeSpec-generated download returns a raw bytes iterator or a structured-message\n    # decoder rather than a response object that exposes .properties. When the stream can't\n    # carry our metadata, wrap it so callers can still reach .properties and .response.\n    if not hasattr(obj, \"properties\"):\n        stream = _StreamWrapper(obj)\n        stream.properties = file_properties\n        stream.response = http_response\n        return http_response.location_mode, stream\n    obj.properties = file_properties\n    return http_response.location_mode, obj\n\n\n# Extracts out file permission\ndef deserialize_permission(\n    response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]  # pylint: disable=unused-argument\n) -> Optional[str]:\n    return cast(Optional[str], obj.permission)\n\n\n# Extracts out file permission key\ndef deserialize_permission_key(\n    response: \"PipelineResponse\", obj: Any, headers: Dict[str, Any]  # pylint: disable=unused-argument\n) -> Optional[str]:\n    if response is None or headers is None:\n        return None\n    return cast(Optional[str], headers.get(\"x-ms-file-permission-key\", None))\n\n\ndef deserialize_hard_links(\n    response: \"PipelineResponse\", obj: HardLinkList, headers: Dict[str, Any]  # pylint: disable=unused-argument\n) -> List[HardLink]:\n    hard_links = []\n    for link in obj.hard_links or []:\n        name = link.file_name.content or \"\"\n        hard_links.append(HardLink(name=unquote(name) if link.file_name.encoded else name, parent_id=link.parent_id))\n    return hard_links\n\n\ndef get_file_ranges_result(ranges: ShareFileRangeList) -> Tuple[List[Dict[str, int]], List[Dict[str, int]]]:\n    file_ranges = []\n    clear_ranges = []\n    if ranges.ranges:\n        file_ranges = [{\"start\": file_range.start, \"end\": file_range.end} for file_range in ranges.ranges]\n    if ranges.clear_ranges:\n        clear_ranges = [{\"start\": clear_range.start, \"end\": clear_range.end} for clear_range in ranges.clear_ranges]\n    return file_ranges, clear_ranges\n",
+      "contentHash": "8263d6253df93275f675c18889369ae8e02ba4eb57d2bac564e24c463b6915a5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/azure/storage/fileshare/_deserialize.py",
+      "startLine": 1,
+      "endLine": 113,
+      "kind": "unknown",
+      "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client_helpers.py",
+      "text": "# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n\nfrom typing import Any, Dict, Optional, Tuple, Union, TYPE_CHECKING\nfrom urllib.parse import quote, unquote, urlparse\n\nfrom ._shared.base_client import parse_query\nfrom ._file_client_helpers import _format_file_id_url, _parse_file_id\n\nif TYPE_CHECKING:\n    from urllib.parse import ParseResult\n\n\ndef _parse_url(account_url: str, share_name: str) -> \"ParseResult\":\n    try:\n        if not account_url.lower().startswith(\"http\"):\n            account_url = \"https://\" + account_url\n    except AttributeError as exc:\n        raise ValueError(\"Account URL must be a string.\") from exc\n    parsed_url = urlparse(account_url.rstrip(\"/\"))\n    if not share_name:\n        raise ValueError(\"Please specify a share name.\")\n    if not parsed_url.netloc:\n        raise ValueError(f\"Invalid URL: {account_url}\")\n    return parsed_url\n\n\ndef _format_url(\n    scheme: str,\n    hostname: str,\n    share_name: Union[str, bytes],\n    dir_path: Optional[str],\n    query_str: str,\n    file_id: Optional[str] = None,\n) -> str:\n    if isinstance(share_name, str):\n        share_name = share_name.encode(\"UTF-8\")\n    if file_id:\n        return _format_file_id_url(scheme, hostname, share_name, file_id, query_str)\n    directory_path = \"\"\n    if dir_path:\n        directory_path = \"/\" + quote(dir_path, safe=\"~\")\n    return f\"{scheme}://{hostname}/{quote(share_name)}{directory_path}{query_str}\"\n\n\ndef _from_directory_url(\n    directory_url: str, snapshot: Optional[Union[str, Dict[str, Any]]] = None\n) -> Tuple[str, str, Optional[str], Optional[Union[str, Dict[str, Any]]], Optional[str]]:\n    try:\n        if not directory_url.lower().startswith(\"http\"):\n            directory_url = \"https://\" + directory_url\n    except AttributeError as exc:\n        raise ValueError(\"Directory URL must be a string.\") from exc\n    parsed_url = urlparse(directory_url.rstrip(\"/\"))\n    if not parsed_url.path and not parsed_url.netloc:\n        raise ValueError(f\"Invalid URL: {directory_url}\")\n    account_url = parsed_url.netloc.rstrip(\"/\") + \"?\" + parsed_url.query\n    path_snapshot, _ = parse_query(parsed_url.query)\n    file_id = _parse_file_id(parsed_url)\n    share_name, _, path_dir = parsed_url.path.lstrip(\"/\").partition(\"/\")\n    share_name = unquote(share_name)\n    snapshot = snapshot or path_snapshot\n\n    return account_url, share_name, None if file_id else path_dir, snapshot, file_id\n",
+      "contentHash": "d7396e166059fb2f8a93bd2f7f324fb1e5835518ddea8a1d0debf7fd8a56cbb1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client_helpers.py",
+      "startLine": 1,
+      "endLine": 67,
+      "kind": "unknown",
+      "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client.py",
+      "text": "# pylint: disable=too-many-lines\n# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n# pylint: disable=docstring-keyword-should-match-keyword-only\n\nimport functools\nimport sys\nimport time\nfrom datetime import datetime\nfrom typing import Any, AnyStr, cast, Dict, IO, Iterable, Optional, Union, TYPE_CHECKING\nfrom typing_extensions import Self\n\nfrom azure.core.exceptions import HttpResponseError, ResourceNotFoundError\nfrom azure.core.paging import ItemPaged\nfrom azure.core.pipeline import Pipeline\nfrom azure.core.tracing.decorator import distributed_trace\nfrom ._deserialize import deserialize_directory_properties\nfrom ._directory_client_helpers import _format_url, _from_directory_url, _parse_url\nfrom ._file_client_helpers import _assert_not_file_id_addressed\nfrom ._file_client import ShareFileClient\nfrom ._generated import FileClient as AzureFileStorage\nfrom ._models import DirectoryPropertiesPaged, Handle, HandlesPaged\nfrom ._parser import _datetime_to_str, _get_file_permission, _parse_snapshot\nfrom ._serialize import get_api_version, get_dest_lease_id, get_rename_smb_properties\nfrom ._shared.base_client import parse_connection_str, parse_query, StorageAccountHostsMixin, TransportWrapper\nfrom ._shared.request_handlers import add_metadata_headers\nfrom ._shared.response_handlers import process_storage_error, return_response_headers\n\nif sys.version_info >= (3, 8):\n    from typing import Literal\nelse:\n    from typing_extensions import Literal\n\nif TYPE_CHECKING:\n    from azure.core.credentials import AzureNamedKeyCredential, AzureSasCredential, TokenCredential\n    from ._models import DirectoryProperties, FileProperties, NTFSAttributes\n\n\nclass ShareDirectoryClient(StorageAccountHostsMixin):\n    \"\"\"A client to interact with a specific directory, although it may not yet exist.\n\n    For operations relating to a specific subdirectory or file in this share, the clients for those\n    entities can also be retrieved using the :func:`get_subdirectory_client` and :func:`get_file_client` functions.\n\n    For more optional configuration, please click\n    `here <https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-share\n    #optional-configuration>`__.\n\n    :param str account_url:\n        The URI to the storage account. In order to create a client given the full URI to the directory,\n        use the :func:`from_directory_url` classmethod.\n    :param share_name:\n        The name of the share for the directory.\n    :type share_name: str\n    :param str directory_path:\n        The directory path for the directory with which to interact.\n        If specified, this value will override a directory value specified in the directory URL.\n    :param str snapshot:\n        An optional share snapshot on which to operate. This can be the snapshot ID string\n        or the response returned from :func:`ShareClient.create_snapshot`.\n    :param credential:\n        The credentials with which to authenticate. This is optional if the\n        account URL already has a SAS token. The value can be a SAS token string,\n        an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n        an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n        If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n        - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n        If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n        should be the storage account key.\n    :type credential:\n        ~azure.core.credentials.AzureNamedKeyCredential or\n        ~azure.core.credentials.AzureSasCredential or\n        ~azure.core.credentials.TokenCredential or\n        str or dict[str, str] or None\n    :keyword token_intent:\n        Required when using `TokenCredential` for authentication and ignored for other forms of authentication.\n        Specifies the intent for all requests when using `TokenCredential` authentication. Possible values are:\n\n        backup - Specifies requests are intended for backup/admin type operations, meaning that all file/directory\n                 ACLs are bypassed and full permissions are granted. User must also have required RBAC permission.\n\n    :paramtype token_intent: Literal['backup']\n    :keyword bool allow_trailing_dot: If true, the trailing dot will not be trimmed from the target URI.\n    :keyword bool allow_source_trailing_dot: If true, the trailing dot will not be trimmed from the source URI.\n    :keyword str api_version:\n        The Storage API version to use for requests. Default value is the most recent service version that is\n        compatible with the current SDK. Setting to an older version may result in reduced feature compatibility.\n\n        .. versionadded:: 12.1.0\n\n    :keyword str secondary_hostname:\n        The hostname of the secondary endpoint.\n    :keyword int max_range_size: The maximum range size used for a file upload. Defaults to 4*1024*1024.\n    :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n        authentication. Only has an effect when credential is of type TokenCredential. The value could be\n        https://storage.azure.com/ (default) or https://<account>.file.core.windows.net.\n    \"\"\"\n\n    def __init__(\n        self,\n        account_url: str,\n        share_name: str,\n        directory_path: str,\n        snapshot: Optional[Union[str, Dict[str, Any]]] = None,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        *,\n        token_intent: Optional[Literal[\"backup\"]] = None,\n        **kwargs: Any,\n    ) -> None:\n        if hasattr(credential, \"get_token\") and not token_intent:\n            raise ValueError(\"'token_intent' keyword is required when 'credential' is an TokenCredential.\")\n        self.file_id: Optional[str] = kwargs.pop(\"_file_id\", None)\n        parsed_url = _parse_url(account_url, share_name)\n        path_snapshot, sas_token = parse_query(parsed_url.query)\n        if not sas_token and not credential:\n            raise ValueError(\n                \"You need to provide either an account shared key or SAS token when creating a storage service.\"\n            )\n        self.snapshot = _parse_snapshot(snapshot, path_snapshot)\n        self.share_name = share_name\n        self.directory_path: Optional[str] = None if self.file_id else directory_path\n\n        self._query_str, credential = self._format_query_string(sas_token, credential, share_snapshot=self.snapshot)\n        super(ShareDirectoryClient, self).__init__(parsed_url, service=\"file-share\", credential=credential, **kwargs)\n        self.allow_trailing_dot = kwargs.pop(\"allow_trailing_dot\", None)\n        self.allow_source_trailing_dot = kwargs.pop(\"allow_source_trailing_dot\", None)\n        self.file_request_intent = token_intent\n        self._client = AzureFileStorage(\n            url=self.url,\n            version=get_api_version(kwargs),\n            pipeline=self._pipeline,\n        )\n\n    def __enter__(self) -> Self:\n        self._client.__enter__()\n        return self\n\n    def __exit__(self, *args) -> None:\n        self._client.__exit__(*args)\n\n    def close(self) -> None:\n        \"\"\"This method is to close the sockets opened by the client.\n        It need not be used when using with a context manager.\n\n        :return: None\n        :rtype: None\n        \"\"\"\n        self._client.close()\n\n    @classmethod\n    def from_directory_url(\n        cls,\n        directory_url: str,\n        snapshot: Optional[Union[str, Dict[str, Any]]] = None,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        **kwargs: Any,\n    ) -> Self:\n        \"\"\"Create a ShareDirectoryClient from a directory url.\n\n        :param str directory_url:\n            The full URI to the directory.\n        :param str snapshot:\n            An optional share snapshot on which to operate. This can be the snapshot ID string\n            or the response returned from :func:`ShareClient.create_snapshot`.\n        :param credential:\n            The credentials with which to authenticate. This is optional if the\n            account URL already has a SAS token. The value can be a SAS token string,\n            an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n            an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n            If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n            - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n            If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n            should be the storage account key.\n        :type credential:\n            ~azure.core.credentials.AzureNamedKeyCredential or\n            ~azure.core.credentials.AzureSasCredential or\n            ~azure.core.credentials.TokenCredential or\n            str or dict[str, str] or None\n        :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n            authentication. Only has an effect when credential is of type TokenCredential. The value could be\n            https://storage.azure.com/ (default) or https://<account>.file.core.windows.net.\n        :returns: A directory client.\n        :rtype: ~azure.storage.fileshare.ShareDirectoryClient\n        \"\"\"\n        account_url, share_name, directory_path, snapshot, file_id = _from_directory_url(directory_url, snapshot)\n        return cls(\n            account_url=account_url,\n            share_name=share_name,\n            directory_path=directory_path,  # type: ignore[arg-type]\n            snapshot=snapshot,\n            credential=credential,\n            _file_id=file_id,\n            **kwargs,\n        )\n\n    def _format_url(self, hostname: str) -> str:\n        \"\"\"Format the endpoint URL according to the current location mode hostname.\n\n        :param str hostname:\n            The hostname of the current location mode.\n        :returns: A formatted endpoint URL including the current location mode hostname.\n        :rtype: str\n        \"\"\"\n        return _format_url(self.scheme, hostname, self.share_name, self.directory_path, self._query_str, self.file_id)\n\n    @classmethod\n    def from_connection_string(\n        cls,\n        conn_str: str,\n        share_name: str,\n        directory_path: str,\n        credential: Optional[\n            Union[str, Dict[str, str], \"AzureNamedKeyCredential\", \"AzureSasCredential\", \"TokenCredential\"]\n        ] = None,\n        **kwargs: Any,\n    ) -> Self:\n        \"\"\"Create ShareDirectoryClient from a Connection String.\n\n        :param str conn_str:\n            A connection string to an Azure Storage account.\n        :param share_name: The name of the share.\n        :type share_name: str\n        :param str directory_path:\n            The directory path.\n        :param credential:\n            The credentials with which to authenticate. This is optional if the\n            account URL already has a SAS token. The value can be a SAS token string,\n            an instance of a AzureSasCredential or AzureNamedKeyCredential from azure.core.credentials,\n            an account shared access key, or an instance of a TokenCredentials class from azure.identity.\n            If the resource URI already contains a SAS token, this will be ignored in favor of an explicit credential\n            - except in the case of AzureSasCredential, where the conflicting SAS tokens will raise a ValueError.\n            If using an instance of AzureNamedKeyCredential, \"name\" should be the storage account name, and \"key\"\n            should be the storage account key.\n        :type credential:\n            Optional[Union[str, dict[str, str], AzureNamedKeyCredential, AzureSasCredential, \"TokenCredential\"]]\n        :keyword str audience: The audience to use when requesting tokens for Azure Active Directory\n            authentication. Only has an effect when credential is of type TokenCredential. The value could be\n            https://storage.azure.com/ (default) or https://<account>.file.core.windows.net.\n        :returns: A directory client.\n        :rtype: ~azure.storage.fileshare.ShareDirectoryClient\n        \"\"\"\n        account_url, secondary, credential = parse_connection_str(conn_str, credential, \"file\")\n        if \"secondary_hostname\" not in kwargs:\n            kwargs[\"secondary_hostname\"] = secondary\n        return cls(account_url, share_name=share_name, directory_path=directory_path, credential=credential, **kwargs)\n\n    def get_file_client(self, file_name: str, **kwargs: Any) -> ShareFileClient:\n        \"\"\"Get a client to interact with a specific file.\n\n        The file need not already exist.\n\n        :param str file_name: The name of the file.\n        :returns: A File Client.\n        :rtype: ~azure.storage.fileshare.ShareFileClient\n        \"\"\"\n        _assert_not_file_id_addressed(self.file_id)\n        if self.directory_path:\n            file_name = self.directory_path.rstrip(\"/\") + \"/\" + file_name\n\n        _pipeline = Pipeline(\n            transport=TransportWrapper(self._pipeline._transport),  # pylint: disable=protected-access\n            policies=self._pipeline._impl_policies,  # pylint: disable=protected-access\n        )\n        return ShareFileClient(\n            self.url,\n            file_path=file_name,\n            share_name=self.share_name,\n            snapshot=self.snapshot,\n            credential=self.credential,\n            token_intent=self.file_request_intent,\n            api_version=self.api_version,\n            _hosts=self._hosts,\n            _configuration=self._config,\n            _pipeline=_pipeline,\n            _location_mode=self._location_mode,\n            allow_trailing_dot=self.allow_trailing_dot,\n            allow_source_trailing_dot=self.allow_source_trailing_dot,\n            **kwargs,\n        )\n\n    def get_subdirectory_client(self, directory_name: str, **kwargs: Any) -> \"ShareDirectoryClient\":\n        \"\"\"Get a client to interact with a specific subdirectory.\n\n        The subdirectory need not already exist.\n\n        :param str directory_name:\n            The name of the subdirectory.\n        :returns: A Directory Client.\n        :rtype: ~azure.storage.fileshare.ShareDirectoryClient\n\n        .. admonition:: Example:\n\n            .. literalinclude:: ../samples/file_samples_directory.py\n                :start-after: [START get_subdirectory_client]\n                :end-before: [END get_subdirectory_client]\n                :language: python\n                :dedent: 12\n                :caption: Gets the subdirectory client.\n        \"\"\"\n        _assert_not_file_id_addressed(self.file_id)\n        directory_path = directory_name\n        if self.directory_path:\n            directory_path = self.directory_path.rstrip(\"/\") + \"/\" + directory_name\n\n        _pipeline = Pipeline(\n            transport=TransportWrapper(self._pipeline._transport),  # pylint: disable=protected-access\n            policies=self._pipeline._impl_policies,  # pylint: disable=protected-access\n        )\n        return ShareDirectoryClient(\n            self.url,\n            share_name=self.share_name,\n            directory_path=directory_path,\n            snapshot=self.snapshot,\n            credential=self.credential,\n            token_intent=self.file_request_intent,\n            api_version=self.api_version,\n            _hosts=self._hosts,\n            _configuration=self._config,\n            _pipeline=_pipeline,\n            _location_mode=self._location_mode,\n            allow_trailing_dot=self.allow_trailing_dot,\n            allow_source_trailing_dot=self.allow_source_trailing_dot,\n            **kwargs,\n        )\n\n    @distributed_trace\n    def create_directory(self, **kwargs: Any) -> Dict[str, Any]:\n        \"\"\"Creates a new directory under the directory referenced by the client.\n\n        :keyword file_attributes:\n            The file system attributes for files and directories.\n            If not set, the default value would be \"none\" and the attributes will be set to \"Archive\".\n            Here is an example for when the var type is str: 'Temporary|Archive'.\n            file_attributes value is not case sensitive.\n        :paramtype file_attributes: str or ~azure.storage.fileshare.NTFSAttributes or None\n        :keyword file_creation_time: Creation time for the directory.\n        :paramtype file_creation_time: str or ~datetime.datetime or None\n        :keyword file_last_write_time: Last write time for the directory.\n        :paramtype file_last_write_time: str or ~datetime.datetime or None\n        :keyword str file_permission:\n            If specified the permission (security descriptor) shall be set\n            for the directory/file. This header can be used if Permission size is\n            <= 8KB, else file-permission-key header shall be used.\n            Default value: Inherit. If SDDL is specified as input, it must have owner, group and dacl.\n            Note: Only one of the file-permission or file-permission-key should be specified.\n        :keyword str file_permission_key:\n            Key of the permission to be set for the directory/file.\n            Note: Only one of the file-permission or file-permission-key should be specified.\n        :keyword file_permission_format:\n            Specifies the format in which the permission is returned. If not specified, SDDL will be the default.\n        :paramtype file_permission_format: Literal['sddl', 'binary']\n        :keyword file_change_time:\n            Change time for the directory. If not specified, change time will be set to the current date/time.\n\n            .. versionadded:: 12.8.0\n\n                This parameter was introduced in API version '2021-06-08'.\n\n        :paramtype file_change_time: str or ~datetime.datetime\n        :keyword metadata:\n            Name-value pairs associated with the directory as metadata.\n        :paramtype metadata: Optional[dict[str, str]]\n        :keyword str owner:\n            NFS only. The owner of the directory.\n        :keyword str group:\n            NFS only. The owning group of the directory.\n        :keyword str file_mode:\n            NFS only. The file mode of the directory.\n        :keyword file_property_semantics:\n            SMB only. Specifies permissions to be configured. Default value is None.\n            If not specified or None is passed, New will be the default. Possible values are:\n\n                New - forcefully add the ARCHIVE attribute flag and alter the permissions specified in\n                x-ms-file-permission to inherit missing permissions from the parent.\n\n                Restore - apply changes without further modification.\n\n        :paramtype file_property_semantics: Optional[Literal[\"New\", \"Restore\"]]\n        :keyword int timeout:\n            Sets the server-side timeout for the operation in seconds. For more details see\n            https://learn.microsoft.com/rest/api/storageservices/setting-timeouts-for-file-service-operations.\n            This value is not tracked or validated on the client. To configure client-side network timesouts\n            see `here <https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-share\n            #other-client--per-operation-configuration>`__.\n        :returns: Directory-updated property dict (Etag and last modified).\n        :rtype: dict[str, Any]\n\n        .. admonition:: Example:\n\n            .. literalinclude:: ../samples/file_samples_directory.py\n                :start-after: [START create_directory]\n                :end-before: [END create_directory]\n                :language: python\n                :dedent: 12\n                :caption: Creates a directory.\n        \"\"\"\n        _assert_not_file_id_addressed(self.file_id)\n        timeout = kwargs.pop(\"timeout\", None)\n        metadata = kwargs.pop(\"metadata\", None)\n        headers = kwargs.pop(\"headers\", {})\n        headers.update(add_metadata_headers(metadata))\n\n        file_attributes = kwargs.pop(\"file_attributes\", None)\n        file_creation_time = kwargs.pop(\"file_creation_time\", None)\n        file_last_write_time = kwargs.pop(\"file_last_write_time\", None)\n        file_change_time = kwargs.pop(\"file_change_time\", None)\n        file_permission = kwargs.pop(\"file_permission\", None)\n        file_permission_key = kwargs.pop(\"file_permission_key\", None)\n        file_permission = _get_file_permission(file_permission, file_permission_key, None)\n\n        try:\n            return cast(\n                Dict[str, Any],\n                self._client.directory.create(\n                    file_attributes=str(file_attributes) if file_attributes is not None else file_attributes,\n                    file_creation_time=_datetime_to_str(file_creation_time),\n                    file_last_write_time=_datetime_to_str(file_last_write_time),\n                    file_change_time=_datetime_to_str(file_change_time),\n                    file_permission=file_permission,\n                    file_permission_key=file_permission_key,\n                    timeout=timeout,\n                    cls=return_response_headers,\n                    headers=headers,\n                    allow_trailing_dot=self.allow_trailing_dot,\n                    file_request_intent=self.file_request_intent,\n                    **kwargs,\n                ),\n            )\n        except HttpResponseError as error:\n            process_storage_error(error)\n\n    @distributed_trace\n    def delete_directory(self, **kwargs: Any) -> None:\n        \"\"\"Marks the directory for deletion. The directory is\n        later deleted during garbage collection.\n\n        :keyword int timeout:\n            Sets the server-side timeout for the operation in seconds. For more details see\n            https://learn.microsoft.com/rest/api/storageservices/setting-timeouts-for-file-service-operations.\n            This value is not tracked or validated on the client. To configure client-side network timesouts\n            see `here <https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/storage/azure-storage-file-share\n            #other-client--per-operation-configuration>`__.\n        :rtype: None\n\n        .. admonition:: Example:\n\n            .. literalinclude:: ../samples/file_samples_directory.py\n                :start-after: [START delete_directory]\n                :end-before: [END delete_directory]\n                :language: python\n                :dedent: 12\n                :caption: Deletes a directory.\n        \"\"\"\n        _assert_not_file_id_addressed(self.file_id)\n        timeout = kwargs.pop(\"timeout\", None)\n        try:\n            self._client.directory.delete(\n                timeout=timeout,\n                allow_trailing_dot=self.allow_trailing_dot,\n                file_request_intent=self.file_request_intent,\n                **kwargs,\n            )\n        except HttpResponseError as error:\n            process_storage_error(error)\n\n    @distributed_trace\n    def rename_directory(self, new_name: str, **kwargs: Any) -> \"ShareDirectoryClient\":\n        \"\"\"\n        Rename the source directory.\n\n        :param str new_name:\n            The new directory name.\n        :keyword int timeout:\n            Sets the server-side timeout for the operation in seconds. For more details see\n            https://learn.microsoft.com/rest/api/storageservices/setting-timeouts-for-file-service-operations.",
+      "contentHash": "54073b399217520add04c5191148b9b714296b292998dd07ffec9b550c896e8b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client.py",
+      "startLine": 1,
+      "endLine": 482,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_download.py",
+      "text": "# -------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for\n# license information.\n# --------------------------------------------------------------------------\n\nimport sys\nimport threading\nimport warnings\nfrom io import BytesIO\nfrom typing import Any, Callable, Generator, IO, Iterator, Optional, Tuple, TYPE_CHECKING\n\nfrom azure.core.exceptions import HttpResponseError, ResourceModifiedError\nfrom azure.core.tracing.common import with_current_context\nfrom ._shared.request_handlers import validate_and_format_range_headers\nfrom ._shared.response_handlers import parse_length_from_content_range, process_storage_error\nfrom ._shared.constants import DEFAULT_MAX_CONCURRENCY\nfrom ._shared.validation import is_md5_validation, CV_TYPE_PARSED\n\nif TYPE_CHECKING:\n    from ._generated.operations import FileOperations\n    from ._models import FileProperties\n    from ._shared.models import StorageConfiguration\n\n\ndef process_content(data: Any) -> bytes:\n    if data is None:\n        raise ValueError(\"Response cannot be None.\")\n\n    try:\n        return b\"\".join(list(data))\n    except Exception as error:\n        raise HttpResponseError(message=\"Download stream interrupted.\", response=data.response, error=error) from error\n\n\nclass _ChunkDownloader:  # pylint: disable=too-many-instance-attributes\n    def __init__(\n        self,\n        client: \"FileOperations\",\n        total_size: int,\n        chunk_size: int,\n        current_progress: int,\n        start_range: int,\n        end_range: int,\n        validate_content: CV_TYPE_PARSED,\n        etag: str,\n        stream: Any = None,\n        parallel: Optional[int] = None,\n        progress_hook: Optional[Callable[[int, Optional[int]], None]] = None,\n        **kwargs: Any,\n    ) -> None:\n        self.client = client\n        self.etag = etag\n        # Information on the download range/chunk size\n        self.chunk_size = chunk_size\n        self.total_size = total_size\n        self.start_index = start_range\n        self.end_index = end_range\n\n        # The destination that we will write to\n        self.stream = stream\n        self.stream_lock = threading.Lock() if parallel else None\n        self.progress_lock = threading.Lock() if parallel else None\n        self.progress_hook = progress_hook\n\n        # For a parallel download, the stream is always seekable, so we note down the current position\n        # in order to seek to the right place when out-of-order chunks come in\n        self.stream_start = stream.tell() if parallel else 0\n\n        # Download progress so far\n        self.progress_total = current_progress\n\n        # Parameters for each get operation\n        self.validate_content = validate_content\n        self.request_options = kwargs\n\n    def _calculate_range(self, chunk_start: int) -> Tuple[int, int]:\n        if chunk_start + self.chunk_size > self.end_index:\n            chunk_end = self.end_index\n        else:\n            chunk_end = chunk_start + self.chunk_size\n        return chunk_start, chunk_end\n\n    def get_chunk_offsets(self) -> Generator[int, None, None]:\n        index = self.start_index\n        while index < self.end_index:\n            yield index\n            index += self.chunk_size\n\n    def process_chunk(self, chunk_start: int) -> None:\n        chunk_start, chunk_end = self._calculate_range(chunk_start)\n        chunk_data = self._download_chunk(chunk_start, chunk_end - 1)\n        length = chunk_end - chunk_start\n        if length > 0:\n            self._write_to_stream(chunk_data, chunk_start)\n            self._update_progress(length)\n\n    def yield_chunk(self, chunk_start: int) -> bytes:\n        chunk_start, chunk_end = self._calculate_range(chunk_start)\n        return self._download_chunk(chunk_start, chunk_end - 1)\n\n    def _update_progress(self, length: int) -> None:\n        if self.progress_lock:\n            with self.progress_lock:  # pylint: disable=not-context-manager\n                self.progress_total += length\n        else:\n            self.progress_total += length\n\n        if self.progress_hook:\n            self.progress_hook(self.progress_total, self.total_size)\n\n    def _write_to_stream(self, chunk_data: bytes, chunk_start: int) -> None:\n        if self.stream_lock:\n            with self.stream_lock:  # pylint: disable=not-context-manager\n                self.stream.seek(self.stream_start + (chunk_start - self.start_index))\n                self.stream.write(chunk_data)\n        else:\n            self.stream.write(chunk_data)\n\n    def _download_chunk(self, chunk_start: int, chunk_end: int) -> bytes:\n        range_header, range_validation = validate_and_format_range_headers(\n            chunk_start, chunk_end, check_content_md5=is_md5_validation(self.validate_content)\n        )\n\n        try:\n            response: Any = None\n            _, response = self.client.download(\n                range=range_header,\n                range_get_content_md5=range_validation,\n                validate_content=self.validate_content,\n                data_stream_total=self.total_size,\n                download_stream_current=self.progress_total,\n                **self.request_options,\n            )\n            if response.properties.etag != self.etag:\n                raise ResourceModifiedError(message=\"The file has been modified while downloading.\")\n\n        except HttpResponseError as error:\n            process_storage_error(error)\n\n        chunk_data = process_content(response)\n        return chunk_data\n\n\nclass _ChunkIterator:\n    \"\"\"Iterator for chunks in file download stream.\"\"\"\n\n    def __init__(self, size: int, content: bytes, downloader: Optional[_ChunkDownloader], chunk_size: int) -> None:\n        self.size = size\n        self._chunk_size = chunk_size\n        self._current_content = content\n        self._iter_downloader = downloader\n        self._iter_chunks: Optional[Generator[int, None, None]] = None\n        self._complete = size == 0\n\n    def __len__(self) -> int:\n        return self.size\n\n    def __iter__(self) -> Iterator[bytes]:\n        return self\n\n    def __next__(self) -> bytes:\n        if self._complete:\n            raise StopIteration(\"Download complete\")\n        if not self._iter_downloader:\n            # cut the data obtained from initial GET into chunks\n            if len(self._current_content) > self._chunk_size:\n                return self._get_chunk_data()\n            self._complete = True\n            return self._current_content\n\n        if not self._iter_chunks:\n            self._iter_chunks = self._iter_downloader.get_chunk_offsets()\n\n        # initial GET result still has more than _chunk_size bytes of data\n        if len(self._current_content) >= self._chunk_size:\n            return self._get_chunk_data()\n\n        try:\n            chunk = next(self._iter_chunks)\n            self._current_content += self._iter_downloader.yield_chunk(chunk)\n        except StopIteration as e:\n            self._complete = True\n            if self._current_content:\n                return self._current_content\n            raise e\n\n        return self._get_chunk_data()\n\n    next = __next__  # Python 2 compatibility.\n\n    def _get_chunk_data(self) -> bytes:\n        chunk_data = self._current_content[: self._chunk_size]\n        self._current_content = self._current_content[self._chunk_size :]\n        return chunk_data\n\n\nclass StorageStreamDownloader:  # pylint: disable=too-many-instance-attributes\n    \"\"\"A streaming object to download from Azure Storage.\"\"\"\n\n    name: Optional[str]\n    \"\"\"The name of the file being downloaded.\"\"\"\n    path: Optional[str]\n    \"\"\"The full path of the file.\"\"\"\n    share: str\n    \"\"\"The name of the share where the file is.\"\"\"\n    properties: \"FileProperties\"\n    \"\"\"The properties of the file being downloaded. If only a range of the data is being\n        downloaded, this will be reflected in the properties.\"\"\"\n    size: int\n    \"\"\"The size of the total data in the stream. This will be the byte range if specified,\n        otherwise the total size of the file.\"\"\"\n\n    def __init__(\n        self,\n        client: \"FileOperations\" = None,  # type: ignore [assignment]\n        config: \"StorageConfiguration\" = None,  # type: ignore [assignment]\n        start_range: Optional[int] = None,\n        end_range: Optional[int] = None,\n        validate_content: CV_TYPE_PARSED = None,\n        max_concurrency: Optional[int] = None,\n        name: Optional[str] = None,\n        path: Optional[str] = None,\n        share: str = None,  # type: ignore [assignment]\n        encoding: Optional[str] = None,\n        **kwargs: Any,\n    ) -> None:\n        self.name = name\n        self.path = path\n        self.share = share\n        self.size = 0\n\n        self._client = client\n        self._config = config\n        self._start_range = start_range\n        self._end_range = end_range\n        self._max_concurrency = max_concurrency if max_concurrency is not None else DEFAULT_MAX_CONCURRENCY\n        self._encoding = encoding\n        self._validate_content = validate_content\n        self._progress_hook = kwargs.pop(\"progress_hook\", None)\n        self._request_options = kwargs\n        self._location_mode = None\n        self._download_complete = False\n        self._current_content = b\"\"\n        self._file_size = 0\n        self._response = None\n        self._etag = \"\"\n\n        # The service only provides transactional MD5s for chunks under 4MB.\n        # If validate_content is using MD5, get only self.MAX_CHUNK_GET_SIZE for the first\n        # chunk so a transactional MD5 can be retrieved.\n        self._first_get_size = (\n            self._config.max_single_get_size\n            if not is_md5_validation(self._validate_content)\n            else self._config.max_chunk_get_size\n        )\n\n        initial_request_start = self._start_range or 0\n        if self._end_range is not None and self._end_range - initial_request_start < self._first_get_size:\n            initial_request_end = self._end_range\n        else:\n            initial_request_end = initial_request_start + self._first_get_size - 1\n\n        self._initial_range = (initial_request_start, initial_request_end)\n\n        self._response = self._initial_request()\n        self.properties = self._response.properties\n        self.properties.name = self.name  # type: ignore[assignment]\n        self.properties.path = self.path\n        self.properties.share = self.share\n\n        # Set the content length to the download size instead of the size of\n        # the last range\n        self.properties.size = self.size\n\n        # Overwrite the content range to the user requested range\n        self.properties.content_range = f\"bytes {self._start_range}-{self._end_range}/{self._file_size}\"\n\n        # Overwrite the content MD5 as it is the MD5 for the last range instead\n        # of the stored MD5\n        # TODO: Set to the stored MD5 when the service returns this\n        self.properties.content_md5 = None  # type: ignore [attr-defined]\n\n        if self.size == 0:\n            self._current_content = b\"\"\n        else:\n            self._current_content = process_content(self._response)\n\n    def __len__(self) -> int:\n        return self.size\n\n    def _initial_request(self):\n        range_header, range_validation = validate_and_format_range_headers(\n            self._initial_range[0],\n            self._initial_range[1],\n            start_range_required=False,\n            end_range_required=False,\n            check_content_md5=is_md5_validation(self._validate_content),\n        )\n\n        try:\n            location_mode, response = self._client.download(\n                range=range_header,\n                range_get_content_md5=range_validation,\n                validate_content=self._validate_content,\n                data_stream_total=None,\n                download_stream_current=0,\n                **self._request_options,\n            )\n\n            # Check the location we read from to ensure we use the same one\n            # for subsequent requests.\n            self._location_mode = location_mode\n\n            # Parse the total file size and adjust the download size if ranges\n            # were specified\n            self._file_size = parse_length_from_content_range(response.properties.content_range)\n            if self._file_size is None:\n                raise ValueError(\"Required Content-Range response header is missing or malformed.\")\n\n            if self._end_range is not None:\n                # Use the end range index unless it is over the end of the file\n                self.size = min(self._file_size, self._end_range - self._start_range + 1)\n            elif self._start_range is not None:\n                self.size = self._file_size - self._start_range\n            else:\n                self.size = self._file_size\n\n        except HttpResponseError as error:\n            if self._start_range is None and error.response and error.response.status_code == 416:\n                # Get range will fail on an empty file. If the user did not\n                # request a range, do a regular get request in order to get\n                # any properties.\n                try:\n                    _, response = self._client.download(\n                        validate_content=self._validate_content,\n                        data_stream_total=0,\n                        download_stream_current=0,\n                        **self._request_options,\n                    )\n                except HttpResponseError as e:\n                    process_storage_error(e)\n\n                # Set the download size to empty\n                self.size = 0\n                self._file_size = 0\n            else:\n                process_storage_error(error)\n\n        # If the file is small, the download is complete at this point.\n        # If file size is large, download the rest of the file in chunks.\n        if response.properties.size == self.size:\n            self._download_complete = True\n        self._etag = response.properties.etag\n        return response\n\n    def chunks(self) -> Iterator[bytes]:\n        \"\"\"\n        Iterate over chunks in the download stream.\n\n        :return: An iterator of the chunks in the download stream.\n        :rtype: Iterator[bytes]\n        \"\"\"\n        if self.size == 0 or self._download_complete:\n            iter_downloader = None\n        else:\n            data_end = self._file_size\n            if self._end_range is not None:\n                # Use the end range index unless it is over the end of the file\n                data_end = min(self._file_size, self._end_range + 1)\n            iter_downloader = _ChunkDownloader(\n                client=self._client,\n                total_size=self.size,\n                chunk_size=self._config.max_chunk_get_size,\n                current_progress=self._first_get_size,\n                start_range=self._initial_range[1] + 1,  # start where the first download ended\n                end_range=data_end,\n                stream=None,\n                parallel=False,\n                validate_content=self._validate_content,\n                use_location=self._location_mode,\n                etag=self._etag,\n                **self._request_options,\n            )\n        return _ChunkIterator(\n            size=self.size,\n            content=self._current_content,\n            downloader=iter_downloader,\n            chunk_size=self._config.max_chunk_get_size,\n        )\n\n    def readall(self) -> bytes:\n        \"\"\"Download the contents of this file.\n\n        This operation is blocking until all data is downloaded.\n        :return: The entire blob content as bytes.\n        :rtype: bytes\n        \"\"\"\n        stream = BytesIO()\n        self.readinto(stream)\n        data = stream.getvalue()\n        if self._encoding:\n            return data.decode(self._encoding)  # type: ignore [return-value]\n        return data\n\n    def content_as_bytes(self, max_concurrency=None):\n        \"\"\"DEPRECATED: Download the contents of this file.\n\n        This operation is blocking until all data is downloaded.\n\n        This method is deprecated, use func:`readall` instead.\n\n        :param int max_concurrency:\n            The number of parallel connections with which to download.\n        :return: The contents of the file as bytes.\n        :rtype: bytes\n        \"\"\"\n        warnings.warn(\"content_as_bytes is deprecated, use readall instead\", DeprecationWarning)\n        self._max_concurrency = max_concurrency if max_concurrency is not None else DEFAULT_MAX_CONCURRENCY\n        return self.readall()\n\n    def content_as_text(self, max_concurrency=None, encoding=\"UTF-8\"):\n        \"\"\"DEPRECATED: Download the contents of this file, and decode as text.\n\n        This operation is blocking until all data is downloaded.\n\n        This method is deprecated, use func:`readall` instead.\n\n        :param int max_concurrency:\n            The number of parallel connections with which to download.\n        :param str encoding:\n            Test encoding to decode the downloaded bytes. Default is UTF-8.\n        :return: The contents of the file as a str.\n        :rtype: str\n        \"\"\"\n        warnings.warn(\"content_as_text is deprecated, use readall instead\", DeprecationWarning)\n        self._max_concurrency = max_concurrency if max_concurrency is not None else DEFAULT_MAX_CONCURRENCY\n        self._encoding = encoding\n        return self.readall()\n\n    def readinto(self, stream: IO[bytes]) -> int:\n        \"\"\"Download the contents of this file to a stream.\n\n        :param IO[bytes] stream:\n            The stream to download to. This can be an open file-handle,\n            or any writable stream. The stream must be seekable if the download\n            uses more than one parallel connection.\n        :returns: The number of bytes read.\n        :rtype: int\n        \"\"\"\n        # The stream must be seekable if parallel download is required\n        parallel = self._max_concurrency > 1\n        if parallel:\n            error_message = \"Target stream handle must be seekable.\"\n            if sys.version_info >= (3,) and not stream.seekable():\n                raise ValueError(error_message)\n\n            try:\n                stream.seek(stream.tell())\n            except (NotImplementedError, AttributeError) as exc:\n                raise ValueError(error_message) from exc\n\n        # Write the content to the user stream\n        stream.write(self._current_content)\n        if self._progress_hook:\n            self._progress_hook(len(self._current_content), self.size)\n\n        if self._download_complete:\n            return self.size\n\n        data_end = self._file_size\n        if self._end_range is not None:\n            # Use the length unless it is over the end of the file\n            data_end = min(self._file_size, self._end_range + 1)\n\n        downloader = _ChunkDownloader(\n            client=self._client,\n            total_size=self.size,\n            chunk_size=self._config.max_chunk_get_size,\n            current_progress=self._first_get_size,\n            start_range=self._initial_range[1] + 1,  # Start where the first download ended\n            end_range=data_end,\n            stream=stream,\n            parallel=parallel,\n            validate_content=self._validate_content,\n            use_location=self._location_mode,\n            progress_hook=self._progress_hook,\n            etag=self._etag,\n            **self._request_options,\n        )\n        if parallel:\n            import concurrent.futures\n\n            with concurrent.futures.ThreadPoolExecutor(self._max_concurrency) as executor:\n                list(executor.map(with_current_context(downloader.process_chunk), downloader.get_chunk_offsets()))\n        else:\n            for chunk in downloader.get_chunk_offsets():\n                downloader.process_chunk(chunk)\n        return self.size\n\n    def download_to_stream(self, stream, max_concurrency=None):\n        \"\"\"DEPRECATED: Download the contents of this file to a stream.\n\n        This method is deprecated, use func:`readinto` instead.\n\n        :param IO stream:\n            The stream to download to. This can be an open file-handle,\n            or any writable stream. The stream must be seekable if the download\n            uses more than one parallel connection.\n        :param int max_concurrency:\n            The number of parallel connections with which to download.\n        :returns: The properties of the downloaded file.\n        :rtype: Any\n        \"\"\"\n        warnings.warn(\"download_to_stream is deprecated, use readinto instead\", DeprecationWarning)\n        self._max_concurrency = max_concurrency if max_concurrency is not None else DEFAULT_MAX_CONCURRENCY\n        self.readinto(stream)\n        return self.properties\n",
+      "contentHash": "09cea2d86f028a29a7e6b32776b45f357b44056aff89876b570dc3c2d04812ea",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/azure/storage/fileshare/_download.py",
+      "startLine": 1,
+      "endLine": 518,
+      "kind": "unknown",
+      "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/azure-storage-file-share/pyproject.toml",
+      "text": "# --------------------------------------------------------------------------\n# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License. See License.txt in the project root for license information.\n# Code generated by Microsoft (R) Python Code Generator.\n# Changes may cause incorrect behavior and will be lost if the code is regenerated.\n# --------------------------------------------------------------------------\n\n[build-system]\nrequires = [\"setuptools>=77.0.3\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"azure-storage-file-share\"\nauthors = [\n  { name = \"Microsoft Corporation\", email = \"azpysdkhelp@microsoft.com\" },\n]\ndescription = \"Microsoft Corporation Azure Storage File Share Client Library for Python\"\nlicense = \"MIT\"\nclassifiers = [\n    \"Development Status :: 4 - Beta\",\n    \"Programming Language :: Python\",\n    \"Programming Language :: Python :: 3 :: Only\",\n    \"Programming Language :: Python :: 3\",\n    \"Programming Language :: Python :: 3.10\",\n    \"Programming Language :: Python :: 3.11\",\n    \"Programming Language :: Python :: 3.12\",\n    \"Programming Language :: Python :: 3.13\",\n    \"Programming Language :: Python :: 3.14\",\n]\nrequires-python = \">=3.10\"\nkeywords = [\"azure\", \"azure sdk\"]\n\ndependencies = [\n    \"isodate>=0.6.1\",\n    \"azure-core>=1.38.3\",\n    \"typing-extensions>=4.6.0\",\n    \"cryptography>=2.1.4\",\n]\ndynamic = [\n\"version\", \"readme\"\n]\n\n[project.optional-dependencies]\naio = [\n  \"azure-core[aio]>=1.38.3\",\n]\next-checksums = [\n  \"azure-storage-extensions>=0.1.0,<1.0.0\",\n]\n\n[project.urls]\nrepository = \"https://github.com/Azure/azure-sdk-for-python\"\n\n[tool.setuptools.dynamic]\nversion = {attr = \"azure.storage.fileshare._version.VERSION\"}\nreadme = {file = [\"README.md\", \"CHANGELOG.md\"], content-type = \"text/markdown\"}\n\n[tool.setuptools.packages.find]\nexclude = [\n    \"tests*\",\n    \"generated_tests*\",\n    \"samples*\",\n    \"generated_samples*\",\n    \"doc*\",\n    \"azure\",\n    \"azure.storage\",\n]\n\n[tool.setuptools.package-data]\npytyped = [\"py.typed\"]\n\n[tool.azure-sdk-build]\nmypy = true\npyright = false\ntype_check_samples = true\nblack = true\n\n[tool.azure-sdk-conda]\nin_bundle = true\nbundle_name = \"azure-storage\"\n",
+      "contentHash": "4e45a1e66189c8ca7167c708e2257afba2653aec171c9a6648d983055b68d47a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/pyproject.toml"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/swagger/README.md",
+      "text": "# Azure File Storage for Python\n\n> see https://aka.ms/autorest\n\n### Setup\nInstall Autorest v3\n```ps\nnpm install -g autorest\n```\n\n### Generation\n```ps\ncd <swagger-folder>\nautorest --v3 --python\n```\n\n### Settings\n``` yaml\ninput-file: https://raw.githubusercontent.com/Azure/azure-rest-api-specs/main/specification/storage/data-plane/Microsoft.FileStorage/stable/2026-06-06/file.json\noutput-folder: ../azure/storage/fileshare/_generated\nnamespace: azure.storage.fileshare\nno-namespace-folders: true\nlicense-header: MICROSOFT_MIT_NO_VERSION\nenable-xml: true\nvanilla: true\nclear-output-folder: true\npython: true\nversion-tolerant: false\nmodelerfour:\n    seal-single-value-enum-by-default: true\n```\n\n### Remove x-ms-pageable\nCurrently breaking the latest version of autorest.python\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]..get\n  transform: >\n    if ($[\"x-ms-pageable\"]) { delete $[\"x-ms-pageable\"]; }\n```\n\n### Use strings for dates when python doesn't have enough precision\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.definitions.AccessPolicy.properties\n  transform: >\n    $.Start.format = \"str\";\n    $.Expiry.format = \"str\";\n- from: swagger-document\n  where: $[\"x-ms-paths\"]..responses..headers[\"x-ms-file-last-write-time\"]\n  transform: >\n    $.format = \"str\";\n- from: swagger-document\n  where: $[\"x-ms-paths\"]..responses..headers[\"x-ms-file-change-time\"]\n  transform: >\n    $.format = \"str\";\n- from: swagger-document\n  where: $[\"x-ms-paths\"]..responses..headers[\"x-ms-file-creation-time\"]\n  transform: >\n    $.format = \"str\";\n- from: swagger-document\n  where: $.parameters.FileChangeTime\n  transform: >\n    $.format = \"str\";\n```\n\n### Change new SMB file parameters to use default values\nTODO: Verify these default values are correct\n``` yaml\ndirective:\n- from: swagger-document\n  where: $.parameters.FileCreationTime\n  transform: >\n    $.format = \"str\";\n    $.default = \"now\";\n- from: swagger-document\n  where: $.parameters.FileLastWriteTime\n  transform: >\n    $.format = \"str\";\n    $.default = \"now\";\n- from: swagger-document\n  where: $.parameters.FileAttributes\n  transform: >\n    $.default = \"none\";\n- from: swagger-document\n  where: $.parameters.FilePermission\n  transform: >\n    $.default = \"inherit\";\n```\n\n### Don't include share name, directory, or file name in path - we have direct URIs.\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n    for (const property in $)\n    {\n        if (property.includes('/{shareName}/{directory}/{fileName}'))\n        {\n            $[property][\"parameters\"] = $[property][\"parameters\"].filter(function(param) { return (typeof param['$ref'] === \"undefined\") || (false == param['$ref'].endsWith(\"#/parameters/ShareName\") && false == param['$ref'].endsWith(\"#/parameters/DirectoryPath\") && false == param['$ref'].endsWith(\"#/parameters/FilePath\"))});\n        }\n        else if (property.includes('/{shareName}/{directory}'))\n        {\n            $[property][\"parameters\"] = $[property][\"parameters\"].filter(function(param) { return (typeof param['$ref'] === \"undefined\") || (false == param['$ref'].endsWith(\"#/parameters/ShareName\") && false == param['$ref'].endsWith(\"#/parameters/DirectoryPath\"))});\n        }\n        else if (property.includes('/{shareName}'))\n        {\n            $[property][\"parameters\"] = $[property][\"parameters\"].filter(function(param) { return (typeof param['$ref'] === \"undefined\") || (false == param['$ref'].endsWith(\"#/parameters/ShareName\"))});\n        }\n    }\n```\n\n### Remove x-ms-parameterized-host\n``` yaml\ndirective:\n- from: swagger-document\n  where: $\n  transform: >\n    $[\"x-ms-parameterized-host\"] = undefined;\n```\n\n### Add url parameter to each operation and add url to the path\n``` yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n    for (const property in $)\n    {\n        $[property][\"parameters\"].push({\"$ref\": \"#/parameters/Url\"});\n\n        var oldName = property;\n        // For service operations (where the path is just '/') we need to\n        // remove the '/' at the begining to avoid having an extra '/' in\n        // the final URL.\n        if (property === '/' || property.startsWith('/?'))\n        {\n            var newName = '{url}' + property.substring(1);\n        }\n        else\n        {\n            var newName = '{url}' + property;\n        }\n        $[newName] = $[oldName];\n        delete $[oldName];\n    }\n```\n\n## Remove ShareName, Directory, and FileName - we have direct URIs\n\nThis directive is necessary for Python (also this directive is copied from .net) because we removed our call to\n_format_url_section in our generated code. We also add dummy query parameters to avoid collisions.\n\n```yaml\ndirective:\n- from: swagger-document\n  where: $[\"x-ms-paths\"]\n  transform: >\n   Object.keys($).map(id => {\n     if (id.includes('/{shareName}/{directory}/{fileName}'))\n     {\n       $[id.replace('/{shareName}/{directory}/{fileName}', '?dummyFile')] = $[id];\n       delete $[id];\n     }\n     else if (id.includes('/{shareName}/{directory}'))\n     {\n       $[id.replace('/{shareName}/{directory}', '?dummyDir')] = $[id];\n       delete $[id];\n     }\n     else if (id.includes('/{shareName}'))\n     {\n       $[id.replace('/{shareName}', '?dummyShare')] = $[id];\n       delete $[id];\n     }\n   });\n```\n",
+      "contentHash": "ecef405f04d7c2a1bf012aadc7fd52949893de44c18c22dce86701c6da7b143a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/swagger/README.md"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/tsp-location.yaml",
+      "text": "directory: specification/storage/data-plane/FileStorage\ncommit: 5298b0668542af3e2c47b5770e1f424370c4c977\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "a53b6630ce79d25dd678318a4153349af84fc1309d940c7f433a1174ef24de09",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/storage/azure-storage-file-share/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "01de69a5e2c7cfd15b58a3e1b9e7778912b750f3790ebbf0a9d98756a1083275",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "232a59ba2fed00e7b42bd49c3955671c6a3e7f5076e0409337700d27bc66bfa4",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Module __getattr__ still resolves HandleItem from generated models and emits a DeprecationWarning, while the normal public exports use Handle; unknown names raise AttributeError.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The package initializer outside _generated contains a real dynamic lookup and warning body, with an explicit compatibility note, rather than only re-export scaffolding.",
+        "symbols": [
+          "azure.storage.fileshare.__getattr__"
+        ],
+        "evidence": [
+          {
+            "id": "49736b24e37c6017f41f9915bf677ae6c75e132e0f2629fe75cc42f22a51a514",
+            "startLine": 97,
+            "endLine": 103
+          },
+          {
+            "id": "49736b24e37c6017f41f9915bf677ae6c75e132e0f2629fe75cc42f22a51a514",
+            "startLine": 105,
+            "endLine": 106
+          },
+          {
+            "id": "49736b24e37c6017f41f9915bf677ae6c75e132e0f2629fe75cc42f22a51a514",
+            "startLine": 108,
+            "endLine": 108
+          }
+        ]
+      },
+      {
+        "key": "cc5adf7779535b063e965e970883cef59c9536121ccfa78630b51b1d44fc68ba",
+        "category": "Serialization",
+        "subtype": "Share headers and metadata projected into public properties",
+        "explanation": "deserialize_share_properties calls the metadata deserializer and constructs ShareProperties from that metadata and the response headers.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "_deserialize.py is outside the package's _generated folder and implements the response callback directly.",
+        "symbols": [
+          "deserialize_share_properties"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 17,
+            "endLine": 20
+          }
+        ]
+      },
+      {
+        "key": "a972402dc4a674b7c79de8f0e3299bccfcccc6fd1d9daf73772535d66138e1ab",
+        "category": "Serialization",
+        "subtype": "Directory headers and metadata projected into public properties",
+        "explanation": "deserialize_directory_properties returns a DirectoryProperties instance built from deserialized metadata and response headers.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The concrete response callback lives in _deserialize.py outside _generated and constructs the public model itself.",
+        "symbols": [
+          "deserialize_directory_properties"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 23,
+            "endLine": 28
+          }
+        ]
+      },
+      {
+        "key": "00f71118248348453a861ca0c44ab52e659884b6feffa463e24e3a90368bfc79",
+        "category": "Serialization",
+        "subtype": "File property projection with ranged-response checksum selection",
+        "explanation": "deserialize_file_properties builds public properties from headers and metadata; for a Content-Range response it explicitly uses x-ms-content-md5 for content_settings.content_md5 or clears that field when the header is absent.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The callback outside _generated implements both public-model construction and the explicit ranged-response branch.",
+        "symbols": [
+          "deserialize_file_properties"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 52,
+            "endLine": 60
+          }
+        ]
+      },
+      {
+        "key": "06be53331b4804518f930309bd772ffb856516b4df85e9a1fdeafde39511e21f",
+        "category": "SSE / streaming",
+        "subtype": "Sync and async iterator wrapper carrying download metadata",
+        "explanation": "deserialize_file_stream returns the response location mode and a stream carrying FileProperties. If the returned iterator lacks properties, _StreamWrapper forwards synchronous and asynchronous iteration while storing the properties and raw HTTP response.",
+        "pattern": "download-stream-response-wrapper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both the concrete iterator adapter and the callback branch are implemented outside _generated; this is not a generated stream or an inferred dependency feature.",
+        "symbols": [
+          "_StreamWrapper",
+          "deserialize_file_stream"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 31,
+            "endLine": 32
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 34,
+            "endLine": 37
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 39,
+            "endLine": 40
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 42,
+            "endLine": 43
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 45,
+            "endLine": 46
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 48,
+            "endLine": 49
+          },
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 63,
+            "endLine": 77
+          }
+        ]
+      },
+      {
+        "key": "a113796357f146680eb1c5f555fe845a643394b63c44dd82ba1758bd7433ad9d",
+        "category": "Serialization",
+        "subtype": "Permission envelope unwrapped to scalar",
+        "explanation": "deserialize_permission exposes the response object's permission member as the callback's optional string result.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This response projection is implemented in _deserialize.py outside the generated folder.",
+        "symbols": [
+          "deserialize_permission"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 81,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "1c075a6bd1dc0acf181925b6d55aba818083148cd1bc64a22f10412bc77baa18",
+        "category": "Serialization",
+        "subtype": "Permission key exposed from a response header",
+        "explanation": "deserialize_permission_key returns x-ms-file-permission-key from the headers, or None when the response, headers or key is absent.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The callback outside _generated explicitly selects the header and handles missing inputs.",
+        "symbols": [
+          "deserialize_permission_key"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 88,
+            "endLine": 93
+          }
+        ]
+      },
+      {
+        "key": "479e491ba25e39fb54c4498e885f6eb235707faa4f5ca908ab05432d6d4ed6d6",
+        "category": "Serialization",
+        "subtype": "Hard-link wire names decoded into public models",
+        "explanation": "deserialize_hard_links maps a possibly absent generated hard-link list to public HardLink objects, defaults absent name content to an empty string and percent-decodes names only when the wire encoded flag is set.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The code outside _generated iterates generated models and explicitly reconstructs differently shaped public models.",
+        "symbols": [
+          "deserialize_hard_links"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 96,
+            "endLine": 103
+          }
+        ]
+      },
+      {
+        "key": "5aef2aa3890890173b837bc0d493e7f2d6d4be1d14f0e17e405c03cf6c6dcf2b",
+        "category": "Serialization",
+        "subtype": "Generated range lists exposed as two dictionary lists",
+        "explanation": "get_file_ranges_result maps generated allocated and cleared ranges to separate lists of start/end dictionaries and returns their tuple, using empty lists for absent ranges.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper outside _generated replaces the generated result shape with Python dictionary collections.",
+        "symbols": [
+          "get_file_ranges_result"
+        ],
+        "evidence": [
+          {
+            "id": "74e05a57f14ebaf63db44653ead834738ae0556e82a4e2783580c8e7d8766061",
+            "startLine": 106,
+            "endLine": 113
+          }
+        ]
+      },
+      {
+        "key": "9bde19ed6e9b319f53508f941d6defea17a6504d8579ff1a5744a12f9344c54e",
+        "category": "Convenience methods",
+        "subtype": "Default HTTPS scheme and account URL validation",
+        "explanation": "_parse_url prepends https:// when the input does not start with http, strips trailing slashes, parses it and rejects a missing share name or network location; a non-string-like input becomes ValueError.",
+        "pattern": "client-endpoint-normalization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "_directory_client_helpers.py is outside _generated and implements the normalization and validation branches directly.",
+        "symbols": [
+          "_parse_url"
+        ],
+        "evidence": [
+          {
+            "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96",
+            "startLine": 17,
+            "endLine": 28
+          }
+        ]
+      },
+      {
+        "key": "a808afd09322285c4f1f885c899f0489943994d8358975c024109740b81e0b78",
+        "category": "Serialization",
+        "subtype": "Encoded share and directory URL components",
+        "explanation": "The URL formatter UTF-8-encodes string share names, quotes the share and directory path, appends the stored query and delegates to a file-ID URL formatter when an ID is supplied. ShareDirectoryClient._format_url passes the selected hostname and bound resource fields to it.",
+        "pattern": "url-component-encoding",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The formatter and its client integration are outside _generated and explicitly assemble the encoded endpoint rather than relying on a generated path template.",
+        "symbols": [
+          "_directory_client_helpers._format_url",
+          "ShareDirectoryClient._format_url"
+        ],
+        "evidence": [
+          {
+            "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96",
+            "startLine": 31,
+            "endLine": 46
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 211,
+            "endLine": 211
+          }
+        ]
+      },
+      {
+        "key": "fdae25faf6352347bd173352c8bc9b43347e0acef8cc0642939d559719a2b694",
+        "category": "Convenience methods",
+        "subtype": "Full directory URL decomposed into constructor inputs",
+        "explanation": "_from_directory_url normalizes and parses the supplied URL, extracts query/snapshot and file-ID information, unquotes the share name and suppresses the directory path for ID addressing. from_directory_url constructs the client from these components and the supplied credential.",
+        "pattern": "resource-identifier-parser",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper's parsing body and the classmethod mapping its result into public constructor arguments are both outside _generated.",
+        "symbols": [
+          "_from_directory_url",
+          "ShareDirectoryClient.from_directory_url"
+        ],
+        "evidence": [
+          {
+            "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96",
+            "startLine": 49,
+            "endLine": 65
+          },
+          {
+            "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96",
+            "startLine": 67,
+            "endLine": 67
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 192,
+            "endLine": 201
+          }
+        ]
+      },
+      {
+        "key": "e8735c7a463892eecb81c7f918a9286bf4a46d5e887f301516917ef92c0010c6",
+        "category": "Auth",
+        "subtype": "Credential presence and token-intent constructor validation",
+        "explanation": "ShareDirectoryClient.__init__ requires token_intent when the credential exposes get_token, rejects construction without either a parsed SAS token or a credential and stores token_intent as file_request_intent before creating its generated client.",
+        "pattern": "input-validation-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public client lives outside _generated, imports its internal FileClient from _generated and implements these credential-dependent validation branches before constructing it.",
+        "symbols": [
+          "ShareDirectoryClient.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 115,
+            "endLine": 126
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 128,
+            "endLine": 137
+          }
+        ]
+      },
+      {
+        "key": "766a401fa44221b70db71acffda04f3805582667c5c555129e59641401ba7954",
+        "category": "Convenience methods",
+        "subtype": "Context manager and explicit close for the internal client",
+        "explanation": "The directory client enters the internal client while returning the public wrapper and forwards context exit and close to the internal client.",
+        "pattern": "owned-resource-disposal",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These lifecycle methods are concrete public-wrapper code outside _generated, not generated support modules.",
+        "symbols": [
+          "ShareDirectoryClient.__enter__",
+          "ShareDirectoryClient.__exit__",
+          "ShareDirectoryClient.close"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 139,
+            "endLine": 141
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 143,
+            "endLine": 144
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 146,
+            "endLine": 148
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 150,
+            "endLine": 153
+          }
+        ]
+      },
+      {
+        "key": "812be581c63481ecc47d20dff1b3d76603bba55c676f57517662a979149820be",
+        "category": "Auth",
+        "subtype": "Connection string mapped to directory client inputs",
+        "explanation": "from_connection_string obtains the account endpoint, secondary hostname and credential from parse_connection_str for the file service, supplies the secondary hostname only when not explicitly configured and constructs the resource-scoped client.",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This classmethod outside _generated explicitly maps parsed connection settings into the public wrapper constructor.",
+        "symbols": [
+          "ShareDirectoryClient.from_connection_string"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 249,
+            "endLine": 252
+          }
+        ]
+      },
+      {
+        "key": "1a7da2cd2d331cbf6c8d7caacd09ae74e0e36af87e7fd124125e5c2c5623ced1",
+        "category": "Convenience methods",
+        "subtype": "File subclient sharing resource and pipeline settings",
+        "explanation": "get_file_client calls the file-ID-addressing guard, prefixes the parent directory path, creates a pipeline using the parent's policies and wrapped transport and passes the parent's credential, snapshot, intent, version, location and trailing-dot options to ShareFileClient.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public client outside _generated implements the child path and pipeline/configuration propagation itself.",
+        "symbols": [
+          "ShareDirectoryClient.get_file_client"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 263,
+            "endLine": 265
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 267,
+            "endLine": 286
+          }
+        ]
+      },
+      {
+        "key": "bb5e5afab367a9fb14f9071a16b04cb6409d31a7eff6ac13ff39c860f4bad2db",
+        "category": "Convenience methods",
+        "subtype": "Subdirectory client sharing resource and pipeline settings",
+        "explanation": "get_subdirectory_client calls the file-ID-addressing guard, extends the parent directory path and passes a pipeline with the parent's policies and wrapped transport together with inherited authentication and resource options to a new ShareDirectoryClient.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This resource factory outside _generated builds the child path and explicitly propagates parent configuration.",
+        "symbols": [
+          "ShareDirectoryClient.get_subdirectory_client"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 307,
+            "endLine": 310
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 312,
+            "endLine": 331
+          }
+        ]
+      },
+      {
+        "key": "fba13fc48f25b4373e10c8048611c0e7841a4ba14fb244e600c0ab8e8099b759",
+        "category": "Convenience methods",
+        "subtype": "Directory create keyword options converted to wire inputs",
+        "explanation": "create_directory extracts metadata and file attributes, times and permission options from kwargs, adds metadata headers, formats attributes and timestamps, resolves the permission input and uses a response-header callback for the generated create call.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper outside _generated explicitly transforms the public keyword options around its internal generated operation; unsupplied formatter implementations are not inferred.",
+        "symbols": [
+          "ShareDirectoryClient.create_directory"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 406,
+            "endLine": 408
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 410,
+            "endLine": 416
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 418,
+            "endLine": 437
+          }
+        ]
+      },
+      {
+        "key": "5bfee4a26b649bbc83c4cf7b9860f9ac6af3efa41ff552a727f3168e6a882aef",
+        "category": "Convenience methods",
+        "subtype": "Client-bound request intent and trailing-dot parameters",
+        "explanation": "The directory create and delete operations supply allow_trailing_dot and file_request_intent from fields stored on the client rather than requiring these arguments on each generated operation call.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper outside _generated stores these settings in construction and explicitly forwards them in both operation bodies.",
+        "symbols": [
+          "ShareDirectoryClient.create_directory",
+          "ShareDirectoryClient.delete_directory"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 130,
+            "endLine": 132
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 431,
+            "endLine": 433
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 464,
+            "endLine": 469
+          }
+        ]
+      },
+      {
+        "key": "1199e073ddc9210a4c91464ec7f3885e669b8513482efe9aee9d74673cf72b49",
+        "category": "Tracing / telemetry",
+        "subtype": "Tracing decorators on public directory operations",
+        "explanation": "The public create_directory, delete_directory and rename_directory methods are explicitly decorated with distributed_trace.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These decorations occur on the wrapper methods outside _generated. The rename finding is limited to its visible decorator, not its uncaptured implementation.",
+        "symbols": [
+          "ShareDirectoryClient.create_directory",
+          "ShareDirectoryClient.delete_directory",
+          "ShareDirectoryClient.rename_directory"
+        ],
+        "evidence": [
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 333,
+            "endLine": 334
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 439,
+            "endLine": 440
+          },
+          {
+            "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+            "startLine": 473,
+            "endLine": 474
+          }
+        ]
+      },
+      {
+        "key": "4a6ececbb31c09fa65a7032e00208617f9be5321826369424b06e9934ccb35f2",
+        "category": "Retry / error handling",
+        "subtype": "Stream consumption failures rewrapped as HTTP errors",
+        "explanation": "process_content rejects a None response and joins the stream's chunks into bytes; exceptions during consumption are rethrown as HttpResponseError with the download-interrupted message, original error and stream response.",
+        "pattern": "status-specific-error-translation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "_download.py is outside _generated and contains the concrete stream-consumption exception translation.",
+        "symbols": [
+          "process_content"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 26,
+            "endLine": 28
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 30,
+            "endLine": 33
+          }
+        ]
+      },
+      {
+        "key": "cd4adbda95f59c4908896eac8a3a2c7a16ae7454fe0d92444300ad5b1b7eaa1a",
+        "category": "Byte range",
+        "subtype": "Range partitioning, integrity guard and synchronized chunk writes",
+        "explanation": "_ChunkDownloader enumerates bounded chunk offsets, sends inclusive range requests with checksum options, checks each response ETag against the initial one and writes chunks at their proper stream offsets under a lock for parallel downloads. It maintains progress totals and calls the progress hook.",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The chunk engine outside _generated supplies its own partitioning, per-chunk requests, ETag comparison, locks, offset writes and progress accounting.",
+        "symbols": [
+          "_ChunkDownloader.__init__",
+          "_ChunkDownloader._calculate_range",
+          "_ChunkDownloader.get_chunk_offsets",
+          "_ChunkDownloader.process_chunk",
+          "_ChunkDownloader.yield_chunk",
+          "_ChunkDownloader._download_chunk",
+          "_ChunkDownloader._write_to_stream",
+          "_ChunkDownloader._update_progress"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 60,
+            "endLine": 64
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 66,
+            "endLine": 68
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 77,
+            "endLine": 82
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 84,
+            "endLine": 88
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 90,
+            "endLine": 96
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 98,
+            "endLine": 100
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 102,
+            "endLine": 107
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 109,
+            "endLine": 110
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 112,
+            "endLine": 118
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 120,
+            "endLine": 123
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 125,
+            "endLine": 136
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 138,
+            "endLine": 139
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 141,
+            "endLine": 142
+          }
+        ]
+      },
+      {
+        "key": "f81ac57b9ac7597eb4e74629cfa1212f4711dc46e0cc02711d1cd825fb51b86a",
+        "category": "Byte range",
+        "subtype": "Checksum-aware first range and logical download properties",
+        "explanation": "StorageStreamDownloader.__init__ chooses the first GET size based on whether MD5 validation is selected, clips the initial range to the requested end, performs the initial request and exposes properties for the logical download rather than only that response range, clearing content_md5.",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public downloader outside _generated calculates the first request range and overwrites the result metadata explicitly.",
+        "symbols": [
+          "StorageStreamDownloader.__init__"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 249,
+            "endLine": 256
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 258,
+            "endLine": 262
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 264,
+            "endLine": 264
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 266,
+            "endLine": 270
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 272,
+            "endLine": 274
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 276,
+            "endLine": 277
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 279,
+            "endLine": 282
+          }
+        ]
+      },
+      {
+        "key": "6f4ea8ab71c55b19d0c4eb6ee12fdeb86efd91c8f62324858fc318ace56e56f5",
+        "category": "Byte range",
+        "subtype": "Initial range sizing with HTTP 416 empty-download fallback",
+        "explanation": "_initial_request retains the response location, derives the logical size from Content-Range and the requested bounds, and records the ETag and completion state. On HTTP 416 when no start range was supplied, it retries without range arguments and sets the logical file and download sizes to zero.",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The downloader outside _generated implements the initial request, header validation and status-specific fallback itself.",
+        "symbols": [
+          "StorageStreamDownloader._initial_request"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 292,
+            "endLine": 299
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 301,
+            "endLine": 309
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 311,
+            "endLine": 313
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 315,
+            "endLine": 319
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 321,
+            "endLine": 327
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 329,
+            "endLine": 342
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 344,
+            "endLine": 348
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 350,
+            "endLine": 355
+          }
+        ]
+      },
+      {
+        "key": "0b4c78cb251e1478c2ca6f222d6521b418c933405b7c57ce2a3f13d683ef00c8",
+        "category": "Byte range",
+        "subtype": "Fixed-size iterator spanning initial and later GET content",
+        "explanation": "chunks builds a downloader for the remaining bounded range and preserves the initial location and ETag. _ChunkIterator drains buffered initial content, fetches subsequent chunks lazily, slices output to the configured chunk size and emits any final remainder.",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory and stateful iterator outside _generated implement buffering and follow-up range orchestration directly.",
+        "symbols": [
+          "StorageStreamDownloader.chunks",
+          "_ChunkIterator.__init__",
+          "_ChunkIterator.__next__",
+          "_ChunkIterator._get_chunk_data"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 148,
+            "endLine": 154
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 162,
+            "endLine": 170
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 172,
+            "endLine": 173
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 175,
+            "endLine": 177
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 179,
+            "endLine": 186
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 188,
+            "endLine": 188
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 192,
+            "endLine": 195
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 364,
+            "endLine": 390
+          }
+        ]
+      },
+      {
+        "key": "d8ddbc28a4f6ef7bc4767cb2dbf08344b93cbe77efab546bd8c478cd8b987d0a",
+        "category": "Convenience methods",
+        "subtype": "Whole download as bytes or decoded text",
+        "explanation": "readall downloads through readinto into a BytesIO buffer and returns its bytes, decoding with the configured encoding when present.",
+        "pattern": "file-or-stream-download-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This helper outside _generated composes the stream transfer and optional decoding into a public whole-content API.",
+        "symbols": [
+          "StorageStreamDownloader.readall"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 399,
+            "endLine": 404
+          }
+        ]
+      },
+      {
+        "key": "707b22942b84171c3b8f44f7513d2a15f2b75cea0c132aad5284b3ded676aa85",
+        "category": "Byte range",
+        "subtype": "Sequential or concurrent transfer into caller-owned stream",
+        "explanation": "readinto requires seekability for parallel downloads, writes the initial buffered content and reports its progress, then transfers remaining ranges sequentially or through a bounded ThreadPoolExecutor. It forwards location, ETag and checksum state and carries tracing context into worker calls.",
+        "pattern": "ranged-download-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The method outside _generated explicitly validates the target stream and schedules range work; it is not just a generated file download.",
+        "symbols": [
+          "StorageStreamDownloader.readinto"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 451,
+            "endLine": 456
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 458,
+            "endLine": 461
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 463,
+            "endLine": 466
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 468,
+            "endLine": 469
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 471,
+            "endLine": 474
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 476,
+            "endLine": 492
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 494,
+            "endLine": 499
+          }
+        ]
+      },
+      {
+        "key": "953ef20fa237bc8fdf62c5264d139cb80cd010645799211cbe269cc4cfe2414b",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "The deprecated content_as_bytes and content_as_text methods preserve per-call concurrency and text-encoding arguments before forwarding to readall. download_to_stream preserves the older stream API, warns, forwards to readinto and returns properties rather than its byte count.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The wrapper outside _generated retains explicit deprecated method bodies with warnings and adaptations to the current read APIs.",
+        "symbols": [
+          "StorageStreamDownloader.content_as_bytes",
+          "StorageStreamDownloader.content_as_text",
+          "StorageStreamDownloader.download_to_stream"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 406,
+            "endLine": 407
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 418,
+            "endLine": 420
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 422,
+            "endLine": 423
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 436,
+            "endLine": 439
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 501,
+            "endLine": 502
+          },
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 515,
+            "endLine": 518
+          }
+        ]
+      },
+      {
+        "key": "4d941ddeff99d98a93d3733f4f91b701c2d58264f68ebf58aed74f1f0f27b271",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "_ChunkIterator retains next as an alias of __next__, explicitly exposing the Python-2-style iteration method name.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The concrete iterator outside _generated contains an explicit compatibility alias beyond its current __next__ implementation.",
+        "symbols": [
+          "_ChunkIterator.next"
+        ],
+        "evidence": [
+          {
+            "id": "da0c25d7bf70afebf57adde5ca765d59265519564191b9c23b57fe4292ae8219",
+            "startLine": 190,
+            "endLine": 190
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "232a59ba2fed00e7b42bd49c3955671c6a3e7f5076e0409337700d27bc66bfa4",
+        "status": "accepted",
+        "reason": "The package initializer explicitly keeps the former HandleItem lookup available via __getattr__, warns on access, and excludes it from normal exports; the compatibility comment and concrete body support Backcompat and a non-generator-addressable earlier API."
+      },
+      {
+        "key": "cc5adf7779535b063e965e970883cef59c9536121ccfa78630b51b1d44fc68ba",
+        "status": "accepted",
+        "reason": "The cited callback in _deserialize.py builds a public ShareProperties value from deserialized metadata and headers outside _generated; this is a concrete response projection, not a generated model implementation."
+      },
+      {
+        "key": "a972402dc4a674b7c79de8f0e3299bccfcccc6fd1d9daf73772535d66138e1ab",
+        "status": "accepted",
+        "reason": "The directory-specific callback independently constructs DirectoryProperties from metadata and response headers; its cited lines, symbol, response-projection pattern and plausible generator opportunity match the supplied source."
+      },
+      {
+        "key": "00f71118248348453a861ca0c44ab52e659884b6feffa463e24e3a90368bfc79",
+        "status": "accepted",
+        "reason": "The file-properties callback constructs the public model and contains a distinct Content-Range branch that selects x-ms-content-md5 or clears the checksum; the proposal accurately treats this as one callback-level response projection."
+      },
+      {
+        "key": "06be53331b4804518f930309bd772ffb856516b4df85e9a1fdeafde39511e21f",
+        "status": "accepted",
+        "reason": "The adapter forwards both iterator protocols, and deserialize_file_stream attaches public file properties and the HTTP response when the generated-returned object cannot carry them; the location-mode return is explicitly visible."
+      },
+      {
+        "key": "a113796357f146680eb1c5f555fe845a643394b63c44dd82ba1758bd7433ad9d",
+        "status": "accepted",
+        "reason": "The handwritten callback selects obj.permission as the public scalar result; its single-field unwrapping is a small but concrete response-shape change, with no additional behavior inferred."
+      },
+      {
+        "key": "1c075a6bd1dc0acf181925b6d55aba818083148cd1bc64a22f10412bc77baa18",
+        "status": "accepted",
+        "reason": "The callback explicitly returns the permission key from the named response header, guarding missing response or headers; the cited source supports header-derived response projection."
+      },
+      {
+        "key": "479e491ba25e39fb54c4498e885f6eb235707faa4f5ca908ab05432d6d4ed6d6",
+        "status": "accepted",
+        "reason": "The function maps generated HardLinkList elements into public HardLink objects and conditionally unquotes their names; model-wire-adapter describes this concrete reusable transformation."
+      },
+      {
+        "key": "5aef2aa3890890173b837bc0d493e7f2d6d4be1d14f0e17e405c03cf6c6dcf2b",
+        "status": "accepted",
+        "reason": "The helper converts generated allocated and clear range collections into separate Python dictionary lists, including empty defaults; the exact public result shape is supported by its cited lines."
+      },
+      {
+        "key": "9bde19ed6e9b319f53508f941d6defea17a6504d8579ff1a5744a12f9344c54e",
+        "status": "revised",
+        "reason": "The code normalizes and validates a constructor endpoint, not a convenience public method; Other is more accurate than Convenience methods because endpoint normalization has no dedicated category. The http-prefix check is literal, not a full scheme validator.",
+        "finding": {
+          "key": "9bde19ed6e9b319f53508f941d6defea17a6504d8579ff1a5744a12f9344c54e",
+          "category": "Other",
+          "subtype": "Client endpoint normalization and validation",
+          "explanation": "_parse_url prepends https:// unless the supplied account URL starts with http, removes trailing slashes, parses it and rejects a missing share name or network location; a non-string-like input raises ValueError.",
+          "pattern": "client-endpoint-normalization",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "_directory_client_helpers.py is outside _generated and contains the URL normalization and validation branches.",
+          "symbols": [
+            "_parse_url"
+          ],
+          "evidence": [
+            {
+              "id": "a36b22719980f9c664132fea89e69a35056a2eb9f7bc194f37a4f3d8142e8b96",
+              "startLine": 17,
+              "endLine": 28
+            }
+          ]
+        }
+      },
+      {
+        "key": "a808afd09322285c4f1f885c899f0489943994d8358975c024109740b81e0b78",
+        "status": "accepted",
+        "reason": "The helper visibly UTF-8-encodes and quotes resource path components, assembles the endpoint and delegates only the file-ID branch; the client passes its bound hostname and resource fields. No behavior of the unsupplied file-ID helper is inferred."
+      },
+      {
+        "key": "fdae25faf6352347bd173352c8bc9b43347e0acef8cc0642939d559719a2b694",
+        "status": "accepted",
+        "reason": "The helper parses a full directory URL into account, share, directory, snapshot and file-ID constructor inputs and the classmethod forwards those parts; the referenced helper bodies for parse_query and _parse_file_id are not needed to establish the visible mapping."
+      },
+      {
+        "key": "e8735c7a463892eecb81c7f918a9286bf4a46d5e887f301516917ef92c0010c6",
+        "status": "accepted",
+        "reason": "The constructor visibly rejects a token credential without token_intent and an invocation without either SAS or credential, then stores the request intent; this is credential-dependent input validation in a wrapper over _generated."
+      },
+      {
+        "key": "766a401fa44221b70db71acffda04f3805582667c5c555129e59641401ba7954",
+        "status": "revised",
+        "reason": "Context entry, exit and close manage ownership of the inner client rather than providing a convenience operation. Other is the available category for this lifecycle behavior; the source does not establish exactly-once disposal.",
+        "finding": {
+          "key": "766a401fa44221b70db71acffda04f3805582667c5c555129e59641401ba7954",
+          "category": "Other",
+          "subtype": "Inner-client lifecycle forwarding",
+          "explanation": "ShareDirectoryClient enters its inner client and returns the public wrapper, and forwards context exit and explicit close to that inner client.",
+          "pattern": "owned-resource-disposal",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The concrete context-manager and close bodies are defined on the public wrapper outside _generated and explicitly forward lifecycle operations to its inner client.",
+          "symbols": [
+            "ShareDirectoryClient.__enter__",
+            "ShareDirectoryClient.__exit__",
+            "ShareDirectoryClient.close"
+          ],
+          "evidence": [
+            {
+              "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+              "startLine": 139,
+              "endLine": 141
+            },
+            {
+              "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+              "startLine": 143,
+              "endLine": 144
+            },
+            {
+              "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+              "startLine": 146,
+              "endLine": 148
+            },
+            {
+              "id": "4745ee9ad53af91a7f2f347cf81c9729066771e3c881bd7c94438c44c85ca376",
+              "startLine": 150,
+              "endLine": 153
+            }
+          ]
+        }
+      },
+      {
+        "key": "812be581c63481ecc47d20dff1b3d76603bba55c676f57517662a979149820be",
+        "status": "accepted",
+        "reason": "The public classmethod explicitly invokes parse_connection_str, keeps an explicitly supplied secondary_hostname, and constructs the client with its parsed endpoint and credential. Its own mapping is established even though the helper implementation was not supplied."
+      },
+      {
+        "key": "1a7da2cd2d331cbf6c8d7caacd09ae74e0e36af87e7fd124125e5c2c5623ced1",
+        "status": "accepted",
+        "reason": "The method composes the file path, guards file-ID addressing, shares policies and transport through a new pipeline, and passes inherited settings into the child client; this is an evidenced scoped-subclient factory."
+      },
+      {
+        "key": "bb5e5afab367a9fb14f9071a16b04cb6409d31a7eff6ac13ff39c860f4bad2db",
+        "status": "accepted",
+        "reason": "The separate subdirectory factory extends the parent path and constructs a child with the parent's transport, policies, credential and options; it is a separate public operation with the same reusable subclient-factory shape."
+      },
+      {
+        "key": "fba13fc48f25b4373e10c8048611c0e7841a4ba14fb244e600c0ab8e8099b759",
+        "status": "accepted",
+        "reason": "The create_directory body visibly extracts keyword options, injects metadata headers, maps times, attributes and permissions, calls the generated operation and projects response headers; the explanation does not presume the implementations of imported formatting helpers."
+      },
+      {
+        "key": "5bfee4a26b649bbc83c4cf7b9860f9ac6af3efa41ff552a727f3168e6a882aef",
+        "status": "accepted",
+        "reason": "Both public operation bodies pass stored trailing-dot and token-intent settings to generated operations, distinct from create_directory's per-call option reshaping and the constructor's credential validation."
+      },
+      {
+        "key": "1199e073ddc9210a4c91464ec7f3885e669b8513482efe9aee9d74673cf72b49",
+        "status": "accepted",
+        "reason": "The three cited public operation declarations visibly have distributed_trace decorators outside _generated; only the decorator, not the unseen rename body or implementation of the tracing library, is asserted."
+      },
+      {
+        "key": "4a6ececbb31c09fa65a7032e00208617f9be5321826369424b06e9934ccb35f2",
+        "status": "accepted",
+        "reason": "process_content converts iterator-consumption exceptions into HttpResponseError with a download-interrupted message and original response/error; its separate None guard is visible, and the known status-specific-error-translation pattern includes lower-level stream failures."
+      },
+      {
+        "key": "cd4adbda95f59c4908896eac8a3a2c7a16ae7454fe0d92444300ad5b1b7eaa1a",
+        "status": "accepted",
+        "reason": "The cited _ChunkDownloader methods implement partitioning, range GETs, ETag checking, synchronized writes and progress accounting outside _generated; they form one cohesive ranged-download engine, not a generated poller."
+      },
+      {
+        "key": "f81ac57b9ac7597eb4e74629cfa1212f4711dc46e0cc02711d1cd825fb51b86a",
+        "status": "accepted",
+        "reason": "The downloader constructor selects the initial GET size based on MD5 checking, clips the requested range, issues the first request, and reshapes download properties; this is a separate first-range behavior from later chunk orchestration."
+      },
+      {
+        "key": "6f4ea8ab71c55b19d0c4eb6ee12fdeb86efd91c8f62324858fc318ace56e56f5",
+        "status": "accepted",
+        "reason": "The initial request selects a range and location, parses Content-Range, calculates logical download length and retries a 416 for an unbounded-start request without a range. This is a visible conditional fallback; it is not evidence that every range combination works."
+      },
+      {
+        "key": "0b4c78cb251e1478c2ca6f222d6521b418c933405b7c57ce2a3f13d683ef00c8",
+        "status": "accepted",
+        "reason": "The custom iterator consumes buffered initial bytes, lazily fetches later ranges and slices fixed-size chunks; chunks() supplies the remaining-range downloader with bound location and ETag, a distinct public iteration behavior."
+      },
+      {
+        "key": "d8ddbc28a4f6ef7bc4767cb2dbf08344b93cbe77efab546bd8c478cd8b987d0a",
+        "status": "accepted",
+        "reason": "readall creates an in-memory stream, invokes readinto and optionally decodes its result; it is a concrete whole-download helper layered over the range-transfer implementation."
+      },
+      {
+        "key": "707b22942b84171c3b8f44f7513d2a15f2b75cea0c132aad5284b3ded676aa85",
+        "status": "accepted",
+        "reason": "readinto enforces seekability when parallel, writes initial bytes, transfers remaining ranges with a thread pool or sequential loop, and propagates tracing context into workers; this public transfer mode is evidenced separately from the low-level chunk engine."
+      },
+      {
+        "key": "953ef20fa237bc8fdf62c5264d139cb80cd010645799211cbe269cc4cfe2414b",
+        "status": "accepted",
+        "reason": "All three methods explicitly warn that they are deprecated and adapt older names, arguments or return shape to readall/readinto. Grouping the three deprecated download entry points into one compatibility behavior is reasonable and the Backcompat pattern is non-generator-addressable."
+      },
+      {
+        "key": "4d941ddeff99d98a93d3733f4f91b701c2d58264f68ebf58aed74f1f0f27b271",
+        "status": "accepted",
+        "reason": "The exact cited line aliases next to __next__ and labels it Python 2 compatibility; it maintains an earlier iterator API and fits the Backcompat pattern with generatorAddressable no."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: 5 captured files out of 68 eligible files and 157 discovered files. _directory_client.py ends at line 482 during rename_directory documentation; only its visible tracing decorator is assessed, not its rename implementation.",
+      "The wrapper/generated split is established by supplied imports and generation configuration. No external SDK source was fetched or read independently, and no generated implementation is counted merely for existing.",
+      "The implementations of authentication policies, SAS generation, retry policies, upload operations, parsers, shared validation/error handlers and async clients are not supplied. Their imports, call sites, documentation and package dependencies are not evidence of their internal behavior.",
+      "No checksum algorithm implementation is claimed: the download code selects and forwards validation options. No retry loop is inferred from generated downloads or the ExponentialRetry and LinearRetry exports.",
+      "Normal imports and __all__ re-exports are excluded. The dynamic HandleItem lookup is counted only because it adds explicit deprecated-import compatibility behavior.",
+      "All retained deprecated methods and the iterator's old next name use backward-compatibility-shim, Backcompat and generatorAddressable no. The iterator alias establishes runtime-facing compatibility, not a dated SDK release history.",
+      "All pattern IDs reuse supplied knownPatterns. These are analyst proposals, not reviewed or human-verified findings.",
+      "Only five source files were supplied, and _directory_client.py stops at line 482 mid-docstring; 63 of 68 eligible files were not captured in full, so there is no package-wide completeness or absence claim.",
+      "The generated folder and implementations of imported helpers and models were not supplied; handwritten provenance rests on the visible wrapper layout, explicit non-generated bodies and supplied generation settings rather than a full generated-vs-handwritten diff.",
+      "The supplied generation context mentions both Swagger/AutoRest generation and a TypeSpec location, but does not establish which exact version of either tool generated each operation; generatorAddressable yes denotes a plausible general feature, not a demonstrated existing capability.",
+      "The download code includes conditional arithmetic involving self._start_range and _end_range, but available evidence does not establish all runtime argument combinations or tests; no success or correctness guarantee is inferred from classification."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/__init__.py",
+      "startLine": 1,
+      "endLine": 108,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "63379ef1cc41391a7f0a014a299002d285a67d69adc4b487452dd21399b5bbe7"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_deserialize.py",
+      "startLine": 1,
+      "endLine": 113,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8263d6253df93275f675c18889369ae8e02ba4eb57d2bac564e24c463b6915a5"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client.py",
+      "startLine": 1,
+      "endLine": 1099,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "114759f688609cbb5534602a80eec00df8d5d1bc9111b266b262982a89c461ca"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_directory_client_helpers.py",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d7396e166059fb2f8a93bd2f7f324fb1e5835518ddea8a1d0debf7fd8a56cbb1"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_download.py",
+      "startLine": 1,
+      "endLine": 518,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "09cea2d86f028a29a7e6b32776b45f357b44056aff89876b570dc3c2d04812ea"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_file_client.py",
+      "startLine": 1,
+      "endLine": 2124,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d882ccbc1da462979d18f105aa0c6d4afca52d2335e0f94e3413cee035b60506"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_file_client_helpers.py",
+      "startLine": 1,
+      "endLine": 160,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "bf7528a6ed3fce63a3a4f3862597cadafd63995cd72cbf83eac2ef6057a2dd53"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_lease.py",
+      "startLine": 1,
+      "endLine": 262,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "386efadf4c75e47684b36ff9d8fb7c24b7d90d8abd9bb27d0bebf00967f89fdf"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_models.py",
+      "startLine": 1,
+      "endLine": 1735,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "187e95b8a1e753451e6628310c86d544d23dc2ea002f5aec8c45dfbbab764e35"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_parser.py",
+      "startLine": 1,
+      "endLine": 60,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "e809d75ad4119c528ab4fa5bd4ad8e35b8a1095052b6270dcf5db6f72f3ee01b"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_serialize.py",
+      "startLine": 1,
+      "endLine": 203,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "49c2f6f6e921e8d69125be1a167167b0a81d9ba40a8cd56444bddefb887cc11a"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_client.py",
+      "startLine": 1,
+      "endLine": 1148,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "7de545c3ebba3e86df130b602e8fe97305cb2486efdf921093f91987ae14cfd2"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_client_helpers.py",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "4e2df1bc73e870b4858fb41b33e1e3c6456b484a76d3112224911a68b7f39337"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_service_client.py",
+      "startLine": 1,
+      "endLine": 576,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "2401006a5424b608a3e42642e67df189572e53235c84c1a4084402b5256dc576"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_share_service_client_helpers.py",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "80c3697dfc05112e89124155d75634a6ab4ea4b1008a3ce2bd3920302ce484e8"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/__init__.py",
+      "startLine": 1,
+      "endLine": 54,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "cfa73fdcecee12ad6703187f29e9e21be4f1df92d3ac19e0aad4e41e930c6fe5"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/authentication.py",
+      "startLine": 1,
+      "endLine": 262,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "4cb68e03983bb10ae5dd7514161c5e371309775b09a02fee8dd4018d83a461ca"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/base_client.py",
+      "startLine": 1,
+      "endLine": 533,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "79a35404c38c9bbc15e4e3b6afc2bca1a6d4bfe9cb2701e1fa8778738c6f6bb1"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/base_client_async.py",
+      "startLine": 1,
+      "endLine": 297,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "209cf19bdee625745bb191e52d9c3527280042163bcdf7e6737ec6bb710fdbc4"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/models.py",
+      "startLine": 1,
+      "endLine": 599,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "7141f7a85835252e03c6a56a6141880278e2addad15cf7781ba9b7bd0d878403"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/parser.py",
+      "startLine": 1,
+      "endLine": 75,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f2c94aacc12c7700c174fcc59aa686fa4cb0167ded38e6600b2264ba31f4f731"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/policies.py",
+      "startLine": 1,
+      "endLine": 943,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "7613fff94564ed24450585ce4949633476ddd35ba78bec45c1ec8c6e5a8f6b10"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/policies_async.py",
+      "startLine": 1,
+      "endLine": 340,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "3a9c6317c51cb02ce0c9aa2375e78548417c5d3483fd2cb226bbb28fa9a5c4b5"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/request_handlers.py",
+      "startLine": 1,
+      "endLine": 278,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b1d6916723cff9f60c2b01a17631ee0fdf5d05e09823dca7b161d71ca3165682"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/response_handlers.py",
+      "startLine": 1,
+      "endLine": 231,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "16598aa622763bea1eccbcdfb50f4e317e82fb87682a85aa7784f5e7bc2a9eb4"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/shared_access_signature.py",
+      "startLine": 1,
+      "endLine": 273,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "3b0e1cbc786b60876e1c86e0f0ddebabd302eefa75340468f6c228bd8421084f"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/streams.py",
+      "startLine": 1,
+      "endLine": 565,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a09476af0d78023dde013b8a48d040565edd1b8d0b733d10add26a675caf8fea"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/streams_async.py",
+      "startLine": 1,
+      "endLine": 210,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "451753e34e267b8e529c0e9a90b676354015d34aa165c5f3a1971cb0ffe930a3"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/uploads.py",
+      "startLine": 1,
+      "endLine": 620,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "0cf7739c83363f52831b9163f65ba252775869e2a6e4f25080b85465f415ab7a"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/uploads_async.py",
+      "startLine": 1,
+      "endLine": 480,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d269e15c92595cad19c1eaf6d123dd28e9e23be2642197103cfb568f186b945d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared/validation.py",
+      "startLine": 1,
+      "endLine": 112,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "07551afc15702436b0d49f58a725b53595f4aa2c2fa0383f081959e7f47d8434"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/_shared_access_signature.py",
+      "startLine": 1,
+      "endLine": 653,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "31cd0f886aabf79665aa9dc1602fbf486768546f6e11c66b558b8512d5d51042"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_directory_client_async.py",
+      "startLine": 1,
+      "endLine": 1108,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8b7ea7cd0fbcb3035f03ceeb824a551d4696c3f904609703fb21c1dd76d97e7d"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_download_async.py",
+      "startLine": 1,
+      "endLine": 506,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "eb11e98d55d66068cf7e8a2dfc8bfdbb7765247c9bb56bbf12d2f436a0942bff"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_file_client_async.py",
+      "startLine": 1,
+      "endLine": 2140,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "fe29bb00e496a896fda2a727ffcdd8c7feea83cfdd9fcbf8e211c820c041522c"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_lease_async.py",
+      "startLine": 1,
+      "endLine": 272,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "378f30b19dd7fc7b5ee8660e01a783e0e8a7d9b753d69e8bcd0b6af1fa5eb3f2"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_models.py",
+      "startLine": 1,
+      "endLine": 256,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "33aba468b27bdd26cd8d0f69b606a79d94a7284f12aa65b6b1be926b1adbf543"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_share_client_async.py",
+      "startLine": 1,
+      "endLine": 1149,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b62b093d5fbeeac30fafc1236ea3aae9c30140024ccec913dda159f0d11387be"
+    },
+    {
+      "path": "sdk/storage/azure-storage-file-share/azure/storage/fileshare/aio/_share_service_client_async.py",
+      "startLine": 1,
+      "endLine": 576,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "915633cbc13ad010451053cf66bdf6899f851de584ec7b907bc8eab24e1c4e79"
+    }
+  ]
+}

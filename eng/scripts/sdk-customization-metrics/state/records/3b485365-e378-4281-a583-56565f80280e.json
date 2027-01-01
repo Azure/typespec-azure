@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "3b485365-e378-4281-a583-56565f80280e",
+  "observedAt": "2026-12-16T17:18:51.330Z",
+  "identity": "dotnet:azure.provisioning.qumulo:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.Qumulo",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/qumulo/Azure.Provisioning.Qumulo"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "fd2ce03c80cf0a64da9accf7ff19d91084277df4"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 24,
+    "eligibleFiles": 14,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/qumulo/Azure.Provisioning.Qumulo/README.md",
+      "text": "# Azure Provisioning Qumulo client library for .NET\n\nAzure.Provisioning.Qumulo simplifies declarative resource provisioning in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.Qumulo --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\nTo provision a Qumulo file system, you also need a delegated subnet and a Qumulo marketplace offer and plan.\n\n### Authenticate the Client\n\n## Key concepts\n\nThis library allows you to specify your infrastructure in a declarative style using .NET.\nYou can then use Azure Developer CLI (`azd`) to deploy your infrastructure to Azure without writing or maintaining Bicep or ARM templates.\n\nSensitive values such as administrator passwords and user email addresses can be supplied through secure provisioning parameters.\n\n## Examples\n\n### Create a Qumulo file system\n\nThis example defines a Qumulo file system with marketplace details, a delegated subnet, and secure administrator credentials.\nProvide the parameter values when deploying the generated infrastructure.\n\n```C# Snippet:QumuloBasic\nInfrastructure infra = new();\n\nProvisioningParameter adminPassword =\n    new(nameof(adminPassword), typeof(string)) { IsSecure = true };\ninfra.Add(adminPassword);\n\nProvisioningParameter userEmail =\n    new(nameof(userEmail), typeof(string)) { IsSecure = true };\ninfra.Add(userEmail);\n\nProvisioningParameter delegatedSubnetId =\n    new(nameof(delegatedSubnetId), typeof(string));\ninfra.Add(delegatedSubnetId);\n\nProvisioningParameter marketplacePlanId =\n    new(nameof(marketplacePlanId), typeof(string));\ninfra.Add(marketplacePlanId);\n\nProvisioningParameter marketplaceOfferId =\n    new(nameof(marketplaceOfferId), typeof(string));\ninfra.Add(marketplaceOfferId);\n\nQumuloFileSystemResource fileSystem =\n    new(nameof(fileSystem), QumuloFileSystemResource.ResourceVersions.V2026_04_16)\n    {\n        Name = \"qumulo-filesystem\",\n        StorageSkuName = \"Standard\",\n        AdminPassword = adminPassword,\n        UserDetailsEmail = userEmail,\n        DelegatedSubnetId = delegatedSubnetId,\n        MarketplaceDetails = new MarketplaceDetails\n        {\n            PlanId = marketplacePlanId,\n            OfferId = marketplaceOfferId,\n        },\n    };\ninfra.Add(fileSystem);\n\ninfra.Add(new ProvisioningOutput(\"fileSystemId\", typeof(string)) { Value = fileSystem.Id });\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using the Azure and .NET tags.\n\n## Next steps\n\nLearn more about [Azure Native Qumulo](https://learn.microsoft.com/azure/partner-solutions/qumulo/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a\nContributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us\nthe rights to use your contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA bot will automatically determine whether you need to provide\na CLA and decorate the PR appropriately. Follow the instructions provided by the bot.\nYou will only need to do this once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any additional questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "f3085036c6c1b7c97649af46084d8280fe0d2a207a5da1f40fe9344a4c8410cc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/qumulo/Azure.Provisioning.Qumulo/README.md"
+    },
+    {
+      "path": "sdk/qumulo/Azure.Provisioning.Qumulo/src/Azure.Provisioning.Qumulo.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.Qumulo simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "98d94de3e65b183127362fcc481a457aaeacf5765642dcde26f8425f373ad3ca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/qumulo/Azure.Provisioning.Qumulo/src/Azure.Provisioning.Qumulo.csproj"
+    },
+    {
+      "path": "sdk/qumulo/Azure.Provisioning.Qumulo/tsp-location.yaml",
+      "text": "directory: specification/liftrqumulo/resource-manager/Qumulo.Storage/QumuloStorage\ncommit: 0b93ed2b9d022d86dbb04fdd9b3dc7aa5407bedc\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\n",
+      "contentHash": "4477b3c2d346715db3e8278842028a1ea43062220eaab2aa20bf9f70f00b2464",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/qumulo/Azure.Provisioning.Qumulo/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "id": "4bbda299-f302-4de3-b18c-156e444c79a3",
+  "observedAt": "2026-12-16T22:31:59.626Z",
+  "identity": "dotnet:azure.developer.devcenter:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Developer.DevCenter",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/devcenter/Azure.Developer.DevCenter"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "5fe2bdbc3d661f98e481e481d5c2709b9a7cd466"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 164,
+    "eligibleFiles": 125,
+    "capturedFiles": 8,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DeploymentEnvironmentsClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.Developer.DevCenter.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Developer.DevCenter\n{\n    [CodeGenSuppress(\"CreateOrUpdateEnvironmentAsync\", typeof(WaitUntil), typeof(string), typeof(string), typeof(string), typeof(DevCenterEnvironment), typeof(CancellationToken))]\n    [CodeGenSuppress(\"CreateOrUpdateEnvironment\", typeof(WaitUntil), typeof(string), typeof(string), typeof(string), typeof(DevCenterEnvironment), typeof(CancellationToken))]\n    public partial class DeploymentEnvironmentsClient\n    {\n        internal DeploymentEnvironmentsClient(HttpPipeline pipeline, Uri endpoint, DevCenterClientOptions options)\n        {\n            options ??= new DevCenterClientOptions();\n            _endpoint = endpoint;\n            Pipeline = pipeline;\n            _apiVersion = options.Version;\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n        }\n\n        /// <summary> Creates or updates an environment. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"projectName\"> The DevCenter Project upon which to execute operations. </param>\n        /// <param name=\"userId\"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>\n        /// <param name=\"environment\"> Represents an environment.  </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"projectName\"/>, <paramref name=\"userId\"/> or <paramref name=\"environment\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"projectName\"/> or <paramref name=\"userId\"/>  is an empty string, and was expected to be non-empty. </exception>\n        public virtual async Task<Operation<DevCenterEnvironment>> CreateOrUpdateEnvironmentAsync(WaitUntil waitUntil, string projectName, string userId, DevCenterEnvironment environment, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));\n            Argument.AssertNotNullOrEmpty(userId, nameof(userId));\n            Argument.AssertNotNull(environment, nameof(environment));\n\n            RequestContext context = cancellationToken.ToRequestContext();\n            using RequestContent content = environment.ToRequestContent();\n            Operation<BinaryData> response = await CreateOrUpdateEnvironmentAsync(waitUntil, projectName, userId, environment.Name, content, context).ConfigureAwait(false);\n            return ProtocolOperationHelpers.Convert(response, (Response r) => (DevCenterEnvironment)r, ClientDiagnostics, \"DeploymentEnvironmentsClient.CreateOrUpdateEnvironment\");\n        }\n\n        /// <summary> Creates or updates an environment. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"projectName\"> The DevCenter Project upon which to execute operations. </param>\n        /// <param name=\"userId\"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>\n        /// <param name=\"environment\"> Represents an environment.  </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"projectName\"/>, <paramref name=\"userId\"/> or <paramref name=\"environment\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"projectName\"/> or <paramref name=\"userId\"/>  is an empty string, and was expected to be non-empty. </exception>\n        public virtual Operation<DevCenterEnvironment> CreateOrUpdateEnvironment(WaitUntil waitUntil, string projectName, string userId, DevCenterEnvironment environment, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));\n            Argument.AssertNotNullOrEmpty(userId, nameof(userId));\n            Argument.AssertNotNull(environment, nameof(environment));\n\n            RequestContext context = cancellationToken.ToRequestContext();\n            using RequestContent content = environment.ToRequestContent();\n            Operation<BinaryData> response = CreateOrUpdateEnvironment(waitUntil, projectName, userId, environment.Name, content, context);\n            return ProtocolOperationHelpers.Convert(response, (Response r) => (DevCenterEnvironment)r, ClientDiagnostics, \"DeploymentEnvironmentsClient.CreateOrUpdateEnvironment\");\n        }\n    }\n}\n",
+      "contentHash": "7334c50d6581425543560c23d01c4d76c0e411aba06d23ee8ffccfb0aa0466e5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DeploymentEnvironmentsClient.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "kind": "handwritten-marker",
+      "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBox.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Developer.DevCenter.Models\n{\n    [CodeGenSuppress(\"DevBox\", typeof(string))]\n    public partial class DevBox\n    {\n        // The generator emits a public parameterless constructor because the spec has no required\n        // constructor parameters, but Name is get-only and is required by CreateDevBox.\n        // Keep it internal so it remains available for ModelReaderWriter without exposing an unusable constructor.\n        internal DevBox()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"DevBox\"/>. </summary>\n        /// <param name=\"name\"> Display name for the Dev Box. </param>\n        /// <param name=\"poolName\"> The name of the Dev Box pool this machine belongs to. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"name\"/> or <paramref name=\"poolName\"/> is null. </exception>\n        public DevBox(string name, string poolName) : this(\n            name: name,\n            projectName: null,\n            poolName: poolName,\n            hibernateSupport: null,\n            provisioningState: null,\n            actionState: null,\n            powerState: null,\n            uniqueId: null,\n            error: null,\n            location: null,\n            osType: null,\n            userId: null,\n            hardwareProfile: null,\n            storageProfile: null,\n            imageReference: null,\n            createdTime: null,\n            localAdministratorStatus: null,\n            additionalBinaryDataProperties: new Dictionary<string, BinaryData>())\n        {\n            Argument.AssertNotNull(name, nameof(name));\n            Argument.AssertNotNull(poolName, nameof(poolName));\n        }\n\n        internal RequestContent ToRequestContent()\n        {\n            Utf8JsonRequestContent content = new Utf8JsonRequestContent();\n            content.JsonWriter.WriteObjectValue(this, ModelSerializationExtensions.WireOptions);\n            return content;\n        }\n\n        /// <summary> Indicates whether the owner of the Dev Box is a local administrator. </summary>\n        public LocalAdministratorStatus? LocalAdministratorStatus { get; set; }\n    }\n}\n",
+      "contentHash": "8d283c83231f82ac9bcd8863db46a064fee3702cd10a5c862a7f96223309c4b1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBox.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "kind": "handwritten-marker",
+      "id": "a94598c3fba2200aeea2aebab841c6e03d20b00af91da790492b98522f1230dc"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBoxesClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.Developer.DevCenter.Models;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Developer.DevCenter\n{\n    [CodeGenSuppress(\"CreateDevBoxAsync\", typeof(WaitUntil), typeof(string), typeof(string), typeof(string), typeof(DevBox), typeof(CancellationToken))]\n    [CodeGenSuppress(\"CreateDevBox\", typeof(WaitUntil), typeof(string), typeof(string), typeof(string), typeof(DevBox), typeof(CancellationToken))]\n    public partial class DevBoxesClient\n    {\n        internal DevBoxesClient(HttpPipeline pipeline, Uri endpoint, DevCenterClientOptions options)\n        {\n            options ??= new DevCenterClientOptions();\n            _endpoint = endpoint;\n            Pipeline = pipeline;\n            _apiVersion = options.Version;\n            ClientDiagnostics = new ClientDiagnostics(options, true);\n        }\n\n        /// <summary> Creates or replaces a Dev Box. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"projectName\"> The DevCenter Project upon which to execute the operation. </param>\n        /// <param name=\"userId\"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>\n        /// <param name=\"devBox\"> Represents the body request of a Dev Box creation. Dev Box Pool name is required. Optionally set the owner of the Dev Box as local administrator. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"projectName\"/>, <paramref name=\"userId\"/> or <paramref name=\"devBox\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"projectName\"/> or <paramref name=\"userId\"/> is an empty string, and was expected to be non-empty. </exception>\n        public virtual async Task<Operation<DevBox>> CreateDevBoxAsync(WaitUntil waitUntil, string projectName, string userId, DevBox devBox, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));\n            Argument.AssertNotNullOrEmpty(userId, nameof(userId));\n            Argument.AssertNotNullOrEmpty(devBox.Name, nameof(devBox.Name));\n            Argument.AssertNotNull(devBox, nameof(devBox));\n\n            RequestContext context = cancellationToken.ToRequestContext();\n            using RequestContent content = devBox.ToRequestContent();\n            Operation<BinaryData> response = await CreateDevBoxAsync(waitUntil, projectName, userId, devBox.Name, content, context).ConfigureAwait(false);\n            return ProtocolOperationHelpers.Convert(response, (Response r) => (DevBox)r, ClientDiagnostics, \"DevBoxesClient.CreateDevBox\");\n        }\n\n        /// <summary> Creates or replaces a Dev Box. </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"projectName\"> The DevCenter Project upon which to execute the operation. </param>\n        /// <param name=\"userId\"> The AAD object id of the user. If value is 'me', the identity is taken from the authentication context. </param>\n        /// <param name=\"devBox\"> Represents the body request of a Dev Box creation. Dev Box Pool name is required. Optionally set the owner of the Dev Box as local administrator. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"projectName\"/>, <paramref name=\"userId\"/> or <paramref name=\"devBox\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"projectName\"/> or <paramref name=\"userId\"/> is an empty string, and was expected to be non-empty. </exception>\n        public virtual Operation<DevBox> CreateDevBox(WaitUntil waitUntil, string projectName, string userId, DevBox devBox, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNullOrEmpty(projectName, nameof(projectName));\n            Argument.AssertNotNullOrEmpty(userId, nameof(userId));\n            Argument.AssertNotNullOrEmpty(devBox.Name, nameof(devBox.Name));\n            Argument.AssertNotNull(devBox, nameof(devBox));\n\n            RequestContext context = cancellationToken.ToRequestContext();\n            using RequestContent content = devBox.ToRequestContent();\n            Operation<BinaryData> response = CreateDevBox(waitUntil, projectName, userId, devBox.Name, content, context);\n            return ProtocolOperationHelpers.Convert(response, (Response r) => (DevBox)r, ClientDiagnostics, \"DevBoxesClient.CreateDevBox\");\n        }\n    }\n}\n",
+      "contentHash": "2e2bb043172d28cf60b5d397a0b8a25de2a229d65e4b3f901eaebe9225bc2ad2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBoxesClient.cs",
+      "startLine": 1,
+      "endLine": 69,
+      "kind": "handwritten-marker",
+      "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\n\nnamespace Azure.Developer.DevCenter\n{\n    public partial class DevCenterClient\n    {\n        private readonly DevCenterClientOptions _options;\n\n        /// <summary> Initializes a new instance of DevCenterClient. </summary>\n        /// <param name=\"endpoint\"> The DevCenter-specific URI to operate on. </param>\n        /// <param name=\"credential\"> A credential used to authenticate to an Azure Service. </param>\n        /// <param name=\"options\"> The options for configuring the client. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"endpoint\"/> or <paramref name=\"credential\"/> is null. </exception>\n        public DevCenterClient(Uri endpoint, TokenCredential credential, DevCenterClientOptions options)\n        {\n            Argument.AssertNotNull(endpoint, nameof(endpoint));\n            Argument.AssertNotNull(credential, nameof(credential));\n            _options = options ?? new DevCenterClientOptions();\n\n            ClientDiagnostics = new ClientDiagnostics(_options, true);\n            Pipeline = HttpPipelineBuilder.Build(_options, Array.Empty<HttpPipelinePolicy>(), new HttpPipelinePolicy[] { new BearerTokenAuthenticationPolicy(credential, AuthorizationScopes) }, new ResponseClassifier());\n            _endpoint = endpoint;\n            _apiVersion = _options.Version;\n        }\n\n        /// <summary> Initializes a new instance of DevBoxesClient from DevCenterClient </summary>\n        public virtual DevBoxesClient GetDevBoxesClient() => new DevBoxesClient(Pipeline, _endpoint, _options);\n\n        /// <summary> Initializes a new instance of DeploymentEnvironmentsClient from DevCenterClient </summary>\n        public virtual DeploymentEnvironmentsClient GetDeploymentEnvironmentsClient() => new DeploymentEnvironmentsClient(Pipeline, _endpoint, _options);\n    }\n}\n",
+      "contentHash": "533beebe9d98ad4e5cfab58ffa62b18a421bc058911fcf9a2e17229c5b509734",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClient.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "kind": "handwritten-marker",
+      "id": "18b238b9ea2c1f0bd12d1dc5db1a4d49e989eeda504fb62b9e7e35ddc48da48b"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientBuilderExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Microsoft.Extensions.Azure\n{\n    [CodeGenType(\"DeveloperDevCenterClientBuilderExtensions\")]\n    public static partial class DevCenterClientBuilderExtensions\n    {\n    }\n}\n",
+      "contentHash": "a03fd8cdafbbd0cadf61d4569a389a356f6946e1c5deca64cdefc3f0226ba378",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "kind": "handwritten-marker",
+      "id": "e09f371e096c0b9907f8a4cae7203ccfb1fa3f3a56f3feaa0c1ed3c47ce1c0d1"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientOptions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Developer.DevCenter\n{\n    [CodeGenType(\"AzureDeveloperDevCenterClientOptions\")]\n    public partial class DevCenterClientOptions\n    {\n    }\n}\n",
+      "contentHash": "cb5b7410d4cf7447ea09297130dd33f04841a40fc510c4d7d3018b21ddce34da",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientOptions.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "kind": "handwritten-marker",
+      "id": "13697d4ebdc43f8b68137ff98f372a1bb880e719dd6eedd287095c09663dd202"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironment.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Collections.Generic;\nusing Azure.Core;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.Developer.DevCenter.Models\n{\n    [CodeGenSuppress(\"DevCenterEnvironment\", typeof(string), typeof(string), typeof(string))]\n    public partial class DevCenterEnvironment\n    {\n        // The generator emits a public parameterless constructor because the spec has no required\n        // constructor parameters, but Name is get-only and is required by CreateOrUpdateEnvironment.\n        // Keep it internal so it remains available for ModelReaderWriter without exposing an unusable constructor.\n        internal DevCenterEnvironment()\n        {\n            Parameters = new ChangeTrackingDictionary<string, BinaryData>();\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"DevCenterEnvironment\"/>. </summary>\n        /// <param name=\"environmentName\"> Environment name. </param>\n        /// <param name=\"environmentTypeName\"> Environment type. </param>\n        /// <param name=\"catalogName\"> Name of the catalog. </param>\n        /// <param name=\"environmentDefinitionName\"> Name of the environment definition. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"environmentName\"/>, <paramref name=\"environmentTypeName\"/>, <paramref name=\"catalogName\"/> or <paramref name=\"environmentDefinitionName\"/> is null. </exception>\n        public DevCenterEnvironment(string environmentName, string environmentTypeName, string catalogName, string environmentDefinitionName) : this(\n            parameters: new ChangeTrackingDictionary<string, BinaryData>(),\n            name: environmentName,\n            environmentTypeName: environmentTypeName,\n            userId: null,\n            provisioningState: null,\n            resourceGroupId: null,\n            catalogName: catalogName,\n            environmentDefinitionName: environmentDefinitionName,\n            error: null,\n            additionalBinaryDataProperties: new Dictionary<string, BinaryData>())\n        {\n            Argument.AssertNotNull(environmentName, nameof(environmentName));\n            Argument.AssertNotNull(environmentTypeName, nameof(environmentTypeName));\n            Argument.AssertNotNull(catalogName, nameof(catalogName));\n            Argument.AssertNotNull(environmentDefinitionName, nameof(environmentDefinitionName));\n        }\n\n        internal RequestContent ToRequestContent()\n        {\n            Utf8JsonRequestContent content = new Utf8JsonRequestContent();\n            content.JsonWriter.WriteObjectValue(this, ModelSerializationExtensions.WireOptions);\n            return content;\n        }\n\n        /// <summary> The identifier of the resource group containing the environment's resources. </summary>\n        public ResourceIdentifier ResourceGroupId { get; }\n    }\n}\n",
+      "contentHash": "40fa90aa87183f171512d06a32e674815a8d71c5da15e01fe1d79fce5c0db47a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironment.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "kind": "handwritten-marker",
+      "id": "19b58bca956cdc26b9cebdde07d319c3852d2c0a4c050dfb25e11a61efc0e4af"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironmentType.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.Core;\n\nnamespace Azure.Developer.DevCenter.Models\n{\n    /// <summary> Properties of an environment type. </summary>\n    public partial class DevCenterEnvironmentType\n    {\n        /// <summary>\n        /// Id of a subscription or management group that the environment type will be\n        /// mapped to. The environment's resources will be deployed into this subscription\n        /// or management group.\n        /// </summary>\n        public ResourceIdentifier DeploymentTargetId { get; }\n    }\n}\n",
+      "contentHash": "5b732083d98a5a311caac3e61ccc54501de5f4caa6cc2c0f245128637b15e8ea",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironmentType.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "kind": "handwritten-marker",
+      "id": "89039c3873f8ed514461515ade07ce57e132d46a2fa9a4e43d3609a895f9c350"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/perf/Azure.Developer.DevCenter.Perf.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <ProjectReference Include=\"..\\src\\Azure.Developer.DevCenter.csproj\" />\n    <ProjectReference Include=\"..\\..\\..\\..\\common\\Perf\\Azure.Test.Perf\\Azure.Test.Perf.csproj\" />\n  </ItemGroup>\n\n\n</Project>\n",
+      "contentHash": "8f9efadd320e93d1b718d4e63f8a9a191a8ddbabaaf57b9808ead5f08197f9d2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/perf/Azure.Developer.DevCenter.Perf.csproj"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/README.md",
+      "text": "# Azure DevCenter client library for .NET\n\nThe DevCenter client library provides access to manage resources for Microsoft Dev Box and Azure Deployment Environments. This SDK enables managing developer machines and environments in Azure.\n\nUse the client library for Azure DevCenter to:\n> Create, access, manage, and delete [Dev Box](https://learn.microsoft.com/azure/dev-box) resources\n> Create, deploy, manage, and delete [Environment](https://learn.microsoft.com/azure/deployment-environments) resources\n\n  [Source code](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/devcenter/Azure.Developer.DevCenter/src) | [Package (NuGet)](https://www.nuget.org/packages/) | [API reference documentation](https://azure.github.io/azure-sdk-for-net) | [Product documentation](https://learn.microsoft.com/azure)\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/ ):\n\n```dotnetcli\ndotnet add package Azure.Developer.DevCenter --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/). In order to take advantage of the C# 8.0 syntax, it is recommended that you compile using the [.NET Core SDK](https://dotnet.microsoft.com/download) 3.0 or higher with a [language version](https://learn.microsoft.com/dotnet/csharp/language-reference/configure-language-version#override-a-default) of `latest`.  It is also possible to compile with the .NET Core SDK 2.1.x using a language version of `preview`.\n\nYou must have [configured](https://learn.microsoft.com/azure/dev-box/quickstart-configure-dev-box-service) a DevCenter, Project, Network Connection, Dev Box Definition, and Pool before you can create Dev Boxes\n\nYou must have configured a DevCenter, Project, Catalog, and Environment Type before you can create Environments\n\n### Authenticate the client\n\nYou can use standard Azure Active Directory [Token Credential authentication](https://learn.microsoft.com/dotnet/api/azure.core.tokencredential) to access the client. The identity interacting with all resources must have a minimum of Read access on the Project resources it is interacting with. The identity managing Dev Boxes must have the [DevCenter Project Admin](https://learn.microsoft.com/azure/dev-box/how-to-project-admin) or [DevCenter Dev Box User](https://learn.microsoft.com/azure/dev-box/how-to-dev-box-user) roles for Dev Box scenarios. These roles can be assigned directly to the project, or inherited from a broader scope (such as the resource group or subscription).\nTo use Azure Active Directory authentication, add the Azure Identity package:\n\n`dotnet add package Azure.Identity`\n\nYou will also need to register a new AAD application, or run locally or in an environment with a managed identity.\nIf using an application, set the values of the client ID, tenant ID, and client secret of the AAD application as environment variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_CLIENT_SECRET.\n\n## Key concepts\n\nThe library uses three main clients. The `DevCenterClient` provides access to common APIs for interacting with projects and listing resources across projects.\nThe `DevBoxesClient` is scoped to a single project, and provides access to Dev Box resources such as Pools and Dev Boxes.\nThe `DeploymentEnvironmentsClient` is scoped to a single project, and provides access to Environments resources such as Environment Definitions, Environment Types, and Environments.\n\nUse these clients to interact with DevCenter resources based on your scenario.\n\n```C# Snippet:Azure_DevCenter_CreateClients_Scenario\nvar credential = new DefaultAzureCredential();\n\nvar devCenterClient = new DevCenterClient(endpoint, credential);\nvar devBoxesClient = new DevBoxesClient(endpoint, credential);\nvar environmentsClient = new DeploymentEnvironmentsClient(endpoint, credential);\n```\n\nAlternatively  use `DevCenterClient` to create `DevBoxesClient` and `DeploymentEnvironmentsClient` sharing same endpoint and credential across clients.\n\n```C# Snippet:Azure_DevCenter_CreateClientsFromDevCenterClient_Scenario\ndevBoxesClient = devCenterClient.GetDevBoxesClient();\nenvironmentsClient = devCenterClient.GetDeploymentEnvironmentsClient();\n```\n\n### Thread safety\n\nWe guarantee that all client instance methods are thread-safe and independent of each other ([guideline](https://azure.github.io/azure-sdk/dotnet_introduction.html#dotnet-service-methods-thread-safety)). This ensures that the recommendation of reusing client instances is always safe, even across threads.\n\n### Additional concepts\n<!-- CLIENT COMMON BAR -->\n[Client options](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#configuring-service-clients-using-clientoptions) |\n[Accessing the response](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#accessing-http-response-details-using-responset) |\n[Long-running operations](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#consuming-long-running-operations-using-operationt) |\n[Handling failures](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/README.md#reporting-errors-requestfailedexception) |\n[Diagnostics](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/Diagnostics.md) |\n[Mocking](https://learn.microsoft.com/dotnet/azure/sdk/unit-testing-mocking) |\n[Client lifetime](https://devblogs.microsoft.com/azure-sdk/lifetime-management-and-thread-safety-guarantees-of-azure-sdk-net-clients/)\n<!-- CLIENT COMMON BAR -->\n\n## Examples\n\nYou can familiarize yourself with different APIs using [Samples](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/devcenter/Azure.Developer.DevCenter/samples).\n\n### Get all projects in a dev center\n\n`DevCenterClient` allows you to list projects and retrieve projects by their name.\n\n```C# Snippet:Azure_DevCenter_GetProjects_Scenario\nstring devCenterUri = \"https://8a40af38-3b4c-4672-a6a4-5e964b1870ed-contosodevcenter.centralus.devcenter.azure.com\";\nvar endpoint = new Uri(devCenterUri);\nvar credential = new DefaultAzureCredential();\nvar devCenterClient = new DevCenterClient(endpoint, credential);\n\nList<DevCenterProject> projects = await devCenterClient.GetProjectsAsync().ToEnumerableAsync();\nvar projectName = projects.FirstOrDefault().Name;\n```\n\n### List available Dev Box Pools\n\nInteraction with DevBox pools is facilitated through the `DevBoxesClient`. Pools can be listed for a specific project or fetched individually.\n\n```C# Snippet:Azure_DevCenter_GetPools_Scenario\n// Create DevBox-es client from existing DevCenter client\nvar devBoxesClient = devCenterClient.GetDevBoxesClient();\n\n// Grab a pool\nList<DevBoxPool> pools = await devBoxesClient.GetPoolsAsync(projectName).ToEnumerableAsync();\nvar poolName = pools.FirstOrDefault().Name;\n```\n\n### Provision a Dev Box\n\nTo create a new DevBox, provide the pool name in the content and specify the desired DevBox name. Upon successful execution of this operation, a DevBox should appear in the portal.\n\n```C# Snippet:Azure_DevCenter_CreateDevBox_Scenario\nvar devBoxName = \"MyDevBox\";\nvar devBox = new DevBox(devBoxName, poolName);\n\nOperation<DevBox> devBoxCreateOperation = await devBoxesClient.CreateDevBoxAsync(\n    WaitUntil.Completed,\n    projectName,\n    \"me\",\n    devBox);\n\ndevBox = await devBoxCreateOperation.WaitForCompletionAsync();\nConsole.WriteLine($\"Completed provisioning for dev box with status {devBox.ProvisioningState}.\");\n```\n\n### Connect to your Dev Box\n\nOnce a DevBox is provisioned, you can connect to it using an RDP connection string. Below is a sample code that demonstrates how to retrieve it.\n\n```C# Snippet:Azure_DevCenter_ConnectToDevBox_Scenario\nRemoteConnection remoteConnection = await devBoxesClient.GetRemoteConnectionAsync(\n    projectName,\n    \"me\",\n    devBoxName);\n\nConsole.WriteLine($\"Connect using web URL {remoteConnection.WebUri}.\");\n```\n\n### Delete the Dev Box\n\nDeleting a DevBox is easy. It's much faster operation than creating a new DevBox.\n\n```C# Snippet:Azure_DevCenter_DeleteDevBox_Scenario\nOperation devBoxDeleteOperation = await devBoxesClient.DeleteDevBoxAsync(\n    WaitUntil.Completed,\n    projectName,\n    \"me\",\n    devBoxName);\nawait devBoxDeleteOperation.WaitForCompletionResponseAsync();\nConsole.WriteLine($\"Completed dev box deletion.\");\n```\n\n## Get project catalogs\n\n`DeploymentEnvironmentsClient` can be used to issue a request to get all catalogs in a project.\n\n```C# Snippet:Azure_DevCenter_GetCatalogs_Scenario\n// Create deployment environments client from existing DevCenter client\nvar environmentsClient = devCenterClient.GetDeploymentEnvironmentsClient();\n\n//List all catalogs and grab the first one\n//Using foreach, but could also use a List\nstring catalogName = default;\nawait foreach (DevCenterCatalog catalog in environmentsClient.GetCatalogsAsync(projectName))\n{\n    catalogName = catalog.Name;\n    break;\n}\nConsole.WriteLine($\"Using catalog {catalogName}\");\n```\n\n## Get all environment definitions in a project for a catalog\n\nEnvironment definitions are a part of the catalog associated with your project. If you don't see the expected environment definitions in the results, please ensure that you have pushed your changes to the catalog repository and synchronized the catalog.\n\n```C# Snippet:Azure_DevCenter_GetEnvironmentDefinitionsFromCatalog_Scenario\n//List all environment definition for a catalog and grab the first one\nstring environmentDefinitionName = default;\nawait foreach (EnvironmentDefinition environmentDefinition in environmentsClient.GetEnvironmentDefinitionsByCatalogAsync(projectName, catalogName))\n{\n    environmentDefinitionName = environmentDefinition.Name;\n    break;\n}\nConsole.WriteLine($\"Using environment definition {environmentDefinitionName}\");\n```\n\n## Get all environment types in a project\n\nIssue a request to get all environment types in a project.\n\n```C# Snippet:Azure_DevCenter_GetEnvironmentTypes_Scenario\n//List all environment types and grab the first one\nstring environmentTypeName = default;\nawait foreach (DevCenterEnvironmentType environmentType in environmentsClient.GetEnvironmentTypesAsync(projectName))\n{\n    environmentTypeName = environmentType.Name;\n    break;\n}\nConsole.WriteLine($\"Using environment type {environmentTypeName}\");\n```\n\n## Create an environment\n\nIssue a request to create an environment using a specific definition item and environment type.\n\n```C# Snippet:Azure_DevCenter_CreateEnvironment_Scenario\nvar requestEnvironment = new DevCenterEnvironment\n(\n    \"DevEnvironment\",\n    environmentTypeName,\n    catalogName,\n    environmentDefinitionName\n);\n\n// Deploy the environment\nOperation<DevCenterEnvironment> environmentCreateOperation = await environmentsClient.CreateOrUpdateEnvironmentAsync(\n    WaitUntil.Completed,\n    projectName,\n    \"me\",\n    requestEnvironment);\n\nDevCenterEnvironment environment = await environmentCreateOperation.WaitForCompletionAsync();\nConsole.WriteLine($\"Completed provisioning for environment with status {environment.ProvisioningState}.\");\n```\n\n## Delete an environment\n\nIssue a request to delete an environment.\n\n```C# Snippet:Azure_DevCenter_DeleteEnvironment_Scenario\nOperation environmentDeleteOperation = await environmentsClient.DeleteEnvironmentAsync(\n    WaitUntil.Completed,\n    projectName,\n    \"me\",\n    \"DevEnvironment\");\nawait environmentDeleteOperation.WaitForCompletionResponseAsync();\nConsole.WriteLine($\"Completed environment deletion.\");\n```\n\n## Troubleshooting\n\nErrors may occur during Dev Box provisioning due to problems with other resources or your Azure configuration. You can view the operation error or the `errorDetails` property on the Dev Box if provisioning fails, which will show more information about the problem and how to resolve it.\nEnsure that your Pool, Network Connection, and Dev Box Definition resources are all in a healthy state before attempting to create a Dev Box. Problems with their configurations will prevent successful creation of your Dev Box.\n\nErrors may occur during Environment deployment due to problems with your template, parameters, or the configuration of other resources. You can view the operation error, which will provide more information about the problem and how to resolve it.\nEnsure that your Project Environment Type's identity has the correct permissions to the target subscription, that you are passing all parameters which are required by the template, and that all parameters are valid.\n\n## Contributing\n\nSee the [DevCenter CONTRIBUTING.md][azdevcenter_contrib] for details on building, testing, and contributing to this library.\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit [cla.microsoft.com][cla].\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately (e.g., label, comment). Simply follow the instructions provided by the bot. You will only need to do this once across all repos using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][code_of_conduct]. For more information see the [Code of Conduct FAQ][code_of_conduct_faq] or contact [opencode@microsoft.com][email_opencode] with any additional questions or comments.\n\n<!-- LINKS -->\n[azdevcenter_contrib]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/devcenter/CONTRIBUTING.md\n[style-guide-msft]: https://learn.microsoft.com/style-guide/capitalization\n[style-guide-cloud]: https://aka.ms/azsdk/cloud-style-guide\n[cla]: https://cla.microsoft.com\n[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/\n[code_of_conduct_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n[email_opencode]: mailto:opencode@microsoft.com\n\n## Next steps\n\nFor more information on Azure SDK, please refer to [this website](https://azure.github.io/azure-sdk/)\n",
+      "contentHash": "8a632ea70299d391194f35c09fbb72b91c743fce6b1f605dd8a478544ba29ad2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/README.md"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Azure.Developer.DevCenter.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Description>This is the DevCenter client library for developing .NET applications with rich experience.</Description>\n    <AssemblyTitle>Azure SDK Code Generation DevCenter for Azure Data Plane</AssemblyTitle>\n    <Version>1.1.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.0.0</ApiCompatVersion>\n    <PackageTags>Azure DevCenter</PackageTags>\n    <TargetFrameworks>$(RequiredTargetFrameworks)</TargetFrameworks>\n    <IncludeOperationsSharedSource>true</IncludeOperationsSharedSource>\n  </PropertyGroup>\n\n  <!-- Shared source from Azure.Core -->\n  <ItemGroup>\n    <Compile Include=\"$(AzureCoreSharedSources)ArrayBufferWriter.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureResourceProviderNamespaceAttribute.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)AzureKeyCredentialPolicy.cs\" LinkBase=\"Shared\" />\n    <Compile Include=\"$(AzureCoreSharedSources)ExperimentalAttribute.cs\" LinkBase=\"Shared\" />\n  </ItemGroup>\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Core\" />\n  </ItemGroup>\n\n</Project>",
+      "contentHash": "460a8eb2eade44b46690b9d5b31807cc239e00611697a39c55ceeb99f28c4020",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/src/Azure.Developer.DevCenter.csproj"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/tsp-location.yaml",
+      "text": "directory: specification/devcenter/DevCenter\ncommit: bb4f962663c74eb92d7279ea38ef3116eb1aa487\nrepo: Azure/azure-rest-api-specs\ncleanup: false\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-emitter-package.json\n",
+      "contentHash": "5871f1c93ac15344a1f02b0fbd4314fbb96bb92aba4fa0efc1e3e3d8e494ae2b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/devcenter/Azure.Developer.DevCenter/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f082e39ec26fe36a3beb2ed0854e5513abdea2807a62fd24d95894eae1f7733a",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "660b38843fb3eea31cfcf92ba98b9e51eecd62438f8e8fecdf2730ab4cf78e45",
+        "category": "Convenience methods",
+        "subtype": "Resource name taken from request model",
+        "explanation": "Suppresses typed create/update overloads with a separate environment-name argument and supplies environment.Name from the model instead, serializing the model and converting the protocol operation into Operation<DevCenterEnvironment> in both sync and async paths.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "CodeGenSuppress and replacement method bodies occur in src/Custom outside Generated/.",
+        "symbols": [
+          "DeploymentEnvironmentsClient.CreateOrUpdateEnvironment",
+          "DeploymentEnvironmentsClient.CreateOrUpdateEnvironmentAsync"
+        ],
+        "evidence": [
+          {
+            "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+            "startLine": 14,
+            "endLine": 15
+          },
+          {
+            "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+            "startLine": 35,
+            "endLine": 45
+          },
+          {
+            "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+            "startLine": 55,
+            "endLine": 65
+          }
+        ]
+      },
+      {
+        "key": "90060656e39ba311091059529021291d4033921258624e8ab04e35d2e906810a",
+        "category": "Convenience methods",
+        "subtype": "Resource name taken from request model",
+        "explanation": "Replaces generated typed create overloads taking a separate name with sync and async overloads deriving the path name from devBox.Name; serializes the model and converts the binary operation result to Operation<DevBox>.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied src/Custom partial class suppresses the original signatures and implements the replacement bodies outside Generated/.",
+        "symbols": [
+          "DevBoxesClient.CreateDevBox",
+          "DevBoxesClient.CreateDevBoxAsync"
+        ],
+        "evidence": [
+          {
+            "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+            "startLine": 14,
+            "endLine": 15
+          },
+          {
+            "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+            "startLine": 35,
+            "endLine": 46
+          },
+          {
+            "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+            "startLine": 56,
+            "endLine": 67
+          }
+        ]
+      },
+      {
+        "key": "bb94c6c56dba8f8007f820d1b3d0ca3d7b7efb6b1d33f02be08a1fc0f2de858c",
+        "category": "Model overrides",
+        "subtype": "Required-name constructor and internal reader constructor",
+        "explanation": "Suppresses the one-string constructor, supplies a validated public name/poolName constructor with other fields defaulted, and makes the parameterless constructor internal for model reading rather than public construction.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "CodeGenSuppress and both constructor declarations are supplied in src/Custom/DevBox.cs outside Generated/.",
+        "symbols": [
+          "DevBox.DevBox"
+        ],
+        "evidence": [
+          {
+            "id": "a94598c3fba2200aeea2aebab841c6e03d20b00af91da790492b98522f1230dc",
+            "startLine": 11,
+            "endLine": 47
+          }
+        ]
+      },
+      {
+        "key": "4fc8b153ca5f880b502fc38cce6a8f6b76eaf3fdd9b76bcb20c41e7c32cd1453",
+        "category": "Serialization",
+        "subtype": "Model to wire request content",
+        "explanation": "Adds an internal ToRequestContent helper that allocates Utf8JsonRequestContent and writes the model using ModelSerializationExtensions.WireOptions.",
+        "pattern": "model-request-content-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The executable serialization adapter is outside Generated/ in src/Custom/DevBox.cs.",
+        "symbols": [
+          "DevBox.ToRequestContent"
+        ],
+        "evidence": [
+          {
+            "id": "a94598c3fba2200aeea2aebab841c6e03d20b00af91da790492b98522f1230dc",
+            "startLine": 49,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "6b0a314e6d0730bbad6115c51786f2a45a0882bc7539f64b32f48e9e4e73c0be",
+        "category": "Model overrides",
+        "subtype": "Writable administrator-status member",
+        "explanation": "Declares LocalAdministratorStatus as a public nullable LocalAdministratorStatus property with both a getter and a setter.",
+        "pattern": "model-property-writability",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This explicit member declaration is in the handwritten src/Custom partial model, not Generated/.",
+        "symbols": [
+          "DevBox.LocalAdministratorStatus"
+        ],
+        "evidence": [
+          {
+            "id": "a94598c3fba2200aeea2aebab841c6e03d20b00af91da790492b98522f1230dc",
+            "startLine": 56,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "aab137a8af1307c54467da932c8a6ffb8d215c40a8219dc48bb0047763c37732",
+        "category": "Auth",
+        "subtype": "Token-credential client construction",
+        "explanation": "The constructor validates endpoint and credential, retains defaulted options, builds diagnostics and a pipeline containing BearerTokenAuthenticationPolicy with AuthorizationScopes, and stores the endpoint and API version.",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete constructor implementation is in src/Custom/DevCenterClient.cs outside Generated/.",
+        "symbols": [
+          "DevCenterClient.DevCenterClient"
+        ],
+        "evidence": [
+          {
+            "id": "18b238b9ea2c1f0bd12d1dc5db1a4d49e989eeda504fb62b9e7e35ddc48da48b",
+            "startLine": 12,
+            "endLine": 29
+          }
+        ]
+      },
+      {
+        "key": "a63f3072ac10eceea4fd83135529b7ece5dc7c1074d3bf31cec5f238f0dea66a",
+        "category": "Convenience methods",
+        "subtype": "Subclient sharing pipeline and options",
+        "explanation": "GetDevBoxesClient creates a DevBoxesClient from the parent's pipeline, endpoint and retained options; its internal constructor reuses that pipeline and initializes version and diagnostics.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both the factory and supporting internal constructor have executable bodies under src/Custom outside Generated/.",
+        "symbols": [
+          "DevCenterClient.GetDevBoxesClient",
+          "DevBoxesClient.DevBoxesClient"
+        ],
+        "evidence": [
+          {
+            "id": "18b238b9ea2c1f0bd12d1dc5db1a4d49e989eeda504fb62b9e7e35ddc48da48b",
+            "startLine": 31,
+            "endLine": 32
+          },
+          {
+            "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+            "startLine": 18,
+            "endLine": 25
+          }
+        ]
+      },
+      {
+        "key": "821e65838c813e4376fdb4c1e40dd1442b0782bad9ad8df6ca03049a7bf87269",
+        "category": "Convenience methods",
+        "subtype": "Subclient sharing pipeline and options",
+        "explanation": "GetDeploymentEnvironmentsClient passes the parent's pipeline, endpoint and options into an internal constructor that reuses the pipeline and initializes the subclient's version and diagnostics.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The factory and its supporting internal constructor are implemented in src/Custom outside Generated/.",
+        "symbols": [
+          "DevCenterClient.GetDeploymentEnvironmentsClient",
+          "DeploymentEnvironmentsClient.DeploymentEnvironmentsClient"
+        ],
+        "evidence": [
+          {
+            "id": "18b238b9ea2c1f0bd12d1dc5db1a4d49e989eeda504fb62b9e7e35ddc48da48b",
+            "startLine": 34,
+            "endLine": 35
+          },
+          {
+            "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+            "startLine": 18,
+            "endLine": 25
+          }
+        ]
+      },
+      {
+        "key": "10f8d4fc99154bd1f2a714268851794089d2ce1eb6c1c50a443eb619fe6ceb02",
+        "category": "Model overrides",
+        "subtype": "Client-builder extension type rename",
+        "explanation": "Maps the generated DeveloperDevCenterClientBuilderExtensions type to the public DevCenterClientBuilderExtensions name.",
+        "pattern": "model-type-rename",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src/Custom partial type carries a behavior-changing CodeGenType attribute; it is not inert empty scaffolding.",
+        "symbols": [
+          "DevCenterClientBuilderExtensions"
+        ],
+        "evidence": [
+          {
+            "id": "e09f371e096c0b9907f8a4cae7203ccfb1fa3f3a56f3feaa0c1ed3c47ce1c0d1",
+            "startLine": 8,
+            "endLine": 9
+          }
+        ]
+      },
+      {
+        "key": "24ddd324c6cd55d713bdaa12d338f9d95d1df6802f177168909579458e925649",
+        "category": "Model overrides",
+        "subtype": "Client options type rename",
+        "explanation": "Maps AzureDeveloperDevCenterClientOptions to DevCenterClientOptions using CodeGenType.",
+        "pattern": "model-type-rename",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The partial class outside Generated/ has an active CodeGenType mapping despite its empty body.",
+        "symbols": [
+          "DevCenterClientOptions"
+        ],
+        "evidence": [
+          {
+            "id": "13697d4ebdc43f8b68137ff98f372a1bb880e719dd6eedd287095c09663dd202",
+            "startLine": 8,
+            "endLine": 9
+          }
+        ]
+      },
+      {
+        "key": "ffa529f27c65cc68035cfd0baf21c3073c7b9cd7c0a0cc94996b02a522a27d82",
+        "category": "Model overrides",
+        "subtype": "Named-environment constructor and internal reader constructor",
+        "explanation": "Suppresses the three-string constructor, adds a four-string constructor requiring environmentName alongside type/catalog/definition names, initializes the parameters dictionary, and keeps parameterless construction internal with a non-null parameters dictionary.",
+        "pattern": "model-alternate-constructors",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Suppression and replacement constructors are explicit implementations in src/Custom/DevCenterEnvironment.cs.",
+        "symbols": [
+          "DevCenterEnvironment.DevCenterEnvironment"
+        ],
+        "evidence": [
+          {
+            "id": "19b58bca956cdc26b9cebdde07d319c3852d2c0a4c050dfb25e11a61efc0e4af",
+            "startLine": 11,
+            "endLine": 44
+          }
+        ]
+      },
+      {
+        "key": "8af3a25edaa47be4bd98b9152fb83755076a6e960700ab23e7739a8a628b38c5",
+        "category": "Serialization",
+        "subtype": "Model to wire request content",
+        "explanation": "Adds an internal ToRequestContent helper that writes this environment model into Utf8JsonRequestContent with WireOptions.",
+        "pattern": "model-request-content-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The adapter body is supplied in src/Custom outside Generated/ rather than inferred from a dependency.",
+        "symbols": [
+          "DevCenterEnvironment.ToRequestContent"
+        ],
+        "evidence": [
+          {
+            "id": "19b58bca956cdc26b9cebdde07d319c3852d2c0a4c050dfb25e11a61efc0e4af",
+            "startLine": 46,
+            "endLine": 51
+          }
+        ]
+      },
+      {
+        "key": "305fdc36d1964c590541785f358cd0b42ce69da2cf050fa2e3da965b3cde41e1",
+        "category": "Model overrides",
+        "subtype": "Typed resource-group identifier member",
+        "explanation": "Declares the environment's ResourceGroupId as a public get-only ResourceIdentifier.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The typed property is explicitly declared in the src/Custom partial model outside Generated/.",
+        "symbols": [
+          "DevCenterEnvironment.ResourceGroupId"
+        ],
+        "evidence": [
+          {
+            "id": "19b58bca956cdc26b9cebdde07d319c3852d2c0a4c050dfb25e11a61efc0e4af",
+            "startLine": 53,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "81287cc733358310b4cef9734fa95e2c7eabca42dfb42f659963411c0c278296",
+        "category": "Model overrides",
+        "subtype": "Typed deployment target identifier member",
+        "explanation": "Declares DeploymentTargetId as a public get-only ResourceIdentifier for the subscription or management group deployment target.",
+        "pattern": "model-property-typed-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This explicit typed member is supplied in src/Custom/DevCenterEnvironmentType.cs outside Generated/.",
+        "symbols": [
+          "DevCenterEnvironmentType.DeploymentTargetId"
+        ],
+        "evidence": [
+          {
+            "id": "89039c3873f8ed514461515ade07ce57e132d46a2fa9a4e43d3609a895f9c350",
+            "startLine": 11,
+            "endLine": 16
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "660b38843fb3eea31cfcf92ba98b9e51eecd62438f8e8fecdf2730ab4cf78e45",
+        "status": "revised",
+        "reason": "The handwritten sync and async methods derive the path name from environment.Name and convert a binary protocol operation to a typed result. The proposed generic options-unpacking pattern misses the specific model-derived name; the suppressed generated signatures themselves are not present in the supplied evidence.",
+        "finding": {
+          "key": "660b38843fb3eea31cfcf92ba98b9e51eecd62438f8e8fecdf2730ab4cf78e45",
+          "category": "Convenience methods",
+          "subtype": "Create/update overload with model-derived resource name",
+          "explanation": "The sync and async create/update overloads pass environment.Name as the path argument, serialize the model as request content, and convert the returned binary operation into Operation<DevCenterEnvironment>.",
+          "pattern": "model-derived-path-parameter",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The CodeGenSuppress attributes and method implementations are in src/Custom/DeploymentEnvironmentsClient.cs, outside Generated/.",
+          "symbols": [
+            "DeploymentEnvironmentsClient.CreateOrUpdateEnvironment",
+            "DeploymentEnvironmentsClient.CreateOrUpdateEnvironmentAsync"
+          ],
+          "evidence": [
+            {
+              "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+              "startLine": 14,
+              "endLine": 15
+            },
+            {
+              "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+              "startLine": 35,
+              "endLine": 45
+            },
+            {
+              "id": "a5ac242d993b2a6008f91162ca29c5a879d52a04afc90f3488aa1f87066bddb3",
+              "startLine": 55,
+              "endLine": 65
+            }
+          ]
+        }
+      },
+      {
+        "key": "90060656e39ba311091059529021291d4033921258624e8ab04e35d2e906810a",
+        "status": "revised",
+        "reason": "The handwritten sync and async methods take devBox.Name for the path and return a typed operation, but options-unpacking is less precise than the model-derived path parameter. Generated overload bodies were not supplied, so their prior behavior cannot be asserted.",
+        "finding": {
+          "key": "90060656e39ba311091059529021291d4033921258624e8ab04e35d2e906810a",
+          "category": "Convenience methods",
+          "subtype": "Create overload with model-derived resource name",
+          "explanation": "The sync and async create overloads take devBox.Name as the path argument, serialize the model into request content, and convert the returned binary operation into Operation<DevBox>.",
+          "pattern": "model-derived-path-parameter",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The CodeGenSuppress attributes and method implementations are in src/Custom/DevBoxesClient.cs, outside Generated/.",
+          "symbols": [
+            "DevBoxesClient.CreateDevBox",
+            "DevBoxesClient.CreateDevBoxAsync"
+          ],
+          "evidence": [
+            {
+              "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+              "startLine": 14,
+              "endLine": 15
+            },
+            {
+              "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+              "startLine": 35,
+              "endLine": 46
+            },
+            {
+              "id": "f2c331fcb673a23b07029cde2607563ef5eac710715f7fb599627e40e8e278df",
+              "startLine": 56,
+              "endLine": 67
+            }
+          ]
+        }
+      },
+      {
+        "key": "bb94c6c56dba8f8007f820d1b3d0ca3d7b7efb6b1d33f02be08a1fc0f2de858c",
+        "status": "revised",
+        "reason": "The source contains both constructors and the suppression attribute, but the assertion that the generator would otherwise expose a public parameterless constructor occurs only in a comment; generated source was not provided.",
+        "finding": {
+          "key": "bb94c6c56dba8f8007f820d1b3d0ca3d7b7efb6b1d33f02be08a1fc0f2de858c",
+          "category": "Model overrides",
+          "subtype": "Two-field public constructor and internal parameterless constructor",
+          "explanation": "DevBox declares an internal parameterless constructor and a public name/poolName constructor that initializes remaining fields through another constructor and validates the two inputs; a one-string constructor is targeted by CodeGenSuppress.",
+          "pattern": "model-alternate-constructors",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "Both constructor declarations and CodeGenSuppress appear in src/Custom/DevBox.cs, outside Generated/.",
+          "symbols": [
+            "DevBox.DevBox"
+          ],
+          "evidence": [
+            {
+              "id": "a94598c3fba2200aeea2aebab841c6e03d20b00af91da790492b98522f1230dc",
+              "startLine": 11,
+              "endLine": 47
+            }
+          ]
+        }
+      },
+      {
+        "key": "4fc8b153ca5f880b502fc38cce6a8f6b76eaf3fdd9b76bcb20c41e7c32cd1453",
+        "status": "accepted",
+        "reason": "DevBox.ToRequestContent constructs Utf8JsonRequestContent and writes this model using WireOptions in a source file outside Generated/; the cited lines, symbol, serialization category and reusable adapter pattern match the code."
+      },
+      {
+        "key": "6b0a314e6d0730bbad6115c51786f2a45a0882bc7539f64b32f48e9e4e73c0be",
+        "status": "accepted",
+        "reason": "The non-generated partial DevBox explicitly declares the public nullable LocalAdministratorStatus property with get and set accessors at the cited lines. This supports a handwritten writable model member, though the corresponding generated shape is not supplied."
+      },
+      {
+        "key": "aab137a8af1307c54467da932c8a6ffb8d215c40a8219dc48bb0047763c37732",
+        "status": "accepted",
+        "reason": "The handwritten DevCenterClient constructor validates endpoint and credential and constructs an HTTP pipeline with BearerTokenAuthenticationPolicy and AuthorizationScopes. Credential-specific construction is the more specific category and the cited range supports the stated behavior."
+      },
+      {
+        "key": "a63f3072ac10eceea4fd83135529b7ece5dc7c1074d3bf31cec5f238f0dea66a",
+        "status": "accepted",
+        "reason": "GetDevBoxesClient forwards the parent pipeline, endpoint and options to the handwritten subclient constructor, which initializes its fields and diagnostics; these two cited ranges describe one subclient-factory instance."
+      },
+      {
+        "key": "821e65838c813e4376fdb4c1e40dd1442b0782bad9ad8df6ca03049a7bf87269",
+        "status": "accepted",
+        "reason": "GetDeploymentEnvironmentsClient and the corresponding handwritten internal constructor pass and retain the parent pipeline and endpoint and initialize subclient version and diagnostics. The two ranges support a distinct factory for this subclient."
+      },
+      {
+        "key": "10f8d4fc99154bd1f2a714268851794089d2ce1eb6c1c50a443eb619fe6ceb02",
+        "status": "accepted",
+        "reason": "CodeGenType explicitly maps DeveloperDevCenterClientBuilderExtensions onto the named public partial type outside Generated/; its empty body does not make the rename attribute inert."
+      },
+      {
+        "key": "24ddd324c6cd55d713bdaa12d338f9d95d1df6802f177168909579458e925649",
+        "status": "accepted",
+        "reason": "CodeGenType explicitly maps AzureDeveloperDevCenterClientOptions onto DevCenterClientOptions outside Generated/. The name mapping is an actual model/client-options shape change despite the empty body."
+      },
+      {
+        "key": "ffa529f27c65cc68035cfd0baf21c3073c7b9cd7c0a0cc94996b02a522a27d82",
+        "status": "accepted",
+        "reason": "The handwritten model suppresses a three-string constructor, declares an internal parameterless constructor initializing Parameters and a four-string public constructor that validates its inputs and initializes a Parameters dictionary. The generated constructor body is not needed to establish those handwritten declarations."
+      },
+      {
+        "key": "8af3a25edaa47be4bd98b9152fb83755076a6e960700ab23e7739a8a628b38c5",
+        "status": "accepted",
+        "reason": "DevCenterEnvironment.ToRequestContent explicitly constructs Utf8JsonRequestContent and writes this model with WireOptions outside Generated/. The same serialization-adapter shape is present on DevBox, but these are two model-specific instances."
+      },
+      {
+        "key": "305fdc36d1964c590541785f358cd0b42ce69da2cf050fa2e3da965b3cde41e1",
+        "status": "revised",
+        "reason": "The source proves a handwritten ResourceIdentifier-typed get-only property, not a projection from a different generated property type: there is no conversion or generated counterpart in the evidence. Use the narrower reusable shape and avoid implying an observed type transformation.",
+        "finding": {
+          "key": "305fdc36d1964c590541785f358cd0b42ce69da2cf050fa2e3da965b3cde41e1",
+          "category": "Model overrides",
+          "subtype": "ResourceIdentifier-typed model property",
+          "explanation": "The DevCenterEnvironment partial model declares a public get-only ResourceGroupId of type ResourceIdentifier.",
+          "pattern": "resource-identifier-model-property",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The property declaration is in src/Custom/DevCenterEnvironment.cs, outside Generated/; the generated member shape and any value assignment are not supplied.",
+          "symbols": [
+            "DevCenterEnvironment.ResourceGroupId"
+          ],
+          "evidence": [
+            {
+              "id": "19b58bca956cdc26b9cebdde07d319c3852d2c0a4c050dfb25e11a61efc0e4af",
+              "startLine": 53,
+              "endLine": 54
+            }
+          ]
+        }
+      },
+      {
+        "key": "81287cc733358310b4cef9734fa95e2c7eabca42dfb42f659963411c0c278296",
+        "status": "revised",
+        "reason": "The source proves an explicitly declared ResourceIdentifier-typed get-only member outside Generated/, but shows no conversion from a generated wire or public type; a typed projection is not established by this declaration alone.",
+        "finding": {
+          "key": "81287cc733358310b4cef9734fa95e2c7eabca42dfb42f659963411c0c278296",
+          "category": "Model overrides",
+          "subtype": "ResourceIdentifier-typed model property",
+          "explanation": "The DevCenterEnvironmentType partial model declares a public get-only DeploymentTargetId of type ResourceIdentifier.",
+          "pattern": "resource-identifier-model-property",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The member declaration is in src/Custom/DevCenterEnvironmentType.cs, outside Generated/; no generated counterpart or assignment is supplied.",
+          "symbols": [
+            "DevCenterEnvironmentType.DeploymentTargetId"
+          ],
+          "evidence": [
+            {
+              "id": "89039c3873f8ed514461515ade07ce57e132d46a2fa9a4e43d3609a895f9c350",
+              "startLine": 11,
+              "endLine": 16
+            }
+          ]
+        }
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only eight of 125 eligible files are captured; skipped is empty but coverage remains explicitly partial. No package-wide absence claims are made.",
+      "Generated counterparts and serialization implementations are not supplied. Typed and writable member declarations are visible, but their former generated types/accessibility and wire behavior are not independently established.",
+      "DevBoxesClient.CreateDevBox and CreateDevBoxAsync access devBox.Name before asserting devBox non-null; this ordering is visible, not evidence of intentional special error translation.",
+      "Typed LRO conversion is included with each reshaped create method; there is no evidence here of a separate polling strategy.",
+      "Library latestRelease is 1.0.0 while the supplied project version is 1.1.0-beta.1; no prior-release compatibility purpose is inferred merely from that context.",
+      "Only eight of 125 eligible source files were captured; this assessment does not establish that other files contain no customizations.",
+      "The generated partial types and operations were not supplied, so the exact pre-customization signatures, generated constructor visibility, original model property types, assignments to get-only properties, and runtime effects of suppression and type mapping cannot be independently checked.",
+      "The cited model serialization helpers and Operation conversion call into implementations outside the supplied evidence; their internals and runtime behavior are not inferred.",
+      "No distinct missed behavior is supported by the eight captured source files: constructor initialization is included with its constructor finding, and factory-supporting constructors and request-content adapters are already represented."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DeploymentEnvironmentsClient.cs",
+      "startLine": 1,
+      "endLine": 67,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7334c50d6581425543560c23d01c4d76c0e411aba06d23ee8ffccfb0aa0466e5"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBox.cs",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8d283c83231f82ac9bcd8863db46a064fee3702cd10a5c862a7f96223309c4b1"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevBoxesClient.cs",
+      "startLine": 1,
+      "endLine": 69,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2e2bb043172d28cf60b5d397a0b8a25de2a229d65e4b3f901eaebe9225bc2ad2"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClient.cs",
+      "startLine": 1,
+      "endLine": 37,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "533beebe9d98ad4e5cfab58ffa62b18a421bc058911fcf9a2e17229c5b509734"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientBuilderExtensions.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a03fd8cdafbbd0cadf61d4569a389a356f6946e1c5deca64cdefc3f0226ba378"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterClientOptions.cs",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cb5b7410d4cf7447ea09297130dd33f04841a40fc510c4d7d3018b21ddce34da"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironment.cs",
+      "startLine": 1,
+      "endLine": 56,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "40fa90aa87183f171512d06a32e674815a8d71c5da15e01fe1d79fce5c0db47a"
+    },
+    {
+      "path": "sdk/devcenter/Azure.Developer.DevCenter/src/Custom/DevCenterEnvironmentType.cs",
+      "startLine": 1,
+      "endLine": 18,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5b732083d98a5a311caac3e61ccc54501de5f4caa6cc2c0f245128637b15e8ea"
+    }
+  ]
+}

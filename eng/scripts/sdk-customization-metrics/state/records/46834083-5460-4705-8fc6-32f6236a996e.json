@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": 1,
+  "id": "46834083-5460-4705-8fc6-32f6236a996e",
+  "observedAt": "2026-12-16T21:10:59.171Z",
+  "identity": "python:azure-monitor-opentelemetry-exporter:module-v1",
+  "target": {
+    "language": "python",
+    "package": "azure-monitor-opentelemetry-exporter",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-python",
+    "root": "sdk/monitor/azure-monitor-opentelemetry-exporter"
+  },
+  "commit": "1bbb7bd26d144a1eff96efa281752c6d5c164ae7",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "266b2430d6441ec7f1c7d8cf28f75ca4d184248e"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 244,
+    "eligibleFiles": 110,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_state.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_utils.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_worker.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_connection_string_parser.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_constants.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_gen_ai/_processor.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_performance_counters/_manager.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_performance_counters/_processor.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_cpu.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_exporter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_filter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_live_metrics.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_manager.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_policy.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_processor.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_projection.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_state.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_types.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_utils.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_validate.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_routing.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_directory.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_macos.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_windows.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_utils.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/_base.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/_rate_limiter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/logs/_exporter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/logs/_processor.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/metrics/_exporter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_exporter.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_rate_limited_sampling.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_sampling.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_utils.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_manager.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_state.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_statsbeat_metrics.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_statsbeat.py",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_utils.py",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_customer_sdkstats.py",
+      "text": "# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n\nfrom typing import TYPE_CHECKING\n\n\nfrom ._state import get_customer_stats_manager\n\nif TYPE_CHECKING:\n    from azure.monitor.opentelemetry.exporter.export._base import BaseExporter\n\n\n# pylint: disable=protected-access\ndef collect_customer_sdkstats(exporter: \"BaseExporter\") -> None:  # type: ignore\n    # Initialize customer SDKStats collection using global manager instance.\n    # Uses the global CustomerSdkStatsManager instance for better performance\n    # and cleaner access patterns.\n    customer_stats = get_customer_stats_manager()\n    # Check if already initialized (thread-safe check)\n    if not customer_stats.is_initialized:\n        # The initialize method is thread-safe and handles double-initialization\n        customer_stats.initialize(\n            connection_string=exporter._connection_string,  # type: ignore\n            credential=exporter._credential,  # type: ignore\n            disable_offline_storage=exporter._disable_offline_storage,  # type: ignore\n        )\n\n\ndef shutdown_customer_sdkstats_metrics() -> None:\n    # Shutdown customer SDKStats metrics collection.\n    customer_stats = get_customer_stats_manager()\n    customer_stats.shutdown()  # Use the global manager instance\n",
+      "contentHash": "ad758726cfb7c95ea870d1f47ea31894b3eb775b41d4bcd6e974dd23a086558a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_customer_sdkstats.py",
+      "startLine": 1,
+      "endLine": 32,
+      "kind": "unknown",
+      "id": "e87ad6fe8a42b362f02c77bedb1ac6f0a62c797bc18590cfb79d3cba596ad1b4"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_manager.py",
+      "text": "# Copyright (c) Microsoft Corporation.\n# Licensed under the MIT License.\n\"\"\"Customer SDK Stats Manager for Azure Monitor OpenTelemetry Exporter.\n\nThis module provides the CustomerSdkStatsManager class for collecting and reporting\nCustomer SDK Stats metrics that track the usage and performance of the Azure Monitor\nOpenTelemetry Exporter.\n\"\"\"\n\nimport threading\nfrom typing import List, Dict, Any, Iterable, Optional, Union\nfrom enum import Enum\n\nfrom opentelemetry.metrics import CallbackOptions, Observation\nfrom opentelemetry.sdk.metrics import MeterProvider\nfrom opentelemetry.sdk.metrics.export import PeriodicExportingMetricReader\n\nfrom azure.monitor.opentelemetry.exporter._constants import (\n    DropCode,\n    DropCodeType,\n    RetryCode,\n    RetryCodeType,\n    CustomerSdkStatsMetricName,\n    _CUSTOMER_SDKSTATS_LANGUAGE,\n    _exception_categories,\n    _REQUEST,\n    _DEPENDENCY,\n)\n\nfrom azure.monitor.opentelemetry.exporter._utils import (\n    Singleton,\n    get_compute_type,\n)\n\nfrom azure.monitor.opentelemetry.exporter.statsbeat._state import set_statsbeat_customer_sdkstats_feature_set\nfrom ._utils import get_customer_sdkstats_export_interval, categorize_status_code, is_customer_sdkstats_enabled\n\n\nclass CustomerSdkStatsStatus(Enum):\n    \"\"\"Status enumeration for Customer SDK Stats Manager.\"\"\"\n\n    DISABLED = \"disabled\"  # Feature is disabled via environment variable\n    UNINITIALIZED = \"uninitialized\"  # Manager created but not initialized\n    ACTIVE = \"active\"  # Fully initialized and operational\n    SHUTDOWN = \"shutdown\"  # Has been shut down\n\n\nclass _CustomerSdkStatsTelemetryCounters:\n    def __init__(self):\n        self.total_item_success_count: Dict[str, Any] = {}  # type: ignore\n        self.total_item_drop_count: Dict[str, Dict[DropCodeType, Dict[str, Dict[bool, int]]]] = {}  # type: ignore #pylint: disable=too-many-nested-blocks\n        self.total_item_retry_count: Dict[str, Dict[RetryCodeType, Dict[str, int]]] = {}  # type: ignore\n\n\nclass CustomerSdkStatsManager(metaclass=Singleton):  # pylint: disable=too-many-instance-attributes\n    def __init__(self):\n        # Initialize instance attributes that remain constant. Called only once due to Singleton metaclass.\n        self._initialization_lock = threading.Lock()  # For initialization/shutdown operations\n        self._counters_lock = threading.Lock()  # For counter operations and callbacks\n\n        # Determine initial status based on environment\n        if is_customer_sdkstats_enabled():\n            self._status = CustomerSdkStatsStatus.UNINITIALIZED\n        else:\n            self._status = CustomerSdkStatsStatus.DISABLED\n            set_statsbeat_customer_sdkstats_feature_set()\n\n        self._counters = _CustomerSdkStatsTelemetryCounters()\n        self._language = _CUSTOMER_SDKSTATS_LANGUAGE\n\n        # Initialize connection-dependent attributes to None\n        self._customer_sdkstats_exporter = None\n        self._customer_sdkstats_metric_reader = None\n        self._customer_sdkstats_meter_provider = None\n        self._customer_sdkstats_meter = None\n\n        # Initialize customer properties if enabled\n        if self._status != CustomerSdkStatsStatus.DISABLED:\n            from azure.monitor.opentelemetry.exporter import VERSION\n\n            # Pre-build base attributes for all metrics to avoid recreation on each callback\n            self._base_attributes: Optional[Dict[str, Any]] = {  # type: ignore\n                \"language\": self._language,\n                \"version\": VERSION,\n                \"computeType\": get_compute_type(),\n            }\n        else:\n            self._base_attributes = None\n\n        # Initialize gauge references (gauges will be created in initialize method once meter is available)\n        self._success_gauge = None\n        self._dropped_gauge = None\n        self._retry_gauge = None\n\n    @property\n    def status(self) -> CustomerSdkStatsStatus:\n        \"\"\"Get the current status of the manager.\n\n        :return: Current status\n        :rtype: CustomerSdkStatsStatus\n        \"\"\"\n        return self._status  # type: ignore\n\n    @property\n    def is_enabled(self) -> bool:\n        \"\"\"Check if customer SDK stats collection is enabled.\n\n        :return: True if enabled, False otherwise\n        :rtype: bool\n        \"\"\"\n        return self._status != CustomerSdkStatsStatus.DISABLED  # type: ignore\n\n    @property\n    def is_initialized(self) -> bool:\n        \"\"\"Check if the manager is initialized and ready to collect stats.\n\n        :return: True if initialized, False otherwise\n        :rtype: bool\n        \"\"\"\n        return self._status == CustomerSdkStatsStatus.ACTIVE  # type: ignore\n\n    @property\n    def is_shutdown(self) -> bool:\n        \"\"\"Check if the manager has been shut down.\n\n        :return: True if shut down, False otherwise\n        :rtype: bool\n        \"\"\"\n        return self._status == CustomerSdkStatsStatus.SHUTDOWN  # type: ignore\n\n    def initialize(\n        self, connection_string: str, credential: Optional[Any] = None, disable_offline_storage: bool = False\n    ) -> bool:\n        \"\"\"Initialize Customer SDKStats collection with the provided connection string.\n\n        :param connection_string: Azure Monitor connection string\n        :type connection_string: str\n        :param credential: Token credential for AAD authentication. Defaults to None.\n        :type credential: ~azure.core.credentials.TokenCredential or None\n        :param disable_offline_storage: Whether local (offline) storage is disabled. Mirrors the\n            user's setting on the originating exporter, whose storage directory it shares. Defaults to False.\n        :type disable_offline_storage: bool\n\n        :return: True if initialization was successful, False otherwise\n        :rtype: bool\n        \"\"\"\n        if not self.is_enabled:\n            return False\n\n        if not connection_string:\n            return False\n\n        with self._initialization_lock:\n            if self.is_initialized:\n                # Already initialized, return True\n                return True\n\n            return self._do_initialize(\n                connection_string, credential=credential, disable_offline_storage=disable_offline_storage\n            )\n\n    def _do_initialize(\n        self, connection_string: str, credential: Optional[Any] = None, disable_offline_storage: bool = False\n    ) -> bool:\n        \"\"\"Internal initialization method.\n\n        :param connection_string: Azure Monitor connection string\n        :type connection_string: str\n        :param credential: Token credential for AAD authentication. Defaults to None.\n        :type credential: ~azure.core.credentials.TokenCredential or None\n        :param disable_offline_storage: Whether local (offline) storage is disabled. Defaults to False.\n        :type disable_offline_storage: bool\n\n        :return: True if initialization was successful, False otherwise\n        :rtype: bool\n        \"\"\"\n        try:\n            # Use delayed import to avoid circular import\n            from azure.monitor.opentelemetry.exporter.export.metrics._exporter import AzureMonitorMetricExporter\n\n            exporter_kwargs: Dict[str, Any] = {\n                \"connection_string\": connection_string,\n                \"is_customer_sdkstats\": True,\n                \"disable_offline_storage\": disable_offline_storage,\n            }\n            if credential is not None:\n                exporter_kwargs[\"credential\"] = credential\n            self._customer_sdkstats_exporter = AzureMonitorMetricExporter(**exporter_kwargs)\n            metric_reader_options = {\n                \"exporter\": self._customer_sdkstats_exporter,\n                \"export_interval_millis\": get_customer_sdkstats_export_interval() * 1000,  # Default 15m\n            }\n            self._customer_sdkstats_metric_reader = PeriodicExportingMetricReader(**metric_reader_options)\n            self._customer_sdkstats_meter_provider = MeterProvider(\n                metric_readers=[self._customer_sdkstats_metric_reader]\n            )\n            self._customer_sdkstats_meter = self._customer_sdkstats_meter_provider.get_meter(__name__)\n\n            self._success_gauge = self._customer_sdkstats_meter.create_observable_gauge(\n                name=CustomerSdkStatsMetricName.ITEM_SUCCESS_COUNT.value,\n                description=\"Tracks successful telemetry items sent to Azure Monitor\",\n                callbacks=[self._item_success_callback],\n            )\n            self._dropped_gauge = self._customer_sdkstats_meter.create_observable_gauge(\n                name=CustomerSdkStatsMetricName.ITEM_DROP_COUNT.value,\n                description=\"Tracks dropped telemetry items sent to Azure Monitor\",\n                callbacks=[self._item_drop_callback],\n            )\n            self._retry_gauge = self._customer_sdkstats_meter.create_observable_gauge(\n                name=CustomerSdkStatsMetricName.ITEM_RETRY_COUNT.value,\n                description=\"Tracks retry attempts for telemetry items sent to Azure Monitor\",\n                callbacks=[self._item_retry_callback],\n            )\n\n            # Set status to active after successful initialization\n            self._status = CustomerSdkStatsStatus.ACTIVE\n            return True\n\n        except Exception:  # pylint: disable=broad-except\n            # Clean up on failure and revert to uninitialized\n            self._cleanup()\n            return False\n\n    def _cleanup(self) -> None:\n        \"\"\"Clean up resources on initialization failure.\"\"\"\n        # TODO: shut down _customer_sdkstats_exporter before nulling it, else a failed\n        # init orphans its LocalFileStorage maintenance thread.\n        self._customer_sdkstats_exporter = None\n        self._customer_sdkstats_metric_reader = None\n        self._customer_sdkstats_meter_provider = None\n        self._customer_sdkstats_meter = None\n        self._success_gauge = None\n        self._dropped_gauge = None\n        self._retry_gauge = None\n        # Revert to uninitialized if not disabled\n        if self._status != CustomerSdkStatsStatus.DISABLED:\n            self._status = CustomerSdkStatsStatus.UNINITIALIZED\n\n    def shutdown(self) -> bool:\n        \"\"\"Shutdown customer SDKStats metrics collection.\n\n        :return: True if shutdown was successful, False otherwise\n        :rtype: bool\n        \"\"\"\n        if self.is_shutdown or not self.is_initialized:\n            return False\n\n        shutdown_success = False\n\n        with self._initialization_lock:\n            try:\n                if self._customer_sdkstats_meter_provider is not None:\n                    self._customer_sdkstats_meter_provider.shutdown()\n                    shutdown_success = True\n            except:  # pylint: disable=bare-except\n                pass\n            finally:\n                # Always cleanup resources regardless of shutdown success\n                self._cleanup()\n                # Mark as shutdown if we attempted shutdown (even if it failed)\n                self._status = CustomerSdkStatsStatus.SHUTDOWN\n\n        return shutdown_success\n\n    def count_successful_items(self, count: int, telemetry_type: str) -> None:\n        if not self.is_initialized or count <= 0:\n            return\n        with self._counters_lock:\n            if telemetry_type in self._counters.total_item_success_count:\n                self._counters.total_item_success_count[telemetry_type] += count\n            else:\n                self._counters.total_item_success_count[telemetry_type] = count\n\n    def count_dropped_items(\n        self,\n        count: int,\n        telemetry_type: str,\n        drop_code: DropCodeType,\n        telemetry_success: Union[bool, None],\n        exception_message: Optional[str] = None,\n    ) -> None:\n        if not self.is_initialized or count <= 0 or telemetry_success is None:\n            return\n        with self._counters_lock:\n            if telemetry_type not in self._counters.total_item_drop_count:\n                self._counters.total_item_drop_count[telemetry_type] = {}\n            drop_code_map = self._counters.total_item_drop_count[telemetry_type]\n\n            if drop_code not in drop_code_map:\n                drop_code_map[drop_code] = {}\n            reason_map = drop_code_map[drop_code]\n\n            reason = self._get_drop_reason(drop_code, exception_message)\n\n            if reason not in reason_map:\n                reason_map[reason] = {}\n            success_map = reason_map[reason]\n\n            success_key = telemetry_success\n\n            current_count = success_map.get(success_key, 0)\n            success_map[success_key] = current_count + count\n\n    def count_retry_items(\n        self, count: int, telemetry_type: str, retry_code: RetryCodeType, exception_message: Optional[str] = None\n    ) -> None:\n        if not self.is_initialized or count <= 0:\n            return\n\n        with self._counters_lock:\n            if telemetry_type not in self._counters.total_item_retry_count:\n                self._counters.total_item_retry_count[telemetry_type] = {}\n            retry_code_map = self._counters.total_item_retry_count[telemetry_type]\n\n            if retry_code not in retry_code_map:\n                retry_code_map[retry_code] = {}\n            reason_map = retry_code_map[retry_code]\n\n            reason = self._get_retry_reason(retry_code, exception_message)\n\n            current_count = reason_map.get(reason, 0)\n            reason_map[reason] = current_count + count\n\n    def _item_success_callback(self, _options: CallbackOptions) -> Iterable[Observation]:\n        if not self.is_initialized or not self._base_attributes:\n            return []\n\n        observations: List[Observation] = []\n\n        with self._counters_lock:\n            for telemetry_type, count in self._counters.total_item_success_count.items():\n                if count > 0:\n                    # Create attributes by copying base and adding telemetry-specific data\n                    attributes = self._base_attributes.copy()\n                    attributes[\"telemetryType\"] = telemetry_type\n                    observations.append(Observation(count, attributes))\n\n            # Reset counts after reading\n            self._counters.total_item_success_count.clear()\n\n        return observations\n\n    def _item_drop_callback(self, _options: CallbackOptions) -> Iterable[Observation]:\n        if not self.is_initialized or not self._base_attributes:\n            return []\n        observations: List[Observation] = []\n        # pylint: disable=too-many-nested-blocks\n\n        with self._counters_lock:\n            for telemetry_type, drop_code_map in self._counters.total_item_drop_count.items():\n                for drop_code, reason_map in drop_code_map.items():\n                    for reason, success_map in reason_map.items():\n                        for success_tracker, count in success_map.items():\n                            if count > 0:\n                                # Create attributes by copying base and adding drop-specific data\n                                attributes = self._base_attributes.copy()\n                                attributes[\"dropCode\"] = drop_code if isinstance(drop_code, int) else drop_code.value\n                                attributes[\"dropReason\"] = reason\n                                attributes[\"telemetryType\"] = telemetry_type\n                                if telemetry_type in (_REQUEST, _DEPENDENCY):\n                                    attributes[\"telemetrySuccess\"] = success_tracker\n                                observations.append(Observation(count, attributes))\n\n            # Reset counts after reading\n            self._counters.total_item_drop_count.clear()\n\n        return observations\n\n    def _item_retry_callback(self, _options: CallbackOptions) -> Iterable[Observation]:\n        if not self.is_initialized or not self._base_attributes:\n            return []\n        observations: List[Observation] = []\n\n        with self._counters_lock:\n            for telemetry_type, retry_code_map in self._counters.total_item_retry_count.items():\n                for retry_code, reason_map in retry_code_map.items():\n                    for reason, count in reason_map.items():\n                        if count > 0:\n                            # Create attributes by copying base and adding retry-specific data\n                            attributes = self._base_attributes.copy()\n                            attributes[\"retryCode\"] = retry_code if isinstance(retry_code, int) else retry_code.value\n                            attributes[\"retryReason\"] = reason\n                            attributes[\"telemetryType\"] = telemetry_type\n                            observations.append(Observation(count, attributes))\n\n            # Reset counts after reading\n            self._counters.total_item_retry_count.clear()\n\n        return observations\n\n    def _get_drop_reason(self, drop_code: DropCodeType, exception_message: Optional[str] = None) -> str:\n        if isinstance(drop_code, int):\n            return categorize_status_code(drop_code)\n\n        if drop_code == DropCode.CLIENT_EXCEPTION:\n            return exception_message if exception_message else _exception_categories.CLIENT_EXCEPTION.value\n\n        drop_code_reasons = {\n            DropCode.CLIENT_READONLY: \"Client readonly\",\n            DropCode.CLIENT_STORAGE_DISABLED: \"Client local storage disabled\",\n            DropCode.CLIENT_PERSISTENCE_CAPACITY: \"Client persistence capacity\",\n            DropCode.UNKNOWN: \"Unknown reason\",\n        }\n\n        return drop_code_reasons.get(drop_code, DropCode.UNKNOWN)\n\n    def _get_retry_reason(self, retry_code: RetryCodeType, exception_message: Optional[str] = None) -> str:\n        if isinstance(retry_code, int):\n            return categorize_status_code(retry_code)\n\n        if retry_code == RetryCode.CLIENT_EXCEPTION:\n            return exception_message if exception_message else _exception_categories.CLIENT_EXCEPTION.value\n\n        retry_code_reasons = {\n            RetryCode.CLIENT_TIMEOUT: \"Client timeout\",\n            RetryCode.UNKNOWN: \"Unknown reason\",\n        }\n        return retry_code_reasons.get(retry_code, RetryCode.UNKNOWN)\n",
+      "contentHash": "5d6fdc783e1fe1828369df1b1503a0887f0eebd058022fe01ad9c1c1410e43ac",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_manager.py",
+      "startLine": 1,
+      "endLine": 418,
+      "kind": "unknown",
+      "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_state.py",
+      "text": "# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License.\nimport threading\nfrom typing import TYPE_CHECKING\n\nif TYPE_CHECKING:\n    from ._manager import CustomerSdkStatsManager\n\n# Global singleton instance for easy access throughout the codebase\n_customer_stats_manager = None\n\n\ndef get_customer_stats_manager() -> \"CustomerSdkStatsManager\":  # type: ignore\n    # Get the global CustomerSdkStatsManager singleton instance.\n\n    # This provides a single access point to the manager and handles lazy initialization\n    # to avoid circular import issues.\n\n    global _customer_stats_manager  # pylint: disable=global-statement\n    if _customer_stats_manager is None:\n        from ._manager import CustomerSdkStatsManager\n\n        _customer_stats_manager = CustomerSdkStatsManager()\n    return _customer_stats_manager\n\n\n# TODO: Move to a storage manager\n\n_LOCAL_STORAGE_SETUP_STATE = {\"READONLY\": False, \"EXCEPTION_OCCURRED\": \"\"}\n\n_LOCAL_STORAGE_SETUP_STATE_LOCK = threading.Lock()\n\n\ndef get_local_storage_setup_state_readonly():\n    return _LOCAL_STORAGE_SETUP_STATE[\"READONLY\"]\n\n\ndef set_local_storage_setup_state_readonly():\n    with _LOCAL_STORAGE_SETUP_STATE_LOCK:\n        _LOCAL_STORAGE_SETUP_STATE[\"READONLY\"] = True\n\n\ndef get_local_storage_setup_state_exception():\n    return _LOCAL_STORAGE_SETUP_STATE[\"EXCEPTION_OCCURRED\"]\n\n\ndef set_local_storage_setup_state_exception(value):\n    with _LOCAL_STORAGE_SETUP_STATE_LOCK:\n        _LOCAL_STORAGE_SETUP_STATE[\"EXCEPTION_OCCURRED\"] = value\n",
+      "contentHash": "d7da11f838627cad5df1b8e54db2c156aae10c2911e7a081d8ccfaeeb435fef7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_state.py",
+      "startLine": 1,
+      "endLine": 49,
+      "kind": "unknown",
+      "id": "f4d48543b11577c94c1e3047f2a16805cfada3486c9777cdeff6bd6007f239e3"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_utils.py",
+      "text": "# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License.\nimport os\nfrom typing import Optional, List, Tuple, Union, Any\n\n# mypy: disable-error-code=\"import-untyped\"\nfrom requests import ReadTimeout, Timeout  # pylint: disable=networking-import-outside-azure-core-transport\nfrom azure.core.exceptions import (\n    ServiceRequestTimeoutError,\n    ServiceResponseTimeoutError,\n    ServiceResponseError,\n    ServiceRequestError,\n)\nfrom azure.monitor.opentelemetry.exporter._constants import (\n    _REQUEST,\n    RetryCode,\n    RetryCodeType,\n    DropCodeType,\n    DropCode,\n    _UNKNOWN,\n    _DEPENDENCY,\n    _APPLICATIONINSIGHTS_SDKSTATS_EXPORT_INTERVAL,\n    _DEFAULT_STATS_SHORT_EXPORT_INTERVAL,\n    _APPLICATIONINSIGHTS_SDKSTATS_DISABLED,\n    _exception_categories,\n)\nfrom azure.monitor.opentelemetry.exporter._utils import _get_telemetry_type\nfrom azure.monitor.opentelemetry.exporter._generated.exporter.models import TelemetryItem\nfrom ._state import (\n    get_local_storage_setup_state_exception,\n    get_customer_stats_manager,\n)\n\n\ndef get_customer_sdkstats_export_interval() -> int:\n    \"\"\"Get the export interval for customer SDK stats from environment or default.\n\n    :return: Export interval in seconds\n    :rtype: int\n    \"\"\"\n    customer_sdkstats_ei_env = os.environ.get(_APPLICATIONINSIGHTS_SDKSTATS_EXPORT_INTERVAL)\n    if customer_sdkstats_ei_env:\n        try:\n            return int(customer_sdkstats_ei_env)\n        except ValueError:\n            return _DEFAULT_STATS_SHORT_EXPORT_INTERVAL\n    return _DEFAULT_STATS_SHORT_EXPORT_INTERVAL\n\n\ndef is_customer_sdkstats_enabled() -> bool:\n    \"\"\"Check if customer SDK stats collection is enabled via environment variable.\n\n    :return: True if enabled, False otherwise\n    :rtype: bool\n    \"\"\"\n    disabled = os.environ.get(_APPLICATIONINSIGHTS_SDKSTATS_DISABLED)\n    return disabled is None or disabled.lower() != \"true\"\n\n\ndef categorize_status_code(status_code: int) -> str:\n    \"\"\"Categorize HTTP status codes into human-readable messages.\n\n    :param status_code: HTTP status code\n    :type status_code: int\n    :return: Human-readable status message\n    :rtype: str\n    \"\"\"\n    status_map = {\n        400: \"Bad request\",\n        401: \"Unauthorized\",\n        402: \"Daily quota exceeded\",\n        403: \"Forbidden\",\n        404: \"Not found\",\n        408: \"Request timeout\",\n        413: \"Payload too large\",\n        429: \"Too many requests\",\n        500: \"Internal server error\",\n        502: \"Bad gateway\",\n        503: \"Service unavailable\",\n        504: \"Gateway timeout\",\n    }\n    if status_code in status_map:\n        return status_map[status_code]\n    if 400 <= status_code < 500:\n        return \"Client error 4xx\"\n    if 500 <= status_code < 600:\n        return \"Server error 5xx\"\n    return f\"status_{status_code}\"\n\n\ndef _determine_client_retry_code(\n    error: Any,\n) -> Tuple[RetryCodeType, Optional[str]]:\n    \"\"\"Determine the retry code and message for a given error.\n\n    :param error: The error that occurred\n    :type error: Any\n    :return: Tuple of retry code and optional message\n    :rtype: Tuple[RetryCodeType, Optional[str]]\n    \"\"\"\n    timeout_exception_types = (\n        ServiceRequestTimeoutError,\n        ServiceResponseTimeoutError,\n        ReadTimeout,\n        TimeoutError,\n        Timeout,\n    )\n    network_exception_types = (\n        ServiceRequestError,\n        ServiceResponseError,\n        ConnectionError,\n        OSError,\n    )\n    if hasattr(error, \"status_code\") and error.status_code in [401, 403, 408, 429, 500, 502, 503, 504]:\n        # For specific status codes, preserve the custom message if available\n        error_message = getattr(error, \"message\", None) if hasattr(error, \"message\") else None\n        return (error.status_code, error_message or _UNKNOWN)\n\n    if isinstance(error, timeout_exception_types):\n        return (RetryCode.CLIENT_TIMEOUT, _exception_categories.TIMEOUT_EXCEPTION.value)\n\n    if hasattr(error, \"message\"):\n        error_message = getattr(error, \"message\", None) if hasattr(error, \"message\") else None\n        if error_message is not None and (\"timeout\" in error_message.lower() or \"timed out\" in error_message.lower()):\n            return (RetryCode.CLIENT_TIMEOUT, _exception_categories.TIMEOUT_EXCEPTION.value)\n\n    if isinstance(error, network_exception_types):\n        return (RetryCode.CLIENT_EXCEPTION, _exception_categories.NETWORK_EXCEPTION.value)\n\n    return (RetryCode.CLIENT_EXCEPTION, _exception_categories.CLIENT_EXCEPTION.value)\n\n\ndef _get_telemetry_success_flag(envelope: TelemetryItem) -> Union[bool, None]:\n    \"\"\"Extract the success flag from a telemetry envelope.\n\n    :param envelope: The telemetry envelope\n    :type envelope: TelemetryItem\n    :return: Success flag if available, None otherwise\n    :rtype: Union[bool, None]\n    \"\"\"\n    if not hasattr(envelope, \"data\") or envelope.data is None:\n        return None\n\n    if not hasattr(envelope.data, \"base_type\") or envelope.data.base_type is None:\n        return None\n\n    if not hasattr(envelope.data, \"base_data\") or envelope.data.base_data is None:\n        return None\n\n    base_type = envelope.data.base_type\n\n    if base_type in (\"RequestData\", \"RemoteDependencyData\") and hasattr(envelope.data.base_data, \"success\"):\n        success_value = getattr(envelope.data.base_data, \"success\", None)\n        if isinstance(success_value, bool):\n            return success_value\n    return None\n\n\ndef track_successful_items(envelopes: List[TelemetryItem]):\n    \"\"\"Track successful telemetry items in customer SDK stats.\n\n    :param envelopes: List of telemetry envelopes that were successfully sent\n    :type envelopes: List[TelemetryItem]\n    \"\"\"\n    customer_stats = get_customer_stats_manager()\n\n    for envelope in envelopes:\n        telemetry_type = _get_telemetry_type(envelope)\n        customer_stats.count_successful_items(1, telemetry_type)\n\n\ndef track_dropped_items(envelopes: List[TelemetryItem], drop_code: DropCodeType, error_message: Optional[str] = None):\n    customer_stats = get_customer_stats_manager()\n\n    if error_message is None:\n        for envelope in envelopes:\n            telemetry_type = _get_telemetry_type(envelope)\n            customer_stats.count_dropped_items(\n                1,\n                telemetry_type,\n                drop_code,\n                _get_telemetry_success_flag(envelope) if telemetry_type in (_REQUEST, _DEPENDENCY) else True,\n            )\n    else:\n        for envelope in envelopes:\n            telemetry_type = _get_telemetry_type(envelope)\n            customer_stats.count_dropped_items(\n                1,\n                telemetry_type,\n                drop_code,\n                _get_telemetry_success_flag(envelope) if telemetry_type in (_REQUEST, _DEPENDENCY) else True,\n                exception_message=error_message,\n            )\n\n\ndef track_retry_items(envelopes: List[TelemetryItem], error) -> None:\n    customer_stats = get_customer_stats_manager()\n\n    retry_code, message = _determine_client_retry_code(error)\n    for envelope in envelopes:\n        telemetry_type = _get_telemetry_type(envelope)\n        if isinstance(retry_code, int):\n            # For status codes, include the message if available\n            if message:\n                customer_stats.count_retry_items(1, telemetry_type, retry_code, str(message))\n            else:\n                customer_stats.count_retry_items(1, telemetry_type, retry_code)\n        else:\n            customer_stats.count_retry_items(1, telemetry_type, retry_code, str(message))\n\n\ndef track_dropped_items_from_storage(result_from_storage_put, envelopes):\n    # Use delayed import to avoid circular import\n    from azure.monitor.opentelemetry.exporter._storage import StorageExportResult\n\n    if result_from_storage_put == StorageExportResult.CLIENT_STORAGE_DISABLED:\n        # Track items that would have been retried but are dropped since client has local storage disabled\n        track_dropped_items(envelopes, DropCode.CLIENT_STORAGE_DISABLED)\n    elif result_from_storage_put == StorageExportResult.CLIENT_READONLY:\n        # If filesystem is readonly, track dropped items in customer sdkstats\n        track_dropped_items(envelopes, DropCode.CLIENT_READONLY)\n    elif result_from_storage_put == StorageExportResult.CLIENT_PERSISTENCE_CAPACITY_REACHED:\n        # If data has to be dropped due to persistent storage being full, track dropped items\n        track_dropped_items(envelopes, DropCode.CLIENT_PERSISTENCE_CAPACITY)\n    elif get_local_storage_setup_state_exception() != \"\":\n        # For exceptions caught in _check_and_set_folder_permissions during storage setup\n        track_dropped_items(\n            envelopes, DropCode.CLIENT_EXCEPTION, _exception_categories.STORAGE_EXCEPTION.value\n        )  # pylint: disable=line-too-long\n    elif isinstance(result_from_storage_put, str):\n        # For any exceptions occurred in put method of either LocalFileStorage or LocalFileBlob, track dropped item with reason # pylint: disable=line-too-long\n        track_dropped_items(\n            envelopes, DropCode.CLIENT_EXCEPTION, _exception_categories.STORAGE_EXCEPTION.value\n        )  # pylint: disable=line-too-long\n    else:\n        # LocalFileBlob.put returns StorageExportResult.LOCAL_FILE_BLOB_SUCCESS here. Don't need to track anything in this case. # pylint: disable=line-too-long\n        pass\n",
+      "contentHash": "8008a5e75f95c982b8b7c9bffe64b94a359980566715f0605421b1393fa77276",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_utils.py",
+      "startLine": 1,
+      "endLine": 237,
+      "kind": "unknown",
+      "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/__init__.py",
+      "text": "# Copyright (c) Microsoft Corporation. All rights reserved.\n# Licensed under the MIT License.\nfrom dataclasses import dataclass, field\nfrom typing import Any, Callable, Dict, List, Optional, Union\nimport inspect\nimport logging\nimport weakref\nfrom threading import Lock\n\nfrom azure.monitor.opentelemetry.exporter._constants import (\n    _ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_SECONDS,\n    _ONE_SETTINGS_CHANGE_URL,\n    _ONE_SETTINGS_CONFIG_URL,\n    _ONE_SETTINGS_MAX_REFRESH_INTERVAL_SECONDS,\n    _ONE_SETTINGS_BACKOFF_BASE_SECONDS,\n    _RETRYABLE_STATUS_CODES,\n)\nfrom azure.monitor.opentelemetry.exporter._configuration._utils import _ConfigurationProfile, OneSettingsResponse\nfrom azure.monitor.opentelemetry.exporter._configuration._utils import make_onesettings_request\nfrom azure.monitor.opentelemetry.exporter._utils import Singleton\n\n# Set up logger\nlogger = logging.getLogger(__name__)\n\n\n@dataclass\nclass _ConfigurationState:\n    \"\"\"Immutable state object for configuration data.\"\"\"\n\n    etag: str = \"\"\n    refresh_interval_s: int = _ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_SECONDS\n    settings_cache: Dict[str, str] = field(default_factory=dict)\n\n    def with_updates(self, **kwargs) -> \"_ConfigurationState\":  # pylint: disable=C4741,C4742\n        \"\"\"Create a new state object with updated values.\"\"\"\n        return _ConfigurationState(\n            etag=kwargs.get(\"etag\", self.etag),\n            refresh_interval_s=kwargs.get(\"refresh_interval_s\", self.refresh_interval_s),\n            settings_cache=kwargs.get(\"settings_cache\", self.settings_cache.copy()),\n        )\n\n\nclass _ConfigurationManager(metaclass=Singleton):\n    \"\"\"Singleton class to manage configuration settings.\"\"\"\n\n    def __init__(self):\n        \"\"\"Initialize the ConfigurationManager instance.\"\"\"\n        self._configuration_worker = None\n        self._state_lock = Lock()  # Single lock for all state\n        self._current_state = _ConfigurationState()\n        # Consecutive transient-error count for exponential backoff on change-detection (e2) calls\n        self._backoff_attempts = 0\n        self._callbacks = []\n        # Callbacks waiting for the first OneSettings attempt, stored like _callbacks (functions or\n        # WeakMethods for bound methods). They move to _callbacks once that attempt completes.\n        self._initial_fetch_callbacks: List[Union[Callable[[Dict[str, str]], Any], weakref.WeakMethod]] = []\n        self._initial_fetch_complete = False\n        self._initialized = False\n\n    def initialize(self, **kwargs):\n        \"\"\"Initialize the ConfigurationManager and start the configuration worker.\"\"\"\n        with self._state_lock:\n            # Always merge the caller's profile fields, even after the worker has started. fill() is\n            # first-wins per field, so a chain of components (e.g. distro -> exporter) can each\n            # contribute the fields they know: the distro sets component=\"dst\" first, and a later\n            # exporter still supplies ikey/region without overriding the already-set component.\n            _ConfigurationProfile.fill(**kwargs)\n\n            # Start the worker only once; subsequent initialize() calls only contribute profile fields.\n            if self._initialized:\n                return\n\n            # Lazy import to avoid circular import\n            from azure.monitor.opentelemetry.exporter._configuration._worker import _ConfigurationWorker\n\n            # Get initial refresh interval from current state\n            initial_refresh_interval = self._current_state.refresh_interval_s\n\n            self._configuration_worker = _ConfigurationWorker(self, initial_refresh_interval)\n            self._initialized = True\n\n    def register_callback(self, callback, *, wait_for_initial_fetch=False):\n        # Register a callback to be invoked when configuration changes. Registration is independent of\n        # initialize(): the callback simply sits in the list until the worker fires a config change, so\n        # there is no need to guard on initialization state.\n        #\n        # Bound methods are stored via weakref.WeakMethod so a discarded exporter (the callback's\n        # __self__) can be garbage collected instead of being pinned for the process lifetime by this\n        # singleton. This fixes the leak even when the exporter is dropped without calling shutdown().\n        # Plain functions (module-level SDK callbacks) are stored as-is: they live for the process\n        # anyway and are not weakref-friendly.\n        #\n        # With wait_for_initial_fetch=True, the callback is held back until the first OneSettings\n        # attempt completes, then invoked once with the fetched settings (or {} when the attempt\n        # failed) and registered for later changes. If that attempt has already completed, it is\n        # invoked immediately with the cached result, even when the cache is empty.\n        if inspect.ismethod(callback):\n            stored = weakref.WeakMethod(callback)\n        else:\n            stored = callback\n        with self._state_lock:\n            if wait_for_initial_fetch and not self._initial_fetch_complete:\n                self._initial_fetch_callbacks.append(stored)\n                return\n            self._callbacks.append(stored)\n            cached_settings = self._current_state.settings_cache.copy()\n\n        # Replay the currently cached configuration to the just-registered callback. Notifications\n        # fire only on a config *change*, so a callback registered after a non-default value was\n        # already cached would otherwise stay stale until the next change (which may never come).\n        # Centralizing the replay here keeps callbacks free of any feature-specific \"apply cached\n        # state\" logic and makes registration order-independent. Startup callbacks also need an\n        # empty-cache replay after a failed initial fetch so SDKStats can use its fallback.\n        if cached_settings or wait_for_initial_fetch:\n            self._invoke_callback(stored, cached_settings)\n\n    def _complete_initial_fetch(self):\n        \"\"\"Release callbacks waiting for the first OneSettings attempt.\n\n        Runs once per worker lifetime, after the first attempt succeeds, fails or returns no settings.\n        Waiting callbacks are moved to the change-notification list and invoked with the cached\n        settings; an empty dictionary tells them to use their built-in defaults. Later calls are no-ops\n        until shutdown() resets the state.\n        \"\"\"\n        with self._state_lock:\n            if self._initial_fetch_complete:\n                return\n            self._initial_fetch_complete = True\n            callbacks = self._initial_fetch_callbacks\n            self._initial_fetch_callbacks = []\n            self._callbacks.extend(callbacks)\n            settings = self._current_state.settings_cache.copy()\n        for callback in callbacks:\n            self._invoke_callback(callback, settings)\n\n    def _invoke_callback(self, callback, settings: Dict[str, str]) -> bool:\n        # Resolve a stored callback (a plain function or a weakref.WeakMethod) and invoke it with the\n        # given settings, isolating any exception so one bad callback cannot break the others (or the\n        # exporter constructing during a registration replay). Returns True when the callback is a\n        # dead WeakMethod whose owner has been garbage collected, so the caller can prune it.\n        if isinstance(callback, weakref.WeakMethod):\n            # Only bound-method callbacks (e.g. the per-exporter local-storage callback) are stored as\n            # WeakMethod, so they must be resolved back to a live bound method here. Module-level\n            # function callbacks (live metrics, sdkstats) are stored directly and hit the else branch.\n            resolved = callback()\n            if resolved is None:\n                return True\n            target = resolved\n        else:\n            target = callback\n        try:\n            target(settings)\n        except Exception as ex:  # pylint: disable=broad-except\n            logger.debug(\"Callback failed: %s\", ex)\n        return False\n\n    def _notify_callbacks(self, settings: Dict[str, str]):\n        # Notify all registered callbacks of configuration changes.\n        # Snapshot the list first so a concurrent register_callback on another thread can't trigger\n        # \"list changed size during iteration\". list.append and list(...) are individually atomic\n        # under the GIL, so no lock is needed here (and _state_lock stays scoped to config state).\n        callbacks = list(self._callbacks)\n        # Invoke each callback; _invoke_callback reports back any dead weak references to prune.\n        dead = [cb for cb in callbacks if self._invoke_callback(cb, settings)]\n        # Prune dead weak references so _callbacks does not grow unbounded under exporter churn.\n        # list.remove is atomic under the GIL; swallow ValueError if another thread already removed it.\n        for cb in dead:\n            try:\n                self._callbacks.remove(cb)\n            except ValueError:\n                pass\n\n    def _is_transient_error(self, response: OneSettingsResponse) -> bool:\n        \"\"\"Check if the response indicates a transient error.\n\n        :param response: OneSettingsResponse object from OneSettings request\n        :type response: OneSettingsResponse\n        :return: True if the error is transient and refresh interval should be increased\n        :rtype: bool\n        \"\"\"\n        # Check for exception indicator or retryable HTTP status codes\n        return response.has_exception or response.status_code in _RETRYABLE_STATUS_CODES\n\n    def get_configuration_and_refresh_interval(self, query_dict: Optional[Dict[str, str]] = None) -> int:\n        \"\"\"Fetch configuration, releasing startup callbacks even when the first attempt fails.\n\n        :param query_dict: Optional OneSettings query parameters.\n        :type query_dict: Optional[Dict[str, str]]\n        :return: Refresh interval in seconds.\n        :rtype: int\n        \"\"\"\n        try:\n            return self._get_configuration_and_refresh_interval(query_dict)\n        finally:\n            # Empty, invalid and failed responses must release SDKStats startup too.\n            self._complete_initial_fetch()\n\n    # pylint: disable=too-many-statements, too-many-branches\n    def _get_configuration_and_refresh_interval(self, query_dict: Optional[Dict[str, str]] = None) -> int:\n        \"\"\"Fetch configuration from OneSettings and update local cache atomically.\n\n        This method implements the change detection mechanism per the OneSettings spec:\n        - Polls CHANGE endpoint (e2) with cached ETag via if-none-match header.\n          - If 304 Not Modified: no settings fetched; the refresh interval (and echoed ETag)\n            are updated from the response headers.\n          - If 200 (new ETag or no cached ETag): fetch from CONFIG endpoint (e1) for settings.\n            If the e1 fetch fails, the new ETag is dropped so the change is re-attempted on the\n            next poll rather than being silently marked as applied.\n\n        When transient errors are encountered (timeouts, network exceptions, or retryable\n        HTTP status codes) from the CHANGE endpoint, the method applies progressive exponential\n        backoff from a fixed base (3600s, then 7200s, 14400s, ... capped at 24 hours), tracked\n        via a consecutive-failure counter that resets on the next non-transient response, and\n        returns immediately. Non-retryable HTTP errors keep the cached configuration, do not\n        advance the ETag, and slow-poll at the max interval (24 hours).\n\n        :param query_dict: Optional query parameters to include in the OneSettings request.\n        :type query_dict: Optional[Dict[str, str]]\n\n        :return: Updated refresh interval in seconds for the next configuration check.\n        :rtype: int\n        \"\"\"\n        query_dict = query_dict or {}\n        headers: Dict[str, str] = {}\n\n        # Read current state atomically\n        with self._state_lock:\n            current_state = self._current_state\n            if current_state.etag:\n                headers[\"If-None-Match\"] = current_state.etag\n            if current_state.refresh_interval_s:\n                # refresh_interval_s is stored in seconds internally; the header expects minutes.\n                headers[\"x-ms-onesetinterval\"] = str(current_state.refresh_interval_s // 60)\n\n        # Poll CHANGE endpoint (e2)\n        response = make_onesettings_request(_ONE_SETTINGS_CHANGE_URL, query_dict, headers)\n\n        # Check for transient errors - apply exponential backoff and return\n        if self._is_transient_error(response):\n            with self._state_lock:\n                # Progressive exponential backoff from a fixed base, capped at the max interval.\n                # Schedule (per spec): 1st failure -> 3600s, then 7200s, 14400s, ... up to 86400s.\n                self._backoff_attempts += 1\n                backoff_interval = min(\n                    _ONE_SETTINGS_BACKOFF_BASE_SECONDS * int(2 ** (self._backoff_attempts - 1)),\n                    _ONE_SETTINGS_MAX_REFRESH_INTERVAL_SECONDS,\n                )\n\n            if response.has_exception:\n                error_description = \"network error\"\n            else:\n                error_description = f\"HTTP {response.status_code}\"\n\n            logger.debug(\n                \"OneSettings CHANGE request failed with transient error (%s). \"\n                \"Backing off (attempt %d) for %d seconds.\",\n                error_description,\n                self._backoff_attempts,\n                backoff_interval,\n            )\n            return backoff_interval\n\n        # Non-transient response from the CHANGE endpoint counts as a success: reset backoff counter\n        with self._state_lock:\n            self._backoff_attempts = 0\n\n        # Prepare new state updates\n        new_state_updates: Dict[str, Any] = {}\n        if response.etag is not None:\n            new_state_updates[\"etag\"] = response.etag\n        if response.refresh_interval_s and response.refresh_interval_s > 0:  # type: ignore\n            new_state_updates[\"refresh_interval_s\"] = response.refresh_interval_s  # type: ignore\n\n        if response.status_code == 304:\n            # Not modified: no configuration changes published\n            pass\n        elif response.status_code == 200:\n            # New ETag (or first call with no cached ETag) - fetch config from e1\n            config_response = make_onesettings_request(_ONE_SETTINGS_CONFIG_URL, query_dict)\n            if (\n                config_response.status_code == 200\n                and isinstance(config_response.settings, dict)\n                and config_response.settings\n            ):\n                new_state_updates[\"settings_cache\"] = config_response.settings\n            else:\n                logger.debug(\"Unexpected response status from CONFIG endpoint: %d\", config_response.status_code)\n                # Do not update etag to allow retry on next call\n                new_state_updates.pop(\"etag\", None)\n        else:\n            # Non-retryable HTTP error from the CHANGE endpoint (e.g. 400/404/414). Retryable errors\n            # (network/timeout and _RETRYABLE_STATUS_CODES) are already handled as transient above.\n            # These remaining errors are effectively permanent from the SDK's perspective and won't be\n            # resolved by retrying at the normal cadence, so keep the current cached configuration, do\n            # not advance the ETag, and slow-poll at the max interval. Config fetching is internal, so\n            # this stays silent (debug only) and never surfaces to users.\n            logger.debug(\"Non-retryable response status from CHANGE endpoint: %d\", response.status_code)\n            return _ONE_SETTINGS_MAX_REFRESH_INTERVAL_SECONDS\n\n        notify_callbacks = False\n        current_refresh_interval = _ONE_SETTINGS_DEFAULT_REFRESH_INTERVAL_SECONDS\n        state_for_callbacks = None\n\n        # Atomic state update\n        with self._state_lock:\n            latest_state = self._current_state\n            self._current_state = latest_state.with_updates(**new_state_updates)\n            current_refresh_interval = self._current_state.refresh_interval_s\n            if \"settings_cache\" in new_state_updates:\n                notify_callbacks = True\n                state_for_callbacks = self._current_state\n\n        # Handle configuration updates throughout the SDK\n        if notify_callbacks and state_for_callbacks is not None and state_for_callbacks.settings_cache:\n            self._notify_callbacks(state_for_callbacks.settings_cache)\n\n        return current_refresh_interval  # type: ignore\n\n    def get_settings(self) -> Dict[str, str]:  # pylint: disable=C4741,C4742\n        \"\"\"Get current settings cache.\"\"\"\n        with self._state_lock:\n            return self._current_state.settings_cache.copy()  # type: ignore\n\n    def shutdown(self) -> None:\n        \"\"\"Shutdown the configuration worker.\n\n        This is a soft reset (matching the QuickpulseManager convention): the worker is stopped and\n        transient state is cleared, but the singleton instance is left intact and reusable so a later\n        initialize() can restart polling. The cached configuration (_current_state) is intentionally\n        preserved across shutdown so the next initialize() resumes from the cached ETag.\n        \"\"\"\n        if self._configuration_worker:\n            self._configuration_worker.shutdown()\n            self._configuration_worker = None\n        # Worker thread is now joined, so no callback notifications are in flight and no other thread\n        # is registering callbacks, so we can clear this state directly. Callbacks are cleared so a\n        # subsequent initialize()/re-registration does not accumulate duplicates.\n        self._initialized = False\n        self._callbacks.clear()\n        self._initial_fetch_callbacks.clear()\n        self._initial_fetch_complete = False\n",
+      "contentHash": "a9257996b6d038bea8ad3ed38388e6f182ab12c7e6eae33699090ca019665ed6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/__init__.py",
+      "startLine": 1,
+      "endLine": 341,
+      "kind": "unknown",
+      "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_generated/tsp-location.yaml",
+      "text": "directory: specification/applicationinsights/data-plane/Exporters\ncommit: 098f9202ba966880b4e3fcf886cfc53154d7cd3b\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n",
+      "contentHash": "12a81370bc93a69d47a06b44d34c9e64e13007ce6dcbcd863fb3df7399c1a3fa",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_generated/tsp-location.yaml"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_generated/tsp-location.yaml",
+      "text": "directory: specification/applicationinsights/ApplicationInsights.LiveMetrics\ncommit: d0a991c9dbf332df5f2bc268ed2d3237a7e6f261\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n",
+      "contentHash": "bf70783e2315508ea943fcd9c36bc9313819ec6baa54e4d8fe12e02a366dd2f4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_generated/tsp-location.yaml"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/pyproject.toml",
+      "text": "[tool.azure-sdk-build]\nmypy = true\npyright = false\nblack = true\n",
+      "contentHash": "c0b476741d39cbe41f9ed09a67cc5ed2f6eab01eec0389ccadadf20c68e8a547",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/pyproject.toml"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/swagger/README.md",
+      "text": "# OpenTelemetry Exporter for Azure Monitor Client for Python\n\n> see https://aka.ms/autorest\n\n## Instructions\n\nFrom `azure-monitor-opentelemetry-exporter/`:\n\n```\nrmdir ./azure/monitor/opentelemetry/exporter/_generated\nautorest ./swagger/README.md --python --v3\n```\n\n### Configuration\n\n```yaml\ntitle: AzureMonitorClient\ndescription: OpenTelemetry Exporter for Azure Monitor\ngenerated-metadata: false\nlicense-header: MICROSOFT_MIT_NO_VERSION\nno-namespace-folders: true\ntrace: false\noutput-folder: ../azure/monitor/opentelemetry/exporter/_generated\nsource-code-folder-path: ./azure/monitor/opentelemetry/exporter/_generated\ninput-file: \n    - https://github.com/Azure/azure-rest-api-specs/blob/main/specification/applicationinsights/data-plane/Monitor.Exporters/preview/v2.1/swagger.json\n\npython: true\nv3: true\n```\n",
+      "contentHash": "9a4af3489525bb3edb0286cec21039f4fb59185e2cb409e7fbc696bf807440da",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/swagger/README.md"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/tsp-location.yaml",
+      "text": "batch:\n<<<<<<< monitor-otel-exporter-typespec\n  - azure/monitor/opentelemetry/exporter/_generated\n=======\n  - azure/monitor/opentelemetry/exporter/_quickpulse/_generated\n>>>>>>> main\n",
+      "contentHash": "ffaa1a15cf993ad7f2ef376e6a3ce5730ed6e3d017d08e9dde3bfb22015d07a9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-python/blob/1bbb7bd26d144a1eff96efa281752c6d5c164ae7/sdk/monitor/azure-monitor-opentelemetry-exporter/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "f62a0096d4fa8325ffc76d6878c6e0ed86d1e419ce5ff74aebc3603a13197110",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "c9cb94ae6c2e3caa35a6c327698ab6968374a1f32059426e458df370dd7d674f",
+        "category": "Tracing / telemetry",
+        "subtype": "Environment-gated customer SDK statistics pipeline",
+        "explanation": "CustomerSdkStatsManager initializes a separate AzureMonitorMetricExporter, periodic reader, MeterProvider and three observable gauges. It forwards the originating exporter's connection string, optional credential and offline-storage setting, gates initialization by enabled/initialized state and a lock, cleans up references on failure and shuts down its provider on shutdown. Environment helpers control enablement and the export interval, falling back when interval parsing fails.",
+        "pattern": "telemetry-metrics-pipeline-lifecycle",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "These substantive SDK statistics modules live outside the supplied _generated layout and explicitly construct an OpenTelemetry self-monitoring pipeline.",
+        "symbols": [
+          "collect_customer_sdkstats",
+          "shutdown_customer_sdkstats_metrics",
+          "CustomerSdkStatsManager.__init__",
+          "CustomerSdkStatsManager.initialize",
+          "CustomerSdkStatsManager._do_initialize",
+          "CustomerSdkStatsManager._cleanup",
+          "CustomerSdkStatsManager.shutdown",
+          "get_customer_sdkstats_export_interval",
+          "is_customer_sdkstats_enabled"
+        ],
+        "evidence": [
+          {
+            "id": "e87ad6fe8a42b362f02c77bedb1ac6f0a62c797bc18590cfb79d3cba596ad1b4",
+            "startLine": 14,
+            "endLine": 32
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 55,
+            "endLine": 93
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 147,
+            "endLine": 160
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 177,
+            "endLine": 263
+          },
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 35,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "2b114d8e77bb292921a58b071d5b522a0206f970b9ff38d35cb3f1790b6d4924",
+        "category": "Tracing / telemetry",
+        "subtype": "Count and report successful items by telemetry type",
+        "explanation": "track_successful_items increments success counts for each envelope's telemetry type. The manager ignores non-positive counts or inactive state, accumulates under a lock, emits positive Observation values with base attributes and telemetryType, and clears counts after collection.",
+        "pattern": "telemetry-outcome-counters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The envelope adapter and counter callbacks are executable code outside the package's generated folders, not generated service serialization.",
+        "symbols": [
+          "track_successful_items",
+          "CustomerSdkStatsManager.count_successful_items",
+          "CustomerSdkStatsManager._item_success_callback"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 159,
+            "endLine": 169
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 265,
+            "endLine": 272
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 324,
+            "endLine": 341
+          }
+        ]
+      },
+      {
+        "key": "f41a73333151cec7d60f991c81804c6f1da64ad989d1ebfa47a285d475fbdb35",
+        "category": "Tracing / telemetry",
+        "subtype": "Count dropped items with reasons and success dimensions",
+        "explanation": "track_dropped_items derives a boolean success flag for RequestData/RemoteDependencyData, supplies True for other telemetry types and forwards optional error text. The manager skips unknown success flags, accumulates counts by type/code/reason/success, maps drop reasons, emits observations with telemetrySuccess only for request/dependency types and clears the counters.",
+        "pattern": "telemetry-outcome-counters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied outside-_generated modules explicitly derive telemetry dimensions, aggregate counters and construct observations.",
+        "symbols": [
+          "track_dropped_items",
+          "_get_telemetry_success_flag",
+          "CustomerSdkStatsManager.count_dropped_items",
+          "CustomerSdkStatsManager._get_drop_reason",
+          "CustomerSdkStatsManager._item_drop_callback"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 133,
+            "endLine": 156
+          },
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 172,
+            "endLine": 193
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 274,
+            "endLine": 302
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 343,
+            "endLine": 367
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 391,
+            "endLine": 405
+          }
+        ]
+      },
+      {
+        "key": "783fd9ecbe8b7720937887763f5201691e8725e52cab8b7d37091ccd9872c945",
+        "category": "Tracing / telemetry",
+        "subtype": "Count retry items and reset observable gauges",
+        "explanation": "track_retry_items obtains a retry code/message and records each envelope by telemetry type. The manager accumulates positive counts while active, resolves retry reasons, emits observations labeled with retryCode/retryReason/telemetryType and clears the retry counts after reading.",
+        "pattern": "telemetry-outcome-counters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied modules outside _generated explicitly implement the retry instrumentation and gauge callback.",
+        "symbols": [
+          "track_retry_items",
+          "CustomerSdkStatsManager.count_retry_items",
+          "CustomerSdkStatsManager._get_retry_reason",
+          "CustomerSdkStatsManager._item_retry_callback"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 196,
+            "endLine": 209
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 304,
+            "endLine": 322
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 369,
+            "endLine": 389
+          },
+          {
+            "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+            "startLine": 407,
+            "endLine": 418
+          }
+        ]
+      },
+      {
+        "key": "80f842a8967b0149750ebba46ab52ffc75ed29f7d559bd1d4239408172524dd3",
+        "category": "Tracing / telemetry",
+        "subtype": "Classify transport failures for retry statistics",
+        "explanation": "_determine_client_retry_code preserves selected HTTP status codes, recognizes timeout exception types or timeout message text, distinguishes network exceptions and falls back to a general client exception category.",
+        "pattern": "telemetry-error-classification",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The function is outside _generated and explicitly maps runtime exception objects into SDK statistics dimensions; it does not itself retry requests.",
+        "symbols": [
+          "_determine_client_retry_code"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 91,
+            "endLine": 130
+          }
+        ]
+      },
+      {
+        "key": "b51d2d32ac57ea1978a3c0c702874122d5ccd3a1de43ea7be4b2012a27f2aaaa",
+        "category": "Tracing / telemetry",
+        "subtype": "Human-readable HTTP outcome labels",
+        "explanation": "categorize_status_code maps selected status codes to named reasons, groups other 4xx/5xx responses and formats remaining codes as status_<code>.",
+        "pattern": "telemetry-error-classification",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This explicit mapping function lives outside _generated and is used by the manager's drop/retry reason helpers.",
+        "symbols": [
+          "categorize_status_code"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 60,
+            "endLine": 88
+          }
+        ]
+      },
+      {
+        "key": "ef8fddf6e50ea8276accc98687bdbf298f2a867c62dda5028c3a8bc54f70b871",
+        "category": "Tracing / telemetry",
+        "subtype": "Map offline-storage outcomes into drop statistics",
+        "explanation": "track_dropped_items_from_storage maps disabled, read-only and capacity outcomes to drop codes; storage setup exceptions and string-valued storage failures become client storage exception drops. The remaining case records no drop.",
+        "pattern": "telemetry-error-classification",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The supplied helper is outside _generated and explicitly interprets this exporter's StorageExportResult values and storage setup state.",
+        "symbols": [
+          "track_dropped_items_from_storage"
+        ],
+        "evidence": [
+          {
+            "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+            "startLine": 212,
+            "endLine": 237
+          }
+        ]
+      },
+      {
+        "key": "b032768d6d2d199dc2be9c17e6b2d64c537c37eae30c149d1b04d2ff6df34449",
+        "category": "Other",
+        "subtype": "Lock-guarded storage setup flags",
+        "explanation": "The customer state module stores process-wide read-only and exception state. Setter functions update it under a shared lock, while getter functions return the stored values.",
+        "pattern": "lock-guarded-shared-state",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This mutable storage coordination state and its synchronized setters are outside the generated folders.",
+        "symbols": [
+          "get_local_storage_setup_state_readonly",
+          "set_local_storage_setup_state_readonly",
+          "get_local_storage_setup_state_exception",
+          "set_local_storage_setup_state_exception"
+        ],
+        "evidence": [
+          {
+            "id": "f4d48543b11577c94c1e3047f2a16805cfada3486c9777cdeff6bd6007f239e3",
+            "startLine": 29,
+            "endLine": 49
+          }
+        ]
+      },
+      {
+        "key": "bb259235f57b6f35cdd0a3e27d86d94fefa5824423b17ce4c01214c561709f25",
+        "category": "Other",
+        "subtype": "Initialize once and soft-reset configuration polling",
+        "explanation": "_ConfigurationManager.initialize contributes profile arguments on every call but creates its worker only once using the cached refresh interval. shutdown stops the worker and resets initialization and callback state while retaining _current_state.",
+        "pattern": "background-polling-worker",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The substantive _configuration/__init__.py is outside _generated and owns the worker and state transitions; it is not an import-only package initializer.",
+        "symbols": [
+          "_ConfigurationManager.initialize",
+          "_ConfigurationManager.shutdown"
+        ],
+        "evidence": [
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 60,
+            "endLine": 80
+          },
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 324,
+            "endLine": 341
+          }
+        ]
+      },
+      {
+        "key": "858d1645054974cf3aa0c8d9a5b224768741eac16c378202d1ffd29b06a3e5eb",
+        "category": "Other",
+        "subtype": "Weak callbacks with cached and initial-fetch replay",
+        "explanation": "Callback registration stores bound methods weakly, can wait for the first fetch attempt and replays cached settings. Completion releases waiting callbacks even after a failed fetch. Invocation isolates exceptions, and notification prunes dead weak references.",
+        "pattern": "callback-subscription-with-replay",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied outside-_generated configuration manager explicitly implements callback queues, weak references, replay and exception isolation.",
+        "symbols": [
+          "_ConfigurationManager.register_callback",
+          "_ConfigurationManager._complete_initial_fetch",
+          "_ConfigurationManager._invoke_callback",
+          "_ConfigurationManager._notify_callbacks",
+          "_ConfigurationManager.get_configuration_and_refresh_interval"
+        ],
+        "evidence": [
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 82,
+            "endLine": 171
+          },
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 184,
+            "endLine": 196
+          }
+        ]
+      },
+      {
+        "key": "02ca914c91c83033f862006f75b7b4759c36cf65bb5cf49ef3652f00a40610d1",
+        "category": "Retry / error handling",
+        "subtype": "ETag change detection with backoff and cache preservation",
+        "explanation": "The manager polls the CHANGE endpoint with If-None-Match and a minute-valued interval header, fetches CONFIG after a 200 response and retains the old ETag when that fetch fails. It accepts 304 metadata, exponentially backs off consecutive transient errors with a cap, resets backoff on non-transient responses and returns the maximum interval for other errors. Successful state updates are locked and settings changes notify callbacks.",
+        "pattern": "etag-configuration-refresh",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The supplied outside-_generated manager explicitly implements the two-endpoint OneSettings protocol and its status-dependent cache/backoff rules.",
+        "symbols": [
+          "_ConfigurationManager._get_configuration_and_refresh_interval",
+          "_ConfigurationManager._is_transient_error"
+        ],
+        "evidence": [
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 173,
+            "endLine": 182
+          },
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 223,
+            "endLine": 317
+          }
+        ]
+      },
+      {
+        "key": "6e83a60437eb5dc0b286dbc724ac80b02046cd166ed882ffbde55cfdaba08398",
+        "category": "Other",
+        "subtype": "Copied configuration state",
+        "explanation": "_ConfigurationState.with_updates builds a new state, retaining unspecified values and copying the existing settings dictionary by default. get_settings returns a copy of the current settings under the manager lock.",
+        "pattern": "lock-guarded-shared-state",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The outside-_generated configuration module implements explicit copy/update and locked snapshot access rather than merely re-exporting generated symbols.",
+        "symbols": [
+          "_ConfigurationState.with_updates",
+          "_ConfigurationManager.get_settings"
+        ],
+        "evidence": [
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 26,
+            "endLine": 40
+          },
+          {
+            "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+            "startLine": 319,
+            "endLine": 322
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "c9cb94ae6c2e3caa35a6c327698ab6968374a1f32059426e458df370dd7d674f",
+        "status": "accepted",
+        "reason": "The outside-_generated modules implement an environment-gated exporter, periodic reader, provider, gauges, initialization and shutdown. The cited cleanup clears references rather than guaranteeing shutdown of an exporter after failed initialization; the proposal only claims reference cleanup. The service-specific self-telemetry pipeline is not derivable from the supplied service-generation context."
+      },
+      {
+        "key": "2b114d8e77bb292921a58b071d5b522a0206f970b9ff38d35cb3f1790b6d4924",
+        "status": "revised",
+        "reason": "The count and observable-gauge behavior is supported, but a generator-addressable judgment of yes is unsupported: these are exporter-runtime outcome counters, not behavior expressible from the supplied service contract. Retain the existing reusable pattern while marking addressability no.",
+        "finding": {
+          "key": "2b114d8e77bb292921a58b071d5b522a0206f970b9ff38d35cb3f1790b6d4924",
+          "category": "Tracing / telemetry",
+          "subtype": "Count and report successful items by telemetry type",
+          "explanation": "track_successful_items increments success counts for each envelope's telemetry type. The manager ignores non-positive counts or inactive state, accumulates under a lock, emits positive Observation values with base attributes and telemetryType, and clears counts after collection.",
+          "pattern": "telemetry-outcome-counters",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The envelope adapter and counter callbacks are executable code outside the package's generated folders, not generated service serialization.",
+          "symbols": [
+            "track_successful_items",
+            "CustomerSdkStatsManager.count_successful_items",
+            "CustomerSdkStatsManager._item_success_callback"
+          ],
+          "evidence": [
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 159,
+              "endLine": 169
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 265,
+              "endLine": 272
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 324,
+              "endLine": 341
+            }
+          ]
+        }
+      },
+      {
+        "key": "f41a73333151cec7d60f991c81804c6f1da64ad989d1ebfa47a285d475fbdb35",
+        "status": "revised",
+        "reason": "The source supports the success dimension, keyed dropped counts and gauge reset; it does not support a generalizable generation claim for runtime envelope inspection, exporter drop codes and per-item exception reasons. Addressability is no.",
+        "finding": {
+          "key": "f41a73333151cec7d60f991c81804c6f1da64ad989d1ebfa47a285d475fbdb35",
+          "category": "Tracing / telemetry",
+          "subtype": "Count dropped items with reasons and success dimensions",
+          "explanation": "track_dropped_items derives a boolean success flag for RequestData/RemoteDependencyData, supplies True for other telemetry types and forwards optional error text. The manager skips unknown success flags, accumulates counts by type/code/reason/success, maps drop reasons, emits observations with telemetrySuccess only for request/dependency types and clears the counters.",
+          "pattern": "telemetry-outcome-counters",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The supplied outside-_generated modules explicitly derive telemetry dimensions, aggregate counters and construct observations.",
+          "symbols": [
+            "track_dropped_items",
+            "_get_telemetry_success_flag",
+            "CustomerSdkStatsManager.count_dropped_items",
+            "CustomerSdkStatsManager._get_drop_reason",
+            "CustomerSdkStatsManager._item_drop_callback"
+          ],
+          "evidence": [
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 133,
+              "endLine": 156
+            },
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 172,
+              "endLine": 193
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 274,
+              "endLine": 302
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 343,
+              "endLine": 367
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 391,
+              "endLine": 405
+            }
+          ]
+        }
+      },
+      {
+        "key": "783fd9ecbe8b7720937887763f5201691e8725e52cab8b7d37091ccd9872c945",
+        "status": "revised",
+        "reason": "The cited adapter, counters and callback implement the stated retry statistics, not an actual HTTP retry policy. This exporter-specific runtime telemetry cannot be inferred from generated operations; change generatorAddressable to no.",
+        "finding": {
+          "key": "783fd9ecbe8b7720937887763f5201691e8725e52cab8b7d37091ccd9872c945",
+          "category": "Tracing / telemetry",
+          "subtype": "Count retry items and reset observable gauges",
+          "explanation": "track_retry_items obtains a retry code/message and records each envelope by telemetry type. The manager accumulates positive counts while active, resolves retry reasons, emits observations labeled with retryCode/retryReason/telemetryType and clears the retry counts after reading.",
+          "pattern": "telemetry-outcome-counters",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The supplied modules outside _generated explicitly implement the retry instrumentation and gauge callback.",
+          "symbols": [
+            "track_retry_items",
+            "CustomerSdkStatsManager.count_retry_items",
+            "CustomerSdkStatsManager._get_retry_reason",
+            "CustomerSdkStatsManager._item_retry_callback"
+          ],
+          "evidence": [
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 196,
+              "endLine": 209
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 304,
+              "endLine": 322
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 369,
+              "endLine": 389
+            },
+            {
+              "id": "036340ccea5cb30c904f3747967f9fba2b31bff5587bf54f7e17a81b70f5f034",
+              "startLine": 407,
+              "endLine": 418
+            }
+          ]
+        }
+      },
+      {
+        "key": "80f842a8967b0149750ebba46ab52ffc75ed29f7d559bd1d4239408172524dd3",
+        "status": "revised",
+        "reason": "Exception/status classification for statistics is supported and correctly distinguished from retry behavior. The selected status list and exception-derived labels reflect runtime exporter telemetry, not a generator-addressable contract shape; change the unsupported yes to no.",
+        "finding": {
+          "key": "80f842a8967b0149750ebba46ab52ffc75ed29f7d559bd1d4239408172524dd3",
+          "category": "Tracing / telemetry",
+          "subtype": "Classify transport failures for retry statistics",
+          "explanation": "_determine_client_retry_code preserves selected HTTP status codes, recognizes timeout exception types or timeout message text, distinguishes network exceptions and falls back to a general client exception category.",
+          "pattern": "telemetry-error-classification",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The function is outside _generated and explicitly maps runtime exception objects into SDK statistics dimensions; it does not itself retry requests.",
+          "symbols": [
+            "_determine_client_retry_code"
+          ],
+          "evidence": [
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 91,
+              "endLine": 130
+            }
+          ]
+        }
+      },
+      {
+        "key": "b51d2d32ac57ea1978a3c0c702874122d5ccd3a1de43ea7be4b2012a27f2aaaa",
+        "status": "revised",
+        "reason": "The code maps HTTP statuses to stats labels as described, including service-specific 'Daily quota exceeded' for 402. No supplied contract describes these labels or makes their generation plausible; addressability is no.",
+        "finding": {
+          "key": "b51d2d32ac57ea1978a3c0c702874122d5ccd3a1de43ea7be4b2012a27f2aaaa",
+          "category": "Tracing / telemetry",
+          "subtype": "Human-readable HTTP outcome labels",
+          "explanation": "categorize_status_code maps selected status codes to named reasons, groups other 4xx/5xx responses and formats remaining codes as status_<code>.",
+          "pattern": "telemetry-error-classification",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "This explicit mapping function lives outside _generated and is used by the manager's drop/retry reason helpers.",
+          "symbols": [
+            "categorize_status_code"
+          ],
+          "evidence": [
+            {
+              "id": "303ad9a6f8ee3591e50b3829ff6747fcac4783926d3630e5e0427a551da2d946",
+              "startLine": 60,
+              "endLine": 88
+            }
+          ]
+        }
+      },
+      {
+        "key": "ef8fddf6e50ea8276accc98687bdbf298f2a867c62dda5028c3a8bc54f70b871",
+        "status": "accepted",
+        "reason": "The cited branch table maps storage result values, setup errors and string-valued failures to dropped-item codes; it is outside _generated and is distinct from collecting or reporting the drop counts. The existing telemetry-error-classification pattern and no judgment fit this exporter-specific mapping."
+      },
+      {
+        "key": "b032768d6d2d199dc2be9c17e6b2d64c537c37eae30c149d1b04d2ff6df34449",
+        "status": "revised",
+        "reason": "The storage coordination flags and locked setters are real handwritten behavior; however, getters read without taking the lock, so the subtype must not imply all access is lock guarded. TypeSpec generation of this exporter-local process state is not justified; set addressability no.",
+        "finding": {
+          "key": "b032768d6d2d199dc2be9c17e6b2d64c537c37eae30c149d1b04d2ff6df34449",
+          "category": "Other",
+          "subtype": "Shared storage setup flags with locked writes",
+          "explanation": "The customer state module stores process-wide read-only and exception state; setter functions update it under a shared lock, while getter functions return the stored values without acquiring that lock.",
+          "pattern": "lock-guarded-shared-state",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "This mutable storage coordination state and its synchronized setters are outside the generated folders.",
+          "symbols": [
+            "get_local_storage_setup_state_readonly",
+            "set_local_storage_setup_state_readonly",
+            "get_local_storage_setup_state_exception",
+            "set_local_storage_setup_state_exception"
+          ],
+          "evidence": [
+            {
+              "id": "f4d48543b11577c94c1e3047f2a16805cfada3486c9777cdeff6bd6007f239e3",
+              "startLine": 29,
+              "endLine": 49
+            }
+          ]
+        }
+      },
+      {
+        "key": "bb259235f57b6f35cdd0a3e27d86d94fefa5824423b17ce4c01214c561709f25",
+        "status": "revised",
+        "reason": "Initialize-once and shutdown reset are supported, but the worker's scheduling/loop body is not captured, so this finding must not claim to verify its polling behavior. This service-specific internal manager cannot be generated from the supplied API contract; revise addressability to no.",
+        "finding": {
+          "key": "bb259235f57b6f35cdd0a3e27d86d94fefa5824423b17ce4c01214c561709f25",
+          "category": "Other",
+          "subtype": "Initialize once and soft-reset configuration worker",
+          "explanation": "_ConfigurationManager.initialize fills profile fields on each call and constructs its configuration worker only once with the cached refresh interval; shutdown stops the worker, clears callbacks and resets initialization while retaining the current configuration state.",
+          "pattern": "background-polling-worker",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The substantive _configuration/__init__.py is outside _generated and owns the worker and state transitions; it is not an import-only package initializer.",
+          "symbols": [
+            "_ConfigurationManager.initialize",
+            "_ConfigurationManager.shutdown"
+          ],
+          "evidence": [
+            {
+              "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+              "startLine": 60,
+              "endLine": 80
+            },
+            {
+              "id": "f31c5f1d8a64942b7f1a16c82b1eede7385e3929d9632598de22c4f62b2da061",
+              "startLine": 324,
+              "endLine": 341
+            }
+          ]
+        }
+      },
+      {
+        "key": "858d1645054974cf3aa0c8d9a5b224768741eac16c378202d1ffd29b06a3e5eb",
+        "status": "accepted",
+        "reason": "The cited methods store bound callbacks weakly, queue or replay the first fetched state, isolate callback failures and prune dead weak references. The finally block releases waiting callbacks after any first-fetch outcome. This callback-subscription shape is reusable, and potential generator support is plausible without claiming it currently exists."
+      },
+      {
+        "key": "02ca914c91c83033f862006f75b7b4759c36cf65bb5cf49ef3652f00a40610d1",
+        "status": "accepted",
+        "reason": "The ETag/interval headers, CHANGE/CONFIG conditional requests, distinct 200/304/error branches, exponential transient backoff, locked state update and change notifications are present in the cited method. An unsuccessful CONFIG fetch drops the new ETag update, leaving the previously cached ETag. This is a service-specific refresh protocol, not an ordinary generated retry policy."
+      },
+      {
+        "key": "6e83a60437eb5dc0b286dbc724ac80b02046cd166ed882ffbde55cfdaba08398",
+        "status": "accepted",
+        "reason": "with_updates returns a new configuration state and copies the settings dictionary when not explicitly replaced; get_settings takes the manager lock and returns a copy. Both are distinct snapshot/access behavior, not another ETag-refresh or callback behavior. The proposed lock-guarded-shared-state pattern describes the guarded public read of this state."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only five files from 110 eligible files were supplied. Main exporter, transport, offline-storage, configuration-worker and configuration-request helper implementations were not supplied.",
+      "The generated-folder boundary is supported by supplied generation context and the TelemetryItem import. No imported implementation was independently inspected.",
+      "Root tsp-location.yaml in generation context contains unresolved conflict markers, so it does not establish a clean generation configuration; both nested generated-folder location files were supplied separately.",
+      "Customer metrics cleanup clears references but does not show exporter shutdown itself; the imported Singleton implementation and worker scheduling details are not assessed. Retry-statistics classification is not evidence that these utilities perform retries.",
+      "Only five of 110 eligible files were captured; the skipped exporter, configuration worker, storage, quickpulse and other files cannot be assessed. No package-wide absence conclusion follows.",
+      "The generated folder locations are evidenced, but generationContext contains a conflict-marked tsp-location.yaml and mixed AutoRest/TypeSpec metadata; provenance of uncaptured files and the entire generation history cannot be established from this request.",
+      "The configuration worker implementation, storage result definitions and exporter call sites are not supplied. This assessment verifies only behavior shown in the captured snippets and does not infer scheduling details, storage semantics beyond the visible branches, or runtime use of every helper.",
+      "The statements about generator addressability are judgments about plausibility from the supplied behavior, not verification of current generator capabilities or proposed TypeSpec changes."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/__init__.py",
+      "startLine": 1,
+      "endLine": 341,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a9257996b6d038bea8ad3ed38388e6f182ab12c7e6eae33699090ca019665ed6"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_state.py",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f839965eace2e29118f8e3d7398f7cc50a1bb6fb6966f28fb00ac5992fe55836"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_utils.py",
+      "startLine": 1,
+      "endLine": 480,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "00d18c394cc93af5d4eb991c5409eef32ef215999c5f93a72c8e6a1a112570e7"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_configuration/_worker.py",
+      "startLine": 1,
+      "endLine": 154,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "e29fff169af3740426aaff494a68d89d0add274bb1d30479c2b23d1cf6729c86"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_connection_string_parser.py",
+      "startLine": 1,
+      "endLine": 152,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c8b4ce2464c18f437542fb9dcb523d2f34e8764fd48e9f8227d822870b9a3447"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_constants.py",
+      "startLine": 1,
+      "endLine": 465,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "aa8cf69b6b816d8ed0786185b6834b492faad7a1a5031bc2342efdd8603627f5"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_gen_ai/_processor.py",
+      "startLine": 1,
+      "endLine": 182,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f1faa577376c389cea3a505e8805d4c1c4c52472322d949d96c85b23ab52f5ce"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_performance_counters/_manager.py",
+      "startLine": 1,
+      "endLine": 671,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a119335b70e73f5024d57e3c058bb1c159c3c9e1664df40ecba1dfe756abdf58"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_performance_counters/_processor.py",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "fbc44e35d1e190ff825ce8771eb93d28de24272eb2b6949ee9b26b1e39e8898d"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_cpu.py",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "bf6b56f735341f39c17a9b2359b129154e5c9c172e8c2aeef3e7adcce7469daf"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_exporter.py",
+      "startLine": 1,
+      "endLine": 369,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "ebe852ad792afc2ee402594c42586b75c1bef914514a05dddc33df40aa8a691e"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_filter.py",
+      "startLine": 1,
+      "endLine": 194,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "2a65e483bcbbcc8a367e31e94f2053d6be7779091eab1b6ef6fcb454b635ba08"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_live_metrics.py",
+      "startLine": 1,
+      "endLine": 91,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9402e972e1b68293be5d2265c8f9bd44f55b13ed71c689a3d1e5ee004a90f3a9"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_manager.py",
+      "startLine": 1,
+      "endLine": 472,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "a26f06d44f8ef800df71a3dabf958e756bd60565861c545c37baa3e929f52962"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_policy.py",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8a1d333f8e17c1e6f24f5c132e6a525b428a8366df9e2146b25f17bb8ce93b82"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_processor.py",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "7d55d03739194baf2c93ba5eca00c19b5608a4197cf64751f778ffc6a72ff919"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_projection.py",
+      "startLine": 1,
+      "endLine": 98,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9c4c2da1cb03a5d299e7cd2576ce4fde7eac51bc6e0c419cd3428fae3930b214"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_state.py",
+      "startLine": 1,
+      "endLine": 213,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "87dc25cf431e712e6bc2201bb48001e8cdc9b7defa4fc50f4dcda601de5478b3"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_types.py",
+      "startLine": 1,
+      "endLine": 245,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b2ad9c6f43f6aff9754511d100ae397f35e0ed98433904c2e8229f8f224932ec"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_utils.py",
+      "startLine": 1,
+      "endLine": 175,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9a652462e198423dba777cb9e8a1b957cae1ef97005152392dded4b5bcc04847"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_quickpulse/_validate.py",
+      "startLine": 1,
+      "endLine": 141,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "621c6bf0ad8b589160ee0e8573cc02046002cc07401752bb7153b35678b608ae"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_routing.py",
+      "startLine": 1,
+      "endLine": 213,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8ccae21bdb81da48bc539908c32e559bafead312ed7273a31f970421961c87c5"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage.py",
+      "startLine": 1,
+      "endLine": 431,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "44b7015317de2079b427863fe90eb44333e9d2804ada3ace5ee1cf71cc26d988"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_directory.py",
+      "startLine": 1,
+      "endLine": 100,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "2267ec4c9ea9f281ca70b668920169d18aef8396e94236767641e1909f41476d"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_macos.py",
+      "startLine": 1,
+      "endLine": 66,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "32f778134dcbf71f23df0141809926b743f1321f9d5c30775fae9834b97fa372"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_storage_windows.py",
+      "startLine": 1,
+      "endLine": 123,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c2b26ffe13381f2b99e3fa1891f4a6c992045c68ee1fd052f25bb6c61aa0786a"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/_utils.py",
+      "startLine": 1,
+      "endLine": 581,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "3c206b46b6dea77bc6608698124c7d6f500886b83dd75994ea6c785d27bbbe6f"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/_base.py",
+      "startLine": 1,
+      "endLine": 1450,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "808f699fbc023e59d8bb920642afa77b76ba389d607490f80ee8f13eeff84a28"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/_rate_limiter.py",
+      "startLine": 1,
+      "endLine": 64,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "ad0efd4f8d445a4c6ae4887a294b2afe68c90e239ddc1b8afc891c180dd9db59"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/logs/_exporter.py",
+      "startLine": 1,
+      "endLine": 429,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "db70b44f0f4782b6e7bfaebe0e34c77593b310b356e4d2611c6a2bf7af7d4fd3"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/logs/_processor.py",
+      "startLine": 1,
+      "endLine": 79,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "f6bd4a90f769f0ad612fa8aa55c013485f7b820f795a2c352db1bf46777f94b4"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/metrics/_exporter.py",
+      "startLine": 1,
+      "endLine": 393,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "4c1540ebaacb200bbdb011bf3415d9ddc63b0d9df636803d21a487c15e21059b"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_exporter.py",
+      "startLine": 1,
+      "endLine": 729,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "76740d713b40d4a4cc9db5ccce16a92e58a082c80ac9c86fbee89d8d28b4b342"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_rate_limited_sampling.py",
+      "startLine": 1,
+      "endLine": 122,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "c1aa1348d126cd0414e417eeabf88161dab1f0cf010220aeff7bf670514b4926"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_sampling.py",
+      "startLine": 1,
+      "endLine": 78,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "76b01267ded49a2348cfda54d715c3b373f52e83815d5f9e4698a9805034ad2f"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/export/trace/_utils.py",
+      "startLine": 1,
+      "endLine": 419,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d128507afe29ee6539b8fb84a380ca1f8dbf384b2c423ba0c24aea8e46402593"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_manager.py",
+      "startLine": 1,
+      "endLine": 585,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "b97384255368a32baef85c13ff67f7a43a6fe36e6ccc7b5e34668c79a3bb4ade"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_state.py",
+      "startLine": 1,
+      "endLine": 170,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8eb8c11687310015489f703986772695f1c887f5ab8127b8d56c67484105e0f6"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_statsbeat.py",
+      "startLine": 1,
+      "endLine": 90,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "975158283eec33c24761deeb103e22ddbaa2f56488f261d8743bb8a5dc7fc20a"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_statsbeat_metrics.py",
+      "startLine": 1,
+      "endLine": 495,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "fda7ced3afe83c4463e4a810e2cbd53520d1d66cb955bffe9d2b39171e17e9bc"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/_utils.py",
+      "startLine": 1,
+      "endLine": 211,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "9a98e015e365b7e2206381e5c29939b1629e9bbd5943203835c77aee9f2fd2f5"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_customer_sdkstats.py",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "ad758726cfb7c95ea870d1f47ea31894b3eb775b41d4bcd6e974dd23a086558a"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_manager.py",
+      "startLine": 1,
+      "endLine": 418,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "5d6fdc783e1fe1828369df1b1503a0887f0eebd058022fe01ad9c1c1410e43ac"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_state.py",
+      "startLine": 1,
+      "endLine": 49,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "d7da11f838627cad5df1b8e54db2c156aae10c2911e7a081d8ccfaeeb435fef7"
+    },
+    {
+      "path": "sdk/monitor/azure-monitor-opentelemetry-exporter/azure/monitor/opentelemetry/exporter/statsbeat/customer/_utils.py",
+      "startLine": 1,
+      "endLine": 237,
+      "provenance": "Python code wrapping generated folder",
+      "contentHash": "8008a5e75f95c982b8b7c9bffe64b94a359980566715f0605421b1393fa77276"
+    }
+  ]
+}

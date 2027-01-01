@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": 1,
+  "id": "ac66cc76-b4e4-40c8-9b60-5b3aa6dbbce2",
+  "observedAt": "2026-12-16T21:39:52.386Z",
+  "identity": "dotnet:azure.resourcemanager.frontdoor:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.FrontDoor",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/frontdoor/Azure.ResourceManager.FrontDoor"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "4716182e92432b31d1d92b05bfc3ad3afec44fa6"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 384,
+    "eligibleFiles": 350,
+    "capturedFiles": 6,
+    "skipped": [
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorBackendPool.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorExperimentResourceGetTimeSeriesReportOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorHealthProbeSettingsData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorLoadBalancingSettingsData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorSerializationHelpers.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorTimeSeriesInfo.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/LatencyScorecard.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/ManagedRuleSetDefinition.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/PreconfiguredEndpoint.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/RoutingRuleData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/RulesEngineRule.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure.Core;\nusing Azure.ResourceManager.FrontDoor.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // The shipped SDK inherited TrackedResourceData. This partial restores that base type after\n    // removing the spec-side alternateType for Microsoft.Network.Resource.\n    public partial class FrontDoorData : TrackedResourceData\n    {\n        // The generated public parameterless constructor was not part of the shipped API. Keep this\n        // constructor internal so generation has an implementation hook without expanding public API.\n        internal FrontDoorData()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        public FrontDoorData(AzureLocation location) : base(location)\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorData\"/>. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"properties\"> The properties. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal FrontDoorData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, FrontDoorProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)\n        {\n            Properties = properties;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n        // This method body is copied from the generated PersistableModelCreateCore; the customization changes\n        // only the return type from FrontDoorData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorData>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeFrontDoorData(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(FrontDoorData)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        // This method body is copied from the generated JsonModelCreateCore; the customization changes\n        // only the return type from FrontDoorData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorData)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeFrontDoorData(document.RootElement, options);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorData IPersistableModel<FrontDoorData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FrontDoorData)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorData IJsonModel<FrontDoorData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FrontDoorData)JsonModelCreateCore(ref reader, options);\n        internal static FrontDoorData DeserializeFrontDoorData(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            ResourceType resourceType = default;\n            SystemData systemData = default;\n            IDictionary<string, string> tags = default;\n            AzureLocation location = default;\n            FrontDoorProperties properties = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (FrontDoorSerializationHelpers.TryReadTrackedResourceDataProperty(prop, options, ref id, ref name, ref resourceType, ref systemData, ref tags, ref location))\n                {\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        properties = FrontDoorProperties.DeserializeFrontDoorProperties(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new FrontDoorData(id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "813738545209b989d2a7132087b5f5711d861c98f7a7d0c2cf93325a07de2e83",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorData.cs",
+      "startLine": 1,
+      "endLine": 125,
+      "kind": "unknown",
+      "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.FrontDoor.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // The shipped SDK inherited TrackedResourceData. This partial restores that base type after\n    // removing the spec-side alternateType for Microsoft.Network.Resource.\n    public partial class FrontDoorExperimentData : TrackedResourceData\n    {\n        // The generated public parameterless constructor was not part of the shipped API. Keep this\n        // constructor internal so generation has an implementation hook without expanding public API.\n        internal FrontDoorExperimentData()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorExperimentData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        public FrontDoorExperimentData(AzureLocation location) : base(location)\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorExperimentData\"/>. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"properties\"> The properties. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal FrontDoorExperimentData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ExperimentProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)\n        {\n            Properties = properties;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n        // This method body is copied from the generated PersistableModelCreateCore; the customization changes\n        // only the return type from FrontDoorExperimentData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorExperimentData>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeFrontDoorExperimentData(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(FrontDoorExperimentData)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        // This method body is copied from the generated JsonModelWriteCore; the customization changes\n        // the method modifier from \"virtual\" to \"override\" and calls the restored TrackedResourceData\n        // base writer so inherited resource fields keep their previous wire shape.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorExperimentData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorExperimentData)} does not support writing '{format}' format.\");\n            }\n            base.JsonModelWriteCore(writer, options);\n            if (Optional.IsDefined(Properties))\n            {\n                writer.WritePropertyName(\"properties\"u8);\n                writer.WriteObjectValue(Properties, options);\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n\n        // This method body is copied from the generated JsonModelCreateCore; the customization changes\n        // only the return type from FrontDoorExperimentData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorExperimentData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorExperimentData)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeFrontDoorExperimentData(document.RootElement, options);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorExperimentData IPersistableModel<FrontDoorExperimentData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FrontDoorExperimentData)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorExperimentData IJsonModel<FrontDoorExperimentData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FrontDoorExperimentData)JsonModelCreateCore(ref reader, options);\n        internal static FrontDoorExperimentData DeserializeFrontDoorExperimentData(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            ResourceType resourceType = default;\n            SystemData systemData = default;\n            IDictionary<string, string> tags = default;\n            AzureLocation location = default;\n            ExperimentProperties properties = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (FrontDoorSerializationHelpers.TryReadTrackedResourceDataProperty(prop, options, ref id, ref name, ref resourceType, ref systemData, ref tags, ref location))\n                {\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        properties = ExperimentProperties.DeserializeExperimentProperties(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new FrontDoorExperimentData(id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "546792dd2ad690f43009ae2f2f8504b9ebddbec6ece057a9b15b22797c4e0b7a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentData.cs",
+      "startLine": 1,
+      "endLine": 162,
+      "kind": "unknown",
+      "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.ResourceManager.FrontDoor.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // Back-compat customization for Reports_GetTimeseries (GetTimeSeriesReport[Async]).\n    // The new TypeSpec mgmt generator only emits the expanded-parameters overload. Removing the\n    // options-bag overload would be a source/binary breaking change for existing callers. The\n    // overloads below reinstate the options-bag overload by delegating to the generated\n    // expanded-parameters overload.\n    public partial class FrontDoorExperimentResource\n    {\n        /// <summary>\n        /// Gets a Timeseries for a given Experiment.\n        /// </summary>\n        /// <param name=\"options\"> The options object containing the parameters for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<Response<FrontDoorTimeSeriesInfo>> GetTimeSeriesReportAsync(FrontDoorExperimentResourceGetTimeSeriesReportOptions options, CancellationToken cancellationToken = default)\n        {\n            return await GetTimeSeriesReportAsync(options.StartOn, options.EndOn, options.AggregationInterval, options.TimeSeriesType, options.Endpoint, options.Country, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets a Timeseries for a given Experiment.\n        /// </summary>\n        /// <param name=\"options\"> The options object containing the parameters for the request. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual Response<FrontDoorTimeSeriesInfo> GetTimeSeriesReport(FrontDoorExperimentResourceGetTimeSeriesReportOptions options, CancellationToken cancellationToken = default)\n        {\n            return GetTimeSeriesReport(options.StartOn, options.EndOn, options.AggregationInterval, options.TimeSeriesType, options.Endpoint, options.Country, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "f0b2f31be6a9b8c60f2488694b59c905cb3af4c63608db04c3c45dde3ad324a1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "kind": "unknown",
+      "id": "6614fc3917378ffe49780dc97da59133980aabb1abfd0076644accf0fa0701bd"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorNetworkExperimentProfileData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.FrontDoor.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // The shipped SDK inherited TrackedResourceData. This partial restores that base type after\n    // removing the spec-side alternateType for ResourcewithSettableName.\n    public partial class FrontDoorNetworkExperimentProfileData : TrackedResourceData\n    {\n        // The generated public parameterless constructor was not part of the shipped API. Keep this\n        // constructor internal so generation has an implementation hook without expanding public API.\n        internal FrontDoorNetworkExperimentProfileData()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorNetworkExperimentProfileData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        public FrontDoorNetworkExperimentProfileData(AzureLocation location) : base(location)\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorNetworkExperimentProfileData\"/>. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"properties\"> The properties. </param>\n        /// <param name=\"eTag\"> The ETag. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal FrontDoorNetworkExperimentProfileData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, ProfileProperties properties, ETag? eTag, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)\n        {\n            Properties = properties;\n            ETag = eTag;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n        // This method body is copied from the generated PersistableModelCreateCore; the customization changes\n        // only the return type from FrontDoorNetworkExperimentProfileData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorNetworkExperimentProfileData>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeFrontDoorNetworkExperimentProfileData(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(FrontDoorNetworkExperimentProfileData)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        // This method body is copied from the generated JsonModelWriteCore; the customization changes\n        // the method modifier from \"virtual\" to \"override\" and calls the restored TrackedResourceData\n        // base writer so inherited resource fields keep their previous wire shape.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorNetworkExperimentProfileData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorNetworkExperimentProfileData)} does not support writing '{format}' format.\");\n            }\n            base.JsonModelWriteCore(writer, options);\n            if (Optional.IsDefined(Properties))\n            {\n                writer.WritePropertyName(\"properties\"u8);\n                writer.WriteObjectValue(Properties, options);\n            }\n            if (Optional.IsDefined(ETag))\n            {\n                writer.WritePropertyName(\"etag\"u8);\n                writer.WriteStringValue(ETag.Value.ToString());\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n\n        // This method body is copied from the generated JsonModelCreateCore; the customization changes\n        // only the return type from FrontDoorNetworkExperimentProfileData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorNetworkExperimentProfileData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorNetworkExperimentProfileData)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeFrontDoorNetworkExperimentProfileData(document.RootElement, options);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorNetworkExperimentProfileData IPersistableModel<FrontDoorNetworkExperimentProfileData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FrontDoorNetworkExperimentProfileData)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorNetworkExperimentProfileData IJsonModel<FrontDoorNetworkExperimentProfileData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FrontDoorNetworkExperimentProfileData)JsonModelCreateCore(ref reader, options);\n        internal static FrontDoorNetworkExperimentProfileData DeserializeFrontDoorNetworkExperimentProfileData(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            ResourceType resourceType = default;\n            SystemData systemData = default;\n            IDictionary<string, string> tags = default;\n            AzureLocation location = default;\n            ProfileProperties properties = default;\n            ETag? eTag = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (FrontDoorSerializationHelpers.TryReadTrackedResourceDataProperty(prop, options, ref id, ref name, ref resourceType, ref systemData, ref tags, ref location))\n                {\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        properties = ProfileProperties.DeserializeProfileProperties(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (prop.NameEquals(\"etag\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        eTag = new ETag(prop.Value.GetString());\n                    }\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new FrontDoorNetworkExperimentProfileData(id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, eTag, additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "a4c8747c0e6d74689ddcd08ca1d107e3fc295708debafe355eb7de57475d498c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorNetworkExperimentProfileData.cs",
+      "startLine": 1,
+      "endLine": 178,
+      "kind": "unknown",
+      "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorRulesEngineData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.FrontDoor.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // The shipped SDK inherited ResourceData. This partial restores that base type after\n    // removing the spec-side alternateType for BasicResource.\n    public partial class FrontDoorRulesEngineData : ResourceData\n    {\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorRulesEngineData\"/>. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"properties\"> The properties. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal FrontDoorRulesEngineData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, RulesEngineProperties properties, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData)\n        {\n            Properties = properties;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n        // This method body is copied from the generated PersistableModelCreateCore; the customization changes\n        // only the return type from FrontDoorRulesEngineData to ResourceData so it matches ResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorRulesEngineData>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeFrontDoorRulesEngineData(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(FrontDoorRulesEngineData)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        // This method body is copied from the generated JsonModelWriteCore; the customization changes\n        // the method modifier from \"virtual\" to \"override\" and calls the restored ResourceData\n        // base writer so inherited resource fields keep their previous wire shape.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorRulesEngineData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorRulesEngineData)} does not support writing '{format}' format.\");\n            }\n            base.JsonModelWriteCore(writer, options);\n            if (Optional.IsDefined(Properties))\n            {\n                writer.WritePropertyName(\"properties\"u8);\n                writer.WriteObjectValue(Properties, options);\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n\n        // This method body is copied from the generated JsonModelCreateCore; the customization changes\n        // only the return type from FrontDoorRulesEngineData to ResourceData so it matches ResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorRulesEngineData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorRulesEngineData)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeFrontDoorRulesEngineData(document.RootElement, options);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorRulesEngineData IPersistableModel<FrontDoorRulesEngineData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FrontDoorRulesEngineData)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorRulesEngineData IJsonModel<FrontDoorRulesEngineData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FrontDoorRulesEngineData)JsonModelCreateCore(ref reader, options);\n        internal static FrontDoorRulesEngineData DeserializeFrontDoorRulesEngineData(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            ResourceType resourceType = default;\n            SystemData systemData = default;\n            RulesEngineProperties properties = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (FrontDoorSerializationHelpers.TryReadResourceDataProperty(prop, options, ref id, ref name, ref resourceType, ref systemData))\n                {\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        properties = RulesEngineProperties.DeserializeRulesEngineProperties(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new FrontDoorRulesEngineData(id, name, resourceType, systemData, properties, additionalBinaryDataProperties);\n        }\n    }\n}\n",
+      "contentHash": "a4dc047057ae44d6d72491c8b982d979a88692e3f67728d39edaee1e89b18155",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorRulesEngineData.cs",
+      "startLine": 1,
+      "endLine": 146,
+      "kind": "unknown",
+      "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorWebApplicationFirewallPolicyData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ClientModel.Primitives;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing Azure;\nusing Azure.Core;\nusing Azure.ResourceManager.FrontDoor.Models;\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.FrontDoor\n{\n    // The shipped SDK inherited TrackedResourceData. This partial restores that base type after\n    // removing the spec-side alternateType for Microsoft.Network.Resource.\n    public partial class FrontDoorWebApplicationFirewallPolicyData : TrackedResourceData\n    {\n        // The generated public parameterless constructor was not part of the shipped API. Keep this\n        // constructor internal so generation has an implementation hook without expanding public API.\n        internal FrontDoorWebApplicationFirewallPolicyData()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorWebApplicationFirewallPolicyData\"/>. </summary>\n        /// <param name=\"location\"> The location. </param>\n        public FrontDoorWebApplicationFirewallPolicyData(AzureLocation location) : base(location)\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"FrontDoorWebApplicationFirewallPolicyData\"/>. </summary>\n        /// <param name=\"id\"> The id. </param>\n        /// <param name=\"name\"> The name. </param>\n        /// <param name=\"resourceType\"> The resourceType. </param>\n        /// <param name=\"systemData\"> The systemData. </param>\n        /// <param name=\"tags\"> Resource tags. </param>\n        /// <param name=\"location\"> The geo-location where the resource lives. </param>\n        /// <param name=\"properties\"> Properties of the web application firewall policy. </param>\n        /// <param name=\"eTag\"> Gets a unique read-only string that changes whenever the resource is updated. </param>\n        /// <param name=\"sku\"> The pricing tier of web application firewall policy. Defaults to Classic_AzureFrontDoor if not specified. </param>\n        /// <param name=\"additionalBinaryDataProperties\"> Keeps track of any properties unknown to the library. </param>\n        internal FrontDoorWebApplicationFirewallPolicyData(ResourceIdentifier id, string name, ResourceType resourceType, SystemData systemData, IDictionary<string, string> tags, AzureLocation location, WebApplicationFirewallPolicyProperties properties, ETag? eTag, FrontDoorSku sku, IDictionary<string, BinaryData> additionalBinaryDataProperties) : base(id, name, resourceType, systemData, tags, location)\n        {\n            Properties = properties;\n            ETag = eTag;\n            Sku = sku;\n            _additionalBinaryDataProperties = additionalBinaryDataProperties;\n        }\n\n        // This method body is copied from the generated PersistableModelCreateCore; the customization changes\n        // only the return type from FrontDoorWebApplicationFirewallPolicyData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData PersistableModelCreateCore(BinaryData data, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>)this).GetFormatFromOptions(options) : options.Format;\n            switch (format)\n            {\n                case \"J\":\n                    using (JsonDocument document = JsonDocument.Parse(data, ModelSerializationExtensions.JsonDocumentOptions))\n                    {\n                        return DeserializeFrontDoorWebApplicationFirewallPolicyData(document.RootElement, options);\n                    }\n                default:\n                    throw new FormatException($\"The model {nameof(FrontDoorWebApplicationFirewallPolicyData)} does not support reading '{options.Format}' format.\");\n            }\n        }\n\n        // This method body is copied from the generated JsonModelWriteCore; the customization changes\n        // the method modifier from \"virtual\" to \"override\" and calls the restored TrackedResourceData\n        // base writer so inherited resource fields keep their previous wire shape.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"writer\"> The JSON writer. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected override void JsonModelWriteCore(Utf8JsonWriter writer, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorWebApplicationFirewallPolicyData)} does not support writing '{format}' format.\");\n            }\n            base.JsonModelWriteCore(writer, options);\n            if (Optional.IsDefined(Properties))\n            {\n                writer.WritePropertyName(\"properties\"u8);\n                writer.WriteObjectValue(Properties, options);\n            }\n            if (Optional.IsDefined(ETag))\n            {\n                writer.WritePropertyName(\"etag\"u8);\n                writer.WriteStringValue(ETag.Value.ToString());\n            }\n            if (Optional.IsDefined(Sku))\n            {\n                writer.WritePropertyName(\"sku\"u8);\n                writer.WriteObjectValue(Sku, options);\n            }\n            if (options.Format != \"W\" && _additionalBinaryDataProperties != null)\n            {\n                foreach (var item in _additionalBinaryDataProperties)\n                {\n                    writer.WritePropertyName(item.Key);\n#if NET6_0_OR_GREATER\n                    writer.WriteRawValue(item.Value);\n#else\n                    using (JsonDocument document = JsonDocument.Parse(item.Value))\n                    {\n                        JsonSerializer.Serialize(writer, document.RootElement);\n                    }\n#endif\n                }\n            }\n        }\n\n        // This method body is copied from the generated JsonModelCreateCore; the customization changes\n        // only the return type from FrontDoorWebApplicationFirewallPolicyData to ResourceData so it matches TrackedResourceData.\n        // TODO: Remove this workaround after https://github.com/Azure/azure-sdk-for-net/issues/60675 is fixed.\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        protected virtual ResourceData JsonModelCreateCore(ref Utf8JsonReader reader, ModelReaderWriterOptions options)\n        {\n            string format = options.Format == \"W\" ? ((IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>)this).GetFormatFromOptions(options) : options.Format;\n            if (format != \"J\")\n            {\n                throw new FormatException($\"The model {nameof(FrontDoorWebApplicationFirewallPolicyData)} does not support reading '{format}' format.\");\n            }\n            using JsonDocument document = JsonDocument.ParseValue(ref reader);\n            return DeserializeFrontDoorWebApplicationFirewallPolicyData(document.RootElement, options);\n        }\n\n        internal static FrontDoorWebApplicationFirewallPolicyData DeserializeFrontDoorWebApplicationFirewallPolicyData(JsonElement element, ModelReaderWriterOptions options)\n        {\n            if (element.ValueKind == JsonValueKind.Null)\n            {\n                return null;\n            }\n            ResourceIdentifier id = default;\n            string name = default;\n            ResourceType resourceType = default;\n            SystemData systemData = default;\n            IDictionary<string, string> tags = default;\n            AzureLocation location = default;\n            WebApplicationFirewallPolicyProperties properties = default;\n            ETag? eTag = default;\n            FrontDoorSku sku = default;\n            IDictionary<string, BinaryData> additionalBinaryDataProperties = new ChangeTrackingDictionary<string, BinaryData>();\n            foreach (var prop in element.EnumerateObject())\n            {\n                if (FrontDoorSerializationHelpers.TryReadTrackedResourceDataProperty(prop, options, ref id, ref name, ref resourceType, ref systemData, ref tags, ref location))\n                {\n                    continue;\n                }\n                if (prop.NameEquals(\"properties\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        properties = WebApplicationFirewallPolicyProperties.DeserializeWebApplicationFirewallPolicyProperties(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (prop.NameEquals(\"etag\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        eTag = new ETag(prop.Value.GetString());\n                    }\n                    continue;\n                }\n                if (prop.NameEquals(\"sku\"u8))\n                {\n                    if (prop.Value.ValueKind != JsonValueKind.Null)\n                    {\n                        sku = FrontDoorSku.DeserializeFrontDoorSku(prop.Value, options);\n                    }\n                    continue;\n                }\n                if (options.Format != \"W\")\n                {\n                    additionalBinaryDataProperties.Add(prop.Name, BinaryData.FromString(prop.Value.GetRawText()));\n                }\n            }\n            return new FrontDoorWebApplicationFirewallPolicyData(id, name, resourceType, systemData, tags ?? new ChangeTrackingDictionary<string, string>(), location, properties, eTag, sku, additionalBinaryDataProperties);\n        }\n\n        /// <param name=\"data\"> The data to parse. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorWebApplicationFirewallPolicyData IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>.Create(BinaryData data, ModelReaderWriterOptions options) => (FrontDoorWebApplicationFirewallPolicyData)PersistableModelCreateCore(data, options);\n\n        /// <param name=\"reader\"> The JSON reader. </param>\n        /// <param name=\"options\"> The client options for reading and writing models. </param>\n        FrontDoorWebApplicationFirewallPolicyData IJsonModel<FrontDoorWebApplicationFirewallPolicyData>.Create(ref Utf8JsonReader reader, ModelReaderWriterOptions options) => (FrontDoorWebApplicationFirewallPolicyData)JsonModelCreateCore(ref reader, options);\n    }\n}\n",
+      "contentHash": "134a8bf2e7bd0d2280d03c09471a371af647b8288a1b584ffbe4cfa88795125a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorWebApplicationFirewallPolicyData.cs",
+      "startLine": 1,
+      "endLine": 196,
+      "kind": "unknown",
+      "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/README.md",
+      "text": "# Microsoft Azure Front Door management client library for .NET\n\nMicrosoft Azure Front Door is a modern cloud Content Delivery Network (Cdn) service that delivers high performance, scalability, and secure user experiences for your content and applications. \n\nThis library supports managing Microsoft Azure Front Door resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Front Door management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.FrontDoor\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "c2a083d160650f74366a54d30d83c766a4aacd14763451d5c2fd0114b6bfc7fd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/README.md"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Azure.ResourceManager.FrontDoor.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.5.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.4.2</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.FrontDoor</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Network Front Door.</Description>\n    <PackageTags>azure;management;arm;resource manager;frontdoor</PackageTags>\n    <DisableEnhancedAnalysis>true</DisableEnhancedAnalysis>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "1c8708fb06b1772f00d79ef70b0eff67ec83ed342d894f6b2f8e1b6f43f63e77",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Azure.ResourceManager.FrontDoor.csproj"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/tsp-location.yaml",
+      "text": "directory: specification/frontdoor/resource-manager/Microsoft.Network/FrontDoor\ncommit: 1e62aeba356e2b7428ac7c86451e10a64362bc45\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "463969d4cc9569cbfed32f1b08a6e267574e95dfc06d21609fb55de516277d3d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/frontdoor/Azure.ResourceManager.FrontDoor/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "8df3284b9faff6d79c76d7500c0553214277086252ffaebb1e92c5da275b6681",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "c73de3cc76fef5f44bfac1c67457bf38aa67ec7fcdb0f42ce09c33f8d66f33ad",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores the shipped FrontDoorData inheritance from TrackedResourceData.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit base declaration is in src/Customized outside Generated and is accompanied by a shipped-API restoration note.",
+        "symbols": [
+          "FrontDoorData"
+        ],
+        "evidence": [
+          {
+            "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+            "startLine": 16,
+            "endLine": 18
+          }
+        ]
+      },
+      {
+        "key": "44fc82371c4d177b80981ad0dbccfff727cc4e152fe15350809b936a7025f4d5",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Keeps FrontDoorData's parameterless constructor internal and its location constructor public, and initializes inherited fields and properties through an internal full constructor.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Explicit constructor visibility and base calls outside Generated preserve the documented shipped constructor surface.",
+        "symbols": [
+          "FrontDoorData.FrontDoorData"
+        ],
+        "evidence": [
+          {
+            "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+            "startLine": 20,
+            "endLine": 45
+          }
+        ]
+      },
+      {
+        "key": "a04de7160b4886dcaa1c30423b4f76fe33d40874ce727c795e1fba35edafb40d",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Provides ResourceData-returning creation cores for the restored base class and typed Create interface bridges. Its deserializer reads inherited resource fields and properties, defaults missing tags, and retains unknown JSON fields outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit reader bodies outside Generated adapt their return types to the restored shipped base and reconstruct its inherited state.",
+        "symbols": [
+          "FrontDoorData.PersistableModelCreateCore",
+          "FrontDoorData.JsonModelCreateCore",
+          "FrontDoorData.IPersistableModel<FrontDoorData>.Create",
+          "FrontDoorData.IJsonModel<FrontDoorData>.Create",
+          "FrontDoorData.DeserializeFrontDoorData"
+        ],
+        "evidence": [
+          {
+            "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+            "startLine": 46,
+            "endLine": 123
+          }
+        ]
+      },
+      {
+        "key": "6fc2d5cd5ea8b99d9ac57c0c5fbb60581fada5e9c3daaeb515116e573d55e712",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores the shipped FrontDoorExperimentData inheritance from TrackedResourceData.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial declaration outside Generated explicitly restores the recorded earlier base type.",
+        "symbols": [
+          "FrontDoorExperimentData"
+        ],
+        "evidence": [
+          {
+            "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+            "startLine": 17,
+            "endLine": 19
+          }
+        ]
+      },
+      {
+        "key": "0553f2601d8bef33607809c1427c706c3c2b0f3d6c729b9b6e6125269d4e6719",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Preserves a public location constructor and internal parameterless constructor for FrontDoorExperimentData, with an internal full constructor carrying inherited fields and properties.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Constructor declarations and visibility outside Generated explicitly avoid adding a public constructor absent from the shipped API.",
+        "symbols": [
+          "FrontDoorExperimentData.FrontDoorExperimentData"
+        ],
+        "evidence": [
+          {
+            "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+            "startLine": 21,
+            "endLine": 46
+          }
+        ]
+      },
+      {
+        "key": "3e1e438faf7087e9b9a212933f71c53d69221ef0b11f9e0f27f6677b4cd0c14f",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Adapts experiment creation cores to return ResourceData while typed interface Create methods cast back to FrontDoorExperimentData; its reader reconstructs tracked-resource fields and experiment properties and preserves unknown persistence-format fields.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The reader implementations outside Generated explicitly align return types and inherited state with the restored shipped base.",
+        "symbols": [
+          "FrontDoorExperimentData.PersistableModelCreateCore",
+          "FrontDoorExperimentData.JsonModelCreateCore",
+          "FrontDoorExperimentData.IPersistableModel<FrontDoorExperimentData>.Create",
+          "FrontDoorExperimentData.IJsonModel<FrontDoorExperimentData>.Create",
+          "FrontDoorExperimentData.DeserializeFrontDoorExperimentData"
+        ],
+        "evidence": [
+          {
+            "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+            "startLine": 47,
+            "endLine": 65
+          },
+          {
+            "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+            "startLine": 103,
+            "endLine": 160
+          }
+        ]
+      },
+      {
+        "key": "df4aa1a63992a865844181d2de2b607a7c47b95870c74641135b46015434edaa",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Overrides the experiment JSON writer to call the restored tracked-resource base writer, write defined properties and preserve additional binary JSON fields only outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "An explicit override outside Generated preserves the previous inherited-field wire shape rather than leaving a separate virtual writer.",
+        "symbols": [
+          "FrontDoorExperimentData.JsonModelWriteCore"
+        ],
+        "evidence": [
+          {
+            "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+            "startLine": 67,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "469f80c34eb0367750ac2d81597730e9a4c32254ca6849af7e1ff9a0efd3b3d9",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores FrontDoorNetworkExperimentProfileData's shipped TrackedResourceData base.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The partial base declaration outside Generated explicitly restores earlier inheritance.",
+        "symbols": [
+          "FrontDoorNetworkExperimentProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+            "startLine": 17,
+            "endLine": 19
+          }
+        ]
+      },
+      {
+        "key": "95f212c5596a7099e746958051aadde459791512c0f83a0cef1158a0dd1bba13",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Preserves the network experiment profile's internal parameterless and public location constructors and supplies an internal full constructor initializing inherited fields, properties, ETag and additional data.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Explicit constructor visibility outside Generated avoids expanding the shipped public constructor API.",
+        "symbols": [
+          "FrontDoorNetworkExperimentProfileData.FrontDoorNetworkExperimentProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+            "startLine": 21,
+            "endLine": 48
+          }
+        ]
+      },
+      {
+        "key": "3355c73485609ecf8afe1a93f2d5f88383519f9dd562f97cd9a959e82d88f319",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Supplies ResourceData-returning profile creation cores and typed interface bridges for the restored base; its reader reconstructs inherited fields, properties and ETag, initializes tags and retains unknown fields outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Creation signatures and explicit reader bodies outside Generated adapt serialization to the restored shipped inheritance.",
+        "symbols": [
+          "FrontDoorNetworkExperimentProfileData.PersistableModelCreateCore",
+          "FrontDoorNetworkExperimentProfileData.JsonModelCreateCore",
+          "FrontDoorNetworkExperimentProfileData.IPersistableModel<FrontDoorNetworkExperimentProfileData>.Create",
+          "FrontDoorNetworkExperimentProfileData.IJsonModel<FrontDoorNetworkExperimentProfileData>.Create",
+          "FrontDoorNetworkExperimentProfileData.DeserializeFrontDoorNetworkExperimentProfileData"
+        ],
+        "evidence": [
+          {
+            "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+            "startLine": 49,
+            "endLine": 67
+          },
+          {
+            "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+            "startLine": 110,
+            "endLine": 176
+          }
+        ]
+      },
+      {
+        "key": "1104c89eade9636ab7b9fc6f66da0e030b9f872cf68b4dc92e98b99f6c65795d",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Overrides the profile JSON writer to call the restored base writer and then emit defined properties and ETag, retaining additional JSON fields outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit override in Customized preserves the previous inherited resource wire shape.",
+        "symbols": [
+          "FrontDoorNetworkExperimentProfileData.JsonModelWriteCore"
+        ],
+        "evidence": [
+          {
+            "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+            "startLine": 69,
+            "endLine": 108
+          }
+        ]
+      },
+      {
+        "key": "dcc7fcb2d8054f583b8dc562c0316ef5ebff03bf81975d7dc5db8c7699b863dc",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores FrontDoorRulesEngineData's shipped ResourceData base and provides an internal constructor initializing inherited resource fields, rules properties and additional data.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit inheritance declaration and matching constructor are in Customized outside Generated.",
+        "symbols": [
+          "FrontDoorRulesEngineData",
+          "FrontDoorRulesEngineData.FrontDoorRulesEngineData"
+        ],
+        "evidence": [
+          {
+            "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+            "startLine": 17,
+            "endLine": 32
+          }
+        ]
+      },
+      {
+        "key": "cd51b021ad1b9b0424e54ae6c23213674ab3487988c75df0f3e51ee93860efaf",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Supplies ResourceData-returning rules-engine creation cores and typed interface bridges; its reader reconstructs restored base fields and rules properties while preserving unknown persistence-format data.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The creation signatures and reader bodies outside Generated explicitly match the restored shipped ResourceData inheritance.",
+        "symbols": [
+          "FrontDoorRulesEngineData.PersistableModelCreateCore",
+          "FrontDoorRulesEngineData.JsonModelCreateCore",
+          "FrontDoorRulesEngineData.IPersistableModel<FrontDoorRulesEngineData>.Create",
+          "FrontDoorRulesEngineData.IJsonModel<FrontDoorRulesEngineData>.Create",
+          "FrontDoorRulesEngineData.DeserializeFrontDoorRulesEngineData"
+        ],
+        "evidence": [
+          {
+            "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+            "startLine": 33,
+            "endLine": 51
+          },
+          {
+            "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+            "startLine": 89,
+            "endLine": 144
+          }
+        ]
+      },
+      {
+        "key": "a1923a6d957746936a311f659ac8d73b6428b8fd3ccee07c7e92670ed68091ec",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Overrides the rules-engine JSON writer to call ResourceData's writer before emitting properties and non-wire additional data, retaining the previous inherited-field wire shape.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit override and base writer call occur outside Generated.",
+        "symbols": [
+          "FrontDoorRulesEngineData.JsonModelWriteCore"
+        ],
+        "evidence": [
+          {
+            "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+            "startLine": 53,
+            "endLine": 87
+          }
+        ]
+      },
+      {
+        "key": "accc3aa6c5274d3176a94adfe8d91801f5f23322787a252ebde9b6ad89799353",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Restores the shipped TrackedResourceData base for FrontDoorWebApplicationFirewallPolicyData.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit partial declaration outside Generated restores the recorded earlier base type.",
+        "symbols": [
+          "FrontDoorWebApplicationFirewallPolicyData"
+        ],
+        "evidence": [
+          {
+            "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+            "startLine": 17,
+            "endLine": 19
+          }
+        ]
+      },
+      {
+        "key": "390638eb65f814c6d5991c24fd589c64840f5a52f7a381337b5c39df2accb1be",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Keeps the WAF policy parameterless constructor internal and its location constructor public, with an internal full constructor initializing inherited fields, properties, ETag, Sku and additional data.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The constructor declarations and visibility outside Generated explicitly preserve the shipped public surface.",
+        "symbols": [
+          "FrontDoorWebApplicationFirewallPolicyData.FrontDoorWebApplicationFirewallPolicyData"
+        ],
+        "evidence": [
+          {
+            "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+            "startLine": 21,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "36970f24de11c7c54e58ee94e5912d861d36d8d68dae096504eb0dff98e9f84a",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Adapts WAF creation cores to ResourceData return types and provides typed Create bridges. Its reader reconstructs inherited fields, properties, ETag and Sku, initializes tags, and retains unknown fields outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Explicit creation and deserialization implementations outside Generated match the restored shipped base class.",
+        "symbols": [
+          "FrontDoorWebApplicationFirewallPolicyData.PersistableModelCreateCore",
+          "FrontDoorWebApplicationFirewallPolicyData.JsonModelCreateCore",
+          "FrontDoorWebApplicationFirewallPolicyData.IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>.Create",
+          "FrontDoorWebApplicationFirewallPolicyData.IJsonModel<FrontDoorWebApplicationFirewallPolicyData>.Create",
+          "FrontDoorWebApplicationFirewallPolicyData.DeserializeFrontDoorWebApplicationFirewallPolicyData"
+        ],
+        "evidence": [
+          {
+            "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+            "startLine": 52,
+            "endLine": 70
+          },
+          {
+            "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+            "startLine": 118,
+            "endLine": 194
+          }
+        ]
+      },
+      {
+        "key": "5bcf82c67aaf1beebe695783042aedfae3d56b8b12be040b251a057f1dd1bcd2",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Overrides WAF JSON writing to call the restored tracked-resource base writer, emit defined properties, ETag and Sku, and include additional data only outside wire format.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit override outside Generated retains the previous inherited-field wire representation.",
+        "symbols": [
+          "FrontDoorWebApplicationFirewallPolicyData.JsonModelWriteCore"
+        ],
+        "evidence": [
+          {
+            "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+            "startLine": 72,
+            "endLine": 116
+          }
+        ]
+      },
+      {
+        "key": "eb4ac0e1c8baa012920cf9fb74bb7f92b5a46aa35ba4dfe0da697c7b431e8f02",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Reinstates synchronous and asynchronous GetTimeSeriesReport overloads accepting the prior options bag, forwarding its fields into the expanded-parameter overloads.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The options-bag forwarding bodies outside Generated explicitly retain the earlier source/binary API rather than adding convenience alone.",
+        "symbols": [
+          "FrontDoorExperimentResource.GetTimeSeriesReport",
+          "FrontDoorExperimentResource.GetTimeSeriesReportAsync"
+        ],
+        "evidence": [
+          {
+            "id": "6614fc3917378ffe49780dc97da59133980aabb1abfd0076644accf0fa0701bd",
+            "startLine": 11,
+            "endLine": 15
+          },
+          {
+            "id": "6614fc3917378ffe49780dc97da59133980aabb1abfd0076644accf0fa0701bd",
+            "startLine": 23,
+            "endLine": 36
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "c73de3cc76fef5f44bfac1c67457bf38aa67ec7fcdb0f42ce09c33f8d66f33ad",
+        "status": "revised",
+        "reason": "The handwritten declaration changes the model base class; Model overrides is more specific than Other. The assertion about a previously shipped base comes from a comment, not an independently supplied prior API.",
+        "finding": {
+          "key": "c73de3cc76fef5f44bfac1c67457bf38aa67ec7fcdb0f42ce09c33f8d66f33ad",
+          "category": "Model overrides",
+          "subtype": "Backcompat inheritance",
+          "explanation": "FrontDoorData explicitly derives from TrackedResourceData in a partial declaration.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The base-class declaration is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorData"
+          ],
+          "evidence": [
+            {
+              "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+              "startLine": 16,
+              "endLine": 18
+            }
+          ]
+        }
+      },
+      {
+        "key": "44fc82371c4d177b80981ad0dbccfff727cc4e152fe15350809b936a7025f4d5",
+        "status": "revised",
+        "reason": "These are model constructors, not an unclassified behavior. Their visibility and base initialization are visible; whether the generated constructor is suppressed and what prior releases exposed cannot be independently checked here.",
+        "finding": {
+          "key": "44fc82371c4d177b80981ad0dbccfff727cc4e152fe15350809b936a7025f4d5",
+          "category": "Model overrides",
+          "subtype": "Backcompat constructors",
+          "explanation": "FrontDoorData defines an internal parameterless constructor, public location constructor and internal constructor initializing inherited resource fields and its properties.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Explicit constructors and their access modifiers occur in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorData.FrontDoorData"
+          ],
+          "evidence": [
+            {
+              "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+              "startLine": 20,
+              "endLine": 45
+            }
+          ]
+        }
+      },
+      {
+        "key": "a04de7160b4886dcaa1c30423b4f76fe33d40874ce727c795e1fba35edafb40d",
+        "status": "revised",
+        "reason": "The explicit creation and deserialization bridge is Serialization rather than Other. The code supports the ResourceData return type and field handling; it does not independently establish a historical wire contract.",
+        "finding": {
+          "key": "a04de7160b4886dcaa1c30423b4f76fe33d40874ce727c795e1fba35edafb40d",
+          "category": "Serialization",
+          "subtype": "Backcompat resource-data reader bridge",
+          "explanation": "Creation cores return ResourceData, typed interface implementations cast their results, and the reader reconstructs tracked-resource and properties fields, defaulting tags and recording unknown fields for non-wire formats.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The typed creation adapters and reader are implemented in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorData.PersistableModelCreateCore",
+            "FrontDoorData.JsonModelCreateCore",
+            "FrontDoorData.IPersistableModel<FrontDoorData>.Create",
+            "FrontDoorData.IJsonModel<FrontDoorData>.Create",
+            "FrontDoorData.DeserializeFrontDoorData"
+          ],
+          "evidence": [
+            {
+              "id": "1076b9b60a6fa88c5400f3787790a53033da643555852245521d9b7a47a2f14d",
+              "startLine": 46,
+              "endLine": 123
+            }
+          ]
+        }
+      },
+      {
+        "key": "6fc2d5cd5ea8b99d9ac57c0c5fbb60581fada5e9c3daaeb515116e573d55e712",
+        "status": "revised",
+        "reason": "The source contains an explicit model inheritance change, fitting Model overrides. The earlier shipped base is asserted in a comment but not independently documented in this request.",
+        "finding": {
+          "key": "6fc2d5cd5ea8b99d9ac57c0c5fbb60581fada5e9c3daaeb515116e573d55e712",
+          "category": "Model overrides",
+          "subtype": "Backcompat inheritance",
+          "explanation": "FrontDoorExperimentData explicitly derives from TrackedResourceData in a partial declaration.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The declaration is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorExperimentData"
+          ],
+          "evidence": [
+            {
+              "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+              "startLine": 17,
+              "endLine": 19
+            }
+          ]
+        }
+      },
+      {
+        "key": "0553f2601d8bef33607809c1427c706c3c2b0f3d6c729b9b6e6125269d4e6719",
+        "status": "revised",
+        "reason": "Model overrides is the specific constructor category. The prior public API and generated constructor suppression are not supplied independently.",
+        "finding": {
+          "key": "0553f2601d8bef33607809c1427c706c3c2b0f3d6c729b9b6e6125269d4e6719",
+          "category": "Model overrides",
+          "subtype": "Backcompat constructors",
+          "explanation": "FrontDoorExperimentData defines an internal parameterless constructor, a public location constructor and an internal full constructor passing inherited fields to the base.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Constructor declarations and access modifiers are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorExperimentData.FrontDoorExperimentData"
+          ],
+          "evidence": [
+            {
+              "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+              "startLine": 21,
+              "endLine": 46
+            }
+          ]
+        }
+      },
+      {
+        "key": "3e1e438faf7087e9b9a212933f71c53d69221ef0b11f9e0f27f6677b4cd0c14f",
+        "status": "revised",
+        "reason": "The category is Serialization, and the reader's behavior should be described without asserting an independently unobserved earlier release.",
+        "finding": {
+          "key": "3e1e438faf7087e9b9a212933f71c53d69221ef0b11f9e0f27f6677b4cd0c14f",
+          "category": "Serialization",
+          "subtype": "Backcompat resource-data reader bridge",
+          "explanation": "Experiment creation cores return ResourceData, typed Create methods cast the result, and the reader reconstructs inherited and experiment fields while recording unknown fields only outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The creation adapters and deserializer are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorExperimentData.PersistableModelCreateCore",
+            "FrontDoorExperimentData.JsonModelCreateCore",
+            "FrontDoorExperimentData.IPersistableModel<FrontDoorExperimentData>.Create",
+            "FrontDoorExperimentData.IJsonModel<FrontDoorExperimentData>.Create",
+            "FrontDoorExperimentData.DeserializeFrontDoorExperimentData"
+          ],
+          "evidence": [
+            {
+              "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+              "startLine": 47,
+              "endLine": 65
+            },
+            {
+              "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+              "startLine": 103,
+              "endLine": 160
+            }
+          ]
+        }
+      },
+      {
+        "key": "df4aa1a63992a865844181d2de2b607a7c47b95870c74641135b46015434edaa",
+        "status": "revised",
+        "reason": "The specific behavior is JSON Serialization, not Other. The code calls the base writer; a comparison proving the previous wire shape is unavailable.",
+        "finding": {
+          "key": "df4aa1a63992a865844181d2de2b607a7c47b95870c74641135b46015434edaa",
+          "category": "Serialization",
+          "subtype": "Backcompat inherited-field writer",
+          "explanation": "The experiment writer overrides JsonModelWriteCore, calls the tracked-resource base writer, writes defined properties and includes unknown fields only outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The explicit override and base writer call are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorExperimentData.JsonModelWriteCore"
+          ],
+          "evidence": [
+            {
+              "id": "f026b90cd25f2435852794fe7a168960b3b63072f7468cb3d59831f203310689",
+              "startLine": 67,
+              "endLine": 101
+            }
+          ]
+        }
+      },
+      {
+        "key": "469f80c34eb0367750ac2d81597730e9a4c32254ca6849af7e1ff9a0efd3b3d9",
+        "status": "revised",
+        "reason": "Model overrides describes the explicit base-class change. Previous shipped inheritance is stated in a source comment, not independently proven by the supplied code.",
+        "finding": {
+          "key": "469f80c34eb0367750ac2d81597730e9a4c32254ca6849af7e1ff9a0efd3b3d9",
+          "category": "Model overrides",
+          "subtype": "Backcompat inheritance",
+          "explanation": "FrontDoorNetworkExperimentProfileData explicitly derives from TrackedResourceData.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The partial declaration is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorNetworkExperimentProfileData"
+          ],
+          "evidence": [
+            {
+              "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+              "startLine": 17,
+              "endLine": 19
+            }
+          ]
+        }
+      },
+      {
+        "key": "95f212c5596a7099e746958051aadde459791512c0f83a0cef1158a0dd1bba13",
+        "status": "revised",
+        "reason": "These are model constructor overrides rather than Other. Their access modifiers and field initialization are visible but the earlier public signature is not independently supplied.",
+        "finding": {
+          "key": "95f212c5596a7099e746958051aadde459791512c0f83a0cef1158a0dd1bba13",
+          "category": "Model overrides",
+          "subtype": "Backcompat constructors",
+          "explanation": "FrontDoorNetworkExperimentProfileData defines an internal parameterless, public location and internal full constructor that assigns properties, ETag and additional data after base initialization.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The constructors are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorNetworkExperimentProfileData.FrontDoorNetworkExperimentProfileData"
+          ],
+          "evidence": [
+            {
+              "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+              "startLine": 21,
+              "endLine": 48
+            }
+          ]
+        }
+      },
+      {
+        "key": "3355c73485609ecf8afe1a93f2d5f88383519f9dd562f97cd9a959e82d88f319",
+        "status": "revised",
+        "reason": "The creation and reader adaptation is Serialization. The cited reader handles fields and default tags, but the prior contract has not been supplied for comparison.",
+        "finding": {
+          "key": "3355c73485609ecf8afe1a93f2d5f88383519f9dd562f97cd9a959e82d88f319",
+          "category": "Serialization",
+          "subtype": "Backcompat resource-data reader bridge",
+          "explanation": "Profile creation cores return ResourceData, typed Create methods cast their results, and the reader reconstructs inherited fields, properties and ETag, defaults tags, and records unknown non-wire fields.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Creation adapters and reader are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorNetworkExperimentProfileData.PersistableModelCreateCore",
+            "FrontDoorNetworkExperimentProfileData.JsonModelCreateCore",
+            "FrontDoorNetworkExperimentProfileData.IPersistableModel<FrontDoorNetworkExperimentProfileData>.Create",
+            "FrontDoorNetworkExperimentProfileData.IJsonModel<FrontDoorNetworkExperimentProfileData>.Create",
+            "FrontDoorNetworkExperimentProfileData.DeserializeFrontDoorNetworkExperimentProfileData"
+          ],
+          "evidence": [
+            {
+              "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+              "startLine": 49,
+              "endLine": 67
+            },
+            {
+              "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+              "startLine": 110,
+              "endLine": 176
+            }
+          ]
+        }
+      },
+      {
+        "key": "1104c89eade9636ab7b9fc6f66da0e030b9f872cf68b4dc92e98b99f6c65795d",
+        "status": "revised",
+        "reason": "This is a serialization override, with base writer and conditional ETag handling visible. The previous wire shape cannot be verified without a prior source snapshot.",
+        "finding": {
+          "key": "1104c89eade9636ab7b9fc6f66da0e030b9f872cf68b4dc92e98b99f6c65795d",
+          "category": "Serialization",
+          "subtype": "Backcompat inherited-field writer",
+          "explanation": "The profile writer overrides JsonModelWriteCore, invokes the tracked-resource base writer and emits defined properties, ETag and non-wire unknown fields.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The override is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorNetworkExperimentProfileData.JsonModelWriteCore"
+          ],
+          "evidence": [
+            {
+              "id": "5964e019f77b02b9125cde879a874d5405b0a325362d19927762e659d82421d8",
+              "startLine": 69,
+              "endLine": 108
+            }
+          ]
+        }
+      },
+      {
+        "key": "dcc7fcb2d8054f583b8dc562c0316ef5ebff03bf81975d7dc5db8c7699b863dc",
+        "status": "revised",
+        "reason": "Explicit inheritance and constructor initialization fit Model overrides. The source comment describes a previous base class, but no earlier release is supplied to verify it.",
+        "finding": {
+          "key": "dcc7fcb2d8054f583b8dc562c0316ef5ebff03bf81975d7dc5db8c7699b863dc",
+          "category": "Model overrides",
+          "subtype": "Backcompat inheritance and constructor",
+          "explanation": "FrontDoorRulesEngineData explicitly derives from ResourceData and supplies an internal constructor initializing resource and rules fields.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The partial base declaration and constructor are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorRulesEngineData",
+            "FrontDoorRulesEngineData.FrontDoorRulesEngineData"
+          ],
+          "evidence": [
+            {
+              "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+              "startLine": 17,
+              "endLine": 32
+            }
+          ]
+        }
+      },
+      {
+        "key": "cd51b021ad1b9b0424e54ae6c23213674ab3487988c75df0f3e51ee93860efaf",
+        "status": "revised",
+        "reason": "The return-type adapters and reader belong under Serialization rather than Other; only current field handling, not the historical wire contract, is visible.",
+        "finding": {
+          "key": "cd51b021ad1b9b0424e54ae6c23213674ab3487988c75df0f3e51ee93860efaf",
+          "category": "Serialization",
+          "subtype": "Backcompat resource-data reader bridge",
+          "explanation": "Rules-engine creation cores return ResourceData, typed Create methods cast their results, and the reader constructs base fields and rules properties while recording unknown fields outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The creation adapters and reader occur in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorRulesEngineData.PersistableModelCreateCore",
+            "FrontDoorRulesEngineData.JsonModelCreateCore",
+            "FrontDoorRulesEngineData.IPersistableModel<FrontDoorRulesEngineData>.Create",
+            "FrontDoorRulesEngineData.IJsonModel<FrontDoorRulesEngineData>.Create",
+            "FrontDoorRulesEngineData.DeserializeFrontDoorRulesEngineData"
+          ],
+          "evidence": [
+            {
+              "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+              "startLine": 33,
+              "endLine": 51
+            },
+            {
+              "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+              "startLine": 89,
+              "endLine": 144
+            }
+          ]
+        }
+      },
+      {
+        "key": "a1923a6d957746936a311f659ac8d73b6428b8fd3ccee07c7e92670ed68091ec",
+        "status": "revised",
+        "reason": "The specific behavior is Serialization. Calling the ResourceData base writer is shown; preservation of an earlier wire shape remains unverified.",
+        "finding": {
+          "key": "a1923a6d957746936a311f659ac8d73b6428b8fd3ccee07c7e92670ed68091ec",
+          "category": "Serialization",
+          "subtype": "Backcompat inherited-field writer",
+          "explanation": "The rules-engine JSON writer overrides JsonModelWriteCore, invokes the ResourceData base writer and emits defined properties and unknown fields only outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The override and base-writer call are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorRulesEngineData.JsonModelWriteCore"
+          ],
+          "evidence": [
+            {
+              "id": "3a256afea9642930981eb6651a2854304ab80cadbacfd1c56dad1d2c36266edc",
+              "startLine": 53,
+              "endLine": 87
+            }
+          ]
+        }
+      },
+      {
+        "key": "accc3aa6c5274d3176a94adfe8d91801f5f23322787a252ebde9b6ad89799353",
+        "status": "revised",
+        "reason": "The explicit base declaration fits Model overrides. The earlier shipped base is described in a comment but not established by independent historical evidence.",
+        "finding": {
+          "key": "accc3aa6c5274d3176a94adfe8d91801f5f23322787a252ebde9b6ad89799353",
+          "category": "Model overrides",
+          "subtype": "Backcompat inheritance",
+          "explanation": "FrontDoorWebApplicationFirewallPolicyData explicitly derives from TrackedResourceData.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The partial base declaration is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorWebApplicationFirewallPolicyData"
+          ],
+          "evidence": [
+            {
+              "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+              "startLine": 17,
+              "endLine": 19
+            }
+          ]
+        }
+      },
+      {
+        "key": "390638eb65f814c6d5991c24fd589c64840f5a52f7a381337b5c39df2accb1be",
+        "status": "revised",
+        "reason": "The constructors are Model overrides; visibility and initialization are evident, but no generated source or prior API baseline is provided to establish their exact historical effect.",
+        "finding": {
+          "key": "390638eb65f814c6d5991c24fd589c64840f5a52f7a381337b5c39df2accb1be",
+          "category": "Model overrides",
+          "subtype": "Backcompat constructors",
+          "explanation": "The WAF policy data type defines internal parameterless and full constructors and a public location constructor; the full constructor assigns properties, ETag, Sku and additional data.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "These constructors are in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorWebApplicationFirewallPolicyData.FrontDoorWebApplicationFirewallPolicyData"
+          ],
+          "evidence": [
+            {
+              "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+              "startLine": 21,
+              "endLine": 50
+            }
+          ]
+        }
+      },
+      {
+        "key": "36970f24de11c7c54e58ee94e5912d861d36d8d68dae096504eb0dff98e9f84a",
+        "status": "revised",
+        "reason": "The creation core and deserialization adaptations are Serialization, not Other; the citation shows field reconstruction but not an independently verified earlier wire contract.",
+        "finding": {
+          "key": "36970f24de11c7c54e58ee94e5912d861d36d8d68dae096504eb0dff98e9f84a",
+          "category": "Serialization",
+          "subtype": "Backcompat resource-data reader bridge",
+          "explanation": "WAF creation cores return ResourceData, typed Create methods cast the result, and the reader reconstructs inherited fields, properties, ETag and Sku, defaults tags and records unknown fields outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Creation adapters and reader are implemented in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorWebApplicationFirewallPolicyData.PersistableModelCreateCore",
+            "FrontDoorWebApplicationFirewallPolicyData.JsonModelCreateCore",
+            "FrontDoorWebApplicationFirewallPolicyData.IPersistableModel<FrontDoorWebApplicationFirewallPolicyData>.Create",
+            "FrontDoorWebApplicationFirewallPolicyData.IJsonModel<FrontDoorWebApplicationFirewallPolicyData>.Create",
+            "FrontDoorWebApplicationFirewallPolicyData.DeserializeFrontDoorWebApplicationFirewallPolicyData"
+          ],
+          "evidence": [
+            {
+              "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+              "startLine": 52,
+              "endLine": 70
+            },
+            {
+              "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+              "startLine": 118,
+              "endLine": 194
+            }
+          ]
+        }
+      },
+      {
+        "key": "5bcf82c67aaf1beebe695783042aedfae3d56b8b12be040b251a057f1dd1bcd2",
+        "status": "revised",
+        "reason": "The specific category is Serialization; the writer's invocation of its base and conditional fields is visible, but the earlier wire shape is not supplied.",
+        "finding": {
+          "key": "5bcf82c67aaf1beebe695783042aedfae3d56b8b12be040b251a057f1dd1bcd2",
+          "category": "Serialization",
+          "subtype": "Backcompat inherited-field writer",
+          "explanation": "The WAF JSON writer overrides JsonModelWriteCore, invokes the tracked-resource base writer, writes defined properties, ETag and Sku, and writes unknown fields only outside wire format.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "The override is in src/Customized, outside Generated.",
+          "symbols": [
+            "FrontDoorWebApplicationFirewallPolicyData.JsonModelWriteCore"
+          ],
+          "evidence": [
+            {
+              "id": "84374f2164b04bdab620da5ade022292e9aec8a5243b6c137c698e5f8e33a130",
+              "startLine": 72,
+              "endLine": 116
+            }
+          ]
+        }
+      },
+      {
+        "key": "eb4ac0e1c8baa012920cf9fb74bb7f92b5a46aa35ba4dfe0da697c7b431e8f02",
+        "status": "accepted",
+        "reason": "The synchronous and asynchronous options-bag overloads visibly forward option fields to expanded-argument methods in a non-generated partial class. The backward-compatibility intent is documented in its comments; the earlier API itself is not supplied for independent verification."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only six source files were captured; all other listed model and serialization-helper files were omitted. Called helper implementations are not inferred.",
+      "All six files carry kind unknown, but their src/Customized paths establish handwritten provenance under the supplied .NET folder rule, including bodies described as copied from generated code.",
+      "No JsonModelWriteCore body is supplied for FrontDoorData; the presence of writer overrides on other models does not establish one on that model.",
+      "Comments identify shipped API and wire-shape preservation and reference a generator issue; no external issue was accessed and no causal assertion about that issue is made.",
+      "Only six of 350 eligible files were captured; eleven named Customized/Models files were skipped. Uncaptured source cannot support omission or absence claims.",
+      "The generated partial declarations, previous released API, and earlier wire serialization are not included. Historical compatibility statements and actual suppression of generated constructors therefore remain unverified.",
+      "The referenced FrontDoorSerializationHelpers implementation and the options-bag model were skipped; their independent behavior cannot be assessed from these call sites."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorData.cs",
+      "startLine": 1,
+      "endLine": 125,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "813738545209b989d2a7132087b5f5711d861c98f7a7d0c2cf93325a07de2e83"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentData.cs",
+      "startLine": 1,
+      "endLine": 162,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "546792dd2ad690f43009ae2f2f8504b9ebddbec6ece057a9b15b22797c4e0b7a"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorExperimentResource.cs",
+      "startLine": 1,
+      "endLine": 38,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f0b2f31be6a9b8c60f2488694b59c905cb3af4c63608db04c3c45dde3ad324a1"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorNetworkExperimentProfileData.cs",
+      "startLine": 1,
+      "endLine": 178,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a4c8747c0e6d74689ddcd08ca1d107e3fc295708debafe355eb7de57475d498c"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorRulesEngineData.cs",
+      "startLine": 1,
+      "endLine": 146,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a4dc047057ae44d6d72491c8b982d979a88692e3f67728d39edaee1e89b18155"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/FrontDoorWebApplicationFirewallPolicyData.cs",
+      "startLine": 1,
+      "endLine": 196,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "134a8bf2e7bd0d2280d03c09471a371af647b8288a1b584ffbe4cfa88795125a"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorBackendPool.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "0b5ae580ae29d611540dc64a10acce92a194e7425b64e45f37e1adf8e8c9e8c6"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorExperimentResourceGetTimeSeriesReportOptions.cs",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f070329a55c044575778e1d97682609cc0c8dd50ed8007d7663aa6ffabfb7fd8"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorHealthProbeSettingsData.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d41a57d526130ea9e9f03f41a277e5a667dc3f111aa11e4ad0aff797a0f2e76a"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorLoadBalancingSettingsData.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "42c8990b12654120c0ae83013b6025dec00ebdd0e6cf56e3a2ef8ee2a7c906f3"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorSerializationHelpers.cs",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "507921f39a7602265eeb8f83f3692b1161a25aa178a5a23a684676ac2d0801cb"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/FrontDoorTimeSeriesInfo.cs",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "36ca6ceeda90d9bad2588b88a7a9020ffa5af436ed927f9e1b43e12388ff2b33"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/LatencyScorecard.cs",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "867077ea01ef18165c5aa5f609268e15dcbde812e7776ce3c9d0fdbede8240ec"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/ManagedRuleSetDefinition.cs",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "35a241d8576af24ebcc2e4c8519105b24f896e682e22b7b9468089784acfdcdf"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/PreconfiguredEndpoint.cs",
+      "startLine": 1,
+      "endLine": 161,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8b54553b40b11ff077bee97a79cdabaf54ab272b2f25dd433bc40fdea7d71681"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/RoutingRuleData.cs",
+      "startLine": 1,
+      "endLine": 19,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5935eda959ae3932c1601db0a4cbd6d83aa913873dabd7bf39e7cbadac9baa21"
+    },
+    {
+      "path": "sdk/frontdoor/Azure.ResourceManager.FrontDoor/src/Customized/Models/RulesEngineRule.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6cd97a1ba51bb56cbcb2a99cf9a698d50383770515443b790b17bdcd636ff0ad"
+    }
+  ]
+}

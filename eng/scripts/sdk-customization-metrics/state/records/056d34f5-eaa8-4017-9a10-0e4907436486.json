@@ -1,0 +1,1326 @@
+{
+  "schemaVersion": 1,
+  "id": "056d34f5-eaa8-4017-9a10-0e4907436486",
+  "observedAt": "2026-12-16T22:31:59.636Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/storage/azfile:module-v1",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/storage/azfile",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/storage/azfile"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "91386e820a82c4e16a5c87a48a55809226ffb918"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 101,
+    "eligibleFiles": 70,
+    "capturedFiles": 5,
+    "skipped": [
+      {
+        "path": "sdk/storage/azfile/file/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/mmf_unix.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/mmf_windows.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/file/retry_reader.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/fileerror/error_codes.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/base/clients.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/base/file_id.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/access_policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/copy_file_nfs_property.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/copy_file_smb_options.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/exported.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/file_permissions.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/nfs_property.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/shared_key_credential.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/smb_property.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/transfer_validation_option.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/exported/user_delegation_credential.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/directory_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/file_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/options.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/service_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/generated/share_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/shared/batch_transfer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/shared/bytes_writer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/shared/section_writer.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/shared/shared.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/shared/structured_message.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/testcommon/clients_auth.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/internal/testcommon/common.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/lease/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/lease/file_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/lease/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/lease/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/lease/share_client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/sas/account.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/sas/query_params.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/sas/service.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/sas/url_parts.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/service/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/service/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/service/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/service/responses.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/share/client.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/share/constants.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/share/models.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/storage/azfile/share/responses.go",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/storage/azfile/directory/client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage directory\n\nimport (\n\t\"context\"\n\t\"errors\"\n\t\"net/http\"\n\t\"net/url\"\n\t\"strings\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/file\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/base\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/exported\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/shared\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/sas\"\n)\n\n// ClientOptions contains the optional parameters when creating a Client.\ntype ClientOptions base.ClientOptions\n\n// Client represents a URL to the Azure Storage directory allowing you to manipulate its directories and files.\ntype Client base.Client[generated.DirectoryClient]\n\n// NewClient creates an instance of Client with the specified values.\n//   - directoryURL - the URL of the directory e.g. https://<account>.file.core.windows.net/share/directory\n//   - cred - an Azure AD credential, typically obtained via the azidentity module\n//   - options - client options; pass nil to accept the default values\n//\n// Note that ClientOptions.FileRequestIntent is currently required for token authentication.\nfunc NewClient(directoryURL string, cred azcore.TokenCredential, options *ClientOptions) (*Client, error) {\n\taudience := base.GetAudience((*base.ClientOptions)(options))\n\tconOptions := shared.GetClientOptions(options)\n\tauthPolicy := runtime.NewBearerTokenPolicy(cred, []string{audience}, &policy.BearerTokenOptions{\n\t\tInsecureAllowCredentialWithHTTP: conOptions.InsecureAllowCredentialWithHTTP,\n\t})\n\tplOpts := runtime.PipelineOptions{\n\t\tPerCall:  []policy.Policy{shared.NewRangePolicy()},\n\t\tPerRetry: []policy.Policy{authPolicy},\n\t}\n\tbase.SetPipelineOptions((*base.ClientOptions)(conOptions), &plOpts)\n\n\tazClient, err := azcore.NewClient(exported.ModuleName, exported.ModuleVersion, plOpts, &conOptions.ClientOptions)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewDirectoryClient(directoryURL, azClient, nil, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientWithNoCredential creates an instance of Client with the specified values.\n// This is used to anonymously access a directory or with a shared access signature (SAS) token.\n//   - directoryURL - the URL of the directory e.g. https://<account>.file.core.windows.net/share/directory?<sas token>\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithNoCredential(directoryURL string, options *ClientOptions) (*Client, error) {\n\tconOptions := shared.GetClientOptions(options)\n\tplOpts := runtime.PipelineOptions{PerCall: []policy.Policy{shared.NewRangePolicy()}}\n\tbase.SetPipelineOptions((*base.ClientOptions)(conOptions), &plOpts)\n\n\tazClient, err := azcore.NewClient(exported.ModuleName, exported.ModuleVersion, plOpts, &conOptions.ClientOptions)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewDirectoryClient(directoryURL, azClient, nil, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientWithSharedKeyCredential creates an instance of Client with the specified values.\n//   - directoryURL - the URL of the directory e.g. https://<account>.file.core.windows.net/share/directory\n//   - cred - a SharedKeyCredential created with the matching directory's storage account and access key\n//   - options - client options; pass nil to accept the default values\nfunc NewClientWithSharedKeyCredential(directoryURL string, cred *SharedKeyCredential, options *ClientOptions) (*Client, error) {\n\tauthPolicy := exported.NewSharedKeyCredPolicy(cred)\n\tconOptions := shared.GetClientOptions(options)\n\tplOpts := runtime.PipelineOptions{\n\t\tPerCall:  []policy.Policy{shared.NewRangePolicy()},\n\t\tPerRetry: []policy.Policy{authPolicy},\n\t}\n\tbase.SetPipelineOptions((*base.ClientOptions)(conOptions), &plOpts)\n\n\tazClient, err := azcore.NewClient(exported.ModuleName, exported.ModuleVersion, plOpts, &conOptions.ClientOptions)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn (*Client)(base.NewDirectoryClient(directoryURL, azClient, cred, (*base.ClientOptions)(conOptions))), nil\n}\n\n// NewClientFromConnectionString creates an instance of Client with the specified values.\n//   - connectionString - a connection string for the desired storage account\n//   - shareName - the name of the share within the storage account\n//   - directoryPath - the path of the directory within the share\n//   - options - client options; pass nil to accept the default values\nfunc NewClientFromConnectionString(connectionString string, shareName string, directoryPath string, options *ClientOptions) (*Client, error) {\n\tparsed, err := shared.ParseConnectionString(connectionString)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tdirectoryPath = strings.ReplaceAll(directoryPath, \"\\\\\", \"/\")\n\tparsed.ServiceURL = runtime.JoinPaths(parsed.ServiceURL, shareName, directoryPath)\n\n\tif parsed.AccountKey != \"\" && parsed.AccountName != \"\" {\n\t\tcredential, err := exported.NewSharedKeyCredential(parsed.AccountName, parsed.AccountKey)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\treturn NewClientWithSharedKeyCredential(parsed.ServiceURL, credential, options)\n\t}\n\n\treturn NewClientWithNoCredential(parsed.ServiceURL, options)\n}\n\nfunc (d *Client) generated() *generated.DirectoryClient {\n\treturn base.InnerClient((*base.Client[generated.DirectoryClient])(d))\n}\n\nfunc (d *Client) sharedKey() *SharedKeyCredential {\n\treturn base.SharedKey((*base.Client[generated.DirectoryClient])(d))\n}\n\nfunc (d *Client) getClientOptions() *base.ClientOptions {\n\treturn base.GetClientOptions((*base.Client[generated.DirectoryClient])(d))\n}\n\n// URL returns the URL endpoint used by the Client object.\nfunc (d *Client) URL() string {\n\treturn d.generated().Endpoint()\n}\n\nfunc (d *Client) checkAddressing(operation string, addressing base.Addressing) error {\n\treturn base.CheckAddressing(d.URL(), \"directory.Client.\"+operation, addressing)\n}\n\n// NewSubdirectoryClient creates a new Client object by concatenating subDirectoryName to the end of this Client's URL.\n// The new subdirectory Client uses the same request policy pipeline as the parent directory Client.\n//\n// The path of a directory addressed by its file ID is not known, so if this Client addresses the directory by its\n// file ID, every operation on the returned Client returns an error wrapping fileerror.FileIDNotSupported.\nfunc (d *Client) NewSubdirectoryClient(subDirectoryName string) *Client {\n\tsubDirectoryName = url.PathEscape(strings.TrimRight(subDirectoryName, \"/\"))\n\tsubDirectoryURL := runtime.JoinPaths(d.URL(), subDirectoryName)\n\treturn (*Client)(base.NewDirectoryClient(subDirectoryURL, d.generated().InternalClient(), d.sharedKey(), d.getClientOptions()))\n}\n\n// NewFileClient creates a new file.Client object by concatenating fileName to the end of this Client's URL.\n// The new file.Client uses the same request policy pipeline as the Client.\n//\n// The path of a directory addressed by its file ID is not known, so if this Client addresses the directory by its\n// file ID, every operation on the returned file.Client returns an error wrapping fileerror.FileIDNotSupported.\nfunc (d *Client) NewFileClient(fileName string) *file.Client {\n\tfileName = url.PathEscape(fileName)\n\tfileURL := runtime.JoinPaths(d.URL(), fileName)\n\treturn (*file.Client)(base.NewFileClient(fileURL, d.generated().InternalClient().WithClientName(exported.ModuleName), d.sharedKey(), d.getClientOptions()))\n}\n\n// Create operation creates a new directory under the specified share or parent directory.\n// file.ParseNTFSFileAttributes method can be used to convert the file attributes returned in response to NTFSFileAttributes.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/create-directory.\nfunc (d *Client) Create(ctx context.Context, options *CreateOptions) (CreateResponse, error) {\n\tif err := d.checkAddressing(\"Create\", base.PathOnly); err != nil {\n\t\treturn CreateResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().Create(ctx, opts)\n}\n\n// Delete operation removes the specified empty directory. Note that the directory must be empty before it can be deleted.\n// Deleting directories that aren't empty returns error 409 (Directory Not Empty).\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/delete-directory.\nfunc (d *Client) Delete(ctx context.Context, options *DeleteOptions) (DeleteResponse, error) {\n\tif err := d.checkAddressing(\"Delete\", base.PathOnly); err != nil {\n\t\treturn DeleteResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().Delete(ctx, opts)\n}\n\n// Rename operation renames a directory, and can optionally set system properties for the directory.\n//   - destinationPath: the destination path to rename the directory to.\n//\n// For more information, see https://learn.microsoft.com/rest/api/storageservices/rename-directory.\nfunc (d *Client) Rename(ctx context.Context, destinationPath string, options *RenameOptions) (RenameResponse, error) {\n\tif err := d.checkAddressing(\"Rename\", base.PathOnly); err != nil {\n\t\treturn RenameResponse{}, err\n\t}\n\tdestinationPath = strings.Trim(strings.TrimSpace(destinationPath), \"/\")\n\tif len(destinationPath) == 0 {\n\t\treturn RenameResponse{}, errors.New(\"destination path must not be empty\")\n\t}\n\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot, d.getClientOptions().AllowSourceTrailingDot)\n\n\turlParts, err := sas.ParseURL(d.URL())\n\tif err != nil {\n\t\treturn RenameResponse{}, err\n\t}\n\n\tdestParts := strings.Split(destinationPath, \"?\")\n\tnewDestPath := destParts[0]\n\tnewDestQuery := \"\"\n\tif len(destParts) == 2 {\n\t\tnewDestQuery = destParts[1]\n\t}\n\n\turlParts.DirectoryOrFilePath = newDestPath\n\tdestURL := urlParts.String()\n\t// replace the query part if it is present in destination path\n\tif len(newDestQuery) > 0 {\n\t\tdestURL = strings.Split(destURL, \"?\")[0] + \"?\" + newDestQuery\n\t}\n\n\tdestDirClient := (*Client)(base.NewDirectoryClient(destURL, d.generated().InternalClient(), d.sharedKey(), d.getClientOptions()))\n\n\tresp, err := destDirClient.generated().Rename(ctx, d.URL(), opts)\n\treturn RenameResponse{\n\t\tDirectoryClientRenameResponse: resp,\n\t}, err\n}\n\n// GetProperties operation returns all system properties for the specified directory, and it can also be used to check the existence of a directory.\n// file.ParseNTFSFileAttributes method can be used to convert the file attributes returned in response to NTFSFileAttributes.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/get-directory-properties.\nfunc (d *Client) GetProperties(ctx context.Context, options *GetPropertiesOptions) (GetPropertiesResponse, error) {\n\tif err := d.checkAddressing(\"GetProperties\", base.PathOrFileID); err != nil {\n\t\treturn GetPropertiesResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().GetProperties(ctx, opts)\n}\n\n// SetProperties operation sets system properties for the specified directory.\n// file.ParseNTFSFileAttributes method can be used to convert the file attributes returned in response to NTFSFileAttributes.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/set-directory-properties.\nfunc (d *Client) SetProperties(ctx context.Context, options *SetPropertiesOptions) (SetPropertiesResponse, error) {\n\tif err := d.checkAddressing(\"SetProperties\", base.PathOnly); err != nil {\n\t\treturn SetPropertiesResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().SetProperties(ctx, opts)\n}\n\n// SetMetadata operation sets user-defined metadata for the specified directory.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/set-directory-metadata.\nfunc (d *Client) SetMetadata(ctx context.Context, options *SetMetadataOptions) (SetMetadataResponse, error) {\n\tif err := d.checkAddressing(\"SetMetadata\", base.PathOnly); err != nil {\n\t\treturn SetMetadataResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().SetMetadata(ctx, opts)\n}\n\n// ForceCloseHandles operation closes a handle or handles opened on a directory.\n//   - handleID - Specifies the handle ID to be closed. Use an asterisk (*) as a wildcard string to specify all handles.\n//\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/force-close-handles.\nfunc (d *Client) ForceCloseHandles(ctx context.Context, handleID string, options *ForceCloseHandlesOptions) (ForceCloseHandlesResponse, error) {\n\tif err := d.checkAddressing(\"ForceCloseHandles\", base.PathOnly); err != nil {\n\t\treturn ForceCloseHandlesResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().ForceCloseHandles(ctx, handleID, opts)\n}\n\n// ListHandles operation returns a list of open handles on a directory.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/list-handles.\nfunc (d *Client) ListHandles(ctx context.Context, options *ListHandlesOptions) (ListHandlesResponse, error) {\n\tif err := d.checkAddressing(\"ListHandles\", base.PathOnly); err != nil {\n\t\treturn ListHandlesResponse{}, err\n\t}\n\topts := options.format(d.getClientOptions().FileRequestIntent, d.getClientOptions().AllowTrailingDot)\n\treturn d.generated().ListHandles(ctx, opts)\n}\n\n// NewListFilesAndDirectoriesPager operation returns a pager for the files and directories starting from the specified Marker.\n// For more information, see https://learn.microsoft.com/en-us/rest/api/storageservices/list-directories-and-files.\nfunc (d *Client) NewListFilesAndDirectoriesPager(options *ListFilesAndDirectoriesOptions) *runtime.Pager[ListFilesAndDirectoriesResponse] {\n\tlistOptions := generated.DirectoryClientListFilesAndDirectoriesSegmentOptions{}\n\tlistOptions.FileRequestIntent = d.getClientOptions().FileRequestIntent\n\tlistOptions.AllowTrailingDot = d.getClientOptions().AllowTrailingDot\n\tif options != nil {\n\t\tlistOptions.Include = options.Include.format()\n\t\tlistOptions.IncludeExtendedInfo = options.IncludeExtendedInfo\n\t\tlistOptions.Marker = options.Marker\n\t\tlistOptions.Maxresults = options.MaxResults\n\t\tlistOptions.Prefix = options.Prefix\n\t\tlistOptions.Sharesnapshot = options.ShareSnapshot\n\t\tlistOptions.FileRequestIntent = d.getClientOptions().FileRequestIntent\n\t\tlistOptions.AllowTrailingDot = d.getClientOptions().AllowTrailingDot\n\t}\n\n\treturn runtime.NewPager(runtime.PagingHandler[ListFilesAndDirectoriesResponse]{\n\t\tMore: func(page ListFilesAndDirectoriesResponse) bool {\n\t\t\treturn page.NextMarker != nil && len(*page.NextMarker) > 0\n\t\t},\n\t\tFetcher: func(ctx context.Context, page *ListFilesAndDirectoriesResponse) (ListFilesAndDirectoriesResponse, error) {\n\t\t\tif err := d.checkAddressing(\"NewListFilesAndDirectoriesPager\", base.PathOnly); err != nil {\n\t\t\t\treturn ListFilesAndDirectoriesResponse{}, err\n\t\t\t}\n\t\t\tvar req *policy.Request\n\t\t\tvar err error\n\t\t\tif page == nil {\n\t\t\t\treq, err = d.generated().ListFilesAndDirectoriesSegmentCreateRequest(ctx, &listOptions)\n\t\t\t} else {\n\t\t\t\tlistOptions.Marker = page.NextMarker\n\t\t\t\treq, err = d.generated().ListFilesAndDirectoriesSegmentCreateRequest(ctx, &listOptions)\n\t\t\t}\n\t\t\tif err != nil {\n\t\t\t\treturn ListFilesAndDirectoriesResponse{}, err\n\t\t\t}\n\t\t\tresp, err := d.generated().InternalClient().Pipeline().Do(req)\n\t\t\tif err != nil {\n\t\t\t\treturn ListFilesAndDirectoriesResponse{}, err\n\t\t\t}\n\t\t\tif !runtime.HasStatusCode(resp, http.StatusOK) {\n\t\t\t\treturn ListFilesAndDirectoriesResponse{}, runtime.NewResponseError(resp)\n\t\t\t}\n\t\t\treturn d.generated().ListFilesAndDirectoriesSegmentHandleResponse(resp)\n\t\t},\n\t})\n}\n",
+      "contentHash": "323f309f4e5be25252a781fa370c095b69c4159151c6c94577088a5fa5550f07",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/directory/client.go",
+      "startLine": 1,
+      "endLine": 326,
+      "kind": "unknown",
+      "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/constants.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage directory\n\nimport \"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/generated\"\n\n// FilePermissionFormat contains the format of the file permissions, Can be sddl (Default) or Binary.\ntype FilePermissionFormat = generated.FilePermissionFormat\n\nconst (\n\tFilePermissionFormatBinary FilePermissionFormat = generated.FilePermissionFormatBinary\n\tFilePermissionFormatSddl   FilePermissionFormat = generated.FilePermissionFormatSddl\n)\n\n// PossibleFilePermissionFormatValues returns the possible values for the FilePermissionFormat const type.\nfunc PossibleFilePermissionFormatValues() []FilePermissionFormat {\n\treturn generated.PossibleFilePermissionFormatValues()\n}\n\n// PropertySemantics has two values - New and Restore, SMB only\ntype PropertySemantics = generated.FilePropertySemantics\n\nconst (\n\tFilePropertySemanticsNew     PropertySemantics = \"New\"\n\tFilePropertySemanticsRestore PropertySemantics = \"Restore\"\n)\n\n// PossiblePropertySemanticsValues returns the possible values for the PropertySemantics const type.\nfunc PossiblePropertySemanticsValues() []PropertySemantics {\n\treturn generated.PossibleFilePropertySemanticsValues()\n}\n\n// ListFilesIncludeType defines values for ListFilesIncludeType\ntype ListFilesIncludeType = generated.ListFilesIncludeType\n\nconst (\n\tListFilesIncludeTypeTimestamps    ListFilesIncludeType = generated.ListFilesIncludeTypeTimestamps\n\tListFilesIncludeTypeETag          ListFilesIncludeType = generated.ListFilesIncludeTypeEtag\n\tListFilesIncludeTypeAttributes    ListFilesIncludeType = generated.ListFilesIncludeTypeAttributes\n\tListFilesIncludeTypePermissionKey ListFilesIncludeType = generated.ListFilesIncludeTypePermissionKey\n)\n\n// PossibleListFilesIncludeTypeValues returns the possible values for the ListFilesIncludeType const type.\n// NFS List V2 values are generated but not yet exposed.\nfunc PossibleListFilesIncludeTypeValues() []ListFilesIncludeType {\n\treturn []ListFilesIncludeType{\n\t\tListFilesIncludeTypeAttributes,\n\t\tListFilesIncludeTypeETag,\n\t\tListFilesIncludeTypePermissionKey,\n\t\tListFilesIncludeTypeTimestamps,\n\t}\n}\n\n// ShareTokenIntent is required if authorization header specifies an OAuth token.\ntype ShareTokenIntent = generated.ShareTokenIntent\n\nconst (\n\tShareTokenIntentBackup ShareTokenIntent = generated.ShareTokenIntentBackup\n)\n\n// PossibleShareTokenIntentValues returns the possible values for the ShareTokenIntent const type.\nfunc PossibleShareTokenIntentValues() []ShareTokenIntent {\n\treturn generated.PossibleShareTokenIntentValues()\n}\n",
+      "contentHash": "408e4441eabafe8c9257143db3a11b6e5ab89ac96a758ffaf705fd5f238dd7e2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/directory/constants.go",
+      "startLine": 1,
+      "endLine": 65,
+      "kind": "unknown",
+      "id": "fd85ceee60ea920fa5832fda10bdb8babfe387cb3a03dfcfed4f7ee328740e7a"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/models.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage directory\n\nimport (\n\t\"reflect\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/to\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/file\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/exported\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/shared\"\n)\n\n// SharedKeyCredential contains an account's name and its primary or secondary key.\ntype SharedKeyCredential = exported.SharedKeyCredential\n\n// NewSharedKeyCredential creates an immutable SharedKeyCredential containing the\n// storage account's name and either its primary or secondary key.\nfunc NewSharedKeyCredential(accountName, accountKey string) (*SharedKeyCredential, error) {\n\treturn exported.NewSharedKeyCredential(accountName, accountKey)\n}\n\n// DestinationLeaseAccessConditions contains optional parameters to access the destination directory.\ntype DestinationLeaseAccessConditions = generated.DestinationLeaseAccessConditions\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// CreateOptions contains the optional parameters for the Client.Create method.\ntype CreateOptions struct {\n\t// The default value is 'Directory' for Attributes and 'now' for CreationTime and LastWriteTime fields in file.SMBProperties.\n\tFileSMBProperties *file.SMBProperties\n\t// NFS only.\n\tFileNFSProperties *file.NFSProperties\n\t// The default value is 'inherit' for Permission field in file.Permissions.\n\tFilePermissions *file.Permissions\n\t// A name-value pair to associate with a file storage object.\n\tMetadata map[string]*string\n\t// Optional. Available for version 2023-06-01 and later. Specifies the format in which the permission is returned. Acceptable\n\t// values are SDDL or binary. If x-ms-file-permission-format is unspecified or\n\t// explicitly set to SDDL, the permission is returned in SDDL format. If x-ms-file-permission-format is explicitly set to\n\t// binary, the permission is returned as a base64 string representing the binary\n\t// encoding of the permission\n\tFilePermissionFormat *FilePermissionFormat\n\t// SMB only. How attributes and permissions should be set on the directory.\n\t// New: automatically adds the ARCHIVE file attribute flag and uses Windows create file permissions semantics (ex: inherit from parent).\n\t// Restore: does not modify file attribute flag and uses Windows update file permissions semantics.\n\t// If Restore is specified, the file permission must also be provided, otherwise PropertySemantics will default to New.\n\tFilePropertySemantics *PropertySemantics\n}\n\nfunc (o *CreateOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientCreateOptions {\n\topts := &generated.DirectoryClientCreateOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\topts.Metadata = o.Metadata\n\n\tif o.FileNFSProperties != nil {\n\t\tfileCreationTime, fileLastWriteTime := exported.FormatNFSProperties(o.FileNFSProperties, true)\n\n\t\topts.FileCreationTime = fileCreationTime\n\t\topts.FileLastWriteTime = fileLastWriteTime\n\t\topts.FileMode = o.FileNFSProperties.FileMode\n\t\topts.Group = o.FileNFSProperties.Group\n\t\topts.Owner = o.FileNFSProperties.Owner\n\t} else {\n\t\tfileAttributes, fileCreationTime, fileLastWriteTime, fileChangeTime := exported.FormatSMBProperties(o.FileSMBProperties, true)\n\t\tpermission, permissionKey := exported.FormatPermissions(o.FilePermissions)\n\n\t\topts.FileAttributes = fileAttributes\n\t\topts.FileChangeTime = fileChangeTime\n\t\topts.FileCreationTime = fileCreationTime\n\t\topts.FileLastWriteTime = fileLastWriteTime\n\t\topts.FilePermission = permission\n\t\topts.FilePermissionKey = permissionKey\n\n\t\tif permissionKey != nil && *permissionKey != shared.DefaultFilePermissionString {\n\t\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(shared.DefaultFilePermissionFormat))\n\t\t} else if o.FilePermissionFormat != nil {\n\t\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(*o.FilePermissionFormat))\n\t\t}\n\t\tif o.FilePropertySemantics != nil {\n\t\t\topts.FilePropertySemantics = o.FilePropertySemantics\n\t\t}\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// DeleteOptions contains the optional parameters for the Client.Delete method.\ntype DeleteOptions struct {\n\t// placeholder for future options\n}\n\nfunc (o *DeleteOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientDeleteOptions {\n\treturn &generated.DirectoryClientDeleteOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// RenameOptions contains the optional parameters for the Client.Rename method.\ntype RenameOptions struct {\n\t// FileSMBProperties contains the optional parameters regarding the SMB/NTFS properties for a file.\n\tFileSMBProperties *file.SMBProperties\n\t// FilePermissions contains the optional parameters for the permissions on the file.\n\tFilePermissions *file.Permissions\n\t// FilePermissionFormat contains the file permission format, sddl(Default) or Binary.\n\tFilePermissionFormat *FilePermissionFormat\n\t// IgnoreReadOnly specifies whether the ReadOnly attribute on a pre-existing destination file should be respected.\n\t// If true, rename will succeed, otherwise, a previous file at the destination with the ReadOnly attribute set will cause rename to fail.\n\tIgnoreReadOnly *bool\n\t// A name-value pair to associate with a file storage object.\n\tMetadata map[string]*string\n\t// ReplaceIfExists specifies that if the destination file already exists, whether this request will overwrite the file or not.\n\t// If true, rename will succeed and will overwrite the destination file. If not provided or if false and the destination file does exist,\n\t// the request will not overwrite the destination file.\n\t// If provided and the destination file does not exist, rename will succeed.\n\tReplaceIfExists *bool\n\t// DestinationLeaseAccessConditions contains optional parameters to access the destination directory.\n\tDestinationLeaseAccessConditions *DestinationLeaseAccessConditions\n}\n\nfunc (o *RenameOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool, allowSourceTrailingDot *bool) *generated.DirectoryClientRenameOptions {\n\topts := &generated.DirectoryClientRenameOptions{\n\t\tFileRequestIntent:      fileRequestIntent,\n\t\tAllowTrailingDot:       allowTrailingDot,\n\t\tAllowSourceTrailingDot: allowSourceTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\tfileAttributes, fileCreationTime, fileLastWriteTime, fileChangeTime := exported.FormatSMBProperties(o.FileSMBProperties, true)\n\tpermission, permissionKey := exported.FormatPermissions(o.FilePermissions)\n\n\topts.FilePermission = permission\n\topts.FilePermissionKey = permissionKey\n\topts.IgnoreReadOnly = o.IgnoreReadOnly\n\topts.Metadata = o.Metadata\n\topts.ReplaceIfExists = o.ReplaceIfExists\n\n\tif permissionKey != nil && *permissionKey != shared.DefaultPreserveString {\n\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(shared.DefaultFilePermissionFormat))\n\t} else if o.FilePermissionFormat != nil {\n\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(*o.FilePermissionFormat))\n\t}\n\n\topts.FileAttributes = fileAttributes\n\topts.FileChangeTime = fileChangeTime\n\topts.FileCreationTime = fileCreationTime\n\topts.FileLastWriteTime = fileLastWriteTime\n\n\tif o.DestinationLeaseAccessConditions != nil {\n\t\topts.DestinationLeaseID = o.DestinationLeaseAccessConditions.DestinationLeaseID\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// GetPropertiesOptions contains the optional parameters for the Client.GetProperties method.\ntype GetPropertiesOptions struct {\n\t// ShareSnapshot parameter is an opaque DateTime value that, when present, specifies the share snapshot to query for the directory properties.\n\tShareSnapshot *string\n}\n\nfunc (o *GetPropertiesOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientGetPropertiesOptions {\n\topts := &generated.DirectoryClientGetPropertiesOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\topts.Sharesnapshot = o.ShareSnapshot\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// SetPropertiesOptions contains the optional parameters for the Client.SetProperties method.\ntype SetPropertiesOptions struct {\n\t// The default value is 'preserve' for Attributes, CreationTime and LastWriteTime fields in file.SMBProperties.\n\tFileSMBProperties *file.SMBProperties\n\t// NFS only.\n\tFileNFSProperties *file.NFSProperties\n\t// The default value is 'preserve' for Permission field in file.Permissions.\n\tFilePermissions *file.Permissions\n\t// FilePermissionFormat contains the format of the file permissions, Can be sddl (Default) or Binary.\n\tFilePermissionFormat *FilePermissionFormat\n}\n\nfunc (o *SetPropertiesOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientSetPropertiesOptions {\n\topts := &generated.DirectoryClientSetPropertiesOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\tif o.FileNFSProperties != nil {\n\t\tfileCreationTime, fileLastWriteTime := exported.FormatNFSProperties(o.FileNFSProperties, true)\n\n\t\topts.FileCreationTime = fileCreationTime\n\t\topts.FileLastWriteTime = fileLastWriteTime\n\t\topts.FileMode = o.FileNFSProperties.FileMode\n\t\topts.Owner = o.FileNFSProperties.Owner\n\t\topts.Group = o.FileNFSProperties.Group\n\t} else {\n\t\tfileAttributes, fileCreationTime, fileLastWriteTime, fileChangeTime := exported.FormatSMBProperties(o.FileSMBProperties, true)\n\t\tpermission, permissionKey := exported.FormatPermissions(o.FilePermissions)\n\n\t\topts.FileAttributes = fileAttributes\n\t\topts.FileChangeTime = fileChangeTime\n\t\topts.FileCreationTime = fileCreationTime\n\t\topts.FileLastWriteTime = fileLastWriteTime\n\t\topts.FilePermission = permission\n\t\topts.FilePermissionKey = permissionKey\n\n\t\tif permissionKey != nil && *permissionKey != shared.DefaultPreserveString {\n\t\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(shared.DefaultFilePermissionFormat))\n\t\t} else if o.FilePermissionFormat != nil {\n\t\t\topts.FilePermissionFormat = to.Ptr(FilePermissionFormat(*o.FilePermissionFormat))\n\t\t}\n\t}\n\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// SetMetadataOptions contains the optional parameters for the Client.SetMetadata method.\ntype SetMetadataOptions struct {\n\t// A name-value pair to associate with a file storage object.\n\tMetadata map[string]*string\n}\n\nfunc (o *SetMetadataOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientSetMetadataOptions {\n\topts := &generated.DirectoryClientSetMetadataOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\topts.Metadata = o.Metadata\n\treturn opts\n}\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// ListFilesAndDirectoriesOptions contains the optional parameters for the Client.NewListFilesAndDirectoriesPager method.\ntype ListFilesAndDirectoriesOptions struct {\n\t// Include this parameter to specify one or more datasets to include in the response.\n\tInclude ListFilesInclude\n\t// Include extended information.\n\tIncludeExtendedInfo *bool\n\t// A string value that identifies the portion of the list to be returned with the next list operation. The operation returns\n\t// a marker value within the response body if the list returned was not complete.\n\t// The marker value may then be used in a subsequent call to request the next set of list items. The marker value is opaque\n\t// to the client.\n\tMarker *string\n\t// Specifies the maximum number of entries to return. If the request does not specify maxresults, or specifies a value greater\n\t// than 5,000, the server will return up to 5,000 items.\n\tMaxResults *int32\n\t// Filters the results to return only entries whose name begins with the specified prefix.\n\tPrefix *string\n\t// The snapshot parameter is an opaque DateTime value that, when present, specifies the share snapshot to query for the list of files and directories.\n\tShareSnapshot *string\n}\n\n// ListFilesInclude specifies one or more datasets to include in the response.\ntype ListFilesInclude struct {\n\tTimestamps, ETag, Attributes, PermissionKey bool\n}\n\nfunc (l ListFilesInclude) format() []generated.ListFilesIncludeType {\n\tif reflect.ValueOf(l).IsZero() {\n\t\treturn nil\n\t}\n\n\tvar include []generated.ListFilesIncludeType\n\n\tif l.Timestamps {\n\t\tinclude = append(include, ListFilesIncludeTypeTimestamps)\n\t}\n\tif l.ETag {\n\t\tinclude = append(include, ListFilesIncludeTypeETag)\n\t}\n\tif l.Attributes {\n\t\tinclude = append(include, ListFilesIncludeTypeAttributes)\n\t}\n\tif l.PermissionKey {\n\t\tinclude = append(include, ListFilesIncludeTypePermissionKey)\n\t}\n\n\treturn include\n}\n\n// FilesAndDirectoriesListSegment - Abstract for entries that can be listed from directory.\ntype FilesAndDirectoriesListSegment = generated.FilesAndDirectoriesListSegment\n\n// Directory - A listed directory item.\ntype Directory = generated.Directory\n\n// File - A listed file item.\ntype File = generated.File\n\n// FileProperty - File properties.\ntype FileProperty = generated.FileProperty\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// ListHandlesOptions contains the optional parameters for the Client.ListHandles method.\ntype ListHandlesOptions struct {\n\t// A string value that identifies the portion of the list to be returned with the next list operation. The operation returns\n\t// a marker value within the response body if the list returned was not complete.\n\t// The marker value may then be used in a subsequent call to request the next set of list items. The marker value is opaque\n\t// to the client.\n\tMarker *string\n\t// Specifies the maximum number of entries to return. If the request does not specify maxresults, or specifies a value greater\n\t// than 5,000, the server will return up to 5,000 items.\n\tMaxResults *int32\n\t// Specifies operation should apply to the directory specified in the URI, its files, its subdirectories and their files.\n\tRecursive *bool\n\t// The snapshot parameter is an opaque DateTime value that, when present, specifies the share snapshot to query.\n\tShareSnapshot *string\n}\n\nfunc (o *ListHandlesOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientListHandlesOptions {\n\topts := &generated.DirectoryClientListHandlesOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\topts.Marker = o.Marker\n\topts.Maxresults = o.MaxResults\n\topts.Recursive = o.Recursive\n\topts.Sharesnapshot = o.ShareSnapshot\n\n\treturn opts\n}\n\n// Handle - A listed Azure Storage handle item.\ntype Handle = generated.Handle\n\n// ---------------------------------------------------------------------------------------------------------------------\n\n// ForceCloseHandlesOptions contains the optional parameters for the Client.ForceCloseHandles method.\ntype ForceCloseHandlesOptions struct {\n\t// A string value that identifies the portion of the list to be returned with the next list operation. The operation returns\n\t// a marker value within the response body if the list returned was not complete.\n\t// The marker value may then be used in a subsequent call to request the next set of list items. The marker value is opaque\n\t// to the client.\n\tMarker *string\n\t// Specifies operation should apply to the directory specified in the URI, its files, its subdirectories and their files.\n\tRecursive *bool\n\t// The snapshot parameter is an opaque DateTime value that, when present, specifies the share snapshot to query.\n\tShareSnapshot *string\n}\n\nfunc (o *ForceCloseHandlesOptions) format(fileRequestIntent *generated.ShareTokenIntent, allowTrailingDot *bool) *generated.DirectoryClientForceCloseHandlesOptions {\n\topts := &generated.DirectoryClientForceCloseHandlesOptions{\n\t\tFileRequestIntent: fileRequestIntent,\n\t\tAllowTrailingDot:  allowTrailingDot,\n\t}\n\tif o == nil {\n\t\treturn opts\n\t}\n\n\topts.Marker = o.Marker\n\topts.Recursive = o.Recursive\n\topts.Sharesnapshot = o.ShareSnapshot\n\n\treturn opts\n}\n",
+      "contentHash": "d86b9064df8d76aa83a172eb6cd7c111e5ef13de74bf83ac621fd9f176d80f80",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/directory/models.go",
+      "startLine": 1,
+      "endLine": 395,
+      "kind": "unknown",
+      "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/responses.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage directory\n\nimport \"github.com/Azure/azure-sdk-for-go/sdk/storage/azfile/internal/generated\"\n\n// CreateResponse contains the response from method Client.Create.\ntype CreateResponse = generated.DirectoryClientCreateResponse\n\n// DeleteResponse contains the response from method Client.Delete.\ntype DeleteResponse = generated.DirectoryClientDeleteResponse\n\n// RenameResponse contains the response from method Client.Rename.\ntype RenameResponse struct {\n\tgenerated.DirectoryClientRenameResponse\n}\n\n// GetPropertiesResponse contains the response from method Client.GetProperties.\ntype GetPropertiesResponse = generated.DirectoryClientGetPropertiesResponse\n\n// SetPropertiesResponse contains the response from method Client.SetProperties.\ntype SetPropertiesResponse = generated.DirectoryClientSetPropertiesResponse\n\n// SetMetadataResponse contains the response from method Client.SetMetadata.\ntype SetMetadataResponse = generated.DirectoryClientSetMetadataResponse\n\n// ListFilesAndDirectoriesResponse contains the response from method Client.NewListFilesAndDirectoriesPager.\ntype ListFilesAndDirectoriesResponse = generated.DirectoryClientListFilesAndDirectoriesSegmentResponse\n\n// ListFilesAndDirectoriesSegmentResponse - An enumeration of directories and files.\ntype ListFilesAndDirectoriesSegmentResponse = generated.ListFilesAndDirectoriesSegmentResponse\n\n// ListHandlesResponse contains the response from method Client.ListHandles.\ntype ListHandlesResponse = generated.DirectoryClientListHandlesResponse\n\n// ListHandlesSegmentResponse - An enumeration of handles.\ntype ListHandlesSegmentResponse = generated.ListHandlesResponse\n\n// ForceCloseHandlesResponse contains the response from method Client.ForceCloseHandles.\ntype ForceCloseHandlesResponse = generated.DirectoryClientForceCloseHandlesResponse\n",
+      "contentHash": "932c85d4ace62b6b636c251c014bfe5b5c12e95915563a2d9e1b6c83a70e00cf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/directory/responses.go",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "unknown",
+      "id": "0e7788c607dfef30bca8c82771c1e60c4f8c4df59a967001147aba25aee5bf36"
+    },
+    {
+      "path": "sdk/storage/azfile/file/chunkwriting.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage file\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"errors\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/streaming\"\n\t\"io\"\n\t\"sync\"\n)\n\n// chunkWriter provides methods to upload chunks that represent a file to a server.\n// This allows us to provide a local implementation that fakes the server for hermetic testing.\ntype chunkWriter interface {\n\tUploadRange(context.Context, int64, io.ReadSeekCloser, *UploadRangeOptions) (UploadRangeResponse, error)\n}\n\n// bufferManager provides an abstraction for the management of buffers.\n// this is mostly for testing purposes, but does allow for different implementations without changing the algorithm.\ntype bufferManager[T ~[]byte] interface {\n\t// Acquire returns the channel that contains the pool of buffers.\n\tAcquire() <-chan T\n\n\t// Release releases the buffer back to the pool for reuse/cleanup.\n\tRelease(T)\n\n\t// Grow grows the number of buffers, up to the predefined max.\n\t// It returns the total number of buffers or an error.\n\t// No error is returned if the number of buffers has reached max.\n\t// This is called only from the reading goroutine.\n\tGrow() (int, error)\n\n\t// Free cleans up all buffers.\n\tFree()\n}\n\n// copyFromReader copies a source io.Reader to file storage using concurrent uploads.\nfunc copyFromReader[T ~[]byte](ctx context.Context, src io.Reader, dst chunkWriter, options UploadStreamOptions, getBufferManager func(maxBuffers int, bufferSize int64) bufferManager[T]) error {\n\toptions.setDefaults()\n\n\twg := sync.WaitGroup{}       // Used to know when all outgoing chunks have finished processing\n\terrCh := make(chan error, 1) // contains the first error encountered during processing\n\tvar err error\n\n\tbuffers := getBufferManager(options.Concurrency, options.ChunkSize)\n\tdefer buffers.Free()\n\n\t// this controls the lifetime of the uploading goroutines.\n\t// if an error is encountered, cancel() is called which will terminate all uploads.\n\t// NOTE: the ordering is important here.  cancel MUST execute before\n\t// cleaning up the buffers so that any uploading goroutines exit first,\n\t// releasing their buffers back to the pool for cleanup.\n\tctx, cancel := context.WithCancel(ctx)\n\tdefer cancel()\n\n\t// This goroutine grabs a buffer, reads from the stream into the buffer,\n\t// then creates a goroutine to upload/stage the chunk.\n\tfor chunkNum := uint32(0); true; chunkNum++ {\n\t\tvar buffer T\n\t\tselect {\n\t\tcase buffer = <-buffers.Acquire():\n\t\t\t// got a buffer\n\t\tdefault:\n\t\t\t// no buffer available; allocate a new buffer if possible\n\t\t\tif _, err := buffers.Grow(); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\n\t\t\t// either grab the newly allocated buffer or wait for one to become available\n\t\t\tbuffer = <-buffers.Acquire()\n\t\t}\n\n\t\tvar n int\n\t\tn, err = io.ReadFull(src, buffer)\n\n\t\tif n > 0 {\n\t\t\t// some data was read, upload it\n\t\t\twg.Add(1) // We're posting a buffer to be sent\n\n\t\t\t// NOTE: we must pass chunkNum as an arg to our goroutine else\n\t\t\t// it's captured by reference and can change underneath us!\n\t\t\tgo func(chunkNum uint32) {\n\t\t\t\t// Upload the outgoing chunk, matching the number of bytes read\n\t\t\t\toffset := int64(chunkNum) * options.ChunkSize\n\t\t\t\tuploadRangeOptions := options.getUploadRangeOptions()\n\t\t\t\t_, err := dst.UploadRange(ctx, offset, streaming.NopCloser(bytes.NewReader(buffer[:n])), uploadRangeOptions)\n\t\t\t\tif err != nil {\n\t\t\t\t\tselect {\n\t\t\t\t\tcase errCh <- err:\n\t\t\t\t\t\t// error was set\n\t\t\t\t\tdefault:\n\t\t\t\t\t\t// some other error is already set\n\t\t\t\t\t}\n\t\t\t\t\tcancel()\n\t\t\t\t}\n\t\t\t\tbuffers.Release(buffer) // The goroutine reading from the stream can reuse this buffer now\n\n\t\t\t\t// signal that the chunk has been staged.\n\t\t\t\t// we MUST do this after attempting to write to errCh\n\t\t\t\t// to avoid it racing with the reading goroutine.\n\t\t\t\twg.Done()\n\t\t\t}(chunkNum)\n\t\t} else {\n\t\t\t// nothing was read so the buffer is empty, send it back for reuse/clean-up.\n\t\t\tbuffers.Release(buffer)\n\t\t}\n\n\t\tif err != nil { // The reader is done, no more outgoing buffers\n\t\t\tif errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) {\n\t\t\t\t// these are expected errors, we don't surface those\n\t\t\t\terr = nil\n\t\t\t} else {\n\t\t\t\t// some other error happened, terminate any outstanding uploads\n\t\t\t\tcancel()\n\t\t\t}\n\t\t\tbreak\n\t\t}\n\t}\n\n\twg.Wait() // Wait for all outgoing chunks to complete\n\n\tif err != nil {\n\t\t// there was an error reading from src, favor this error over any error during staging\n\t\treturn err\n\t}\n\n\tselect {\n\tcase err = <-errCh:\n\t\t// there was an error during staging\n\t\treturn err\n\tdefault:\n\t\t// no error was encountered\n\t}\n\n\t// All chunks uploaded, return nil error\n\treturn nil\n}\n\n// mmbPool implements the bufferManager interface.\n// it uses anonymous memory mapped files for buffers.\n// don't use this type directly, use newMMBPool() instead.\ntype mmbPool struct {\n\tbuffers chan mmb\n\tcount   int\n\tmax     int\n\tsize    int64\n}\n\nfunc newMMBPool(maxBuffers int, bufferSize int64) bufferManager[mmb] {\n\treturn &mmbPool{\n\t\tbuffers: make(chan mmb, maxBuffers),\n\t\tmax:     maxBuffers,\n\t\tsize:    bufferSize,\n\t}\n}\n\nfunc (pool *mmbPool) Acquire() <-chan mmb {\n\treturn pool.buffers\n}\n\nfunc (pool *mmbPool) Grow() (int, error) {\n\tif pool.count < pool.max {\n\t\tbuffer, err := newMMB(pool.size)\n\t\tif err != nil {\n\t\t\treturn 0, err\n\t\t}\n\t\tpool.buffers <- buffer\n\t\tpool.count++\n\t}\n\treturn pool.count, nil\n}\n\nfunc (pool *mmbPool) Release(buffer mmb) {\n\tpool.buffers <- buffer\n}\n\nfunc (pool *mmbPool) Free() {\n\tfor i := 0; i < pool.count; i++ {\n\t\tbuffer := <-pool.buffers\n\t\tbuffer.delete()\n\t}\n\tpool.count = 0\n}\n",
+      "contentHash": "b5fed435580023f7ab7166aa872a93164fc067676baef81bf55b271afb3c4508",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/file/chunkwriting.go",
+      "startLine": 1,
+      "endLine": 186,
+      "kind": "unknown",
+      "id": "3a8310e45a91ccc9731eb77733f27d4f8d7dcf830206baf2fd2af66722402544"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/storage/azfile/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/storage/azfile\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/storage/azblob v1.8.2\n\tgithub.com/Azure/azure-sdk-for-go/sdk/storage/internal v0.2.0-beta.1\n\tgithub.com/stretchr/testify v1.12.1\n)\n\nrequire (\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/apache/arrow-go/v18 v18.8.0 // indirect\n\tgithub.com/goccy/go-json v0.12.0 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/flatbuffers v25.12.19+incompatible // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/klauspost/compress v1.20.3 // indirect\n\tgithub.com/klauspost/cpuid/v2 v2.4.1 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pierrec/lz4/v4 v4.1.33 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgithub.com/zeebo/xxh3 v1.1.0 // indirect\n\tgo.yaml.in/yaml/v3 v3.0.6 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "4758227eb6785d8282bb7dec44b193b8a91f66e1a17fbd0ea46391a1b4079721",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/go.mod"
+    },
+    {
+      "path": "sdk/storage/azfile/README.md",
+      "text": "# Azure File Storage SDK for Go\n[![PkgGoDev](https://pkg.go.dev/badge/github.com/Azure/azure-sdk-for-go/sdk/azfile)](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azfile)\n[![Build Status](https://dev.azure.com/azure-sdk/public/_apis/build/status/go/go%20-%20azdatalake%20-%20ci?branchName=main)](https://dev.azure.com/azure-sdk/public/_build/latest?definitionId=4784&branchName=main)\n[![Code Coverage](https://img.shields.io/azure-devops/coverage/azure-sdk/public/4784/main)](https://img.shields.io/azure-devops/coverage/azure-sdk/public/4784/main)\n\n> Service Version: 2023-11-03\n\nAzure File Shares offers fully managed file shares in the cloud that are accessible via the industry standard \n[Server Message Block (SMB) protocol](https://learn.microsoft.com/windows/desktop/FileIO/microsoft-smb-protocol-and-cifs-protocol-overview). \nAzure file shares can be mounted concurrently by cloud or on-premises deployments of Windows, Linux, and macOS. \nAdditionally, Azure file shares can be cached on Windows Servers with Azure File Sync for fast access near where the data is being used.\n\n[Source code][source] | [API reference documentation][docs] | [REST API documentation][rest_docs] | [Product documentation][product_docs]\n\n## Getting started\n\n### Install the package\n\nInstall the Azure File Storage SDK for Go with [go get][goget]:\n\n```Powershell\ngo get github.com/Azure/azure-sdk-for-go/sdk/storage/azfile\n```\n\nIf you plan to authenticate with Azure Active Directory (recommended), also install the [azidentity][azidentity] module.\n\n```Powershell\ngo get github.com/Azure/azure-sdk-for-go/sdk/azidentity\n```\n\n### Prerequisites\n\nA supported [Go][godevdl] version (the Azure SDK supports the two most recent Go releases).\n\nYou need an [Azure subscription][azure_sub] and a\n[Storage Account][storage_account_docs] to use this package.\n\nTo create a new Storage Account, you can use the [Azure Portal][storage_account_create_portal],\n[Azure PowerShell][storage_account_create_ps], or the [Azure CLI][storage_account_create_cli].\nHere's an example using the Azure CLI:\n\n```Powershell\naz storage account create --name MyStorageAccount --resource-group MyResourceGroup --location westus --sku Standard_LRS\n```\n\n### Authenticate the client\n\nThe Azure File Storage SDK for Go allows you to interact with four types of resources: the storage\naccount itself, file shares, directories, and files. Interaction with these resources starts with an instance of a\nclient. To create a client object, you will need the storage account's file service URL and a\ncredential that allows you to access the storage account. The [azidentity][azidentity] module makes it easy to add \nAzure Active Directory support for authenticating Azure SDK clients with their corresponding Azure services.\n\n```go\n// create a credential for authenticating with Azure Active Directory\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n// TODO: handle err\n\n// create service.Client for the specified storage account that uses the above credential\nclient, err := service.NewClient(\"https://<my-storage-account-name>.file.core.windows.net/\", cred, &service.ClientOptions{FileRequestIntent: to.Ptr(service.ShareTokenIntentBackup)})\n// TODO: handle err\n```\n\nLearn more about enabling Azure Active Directory for authentication with Azure Storage: [Authorize access to blobs using Azure Active Directory][storage_ad]\n\nOther options for authentication include connection strings, shared key, and shared access signatures (SAS). \nUse the appropriate client constructor function for the authentication mechanism you wish to use.\n\n## Key concepts\n\nAzure file shares can be used to:\n\n- Completely replace or supplement traditional on-premises file servers or NAS devices.\n- \"Lift and shift\" applications to the cloud that expect a file share to store file application or user data.\n- Simplify new cloud development projects with shared application settings, diagnostic shares, and Dev/Test/Debug tool file shares.\n\n### Goroutine safety\nWe guarantee that all client instance methods are goroutine-safe and independent of each other ([guideline](https://azure.github.io/azure-sdk/golang_introduction.html#thread-safety)). This ensures that the recommendation of reusing client instances is always safe, even across goroutines.\n\n### Additional concepts\n<!-- CLIENT COMMON BAR -->\n[Client options](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/policy#ClientOptions) |\n[Accessing the response](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime#WithCaptureResponse) |\n[Handling failures](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore#ResponseError) |\n[Logging](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore/log)\n<!-- CLIENT COMMON BAR -->\n\n## Examples\n\n### Create a share and upload a file\n\n```go\nconst (\nshareName = \"sample-share\"\ndirName   = \"sample-dir\"\nfileName  = \"sample-file\"\n)\n\n// Get a connection string to our Azure Storage account.  You can\n// obtain your connection string from the Azure Portal (click\n// Access Keys under Settings in the Portal Storage account blade)\n// or using the Azure CLI with:\n//\n//     az storage account show-connection-string --name <account_name> --resource-group <resource_group>\n//\n// And you can provide the connection string to your application\n// using an environment variable.\nconnectionString := \"<connection_string>\"\n\n// Path to the local file to upload\nlocalFilePath := \"<path_to_local_file>\"\n\n// Get reference to a share and create it\nshareClient, err := share.NewClientFromConnectionString(connectionString, shareName, nil)\n// TODO: handle error\n_, err = shareClient.Create(context.TODO(), nil)\n// TODO: handle error\n\n// Get reference to a directory and create it\ndirClient := shareClient.NewDirectoryClient(dirName)\n_, err = dirClient.Create(context.TODO(), nil)\n// TODO: handle error\n\n// open the file for reading\nfile, err := os.OpenFile(localFilePath, os.O_RDONLY, 0)\n// TODO: handle error\ndefer file.Close()\n\n// get the size of file\nfInfo, err := file.Stat()\n// TODO: handle error\nfSize := fInfo.Size()\n\n// create the file\nfClient := dirClient.NewFileClient(fileName)\n_, err = fClient.Create(context.TODO(), fSize, nil)\n// TODO: handle error\n\n// upload the file\nerr = fClient.UploadFile(context.TODO(), file, nil)\n// TODO: handle error\n```\n\n### Download a file\n\n```go\nconst (\nshareName = \"sample-share\"\ndirName   = \"sample-dir\"\nfileName  = \"sample-file\"\n)\n\nconnectionString := \"<connection_string>\"\n\n// Path to the save the downloaded file\nlocalFilePath := \"<path_to_local_file>\"\n\n// Get reference to the share\nshareClient, err := share.NewClientFromConnectionString(connectionString, shareName, nil)\n// TODO: handle error\n\n// Get reference to the directory\ndirClient := shareClient.NewDirectoryClient(dirName)\n\n// Get reference to the file\nfClient := dirClient.NewFileClient(fileName)\n\n// create or open a local file where we can download the Azure File\nfile, err := os.Create(localFilePath)\n// TODO: handle error\ndefer file.Close()\n\n// Download the file\n_, err = fClient.DownloadFile(context.TODO(), file, nil)\n// TODO: handle error\n```\n\n### Traverse a share\n\n```go\nconst shareName = \"sample-share\"\n\nconnectionString := \"<connection_string>\"\n\n// Get reference to the share\nshareClient, err := share.NewClientFromConnectionString(connectionString, shareName, nil)\n// TODO: handle error\n\n// Track the remaining directories to walk, starting from the root\nvar dirs []*directory.Client\ndirs = append(dirs, shareClient.NewRootDirectoryClient())\nfor len(dirs) > 0 {\n    dirClient := dirs[0]\n    dirs = dirs[1:]\n\n    // Get all the next directory's files and subdirectories\n    pager := dirClient.NewListFilesAndDirectoriesPager(nil)\n    for pager.More() {\n        resp, err := pager.NextPage(context.TODO())\n        // TODO: handle error\n\n        for _, d := range resp.Segment.Directories {\n            fmt.Println(*d.Name)\n            // Keep walking down directories\n            dirs = append(dirs, dirClient.NewSubdirectoryClient(*d.Name))\n        }\n\n        for _, f := range resp.Segment.Files {\n            fmt.Println(*f.Name)\n        }\n    }\n}\n```\n\n## Troubleshooting\n\nAll File service operations will return an\n[*azcore.ResponseError][azcore_response_error] on failure with a\npopulated `ErrorCode` field. Many of these errors are recoverable.\nThe [fileerror][file_error] package provides the possible Storage error codes\nalong with various helper facilities for error handling.\n\n```go\nconst (\n\tconnectionString = \"<connection_string>\"\n\tshareName    = \"sample-share\"\n)\n\n// create a client with the provided connection string\nclient, err := service.NewClientFromConnectionString(connectionString, nil)\n// TODO: handle error\n\n// try to delete the share, avoiding any potential race conditions with an in-progress or completed deletion\n_, err = client.DeleteShare(context.TODO(), shareName, nil)\n\nif fileerror.HasCode(err, fileerror.ShareBeingDeleted, fileerror.ShareNotFound) {\n    // ignore any errors if the share is being deleted or already has been deleted\n} else if err != nil {\n    // TODO: some other error\n}\n```\n\n## Next steps\n\nGet started with our [File samples][samples].  They contain complete examples of the above snippets and more.\n\n## Contributing\n\nSee the [Storage CONTRIBUTING.md][storage_contrib] for details on building,\ntesting, and contributing to this library.\n\nThis project welcomes contributions and suggestions.  Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution. For\ndetails, visit [cla.microsoft.com][cla].\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information see the [Code of Conduct FAQ][coc_faq]\nor contact [opencode@microsoft.com][coc_contact] with any\nadditional questions or comments.\n\n<!-- LINKS -->\n[source]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azfile\n[docs]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/storage/azfile\n[rest_docs]: https://learn.microsoft.com/rest/api/storageservices/file-service-rest-api\n[product_docs]: https://learn.microsoft.com/azure/storage/files/storage-files-introduction\n[godevdl]: https://go.dev/dl/\n[goget]: https://pkg.go.dev/cmd/go#hdr-Add_dependencies_to_current_module_and_install_them\n[storage_account_docs]: https://learn.microsoft.com/azure/storage/common/storage-account-overview\n[storage_account_create_ps]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-powershell\n[storage_account_create_cli]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-cli\n[storage_account_create_portal]: https://learn.microsoft.com/azure/storage/common/storage-quickstart-create-account?tabs=azure-portal\n[azure_sub]: https://azure.microsoft.com/free/\n[azcore_response_error]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore#ResponseError\n[file_error]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/storage/azfile/fileerror/error_codes.go\n[samples]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/storage/azfile/file/examples_test.go\n[storage_contrib]: https://github.com/Azure/azure-sdk-for-go/blob/main/CONTRIBUTING.md\n[cla]: https://cla.microsoft.com\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n[coc_contact]: mailto:opencode@microsoft.com\n[azidentity]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity\n[storage_ad]: https://learn.microsoft.com/azure/storage/common/storage-auth-aad\n",
+      "contentHash": "4c1abe379e7114f65c4ffaea8ca7bdd9f032c53fe419d5652ad09bb87dde29ff",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/README.md"
+    },
+    {
+      "path": "sdk/storage/azfile/tsp-location.yaml",
+      "text": "directory: specification/storage/data-plane/FileStorage\ncommit: 45f94664e6b09ee4952c4e6ed62f3009ddfab658\nrepo: Azure/azure-rest-api-specs",
+      "contentHash": "5f0f5572b64d5cf6fc5c4d661423c265cc98d656cabe8aa536f0ad172b70e38f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/storage/azfile/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "b6bcd59872f35cf3acd33d14ecfb188d6c9718f6f26ff1e5357535321d8a55f0",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b4a6e8567dd3ab0a691f9b57443457deed3b7fd5bcf1ed5f4f6ada4ab54bbd8a",
+        "category": "Auth",
+        "subtype": "Audience-aware bearer client construction",
+        "explanation": "NewClient resolves the configured audience, installs a bearer policy with the HTTP-credential setting and a per-call range policy, applies pipeline options and constructs the directory client.",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied non-test directory/client.go has no generated header or zz_ prefix and implements the pipeline composition.",
+        "symbols": [
+          "directory.NewClient"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 1,
+            "endLine": 4
+          },
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 36,
+            "endLine": 54
+          }
+        ]
+      },
+      {
+        "key": "439fe3b6b80969da8a1a525f84dc5449c2f0176717ef31907a4fafc3a023fbb2",
+        "category": "Auth",
+        "subtype": "Anonymous or SAS URL client construction",
+        "explanation": "NewClientWithNoCredential builds a pipeline with the range policy but no authentication policy and constructs a directory client with no shared-key credential.",
+        "pattern": "optional-credential-client",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Executable credential-free pipeline construction is supplied in a non-generated-header Go source file.",
+        "symbols": [
+          "directory.NewClientWithNoCredential"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 56,
+            "endLine": 71
+          }
+        ]
+      },
+      {
+        "key": "f1e6ba5c05ce719a3d1f6d7af621d42c0ab3e095e06f6a98ce66b28727e4a71b",
+        "category": "Auth",
+        "subtype": "Shared-key pipeline construction",
+        "explanation": "NewClientWithSharedKeyCredential installs NewSharedKeyCredPolicy per retry and a range policy per call, then constructs a client retaining the supplied key credential.",
+        "pattern": "credential-client-constructor",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The policy composition and credential retention are explicit in directory/client.go without a generated header.",
+        "symbols": [
+          "directory.NewClientWithSharedKeyCredential"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 77,
+            "endLine": 92
+          }
+        ]
+      },
+      {
+        "key": "1ea545493bbdc47dd2198361a626ddfc293394b706d706d050a0a30a7c81d052",
+        "category": "Auth",
+        "subtype": "Connection-string credential and endpoint dispatch",
+        "explanation": "Parses the connection string, replaces directory-path backslashes, joins share and directory paths, and selects shared-key construction when account name/key are present or credential-free construction otherwise.",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated-header source explicitly implements endpoint assembly and constructor dispatch rather than only forwarding a generated name.",
+        "symbols": [
+          "directory.NewClientFromConnectionString"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 99,
+            "endLine": 117
+          }
+        ]
+      },
+      {
+        "key": "6d05511c89a01ced65846b861bc3554e76da9d0f4e5d8dbe639e4b81210adda6",
+        "category": "Convenience methods",
+        "subtype": "Expose bound endpoint",
+        "explanation": "Exposes the underlying generated directory client's endpoint through the public URL method.",
+        "pattern": "client-context-property",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public accessor is implemented in the supplied non-generated-header client.go.",
+        "symbols": [
+          "directory.Client.URL"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 131,
+            "endLine": 134
+          }
+        ]
+      },
+      {
+        "key": "783c91680d80f3160d100cc722104b687fd279d22581d2c838b336df2568a6c9",
+        "category": "Convenience methods",
+        "subtype": "Escaped subdirectory client factory",
+        "explanation": "Trims trailing slashes from the child name, path-escapes it and joins it to the current endpoint, constructing a child directory client with the existing pipeline, key and options.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This factory has an executable URL and client construction body in Go source without a generated header.",
+        "symbols": [
+          "directory.Client.NewSubdirectoryClient"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 140,
+            "endLine": 149
+          }
+        ]
+      },
+      {
+        "key": "87779cc5a93859bf66dba9e9bb1c2537146de86f3d7a774d31515d95a1a5ebdc",
+        "category": "Convenience methods",
+        "subtype": "Escaped file client factory",
+        "explanation": "Path-escapes a file name, joins it to the directory URL and constructs a file client sharing the internal client, shared key and options, with the module client name applied.",
+        "pattern": "scoped-subclient-factory",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied non-generated-header directory client explicitly implements this cross-resource factory.",
+        "symbols": [
+          "directory.Client.NewFileClient"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 151,
+            "endLine": 160
+          }
+        ]
+      },
+      {
+        "key": "62a6668c32b171c1d057a06d14aa47a61c280cf90e5a97bc892e55ef8be7418a",
+        "category": "Retry / error handling",
+        "subtype": "Operation-specific addressing checks",
+        "explanation": "checkAddressing delegates the bound URL and qualified operation name to base.CheckAddressing; GetProperties permits PathOrFileID while the shown create, delete, rename, set, handle and pager paths require PathOnly and return the guard's error before making a request.",
+        "pattern": "resource-addressing-validation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The helper and explicit early-return checks are supplied in non-generated-header directory/client.go.",
+        "symbols": [
+          "directory.Client.checkAddressing"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 136,
+            "endLine": 138
+          },
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 165,
+            "endLine": 168
+          },
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 229,
+            "endLine": 232
+          },
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 302,
+            "endLine": 304
+          }
+        ]
+      },
+      {
+        "key": "2be951dfac8b2d795f466d9f4c9d8edb1d1907762c883107612b931424877d18",
+        "category": "Serialization",
+        "subtype": "SMB or NFS creation options projection",
+        "explanation": "Create injects client-bound request intent and trailing-dot options. CreateOptions.format maps metadata and either NFS properties or formatted SMB properties/permissions; a non-default permission key forces the default permission format, otherwise the caller's format is used, and SMB property semantics are forwarded.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both the operation wrapper and option formatter are supplied Go implementations without generated headers.",
+        "symbols": [
+          "directory.Client.Create",
+          "directory.CreateOptions",
+          "directory.CreateOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 165,
+            "endLine": 171
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 30,
+            "endLine": 94
+          }
+        ]
+      },
+      {
+        "key": "3f3a4f52ddaf18efc925f43e1443cd3299ff67e01c6a1e9108ae4fe3d4f4ead2",
+        "category": "Convenience methods",
+        "subtype": "Client-bound request options",
+        "explanation": "Delete accepts an empty public options placeholder but constructs generated delete options carrying the client's FileRequestIntent and AllowTrailingDot values.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper and nonempty formatter implementation are in non-generated-header source; the empty placeholder alone is not counted.",
+        "symbols": [
+          "directory.Client.Delete",
+          "directory.DeleteOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 176,
+            "endLine": 182
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 98,
+            "endLine": 108
+          }
+        ]
+      },
+      {
+        "key": "5d4844239373599e6f952b5562b5b489cbd11c6aa9537c01624ee7e15499bc33",
+        "category": "Convenience methods",
+        "subtype": "Destination URL and rename options adaptation",
+        "explanation": "Rename trims and rejects an empty destination, replaces the parsed directory path, optionally replaces its query, creates a destination-side client and invokes Rename with the original URL as source. Its options formatter maps SMB properties, permissions, metadata and destination lease ID, supplies bound intent/trailing-dot settings, and selects permission format based on the permission key.",
+        "pattern": "rename-destination-url-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Explicit destination assembly, request dispatch and options projection are in supplied Go files without generated headers.",
+        "symbols": [
+          "directory.Client.Rename",
+          "directory.RenameOptions",
+          "directory.RenameOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 188,
+            "endLine": 224
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 112,
+            "endLine": 169
+          }
+        ]
+      },
+      {
+        "key": "59c520448d7573a60d09a2f58aba01a5c2fa3bd509503f883c7dec12f903bccf",
+        "category": "Convenience methods",
+        "subtype": "Snapshot and client-bound request options",
+        "explanation": "GetProperties combines the client's request intent/trailing-dot settings with the public ShareSnapshot option, renaming it to generated Sharesnapshot and handling nil options.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The wrapper and formatter are concrete implementations in supplied Go files without generated headers.",
+        "symbols": [
+          "directory.Client.GetProperties",
+          "directory.GetPropertiesOptions",
+          "directory.GetPropertiesOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 229,
+            "endLine": 235
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 173,
+            "endLine": 191
+          }
+        ]
+      },
+      {
+        "key": "5b913687cfc53bf973cd195c57acbdb9364c3b74cc3981339edfc3355c10e7a3",
+        "category": "Serialization",
+        "subtype": "SMB or NFS property update projection",
+        "explanation": "SetProperties passes client-bound intent/trailing-dot options into a formatter that selects NFS versus SMB mapping, formats time/attribute/permission fields through supplied helper calls, and chooses the permission format according to the permission key or explicit format.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The visible wrapper and branch-by-branch options projection are in supplied non-generated-header Go files.",
+        "symbols": [
+          "directory.Client.SetProperties",
+          "directory.SetPropertiesOptions",
+          "directory.SetPropertiesOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 240,
+            "endLine": 246
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 195,
+            "endLine": 243
+          }
+        ]
+      },
+      {
+        "key": "1b2e70da3353437d7d0d9b6500c2af25e79b9834895582fbec1f224278875040",
+        "category": "Convenience methods",
+        "subtype": "Metadata and client-bound request options",
+        "explanation": "SetMetadata formats generated options from client-bound request intent/trailing-dot values and, when options are non-nil, the public metadata map.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public wrapper and options formatter are explicitly implemented in non-generated-header Go source.",
+        "symbols": [
+          "directory.Client.SetMetadata",
+          "directory.SetMetadataOptions",
+          "directory.SetMetadataOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 250,
+            "endLine": 256
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 247,
+            "endLine": 264
+          }
+        ]
+      },
+      {
+        "key": "ae299bd3c5216a5200109579c34da0126f3d9f819c585acdbebdba6a3a6a3355",
+        "category": "Convenience methods",
+        "subtype": "Handle operation request projection",
+        "explanation": "ForceCloseHandles supplies the client's request intent/trailing-dot settings and maps optional marker, recursive and share-snapshot fields into generated options before forwarding the handle ID.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Executable wrapper and format code are supplied in Go source without generated headers.",
+        "symbols": [
+          "directory.Client.ForceCloseHandles",
+          "directory.ForceCloseHandlesOptions",
+          "directory.ForceCloseHandlesOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 262,
+            "endLine": 268
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 368,
+            "endLine": 395
+          }
+        ]
+      },
+      {
+        "key": "48cd140a9c448bfb0e7bc621c39886a68cbb0af55bc8e6cf33b3005c68b3eb91",
+        "category": "Convenience methods",
+        "subtype": "Handle-list request projection",
+        "explanation": "ListHandles supplies bound request intent/trailing-dot settings and maps marker, maximum results, recursive and share-snapshot fields to generated list options; it returns one generated list response rather than implementing a pager.",
+        "pattern": "client-level-parameters",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The operation wrapper and options mapping are explicit non-generated-header Go implementations.",
+        "symbols": [
+          "directory.Client.ListHandles",
+          "directory.ListHandlesOptions",
+          "directory.ListHandlesOptions.format"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 272,
+            "endLine": 278
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 330,
+            "endLine": 361
+          }
+        ]
+      },
+      {
+        "key": "6376987d561eaa4c477e8b1408e36974a5700aac8eea8e03a640a07f88d118d6",
+        "category": "Pagination",
+        "subtype": "Marker-driven page loop",
+        "explanation": "Builds a runtime.Pager, projects public list options and client-bound settings, stops on a nil or empty NextMarker, sets the next request's Marker from the prior page, sends each request and accepts HTTP 200 before generated response handling.",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The paging callbacks and pipeline dispatch are explicitly implemented in directory/client.go without a generated header, not inferred from a generated pager.",
+        "symbols": [
+          "directory.Client.NewListFilesAndDirectoriesPager",
+          "directory.ListFilesAndDirectoriesOptions"
+        ],
+        "evidence": [
+          {
+            "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+            "startLine": 282,
+            "endLine": 326
+          },
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 268,
+            "endLine": 286
+          }
+        ]
+      },
+      {
+        "key": "722d28eaaf4292b6c34d39bbbc0cbd3ad54a6d55b52577e2336a0d02f4f16a49",
+        "category": "Serialization",
+        "subtype": "Boolean include flags to wire list",
+        "explanation": "ListFilesInclude.format returns nil for all-false flags or builds an ordered list of timestamps, ETag, attributes and permission-key include values for true fields.",
+        "pattern": "flags-to-include-list",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The boolean model and conversion branches are explicit implementations in models.go without a generated header.",
+        "symbols": [
+          "directory.ListFilesInclude",
+          "directory.ListFilesInclude.format"
+        ],
+        "evidence": [
+          {
+            "id": "cfeb44c3f280f52de99f1955527428bf1edf0b351a247590b84f7fcd6571c374",
+            "startLine": 288,
+            "endLine": 314
+          }
+        ]
+      },
+      {
+        "key": "41dbd66fb6b8f84e9cbc2297b5259467253f22be450f697b7218b716826e0717",
+        "category": "Model overrides",
+        "subtype": "Restricted public include-value enumeration",
+        "explanation": "PossibleListFilesIncludeTypeValues returns a fixed four-value list rather than delegating to the generated enumeration; the adjacent comment explicitly excludes generated NFS List V2 values from this exposed set.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The fixed enumeration implementation in constants.go has no generated header and differs from adjacent generated-value forwarding functions.",
+        "symbols": [
+          "directory.PossibleListFilesIncludeTypeValues"
+        ],
+        "evidence": [
+          {
+            "id": "fd85ceee60ea920fa5832fda10bdb8babfe387cb3a03dfcfed4f7ee328740e7a",
+            "startLine": 34,
+            "endLine": 53
+          }
+        ]
+      },
+      {
+        "key": "786667ef7435e3190d0f92cddd9cc89f6ccb7a34c216ebc2545476131ec93834",
+        "category": "Byte range",
+        "subtype": "Concurrent buffered stream upload",
+        "explanation": "copyFromReader reads fixed-size chunks, uploads them concurrently at chunk-number-based offsets, recycles bounded memory-mapped buffers, cancels after errors and waits for uploads. EOF and short final reads are normal completion; source-read errors take precedence over the first upload error. The supporting pool grows to a configured maximum and deletes buffers when freed.",
+        "pattern": "chunked-upload-stream",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete upload algorithm and pool implementations are supplied in non-test file/chunkwriting.go without a generated header or zz_ name.",
+        "symbols": [
+          "file.copyFromReader",
+          "file.newMMBPool",
+          "file.mmbPool.Acquire",
+          "file.mmbPool.Grow",
+          "file.mmbPool.Release",
+          "file.mmbPool.Free"
+        ],
+        "evidence": [
+          {
+            "id": "3a8310e45a91ccc9731eb77733f27d4f8d7dcf830206baf2fd2af66722402544",
+            "startLine": 1,
+            "endLine": 13
+          },
+          {
+            "id": "3a8310e45a91ccc9731eb77733f27d4f8d7dcf830206baf2fd2af66722402544",
+            "startLine": 40,
+            "endLine": 140
+          },
+          {
+            "id": "3a8310e45a91ccc9731eb77733f27d4f8d7dcf830206baf2fd2af66722402544",
+            "startLine": 142,
+            "endLine": 186
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b4a6e8567dd3ab0a691f9b57443457deed3b7fd5bcf1ed5f4f6ada4ab54bbd8a",
+        "status": "accepted",
+        "reason": "The unmarked directory/client.go explicitly obtains an audience, creates a bearer-token policy with the HTTP option, and installs it in the pipeline for this constructor. The credential-specific constructor pattern is reusable; the imported helpers' implementations are not needed to establish this pipeline wiring."
+      },
+      {
+        "key": "439fe3b6b80969da8a1a525f84dc5449c2f0176717ef31907a4fafc3a023fbb2",
+        "status": "accepted",
+        "reason": "The source implements a separate endpoint-and-options constructor without an authentication policy, passing nil as the shared-key credential. This is a real credential-free client construction path in unmarked Go code, not a generated operation."
+      },
+      {
+        "key": "f1e6ba5c05ce719a3d1f6d7af621d42c0ab3e095e06f6a98ce66b28727e4a71b",
+        "status": "accepted",
+        "reason": "The constructor installs the imported shared-key policy per retry and forwards the key to base.NewDirectoryClient; the cited unmarked source supports the credential-specific construction behavior. The policy's signing implementation is outside the evidence and is not claimed."
+      },
+      {
+        "key": "1ea545493bbdc47dd2198361a626ddfc293394b706d706d050a0a30a7c81d052",
+        "status": "accepted",
+        "reason": "The cited constructor parses a connection string through an imported helper, normalizes the directory-path separators, joins paths, and selects key-based versus credential-free construction using the parsed account fields. This demonstrates a handwritten connection-string factory; the helper's parsing details are not established."
+      },
+      {
+        "key": "6d05511c89a01ced65846b861bc3554e76da9d0f4e5d8dbe639e4b81210adda6",
+        "status": "accepted",
+        "reason": "URL is a public method on the unmarked directory client that returns the inner generated client's endpoint. The specific client-context-property pattern fits this observable public accessor."
+      },
+      {
+        "key": "783c91680d80f3160d100cc722104b687fd279d22581d2c838b336df2568a6c9",
+        "status": "accepted",
+        "reason": "The public factory trims and escapes the child name, joins the URL, and constructs a directory client with the existing pipeline, credential and options. Its method body, not the nearby comment about file-ID behavior, establishes the scoped-subclient customization."
+      },
+      {
+        "key": "87779cc5a93859bf66dba9e9bb1c2537146de86f3d7a774d31515d95a1a5ebdc",
+        "status": "accepted",
+        "reason": "NewFileClient visibly escapes the name and builds a child file client with the existing inner client, key and options. The method is a separate resource-specific instance of the reusable subclient-factory shape."
+      },
+      {
+        "key": "62a6668c32b171c1d057a06d14aa47a61c280cf90e5a97bc892e55ef8be7418a",
+        "status": "revised",
+        "reason": "The helper and call sites demonstrate client-side addressing-mode validation, not retry or error-response handling. The implementation of imported base.CheckAddressing is not supplied, so the finding should state the modes passed and early-return behavior, not assert exactly which addresses are permitted.",
+        "finding": {
+          "key": "62a6668c32b171c1d057a06d14aa47a61c280cf90e5a97bc892e55ef8be7418a",
+          "category": "Other",
+          "subtype": "Operation-specific resource addressing guard",
+          "explanation": "The client passes its bound URL, operation name and addressing mode to base.CheckAddressing and returns its error before issuing a generated request; the shown Create and pager calls pass PathOnly while GetProperties passes PathOrFileID.",
+          "pattern": "input-validation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The helper and pre-request guards are implemented in the supplied directory/client.go, which has neither a generated header nor a zz_ filename.",
+          "symbols": [
+            "directory.Client.checkAddressing"
+          ],
+          "evidence": [
+            {
+              "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+              "startLine": 136,
+              "endLine": 138
+            },
+            {
+              "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+              "startLine": 165,
+              "endLine": 168
+            },
+            {
+              "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+              "startLine": 229,
+              "endLine": 232
+            },
+            {
+              "id": "72f979a2d09392c8d9702bea01d2cbba6f460dba8d16bd238ca7f225e98d847c",
+              "startLine": 302,
+              "endLine": 304
+            }
+          ]
+        }
+      },
+      {
+        "key": "2be951dfac8b2d795f466d9f4c9d8edb1d1907762c883107612b931424877d18",
+        "status": "accepted",
+        "reason": "Create calls a public-options formatter that explicitly branches between NFS and SMB fields, maps the fields to generated options and chooses a permission format based on the permission key. The imported property-formatting helpers' internals are not established, but the visible mapping supports the finding."
+      },
+      {
+        "key": "3f3a4f52ddaf18efc925f43e1443cd3299ff67e01c6a1e9108ae4fe3d4f4ead2",
+        "status": "accepted",
+        "reason": "The empty options model is not counted on its own: the formatter actively adds client-bound FileRequestIntent and AllowTrailingDot to generated delete options before the wrapper calls Delete. This fits client-level-parameters."
+      },
+      {
+        "key": "5d4844239373599e6f952b5562b5b489cbd11c6aa9537c01624ee7e15499bc33",
+        "status": "accepted",
+        "reason": "The public Rename operation performs destination validation, builds a destination URL and client, and calls the generated Rename using the original URL; the paired options formatter visibly maps public inputs to generated options. The pattern specifically names destination-URL adaptation rather than a generic typed wrapper."
+      },
+      {
+        "key": "59c520448d7573a60d09a2f58aba01a5c2fa3bd509503f883c7dec12f903bccf",
+        "status": "accepted",
+        "reason": "GetProperties and its formatter pass client-bound intent and trailing-dot settings into generated options and map the public ShareSnapshot field to Sharesnapshot, including the nil-options path. These are concrete handwritten parameter mappings."
+      },
+      {
+        "key": "5b913687cfc53bf973cd195c57acbdb9364c3b74cc3981339edfc3355c10e7a3",
+        "status": "accepted",
+        "reason": "SetProperties uses a handwritten formatter to choose NFS versus SMB fields and map them to generated options, with explicit conditional permission-format selection. This is a public-to-wire model adaptation, not merely a pass-through operation."
+      },
+      {
+        "key": "1b2e70da3353437d7d0d9b6500c2af25e79b9834895582fbec1f224278875040",
+        "status": "accepted",
+        "reason": "The SetMetadata formatter injects client-bound request intent and trailing-dot settings even when public options are nil, and forwards metadata when provided. The client-level-parameters pattern describes the nontrivial source-visible behavior."
+      },
+      {
+        "key": "ae299bd3c5216a5200109579c34da0126f3d9f819c585acdbebdba6a3a6a3355",
+        "status": "accepted",
+        "reason": "The operation and its handwritten formatter put bound client values into generated options and map the public marker, recursion and snapshot fields before invoking ForceCloseHandles. This is a separate operation instance of client-bound parameter projection."
+      },
+      {
+        "key": "48cd140a9c448bfb0e7bc621c39886a68cbb0af55bc8e6cf33b3005c68b3eb91",
+        "status": "accepted",
+        "reason": "The method invokes one generated ListHandles request after mapping public options and client-bound values; no pager is constructed in the cited method. Its category and client-level-parameters pattern are appropriate."
+      },
+      {
+        "key": "6376987d561eaa4c477e8b1408e36974a5700aac8eea8e03a640a07f88d118d6",
+        "status": "accepted",
+        "reason": "The unmarked source itself builds runtime.NewPager with More and Fetcher callbacks, advances a marker from each response and dispatches generated request/response handling through the pipeline. This is a handwritten page loop, not an inferred generated pager."
+      },
+      {
+        "key": "722d28eaaf4292b6c34d39bbbc0cbd3ad54a6d55b52577e2336a0d02f4f16a49",
+        "status": "accepted",
+        "reason": "ListFilesInclude.format tests the boolean public model and creates the generated include-value slice in a fixed order, returning nil for all-zero flags. The flag-to-list conversion is distinct from the pager loop, with different symbols."
+      },
+      {
+        "key": "41dbd66fb6b8f84e9cbc2297b5259467253f22be450f697b7218b716826e0717",
+        "status": "accepted",
+        "reason": "Unlike adjacent functions that delegate possible-value enumeration to generated code, this unmarked function explicitly returns a curated four-value slice; its comment says generated NFS List V2 values are not exposed by this function. The finding is limited to this public enumeration, not a claim that the generated values are removed everywhere."
+      },
+      {
+        "key": "786667ef7435e3190d0f92cddd9cc89f6ccb7a34c216ebc2545476131ec93834",
+        "status": "accepted",
+        "reason": "The unmarked file contains the actual chunk-reading and offset-based concurrent UploadRange calls, error cancellation and prioritization, and bounded memory-mapped buffer-pool lifecycle. These source-visible upload mechanics support one chunked-stream behavior; no uninspected caller is assumed."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Five of 70 eligible files are captured and fifty paths are explicitly omitted for budget, including the main file/share/service clients, SAS implementation, base addressing helpers and generated clients. This is not exhaustive.",
+      "All supplied evidence kinds are unknown, but each supplied full non-test Go file lacks a generated header and zz_ prefix; the supplied Go rule establishes handwritten provenance rather than unknown kind alone.",
+      "Simple generated-type aliases, generated-value forwarding helpers and response re-exports are not counted independently. RenameResponse's embedded generated response is assessed with rename behavior rather than as an additional independent response transformation.",
+      "Shared helper internals are absent: no claims about exact NFS/SMB time formats, base addressing validation rules, range-policy behavior, or shared-key signing internals are made.",
+      "Rename returns a response embedding the generated response, not the destination client. Its destination-query handling only uses the second split part when exactly two parts exist.",
+      "UploadStreamOptions defaulting, memory-map allocation internals and the public entry point calling copyFromReader are not supplied; only the visible orchestration and pool behavior are assessed.",
+      "Only 5 of 70 eligible files were captured; the skipped file client, service and share clients, internal helpers, generated counterparts and SAS implementation cannot be assessed from this request. These decisions concern only the five supplied source excerpts, not the entire SDK.",
+      "All five source items are marked kind unknown, although their filenames and visible lack of generated headers support handwritten provenance under the supplied Go guidelines; provenance is not independently verified.",
+      "Imported base, shared, exported and generated implementations were not inspected. Their internal validation, parsing, signing and conversion behavior and any generator support beyond the supplied source remain unconfirmed.",
+      "The public aliases and forwarding declarations in the captured constants, models and responses files do not independently establish a distinct runtime customization; the RenameResponse embedding is accounted for only as part of the cited rename operation, not a separate behavior."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/storage/azfile/directory/client.go",
+      "startLine": 1,
+      "endLine": 326,
+      "provenance": "Go handwritten source",
+      "contentHash": "323f309f4e5be25252a781fa370c095b69c4159151c6c94577088a5fa5550f07"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/constants.go",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "Go handwritten source",
+      "contentHash": "408e4441eabafe8c9257143db3a11b6e5ab89ac96a758ffaf705fd5f238dd7e2"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/models.go",
+      "startLine": 1,
+      "endLine": 395,
+      "provenance": "Go handwritten source",
+      "contentHash": "d86b9064df8d76aa83a172eb6cd7c111e5ef13de74bf83ac621fd9f176d80f80"
+    },
+    {
+      "path": "sdk/storage/azfile/directory/responses.go",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "Go handwritten source",
+      "contentHash": "932c85d4ace62b6b636c251c014bfe5b5c12e95915563a2d9e1b6c83a70e00cf"
+    },
+    {
+      "path": "sdk/storage/azfile/file/chunkwriting.go",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "Go handwritten source",
+      "contentHash": "b5fed435580023f7ab7166aa872a93164fc067676baef81bf55b271afb3c4508"
+    },
+    {
+      "path": "sdk/storage/azfile/file/client.go",
+      "startLine": 1,
+      "endLine": 804,
+      "provenance": "Go handwritten source",
+      "contentHash": "91b561da005c578068bef5278fefbfbbad3f868c13765afdeb366036f0e8d695"
+    },
+    {
+      "path": "sdk/storage/azfile/file/constants.go",
+      "startLine": 1,
+      "endLine": 176,
+      "provenance": "Go handwritten source",
+      "contentHash": "ef7156a37cded815ce998b0e608ebfa679054cca3da48a619b0ff318a38938bd"
+    },
+    {
+      "path": "sdk/storage/azfile/file/mmf_unix.go",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "Go handwritten source",
+      "contentHash": "a533789b02c205f4c6555dc1cfa14a0bbb4625fd1fc2294855cde04f13d95c2b"
+    },
+    {
+      "path": "sdk/storage/azfile/file/mmf_windows.go",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Go handwritten source",
+      "contentHash": "47e95a2aa75bdb0ff816f7ddc8bbb17288dc69f48f2500f567e71d6755163186"
+    },
+    {
+      "path": "sdk/storage/azfile/file/models.go",
+      "startLine": 1,
+      "endLine": 1216,
+      "provenance": "Go handwritten source",
+      "contentHash": "b633c2958e5d8d2ca62bb20995b73f1e9cb006d7421d3eb9beeffd413c6ee466"
+    },
+    {
+      "path": "sdk/storage/azfile/file/responses.go",
+      "startLine": 1,
+      "endLine": 118,
+      "provenance": "Go handwritten source",
+      "contentHash": "3060b2b25feb61d9577aaaec2efe81957bccb38e33775167c1f3aa3e96ffd337"
+    },
+    {
+      "path": "sdk/storage/azfile/file/retry_reader.go",
+      "startLine": 1,
+      "endLine": 183,
+      "provenance": "Go handwritten source",
+      "contentHash": "2aa91d70488a51c7f528c8837c30707479114163e428f82d8336aeee0b0d884e"
+    },
+    {
+      "path": "sdk/storage/azfile/fileerror/error_codes.go",
+      "startLine": 1,
+      "endLine": 130,
+      "provenance": "Go handwritten source",
+      "contentHash": "c1d7faf20d7d13e418945ae210adf5feb7e1a7d902c8560ad5a4f7ad733da2b1"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/base/clients.go",
+      "startLine": 1,
+      "endLine": 102,
+      "provenance": "Go handwritten source",
+      "contentHash": "bbc99447cdb230d1f07ff3d0afd74e5c07287ea28adf2ec8eab4cde063c3fadb"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/base/file_id.go",
+      "startLine": 1,
+      "endLine": 52,
+      "provenance": "Go handwritten source",
+      "contentHash": "d0e08dfb41c55244fbf844f4dedd0d75d172850682c4b81dcf49f1bcda97a759"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/access_policy.go",
+      "startLine": 1,
+      "endLine": 59,
+      "provenance": "Go handwritten source",
+      "contentHash": "2c35d976033beb977425d8fdd8dbfd8164d20fa29a47b1fae9c7dc7233101204"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/copy_file_nfs_property.go",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "Go handwritten source",
+      "contentHash": "eb5a996cb2a5c1e3b71891fa85012853efdb7eaf504f03cc788701e511ffee01"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/copy_file_smb_options.go",
+      "startLine": 1,
+      "endLine": 121,
+      "provenance": "Go handwritten source",
+      "contentHash": "90922d070df435f69f75cf536c490a37097fbf4ed832536149adcb434128d332"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/exported.go",
+      "startLine": 1,
+      "endLine": 30,
+      "provenance": "Go handwritten source",
+      "contentHash": "9befcc30bcae9f90d3343c93383a749d582614bec3e29dbbae08b308ef74ebb7"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/file_permissions.go",
+      "startLine": 1,
+      "endLine": 35,
+      "provenance": "Go handwritten source",
+      "contentHash": "18cde1a7e1620e1fdc6d311d987e4fd621de37e150f5941b813b7bc077377120"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/nfs_property.go",
+      "startLine": 1,
+      "endLine": 43,
+      "provenance": "Go handwritten source",
+      "contentHash": "12c3aac1307746bd49a4d6fec23fb44e1950be2ba9fd6fc042e5fd0047e5b0f9"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/shared_key_credential.go",
+      "startLine": 1,
+      "endLine": 312,
+      "provenance": "Go handwritten source",
+      "contentHash": "204d0491cd89f32583d48ece9cb0d6a0b1a1d4488a479ca357d520e243d5513b"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/smb_property.go",
+      "startLine": 1,
+      "endLine": 151,
+      "provenance": "Go handwritten source",
+      "contentHash": "d788e283b87a8bb379e6d104d0f21e19195b0cb6526905e2200d2ed67bddf245"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/transfer_validation_option.go",
+      "startLine": 1,
+      "endLine": 116,
+      "provenance": "Go handwritten source",
+      "contentHash": "8ae6b6a80f35c672328864af2f09f8c7f0426a69113faa82fd6491f130bdcb6e"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/exported/user_delegation_credential.go",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Go handwritten source",
+      "contentHash": "bb85dd12d0f160b6f5ca6810c6d049d24171b3fd1d3e0811e957e03b598e2f4f"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/directory_client.go",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "Go handwritten source",
+      "contentHash": "fa3a94109b9fcb167da1bec8c367723da84e15e5c67fc68cb642958b865cf7a8"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/file_client.go",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "Go handwritten source",
+      "contentHash": "7c0f75a335e720d9c66363dd51e07f479d29d89cf1e901a8c6fbca2e1309d6f4"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/models.go",
+      "startLine": 1,
+      "endLine": 205,
+      "provenance": "Go handwritten source",
+      "contentHash": "588b78fc23a4230d568b57172d9b91817f28956e7e87ba664b1044df58972aec"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/options.go",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Go handwritten source",
+      "contentHash": "c3b9c77c34847fa9894caa914c7c0ed2f9efbb015100591758b66343a4802bf8"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/service_client.go",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "Go handwritten source",
+      "contentHash": "bd44c00de96fb9ef2bdd18200ebb9e00eff435d812864981aa19f1105ce127da"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/generated/share_client.go",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "Go handwritten source",
+      "contentHash": "17f626c5b72dc05be39b2e0d99c9112485a41b95e52c97882ef854587f1b16b4"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/shared/batch_transfer.go",
+      "startLine": 1,
+      "endLine": 103,
+      "provenance": "Go handwritten source",
+      "contentHash": "11df7cbfc7f39837a7552baca06b9562949519944098a4d668731aadf161e896"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/shared/bytes_writer.go",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "Go handwritten source",
+      "contentHash": "632587ab1530e101820314fffbc1470eab3d82a2d003a89672e63509bd95d3cf"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/shared/section_writer.go",
+      "startLine": 1,
+      "endLine": 50,
+      "provenance": "Go handwritten source",
+      "contentHash": "32dc045225795c3eb217840e2c621dbe0177b727ebfe4350369960d79007b217"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/shared/shared.go",
+      "startLine": 1,
+      "endLine": 242,
+      "provenance": "Go handwritten source",
+      "contentHash": "1d7c65947ab1366e18584a88d8f538ba5138ff0df2e33f7a18159ad06eeeb351"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/shared/structured_message.go",
+      "startLine": 1,
+      "endLine": 849,
+      "provenance": "Go handwritten source",
+      "contentHash": "592947b4ddd31e49c37cfa8d9d8b58648e2049f1e2686b0bfce22837590fe060"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/testcommon/clients_auth.go",
+      "startLine": 1,
+      "endLine": 227,
+      "provenance": "Go handwritten source",
+      "contentHash": "ca2bfc5254cea1ff936ac56bad44ebea32b35ea9fe27397a55566d4f81afbad7"
+    },
+    {
+      "path": "sdk/storage/azfile/internal/testcommon/common.go",
+      "startLine": 1,
+      "endLine": 144,
+      "provenance": "Go handwritten source",
+      "contentHash": "1df08cd3fbec66ab562014d654a0e3bca9288ab5398a29db577d8251732ee891"
+    },
+    {
+      "path": "sdk/storage/azfile/lease/constants.go",
+      "startLine": 1,
+      "endLine": 48,
+      "provenance": "Go handwritten source",
+      "contentHash": "d455bc32957fe2080258f81723b00d1f7d574025287fcdb3fb162b05ada726dd"
+    },
+    {
+      "path": "sdk/storage/azfile/lease/file_client.go",
+      "startLine": 1,
+      "endLine": 120,
+      "provenance": "Go handwritten source",
+      "contentHash": "1da527d39e258d9e4890de99284077fcb2b92d1e4100a1d764e1967ea36a6316"
+    },
+    {
+      "path": "sdk/storage/azfile/lease/models.go",
+      "startLine": 1,
+      "endLine": 171,
+      "provenance": "Go handwritten source",
+      "contentHash": "783cce9e7576eee31786c80804213927112ede02397433d2cae1c2a90d36bca6"
+    },
+    {
+      "path": "sdk/storage/azfile/lease/responses.go",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "Go handwritten source",
+      "contentHash": "5a56bccb1e51f3acc040b75fa6e1e4e6013a03734964ac03254723e327d159c3"
+    },
+    {
+      "path": "sdk/storage/azfile/lease/share_client.go",
+      "startLine": 1,
+      "endLine": 114,
+      "provenance": "Go handwritten source",
+      "contentHash": "a50d0f1677cb57ee86c9dbdb85dc078c072edb8ad92cb6b7c26f1e791ddc9bd7"
+    },
+    {
+      "path": "sdk/storage/azfile/sas/account.go",
+      "startLine": 1,
+      "endLine": 186,
+      "provenance": "Go handwritten source",
+      "contentHash": "2c3f9d08af4e02341587046fdf41847a4f98288ddaa87b3e165a6b9b7d18f15c"
+    },
+    {
+      "path": "sdk/storage/azfile/sas/query_params.go",
+      "startLine": 1,
+      "endLine": 416,
+      "provenance": "Go handwritten source",
+      "contentHash": "38b8c5db95520d2557cd9b7da81c697743a0e1d3537c8912c200691c252cdc37"
+    },
+    {
+      "path": "sdk/storage/azfile/sas/service.go",
+      "startLine": 1,
+      "endLine": 335,
+      "provenance": "Go handwritten source",
+      "contentHash": "3e79df5a8094ba1fc1224c1b71eddcc524518bc40273a289ec5d9600e2ba11f5"
+    },
+    {
+      "path": "sdk/storage/azfile/sas/url_parts.go",
+      "startLine": 1,
+      "endLine": 172,
+      "provenance": "Go handwritten source",
+      "contentHash": "85bb79c911a47cbd8a39c7a0564f3d20cfcba206583bd7abe9407f9b7320e8b3"
+    },
+    {
+      "path": "sdk/storage/azfile/service/client.go",
+      "startLine": 1,
+      "endLine": 268,
+      "provenance": "Go handwritten source",
+      "contentHash": "2d4748bf02a84c4cf6ccf5d8bb0571620d3de4b4110fd16a53fa8dab7c417878"
+    },
+    {
+      "path": "sdk/storage/azfile/service/constants.go",
+      "startLine": 1,
+      "endLine": 46,
+      "provenance": "Go handwritten source",
+      "contentHash": "40458fd30c389b0773b44f7e0997982339921082c2799693a46edd16d3dcf7aa"
+    },
+    {
+      "path": "sdk/storage/azfile/service/models.go",
+      "startLine": 1,
+      "endLine": 188,
+      "provenance": "Go handwritten source",
+      "contentHash": "7d99eb016c589a268fcc65e4474897266a9e0e9f7388a16d5c40b4552124d447"
+    },
+    {
+      "path": "sdk/storage/azfile/service/responses.go",
+      "startLine": 1,
+      "endLine": 27,
+      "provenance": "Go handwritten source",
+      "contentHash": "a7c395dd26519163e35d8a9a34a5de48a688fe24601ed4b40d60542a765ab4bc"
+    },
+    {
+      "path": "sdk/storage/azfile/share/client.go",
+      "startLine": 1,
+      "endLine": 347,
+      "provenance": "Go handwritten source",
+      "contentHash": "48ae8c7a3afcc12feb041e5d7d01c5e23bd2b1dfbf897a22ef0be700ca3f232e"
+    },
+    {
+      "path": "sdk/storage/azfile/share/constants.go",
+      "startLine": 1,
+      "endLine": 73,
+      "provenance": "Go handwritten source",
+      "contentHash": "938c58ffd6eadf6a341233739ec528292725d0ced66cc1a2fb39274e237e44c3"
+    },
+    {
+      "path": "sdk/storage/azfile/share/models.go",
+      "startLine": 1,
+      "endLine": 428,
+      "provenance": "Go handwritten source",
+      "contentHash": "98585c54bce8727461178afdabc315bf7d16e01efbdb94fae7fd55581866e409"
+    },
+    {
+      "path": "sdk/storage/azfile/share/responses.go",
+      "startLine": 1,
+      "endLine": 42,
+      "provenance": "Go handwritten source",
+      "contentHash": "10a3c1359f61dbd9d9e9ae2e9279f7d07033e283c3f74a1b1b8ca25267a274bf"
+    }
+  ]
+}

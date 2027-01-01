@@ -45,6 +45,15 @@ ignorePaths:
   # Round-trip proof fixtures are copied verbatim from azure-rest-api-specs
   # (Microsoft.Contoso) and carry randomized example data, not real words.
   - packages/typespec-azure-examples/test/roundtrip/fixtures/**
+  # SDK customization metrics generated scan state, inventory, tracking data, and review targets.
+  - eng/scripts/sdk-customization-metrics/state/**
+  - eng/scripts/sdk-customization-metrics/inventory/**
+  - eng/scripts/sdk-customization-metrics/tracker/**
+  - eng/scripts/sdk-customization-metrics/tracking/**
+  - eng/scripts/sdk-customization-metrics/reclassify/**
+  - eng/scripts/sdk-customization-metrics/review-targets/**
+  - eng/scripts/sdk-customization-metrics/guidelines/patterns.json
+  - eng/scripts/sdk-customization-metrics/azure/package-lock.json
 useGitignore: true
 enableFiletypes:
   - tsp
@@ -179,4 +188,32 @@ words:
   - iotest
   - mbcs
   - msan
+  # SDK customization metrics
+  - armx
+  - azadmin
+  - azappconfig
+  - azbatch
+  - azblob
+  - azlogs
+  - aznamespaces
+  - azopenai
+  - azpaged
+  - cbor
+  - deidentification
+  - devopsinfrastructure
+  - easm
+  - healthz
+  - iscai
+  - Maor
+  - pineconevectordb
+  - recased
+  - redeployments
+  - Renhe
+  - rereview
+  - sdkmetrics
+  - unjudged
+  - unpatterned
+  - unpool
+  - unreviewed
+  - unscanned
   - pkix

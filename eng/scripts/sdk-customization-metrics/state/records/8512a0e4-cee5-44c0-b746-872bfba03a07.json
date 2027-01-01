@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "8512a0e4-cee5-44c0-b746-872bfba03a07",
+  "observedAt": "2026-12-16T17:21:22.554Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cosmos/armcosmos/v4:module-v4",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cosmos/armcosmos/v4",
+    "moduleMajor": 4,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/resourcemanager/cosmos/armcosmos"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "3f6eb21053a083f6b54a6fc3a78baba9962c9fe5"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 143,
+    "eligibleFiles": 93,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/resourcemanager/cosmos/armcosmos/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cosmos/armcosmos/v4\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n)\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "af2af22895b60082f890e4dc86b03ea0271f2957b1d2536eb84b66c4ffd9663b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/cosmos/armcosmos/go.mod"
+    },
+    {
+      "path": "sdk/resourcemanager/cosmos/armcosmos/README.md",
+      "text": "# Azure Cosmos DB Module for Go\n\nThe `armcosmos` module provides operations for working with Azure Cosmos DB.\n\n[Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/cosmos/armcosmos)\n\n# Getting started\n\n## Prerequisites\n\n- an [Azure subscription](https://azure.microsoft.com/free/)\n- [Supported](https://aka.ms/azsdk/go/supported-versions) version of Go (You could download and install the latest version of Go from [here](https://go.dev/doc/install). It will replace the existing Go on your machine. If you want to install multiple Go versions on the same machine, you could refer this [doc](https://go.dev/doc/manage-install).)\n\n## Install the package\n\nThis project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.\n\nInstall the Azure Cosmos DB module:\n\n```sh\ngo get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/cosmos/armcosmos/v4\n```\n\n## Authorization\n\nWhen creating a client, you will need to provide a credential for authenticating with Azure Cosmos DB. The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.\n\n```go\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n```\n\nFor more information on authentication, please see the documentation for `azidentity` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity).\n\n## Client Factory\n\nAzure Cosmos DB module consists of one or more clients. We provide a client factory which could be used to create any client in this module.\n\n```go\nclientFactory, err := armcosmos.NewClientFactory(<subscription ID>, cred, nil)\n```\n\nYou can use `ClientOptions` in package `github.com/Azure/azure-sdk-for-go/sdk/azcore/arm` to set endpoint to connect with public and sovereign clouds as well as Azure Stack. For more information, please see the documentation for `azcore` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore).\n\n```go\noptions := arm.ClientOptions {\n    ClientOptions: azcore.ClientOptions {\n        Cloud: cloud.AzureChina,\n    },\n}\nclientFactory, err := armcosmos.NewClientFactory(<subscription ID>, cred, &options)\n```\n\n## Clients\n\nA client groups a set of related APIs, providing access to its functionality. Create one or more clients to access the APIs you require using client factory.\n\n```go\nclient := clientFactory.NewCassandraClustersClient()\n```\n\n## Fakes\n\nThe fake package contains types used for constructing in-memory fake servers used in unit tests.\nThis allows writing tests to cover various success/error conditions without the need for connecting to a live service.\n\nPlease see https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/samples/fakes for details and examples on how to use fakes.\n\n## More sample code\n\n- [Cassandra](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/cassandra)\n- [Cosmos DB](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/cosmosdb)\n- [Gremlin](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/gremlin)\n- [Mongo DB](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/mongodb)\n- [Sql](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/sql)\n- [Table](https://aka.ms/azsdk/go/mgmt/samples?path=sdk/resourcemanager/cosmos/table)\n\n## Major Version Upgrade\n\nGo uses [semantic import versioning](https://github.com/golang/go/wiki/Modules#semantic-import-versioning) to ensure a good backward compatibility for modules. For Azure Go management SDK, we usually upgrade module version according to cooresponding service's API version. Regarding it could be a complicated experience for major version upgrade, we will try our best to keep the SDK API stable and release new version in backward compatible way. However, if any unavoidable breaking changes and a new major version releases for SDK modules, you could use these commands under your module folder to upgrade:\n\n```sh\ngo install github.com/icholy/gomajor@latest\ngomajor get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute@latest\n```\n\n## Provide Feedback\n\nIf you encounter bugs or have suggestions, please\n[open an issue](https://github.com/Azure/azure-sdk-for-go/issues) and assign the `Cosmos DB` label.\n\n# Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit [https://cla.microsoft.com](https://cla.microsoft.com).\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately (e.g., label,\ncomment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the\n[Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\nFor more information, see the\n[Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)\nor contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any\nadditional questions or comments.\n",
+      "contentHash": "d520adbb01ee6bdd8470c27ff51994de8d6fd9e5473bdb703642f7b7bd3ad6a2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/cosmos/armcosmos/README.md"
+    },
+    {
+      "path": "sdk/resourcemanager/cosmos/armcosmos/tsp-location.yaml",
+      "text": "directory: specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB\ncommit: 75484392d3e5630f643bdf4a733006b1103ba1b0\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "4f27e4fb718f93561ab3bd7b1fa3f136502663f6613a646a7bf1b3890e9fff4d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/cosmos/armcosmos/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

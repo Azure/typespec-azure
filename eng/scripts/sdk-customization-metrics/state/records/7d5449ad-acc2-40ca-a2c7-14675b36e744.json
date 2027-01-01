@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "7d5449ad-acc2-40ca-a2c7-14675b36e744",
+  "observedAt": "2026-12-16T17:20:19.419Z",
+  "identity": "javascript:@azure/provisioning-cosmosdb:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/provisioning-cosmosdb",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/cosmosdb/provisioning-cosmosdb"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "35d9e1e2fd55f7a7bda7bf7f9f42f546854f5ff7",
+    "jsLayout": "none"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 259,
+    "eligibleFiles": 9,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/cosmosdb/provisioning-cosmosdb/package.json",
+      "text": "{\n  \"name\": \"@azure/provisioning-cosmosdb\",\n  \"version\": \"1.0.0-beta.1\",\n  \"description\": \"Azure Provisioning constructs for cosmosdb\",\n  \"sdk-type\": \"provisioning\",\n  \"autoPublish\": false,\n  \"type\": \"module\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./types\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/types.d.ts\",\n        \"default\": \"./dist/browser/types.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/types.d.ts\",\n        \"default\": \"./dist/esm/types.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/types.d.ts\",\n        \"default\": \"./dist/commonjs/types.js\"\n      }\n    }\n  },\n  \"files\": [\n    \"dist/\",\n    \"LICENSE\",\n    \"README.md\",\n    \"CHANGELOG.md\"\n  ],\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"keywords\": [\n    \"azure\",\n    \"cloud\",\n    \"infrastructure\",\n    \"cosmosdb\",\n    \"provisioning\"\n  ],\n  \"sideEffects\": true,\n  \"author\": \"Microsoft Corporation\",\n  \"license\": \"MIT\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/cosmosdb/provisioning-cosmosdb\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/cosmosdb/provisioning-cosmosdb/README.md\",\n  \"prettier\": \"@azure/eslint-plugin-azure-sdk/prettier.json\",\n  \"dependencies\": {\n    \"@azure/provisioning-core\": \"catalog:\",\n    \"tslib\": \"catalog:\"\n  },\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"echo Skipped.\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"clean\": \"rimraf --glob dist dist-* temp types *.tgz *.log\",\n    \"execute:samples\": \"echo skipped\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"lint\": \"eslint package.json src\",\n    \"lint:fix\": \"eslint package.json src --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"tsc -b --noEmit && npm run test:node && npm run test:browser\",\n    \"test:browser\": \"echo Skipped.\",\n    \"test:node\": \"dev-tool run test:vitest --no-test-proxy\",\n    \"typecheck\": \"tsc -p config/tsconfig.test.node.json --noEmit\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"devDependencies\": {\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  }\n}\n",
+      "contentHash": "3398f09ae1c954a43c8b659ab6495b8449d188fa2519c5c7aab7e17d63271a11",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/cosmosdb/provisioning-cosmosdb/package.json"
+    },
+    {
+      "path": "sdk/cosmosdb/provisioning-cosmosdb/README.md",
+      "text": "# Azure Document DB provisioning library for JavaScript\n\n`@azure/provisioning-cosmosdb` provides typed Azure Document DB resources for authoring pre-deployment infrastructure definitions.\nCreating or editing these definitions does not create or modify live Azure resources.\n\n## Getting started\n\nInstall the service library and the core authoring library with npm:\n\n```sh\nnpm install @azure/provisioning-cosmosdb @azure/provisioning-core\n```\n\n1. Create a `Stack` using `@azure/provisioning-core` and define the resource's parent context.\n2. Import resource classes from `@azure/provisioning-cosmosdb` and add them to your definition with their required properties.\n3. Serialize the definition using `@azure/provisioning-core/serialization`.\n\n```ts snippet:ReadmeSampleCreateDatabaseAccount\nimport { Stack } from \"@azure/provisioning-core\";\nimport { DatabaseAccount } from \"@azure/provisioning-cosmosdb\";\nimport { serialize } from \"@azure/provisioning-core/serialization\";\n\nconst stack = new Stack(\"cosmosdb-deployment\", {\n  targetScope: \"resourceGroup\",\n  location: \"eastus\",\n});\nconst account = new DatabaseAccount(stack, {\n  name: \"my-unique-cosmosdb-account\",\n  location: \"eastus\",\n  kind: \"GlobalDocumentDB\",\n  properties: {\n    databaseAccountOfferType: \"Standard\",\n    locations: [{ locationName: \"eastus\", failoverPriority: 0 }],\n    disableLocalAuth: true,\n  },\n});\nstack.outputs.add(\"accountId\", \"string\", account.id);\nconsole.log(JSON.stringify(serialize(stack), null, 2));\n```\n\nSee the [core library documentation](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/provisioning-core/README.md) for the authoring model and serialization APIs.\n\n## Resource types\n\nResource classes are exported from `@azure/provisioning-cosmosdb`.\nShared model, input, and view types are available from `@azure/provisioning-cosmosdb/types`.\nUse `existing: true` in resource constructor properties to reference an existing resource instead of declaring a new one.\n\n## License\n\nThis library is licensed under the MIT License.\n",
+      "contentHash": "74f8845764d0668b300ae8cfd87c1081f4b06dd65aef9992f785cd563cd33811",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/cosmosdb/provisioning-cosmosdb/README.md"
+    },
+    {
+      "path": "sdk/cosmosdb/provisioning-cosmosdb/tsp-location.yaml",
+      "text": "directory: specification/cosmos-db/resource-manager/Microsoft.DocumentDB/DocumentDB\ncommit: 4f58555f7ad06eede1bc41d3235c3732982fdfc3\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/provisioning-emitter-package.json",
+      "contentHash": "b8c3b8cc3edef09f717a0ada53b96923b750477f2f62b18effc982abe3c770b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/cosmosdb/provisioning-cosmosdb/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

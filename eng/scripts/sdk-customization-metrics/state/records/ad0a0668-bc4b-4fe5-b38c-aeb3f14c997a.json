@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "ad0a0668-bc4b-4fe5-b38c-aeb3f14c997a",
+  "observedAt": "2026-12-16T17:19:27.498Z",
+  "identity": "dotnet:azure.provisioning.servicegroups:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.ServiceGroups",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/servicegroups/Azure.Provisioning.ServiceGroups"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "71bf370bec5f8ab57715e5d4604b12702d792c03"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 23,
+    "eligibleFiles": 13,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/servicegroups/Azure.Provisioning.ServiceGroups/README.md",
+      "text": "# Azure Provisioning ServiceGroups client library for .NET\n\nAzure.Provisioning.ServiceGroups simplifies declarative resource provisioning in .NET.\nService groups organize resources, resource groups, subscriptions, and other service groups into a hierarchy.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.ServiceGroups --prerelease\n```\n\n### Prerequisites\n\nYou need an [Azure subscription](https://azure.microsoft.com/free/dotnet/) and\npermissions to create service groups and deploy resources at tenant scope.\n\n### Authenticate the client\n\nDefining infrastructure and compiling it to Bicep does not require authentication.\nDeploying the resulting template requires an authenticated Azure identity with\nthe appropriate tenant-level permissions.\n\n## Key concepts\n\nThis library lets you describe infrastructure declaratively in .NET and compile\nit into Bicep for deployment. Service groups are tenant-scoped resources, so set\n`Infrastructure.TargetScope` to `DeploymentScope.Tenant`. They do not require a location.\n\n## Examples\n\n### Create a service group\n\n```C# Snippet:ServiceGroupsBasic\nInfrastructure infra = new()\n{\n    TargetScope = DeploymentScope.Tenant,\n};\n\nServiceGroup group =\n    new(nameof(group), ServiceGroup.ResourceVersions.V2026_08_01)\n    {\n        Name = \"sample-service-group\",\n        Properties = new ServiceGroupProperties\n        {\n            DisplayName = \"Sample service group\",\n            AttributesCriticality = 2,\n        },\n        Tags = { [\"environment\"] = \"test\" },\n    };\ninfra.Add(group);\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- For deployment authorization failures, verify that your identity has the required tenant-level permissions.\n\n## Next steps\n\nSee the [Azure.Provisioning documentation](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/provisioning/Azure.Provisioning)\nfor details about compiling and deploying infrastructure.\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately. Follow the\ninstructions provided by the bot. You will only need to do this once across\nall repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any additional questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "212eafa20938a3dddaa1e94c4d712a793c4f18c85b8e680b240a6b1698d007a4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/servicegroups/Azure.Provisioning.ServiceGroups/README.md"
+    },
+    {
+      "path": "sdk/servicegroups/Azure.Provisioning.ServiceGroups/src/Azure.Provisioning.ServiceGroups.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.ServiceGroups simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "a1ee7dca50ff9aaa3385ce6e5597fa3ebaa822b60bbf8e45db3e9f9a3acf58ee",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/servicegroups/Azure.Provisioning.ServiceGroups/src/Azure.Provisioning.ServiceGroups.csproj"
+    },
+    {
+      "path": "sdk/servicegroups/Azure.Provisioning.ServiceGroups/tsp-location.yaml",
+      "text": "directory: specification/management/resource-manager/Microsoft.Management/ServiceGroups\ncommit: cbefc436fe1c4fcd1520c78a9b332bedf1c2ced4\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: []\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\n",
+      "contentHash": "1ecd8c2ad1c3115007f132ac310156014c342779e0d31cc35ba91a497993aad7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/servicegroups/Azure.Provisioning.ServiceGroups/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

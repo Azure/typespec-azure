@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "91e42c39-091f-4c98-813a-a4c57e1be796",
+  "observedAt": "2026-12-16T17:19:05.533Z",
+  "identity": "dotnet:azure.provisioning.resourceconnector:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.ResourceConnector",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/resourceconnector/Azure.Provisioning.ResourceConnector"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "74096fdc5d4159db3f6144d82efa8a6e8104dedf"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 29,
+    "eligibleFiles": 19,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/resourceconnector/Azure.Provisioning.ResourceConnector/README.md",
+      "text": "# Azure Provisioning Resource Connector client library for .NET\n\nAzure.Provisioning.ResourceConnector simplifies declarative resource provisioning for Azure Resource Connector in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.ResourceConnector --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the client\n\n## Key concepts\n\nThis library allows you to define Azure Resource Connector appliances declaratively in .NET and compile them into Bicep templates for deployment to Azure.\n\n## Examples\n\n### Create a Resource Connector appliance\n\nThe following example defines an appliance with infrastructure configuration and a system-assigned identity.\n\n```C# Snippet:ResourceConnectorBasic\nInfrastructure infra = new();\n\nResourceConnectorAppliance appliance =\n    new(nameof(appliance), ResourceConnectorAppliance.ResourceVersions.V2022_10_27)\n    {\n        Name = \"my-appliance\",\n        Distro = ApplianceDistro.AksEdge,\n        InfrastructureConfigProvider = ApplianceProvider.VMware,\n        Identity = new ManagedServiceIdentity\n        {\n            ManagedServiceIdentityType = ManagedServiceIdentityType.SystemAssigned,\n        },\n        Tags = { [\"environment\"] = \"test\" },\n    };\ninfra.Add(appliance);\n\ninfra.Add(new ProvisioningOutput(\"applianceId\", typeof(string)) { Value = appliance.Id });\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nSee the [Azure.Provisioning documentation](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/provisioning/Azure.Provisioning) for more information about building and deploying infrastructure.\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc].\nFor more information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "2f0239c80c7f84bad95870528acdbd282a48c3b8a0ebea69c22847ec4d28991c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourceconnector/Azure.Provisioning.ResourceConnector/README.md"
+    },
+    {
+      "path": "sdk/resourceconnector/Azure.Provisioning.ResourceConnector/src/Azure.Provisioning.ResourceConnector.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.ResourceConnector simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "7ad8d6a4d967a34aca04fcd667fb6136435fdeb77c23a66425d4bdab596cce81",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourceconnector/Azure.Provisioning.ResourceConnector/src/Azure.Provisioning.ResourceConnector.csproj"
+    },
+    {
+      "path": "sdk/resourceconnector/Azure.Provisioning.ResourceConnector/tsp-location.yaml",
+      "text": "directory: specification/resourceconnector/resource-manager/Microsoft.ResourceConnector/ResourceConnector\ncommit: 2068051cf0e255e16ad053b710f12876ed2d0301\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\"\n",
+      "contentHash": "c002678036785906fc3fcaa4d8f4d7bd78bbfc45483a11c2c10f4cafad8bde03",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/resourceconnector/Azure.Provisioning.ResourceConnector/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "be35f8e5-ef69-49a8-bcde-be3acd4ab6fc",
+  "observedAt": "2026-12-16T17:19:03.034Z",
+  "identity": "dotnet:azure.provisioning.relationships:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.Provisioning.Relationships",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/relationships/Azure.Provisioning.Relationships"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "dc6138af9753e921a091a7ea9ffb06df6d7bcbcb"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 27,
+    "eligibleFiles": 17,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/relationships/Azure.Provisioning.Relationships/README.md",
+      "text": "# Azure Provisioning Relationships client library for .NET\n\nAzure.Provisioning.Relationships simplifies declarative resource provisioning for Azure resource relationships in .NET.\n\n## Getting started\n\n### Install the package\n\nInstall the client library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.Provisioning.Relationships --prerelease\n```\n\n### Prerequisites\n\nYou must have an [Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the client\n\n## Key concepts\n\nThis library allows you to define relationships between Azure resources declaratively in .NET. Build an `Infrastructure` definition to generate Bicep, then deploy it using Azure Developer CLI or Azure Resource Manager.\n\nRelationships are extension resources scoped to an existing resource. A dependency relationship identifies a target resource on which the scoped resource depends.\n\n## Examples\n\n### Create a dependency relationship\n\nThe following example creates two managed identities and defines a dependency between them.\n\n```C# Snippet:RelationshipsBasic\nInfrastructure infra = new();\n\nUserAssignedIdentity source = new(nameof(source), \"2023-01-31\")\n{\n    Name = \"source-identity\",\n};\ninfra.Add(source);\n\nUserAssignedIdentity target = new(nameof(target), \"2023-01-31\")\n{\n    Name = \"target-identity\",\n};\ninfra.Add(target);\n\nDependencyOfRelationship relationship =\n    new(nameof(relationship), DependencyOfRelationship.ResourceVersions.V2026_08_01)\n    {\n        Name = \"dependency\",\n        Scope = source,\n        Properties = new DependencyOfRelationshipProperties\n        {\n            TargetId = target.Id,\n        },\n    };\ninfra.Add(relationship);\n```\n\n## Troubleshooting\n\n- File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n- Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nSee the [Azure.Provisioning documentation](https://github.com/Azure/azure-sdk-for-net/tree/main/sdk/provisioning/Azure.Provisioning) for more information about defining and deploying infrastructure.\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing guide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether you need to provide a CLA and decorate the PR appropriately. You will only need to do this once across all repositories using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For more information, see the [Code of Conduct FAQ][coc_faq] or contact <opencode@microsoft.com> with any additional questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/\n",
+      "contentHash": "605272cdd34c0e2711cdae04f48486228ee80ec510d3cbfb5eb18fcb8831d2ad",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/relationships/Azure.Provisioning.Relationships/README.md"
+    },
+    {
+      "path": "sdk/relationships/Azure.Provisioning.Relationships/src/Azure.Provisioning.Relationships.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <Description>Azure.Provisioning.Relationships simplifies declarative resource provisioning in .NET.</Description>\n    <Version>1.0.0-beta.2</Version>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <PackageReference Include=\"Azure.Provisioning\" />\n  </ItemGroup>\n\n</Project>\n",
+      "contentHash": "a76cb2b02643bb5491a112780511dff2365cdfc5a6c6bbb4853de3133cd56c07",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/relationships/Azure.Provisioning.Relationships/src/Azure.Provisioning.Relationships.csproj"
+    },
+    {
+      "path": "sdk/relationships/Azure.Provisioning.Relationships/tsp-location.yaml",
+      "text": "directory: specification/relationships/resource-manager/Microsoft.Relationships/Relationships\ncommit: e7033e2667978fd743913e997c0f7a6f3ef3083f\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-provisioning-emitter-package.json\n",
+      "contentHash": "e15c3e80e11d03c5795ddfdfb5d514488d5fd3ead7639a4cafce52a97168f811",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/relationships/Azure.Provisioning.Relationships/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

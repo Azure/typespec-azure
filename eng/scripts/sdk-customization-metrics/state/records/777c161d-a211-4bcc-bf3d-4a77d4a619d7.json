@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "id": "777c161d-a211-4bcc-bf3d-4a77d4a619d7",
+  "observedAt": "2026-12-16T23:01:30.775Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2:module-v2",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2",
+    "moduleMajor": 2,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/data/azappconfig"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "f0b5c55b156bffdbfd3151d73145bd717db61ee7"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 43,
+    "eligibleFiles": 23,
+    "capturedFiles": 6,
+    "skipped": [
+      {
+        "path": "sdk/data/azappconfig/internal/exported/sync_token.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/internal/querynormalization/policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/internal/synctoken/cache.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/internal/synctoken/policy.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/options.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/response_types.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/setting_selector.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/setting.go",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/data/azappconfig/snapshot.go",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/data/azappconfig/internal/generated/custom_client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage generated\n\nimport (\n\t\"context\"\n\t\"net/http\"\n\t\"strings\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/tracing\"\n)\n\nfunc NewAzureAppConfigurationClient(endpoint string, client *azcore.Client) *AzureAppConfigurationClient {\n\treturn &AzureAppConfigurationClient{\n\t\tinternal: client,\n\t\tendpoint: endpoint,\n\t}\n}\n\nfunc (a *AzureAppConfigurationClient) Pipeline() runtime.Pipeline {\n\treturn a.internal.Pipeline()\n}\n\nfunc (a *AzureAppConfigurationClient) Tracer() tracing.Tracer {\n\treturn a.internal.Tracer()\n}\n\nfunc (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithNextLinks(options *AzureAppConfigurationClientGetKeyValuesOptions) *runtime.Pager[AzureAppConfigurationClientGetKeyValuesResponse] {\n\tif options == nil {\n\t\toptions = &AzureAppConfigurationClientGetKeyValuesOptions{}\n\t}\n\treturn newPagerWithNextLinks(client, options.AcceptDatetime,\n\t\tfunc(ctx context.Context) (*policy.Request, error) {\n\t\t\treturn client.getKeyValuesCreateRequest(ctx, options)\n\t\t},\n\t\tclient.getKeyValuesHandleResponse,\n\t\tfunc(page AzureAppConfigurationClientGetKeyValuesResponse) *string { return page.NextLink },\n\t)\n}\n\nfunc (client *AzureAppConfigurationClient) NewGetRevisionsPagerWithNextLinks(options *AzureAppConfigurationClientGetRevisionsOptions) *runtime.Pager[AzureAppConfigurationClientGetRevisionsResponse] {\n\tif options == nil {\n\t\toptions = &AzureAppConfigurationClientGetRevisionsOptions{}\n\t}\n\treturn newPagerWithNextLinks(client, options.AcceptDatetime,\n\t\tfunc(ctx context.Context) (*policy.Request, error) {\n\t\t\treturn client.getRevisionsCreateRequest(ctx, options)\n\t\t},\n\t\tclient.getRevisionsHandleResponse,\n\t\tfunc(page AzureAppConfigurationClientGetRevisionsResponse) *string { return page.NextLink },\n\t)\n}\n\nfunc (client *AzureAppConfigurationClient) NewGetSnapshotsPagerWithNextLinks(options *AzureAppConfigurationClientGetSnapshotsOptions) *runtime.Pager[AzureAppConfigurationClientGetSnapshotsResponse] {\n\treturn newPagerWithNextLinks(client, nil,\n\t\tfunc(ctx context.Context) (*policy.Request, error) {\n\t\t\treturn client.getSnapshotsCreateRequest(ctx, options)\n\t\t},\n\t\tclient.getSnapshotsHandleResponse,\n\t\tfunc(page AzureAppConfigurationClientGetSnapshotsResponse) *string { return page.NextLink },\n\t)\n}\n\n// The service can return endpoint-relative next links, which the generated pagers don't resolve.\nfunc newPagerWithNextLinks[T any](client *AzureAppConfigurationClient, acceptDatetime *string, createRequest func(context.Context) (*policy.Request, error), handleResponse func(*http.Response) (T, error), getNextLink func(T) *string) *runtime.Pager[T] {\n\treturn runtime.NewPager(runtime.PagingHandler[T]{\n\t\tMore: func(page T) bool {\n\t\t\tnextLink := getNextLink(page)\n\t\t\treturn nextLink != nil && *nextLink != \"\"\n\t\t},\n\t\tFetcher: func(ctx context.Context, page *T) (T, error) {\n\t\t\tnextLink := \"\"\n\t\t\tif page != nil {\n\t\t\t\tnextLink = *getNextLink(*page)\n\t\t\t}\n\t\t\tresp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, createRequest, &runtime.FetcherForNextLinkOptions{\n\t\t\t\tNextReq: client.nextPageRequest(http.MethodGet, acceptDatetime, azcore.MatchConditions{}),\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\tvar zero T\n\t\t\t\treturn zero, err\n\t\t\t}\n\t\t\treturn handleResponse(resp)\n\t\t},\n\t})\n}\n\n// copy of NewGetKeyValuesPager with slice of match conditions and other tweaks\nfunc (client *AzureAppConfigurationClient) NewGetKeyValuesPagerWithMatchConditions(matchConditions []azcore.MatchConditions, options *AzureAppConfigurationClientGetKeyValuesOptions) *runtime.Pager[AzureAppConfigurationClientGetKeyValuesResponse] {\n\treturn runtime.NewPager(runtime.PagingHandler[AzureAppConfigurationClientGetKeyValuesResponse]{\n\t\tMore: func(page AzureAppConfigurationClientGetKeyValuesResponse) bool {\n\t\t\treturn page.NextLink != nil && len(*page.NextLink) > 0\n\t\t},\n\t\tFetcher: func(ctx context.Context, page *AzureAppConfigurationClientGetKeyValuesResponse) (AzureAppConfigurationClientGetKeyValuesResponse, error) {\n\t\t\tcurCondition := azcore.MatchConditions{}\n\t\t\tif len(matchConditions) > 0 {\n\t\t\t\tcurCondition = matchConditions[0]\n\t\t\t\tmatchConditions = matchConditions[1:]\n\t\t\t}\n\t\t\toptions.IfMatch = (*string)(curCondition.IfMatch)\n\t\t\toptions.IfNoneMatch = (*string)(curCondition.IfNoneMatch)\n\t\t\tnextLink := \"\"\n\t\t\tif page != nil {\n\t\t\t\tnextLink = *page.NextLink\n\t\t\t}\n\t\t\tresp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, func(ctx context.Context) (*policy.Request, error) {\n\t\t\t\treturn client.getKeyValuesCreateRequest(ctx, options)\n\t\t\t}, &runtime.FetcherForNextLinkOptions{\n\t\t\t\tNextReq:     client.nextPageRequest(http.MethodGet, options.AcceptDatetime, curCondition),\n\t\t\t\tStatusCodes: []int{http.StatusNotModified},\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn AzureAppConfigurationClientGetKeyValuesResponse{}, err\n\t\t\t}\n\t\t\treturn client.getKeyValuesHandleResponseWithLinkHeader(resp)\n\t\t},\n\t})\n}\n\nfunc (a *AzureAppConfigurationClient) getKeyValuesHandleResponseWithLinkHeader(resp *http.Response) (AzureAppConfigurationClientGetKeyValuesResponse, error) {\n\tresult, err := a.getKeyValuesHandleResponse(resp)\n\tif err == nil && result.NextLink == nil {\n\t\tresult.NextLink = nextLinkFromHeader(resp.Header)\n\t}\n\treturn result, err\n}\n\n// CheckKeyValuesPagerResponse is a custom response type for paginated HEAD requests.\n// It wraps the generated CheckKeyValuesResponse and adds NextLink for pagination support.\ntype CheckKeyValuesPagerResponse struct {\n\tAzureAppConfigurationClientCheckKeyValuesResponse\n\n\t// NextLink contains the URL for the next page, parsed from the Link header response.\n\tNextLink *string\n}\n\n// NewCheckKeyValuesPagerWithMatchConditions uses HEAD requests (CheckKeyValues) for bandwidth optimization.\n// Returns only ETag and SyncToken headers without response body, useful for detecting changes during watch/refresh.\nfunc (client *AzureAppConfigurationClient) NewCheckKeyValuesPagerWithMatchConditions(matchConditions []azcore.MatchConditions, options *AzureAppConfigurationClientCheckKeyValuesOptions) *runtime.Pager[CheckKeyValuesPagerResponse] {\n\treturn runtime.NewPager(runtime.PagingHandler[CheckKeyValuesPagerResponse]{\n\t\tMore: func(page CheckKeyValuesPagerResponse) bool {\n\t\t\treturn page.NextLink != nil && len(*page.NextLink) > 0\n\t\t},\n\t\tFetcher: func(ctx context.Context, page *CheckKeyValuesPagerResponse) (CheckKeyValuesPagerResponse, error) {\n\t\t\tcurCondition := azcore.MatchConditions{}\n\t\t\tif len(matchConditions) > 0 {\n\t\t\t\tcurCondition = matchConditions[0]\n\t\t\t\tmatchConditions = matchConditions[1:]\n\t\t\t}\n\t\t\toptions.IfMatch = (*string)(curCondition.IfMatch)\n\t\t\toptions.IfNoneMatch = (*string)(curCondition.IfNoneMatch)\n\t\t\tnextLink := \"\"\n\t\t\tif page != nil {\n\t\t\t\tnextLink = *page.NextLink\n\t\t\t}\n\t\t\tresp, err := runtime.FetcherForNextLink(ctx, client.internal.Pipeline(), nextLink, func(ctx context.Context) (*policy.Request, error) {\n\t\t\t\treturn client.checkKeyValuesCreateRequest(ctx, options)\n\t\t\t}, &runtime.FetcherForNextLinkOptions{\n\t\t\t\tNextReq:     client.nextPageRequest(http.MethodHead, options.AcceptDatetime, curCondition),\n\t\t\t\tStatusCodes: []int{http.StatusNotModified},\n\t\t\t})\n\t\t\tif err != nil {\n\t\t\t\treturn CheckKeyValuesPagerResponse{}, err\n\t\t\t}\n\t\t\treturn client.checkKeyValuesHandleResponseWithLinkHeader(resp)\n\t\t},\n\t})\n}\n\nfunc (a *AzureAppConfigurationClient) checkKeyValuesHandleResponseWithLinkHeader(resp *http.Response) (CheckKeyValuesPagerResponse, error) {\n\tgenResult, err := a.checkKeyValuesHandleResponse(resp)\n\tif err != nil {\n\t\treturn CheckKeyValuesPagerResponse{}, err\n\t}\n\n\treturn CheckKeyValuesPagerResponse{\n\t\tAzureAppConfigurationClientCheckKeyValuesResponse: genResult,\n\t\tNextLink: nextLinkFromHeader(resp.Header),\n\t}, nil\n}\n\n// CreateSnapshot exports internal createSnapshot\nfunc (a *AzureAppConfigurationClient) CreateSnapshot(ctx context.Context, contentType CreateSnapshotRequestContentType, name string, entity Snapshot, options *AzureAppConfigurationClientBeginCreateSnapshotOptions) (*http.Response, error) {\n\treturn a.createSnapshot(ctx, contentType, name, entity, options)\n}\n\nfunc (client *AzureAppConfigurationClient) nextPageRequest(method string, acceptDatetime *string, conditions azcore.MatchConditions) func(context.Context, string) (*policy.Request, error) {\n\treturn func(ctx context.Context, nextLink string) (*policy.Request, error) {\n\t\treq, err := runtime.NewRequestForNextLink(ctx, method, client.endpoint, nextLink)\n\t\tif err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\th := req.Raw().Header\n\t\tif method == http.MethodGet {\n\t\t\th.Set(\"Accept\", \"application/json\")\n\t\t}\n\t\tif acceptDatetime != nil {\n\t\t\th.Set(\"Accept-Datetime\", *acceptDatetime)\n\t\t}\n\t\tif conditions.IfMatch != nil {\n\t\t\th.Set(\"If-Match\", string(*conditions.IfMatch))\n\t\t}\n\t\tif conditions.IfNoneMatch != nil {\n\t\t\th.Set(\"If-None-Match\", string(*conditions.IfNoneMatch))\n\t\t}\n\t\treturn req, nil\n\t}\n}\n\n// nextLinkFromHeader returns the rel=\"next\" target from the Link response headers, or nil if there isn't one.\n// Historical (Accept-Datetime) responses also include a rel=\"original\" link, either in the same header or a separate one:\n//\n//\tLink: </kv?key=a,b>; rel=\"original\", </kv?after=1>; rel=\"next\"\nfunc nextLinkFromHeader(h http.Header) *string {\n\tfor _, v := range h.Values(\"Link\") {\n\t\tfor _, link := range strings.Split(v, \"<\")[1:] {\n\t\t\tif target, params, ok := strings.Cut(link, \">\"); ok && strings.Contains(params, `rel=\"next\"`) {\n\t\t\t\treturn &target\n\t\t\t}\n\t\t}\n\t}\n\treturn nil\n}\n",
+      "contentHash": "cbe2cb5414b450d398bcdd7e1f6ed41604bd025b631efba0b274d2ba65f3b862",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/internal/generated/custom_client.go",
+      "startLine": 1,
+      "endLine": 227,
+      "kind": "unknown",
+      "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19"
+    },
+    {
+      "path": "sdk/data/azappconfig/client.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage azappconfig\n\nimport (\n\t\"context\"\n\t\"net/url\"\n\t\"reflect\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/audience\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/auth\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/generated\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/querynormalization\"\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/synctoken\"\n)\n\nconst timeFormat = time.RFC3339Nano\n\nconst (\n\tappConfigStagingDomain         = \"appconfig-staging.azure.com\"\n\tappConfigRegionalStagingDomain = \"appconfig-stage.azure.com\"\n\tdefaultAudience                = \"https://appconfig.azure.com\"\n)\n\n// Client is the struct for interacting with an Azure App Configuration instance.\ntype Client struct {\n\tappConfigClient *generated.AzureAppConfigurationClient\n\tcache           *synctoken.Cache\n}\n\n// ClientOptions are the configurable options on a Client.\ntype ClientOptions struct {\n\tazcore.ClientOptions\n}\n\n// NewClient returns a pointer to a Client object affinitized to an endpoint.\nfunc NewClient(endpoint string, cred azcore.TokenCredential, options *ClientOptions) (*Client, error) {\n\tu, err := url.Parse(endpoint)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\taudience := getAudience(u)\n\tif options != nil && !reflect.ValueOf(options.Cloud).IsZero() {\n\t\tif cfg, ok := options.Cloud.Services[ServiceName]; ok && cfg.Audience != \"\" {\n\t\t\taudience = cfg.Audience\n\t\t}\n\t}\n\n\treturn newClient(endpoint, runtime.NewBearerTokenPolicy(cred, []string{audience + \"/.default\"}, nil), options)\n}\n\nfunc getAudience(endpoint *url.URL) string {\n\thost := strings.ToLower(endpoint.Hostname())\n\t// Regional staging endpoints use \"appconfig-stage\" but share the staging audience.\n\tif strings.HasSuffix(host, \".\"+appConfigStagingDomain) || strings.HasSuffix(host, \".\"+appConfigRegionalStagingDomain) {\n\t\treturn \"https://\" + appConfigStagingDomain\n\t}\n\n\tlabels := strings.Split(host, \".\")\n\tfor i := len(labels) - 1; i >= 0; i-- {\n\t\tif labels[i] == \"appconfig\" || labels[i] == \"azconfig\" {\n\t\t\treturn \"https://\" + strings.Join(labels[i:], \".\")\n\t\t}\n\t}\n\n\treturn defaultAudience\n}\n\n// NewClientFromConnectionString parses the connection string and returns a pointer to a Client object.\nfunc NewClientFromConnectionString(connectionString string, options *ClientOptions) (*Client, error) {\n\tendpoint, credential, secret, err := auth.ParseConnectionString(connectionString)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn newClient(endpoint, auth.NewHMACPolicy(credential, secret), options)\n}\n\nfunc newClient(endpoint string, authPolicy policy.Policy, options *ClientOptions) (*Client, error) {\n\tif options == nil {\n\t\toptions = &ClientOptions{}\n\t}\n\n\taudienceConfigured := false\n\tif !reflect.ValueOf(options.Cloud).IsZero() {\n\t\tif cfg, ok := options.Cloud.Services[ServiceName]; ok && cfg.Audience != \"\" {\n\t\t\taudienceConfigured = true\n\t\t}\n\t}\n\n\tcache := synctoken.NewCache()\n\tclient, err := azcore.NewClient(moduleName, moduleVersion, runtime.PipelineOptions{\n\t\tPerRetry: []policy.Policy{querynormalization.NewPolicy(), authPolicy, synctoken.NewPolicy(cache), audience.NewAudienceErrorHandlingPolicy(audienceConfigured)},\n\t\tTracing: runtime.TracingOptions{\n\t\t\tNamespace: \"Microsoft.AppConfig\",\n\t\t},\n\t}, &options.ClientOptions)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn &Client{\n\t\tappConfigClient: generated.NewAzureAppConfigurationClient(endpoint, client),\n\t\tcache:           cache,\n\t}, nil\n}\n\n// SetSyncToken is used to set a sync token from an external source.\n// SyncTokens are required to be in the format \"<id>=<value>;sn=<sn>\".\n// Multiple SyncTokens must be comma delimited.\nfunc (c *Client) SetSyncToken(syncToken SyncToken) error {\n\treturn c.cache.Set(syncToken)\n}\n\n// AddSetting creates a configuration setting only if the setting does not already exist in the configuration store.\n//   - ctx controls the lifetime of the HTTP operation\n//   - key is the name of the setting to create\n//   - value is the value for the setting. pass nil if the setting doesn't have a value\n//   - options contains the optional values. can be nil\nfunc (c *Client) AddSetting(ctx context.Context, key string, value *string, options *AddSettingOptions) (AddSettingResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.AddSetting\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &AddSettingOptions{}\n\t}\n\n\tsetting := Setting{Key: &key, Value: value, Label: options.Label, ContentType: options.ContentType, Description: options.Description, Tags: options.Tags}\n\n\tetagAny := azcore.ETagAny\n\tkv, opts := setting.toGeneratedPutOptions(nil, &etagAny)\n\tresp, err := c.appConfigClient.PutKeyValue(ctx, generated.PutKeyValueRequestContentTypeApplicationJSON, *setting.Key, kv, &opts)\n\tif err != nil {\n\t\treturn AddSettingResponse{}, err\n\t}\n\n\treturn AddSettingResponse{\n\t\tSetting:   settingFromGenerated(resp.KeyValue),\n\t\tSyncToken: SyncToken(*resp.SyncToken),\n\t}, nil\n}\n\n// DeleteSetting deletes a configuration setting from the configuration store.\nfunc (c *Client) DeleteSetting(ctx context.Context, key string, options *DeleteSettingOptions) (DeleteSettingResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.DeleteSetting\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &DeleteSettingOptions{}\n\t}\n\n\tsetting := Setting{Key: &key, Label: options.Label}\n\n\tresp, err := c.appConfigClient.DeleteKeyValue(ctx, *setting.Key, setting.toGeneratedDeleteOptions(options.OnlyIfUnchanged))\n\tif err != nil {\n\t\treturn DeleteSettingResponse{}, err\n\t}\n\n\treturn DeleteSettingResponse{\n\t\tSetting:   settingFromGenerated(resp.KeyValue),\n\t\tSyncToken: SyncToken(*resp.SyncToken),\n\t}, nil\n}\n\n// GetSetting retrieves an existing configuration setting from the configuration store.\nfunc (c *Client) GetSetting(ctx context.Context, key string, options *GetSettingOptions) (GetSettingResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.GetSetting\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &GetSettingOptions{}\n\t}\n\n\tsetting := Setting{Key: &key, Label: options.Label}\n\n\tresp, err := c.appConfigClient.GetKeyValue(ctx, *setting.Key, setting.toGeneratedGetOptions(options.OnlyIfChanged, options.AcceptDateTime))\n\tif err != nil {\n\t\treturn GetSettingResponse{}, err\n\t}\n\n\treturn GetSettingResponse{\n\t\tSetting:      settingFromGenerated(resp.KeyValue),\n\t\tSyncToken:    SyncToken(*resp.SyncToken),\n\t\tLastModified: resp.LastModified,\n\t}, nil\n}\n\n// SetReadOnly sets an existing configuration setting to read only or read write state in the configuration store.\nfunc (c *Client) SetReadOnly(ctx context.Context, key string, isReadOnly bool, options *SetReadOnlyOptions) (SetReadOnlyResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.SetReadOnly\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &SetReadOnlyOptions{}\n\t}\n\n\tsetting := Setting{Key: &key, Label: options.Label}\n\n\tif isReadOnly {\n\t\tvar resp generated.AzureAppConfigurationClientPutLockResponse\n\t\tresp, err = c.appConfigClient.PutLock(ctx, *setting.Key, setting.toGeneratedPutLockOptions(options.OnlyIfUnchanged))\n\t\tif err == nil {\n\t\t\treturn SetReadOnlyResponse{\n\t\t\t\tSetting:   settingFromGenerated(resp.KeyValue),\n\t\t\t\tSyncToken: SyncToken(*resp.SyncToken),\n\t\t\t}, nil\n\t\t}\n\t} else {\n\t\tvar resp generated.AzureAppConfigurationClientDeleteLockResponse\n\t\tresp, err = c.appConfigClient.DeleteLock(ctx, *setting.Key, setting.toGeneratedDeleteLockOptions(options.OnlyIfUnchanged))\n\t\tif err == nil {\n\t\t\treturn SetReadOnlyResponse{\n\t\t\t\tSetting:   settingFromGenerated(resp.KeyValue),\n\t\t\t\tSyncToken: SyncToken(*resp.SyncToken),\n\t\t\t}, nil\n\t\t}\n\t}\n\n\treturn SetReadOnlyResponse{}, err\n}\n\n// SetSetting creates a configuration setting if it doesn't exist or overwrites the existing setting in the configuration store.\n//   - ctx controls the lifetime of the HTTP operation\n//   - key is the name of the setting to create\n//   - value is the value for the setting. pass nil if the setting doesn't have a value\n//   - options contains the optional values. can be nil\nfunc (c *Client) SetSetting(ctx context.Context, key string, value *string, options *SetSettingOptions) (SetSettingResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.SetSetting\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &SetSettingOptions{}\n\t}\n\n\tsetting := Setting{Key: &key, Value: value, Label: options.Label, ContentType: options.ContentType, Description: options.Description, Tags: options.Tags}\n\n\tkv, opts := setting.toGeneratedPutOptions(options.OnlyIfUnchanged, nil)\n\tresp, err := c.appConfigClient.PutKeyValue(ctx, generated.PutKeyValueRequestContentTypeApplicationJSON, *setting.Key, kv, &opts)\n\tif err != nil {\n\t\treturn SetSettingResponse{}, err\n\t}\n\n\treturn SetSettingResponse{\n\t\tSetting:   settingFromGenerated(resp.KeyValue),\n\t\tSyncToken: SyncToken(*resp.SyncToken),\n\t}, nil\n}\n\n// NewListRevisionsPager creates a pager that retrieves the revisions of one or more\n// configuration setting entities that match the specified setting selector.\nfunc (c *Client) NewListRevisionsPager(selector SettingSelector, options *ListRevisionsOptions) *runtime.Pager[ListRevisionsPageResponse] {\n\tpagerInternal := c.appConfigClient.NewGetRevisionsPagerWithNextLinks(selector.toGeneratedGetRevisions())\n\treturn runtime.NewPager(runtime.PagingHandler[ListRevisionsPageResponse]{\n\t\tMore: func(ListRevisionsPageResponse) bool {\n\t\t\treturn pagerInternal.More()\n\t\t},\n\t\tFetcher: func(ctx context.Context, cur *ListRevisionsPageResponse) (ListRevisionsPageResponse, error) {\n\t\t\tpage, err := pagerInternal.NextPage(ctx)\n\t\t\tif err != nil {\n\t\t\t\treturn ListRevisionsPageResponse{}, err\n\t\t\t}\n\n\t\t\tcss := make([]Setting, len(page.Items))\n\t\t\tfor i := range page.Items {\n\t\t\t\tcss[i] = settingFromGenerated(page.Items[i])\n\t\t\t}\n\n\t\t\treturn ListRevisionsPageResponse{\n\t\t\t\tSettings:  css,\n\t\t\t\tSyncToken: SyncToken(*page.SyncToken),\n\t\t\t}, nil\n\t\t},\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n}\n\n// NewListSettingsPager creates a pager that retrieves setting entities that match the specified setting selector.\nfunc (c *Client) NewListSettingsPager(selector SettingSelector, options *ListSettingsOptions) *runtime.Pager[ListSettingsPageResponse] {\n\tif options == nil {\n\t\toptions = &ListSettingsOptions{}\n\t}\n\tpagerInternal := c.appConfigClient.NewGetKeyValuesPagerWithMatchConditions(options.MatchConditions, selector.toGeneratedGetKeyValues())\n\treturn runtime.NewPager(runtime.PagingHandler[ListSettingsPageResponse]{\n\t\tMore: func(ListSettingsPageResponse) bool {\n\t\t\treturn pagerInternal.More()\n\t\t},\n\t\tFetcher: func(ctx context.Context, cur *ListSettingsPageResponse) (ListSettingsPageResponse, error) {\n\t\t\tpage, err := pagerInternal.NextPage(ctx)\n\t\t\tif err != nil {\n\t\t\t\treturn ListSettingsPageResponse{}, err\n\t\t\t}\n\t\t\tcss := make([]Setting, len(page.Items))\n\t\t\tfor i := range page.Items {\n\t\t\t\tcss[i] = settingFromGenerated(page.Items[i])\n\t\t\t}\n\n\t\t\treturn ListSettingsPageResponse{\n\t\t\t\tSettings:  css,\n\t\t\t\tETag:      (*azcore.ETag)(page.ETag),\n\t\t\t\tSyncToken: SyncToken(*page.SyncToken),\n\t\t\t}, nil\n\t\t},\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n}\n\n// NewCheckSettingsPager creates a pager that uses HEAD requests to efficiently check for changes\n// in configuration settings that match the specified setting selector.\nfunc (c *Client) NewCheckSettingsPager(selector SettingSelector, options *CheckSettingsOptions) *runtime.Pager[CheckSettingsPageResponse] {\n\tif options == nil {\n\t\toptions = &CheckSettingsOptions{}\n\t}\n\tpagerInternal := c.appConfigClient.NewCheckKeyValuesPagerWithMatchConditions(options.MatchConditions, selector.toGeneratedCheckKeyValues())\n\treturn runtime.NewPager(runtime.PagingHandler[CheckSettingsPageResponse]{\n\t\tMore: func(CheckSettingsPageResponse) bool {\n\t\t\treturn pagerInternal.More()\n\t\t},\n\t\tFetcher: func(ctx context.Context, cur *CheckSettingsPageResponse) (CheckSettingsPageResponse, error) {\n\t\t\tpage, err := pagerInternal.NextPage(ctx)\n\t\t\tif err != nil {\n\t\t\t\treturn CheckSettingsPageResponse{}, err\n\t\t\t}\n\n\t\t\tresp := CheckSettingsPageResponse{\n\t\t\t\tETag: (*azcore.ETag)(page.ETag),\n\t\t\t}\n\t\t\tif page.SyncToken != nil {\n\t\t\t\tresp.SyncToken = SyncToken(*page.SyncToken)\n\t\t\t}\n\t\t\treturn resp, nil\n\t\t},\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n}\n\n// NewListSnapshotsPager - Gets a list of key-value snapshots.\n//\n//   - options - NewListSnapshotsPagerOptions contains the optional parameters to retrieve a snapshot\n//     method.\nfunc (c *Client) NewListSnapshotsPager(options *ListSnapshotsOptions) *runtime.Pager[ListSnapshotsResponse] {\n\tvar opts *generated.AzureAppConfigurationClientGetSnapshotsOptions\n\tif options != nil {\n\t\topts = &generated.AzureAppConfigurationClientGetSnapshotsOptions{\n\t\t\tAfter:  options.After,\n\t\t\tName:   options.Name,\n\t\t\tSelect: options.Select,\n\t\t\tStatus: options.Status,\n\t\t}\n\t}\n\n\tssRespPager := c.appConfigClient.NewGetSnapshotsPagerWithNextLinks(opts)\n\n\treturn runtime.NewPager(runtime.PagingHandler[ListSnapshotsResponse]{\n\t\tMore: func(ListSnapshotsResponse) bool {\n\t\t\treturn ssRespPager.More()\n\t\t},\n\t\tFetcher: func(ctx context.Context, cur *ListSnapshotsResponse) (ListSnapshotsResponse, error) {\n\t\t\tpage, err := ssRespPager.NextPage(ctx)\n\t\t\tif err != nil {\n\t\t\t\treturn ListSnapshotsResponse{}, err\n\t\t\t}\n\n\t\t\tsnapshots := make([]Snapshot, len(page.Items))\n\n\t\t\tfor i := range page.Items {\n\t\t\t\tsnapshot := page.Items[i]\n\n\t\t\t\tconvertedFilters := make([]SettingFilter, len(snapshot.Filters))\n\t\t\t\tfor j := range snapshot.Filters {\n\t\t\t\t\tconvertedFilters[j] = SettingFilter{\n\t\t\t\t\t\tKeyFilter:   snapshot.Filters[j].Key,\n\t\t\t\t\t\tLabelFilter: snapshot.Filters[j].Label,\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\tsnapshots[i] = Snapshot{\n\t\t\t\t\tFilters:         convertedFilters,\n\t\t\t\t\tCompositionType: snapshot.CompositionType,\n\t\t\t\t\tDescription:     snapshot.Description,\n\t\t\t\t\tRetentionPeriod: snapshot.RetentionPeriod,\n\t\t\t\t\tTags:            snapshot.Tags,\n\t\t\t\t\tCreated:         snapshot.Created,\n\t\t\t\t\tETag:            (*azcore.ETag)(snapshot.Etag),\n\t\t\t\t\tExpires:         snapshot.Expires,\n\t\t\t\t\tItemsCount:      snapshot.ItemsCount,\n\t\t\t\t\tName:            snapshot.Name,\n\t\t\t\t\tSize:            snapshot.Size,\n\t\t\t\t\tStatus:          snapshot.Status,\n\t\t\t\t}\n\t\t\t}\n\n\t\t\treturn ListSnapshotsResponse{\n\t\t\t\tSnapshots: snapshots,\n\t\t\t\tSyncToken: SyncToken(*page.SyncToken),\n\t\t\t}, nil\n\t\t},\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n}\n\n// NewListSettingsForSnapshotPager\n//\n// - snapshotName - The name of the snapshot to list configuration settings for\n// - options - ListSettingsForSnapshotOptions contains the optional parameters to retrieve Snapshot configuration settings\nfunc (c *Client) NewListSettingsForSnapshotPager(snapshotName string, options *ListSettingsForSnapshotOptions) *runtime.Pager[ListSettingsForSnapshotResponse] {\n\tif options == nil {\n\t\toptions = &ListSettingsForSnapshotOptions{}\n\t}\n\n\tssRespPager := c.appConfigClient.NewGetKeyValuesPagerWithNextLinks(&generated.AzureAppConfigurationClientGetKeyValuesOptions{\n\t\tAcceptDatetime: options.AcceptDatetime,\n\t\tAfter:          options.After,\n\t\tIfMatch:        (*string)(options.IfMatch),\n\t\tIfNoneMatch:    (*string)(options.IfNoneMatch),\n\t\tSelect:         options.Select,\n\t\tSnapshot:       &snapshotName,\n\t\tKey:            &options.Key,\n\t\tLabel:          &options.Label,\n\t})\n\n\treturn runtime.NewPager(runtime.PagingHandler[ListSettingsForSnapshotResponse]{\n\t\tMore: func(ListSettingsForSnapshotResponse) bool {\n\t\t\treturn ssRespPager.More()\n\t\t},\n\t\tFetcher: func(ctx context.Context, cur *ListSettingsForSnapshotResponse) (ListSettingsForSnapshotResponse, error) {\n\t\t\tpage, err := ssRespPager.NextPage(ctx)\n\t\t\tif err != nil {\n\t\t\t\treturn ListSettingsForSnapshotResponse{}, err\n\t\t\t}\n\n\t\t\tsettings := make([]Setting, len(page.Items))\n\t\t\tfor i := range page.Items {\n\t\t\t\tsetting := page.Items[i]\n\n\t\t\t\tsettings[i] = settingFromGenerated(setting)\n\t\t\t}\n\n\t\t\treturn ListSettingsForSnapshotResponse{\n\t\t\t\tSettings:  settings,\n\t\t\t\tSyncToken: SyncToken(*page.SyncToken),\n\t\t\t}, nil\n\t\t},\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n}\n\n// BeginCreateSnapshot creates a snapshot of the configuration store.\n//\n// - snapshotName - The name of the snapshot to create.\n// - settingFilter - The filters to apply on the key-values.\n// - options - BeginCreateSnapshotOptions contains the optional parameters to create a Snapshot\nfunc (c *Client) BeginCreateSnapshot(ctx context.Context, snapshotName string, settingFilter []SettingFilter, options *BeginCreateSnapshotOptions) (*runtime.Poller[CreateSnapshotResponse], error) {\n\tif options == nil {\n\t\toptions = &BeginCreateSnapshotOptions{}\n\t}\n\n\tfilter := make([]generated.KeyValueFilter, len(settingFilter))\n\tfor i := range settingFilter {\n\t\tfilter[i] = generated.KeyValueFilter{\n\t\t\tKey:   settingFilter[i].KeyFilter,\n\t\t\tLabel: settingFilter[i].LabelFilter,\n\t\t}\n\t}\n\n\t// if no filters were specified, add an empty filter to mean \"all the things\"\n\tif len(filter) == 0 {\n\t\tfilter = append(filter, generated.KeyValueFilter{})\n\t}\n\n\tentity := generated.Snapshot{\n\t\tCompositionType: options.CompositionType,\n\t\tDescription:     options.Description,\n\t\tFilters:         filter,\n\t\tName:            &snapshotName,\n\t\tRetentionPeriod: options.RetentionPeriod,\n\t\tTags:            options.Tags,\n\t}\n\n\tif options.ResumeToken != \"\" {\n\t\treturn runtime.NewPollerFromResumeToken(options.ResumeToken, c.appConfigClient.Pipeline(), &runtime.NewPollerFromResumeTokenOptions[CreateSnapshotResponse]{\n\t\t\tTracer: c.appConfigClient.Tracer(),\n\t\t})\n\t}\n\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.BeginCreateSnapshot\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tresp, err := c.appConfigClient.CreateSnapshot(ctx, generated.CreateSnapshotRequestContentTypeApplicationJSON, snapshotName, entity, nil)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\tpoller, err := runtime.NewPoller(resp, c.appConfigClient.Pipeline(), &runtime.NewPollerOptions[CreateSnapshotResponse]{\n\t\tTracer: c.appConfigClient.Tracer(),\n\t})\n\treturn poller, err\n}\n\n// GetSnapshot gets a snapshot\n//\n// - snapshotName - The name of the snapshot to get.\n// - options - GetSnapshotOptions contains the optional parameters to get a snapshot\nfunc (c *Client) GetSnapshot(ctx context.Context, snapshotName string, options *GetSnapshotOptions) (GetSnapshotResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.GetSnapshot\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &GetSnapshotOptions{}\n\t}\n\n\tgetResp, err := c.appConfigClient.GetSnapshot(ctx, snapshotName, &generated.AzureAppConfigurationClientGetSnapshotOptions{\n\t\tIfMatch:     (*string)(options.IfMatch),\n\t\tIfNoneMatch: (*string)(options.IfNoneMatch),\n\t\tSelect:      options.Select,\n\t})\n\n\tif err != nil {\n\t\treturn GetSnapshotResponse{}, err\n\t}\n\n\tconvertedFilters := make([]SettingFilter, len(getResp.Filters))\n\tfor i := range getResp.Filters {\n\t\tconvertedFilters[i] = SettingFilter{\n\t\t\tKeyFilter:   getResp.Filters[i].Key,\n\t\t\tLabelFilter: getResp.Filters[i].Label,\n\t\t}\n\t}\n\n\tresp := GetSnapshotResponse{\n\t\tSnapshot: Snapshot{\n\t\t\tFilters:         convertedFilters,\n\t\t\tCompositionType: getResp.CompositionType,\n\t\t\tDescription:     getResp.Description,\n\t\t\tRetentionPeriod: getResp.RetentionPeriod,\n\t\t\tTags:            getResp.Tags,\n\t\t\tCreated:         getResp.Created,\n\t\t\tETag:            (*azcore.ETag)(getResp.Etag),\n\t\t\tExpires:         getResp.Expires,\n\t\t\tItemsCount:      getResp.ItemsCount,\n\t\t\tName:            getResp.Name,\n\t\t\tSize:            getResp.Size,\n\t\t\tStatus:          getResp.Status,\n\t\t},\n\t\tSyncToken: SyncToken(*getResp.SyncToken),\n\t\tLink:      getResp.Link,\n\t}\n\n\treturn resp, nil\n}\n\n// ArchiveSnapshot archives a snapshot\n//\n// - snapshotName - The name of the snapshot to archive.\n// - options - ArchiveSnapshotOptions contains the optional parameters to archive a snapshot\nfunc (c *Client) ArchiveSnapshot(ctx context.Context, snapshotName string, options *ArchiveSnapshotOptions) (ArchiveSnapshotResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.ArchiveSnapshot\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &ArchiveSnapshotOptions{}\n\t}\n\n\topts := updateSnapshotStatusOptions{\n\t\tIfMatch:     options.IfMatch,\n\t\tIfNoneMatch: options.IfNoneMatch,\n\t}\n\tresp, err := c.updateSnapshotStatus(ctx, snapshotName, generated.SnapshotStatusArchived, &opts)\n\n\tif err != nil {\n\t\treturn ArchiveSnapshotResponse{}, err\n\t}\n\n\treturn (ArchiveSnapshotResponse)(resp), nil\n}\n\n// RecoverSnapshot recovers a snapshot\n//\n// - snapshotName - The name of the snapshot to recover.\n// - options - RecoverSnapshotOptions contains the optional parameters to recover a snapshot\nfunc (c *Client) RecoverSnapshot(ctx context.Context, snapshotName string, options *RecoverSnapshotOptions) (RecoverSnapshotResponse, error) {\n\tvar err error\n\tctx, endSpan := runtime.StartSpan(ctx, \"Client.RecoverSnapshot\", c.appConfigClient.Tracer(), nil)\n\tdefer func() { endSpan(err) }()\n\n\tif options == nil {\n\t\toptions = &RecoverSnapshotOptions{}\n\t}\n\n\topts := updateSnapshotStatusOptions{\n\t\tIfMatch:     options.IfMatch,\n\t\tIfNoneMatch: options.IfNoneMatch,\n\t}\n\tresp, err := c.updateSnapshotStatus(ctx, snapshotName, generated.SnapshotStatusReady, &opts)\n\n\tif err != nil {\n\t\treturn RecoverSnapshotResponse{}, err\n\t}\n\n\treturn (RecoverSnapshotResponse)(resp), nil\n}\n\nfunc (c *Client) updateSnapshotStatus(ctx context.Context, snapshotName string, status SnapshotStatus, options *updateSnapshotStatusOptions) (updateSnapshotStatusResponse, error) {\n\tentity := generated.SnapshotUpdateParameters{\n\t\tStatus: &status,\n\t}\n\n\tupdateResp, err := c.appConfigClient.UpdateSnapshot(ctx, generated.UpdateSnapshotRequestContentTypeApplicationJSON, snapshotName, entity, &generated.AzureAppConfigurationClientUpdateSnapshotOptions{\n\t\tIfMatch:     (*string)(options.IfMatch),\n\t\tIfNoneMatch: (*string)(options.IfNoneMatch),\n\t})\n\n\tif err != nil {\n\t\treturn updateSnapshotStatusResponse{}, err\n\t}\n\n\tconvertedFilters := make([]SettingFilter, len(updateResp.Filters))\n\tfor i := range updateResp.Filters {\n\t\tconvertedFilters[i] = SettingFilter{\n\t\t\tKeyFilter:   updateResp.Filters[i].Key,\n\t\t\tLabelFilter: updateResp.Filters[i].Label,\n\t\t}\n\t}\n\n\tresp := updateSnapshotStatusResponse{\n\t\tSnapshot: Snapshot{\n\t\t\tFilters:         convertedFilters,\n\t\t\tCompositionType: updateResp.CompositionType,\n\t\t\tDescription:     updateResp.Description,\n\t\t\tRetentionPeriod: updateResp.RetentionPeriod,\n\t\t\tTags:            updateResp.Tags,\n\t\t\tCreated:         updateResp.Created,\n\t\t\tETag:            (*azcore.ETag)(updateResp.Etag),\n\t\t\tExpires:         updateResp.Expires,\n\t\t\tItemsCount:      updateResp.ItemsCount,\n\t\t\tName:            updateResp.Name,\n\t\t\tSize:            updateResp.Size,\n\t\t\tStatus:          updateResp.Status,\n\t\t},\n\t\tSyncToken: SyncToken(*updateResp.SyncToken),\n\t\tLink:      updateResp.Link,\n\t}\n\n\treturn resp, nil\n}\n",
+      "contentHash": "ef3ccd08a2308da449c24386f9235761ddfc34495549eb40a3f8991b65494680",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/client.go",
+      "startLine": 1,
+      "endLine": 658,
+      "kind": "unknown",
+      "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af"
+    },
+    {
+      "path": "sdk/data/azappconfig/cloud_config.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage azappconfig\n\nimport \"github.com/Azure/azure-sdk-for-go/sdk/azcore/cloud\"\n\n// ServiceName is the [cloud.ServiceName] for Azure App Configuration, used to identify the respective [cloud.ServiceConfiguration].\n//\n// NOTE: ServiceConfiguration omits the Endpoint as that's explicitly passed to client constructors.\nconst ServiceName cloud.ServiceName = \"data/azappconfig\"\n\nfunc init() {\n\tcloud.AzureChina.Services[ServiceName] = cloud.ServiceConfiguration{\n\t\tAudience: \"https://appconfig.azure.cn\",\n\t}\n\tcloud.AzureGovernment.Services[ServiceName] = cloud.ServiceConfiguration{\n\t\tAudience: \"https://appconfig.azure.us\",\n\t}\n\tcloud.AzurePublic.Services[ServiceName] = cloud.ServiceConfiguration{\n\t\tAudience: \"https://appconfig.azure.com\",\n\t}\n}\n",
+      "contentHash": "3b53d5fb01c5b6df682ea691acec6dda870b8800ed3f5556bda012e29a7d00dc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/cloud_config.go",
+      "startLine": 1,
+      "endLine": 23,
+      "kind": "unknown",
+      "id": "96d7c1d5827fb17403557d3176065b52cbd671d18b83cae8bbc021130e4181e1"
+    },
+    {
+      "path": "sdk/data/azappconfig/constants.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage azappconfig\n\nimport (\n\t\"github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2/internal/generated\"\n)\n\n// SettingFields are fields to retrieve from a configuration setting.\ntype SettingFields = generated.SettingFields\n\nconst (\n\t// The primary identifier of a configuration setting.\n\tSettingFieldsKey SettingFields = generated.SettingFieldsKey\n\n\t// A label used to group configuration settings.\n\tSettingFieldsLabel SettingFields = generated.SettingFieldsLabel\n\n\t// The value of the configuration setting.\n\tSettingFieldsValue SettingFields = generated.SettingFieldsValue\n\n\t// The content type of the configuration setting's value.\n\tSettingFieldsContentType SettingFields = generated.SettingFieldsContentType\n\n\t// The description of a configuration setting.\n\tSettingFieldsDescription SettingFields = generated.SettingFieldsDescription\n\n\t// An ETag indicating the version of a configuration setting within a configuration store.\n\tSettingFieldsETag SettingFields = generated.SettingFieldsEtag\n\n\t// The last time a modifying operation was performed on the given configuration setting.\n\tSettingFieldsLastModified SettingFields = generated.SettingFieldsLastModified\n\n\t// A value indicating whether the configuration setting is read-only.\n\tSettingFieldsIsReadOnly SettingFields = generated.SettingFieldsLocked\n\n\t// A list of tags that can help identify what a configuration setting may be applicable for.\n\tSettingFieldsTags SettingFields = generated.SettingFieldsTags\n)\n\n// SnapshotFields are fields to retrieve from a snapshot.\ntype SnapshotFields = generated.SnapshotFields\n\nconst (\n\t// The composition type of a snapshot.\n\tSnapshotFieldsCompositionType SnapshotFields = generated.SnapshotFieldsCompositionType\n\n\t// The time when the snapshot was created.\n\tSnapshotFieldsCreated SnapshotFields = generated.SnapshotFieldsCreated\n\n\t// The description of a snapshot.\n\tSnapshotFieldsDescription SnapshotFields = generated.SnapshotFieldsDescription\n\n\t// An ETag indicating the version of a snapshot.\n\tSnapshotFieldsETag SnapshotFields = generated.SnapshotFieldsETag\n\n\t// The time when the snapshot will expire once archived.\n\tSnapshotFieldsExpires SnapshotFields = generated.SnapshotFieldsExpires\n\n\t// A list of filters used to generate the snapshot.\n\tSnapshotFieldsFilters SnapshotFields = generated.SnapshotFieldsFilters\n\n\t// The number of items in the snapshot.\n\tSnapshotFieldsItemsCount SnapshotFields = generated.SnapshotFieldsItemsCount\n\n\t// The primary identifier of a snapshot.\n\tSnapshotFieldsName SnapshotFields = generated.SnapshotFieldsName\n\n\t// Retention period in seconds of the snapshot upon archiving.\n\tSnapshotFieldsRetentionPeriod SnapshotFields = generated.SnapshotFieldsRetentionPeriod\n\n\t// Size of the snapshot.\n\tSnapshotFieldsSize SnapshotFields = generated.SnapshotFieldsSize\n\n\t// Status of the snapshot.\n\tSnapshotFieldsStatus SnapshotFields = generated.SnapshotFieldsStatus\n\n\t// A list of tags on the snapshot.\n\tSnapshotFieldsTags SnapshotFields = generated.SnapshotFieldsTags\n)\n\n// SnapshotStatus contains the current status of the snapshot\ntype SnapshotStatus = generated.SnapshotStatus\n\nconst (\n\t// Snapshot is archived state.\n\tSnapshotStatusArchived SnapshotStatus = generated.SnapshotStatusArchived\n\n\t// Snapshot is in failing state.\n\tSnapshotStatusFailed SnapshotStatus = generated.SnapshotStatusFailed\n\n\t// Snapshot is in provisioning state.\n\tSnapshotStatusProvisioning SnapshotStatus = generated.SnapshotStatusProvisioning\n\n\t// Snapshot is in ready state.\n\tSnapshotStatusReady SnapshotStatus = generated.SnapshotStatusReady\n)\n\n// CompositionType is the composition of filters used to create a snapshot.\ntype CompositionType = generated.CompositionType\n\nconst (\n\t// Snapshot is composed with a Key filter\n\tCompositionTypeKey CompositionType = generated.CompositionTypeKey\n\n\t// Snapshot is composed with a Key and Label filter\n\tCompositionTypeKeyLabel CompositionType = generated.CompositionTypeKeyLabel\n)\n",
+      "contentHash": "2bd67fcd01de4b9c4d7cfcb2c032095cc2662b5465c55d4a11f60eac20a263db",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/constants.go",
+      "startLine": 1,
+      "endLine": 109,
+      "kind": "unknown",
+      "id": "8cfea742d8d4440fcc7206a302e83de5c0083b341df0ee2b88d3f9c6a1d825c1"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/audience/policy.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage audience\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"strings\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n)\n\nconst aadAudienceErrorCode = \"AADSTS500011\"\n\ntype AudienceErrorHandlingPolicy struct {\n\tAudienceConfigured bool\n}\n\nfunc NewAudienceErrorHandlingPolicy(audienceConfigured bool) *AudienceErrorHandlingPolicy {\n\treturn &AudienceErrorHandlingPolicy{\n\t\tAudienceConfigured: audienceConfigured,\n\t}\n}\n\nfunc (p *AudienceErrorHandlingPolicy) Do(req *policy.Request) (*http.Response, error) {\n\tresp, err := req.Next()\n\tif err != nil {\n\t\tif strings.Contains(err.Error(), aadAudienceErrorCode) {\n\t\t\tif p.AudienceConfigured {\n\t\t\t\treturn nil, fmt.Errorf(\"unable to authenticate to Azure App Configuration. An incorrect token audience was provided. Please set ClientOptions.Cloud for the target cloud . For details on how to configure the authentication token audience visit https://aka.ms/appconfig/client-token-audience. %w\", err)\n\t\t\t} else {\n\t\t\t\treturn nil, fmt.Errorf(\"unable to authenticate to Azure App Configuration. No authentication token audience was provided. Please set ClientOptions.Cloud for the target cloud. For details on how to configure the authentication token audience visit https://aka.ms/appconfig/client-token-audience. %w\", err)\n\t\t\t}\n\t\t}\n\t\treturn nil, err\n\t}\n\n\treturn resp, nil\n}\n",
+      "contentHash": "70950c3bbfa61e8a73f04590d0e24225b252b849ce1f4443bc0da88970941048",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/internal/audience/policy.go",
+      "startLine": 1,
+      "endLine": 40,
+      "kind": "unknown",
+      "id": "d8f6f62b76b9b0aa4096cfe169ef468d4b18b6c4d09334dbb2779c946ecf2283"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/auth/policy_hmac_auth.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License. See License.txt in the project root for license information.\n\npackage auth\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"strings\"\n\t\"time\"\n\n\t\"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy\"\n)\n\n// HMACPolicy is a pipeline policy that implements HMAC authentication.\n// https://learn.microsoft.com/en-us/azure/azure-app-configuration/rest-api-authentication-hmac\ntype HMACPolicy struct {\n\tcredential string\n\tsecret     []byte\n}\n\n// NewHMACPolicy creates a new instance of [HMACPolicy].\nfunc NewHMACPolicy(credential string, secret []byte) *HMACPolicy {\n\treturn &HMACPolicy{\n\t\tcredential: credential,\n\t\tsecret:     secret,\n\t}\n}\n\n// Do implements the policy.Policy interface on the [HMACPolicy] type.\nfunc (policy *HMACPolicy) Do(request *policy.Request) (*http.Response, error) {\n\treq := request.Raw()\n\n\tpathAndQuery := req.URL.EscapedPath()\n\tif req.URL.RawQuery != \"\" {\n\t\tpathAndQuery = pathAndQuery + \"?\" + req.URL.RawQuery\n\t}\n\n\tvar content []byte\n\tif body := request.Body(); body != nil {\n\t\tvar err error\n\t\tif content, err = io.ReadAll(body); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t\t// restore the body after reading\n\t\tif err = request.RewindBody(); err != nil {\n\t\t\treturn nil, err\n\t\t}\n\t}\n\n\ttimestamp := time.Now().UTC().Format(http.TimeFormat)\n\n\tcontentHash, err := getContentHashBase64(content)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\tstringToSign := fmt.Sprintf(\"%s\\n%s\\n%s;%s;%s\", strings.ToUpper(req.Method), pathAndQuery, timestamp, req.URL.Host, contentHash)\n\n\tsignature, err := getHMAC(stringToSign, policy.secret)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\n\treq.Header.Set(\"x-ms-content-sha256\", contentHash)\n\treq.Header.Set(\"Date\", timestamp)\n\treq.Header.Set(\"Authorization\", \"HMAC-SHA256 Credential=\"+policy.credential+\", SignedHeaders=date;host;x-ms-content-sha256, Signature=\"+signature)\n\n\treturn request.Next()\n}\n\nfunc getContentHashBase64(content []byte) (string, error) {\n\thasher := sha256.New()\n\n\t_, err := hasher.Write(content)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\n\treturn base64.StdEncoding.EncodeToString(hasher.Sum(nil)), nil\n}\n\nfunc getHMAC(content string, key []byte) (string, error) {\n\thmac := hmac.New(sha256.New, key)\n\n\t_, err := hmac.Write([]byte(content))\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\n\treturn base64.StdEncoding.EncodeToString(hmac.Sum(nil)), nil\n}\n\n// ParseConnectionString parses the provided connection string.\n// Returns endpoint, cred, secret or an error.\nfunc ParseConnectionString(connectionString string) (string, string, []byte, error) {\n\tconst (\n\t\tendpointPrefix   = \"Endpoint=\"\n\t\tcredentialPrefix = \"Id=\"\n\t\tsecretPrefix     = \"Secret=\"\n\t)\n\n\tvar (\n\t\tept  string\n\t\tcred string\n\t\tsec  []byte\n\t)\n\n\tconst duplicateSection = \"duplicate %s section\"\n\n\tfor _, seg := range strings.Split(connectionString, \";\") {\n\t\tif strings.HasPrefix(seg, endpointPrefix) {\n\t\t\tif ept != \"\" {\n\t\t\t\treturn \"\", \"\", nil, fmt.Errorf(duplicateSection, endpointPrefix)\n\t\t\t}\n\n\t\t\tep := strings.TrimPrefix(seg, endpointPrefix)\n\t\t\tept = ep\n\t\t} else if strings.HasPrefix(seg, credentialPrefix) {\n\t\t\tif cred != \"\" {\n\t\t\t\treturn \"\", \"\", nil, fmt.Errorf(duplicateSection, credentialPrefix)\n\t\t\t}\n\n\t\t\tc := strings.TrimPrefix(seg, credentialPrefix)\n\t\t\tcred = c\n\t\t} else if strings.HasPrefix(seg, secretPrefix) {\n\t\t\tif sec != nil {\n\t\t\t\treturn \"\", \"\", nil, fmt.Errorf(duplicateSection, secretPrefix)\n\t\t\t}\n\n\t\t\ts, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(seg, secretPrefix))\n\t\t\tif err != nil {\n\t\t\t\treturn \"\", \"\", nil, err\n\t\t\t}\n\n\t\t\tsec = s\n\t\t}\n\t}\n\n\tconst missingSection = \"missing %s section\"\n\n\tif ept == \"\" {\n\t\treturn \"\", \"\", nil, fmt.Errorf(missingSection, endpointPrefix)\n\t}\n\n\tif cred == \"\" {\n\t\treturn \"\", \"\", nil, fmt.Errorf(missingSection, credentialPrefix)\n\t}\n\n\tif sec == nil {\n\t\treturn \"\", \"\", nil, fmt.Errorf(missingSection, secretPrefix)\n\t}\n\n\treturn ept, cred, sec, nil\n}\n",
+      "contentHash": "7669033c6e31e69b03e04e346c1a69bdb2a26c01c292efb0b914d3cb88d59481",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/internal/auth/policy_hmac_auth.go",
+      "startLine": 1,
+      "endLine": 159,
+      "kind": "unknown",
+      "id": "d240a6ee1be3ecbcdd10f082eb5d83266e2f89715442781009e45570126c34b9"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/data/azappconfig/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.23.3\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0\n\tgithub.com/stretchr/testify v1.12.1\n)\n\nrequire (\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgo.yaml.in/yaml/v3 v3.0.6 // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "52bdfeb67fd178a88fc10c0cf2d59b4a934f32e1835ecbd2027e2981c51d3cc7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/go.mod"
+    },
+    {
+      "path": "sdk/data/azappconfig/README.md",
+      "text": "# Azure App Configuration Client Module for Go\n\n[Source code][azappconfig_src] | [Package (pkg.go.dev)][azappconfig] | [Product documentation][appconfig_docs]\n\nAzure App Configuration is a managed service that helps developers centralize their application and feature settings simply and securely.\n\nUse `azappconfig` (this package) to:\n\n- Manage configuration settings and snapshots in Azure App Configuration\n- Perform granular reads that operate outside the realm of normal configuration consumption\n\nMost applications should start with the [azureappconfiguration](https://pkg.go.dev/github.com/Azure/AppConfiguration-GoProvider/azureappconfiguration) package, which builds on this low-level client library and is the recommended way to consume configuration at runtime. It adds:\n\n- Strongly-typed struct data binding\n- Returning key-values as raw JSON bytes\n- Configuration refresh during runtime\n- High reliability with caching, replica discovery, failover, and load balancing\n- Key vault reference resolution and auto-refresh\n- Feature flag integration for the [featuremanagement](https://pkg.go.dev/github.com/microsoft/Featuremanagement-Go/featuremanagement) library\n\nFor more information, please go to [configuration provider](https://learn.microsoft.com/azure/azure-app-configuration/configuration-provider-overview).\n\n\n\n## Getting started\n\n### Install the module\n\nInstall `azappconfig` with `go get`:\n\n```Bash\ngo get github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig/v2\n```\n\n### Prerequisites\n\n* An [Azure subscription][azure_sub]\n* A supported Go version (the Azure SDK supports the two most recent Go releases)\n* A Configuration store. If you need to create one, see the App Configuration documentation for instructions on doing so in the [Azure Portal][appconfig_portal] or with the [Azure CLI][appconfig_cli].\n\n### Authentication\n\nAzure App Configuration supports authenticating with Azure Active Directory and connection strings. To authenticate with Azure Active Directory, use the [azappconfig.NewClient][azappconfig_newclient] constructor and to authenticate with a connection string, use the [azappconfig.NewClientFromConnectionString][azappconfig_newclientfromconnectionstring] constructor. For simplicity, the examples demonstrate authenticating with a connection string.\n\nSee the [azidentity][azure_identity] documentation for more information about possible Azure Active Directory credential types.\n\n## Key concepts\n\nA [Setting][azappconfig_setting] is the fundamental resource within a Configuration Store. In its simplest form, it is a key and a value. However, there are additional properties such as the modifiable content type and tags fields that allow the value to be interpreted or associated in different ways.\n\nThe [Label][label_concept] property of a Setting provides a way to separate Settings into different dimensions. These dimensions are user defined and can take any form. Some common examples of dimensions to use for a label include regions, semantic versions, or environments. Many applications have a required set of configuration keys that have varying values as the application exists across different dimensions.\n\nFor example, MaxRequests may be 100 in \"NorthAmerica\" and 200 in \"WestEurope\". By creating a Setting named MaxRequests with a label of \"NorthAmerica\" and another, only with a different value, with a \"WestEurope\" label, an application can seamlessly retrieve Settings as it runs in these two dimensions.\n\n**Tags** provide additional metadata for configuration settings and enable powerful filtering capabilities. Tags are key-value pairs that can be used to categorize and query settings. For example, you can tag settings with `environment=production` or `version=1.2.3` and then use the `TagsFilter` in `SettingSelector` to retrieve only settings that match specific tag criteria.\n\n## Examples\n\nExamples for various scenarios can be found on [pkg.go.dev][azappconfig_examples] or in the `example*_test.go` files in our GitHub repo for [azappconfig][azappconfig_src].\n\n## Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit https://cla.microsoft.com.\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately (e.g., label,\ncomment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][code_of_conduct].\nFor more information, see the\n[Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or\ncontact opencode@microsoft.com with any additional questions or comments.\n\n[azure_identity]: https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/azidentity\n[azure_sub]: https://azure.microsoft.com/free/\n[code_of_conduct]: https://opensource.microsoft.com/codeofconduct/\n[appconfig_docs]: https://learn.microsoft.com/azure/azure-app-configuration/\n[appconfig_portal]: https://learn.microsoft.com/azure/azure-app-configuration/quickstart-azure-app-configuration-create?tabs=azure-portal\n[appconfig_cli]: https://learn.microsoft.com/azure/azure-app-configuration/quickstart-azure-app-configuration-create?tabs=azure-cli\n[label_concept]: https://learn.microsoft.com/azure/azure-app-configuration/concept-key-value#label-keys\n[azappconfig]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig\n[azappconfig_newclient]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig#NewClient\n[azappconfig_newclientfromconnectionstring]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig#NewClientFromConnectionString\n[azappconfig_examples]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig#pkg-examples\n[azappconfig_setting]: https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/data/azappconfig#Setting\n[azappconfig_src]: https://github.com/Azure/azure-sdk-for-go/blob/main/sdk/data/azappconfig\n\n\n",
+      "contentHash": "e33ee2fded04d94415b508c2a5c77ee823d896e3b6ea769c6a3b8a53d6926454",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/README.md"
+    },
+    {
+      "path": "sdk/data/azappconfig/tsp-location.yaml",
+      "text": "directory: specification/appconfiguration/data-plane/AppConfiguration\ncommit: b19ef223f42e6a14c30f855d06fdff12a5df5664\nrepo: Azure/azure-rest-api-specs",
+      "contentHash": "df1267ae62e14edbf51f6821d766e355c0d26f069a2528de3a61926de4a3b9f8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/data/azappconfig/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "bba0942e2c8d2045b08d022cdb06e6473191107036058df627228f90daf4e1a7",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "3965210077b6f3abe0e2d8c6dca10f2c1458e2e28b8df84f61dee8b2e00d3807",
+        "category": "Pagination",
+        "subtype": "Endpoint-relative continuation requests",
+        "explanation": "The replacement pagers resolve continuation links against the client endpoint and propagate Accept-Datetime and the GET Accept header to subsequent requests.",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete custom_client.go has no generated header despite residing in internal/generated; its replacement pager explicitly installs NextReq.",
+        "symbols": [
+          "newPagerWithNextLinks",
+          "AzureAppConfigurationClient.nextPageRequest",
+          "AzureAppConfigurationClient.NewGetKeyValuesPagerWithNextLinks",
+          "AzureAppConfigurationClient.NewGetRevisionsPagerWithNextLinks",
+          "AzureAppConfigurationClient.NewGetSnapshotsPagerWithNextLinks"
+        ],
+        "evidence": [
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 32,
+            "endLine": 90
+          },
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 191,
+            "endLine": 211
+          }
+        ]
+      },
+      {
+        "key": "46d367b5a054d6e3a7f45b9879fe54a0c2a60e8ee25c16437d584f16a5e74d15",
+        "category": "Pagination",
+        "subtype": "Independent GET page match conditions",
+        "explanation": "The GET pager consumes one match condition per page, maps it to If-Match and If-None-Match on initial and continuation requests, and permits 304 responses.",
+        "pattern": "per-page-conditional-requests",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated custom_client.go implements a replacement PagingHandler with explicit match-condition consumption.",
+        "symbols": [
+          "AzureAppConfigurationClient.NewGetKeyValuesPagerWithMatchConditions"
+        ],
+        "evidence": [
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 93,
+            "endLine": 122
+          }
+        ]
+      },
+      {
+        "key": "0e5e009be60122cfdc9e6ebde9f71c1031a6245d60799edbe69f57230d5b6007",
+        "category": "Pagination",
+        "subtype": "Conditional HEAD page traversal",
+        "explanation": "The HEAD pager consumes per-page match conditions, issues HEAD continuation requests, and accepts 304 responses while traversing CheckKeyValues pages.",
+        "pattern": "per-page-conditional-requests",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The headerless custom_client.go explicitly supplies a HEAD PagingHandler rather than relying on a generated pager.",
+        "symbols": [
+          "AzureAppConfigurationClient.NewCheckKeyValuesPagerWithMatchConditions"
+        ],
+        "evidence": [
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 143,
+            "endLine": 172
+          }
+        ]
+      },
+      {
+        "key": "84f07a68053fc9ca909ab0849da6c77630872a1d8c6d219a57d78370cc54a4ed",
+        "category": "Pagination",
+        "subtype": "Link-header next relation",
+        "explanation": "Response adapters extract rel=\"next\" targets from Link header values, fill a missing GET NextLink, and add NextLink to a wrapper around the generated HEAD response.",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated custom_client.go adds explicit response adapters, a wrapper response, and a Link parser.",
+        "symbols": [
+          "AzureAppConfigurationClient.getKeyValuesHandleResponseWithLinkHeader",
+          "CheckKeyValuesPagerResponse",
+          "AzureAppConfigurationClient.checkKeyValuesHandleResponseWithLinkHeader",
+          "nextLinkFromHeader"
+        ],
+        "evidence": [
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 124,
+            "endLine": 139
+          },
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 174,
+            "endLine": 184
+          },
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 218,
+            "endLine": 227
+          }
+        ]
+      },
+      {
+        "key": "3122f1c454ebe6fabb18b6dd2724cf39785e9f2bf0f6578c2c4816e0275fc94d",
+        "category": "Other",
+        "subtype": "Exported raw snapshot operation",
+        "explanation": "CreateSnapshot exposes the internal createSnapshot operation and returns its raw HTTP response.",
+        "pattern": "protocol-method-visibility",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This exported forwarding method is in custom_client.go without a generated header.",
+        "symbols": [
+          "AzureAppConfigurationClient.CreateSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "2e0fd1f50e797b10b91907e4e01aa0f0894cdc0311d1e1d9cc22d0729e61bb19",
+            "startLine": 186,
+            "endLine": 189
+          }
+        ]
+      },
+      {
+        "key": "a6ac3045f41ee7c3742ca5c6f208d6de72a0409c6803124f9ee3b8395e15b959",
+        "category": "Auth",
+        "subtype": "Endpoint-derived and cloud-overridden token audience",
+        "explanation": "NewClient derives an audience from endpoint host labels, handles staging domains, allows a cloud service audience override, and appends /.default for bearer authentication; cloud initialization registers public, China, and government audiences.",
+        "pattern": "auth-audience-option",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Both complete Go files lack generated headers and contain explicit host inspection and cloud audience registration.",
+        "symbols": [
+          "NewClient",
+          "getAudience",
+          "ServiceName",
+          "init"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 43,
+            "endLine": 74
+          },
+          {
+            "id": "96d7c1d5827fb17403557d3176065b52cbd671d18b83cae8bbc021130e4181e1",
+            "startLine": 8,
+            "endLine": 23
+          }
+        ]
+      },
+      {
+        "key": "d4f525683715dafee8bd7d3c92a386c7be9da3db904d217eac8c75757b9624ba",
+        "category": "Auth",
+        "subtype": "Connection string to signing pipeline",
+        "explanation": "The connection-string constructor parses Endpoint, Id, and base64 Secret fields, rejects missing or duplicate recognized sections, and constructs the client with an HMAC policy.",
+        "pattern": "connection-string-client-construction",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied client.go and policy_hmac_auth.go are complete files without generated headers and explicitly implement parsing and pipeline selection.",
+        "symbols": [
+          "NewClientFromConnectionString",
+          "ParseConnectionString"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 76,
+            "endLine": 84
+          },
+          {
+            "id": "d240a6ee1be3ecbcdd10f082eb5d83266e2f89715442781009e45570126c34b9",
+            "startLine": 98,
+            "endLine": 159
+          }
+        ]
+      },
+      {
+        "key": "fe680f458ea4043b7cc8d1724ebb2f3a7ff8c901a4cf0f3457707513a2e1b952",
+        "category": "Other",
+        "subtype": "External consistency token injection",
+        "explanation": "SetSyncToken forwards a caller-supplied token into the client's sync-token cache.",
+        "pattern": "external-sync-token-cache-update",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete client.go lacks a generated header and adds this cache-mutating public operation.",
+        "symbols": [
+          "Client.SetSyncToken"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 115,
+            "endLine": 120
+          }
+        ]
+      },
+      {
+        "key": "1ff714fd4c0d6ad644407b6b2f9d596d267c4ad05f497d6f4f4e557f6700bb39",
+        "category": "Crypto / signing",
+        "subtype": "Body-hashed HMAC authentication",
+        "explanation": "The policy reads and rewinds the body, hashes it with SHA-256, signs the uppercase method, escaped path/query, date, host, and content hash with HMAC-SHA256, and writes the authentication headers.",
+        "pattern": "shared-key-request-signing",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete policy_hmac_auth.go has no generated header and implements the cryptographic and header-building steps directly.",
+        "symbols": [
+          "HMACPolicy.Do",
+          "getContentHashBase64",
+          "getHMAC"
+        ],
+        "evidence": [
+          {
+            "id": "d240a6ee1be3ecbcdd10f082eb5d83266e2f89715442781009e45570126c34b9",
+            "startLine": 35,
+            "endLine": 96
+          }
+        ]
+      },
+      {
+        "key": "447bc4081a200877a6ee543a6f66264b6c6bcfa30fe224ddd8daf41f81b55238",
+        "category": "Auth",
+        "subtype": "Audience-specific authentication error translation",
+        "explanation": "The pipeline policy recognizes AADSTS500011 in errors and wraps the original error with different token-audience configuration guidance depending on whether an audience was configured.",
+        "pattern": "auth-audience-error-translation",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The full audience policy has no generated header and explicitly branches on the authentication error and configuration state.",
+        "symbols": [
+          "AudienceErrorHandlingPolicy.Do"
+        ],
+        "evidence": [
+          {
+            "id": "d8f6f62b76b9b0aa4096cfe169ef468d4b18b6c4d09334dbb2779c946ecf2283",
+            "startLine": 14,
+            "endLine": 40
+          }
+        ]
+      },
+      {
+        "key": "0e9028deb0cfbc219785f9aadd54eed35af7522bc1e326d7520255d911ce0f29",
+        "category": "Convenience methods",
+        "subtype": "Create-only setting shortcut",
+        "explanation": "AddSetting builds a public Setting from simple inputs, supplies ETagAny as the second conditional argument to toGeneratedPutOptions, invokes PutKeyValue, and returns a public setting response.",
+        "pattern": "fixed-argument-operation-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated public client explicitly presets the condition and adapts generated inputs and outputs.",
+        "symbols": [
+          "Client.AddSetting"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 127,
+            "endLine": 149
+          }
+        ]
+      },
+      {
+        "key": "4c7bb7a268307f2e34447a778393ba11037ff189d9561ae62182f50bcfab3aa7",
+        "category": "Model overrides",
+        "subtype": "Setting model operation adapters",
+        "explanation": "DeleteSetting, GetSetting, and SetSetting construct public Setting inputs, delegate through generated option conversions, and project generated KeyValue responses into public Setting responses with sync-token and, for GetSetting, last-modified metadata.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete public client lacks a generated header and explicitly adapts operations on the internal generated client.",
+        "symbols": [
+          "Client.DeleteSetting",
+          "Client.GetSetting",
+          "Client.SetSetting"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 152,
+            "endLine": 196
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 238,
+            "endLine": 259
+          }
+        ]
+      },
+      {
+        "key": "88ab805e76809b0eb791a2edf01edd31540ca6caf065c0dc2535e54f674fdead",
+        "category": "Convenience methods",
+        "subtype": "Boolean lock-operation selection",
+        "explanation": "SetReadOnly selects PutLock or DeleteLock from isReadOnly and returns the same public setting response shape from either operation.",
+        "pattern": "conditional-operation-dispatch",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated client implements the boolean-dependent branch over two generated operations.",
+        "symbols": [
+          "Client.SetReadOnly"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 199,
+            "endLine": 231
+          }
+        ]
+      },
+      {
+        "key": "0989fd31701ccafb2b2cf87949afd8205aaf2f072f07404fe0946fd019246503",
+        "category": "Pagination",
+        "subtype": "Generated page to public model projection",
+        "explanation": "The revisions, settings, snapshots, and snapshot-settings pagers preserve the internal pager's continuation behavior while converting items to public models and carrying sync-token metadata; snapshot pages also rename nested filter fields and convert ETags.",
+        "pattern": "paged-item-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The headerless public client explicitly constructs PagingHandlers and maps each internal page's items.",
+        "symbols": [
+          "Client.NewListRevisionsPager",
+          "Client.NewListSettingsPager",
+          "Client.NewListSnapshotsPager",
+          "Client.NewListSettingsForSnapshotPager"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 263,
+            "endLine": 317
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 352,
+            "endLine": 411
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 417,
+            "endLine": 457
+          }
+        ]
+      },
+      {
+        "key": "58938003e07db438c6871c50d2b97f469a1381af05ed631158b40277b9ecfebb",
+        "category": "Pagination",
+        "subtype": "Header-only public page projection",
+        "explanation": "NewCheckSettingsPager forwards match conditions and selector conversion to the internal HEAD pager and exposes only the page ETag and optional sync token in its public response.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated client explicitly builds the public pager and response rather than re-exporting the generated HEAD response.",
+        "symbols": [
+          "Client.NewCheckSettingsPager"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 321,
+            "endLine": 346
+          }
+        ]
+      },
+      {
+        "key": "8bdcec8492e9908a851e416f0df2732e577a6088621f7158ee8cc32ba4114fd3",
+        "category": "LRO / polling",
+        "subtype": "Snapshot request and resumable poller adaptation",
+        "explanation": "BeginCreateSnapshot maps public filters into generated filters, inserts an empty filter when none are supplied, builds the snapshot request, and either restores a typed poller from a resume token or creates one from the raw CreateSnapshot response.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The complete public client has no generated header and explicitly composes the request and runtime poller; this is not evidence from a generated poller.",
+        "symbols": [
+          "Client.BeginCreateSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 464,
+            "endLine": 509
+          }
+        ]
+      },
+      {
+        "key": "dbdb05c7ff719faa9a6cb3ac42a7a45c6215f86230718a5114971d1e5db3040e",
+        "category": "Model overrides",
+        "subtype": "Snapshot response mapping",
+        "explanation": "GetSnapshot and updateSnapshotStatus map generated snapshots into the public Snapshot shape, convert filter Key/Label members to KeyFilter/LabelFilter and ETags to azcore.ETag, and carry sync-token and link metadata.",
+        "pattern": "public-model-mapping",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "These explicit field-by-field response projections are in client.go without a generated header.",
+        "symbols": [
+          "Client.GetSnapshot",
+          "Client.updateSnapshotStatus"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 515,
+            "endLine": 562
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 616,
+            "endLine": 658
+          }
+        ]
+      },
+      {
+        "key": "2092e432fc1c8bb154485b223d21a23f5e81395f350c67e2e12ab287780ee159",
+        "category": "Convenience methods",
+        "subtype": "Named snapshot status transitions",
+        "explanation": "ArchiveSnapshot and RecoverSnapshot call the shared status updater with fixed Archived and Ready states respectively and reshape the result into their named response types.",
+        "pattern": "fixed-argument-operation-helper",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The non-generated public client adds the two named shortcuts over its shared update operation.",
+        "symbols": [
+          "Client.ArchiveSnapshot",
+          "Client.RecoverSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 568,
+            "endLine": 614
+          }
+        ]
+      },
+      {
+        "key": "142f67bd77ed1605b65c4a9b2a95c38a49a9573ef5a44f7b909fa7eeb2b0a796",
+        "category": "Tracing / telemetry",
+        "subtype": "Named public operation spans",
+        "explanation": "Public setting and snapshot operations open named Client spans using the internal client's tracer and defer span completion with the operation error.",
+        "pattern": "traced-convenience-method",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The public client without a generated header explicitly starts and ends spans around its generated-operation calls.",
+        "symbols": [
+          "Client.AddSetting",
+          "Client.DeleteSetting",
+          "Client.GetSetting",
+          "Client.SetReadOnly",
+          "Client.SetSetting",
+          "Client.BeginCreateSnapshot",
+          "Client.GetSnapshot",
+          "Client.ArchiveSnapshot",
+          "Client.RecoverSnapshot"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 128,
+            "endLine": 130
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 153,
+            "endLine": 155
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 176,
+            "endLine": 178
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 200,
+            "endLine": 202
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 239,
+            "endLine": 241
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 497,
+            "endLine": 499
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 516,
+            "endLine": 518
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 569,
+            "endLine": 571
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 595,
+            "endLine": 597
+          }
+        ]
+      },
+      {
+        "key": "5e9d16973c828407ec35042016b9b144ae17db727a0a3c5a516463145bbbc1cd",
+        "category": "Model overrides",
+        "subtype": "Public field-selection enum aliases",
+        "explanation": "SettingFieldsETag and SettingFieldsIsReadOnly expose generated SettingFieldsEtag and SettingFieldsLocked under different public names.",
+        "pattern": "enum-member-name-override",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "constants.go has no generated header and explicitly declares these renamed aliases; unchanged re-exports are not counted.",
+        "symbols": [
+          "SettingFieldsETag",
+          "SettingFieldsIsReadOnly"
+        ],
+        "evidence": [
+          {
+            "id": "8cfea742d8d4440fcc7206a302e83de5c0083b341df0ee2b88d3f9c6a1d825c1",
+            "startLine": 29,
+            "endLine": 36
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "3965210077b6f3abe0e2d8c6dca10f2c1458e2e28b8df84f61dee8b2e00d3807",
+        "status": "accepted",
+        "reason": "The headerless custom_client.go defines three replacement pagers and a shared continuation request factory using the client endpoint and selected headers (lines 32-90, 191-211); the reusable next-link pattern and plausible generator support fit."
+      },
+      {
+        "key": "46d367b5a054d6e3a7f45b9879fe54a0c2a60e8ee25c16437d584f16a5e74d15",
+        "status": "accepted",
+        "reason": "The handwritten GET PagingHandler consumes conditions per page, sets conditional options and continuation headers, and allows HTTP 304 (custom_client.go:93-122)."
+      },
+      {
+        "key": "0e5e009be60122cfdc9e6ebde9f71c1031a6245d60799edbe69f57230d5b6007",
+        "status": "accepted",
+        "reason": "The separate handwritten HEAD PagingHandler consumes conditions per page and supplies a HEAD continuation request accepting HTTP 304 (custom_client.go:143-172)."
+      },
+      {
+        "key": "84f07a68053fc9ca909ab0849da6c77630872a1d8c6d219a57d78370cc54a4ed",
+        "status": "accepted",
+        "reason": "The handwritten response adapters and Link-header parser supplement missing GET NextLink and the HEAD response with a next-link field (custom_client.go:124-139,174-184,218-227). This is separate from constructing continuation requests."
+      },
+      {
+        "key": "3122f1c454ebe6fabb18b6dd2724cf39785e9f2bf0f6578c2c4816e0275fc94d",
+        "status": "accepted",
+        "reason": "The handwritten exported CreateSnapshot method forwards to the unexported createSnapshot and returns the raw HTTP response (custom_client.go:186-189); the visibility bridge is an API-shape customization, not a generated poller."
+      },
+      {
+        "key": "a6ac3045f41ee7c3742ca5c6f208d6de72a0409c6803124f9ee3b8395e15b959",
+        "status": "accepted",
+        "reason": "The headerless client.go derives the bearer audience from endpoint labels or a Cloud override and appends /.default (43-74); cloud_config.go registers three cloud audiences (8-23). A configurable audience is a reusable auth shape, although the specific host and audience values are service-specific."
+      },
+      {
+        "key": "d4f525683715dafee8bd7d3c92a386c7be9da3db904d217eac8c75757b9624ba",
+        "status": "revised",
+        "reason": "The connection-string constructor and parser are supported, but the original statement that all duplicate recognized sections are rejected overstates the code: empty Endpoint or Id values can be followed by another section without triggering the duplicate check.",
+        "finding": {
+          "key": "d4f525683715dafee8bd7d3c92a386c7be9da3db904d217eac8c75757b9624ba",
+          "category": "Auth",
+          "subtype": "Connection string to signing pipeline",
+          "explanation": "NewClientFromConnectionString parses Endpoint, Id, and base64 Secret fields and builds a client with an HMAC policy; ParseConnectionString rejects missing fields and duplicate nonempty Endpoint or Id fields or duplicate decoded Secret fields.",
+          "pattern": "connection-string-client-construction",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The supplied client.go and policy_hmac_auth.go are complete headerless Go files that implement the constructor and connection-string parsing rather than generated code.",
+          "symbols": [
+            "NewClientFromConnectionString",
+            "ParseConnectionString"
+          ],
+          "evidence": [
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 76,
+              "endLine": 84
+            },
+            {
+              "id": "d240a6ee1be3ecbcdd10f082eb5d83266e2f89715442781009e45570126c34b9",
+              "startLine": 98,
+              "endLine": 159
+            }
+          ]
+        }
+      },
+      {
+        "key": "fe680f458ea4043b7cc8d1724ebb2f3a7ff8c901a4cf0f3457707513a2e1b952",
+        "status": "revised",
+        "reason": "The exposed cache setter is real, but whether a generator or TypeSpec could produce this service-specific consistency-token integration is not established by its one-line call or the uninspected cache implementation; mark addressability unclear.",
+        "finding": {
+          "key": "fe680f458ea4043b7cc8d1724ebb2f3a7ff8c901a4cf0f3457707513a2e1b952",
+          "category": "Other",
+          "subtype": "External consistency token injection",
+          "explanation": "Client.SetSyncToken passes a caller-supplied SyncToken to the client's sync-token cache.",
+          "pattern": "external-sync-token-cache-update",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The headerless public client.go explicitly adds SetSyncToken as a public cache-updating method.",
+          "symbols": [
+            "Client.SetSyncToken"
+          ],
+          "evidence": [
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 115,
+              "endLine": 120
+            }
+          ]
+        }
+      },
+      {
+        "key": "1ff714fd4c0d6ad644407b6b2f9d596d267c4ad05f497d6f4f4e557f6700bb39",
+        "status": "revised",
+        "reason": "The explicit HMAC request policy is supported, but generating this particular service signing protocol from the supplied TypeSpec evidence is not justified; its method/path/body canonicalization and signing rules are protocol-specific, so addressability is unclear rather than yes.",
+        "finding": {
+          "key": "1ff714fd4c0d6ad644407b6b2f9d596d267c4ad05f497d6f4f4e557f6700bb39",
+          "category": "Crypto / signing",
+          "subtype": "Body-hashed HMAC authentication",
+          "explanation": "HMACPolicy.Do reads and rewinds the request body, hashes it with SHA-256, signs the uppercase method, escaped path/query, date, host, and content hash with HMAC-SHA256, and writes the authentication headers.",
+          "pattern": "shared-key-request-signing",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The complete policy_hmac_auth.go has no generated header and implements request canonicalization, hashing and signing directly.",
+          "symbols": [
+            "HMACPolicy.Do",
+            "getContentHashBase64",
+            "getHMAC"
+          ],
+          "evidence": [
+            {
+              "id": "d240a6ee1be3ecbcdd10f082eb5d83266e2f89715442781009e45570126c34b9",
+              "startLine": 35,
+              "endLine": 96
+            }
+          ]
+        }
+      },
+      {
+        "key": "447bc4081a200877a6ee543a6f66264b6c6bcfa30fe224ddd8daf41f81b55238",
+        "status": "revised",
+        "reason": "The audience-error policy is plainly handwritten, but the code recognizes a specific AAD error string and emits service-specific diagnostic guidance. A general generator feature for this exact translation is not evidenced; mark addressability unclear.",
+        "finding": {
+          "key": "447bc4081a200877a6ee543a6f66264b6c6bcfa30fe224ddd8daf41f81b55238",
+          "category": "Auth",
+          "subtype": "Audience-specific authentication error translation",
+          "explanation": "AudienceErrorHandlingPolicy.Do detects AADSTS500011 in a downstream error and wraps it with token-audience configuration guidance selected by AudienceConfigured, preserving the original error with %w.",
+          "pattern": "auth-audience-error-translation",
+          "generatorAddressable": "unclear",
+          "handwrittenRationale": "The full audience policy has no generated header and explicitly branches on the authentication error and configuration state.",
+          "symbols": [
+            "AudienceErrorHandlingPolicy.Do"
+          ],
+          "evidence": [
+            {
+              "id": "d8f6f62b76b9b0aa4096cfe169ef468d4b18b6c4d09334dbb2779c946ecf2283",
+              "startLine": 14,
+              "endLine": 40
+            }
+          ]
+        }
+      },
+      {
+        "key": "0e9028deb0cfbc219785f9aadd54eed35af7522bc1e326d7520255d911ce0f29",
+        "status": "revised",
+        "reason": "The method's create-only intent is documented and ETagAny is passed into a conversion helper, but the uninspected toGeneratedPutOptions implementation is needed to verify the exact conditional wire semantics; do not imply those are known.",
+        "finding": {
+          "key": "0e9028deb0cfbc219785f9aadd54eed35af7522bc1e326d7520255d911ce0f29",
+          "category": "Convenience methods",
+          "subtype": "Create-only setting shortcut",
+          "explanation": "Client.AddSetting builds a Setting from key, value and options, passes ETagAny into Setting.toGeneratedPutOptions, invokes generated PutKeyValue and maps its result to a public AddSettingResponse; its comment describes create-only behavior.",
+          "pattern": "fixed-argument-operation-helper",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The headerless public client explicitly supplies the fixed condition and adapts generated operation inputs and outputs.",
+          "symbols": [
+            "Client.AddSetting"
+          ],
+          "evidence": [
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 122,
+              "endLine": 149
+            }
+          ]
+        }
+      },
+      {
+        "key": "4c7bb7a268307f2e34447a778393ba11037ff189d9561ae62182f50bcfab3aa7",
+        "status": "revised",
+        "reason": "The model projections and calls into conversion helpers are visible, but toGeneratedDeleteOptions, toGeneratedGetOptions and toGeneratedPutOptions are uninspected methods, not shown to be generated option conversions.",
+        "finding": {
+          "key": "4c7bb7a268307f2e34447a778393ba11037ff189d9561ae62182f50bcfab3aa7",
+          "category": "Model overrides",
+          "subtype": "Setting model operation adapters",
+          "explanation": "Client.DeleteSetting, Client.GetSetting and Client.SetSetting construct public Setting inputs, pass their conversion helpers' outputs to generated operations, and map generated KeyValue results into public Setting responses with sync tokens and, for GetSetting, last-modified metadata.",
+          "pattern": "public-model-mapping",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The headerless public client explicitly adapts generated operations and projects their responses into public model results.",
+          "symbols": [
+            "Client.DeleteSetting",
+            "Client.GetSetting",
+            "Client.SetSetting"
+          ],
+          "evidence": [
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 152,
+              "endLine": 196
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 238,
+              "endLine": 259
+            }
+          ]
+        }
+      },
+      {
+        "key": "88ab805e76809b0eb791a2edf01edd31540ca6caf065c0dc2535e54f674fdead",
+        "status": "accepted",
+        "reason": "SetReadOnly branches on isReadOnly to call PutLock or DeleteLock and maps either successful response to the same public result (client.go:199-231). The selection, not the underlying generated lock calls, is handwritten."
+      },
+      {
+        "key": "0989fd31701ccafb2b2cf87949afd8205aaf2f072f07404fe0946fd019246503",
+        "status": "accepted",
+        "reason": "Four headerless public pager implementations delegate continuation to internal pagers while projecting their generated items to Setting or Snapshot, including filter renames, ETags, and sync tokens (client.go:263-317,352-411,417-457)."
+      },
+      {
+        "key": "58938003e07db438c6871c50d2b97f469a1381af05ed631158b40277b9ecfebb",
+        "status": "accepted",
+        "reason": "NewCheckSettingsPager wraps the internal HEAD pager and maps ETag plus an optional sync token to a public page response (client.go:321-346), separately from the internal per-page HEAD requests."
+      },
+      {
+        "key": "8bdcec8492e9908a851e416f0df2732e577a6088621f7158ee8cc32ba4114fd3",
+        "status": "accepted",
+        "reason": "The headerless public BeginCreateSnapshot method maps filters, supplies a default empty filter, uses a resume token when present or composes a raw snapshot request with a typed runtime Poller (client.go:464-509). This is a handwritten LRO wrapper, not a claim that the runtime poller itself is handwritten."
+      },
+      {
+        "key": "dbdb05c7ff719faa9a6cb3ac42a7a45c6215f86230718a5114971d1e5db3040e",
+        "status": "accepted",
+        "reason": "GetSnapshot and updateSnapshotStatus map the returned generated snapshot fields to the public Snapshot, including filters, ETags, sync token and link (client.go:515-562,616-658); the field-by-field adapters are handwritten."
+      },
+      {
+        "key": "2092e432fc1c8bb154485b223d21a23f5e81395f350c67e2e12ab287780ee159",
+        "status": "accepted",
+        "reason": "ArchiveSnapshot and RecoverSnapshot pass different fixed status values to a common handwritten status updater and cast its result into their public result types (client.go:568-614); the two named transitions have the same reusable shape."
+      },
+      {
+        "key": "142f67bd77ed1605b65c4a9b2a95c38a49a9573ef5a44f7b909fa7eeb2b0a796",
+        "status": "revised",
+        "reason": "All cited span calls are present, but BeginCreateSnapshot returns directly on a resume-token path before reaching StartSpan; the original description overgeneralizes tracing for this operation.",
+        "finding": {
+          "key": "142f67bd77ed1605b65c4a9b2a95c38a49a9573ef5a44f7b909fa7eeb2b0a796",
+          "category": "Tracing / telemetry",
+          "subtype": "Named public operation spans",
+          "explanation": "The cited public setting and snapshot methods start named Client spans and defer completion with the operation error; BeginCreateSnapshot does this on the fresh-request path, not the resume-token path.",
+          "pattern": "traced-convenience-method",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The headerless public client explicitly starts and ends spans around these operations, with a separate span only on the fresh BeginCreateSnapshot path.",
+          "symbols": [
+            "Client.AddSetting",
+            "Client.DeleteSetting",
+            "Client.GetSetting",
+            "Client.SetReadOnly",
+            "Client.SetSetting",
+            "Client.BeginCreateSnapshot",
+            "Client.GetSnapshot",
+            "Client.ArchiveSnapshot",
+            "Client.RecoverSnapshot"
+          ],
+          "evidence": [
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 128,
+              "endLine": 130
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 153,
+              "endLine": 155
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 176,
+              "endLine": 178
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 200,
+              "endLine": 202
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 239,
+              "endLine": 241
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 491,
+              "endLine": 499
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 516,
+              "endLine": 518
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 569,
+              "endLine": 571
+            },
+            {
+              "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+              "startLine": 595,
+              "endLine": 597
+            }
+          ]
+        }
+      },
+      {
+        "key": "5e9d16973c828407ec35042016b9b144ae17db727a0a3c5a516463145bbbc1cd",
+        "status": "accepted",
+        "reason": "The headerless constants.go exposes SettingFieldsETag and SettingFieldsIsReadOnly as named aliases for generated Etag and Locked constants respectively (29-36); only the renamed aliases, not unchanged re-exports, are counted."
+      }
+    ],
+    "omissions": [
+      {
+        "key": "bd2e8d7828400d37f5f9ef755cded64ca7054c71ba2136dfa146ccb0626f51a1",
+        "category": "Hand-written client",
+        "subtype": "Public client facade over generated operations",
+        "explanation": "Client stores an internal generated AzureAppConfigurationClient, and newClient builds a pipeline, constructs that internal client and retains a shared sync-token cache for the public client.",
+        "pattern": "client-over-generated",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "The complete headerless public client.go defines Client and newClient outside the generated package, and explicitly constructs and stores a generated client; the individual operation adapters are separately proposed.",
+        "symbols": [
+          "Client",
+          "newClient"
+        ],
+        "evidence": [
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 31,
+            "endLine": 40
+          },
+          {
+            "id": "0f9bc02dede85b6146b31d5db9ec5f7eac9fff9471cfc079486b8838667ee9af",
+            "startLine": 86,
+            "endLine": 113
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Coverage is partial: six evidence files are supplied from 23 eligible files; the skipped options, public models, sync-token implementation, and query-normalization policy were not inspected.",
+      "All supplied evidence kinds are unknown. Handwritten attribution here relies on complete Go file text without generated headers and, for the internal extension, its custom_client.go naming and explicit additions, as allowed by the supplied Go guidelines.",
+      "Calls to conversion helpers and installed policies establish only the wiring visible here; their absent implementations are not inferred.",
+      "Unchanged aliases, client plumbing, dependency declarations, and generation-context documentation are not counted as separate behavior. These findings do not establish exhaustive customization coverage.",
+      "Coverage is partial: 6 of 23 eligible files are captured and 9 explicitly skipped files include setting models, options, response types, selectors, query normalization and sync-token policies. No conclusion about uncaptured behaviors or absence of other customizations follows.",
+      "All captured Go source entries are marked kind unknown, although their complete files lack generated headers. Uninspected generated operations, conversion helpers, cache and policies prevent verification of their actual wire behavior and broader generator capabilities.",
+      "The documented create-only AddSetting semantics and conditional mapping cannot be confirmed without Setting.toGeneratedPutOptions. The HEAD/GET response handlers and runtime paging/polling methods are only observed at their call sites; their own implementations were not supplied.",
+      "The public client facade omission is a separate, uncounted candidate: its structural client layering is visible, but whether it should be independently counted beyond the already proposed operation adapters needs later review. The README and TypeSpec location identify context, not generation provenance for every dependency."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/data/azappconfig/client.go",
+      "startLine": 1,
+      "endLine": 658,
+      "provenance": "Go handwritten source",
+      "contentHash": "ef3ccd08a2308da449c24386f9235761ddfc34495549eb40a3f8991b65494680"
+    },
+    {
+      "path": "sdk/data/azappconfig/cloud_config.go",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "Go handwritten source",
+      "contentHash": "3b53d5fb01c5b6df682ea691acec6dda870b8800ed3f5556bda012e29a7d00dc"
+    },
+    {
+      "path": "sdk/data/azappconfig/constants.go",
+      "startLine": 1,
+      "endLine": 109,
+      "provenance": "Go handwritten source",
+      "contentHash": "2bd67fcd01de4b9c4d7cfcb2c032095cc2662b5465c55d4a11f60eac20a263db"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/audience/policy.go",
+      "startLine": 1,
+      "endLine": 40,
+      "provenance": "Go handwritten source",
+      "contentHash": "70950c3bbfa61e8a73f04590d0e24225b252b849ce1f4443bc0da88970941048"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/auth/policy_hmac_auth.go",
+      "startLine": 1,
+      "endLine": 159,
+      "provenance": "Go handwritten source",
+      "contentHash": "7669033c6e31e69b03e04e346c1a69bdb2a26c01c292efb0b914d3cb88d59481"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/exported/sync_token.go",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "Go handwritten source",
+      "contentHash": "f3921bb88415b73fe595bc867500a461d091dac332d737c8b584ddce4a604404"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/generated/custom_client.go",
+      "startLine": 1,
+      "endLine": 227,
+      "provenance": "Go custom source",
+      "contentHash": "cbe2cb5414b450d398bcdd7e1f6ed41604bd025b631efba0b274d2ba65f3b862"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/querynormalization/policy.go",
+      "startLine": 1,
+      "endLine": 86,
+      "provenance": "Go handwritten source",
+      "contentHash": "2d306a0bb510d7ab3006b952df38935d28e73078613296f5f2ee952ed3f0c271"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/synctoken/cache.go",
+      "startLine": 1,
+      "endLine": 70,
+      "provenance": "Go handwritten source",
+      "contentHash": "d47f82b8070cfd96717d4b637d77ad41f7341b34c3c1869f1c5435aad15d3b89"
+    },
+    {
+      "path": "sdk/data/azappconfig/internal/synctoken/policy.go",
+      "startLine": 1,
+      "endLine": 61,
+      "provenance": "Go handwritten source",
+      "contentHash": "817364f547d721e3c739368495a8f6a115b9c8340b27a476327114d524ef2830"
+    },
+    {
+      "path": "sdk/data/azappconfig/options.go",
+      "startLine": 1,
+      "endLine": 214,
+      "provenance": "Go handwritten source",
+      "contentHash": "7cadf9d31b07ff621571a606cc2e7f6d7178ed14dd27ea4084b089523f4b56bc"
+    },
+    {
+      "path": "sdk/data/azappconfig/response_types.go",
+      "startLine": 1,
+      "endLine": 160,
+      "provenance": "Go handwritten source",
+      "contentHash": "b9bcfda88162cebaa33848c49723254bf12a0ed7324dd49d69e2073df946ef1c"
+    },
+    {
+      "path": "sdk/data/azappconfig/setting.go",
+      "startLine": 1,
+      "endLine": 127,
+      "provenance": "Go handwritten source",
+      "contentHash": "20f8260b8bd77b16495495da9b7076f838e481e47e6a31c60a396ec3e9815823"
+    },
+    {
+      "path": "sdk/data/azappconfig/setting_selector.go",
+      "startLine": 1,
+      "endLine": 119,
+      "provenance": "Go handwritten source",
+      "contentHash": "b54f79c872f3dce4f3f251b26eae887263bebf32af8520f163603baaa82e73b8"
+    },
+    {
+      "path": "sdk/data/azappconfig/snapshot.go",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "Go handwritten source",
+      "contentHash": "38010798d217fa618e02593fa954a8567a776e3ca4848151babd31a43d7f4bc2"
+    }
+  ]
+}

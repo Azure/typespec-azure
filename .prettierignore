@@ -90,3 +90,11 @@ packages/typespec-java/test/
 # Round-trip proof fixtures are copied verbatim from azure-rest-api-specs
 # (Microsoft.Contoso); keep them byte-for-byte as shipped, not reformatted.
 packages/typespec-azure-examples/test/roundtrip/fixtures/**
+
+# Preserve collected evidence/history, generated inventory, and lockfiles byte-for-byte.
+eng/scripts/sdk-customization-metrics/.local/
+eng/scripts/sdk-customization-metrics/state/
+eng/scripts/sdk-customization-metrics/inventory/
+eng/scripts/sdk-customization-metrics/azure/package-lock.json
+# Generated from tracking/features.json by cli.ts language-tables.
+eng/scripts/sdk-customization-metrics/tracking/languages/

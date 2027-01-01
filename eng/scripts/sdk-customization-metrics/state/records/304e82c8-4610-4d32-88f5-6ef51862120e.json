@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "304e82c8-4610-4d32-88f5-6ef51862120e",
+  "observedAt": "2026-12-17T02:37:50.358Z",
+  "identity": "go:github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sovereign/armsovereign:module-v1",
+  "target": {
+    "language": "go",
+    "package": "github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sovereign/armsovereign",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-go",
+    "root": "sdk/resourcemanager/sovereign/armsovereign"
+  },
+  "commit": "71ecbed91a1ea00da7659af574c14ec141f837bb",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "reader": "git",
+    "packageTree": "58a3d0dd0fbe30906c54cae50b0691fcf1332a4a"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 25,
+    "eligibleFiles": 14,
+    "capturedFiles": 1,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/resourcemanager/sovereign/armsovereign/customizations.go",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\npackage armsovereign\n\nimport \"encoding/json\"\n\n// UnmarshalJSON accepts both the action result and the terminal polling envelope.\n// Keeping this on the response preserves the standard poller's status, error,\n// final-location, and resume-token behavior.\nfunc (r *ViewOperationsClientRemediateResponse) UnmarshalJSON(data []byte) error {\n\tvar result ViewRemediateResult\n\tif err := json.Unmarshal(data, &result); err != nil {\n\t\treturn err\n\t}\n\tif result.RemediationID == nil {\n\t\tvar envelope struct {\n\t\t\tProperties *ViewRemediateResult `json:\"properties\"`\n\t\t}\n\t\tif err := json.Unmarshal(data, &envelope); err != nil {\n\t\t\treturn err\n\t\t}\n\t\tif envelope.Properties != nil {\n\t\t\tresult.RemediationID = envelope.Properties.RemediationID\n\t\t\tif result.Error == nil {\n\t\t\t\tresult.Error = envelope.Properties.Error\n\t\t\t}\n\t\t}\n\t}\n\tr.ViewRemediateResult = result\n\treturn nil\n}\n",
+      "contentHash": "cc853ca0fc36e7a67023bf96a5dadae755504813abfd674779cba00b0eebca3e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/sovereign/armsovereign/customizations.go",
+      "startLine": 1,
+      "endLine": 32,
+      "kind": "unknown",
+      "id": "47f49e68e0f4756399c4e9d017a4a77ef19545c80a79eab1db4131f41a7a6fca"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/resourcemanager/sovereign/armsovereign/go.mod",
+      "text": "module github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sovereign/armsovereign\n\ngo 1.26.0\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0\n\tgithub.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0\n)\n\nrequire (\n\tgithub.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect\n\tgithub.com/AzureAD/microsoft-authentication-library-for-go v1.10.1 // indirect\n\tgithub.com/golang-jwt/jwt/v5 v5.3.1 // indirect\n\tgithub.com/google/uuid v1.6.0 // indirect\n\tgithub.com/kylelemons/godebug v1.1.0 // indirect\n\tgithub.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c // indirect\n\tgolang.org/x/crypto v0.58.0 // indirect\n\tgolang.org/x/net v0.62.0 // indirect\n\tgolang.org/x/sync v0.24.0 // indirect\n\tgolang.org/x/sys v0.49.0 // indirect\n\tgolang.org/x/text v0.43.0 // indirect\n)\n",
+      "contentHash": "ef0ef68ddf60000344f629cf767d9bfde496e648d0d0e78eb0faa2350b383748",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/sovereign/armsovereign/go.mod"
+    },
+    {
+      "path": "sdk/resourcemanager/sovereign/armsovereign/README.md",
+      "text": "# Azure Sovereign Module for Go\n\nThe `armsovereign` module provides operations for working with Azure Sovereign.\n\n[Source code](https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/resourcemanager/sovereign/armsovereign)\n\n# Getting started\n\n## Prerequisites\n\n- An [Azure subscription](https://azure.microsoft.com/free/)\n- [Supported](https://aka.ms/azsdk/go/supported-versions) version of Go (You could download and install the latest version of Go from [here](https://go.dev/doc/install). It will replace the existing Go on your machine. If you want to install multiple Go versions on the same machine, you could refer this [doc](https://go.dev/doc/manage-install).)\n\n## Install the package\n\nThis project uses [Go modules](https://github.com/golang/go/wiki/Modules) for versioning and dependency management.\n\nInstall the Azure Sovereign module:\n\n```sh\ngo get github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/sovereign/armsovereign\n```\n\n## Authorization\n\nWhen creating a client, you will need to provide a credential for authenticating with Azure Sovereign.  The `azidentity` module provides facilities for various ways of authenticating with Azure including client/secret, certificate, managed identity, and more.\n\n```go\ncred, err := azidentity.NewDefaultAzureCredential(nil)\n```\n\nFor more information on authentication, please see the documentation for `azidentity` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azidentity).\n\n## Client Factory\n\nAzure Sovereign module consists of one or more clients. We provide a client factory which could be used to create any client in this module.\n\n```go\nclientFactory, err := armsovereign.NewClientFactory(<subscription ID>, cred, nil)\n```\n\nYou can use `ClientOptions` in package `github.com/Azure/azure-sdk-for-go/sdk/azcore/arm` to set endpoint to connect with public and sovereign clouds as well as Azure Stack. For more information, please see the documentation for `azcore` at [pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore](https://pkg.go.dev/github.com/Azure/azure-sdk-for-go/sdk/azcore).\n\n```go\noptions := arm.ClientOptions {\n    ClientOptions: azcore.ClientOptions {\n        Cloud: cloud.AzureChina,\n    },\n}\nclientFactory, err := armsovereign.NewClientFactory(<subscription ID>, cred, &options)\n```\n\n## Clients\n\nA client groups a set of related APIs, providing access to its functionality.  Create one or more clients to access the APIs you require using client factory.\n\n```go\nclient := clientFactory.NewOperationsClient()\n```\n\n## Fakes\n\nThe fake package contains types used for constructing in-memory fake servers used in unit tests.\nThis allows writing tests to cover various success/error conditions without the need for connecting to a live service.\n\nPlease see https://github.com/Azure/azure-sdk-for-go/tree/main/sdk/samples/fakes for details and examples on how to use fakes.\n\n## Provide Feedback\n\nIf you encounter bugs or have suggestions, please\n[open an issue](https://github.com/Azure/azure-sdk-for-go/issues) and assign the `Sovereign` label.\n\n# Contributing\n\nThis project welcomes contributions and suggestions. Most contributions require\nyou to agree to a Contributor License Agreement (CLA) declaring that you have\nthe right to, and actually do, grant us the rights to use your contribution.\nFor details, visit [https://cla.microsoft.com](https://cla.microsoft.com).\n\nWhen you submit a pull request, a CLA-bot will automatically determine whether\nyou need to provide a CLA and decorate the PR appropriately (e.g., label,\ncomment). Simply follow the instructions provided by the bot. You will only\nneed to do this once across all repos using our CLA.\n\nThis project has adopted the\n[Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).\nFor more information, see the\n[Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)\nor contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any\nadditional questions or comments.",
+      "contentHash": "cb5c641bbc8a6d469ee1f9ac7c14fd7c74d6a2c00b5bd47391514f8b49006f74",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/sovereign/armsovereign/README.md"
+    },
+    {
+      "path": "sdk/resourcemanager/sovereign/armsovereign/tsp-location.yaml",
+      "text": "directory: specification/sovereign/resource-manager/Microsoft.Sovereign/Sovereign\ncommit: afa6145e6ce37f162660f56802fd3dd8045a3d16\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "b15e03f19e61862736357168b635ab7bd6bc8751fa0069486d9c84865fe2fec4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-go/blob/71ecbed91a1ea00da7659af574c14ec141f837bb/sdk/resourcemanager/sovereign/armsovereign/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "944fd13657da96b01c6296bf5e7815dcb794631601dc7e9781c83607888b656c",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b94a708d8ae7129606bc0a7fcb5ec32ac31f27f6b463358748c37b9420a2c778",
+        "category": "Serialization",
+        "subtype": "Action and polling-envelope response decoding",
+        "explanation": "ViewOperationsClientRemediateResponse.UnmarshalJSON first decodes a direct ViewRemediateResult. When its RemediationID is nil, it also decodes properties, takes the nested RemediationID, and takes the nested Error only if the direct Error is nil. It assigns the resulting value to the embedded result and propagates decoding errors.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied complete customizations.go is a non-test Go file without a generated header or zz_ prefix, which the supplied Go guidelines identify as handwritten despite the evidence kind being unknown. The concrete addition is dual-shape response decoding, not a replacement poller. A response-envelope mapping feature could plausibly generate this adaptation.",
+        "symbols": [
+          "ViewOperationsClientRemediateResponse.UnmarshalJSON"
+        ],
+        "evidence": [
+          {
+            "id": "47f49e68e0f4756399c4e9d017a4a77ef19545c80a79eab1db4131f41a7a6fca",
+            "startLine": 11,
+            "endLine": 31
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b94a708d8ae7129606bc0a7fcb5ec32ac31f27f6b463358748c37b9420a2c778",
+        "status": "accepted",
+        "reason": "The non-test customizations.go has no generated header or zz_ prefix. Lines 11-31 implement one response JSON decoding behavior: parse a direct result, conditionally parse a properties envelope, copy its RemediationID and (only when the direct Error is nil) its Error, then store the result. Serialization and the catalog's response-model-projection pattern fit this envelope-to-response mapping; a generator could plausibly express such a mapping. The cited method does not itself implement or establish poller behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Coverage is partial: one of fourteen eligible files is captured from the configured module root. This is not an exhaustive module assessment.",
+      "No generated response decoder, operation implementation, poller, caller, or tests are supplied. The comment's claims about preserving polling status, errors, final location, and resume tokens are not independently established by this decoder; no separate LRO customization is counted.",
+      "go.mod, README.md, and tsp-location.yaml provide package context but do not establish additional customization behavior or a measured root cause.",
+      "Coverage is partial: one of 14 eligible files was captured, with bounded extraction. No conclusion about uncaptured files or the library's overall customization count follows.",
+      "The sole evidence file is marked unknown despite its non-generated header and filename signals; generated type definitions, call sites, and historical provenance were not supplied. In particular, the comment's claims about preserving poller status, final location, and resume tokens cannot be independently established from this evidence.",
+      "The supplied generation context identifies the package and TypeSpec location but does not demonstrate how the generated decoder or poller behaves; generator addressability is a plausible opportunity, not proof of present generator support."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/resourcemanager/sovereign/armsovereign/customizations.go",
+      "startLine": 1,
+      "endLine": 32,
+      "provenance": "Go custom source",
+      "contentHash": "cc853ca0fc36e7a67023bf96a5dadae755504813abfd674779cba00b0eebca3e"
+    }
+  ]
+}

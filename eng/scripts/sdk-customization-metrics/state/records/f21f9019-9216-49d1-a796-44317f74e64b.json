@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "f21f9019-9216-49d1-a796-44317f74e64b",
+  "observedAt": "2026-12-16T17:20:08.929Z",
+  "identity": "javascript:@azure/provisioning-appinsights:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/provisioning-appinsights",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/applicationinsights/provisioning-appinsights"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "64e18c86b2a892f69c914d15e458763f7f82d408",
+    "jsLayout": "none"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 92,
+    "eligibleFiles": 9,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/applicationinsights/provisioning-appinsights/package.json",
+      "text": "{\n  \"name\": \"@azure/provisioning-appinsights\",\n  \"version\": \"1.0.0-beta.1\",\n  \"description\": \"Azure Provisioning constructs for Azure Insights\",\n  \"sdk-type\": \"provisioning\",\n  \"autoPublish\": false,\n  \"type\": \"module\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./types\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/types.d.ts\",\n        \"default\": \"./dist/browser/types.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/types.d.ts\",\n        \"default\": \"./dist/esm/types.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/types.d.ts\",\n        \"default\": \"./dist/commonjs/types.js\"\n      }\n    }\n  },\n  \"files\": [\n    \"dist/\",\n    \"LICENSE\",\n    \"README.md\",\n    \"CHANGELOG.md\"\n  ],\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"keywords\": [\n    \"azure\",\n    \"cloud\",\n    \"infrastructure\",\n    \"applicationinsights\",\n    \"provisioning\"\n  ],\n  \"sideEffects\": true,\n  \"author\": \"Microsoft Corporation\",\n  \"license\": \"MIT\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/applicationinsights/provisioning-appinsights\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/applicationinsights/provisioning-appinsights/README.md\",\n  \"prettier\": \"@azure/eslint-plugin-azure-sdk/prettier.json\",\n  \"dependencies\": {\n    \"@azure/provisioning-core\": \"catalog:\",\n    \"tslib\": \"catalog:\"\n  },\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"echo Skipped.\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"clean\": \"rimraf --glob dist dist-* temp types *.tgz *.log\",\n    \"execute:samples\": \"echo skipped\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"tsc -b --noEmit && npm run test:node && npm run test:browser\",\n    \"test:browser\": \"echo Skipped.\",\n    \"test:node\": \"dev-tool run test:vitest --no-test-proxy\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"devDependencies\": {\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  }\n}\n",
+      "contentHash": "737342177e1fa6c2581fc6a7115bda7ba260195de2caa23f4c7dddfc583ca3fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/applicationinsights/provisioning-appinsights/package.json"
+    },
+    {
+      "path": "sdk/applicationinsights/provisioning-appinsights/README.md",
+      "text": "# Azure Insights provisioning library for JavaScript\n\n`@azure/provisioning-appinsights` provides typed Azure Insights resources for authoring pre-deployment infrastructure definitions.\nCreating or editing these definitions does not create or modify live Azure resources.\n\n## Getting started\n\nInstall the service library and the core authoring library with npm:\n\n```sh\nnpm install @azure/provisioning-appinsights @azure/provisioning-core\n```\n\n1. Create a `Stack` using `@azure/provisioning-core` and define the resource's parent context.\n2. Import resource classes from `@azure/provisioning-appinsights` and add them to your definition with their required properties.\n3. Serialize the definition using `@azure/provisioning-core/serialization`.\n\nThe following example defines a web Application Insights component.\n\n```ts snippet:ReadmeSampleCreateComponent\nimport { Stack } from \"@azure/provisioning-core\";\nimport { Component } from \"@azure/provisioning-appinsights\";\n\nconst stack = new Stack(\"application-insights\", {\n  targetScope: \"resourceGroup\",\n  location: \"eastus\",\n});\nnew Component(stack, {\n  name: \"example-appinsights\",\n  kind: \"web\",\n  properties: {\n    applicationType: \"web\",\n  },\n});\n```\n\nSee the [core library documentation](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/provisioning-core/README.md) for the authoring model and serialization APIs.\n\n## Resource types\n\nResource classes are exported from `@azure/provisioning-appinsights`.\nShared model, input, and view types are available from `@azure/provisioning-appinsights/types`.\nUse `existing: true` in resource constructor properties to reference an existing resource instead of declaring a new one.\n\n## License\n\nThis library is licensed under the MIT License.\n",
+      "contentHash": "c9ce939e6bbe85b64e0b04f89d55404d944adb3cd0851da33618e00a19da9245",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/applicationinsights/provisioning-appinsights/README.md"
+    },
+    {
+      "path": "sdk/applicationinsights/provisioning-appinsights/tsp-location.yaml",
+      "text": "directory: specification/applicationinsights/resource-manager/Microsoft.Insights/ApplicationInsights\ncommit: 7bd9e3c6e2999b594ce0acbb7d525413a00ec9a2\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/provisioning-emitter-package.json",
+      "contentHash": "c0603907560ec015bc37aeb9ff2d6eb674de5dea83b672873a2bffd4cfece73f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/applicationinsights/provisioning-appinsights/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

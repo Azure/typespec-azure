@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "0fd3d4f9-2c8d-4875-a59d-88f4673b0c15",
+  "observedAt": "2026-12-16T17:20:35.244Z",
+  "identity": "javascript:@azure/provisioning-operationalinsights:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/provisioning-operationalinsights",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/operationalinsights/provisioning-operationalinsights"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "601e8fb2ed57daf4a2f5601419e6bc2ce724c78d",
+    "jsLayout": "none"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 112,
+    "eligibleFiles": 8,
+    "capturedFiles": 0,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [],
+  "generationContext": [
+    {
+      "path": "sdk/operationalinsights/provisioning-operationalinsights/package.json",
+      "text": "{\n  \"name\": \"@azure/provisioning-operationalinsights\",\n  \"version\": \"1.0.0-beta.1\",\n  \"description\": \"Azure Log Analytics constructs for the Azure Provisioning library\",\n  \"sdk-type\": \"provisioning\",\n  \"autoPublish\": false,\n  \"type\": \"module\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./types\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/types.d.ts\",\n        \"default\": \"./dist/browser/types.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/types.d.ts\",\n        \"default\": \"./dist/esm/types.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/types.d.ts\",\n        \"default\": \"./dist/commonjs/types.js\"\n      }\n    }\n  },\n  \"files\": [\n    \"dist/\",\n    \"LICENSE\",\n    \"README.md\",\n    \"CHANGELOG.md\"\n  ],\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"keywords\": [\n    \"azure\",\n    \"cloud\",\n    \"infrastructure\",\n    \"operationalinsights\",\n    \"provisioning\"\n  ],\n  \"sideEffects\": true,\n  \"author\": \"Microsoft Corporation\",\n  \"license\": \"MIT\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/operationalinsights/provisioning-operationalinsights\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/operationalinsights/provisioning-operationalinsights/README.md\",\n  \"prettier\": \"@azure/eslint-plugin-azure-sdk/prettier.json\",\n  \"dependencies\": {\n    \"@azure/provisioning-core\": \"catalog:\",\n    \"tslib\": \"catalog:\"\n  },\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"echo Skipped.\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"clean\": \"rimraf --glob dist dist-* temp types *.tgz *.log\",\n    \"execute:samples\": \"echo skipped\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,mjs,cjs,json}\\\" \\\"config/*.json\\\"\",\n    \"lint\": \"eslint package.json src\",\n    \"lint:fix\": \"eslint package.json src --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"tsc -b --noEmit && npm run test:node && npm run test:browser\",\n    \"test:browser\": \"echo Skipped.\",\n    \"test:node\": \"dev-tool run test:vitest --no-test-proxy\",\n    \"typecheck\": \"tsc -p config/tsconfig.test.node.json --noEmit\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"devDependencies\": {\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  }\n}\n",
+      "contentHash": "6c367b689c9addd5ae1e17b44977a45346e1e8579c283e3de140edf8a55052bd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/operationalinsights/provisioning-operationalinsights/package.json"
+    },
+    {
+      "path": "sdk/operationalinsights/provisioning-operationalinsights/README.md",
+      "text": "# Azure Operational Insights provisioning library for JavaScript\n\n`@azure/provisioning-operationalinsights` provides typed Azure Operational Insights resources for authoring pre-deployment infrastructure definitions.\nCreating or editing these definitions does not create or modify live Azure resources.\n\n## Getting started\n\nInstall the service library and the core authoring library with npm:\n\n```sh\nnpm install @azure/provisioning-operationalinsights @azure/provisioning-core\n```\n\n1. Create a `Stack` using `@azure/provisioning-core` and define the resource's parent context.\n2. Import resource classes from `@azure/provisioning-operationalinsights` and add them to your definition with their required properties.\n3. Serialize the definition using `@azure/provisioning-core/serialization`.\n\n```ts snippet:ReadmeSampleCreateWorkspace\nimport { Stack } from \"@azure/provisioning-core\";\nimport { Workspace } from \"@azure/provisioning-operationalinsights\";\nimport { serialize } from \"@azure/provisioning-core/serialization\";\n\nconst stack = new Stack(\"log-analytics-deployment\", {\n  targetScope: \"resourceGroup\",\n  location: \"eastus\",\n});\nconst workspace = new Workspace(stack, {\n  name: \"my-log-analytics-workspace\",\n  location: \"eastus\",\n  properties: {\n    sku: { name: \"PerGB2018\" },\n    retentionInDays: 30,\n  },\n});\nstack.outputs.add(\"workspaceId\", \"string\", workspace.id);\nconsole.log(JSON.stringify(serialize(stack), null, 2));\n```\n\nSee the [core library documentation](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/core/provisioning-core/README.md) for the authoring model and serialization APIs.\n\n## Resource types\n\nResource classes are exported from `@azure/provisioning-operationalinsights`.\nShared model, input, and view types are available from `@azure/provisioning-operationalinsights/types`.\nUse `existing: true` in resource constructor properties to reference an existing resource instead of declaring a new one.\n\n## License\n\nThis library is licensed under the MIT License.\n",
+      "contentHash": "83483ff0b1fbce7a5668e520a0eb29a33e08cd0399fa7744966fad622f621799",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/operationalinsights/provisioning-operationalinsights/README.md"
+    },
+    {
+      "path": "sdk/operationalinsights/provisioning-operationalinsights/tsp-location.yaml",
+      "text": "directory: specification/operationalinsights/resource-manager/Microsoft.OperationalInsights/OperationalInsights\ncommit: 1e54bd80237f790a9d14388a9b2cd0156695f17e\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n\nemitterPackageJsonPath: eng/provisioning-emitter-package.json",
+      "contentHash": "f5baae3c78d89c7673b305257c53566f05a33fa7bf315c0a9b89406160a0d6dc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/operationalinsights/provisioning-operationalinsights/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "missing",
+    "cacheKey": "",
+    "analystModel": "",
+    "reviewerModel": "",
+    "analystPromptVersion": "1",
+    "reviewerPromptVersion": "1",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [],
+    "limitations": [],
+    "errors": []
+  },
+  "navigation": []
+}

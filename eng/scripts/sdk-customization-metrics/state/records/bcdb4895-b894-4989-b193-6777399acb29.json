@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 1,
+  "id": "bcdb4895-b894-4989-b193-6777399acb29",
+  "observedAt": "2026-12-17T03:01:56.725Z",
+  "identity": "javascript:@azure/batch:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/batch",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/batch/batch"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "6f20e86e583a0c18dbd07520f8e3e7836d52fd3c",
+    "jsLayout": "merge"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 85,
+    "eligibleFiles": 38,
+    "capturedFiles": 7,
+    "skipped": [
+      {
+        "path": "sdk/batch/batch/src/api/options.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/batchClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials-browser.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials-react-native.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/models/models.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/batch/batch/src/static-helpers/pagingHelpers.ts",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/batch/batch/src/customization/api/lroPoller.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { PollerLike, OperationState } from \"@azure/core-lro\";\nimport type {\n  DeletePoolOptionalParams,\n  ResizePoolOptionalParams,\n  StopPoolResizeOptionalParams,\n  RemoveNodesOptionalParams,\n  DeallocateNodeOptionalParams,\n  RebootNodeOptionalParams,\n  ReimageNodeOptionalParams,\n  StartNodeOptionalParams,\n  DeleteJobOptionalParams,\n  DisableJobOptionalParams,\n  EnableJobOptionalParams,\n  TerminateJobOptionalParams,\n  DeleteJobScheduleOptionalParams,\n  TerminateJobScheduleOptionalParams,\n} from \"../../api/options.js\";\nimport type { BatchContext } from \"../../api/batchContext.js\";\nimport type {\n  BatchJobDisableOptions,\n  BatchNodeRemoveOptions,\n  BatchPoolResizeOptions,\n} from \"../../models/models.js\";\nimport {\n  _deletePool,\n  getPool,\n  _resizePool,\n  _stopPoolResize,\n  _removeNodes,\n  _deallocateNode,\n  getNode,\n  _rebootNode,\n  _reimageNode,\n  _startNode,\n  _deleteJob,\n  getJob,\n  _disableJob,\n  _enableJob,\n  _terminateJob,\n  _deleteJobSchedule,\n  getJobSchedule,\n  _terminateJobSchedule,\n} from \"../../api/operations.js\";\nimport { isRestError } from \"@azure/core-rest-pipeline\";\nimport { createBatchPoller } from \"../static-helpers/batchPoller.js\";\n\n// ==================== Pool Pollers ====================\n\nexport function createDeletePoolPoller(\n  context: BatchContext,\n  poolId: string,\n  options: DeletePoolOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _deletePool(context, poolId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const pool = await getPool(context, poolId, options);\n      return { status: pool.state === \"deleting\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createResizePoolPoller(\n  context: BatchContext,\n  poolId: string,\n  resizeOptions: BatchPoolResizeOptions,\n  options: ResizePoolOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _resizePool(context, poolId, resizeOptions, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const pool = await getPool(context, poolId, options);\n      return { status: pool.allocationState === \"steady\" ? \"succeeded\" : \"running\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createStopPoolResizePoller(\n  context: BatchContext,\n  poolId: string,\n  options: StopPoolResizeOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _stopPoolResize(context, poolId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const pool = await getPool(context, poolId, options);\n      return { status: pool.allocationState === \"steady\" ? \"succeeded\" : \"running\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\n// ==================== Node Pollers ====================\n\nexport function createRemoveNodesPoller(\n  context: BatchContext,\n  poolId: string,\n  removeOptions: BatchNodeRemoveOptions,\n  options: RemoveNodesOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _removeNodes(context, poolId, removeOptions, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const pool = await getPool(context, poolId, options);\n      // Node removal is complete when the pool allocation state is STEADY\n      // This means the pool is no longer resizing/removing nodes\n      return { status: pool.allocationState === \"steady\" ? \"succeeded\" : \"running\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createDeallocateNodePoller(\n  context: BatchContext,\n  poolId: string,\n  nodeId: string,\n  options: DeallocateNodeOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _deallocateNode(context, poolId, nodeId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const node = await getNode(context, poolId, nodeId, options);\n      return { status: node.state === \"deallocating\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createRebootNodePoller(\n  context: BatchContext,\n  poolId: string,\n  nodeId: string,\n  options: RebootNodeOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _rebootNode(context, poolId, nodeId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const node = await getNode(context, poolId, nodeId, options);\n      return { status: node.state === \"rebooting\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createReimageNodePoller(\n  context: BatchContext,\n  poolId: string,\n  nodeId: string,\n  options: ReimageNodeOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _reimageNode(context, poolId, nodeId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const node = await getNode(context, poolId, nodeId, options);\n      return { status: node.state === \"reimaging\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createStartNodePoller(\n  context: BatchContext,\n  poolId: string,\n  nodeId: string,\n  options: StartNodeOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _startNode(context, poolId, nodeId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const node = await getNode(context, poolId, nodeId, options);\n      return { status: node.state === \"starting\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\n// ==================== Job Pollers ====================\n\nexport function createDeleteJobPoller(\n  context: BatchContext,\n  jobId: string,\n  options: DeleteJobOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _deleteJob(context, jobId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const job = await getJob(context, jobId, options);\n      return { status: job.state === \"deleting\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createDisableJobPoller(\n  context: BatchContext,\n  jobId: string,\n  disableOptions: BatchJobDisableOptions,\n  options: DisableJobOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _disableJob(context, jobId, disableOptions, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const job = await getJob(context, jobId, options);\n      return { status: job.state === \"disabling\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        // If job doesn't exist it could've been deleted while disabling\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createEnableJobPoller(\n  context: BatchContext,\n  jobId: string,\n  options: EnableJobOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _enableJob(context, jobId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const job = await getJob(context, jobId, options);\n      return { status: job.state === \"enabling\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createTerminateJobPoller(\n  context: BatchContext,\n  jobId: string,\n  options: TerminateJobOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _terminateJob(context, jobId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const job = await getJob(context, jobId, options);\n      return { status: job.state === \"terminating\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\n// ==================== Job Schedule Pollers ====================\n\nexport function createDeleteJobSchedulePoller(\n  context: BatchContext,\n  jobScheduleId: string,\n  options: DeleteJobScheduleOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _deleteJobSchedule(context, jobScheduleId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const jobSchedule = await getJobSchedule(context, jobScheduleId, options);\n      return { status: jobSchedule.state === \"deleting\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n\nexport function createTerminateJobSchedulePoller(\n  context: BatchContext,\n  jobScheduleId: string,\n  options: TerminateJobScheduleOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<void>, void> {\n  const initFn = async (): Promise<OperationState<void>> => {\n    await _terminateJobSchedule(context, jobScheduleId, options);\n    return { status: \"running\" };\n  };\n\n  const pollFn = async (): Promise<OperationState<void>> => {\n    try {\n      const jobSchedule = await getJobSchedule(context, jobScheduleId, options);\n      return { status: jobSchedule.state === \"terminating\" ? \"running\" : \"succeeded\" };\n    } catch (error: unknown) {\n      if (isRestError(error) && error.statusCode === 404) {\n        return { status: \"succeeded\" };\n      }\n      throw error;\n    }\n  };\n\n  return createBatchPoller({ initFn, pollFn, updateIntervalInMs: options.updateIntervalInMs });\n}\n",
+      "contentHash": "ef0f828a6538b1aca901ef22dc0507d419bb900b3db3b60a77c8b7d38cdb2367",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/customization/api/lroPoller.ts",
+      "startLine": 1,
+      "endLine": 416,
+      "kind": "handwritten-marker",
+      "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234"
+    },
+    {
+      "path": "sdk/batch/batch/src/customization/static-helpers/batchPoller.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { AbortSignalLike } from \"@azure/abort-controller\";\nimport type { OperationState, PollerLike } from \"@azure/core-lro\";\n\nexport function createBatchPoller(params: {\n  initFn: () => Promise<OperationState<void>>;\n  pollFn: (options?: { abortSignal?: AbortSignalLike }) => Promise<OperationState<void>>;\n  updateIntervalInMs?: number;\n}): PollerLike<OperationState<void>, void> {\n  const updateIntervalInMs = params.updateIntervalInMs ?? 5000;\n  let state: OperationState<void> = { status: \"notStarted\" };\n  let resultPromise: Promise<void> | undefined;\n  let pollPromise: Promise<OperationState<void>> | undefined;\n  const progressCallbacks: Set<(state: OperationState<void>) => void> = new Set();\n  let abortSignal: AbortSignalLike | undefined;\n\n  // Helper to check if the operation was aborted\n  const checkIfAborted = (signal?: AbortSignalLike): void => {\n    if (signal?.aborted) {\n      state.status = \"canceled\";\n      throw new Error(\"The operation was aborted.\");\n    }\n  };\n\n  // Helper to wait for a given duration, respecting abort signal\n  const wait = (ms: number, signal?: AbortSignalLike): Promise<void> => {\n    return new Promise((resolve, reject) => {\n      try {\n        checkIfAborted(signal);\n      } catch (err) {\n        reject(err);\n        return;\n      }\n\n      let onAbort: (() => void) | undefined;\n\n      const timeoutId = setTimeout(() => {\n        if (onAbort && signal) {\n          signal.removeEventListener(\"abort\", onAbort);\n        }\n        resolve();\n      }, ms);\n\n      if (signal) {\n        onAbort = () => {\n          clearTimeout(timeoutId);\n          state.status = \"canceled\";\n          reject(new Error(\"The operation was aborted.\"));\n        };\n        signal.addEventListener(\"abort\", onAbort);\n      }\n    });\n  };\n\n  // Helper to call pollFn, reusing existing promise if one is in flight\n  const doPoll = (options?: { abortSignal?: AbortSignalLike }): Promise<OperationState<void>> => {\n    if (!pollPromise) {\n      pollPromise = params\n        .pollFn(options)\n        .then((newState) => {\n          state = newState;\n          checkStatus(state);\n          return state;\n        })\n        .catch((err) => {\n          state.error = err;\n          state.status =\n            state.status !== \"failed\" && state.status !== \"canceled\" ? \"failed\" : state.status;\n          throw err;\n        })\n        .finally(() => {\n          // Notify all progress callbacks\n          for (const callback of progressCallbacks) {\n            callback(state);\n          }\n          pollPromise = undefined;\n        });\n    }\n    return pollPromise;\n  };\n\n  // Start initialization immediately when poller is created\n  const initPromise = params\n    .initFn()\n    .then((initialState) => {\n      checkIfAborted(abortSignal);\n      state = initialState;\n      checkStatus(state);\n      return state;\n    })\n    .catch((err) => {\n      state.error = err;\n      state.status =\n        state.status !== \"failed\" && state.status !== \"canceled\" ? \"failed\" : state.status;\n      throw err;\n    });\n\n  const poller: PollerLike<OperationState<void>, void> = {\n    get isDone() {\n      return (\n        state.status === \"succeeded\" || state.status === \"failed\" || state.status === \"canceled\"\n      );\n    },\n    get operationState() {\n      return state;\n    },\n    get result() {\n      return state.result;\n    },\n    onProgress: (callback) => {\n      progressCallbacks.add(callback);\n      return () => {\n        progressCallbacks.delete(callback);\n      };\n    },\n    poll: async (pollOptions?: { abortSignal?: AbortSignalLike }) => {\n      await initPromise;\n      if (poller.isDone) {\n        checkStatus(state);\n        return state;\n      }\n      checkIfAborted(pollOptions?.abortSignal);\n      await doPoll(pollOptions);\n      return state;\n    },\n    pollUntilDone: async (pollOptions?: { abortSignal?: AbortSignalLike }) => {\n      abortSignal = pollOptions?.abortSignal;\n      if (!resultPromise) {\n        resultPromise = (async () => {\n          // Wait for init to complete first\n          await initPromise;\n          checkIfAborted(abortSignal);\n          if (poller.isDone) {\n            checkStatus(state);\n            return;\n          }\n          // Poll until done\n          while (!poller.isDone) {\n            checkIfAborted(abortSignal);\n            await doPoll({ abortSignal });\n            if (!poller.isDone) {\n              await wait(updateIntervalInMs, abortSignal);\n            }\n          }\n        })();\n      }\n      return resultPromise;\n    },\n    serialize: async () => JSON.stringify({ state }),\n    submitted: async () => {\n      await initPromise;\n    },\n    then: (onfulfilled, onrejected) => {\n      if (!resultPromise) {\n        resultPromise = poller.pollUntilDone();\n      }\n      return resultPromise.then(onfulfilled, onrejected);\n    },\n    catch: (onrejected) => {\n      if (!resultPromise) {\n        resultPromise = poller.pollUntilDone();\n      }\n      return resultPromise.catch(onrejected);\n    },\n    finally: (onfinally) => {\n      if (!resultPromise) {\n        resultPromise = poller.pollUntilDone();\n      }\n      return resultPromise.finally(onfinally);\n    },\n    [Symbol.toStringTag]: \"Poller\",\n  };\n\n  return poller;\n}\n\nfunction checkStatus(state: OperationState<void>): void {\n  switch (state.status) {\n    case \"succeeded\":\n      break;\n    case \"running\":\n      break;\n    case \"failed\":\n      throw state.error ?? new Error(\"Operation failed\");\n    case \"canceled\":\n      throw new Error(\"Operation was canceled\");\n    case \"notStarted\":\n      throw new Error(\"Operation has not started\");\n    default:\n      throw new Error(`Unknown operation status: ${state.status}`);\n  }\n}\n",
+      "contentHash": "fbc6935d2d0c936a2169366082ca0805ce7e66c12f234a207aa4b1888663ef42",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/customization/static-helpers/batchPoller.ts",
+      "startLine": 1,
+      "endLine": 194,
+      "kind": "handwritten-marker",
+      "id": "00a9c516d2748d6c69681c32614babd95d28dbb445be8ad1842f95a110f1a9a5"
+    },
+    {
+      "path": "sdk/batch/batch/src/customization/static-helpers/fileProperties.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { RawHttpHeaders } from \"@azure/core-rest-pipeline\";\nimport type { BatchNodeFile } from \"../../models/models.js\";\n\nexport function getBatchNodeFileProperties(rawHeaders: RawHttpHeaders): BatchNodeFile {\n  const url =\n    rawHeaders[\"ocp-batch-file-url\"] && decodeURIComponent(rawHeaders[\"ocp-batch-file-url\"]);\n  const name = url?.substring(url.lastIndexOf(\"/\") + 1);\n\n  const result: BatchNodeFile = {\n    properties: {\n      lastModified: rawHeaders[\"last-modified\"]\n        ? new Date(rawHeaders[\"last-modified\"])\n        : new Date(),\n      contentLength: rawHeaders[\"content-length\"] || \"\",\n    },\n  };\n\n  if (url) {\n    result.url = url;\n  }\n  if (name) {\n    result.name = name;\n  }\n  if (rawHeaders[\"ocp-batch-file-isdirectory\"]) {\n    result.isDirectory = rawHeaders[\"ocp-batch-file-isdirectory\"].toLowerCase().includes(\"true\");\n  }\n  if (rawHeaders[\"ocp-creation-time\"]) {\n    result.properties!.creationTime = new Date(rawHeaders[\"ocp-creation-time\"]);\n  }\n  if (rawHeaders[\"content-type\"]) {\n    result.properties!.contentType = rawHeaders[\"content-type\"];\n  }\n  if (rawHeaders[\"ocp-batch-file-mode\"]) {\n    result.properties!.fileMode = rawHeaders[\"ocp-batch-file-mode\"];\n  }\n\n  return result;\n}\n",
+      "contentHash": "32b52c3dc57729a72cc7646559b740337db05909e3d51ded75fdf252e72fdd70",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/customization/static-helpers/fileProperties.ts",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "handwritten-marker",
+      "id": "03b0d472923169796c7e62190af8685286760cbdb3eb5906beaf1387bcca57aa"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/batchContext.ts",
+      "text": "import { logger } from \"../logger.js\";\nimport pkgJson from \"@azure/batch/package.json\" with { type: \"json\" };\nimport { KnownVersions } from \"../models/models.js\";\nimport type { Client, ClientOptions } from \"@azure-rest/core-client\";\nimport { getClient } from \"@azure-rest/core-client\";\nimport type { TokenCredential, AzureNamedKeyCredential } from \"@azure/core-auth\";\nimport { isTokenCredential } from \"@azure/core-auth\";\nimport { createBatchSharedKeyCredentialsPolicy } from \"../credentials/batchSharedKeyCredentials.js\";\n\nexport interface BatchContext extends Client {\n  /** The API version to use for this operation. */",
+      "contentHash": "d891356560f55926cda3a9e76eddb9ad120cc8ebf8311249f3dfa6100f11c185",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/api/batchContext.ts",
+      "startLine": 4,
+      "endLine": 14,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "0aae516c0e48fb19937f092ffca37d9527645ed9677b2dea2a89a7683878427a"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/batchContext.ts",
+      "text": " */\nexport function createBatch(\n  endpointParam: string,\n  credential: TokenCredential | AzureNamedKeyCredential,\n  options: BatchClientOptionalParams = {},\n): BatchContext {\n  const endpointUrl = options.endpoint ?? String(endpointParam);",
+      "contentHash": "8e9eb40900bd43e904d5284fd4291c9253754514e42d8c6537f6d9a5bd686f8b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/api/batchContext.ts",
+      "startLine": 31,
+      "endLine": 37,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "21fed90c7d61925bd6c869d0569d4b0c19256871e8103ef2387eba83a4ebb9c8"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/batchContext.ts",
+      "text": "    },\n  };\n\n  const apiVersion = options.apiVersion;\n\n  // Customization for BatchClient, shouldn't be overwritten by codegen\n  if (isTokenCredential(credential)) {\n    const clientContext = getClient(endpointUrl, credential, updatedOptions);\n    return { ...clientContext, apiVersion } as BatchContext;\n  }\n\n  // If the credentials are not a TokenCredential, we need to add a policy to handle the shared key auth.\n  const clientContext = getClient(endpointUrl, undefined, updatedOptions);\n  const authPolicy = createBatchSharedKeyCredentialsPolicy(credential);\n  clientContext.pipeline.addPolicy(authPolicy);\n  return { ...clientContext, apiVersion } as BatchContext;\n}",
+      "contentHash": "dac2ce575cae1710e3380c516b40c5e68c0ad3cd8751669412029ac1d674a88f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/api/batchContext.ts",
+      "startLine": 52,
+      "endLine": 68,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7bd455d3504d6408b6c75d86686b22daa072894f1001fd0ce3c1d94189691d54"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/operations.ts",
+      "text": "import type { BatchContext as Client } from \"./index.js\";\nimport type {\n  _BatchApplicationListResult,\n  BatchApplication,\n  BatchPoolCreateOptions,\n  _BatchPoolListResult,\n  BatchPool,\n  AutoScaleRun,\n  BatchPoolUpdateOptions,\n  BatchPoolEnableAutoScaleOptions,\n  BatchPoolEvaluateAutoScaleOptions,\n  BatchPoolResizeOptions,\n  BatchPoolReplaceOptions,\n  BatchNodeRemoveOptions,\n  _BatchAccountListSupportedImagesResult,\n  BatchSupportedImage,\n  _BatchPoolNodeCountsListResult,\n  BatchPoolNodeCounts,\n  BatchJob,\n  BatchJobUpdateOptions,\n  BatchJobDisableOptions,\n  BatchJobCreateOptions,\n  _BatchJobListResult,\n  _BatchJobPreparationAndReleaseTaskStatusListResult,\n  BatchJobPreparationAndReleaseTaskStatus,\n  BatchTaskCountsResult,\n  BatchJobSchedule,\n  BatchJobScheduleUpdateOptions,\n  BatchJobScheduleCreateOptions,\n  _BatchJobScheduleListResult,\n  BatchTaskCreateOptions,\n  _BatchTaskListResult,\n  BatchTask,\n  BatchTaskGroup,\n  BatchCreateTaskCollectionResult,\n  _BatchTaskListSubtasksResult,\n  BatchSubtask,\n  _BatchNodeFileListResult,\n  BatchNodeFile,\n  BatchNodeUserCreateOptions,\n  BatchNodeUserUpdateOptions,\n  BatchNode,\n  BatchNodeRemoteLoginSettings,\n  UploadBatchServiceLogsOptions,\n  UploadBatchServiceLogsResult,\n  _BatchNodeListResult,\n  BatchNodeVMExtension,\n  _BatchNodeVMExtensionListResult,\n} from \"../models/models.js\";\nimport {\n  _batchApplicationListResultDeserializer,\n  batchApplicationDeserializer,\n  batchErrorDeserializer,\n  batchPoolCreateOptionsSerializer,\n  _batchPoolListResultDeserializer,\n  batchPoolDeserializer,\n  autoScaleRunDeserializer,\n  batchPoolUpdateOptionsSerializer,\n  batchPoolEnableAutoScaleOptionsSerializer,\n  batchPoolEvaluateAutoScaleOptionsSerializer,\n  batchPoolResizeOptionsSerializer,\n  batchPoolReplaceOptionsSerializer,\n  batchNodeRemoveOptionsSerializer,\n  _batchAccountListSupportedImagesResultDeserializer,\n  _batchPoolNodeCountsListResultDeserializer,\n  batchJobSerializer,\n  batchJobDeserializer,\n  batchJobUpdateOptionsSerializer,\n  batchJobDisableOptionsSerializer,\n  batchJobTerminateOptionsSerializer,\n  batchJobCreateOptionsSerializer,\n  _batchJobListResultDeserializer,\n  _batchJobPreparationAndReleaseTaskStatusListResultDeserializer,\n  batchTaskCountsResultDeserializer,\n  batchJobScheduleSerializer,\n  batchJobScheduleDeserializer,\n  batchJobScheduleUpdateOptionsSerializer,\n  batchJobScheduleCreateOptionsSerializer,\n  _batchJobScheduleListResultDeserializer,\n  batchTaskCreateOptionsSerializer,\n  _batchTaskListResultDeserializer,\n  batchTaskSerializer,\n  batchTaskDeserializer,\n  batchTaskGroupSerializer,\n  batchCreateTaskCollectionResultDeserializer,\n  _batchTaskListSubtasksResultDeserializer,\n  _batchNodeFileListResultDeserializer,\n  batchNodeUserCreateOptionsSerializer,\n  batchNodeUserUpdateOptionsSerializer,\n  batchNodeDeserializer,\n  batchNodeRebootOptionsSerializer,\n  batchNodeReimageOptionsSerializer,\n  batchNodeDeallocateOptionsSerializer,\n  batchNodeDisableSchedulingOptionsSerializer,\n  batchNodeRemoteLoginSettingsDeserializer,\n  uploadBatchServiceLogsOptionsSerializer,\n  uploadBatchServiceLogsResultDeserializer,\n  _batchNodeListResultDeserializer,\n  batchNodeVMExtensionDeserializer,\n  _batchNodeVMExtensionListResultDeserializer,\n} from \"../models/models.js\";\nimport type { PagedAsyncIterableIterator } from \"../static-helpers/pagingHelpers.js\";\nimport { buildPagedAsyncIterator } from \"../static-helpers/pagingHelpers.js\";\nimport { getBinaryResponse } from \"../static-helpers/serialization/get-binary-response.js\";\nimport { expandUrlTemplate } from \"../static-helpers/urlTemplate.js\";\nimport type {\n  ListNodeFilesOptionalParams,\n  GetNodeFilePropertiesOptionalParams,\n  GetNodeFileOptionalParams,\n  DeleteNodeFileOptionalParams,\n  ListNodeExtensionsOptionalParams,\n  GetNodeExtensionOptionalParams,\n  ListNodesOptionalParams,\n  UploadNodeLogsOptionalParams,\n  GetNodeRemoteLoginSettingsOptionalParams,\n  EnableNodeSchedulingOptionalParams,\n  DisableNodeSchedulingOptionalParams,\n  DeallocateNodeOptionalParams,\n  ReimageNodeOptionalParams,\n  StartNodeOptionalParams,\n  RebootNodeOptionalParams,\n  GetNodeOptionalParams,\n  ReplaceNodeUserOptionalParams,\n  DeleteNodeUserOptionalParams,\n  CreateNodeUserOptionalParams,\n  ListTaskFilesOptionalParams,\n  GetTaskFilePropertiesOptionalParams,\n  GetTaskFileOptionalParams,\n  DeleteTaskFileOptionalParams,\n  ReactivateTaskOptionalParams,\n  TerminateTaskOptionalParams,\n  ListSubTasksOptionalParams,\n  ReplaceTaskOptionalParams,\n  GetTaskOptionalParams,\n  DeleteTaskOptionalParams,\n  CreateTaskCollectionOptionalParams,\n  ListTasksOptionalParams,\n  CreateTaskOptionalParams,\n  ListJobSchedulesOptionalParams,\n  CreateJobScheduleOptionalParams,\n  TerminateJobScheduleOptionalParams,\n  EnableJobScheduleOptionalParams,\n  DisableJobScheduleOptionalParams,\n  ReplaceJobScheduleOptionalParams,\n  UpdateJobScheduleOptionalParams,\n  GetJobScheduleOptionalParams,\n  DeleteJobScheduleOptionalParams,\n  JobScheduleExistsOptionalParams,\n  GetJobTaskCountsOptionalParams,\n  ListJobPreparationAndReleaseTaskStatusOptionalParams,\n  ListJobsFromScheduleOptionalParams,\n  ListJobsOptionalParams,\n  CreateJobOptionalParams,\n  TerminateJobOptionalParams,\n  EnableJobOptionalParams,\n  DisableJobOptionalParams,\n  ReplaceJobOptionalParams,\n  UpdateJobOptionalParams,\n  GetJobOptionalParams,\n  DeleteJobOptionalParams,\n  ListPoolNodeCountsOptionalParams,\n  ListSupportedImagesOptionalParams,\n  RemoveNodesOptionalParams,\n  ReplacePoolPropertiesOptionalParams,\n  StopPoolResizeOptionalParams,\n  ResizePoolOptionalParams,\n  EvaluatePoolAutoScaleOptionalParams,\n  EnablePoolAutoScaleOptionalParams,\n  DisablePoolAutoScaleOptionalParams,\n  UpdatePoolOptionalParams,\n  GetPoolOptionalParams,\n  PoolExistsOptionalParams,\n  DeletePoolOptionalParams,\n  ListPoolsOptionalParams,\n  CreatePoolOptionalParams,\n  GetApplicationOptionalParams,\n  ListApplicationsOptionalParams,\n} from \"./options.js\";\nimport type { StreamableMethod, PathUncheckedResponse } from \"@azure-rest/core-client\";\nimport { createRestError, operationOptionsToRequestParameters } from \"@azure-rest/core-client\";\nimport { getBatchNodeFileProperties } from \"../customization/static-helpers/fileProperties.js\";\nimport type { PollerLike, OperationState } from \"@azure/core-lro\";\nimport {\n  createDeletePoolPoller,\n  createResizePoolPoller,\n  createStopPoolResizePoller,\n  createRemoveNodesPoller,\n  createDeallocateNodePoller,\n  createRebootNodePoller,\n  createReimageNodePoller,\n  createStartNodePoller,\n  createDeleteJobPoller,\n  createDisableJobPoller,\n  createEnableJobPoller,\n  createTerminateJobPoller,\n  createDeleteJobSchedulePoller,\n  createTerminateJobSchedulePoller,\n} from \"../customization/api/lroPoller.js\";\n\nexport function _listNodeFilesSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  options: ListNodeFilesOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/files{?api%2Dversion,timeOut,maxresults,%24filter,recursive}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n      maxresults: options?.maxResults,\n      \"%24filter\": options?.filter,\n      recursive: options?.recursive,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _listNodeFilesDeserialize(\n  result: PathUncheckedResponse,\n): Promise<_BatchNodeFileListResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return _batchNodeFileListResultDeserializer(result.body);\n}\n\n/** Lists all of the files in Task directories on the specified Compute Node. */\nexport function listNodeFiles(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  options: ListNodeFilesOptionalParams = { requestOptions: {} },\n): PagedAsyncIterableIterator<BatchNodeFile> {\n  return buildPagedAsyncIterator(\n    context,\n    () => _listNodeFilesSend(context, poolId, nodeId, options),\n    _listNodeFilesDeserialize,\n    [\"200\"],\n    {\n      itemName: \"value\",\n      nextLinkName: \"odata.nextLink\",\n      apiVersion: context.apiVersion ?? \"2026-10-01\",\n    },\n  );\n}\n\nexport function _getNodeFilePropertiesSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: GetNodeFilePropertiesOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/files/{filePath}{?api%2Dversion,timeOut}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      filePath: filePath,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).head({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      ...(options?.ifModifiedSince !== undefined\n        ? {\n            \"if-modified-since\": !options?.ifModifiedSince\n              ? options?.ifModifiedSince\n              : options?.ifModifiedSince.toUTCString(),\n          }\n        : {}),\n      ...(options?.ifUnmodifiedSince !== undefined\n        ? {\n            \"if-unmodified-since\": !options?.ifUnmodifiedSince\n              ? options?.ifUnmodifiedSince\n              : options?.ifUnmodifiedSince.toUTCString(),\n          }\n        : {}),\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _getNodeFilePropertiesDeserialize(\n  result: PathUncheckedResponse,\n): Promise<BatchNodeFile> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return getBatchNodeFileProperties(result.headers);\n}\n\n/** Gets the properties of the specified Compute Node file. */\nexport async function getNodeFileProperties(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: GetNodeFilePropertiesOptionalParams = { requestOptions: {} },\n): Promise<BatchNodeFile> {\n  const result = await _getNodeFilePropertiesSend(context, poolId, nodeId, filePath, options);\n  return _getNodeFilePropertiesDeserialize(result);\n}\n\nexport function _getNodeFileSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: GetNodeFileOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/files/{filePath}{?api%2Dversion,timeOut}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      filePath: filePath,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      ...(options?.ifModifiedSince !== undefined\n        ? {\n            \"if-modified-since\": !options?.ifModifiedSince\n              ? options?.ifModifiedSince\n              : options?.ifModifiedSince.toUTCString(),\n          }\n        : {}),\n      ...(options?.ifUnmodifiedSince !== undefined\n        ? {\n            \"if-unmodified-since\": !options?.ifUnmodifiedSince\n              ? options?.ifUnmodifiedSince\n              : options?.ifUnmodifiedSince.toUTCString(),\n          }\n        : {}),\n      ...(options?.ocpRange !== undefined ? { \"ocp-range\": options?.ocpRange } : {}),\n      accept: \"application/octet-stream\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _getNodeFileDeserialize(result: PathUncheckedResponse): Promise<Uint8Array> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return result.body;\n}\n\n/** Returns the content of the specified Compute Node file. */\nexport async function getNodeFile(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: GetNodeFileOptionalParams = { requestOptions: {} },\n): Promise<Uint8Array> {\n  const streamableMethod = _getNodeFileSend(context, poolId, nodeId, filePath, options);\n  const result = await getBinaryResponse(streamableMethod);\n  return _getNodeFileDeserialize(result);\n}\n\nexport function _deleteNodeFileSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: DeleteNodeFileOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/files/{filePath}{?api%2Dversion,timeOut,recursive}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      filePath: filePath,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n      recursive: options?.recursive,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).delete({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _deleteNodeFileDeserialize(result: PathUncheckedResponse): Promise<void> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return;\n}\n\n/** Deletes the specified file from the Compute Node. */\nexport async function deleteNodeFile(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  filePath: string,\n  options: DeleteNodeFileOptionalParams = { requestOptions: {} },\n): Promise<void> {\n  const result = await _deleteNodeFileSend(context, poolId, nodeId, filePath, options);\n  return _deleteNodeFileDeserialize(result);\n}\n\nexport function _listNodeExtensionsSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  options: ListNodeExtensionsOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/extensions{?api%2Dversion,timeOut,maxresults,%24select}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n      maxresults: options?.maxResults,\n      \"%24select\": !options?.select\n        ? options?.select\n        : options?.select.map((p: any) => {\n            return p;\n          }),\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _listNodeExtensionsDeserialize(\n  result: PathUncheckedResponse,\n): Promise<_BatchNodeVMExtensionListResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return _batchNodeVMExtensionListResultDeserializer(result.body);\n}\n\n/** Lists the Compute Nodes Extensions in the specified Pool. */\nexport function listNodeExtensions(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  options: ListNodeExtensionsOptionalParams = { requestOptions: {} },\n): PagedAsyncIterableIterator<BatchNodeVMExtension> {\n  return buildPagedAsyncIterator(\n    context,\n    () => _listNodeExtensionsSend(context, poolId, nodeId, options),\n    _listNodeExtensionsDeserialize,\n    [\"200\"],\n    {\n      itemName: \"value\",\n      nextLinkName: \"odata.nextLink\",\n      apiVersion: context.apiVersion ?? \"2026-10-01\",\n    },\n  );\n}\n\nexport function _getNodeExtensionSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  extensionName: string,\n  options: GetNodeExtensionOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/extensions/{extensionName}{?api%2Dversion,timeOut,%24select}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      extensionName: extensionName,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n      \"%24select\": !options?.select\n        ? options?.select\n        : options?.select.map((p: any) => {\n            return p;\n          }),\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _getNodeExtensionDeserialize(\n  result: PathUncheckedResponse,\n): Promise<BatchNodeVMExtension> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return batchNodeVMExtensionDeserializer(result.body);\n}\n\n/** Gets information about the specified Compute Node Extension. */\nexport async function getNodeExtension(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  extensionName: string,\n  options: GetNodeExtensionOptionalParams = { requestOptions: {} },\n): Promise<BatchNodeVMExtension> {\n  const result = await _getNodeExtensionSend(context, poolId, nodeId, extensionName, options);\n  return _getNodeExtensionDeserialize(result);\n}\n\nexport function _listNodesSend(\n  context: Client,\n  poolId: string,\n  options: ListNodesOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes{?api%2Dversion,timeOut,maxresults,%24filter,%24select}\",\n    {\n      poolId: poolId,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n      maxresults: options?.maxResults,\n      \"%24filter\": options?.filter,\n      \"%24select\": !options?.select\n        ? options?.select\n        : options?.select.map((p: any) => {\n            return p;\n          }),\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _listNodesDeserialize(\n  result: PathUncheckedResponse,\n): Promise<_BatchNodeListResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return _batchNodeListResultDeserializer(result.body);\n}\n\n/** Lists the Compute Nodes in the specified Pool. */\nexport function listNodes(\n  context: Client,\n  poolId: string,\n  options: ListNodesOptionalParams = { requestOptions: {} },\n): PagedAsyncIterableIterator<BatchNode> {\n  return buildPagedAsyncIterator(\n    context,\n    () => _listNodesSend(context, poolId, options),\n    _listNodesDeserialize,\n    [\"200\"],\n    {\n      itemName: \"value\",\n      nextLinkName: \"odata.nextLink\",\n      apiVersion: context.apiVersion ?? \"2026-10-01\",\n    },\n  );\n}\n\nexport function _uploadNodeLogsSend(\n  context: Client,\n  poolId: string,\n  nodeId: string,\n  uploadOptions: UploadBatchServiceLogsOptions,\n  options: UploadNodeLogsOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/pools/{poolId}/nodes/{nodeId}/uploadbatchservicelogs{?api%2Dversion,timeOut}\",\n    {\n      poolId: poolId,\n      nodeId: nodeId,\n      \"api%2Dversion\": context.apiVersion ?? \"2026-10-01\",\n      timeOut: options?.timeoutInSeconds,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json; odata=minimalmetadata\",\n    headers: {\n      ...(options?.clientRequestId !== undefined\n        ? { \"client-request-id\": options?.clientRequestId }\n        : {}),\n      ...(options?.returnClientRequestId !== undefined\n        ? { \"return-client-request-id\": options?.returnClientRequestId }\n        : {}),\n      ...(options?.ocpDate !== undefined\n        ? { \"ocp-date\": !options?.ocpDate ? options?.ocpDate : options?.ocpDate.toUTCString() }\n        : {}),\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: uploadBatchServiceLogsOptionsSerializer(uploadOptions),\n  });\n}\n\nexport async function _uploadNodeLogsDeserialize(\n  result: PathUncheckedResponse,\n): Promise<UploadBatchServiceLogsResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (result.body) {\n      error.details = batchErrorDeserializer(result.body);\n    }\n\n    throw error;\n  }\n\n  return uploadBatchServiceLogsResultDeserializer(result.body);\n}\n\n/**\n * This is for gathering Azure Batch service log files in an automated fashion",
+      "contentHash": "5f90bb24fa041c124485cd0bca3f048d26c48060802ae8cfea0eba9a75155af3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/src/api/operations.ts",
+      "startLine": 4,
+      "endLine": 782,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "880fddcee772699642a0501e8d1b9c68c93efad9a870a48169d4ada9ed3475b6"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/batch/batch/package.json",
+      "text": "{\n  \"name\": \"@azure/batch\",\n  \"version\": \"14.0.0\",\n  \"description\": \"Azure Batch client library for JavaScript\",\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"sideEffects\": false,\n  \"autoPublish\": false,\n  \"type\": \"module\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"react-native\": \"./dist/react-native/index.js\",\n  \"keywords\": [\n    \"node\",\n    \"azure\",\n    \"cloud\",\n    \"typescript\",\n    \"browser\",\n    \"isomorphic\"\n  ],\n  \"author\": \"Microsoft Corporation\",\n  \"license\": \"MIT\",\n  \"files\": [\n    \"dist/\",\n    \"!dist/**/*.d.*ts.map\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"sdk-type\": \"client\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/batch/batch\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"prettier\": \"@azure/eslint-plugin-azure-sdk/prettier.json\",\n  \"dependencies\": {\n    \"@azure-rest/core-client\": \"^2.3.1\",\n    \"@azure/abort-controller\": \"^2.1.2\",\n    \"@azure/core-auth\": \"^1.9.0\",\n    \"@azure/core-lro\": \"^3.1.0\",\n    \"@azure/core-rest-pipeline\": \"^1.20.0\",\n    \"@azure/core-util\": \"^1.12.0\",\n    \"@azure/logger\": \"^1.2.0\",\n    \"tslib\": \"^2.8.1\"\n  },\n  \"devDependencies\": {\n    \"@azure-tools/test-credential\": \"workspace:^\",\n    \"@azure-tools/test-recorder\": \"workspace:^\",\n    \"@azure-tools/test-utils-vitest\": \"workspace:^\",\n    \"@azure/arm-authorization\": \"workspace:^\",\n    \"@azure/arm-batch\": \"workspace:^\",\n    \"@azure/arm-compute\": \"workspace:^\",\n    \"@azure/arm-keyvault\": \"workspace:^\",\n    \"@azure/arm-resources\": \"workspace:^\",\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@azure/identity\": \"catalog:internal\",\n    \"@azure/keyvault-keys\": \"workspace:^\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"cross-env\": \"catalog:\",\n    \"dotenv\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"react-native\": \"catalog:testing\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  },\n  \"scripts\": {\n    \"clean\": \"rimraf --glob dist dist-browser dist-esm test-dist temp types *.tgz *.log\",\n    \"customize\": \"dev-tool customization apply\",\n    \"extract-api\": \"rimraf review && dev-tool run extract-api\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix --fix-type [problem,suggestion]\",\n    \"build:samples\": \"echo skipped\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,cjs,mjs,json}\\\" \",\n    \"execute:samples\": \"echo skipped\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"*.{js,cjs,mjs,json}\\\" \",\n    \"generate:client\": \"echo skipped\",\n    \"test:browser\": \"dev-tool run build-test && dev-tool run test:vitest --browser\",\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"test:node\": \"dev-tool run test:vitest\",\n    \"test:node:esm\": \"dev-tool run test:vitest --esm\",\n    \"test\": \"npm run test:node && npm run test:browser\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"react-native\": {\n        \"types\": \"./dist/react-native/index.d.ts\",\n        \"default\": \"./dist/react-native/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./api\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/api/index.d.ts\",\n        \"default\": \"./dist/browser/api/index.js\"\n      },\n      \"react-native\": {\n        \"types\": \"./dist/react-native/api/index.d.ts\",\n        \"default\": \"./dist/react-native/api/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/api/index.d.ts\",\n        \"default\": \"./dist/esm/api/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/api/index.d.ts\",\n        \"default\": \"./dist/commonjs/api/index.js\"\n      }\n    },\n    \"./models\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/models/index.d.ts\",\n        \"default\": \"./dist/browser/models/index.js\"\n      },\n      \"react-native\": {\n        \"types\": \"./dist/react-native/models/index.d.ts\",\n        \"default\": \"./dist/react-native/models/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/models/index.d.ts\",\n        \"default\": \"./dist/esm/models/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/models/index.d.ts\",\n        \"default\": \"./dist/commonjs/models/index.js\"\n      }\n    }\n  },\n  \"main\": \"./dist/commonjs/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"module\": \"./dist/esm/index.js\",\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/batch/batch/README.md\",\n  \"imports\": {\n    \"#platform/*\": {\n      \"default\": \"./src/*.ts\"\n    }\n  }\n}\n",
+      "contentHash": "a2be391452812823b4d0586958184d4da49d4df77d1557530b99fb86cfd95bfc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/package.json"
+    },
+    {
+      "path": "sdk/batch/batch/README.md",
+      "text": "# Azure Batch client library for JavaScript\n\nThis package contains an isomorphic SDK (runs both in Node.js and in browsers) for Azure Batch client.\n\nAzure Batch provides Cloud-scale job scheduling and compute management.\n\n## Getting started\n\n### Currently supported environments\n\n- [LTS versions of Node.js](https://github.com/nodejs/release#release-schedule)\n- Latest versions of Safari, Chrome, Edge and Firefox.\n\nSee our [support policy](https://github.com/Azure/azure-sdk-for-js/blob/main/SUPPORT.md) for more details.\n\n### Prerequisites\n\n- An [Azure subscription][azure_sub].\n\n### Install the `@azure/batch` package\n\nInstall the Azure Batch client library for JavaScript with `npm`:\n\n```bash\nnpm install @azure/batch\n```\n\n### Upgrade from version 13\n\nVersion 14 uses Azure Batch service API version `2026-10-01` by default.\nIt removes `listPoolUsageMetrics`, its associated operation exports and models, and the\n`\"retaineddata\"` node-deallocation option. Use `\"requeue\"`, `\"terminate\"`, or\n`\"taskcompletion\"` for node deallocation. Stay on version 13 if you still require the\nremoved SDK APIs.\n\nAn explicit `apiVersion` client option can select an older service API version for\nremaining operations, but it does not restore removed SDK members.\n\n### Create and authenticate a `BatchClient`\n\nTo create a client object to access the Azure Batch API, you will need the `endpoint` of your Azure Batch resource and a `credential`. The Azure Batch client can use Azure Active Directory credentials to authenticate.\nYou can find the endpoint for your Azure Batch resource in the [Azure Portal][azure_portal].\n\nAzure batch supports authentication either via Microsoft Entra ID or Shared Key.\n\n- [Microsoft Entra ID](#microsoft-entra-id)\n- [Shared Key](#shared-key)\n\n#### Microsoft Entra ID\n\nYou can authenticate with Azure Entra ID using a credential from the [@azure/identity][azure_identity] library or [an existing AAD Token](https://github.com/Azure/azure-sdk-for-js/blob/master/sdk/identity/identity/samples/AzureIdentityExamples.md#authenticating-with-a-pre-fetched-access-token).\n\nTo use the [DefaultAzureCredential][defaultazurecredential] provider shown below, or other credential providers provided with the Azure SDK, please install the `@azure/identity` package:\n\n```bash\nnpm install @azure/identity\n```\n\nYou will also need to **register a new AAD application and grant access to Azure Batch** by assigning the suitable role to your service principal (note: roles such as `\"Owner\"` will not grant the necessary permissions).\n\nFor more information about how to create an Azure AD Application check out [this guide](https://learn.microsoft.com/azure/active-directory/develop/howto-create-service-principal-portal).\n\nUsing Node.js and Node-like environments, you can use the `DefaultAzureCredential` class to authenticate the client.\n\n```ts snippet:ReadmeSampleCreateClient_Node_EntraID\nimport { BatchClient } from \"@azure/batch\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new BatchClient(\"<endpoint>\", new DefaultAzureCredential());\n```\n\nFor browser environments, use the `InteractiveBrowserCredential` from the `@azure/identity` package to authenticate.\n\n```ts snippet:ReadmeSampleCreateClient_Browser\nimport { InteractiveBrowserCredential } from \"@azure/identity\";\nimport { BatchClient } from \"@azure/batch\";\n\nconst credential = new InteractiveBrowserCredential({\n  tenantId: \"<YOUR_TENANT_ID>\",\n  clientId: \"<YOUR_CLIENT_ID>\",\n});\nconst client = new BatchClient(\"<endpoint>\", credential);\n```\n\n#### Shared Key\n\nTo use shared key to authenticate, you must first `npm` install [`@azure/core-auth`](https://www.npmjs.com/package/@azure/core-auth), then provide the account name and account key to construct the an `AzureNamedKeyCredential` credential from `@azure/core-auth`.\n\nNoted that Share Key authentication is only supported in Node.js and Node-like environments.\n\n```ts snippet:ReadmeSampleCreateClient_Node_SharedKey\nimport { AzureNamedKeyCredential } from \"@azure/core-auth\";\nimport { BatchClient } from \"@azure/batch\";\n\nconst credential = new AzureNamedKeyCredential(\"<account name>\", \"<account key>\");\nconst client = new BatchClient(\"<endpoint>\", credential);\n```\n\n### JavaScript Bundle\n\nTo use this client library in the browser, first you need to use a bundler. For details on how to do this, please refer to our [bundling documentation](https://aka.ms/AzureSDKBundling).\n\n## Key concepts\n\n### BatchClient\n\n`BatchClient` is the primary interface for developers using the Azure Batch client library. Explore the methods on this client object to understand the different features of the Azure Batch service that you can access.\n\n## Examples\n\n### Create a pool with automatic availability-zone placement\n\nThe new API supports availability-zone placement and resiliency policies on the\nvirtual machine configuration. Choose a VM size and zone count supported by the\nBatch account's region.\n\n```ts snippet:ReadmeSampleCreatePool_Placement\nimport { BatchClient } from \"@azure/batch\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new BatchClient(\"<endpoint>\", new DefaultAzureCredential());\nawait client.createPool({\n  id: \"zone-balanced-pool\",\n  vmSize: \"Standard_D2s_v5\",\n  targetDedicatedNodes: 3,\n  virtualMachineConfiguration: {\n    nodeAgentSkuId: \"batch.node.ubuntu 22.04\",\n    imageReference: {\n      publisher: \"canonical\",\n      offer: \"0001-com-ubuntu-server-jammy\",\n      sku: \"22_04-lts\",\n      version: \"latest\",\n    },\n    placement: { zonePlacementPolicy: \"Auto\" },\n    resiliencyPolicy: { zoneAllocationPolicy: { maxZoneCount: 3 } },\n  },\n});\n```\n\n## Troubleshooting\n\n### Logging\n\nEnabling logging may help uncover useful information about failures. In order to see a log of HTTP requests and responses, set the `AZURE_LOG_LEVEL` environment variable to `info`. Alternatively, logging can be enabled at runtime by calling `setLogLevel` in the `@azure/logger`:\n\n```ts snippet:SetLogLevel\nimport { setLogLevel } from \"@azure/logger\";\n\nsetLogLevel(\"info\");\n```\n\nFor more detailed instructions on how to enable logs, you can look at the [@azure/logger package docs](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/core/logger).\n\n## Contributing\n\nIf you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-js/blob/main/CONTRIBUTING.md) to learn more about how to build and test the code.\n\n### Running recorded tests\n\nRun commands from this package directory. The test scripts use `TEST_MODE=playback`\nby default and keep separate Node.js and browser recordings. To refresh browser\nrecordings, use `TEST_MODE=record` with `pnpm test:browser`; `pnpm test:node` only\nrefreshes Node.js recordings. After recording, set `TEST_MODE=playback` and run\n`pnpm test` to verify both sets before publishing them.\n\nLive and record modes require Azure authentication and `AZURE_SUBSCRIPTION_ID` in\nthe test process environment. In PowerShell, set `$env:AZURE_SUBSCRIPTION_ID` in\nthe same terminal used to start the tests. Check inheritance without printing\nthe value using `pnpm exec node -e \"console.log(Boolean(process.env.AZURE_SUBSCRIPTION_ID))\"`.\nThese modes create and delete Azure resources and can incur charges.\n\nShared provisioning helpers read configuration through `env` from\n`@azure-tools/test-recorder` so Node.js setup and browser tests use the appropriate\nruntime environment rather than reading `process.env` directly.\n\n## Related projects\n\n- [Microsoft Azure SDK for JavaScript](https://github.com/Azure/azure-sdk-for-js)\n\n[azure_sub]: https://azure.microsoft.com/free/\n[azure_portal]: https://portal.azure.com\n[azure_identity]: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/identity/identity\n[defaultazurecredential]: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/identity/identity#defaultazurecredential\n",
+      "contentHash": "2b617d0a32a320c8a74b754a76c1cf222136f19734b0ca4919ffda0ff583fd72",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/README.md"
+    },
+    {
+      "path": "sdk/batch/batch/tsp-location.yaml",
+      "text": "directory: specification/batch/data-plane/Batch\ncommit: 0b01059c3d95a84bc84ff16a4bb0fd10f66f3abd\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "b6c882c8a43f16a5d28161f1f7156fa234344e0c381d71d134b21cc2e3d291c3",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/batch/batch/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "57f49375e8eb8803af3f091084d72448e5adc9de05f710b19d2d17ffd5da7ac7",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "378b4eafe93e5bf6fa193194f135d56b9549c21256344edc78e19177a26b871a",
+        "category": "LRO / polling",
+        "subtype": "Pool deletion completion from resource state",
+        "explanation": "Submits pool deletion, repeatedly reads the pool, treats deleting as running and any other returned state or a 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied customization module explicitly composes a submit operation and a resource read through createBatchPoller; its state mapping is the addition, not ordinary generated request serialization.",
+        "symbols": [
+          "createDeletePoolPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 52,
+            "endLine": 75
+          }
+        ]
+      },
+      {
+        "key": "946a935601b721525bcc7815dcf5cdb557203600855d3356fbeab81275786433",
+        "category": "LRO / polling",
+        "subtype": "Pool resize completion from allocation state",
+        "explanation": "Submits resize options, reads the pool until allocationState is steady, and treats a read-time 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The dedicated customization module supplies a resize-specific submit/read state adapter to the separate poller implementation.",
+        "symbols": [
+          "createResizePoolPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 77,
+            "endLine": 101
+          }
+        ]
+      },
+      {
+        "key": "76d28c651be061dafceae7e8eb17cec882d9fae3f294aa9e4cba66b29275e63a",
+        "category": "LRO / polling",
+        "subtype": "Stop-resize completion from allocation state",
+        "explanation": "Submits stop-resize, then reports completion when the pool allocationState becomes steady or the pool read returns 404.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This customization function adds resource-state polling around _stopPoolResize rather than merely forwarding its generated response.",
+        "symbols": [
+          "createStopPoolResizePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 103,
+            "endLine": 126
+          }
+        ]
+      },
+      {
+        "key": "6308020574ca2329929aad98cfacf5b2a17818cd5d0a48a69a670b7d023a9e2a",
+        "category": "LRO / polling",
+        "subtype": "Node removal completion from parent pool",
+        "explanation": "Submits node removal options and polls the parent pool's allocationState for steady; a 404 while reading the pool also completes successfully.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The customization module explicitly chooses a parent-resource read and allocation-state condition for a node-removal operation.",
+        "symbols": [
+          "createRemoveNodesPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 130,
+            "endLine": 156
+          }
+        ]
+      },
+      {
+        "key": "e43de810b440a83d91578f5484053076ef8387642f0ee5942c12ba0acf73bda4",
+        "category": "LRO / polling",
+        "subtype": "Node deallocation state adapter",
+        "explanation": "Submits node deallocation, treats deallocating as running and other returned states as success, and treats a polling 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This dedicated customization function supplies explicit node-state completion logic around the submit and get operations.",
+        "symbols": [
+          "createDeallocateNodePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 158,
+            "endLine": 182
+          }
+        ]
+      },
+      {
+        "key": "caf4688e58374d8e3fe1d3ea519792f2cae37016b697a336d2e5500b40fbe95d",
+        "category": "LRO / polling",
+        "subtype": "Node reboot state adapter",
+        "explanation": "Submits a node reboot, polls while state is rebooting, and completes for other returned states or a read-time 404.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The customization module implements a reboot-specific state mapping and resource polling, not just a generated LRO return type.",
+        "symbols": [
+          "createRebootNodePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 184,
+            "endLine": 208
+          }
+        ]
+      },
+      {
+        "key": "4dc3ff19565fde6a51fda1cb9b8d59d80eb9a88a59cbe0903c89ba7f185b4106",
+        "category": "LRO / polling",
+        "subtype": "Node reimage state adapter",
+        "explanation": "Submits node reimaging and polls the node while state is reimaging, accepting any other returned state or a polling 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied customization source explicitly implements this submit/read state adapter using the separate Batch poller.",
+        "symbols": [
+          "createReimageNodePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 210,
+            "endLine": 234
+          }
+        ]
+      },
+      {
+        "key": "1ff160290a4e6f8a26dde5d444cb8290a818e31529b5770ab375f0eafb80a4bd",
+        "category": "LRO / polling",
+        "subtype": "Node start state adapter",
+        "explanation": "Submits node start and polls while state is starting, accepting other returned states or a polling 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The separate customization module adds a start-specific completion predicate around the submitted operation.",
+        "symbols": [
+          "createStartNodePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 236,
+            "endLine": 260
+          }
+        ]
+      },
+      {
+        "key": "7124d1dacd7a81deef844c0fd9e5321735e01e8d05cacfdcc8111f0302e880ac",
+        "category": "LRO / polling",
+        "subtype": "Job deletion state adapter",
+        "explanation": "Submits job deletion, keeps polling while the job state is deleting, and completes for any other returned state or a read-time 404.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This customization function explicitly defines how resource reads determine completion of the deletion submission.",
+        "symbols": [
+          "createDeleteJobPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 264,
+            "endLine": 287
+          }
+        ]
+      },
+      {
+        "key": "0668aeea43f539e355782c85a3545b13d89234680b36bf7d2af39ce90c64cb97",
+        "category": "LRO / polling",
+        "subtype": "Job disable state adapter",
+        "explanation": "Submits job-disable options, polls while the job state is disabling, and completes for other returned states or a polling 404.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied customization module adds a disabling-state predicate and not-found completion handling around generated operations.",
+        "symbols": [
+          "createDisableJobPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 289,
+            "endLine": 314
+          }
+        ]
+      },
+      {
+        "key": "beb685cc73f22f7fd377d1d7a2fa801242b3c60ec6f69beff10bfe2af3d5cb19",
+        "category": "LRO / polling",
+        "subtype": "Job enable state adapter",
+        "explanation": "Submits job enable and polls while the job state is enabling; other returned states and a polling 404 complete successfully.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This dedicated customization function chooses an enabling-state completion rule rather than exposing the submission response alone.",
+        "symbols": [
+          "createEnableJobPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 316,
+            "endLine": 339
+          }
+        ]
+      },
+      {
+        "key": "cdac29838d1e4a520534f4cf2b57f124e5604ff0692782bb5d1295c1a4dfbe38",
+        "category": "LRO / polling",
+        "subtype": "Job termination state adapter",
+        "explanation": "Submits job termination and polls while the job state is terminating, accepting other returned states or a read-time 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The customization module supplies termination-specific resource-state interpretation through createBatchPoller.",
+        "symbols": [
+          "createTerminateJobPoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 341,
+            "endLine": 364
+          }
+        ]
+      },
+      {
+        "key": "c803c63ad6fe033350a64e696808f9f2025a4dcd0f4453ba307e1545813cfd26",
+        "category": "LRO / polling",
+        "subtype": "Job schedule deletion state adapter",
+        "explanation": "Submits job-schedule deletion, polls while schedule state is deleting, and completes for other returned states or a polling 404.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "This customization function adds explicit schedule-resource polling and state mapping to the delete submission.",
+        "symbols": [
+          "createDeleteJobSchedulePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 368,
+            "endLine": 391
+          }
+        ]
+      },
+      {
+        "key": "c09c0e95f4dcebdc412a8ed6d85dcdd9167df6bf2504cbf0d460b0101bb57cc7",
+        "category": "LRO / polling",
+        "subtype": "Job schedule termination state adapter",
+        "explanation": "Submits job-schedule termination, polls while state is terminating, and treats other returned states or a polling 404 as success.",
+        "pattern": "lro-status-field-selection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied customization source defines a schedule-termination completion predicate around its submit and read operations.",
+        "symbols": [
+          "createTerminateJobSchedulePoller"
+        ],
+        "evidence": [
+          {
+            "id": "a08623881fa192a0dd13362e224a3110fb51049609d7fbf8c1a810a5cab50234",
+            "startLine": 393,
+            "endLine": 416
+          }
+        ]
+      },
+      {
+        "key": "dbd7b0ad81ccab802a728d3c6d33b6b71c2a3e1951ae4573934aa7f7fe53106d",
+        "category": "LRO / polling",
+        "subtype": "Eager void-result poller with shared in-flight work",
+        "explanation": "createBatchPoller starts initialization immediately, shares concurrent polling and completion promises, defaults polling waits to five seconds, supports abort-aware waits and removable progress callbacks, serializes state, and exposes a thenable PollerLike with terminal-state errors.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The separate customization helper implements the poller lifecycle directly and is called by the supplied operation-specific customization functions. This is additional executable polling machinery, not a finding based solely on a core-lro dependency or generated poller signature.",
+        "symbols": [
+          "createBatchPoller",
+          "checkStatus"
+        ],
+        "evidence": [
+          {
+            "id": "00a9c516d2748d6c69681c32614babd95d28dbb445be8ad1842f95a110f1a9a5",
+            "startLine": 7,
+            "endLine": 194
+          }
+        ]
+      },
+      {
+        "key": "65e63c6859560c4dc1bc5e1e8ec236d30b5a1c9f11dae0f43258e73227e1d722",
+        "category": "Serialization",
+        "subtype": "File metadata reconstructed from response headers",
+        "explanation": "Builds BatchNodeFile from headers: decodes its URL, derives its name, converts timestamps, supplies last-modified and content-length fallbacks, and reads directory, content-type, and mode fields. The node-file-properties deserializer returns this projection.",
+        "pattern": "response-model-projection",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The dedicated customization helper performs the header-to-model conversion and the supplied operation code explicitly invokes it. Only this integration and conversion are counted, not the surrounding generated-looking request and status scaffolding.",
+        "symbols": [
+          "getBatchNodeFileProperties",
+          "_getNodeFilePropertiesDeserialize"
+        ],
+        "evidence": [
+          {
+            "id": "03b0d472923169796c7e62190af8685286760cbdb3eb5906beaf1387bcca57aa",
+            "startLine": 7,
+            "endLine": 41
+          },
+          {
+            "id": "880fddcee772699642a0501e8d1b9c68c93efad9a870a48169d4ada9ed3475b6",
+            "startLine": 339,
+            "endLine": 343
+          }
+        ]
+      },
+      {
+        "key": "584b517f691610058e71072c31e37ab72ece8c8ab45d1278a036540d064f22e3",
+        "category": "Auth",
+        "subtype": "Token versus shared-key pipeline selection",
+        "explanation": "createBatch accepts TokenCredential or AzureNamedKeyCredential. Token credentials are passed to getClient; the other branch constructs the client without token credentials and adds createBatchSharedKeyCredentialsPolicy.",
+        "pattern": "credential-auth-policy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied edited context excerpts show the widened credential input and explicit runtime branch installing a separately implemented shared-key policy. The nearby customization comment is corroborative only; the branch itself establishes the added behavior.",
+        "symbols": [
+          "createBatch"
+        ],
+        "evidence": [
+          {
+            "id": "21fed90c7d61925bd6c869d0569d4b0c19256871e8103ef2387eba83a4ebb9c8",
+            "startLine": 32,
+            "endLine": 36
+          },
+          {
+            "id": "7bd455d3504d6408b6c75d86686b22daa072894f1001fd0ce3c1d94189691d54",
+            "startLine": 55,
+            "endLine": 68
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "378b4eafe93e5bf6fa193194f135d56b9549c21256344edc78e19177a26b871a",
+        "status": "inconclusive",
+        "reason": "The supplied lroPoller.ts lines 52-75 do submit deletion and interpret a subsequent pool read (including 404) as completion. But the request does not establish whether this src file is source-only, skipped, or different from generated output; the customization path and handwritten-marker label alone do not establish authorship."
+      },
+      {
+        "key": "946a935601b721525bcc7815dcf5cdb557203600855d3356fbeab81275786433",
+        "status": "inconclusive",
+        "reason": "Lines 77-101 submit a resize and poll pool allocationState for steady, also accepting 404. No generated counterpart, source-only inventory, or skip rule establishes that these particular src lines are a handwritten merge-flow edit."
+      },
+      {
+        "key": "76d28c651be061dafceae7e8eb17cec882d9fae3f294aa9e4cba66b29275e63a",
+        "status": "inconclusive",
+        "reason": "Lines 103-125 initiate stop-resize and poll the pool for steady allocation or 404. The request supplies neither a generated comparison nor an established source-only or skipped-file classification for this file, so the state mapping's authorship is unresolved."
+      },
+      {
+        "key": "6308020574ca2329929aad98cfacf5b2a17818cd5d0a48a69a670b7d023a9e2a",
+        "status": "inconclusive",
+        "reason": "Lines 130-155 submit node removal but poll the parent pool's allocationState for steady, accepting 404; this is a distinct observable adapter. The supplied handwritten-marker and customization path are not a generated-versus-src comparison or proof that the complete file is source-only."
+      },
+      {
+        "key": "e43de810b440a83d91578f5484053076ef8387642f0ee5942c12ba0acf73bda4",
+        "status": "inconclusive",
+        "reason": "Lines 158-181 submit node deallocation and treat every returned node state except deallocating, as well as a read-time 404, as success. The submitted file has no supplied generated baseline or established source-only/skip provenance, so this cannot yet be counted as an authored customization."
+      },
+      {
+        "key": "caf4688e58374d8e3fe1d3ea519792f2cae37016b697a336d2e5500b40fbe95d",
+        "status": "inconclusive",
+        "reason": "Lines 184-207 keep polling only while the node is rebooting and accept other states or 404. Neither this behavior nor the poller file's provenance is compared with generated output in the frozen request; a suggestive path is not proof of an authored edit."
+      },
+      {
+        "key": "4dc3ff19565fde6a51fda1cb9b8d59d80eb9a88a59cbe0903c89ba7f185b4106",
+        "status": "inconclusive",
+        "reason": "Lines 210-233 submit reimage and interpret reimaging as running, all other returned states or 404 as success. The file is tagged handwritten-marker, but no generated counterpart or verified source-only classification establishes which lines are handwritten."
+      },
+      {
+        "key": "1ff160290a4e6f8a26dde5d444cb8290a818e31529b5770ab375f0eafb80a4bd",
+        "status": "inconclusive",
+        "reason": "Lines 236-259 submit node start and continue polling only for starting; a 404 also completes. No supplied merge hunk, generated comparison, or source-only/skip evidence proves this distinct state adapter was added by hand."
+      },
+      {
+        "key": "7124d1dacd7a81deef844c0fd9e5321735e01e8d05cacfdcc8111f0302e880ac",
+        "status": "inconclusive",
+        "reason": "Lines 264-286 submit job deletion and regard any state other than deleting or a polling 404 as success. The request gives the src text but not the generated comparison or established source-only provenance required to attribute this adapter to customization."
+      },
+      {
+        "key": "0668aeea43f539e355782c85a3545b13d89234680b36bf7d2af39ce90c64cb97",
+        "status": "inconclusive",
+        "reason": "Lines 289-313 submit job disable and poll while disabling, treating other states or 404 as success; the explanatory comment at line 306 does not prove authorship. No source-to-generated comparison or source-only/skip classification is supplied."
+      },
+      {
+        "key": "beb685cc73f22f7fd377d1d7a2fa801242b3c60ec6f69beff10bfe2af3d5cb19",
+        "status": "inconclusive",
+        "reason": "Lines 316-338 initiate job enable and poll while enabling, completing on another state or 404. This is observable behavior, but the request has no merge-flow generated baseline or confirmed source-only/skip status to establish a handwritten edit."
+      },
+      {
+        "key": "cdac29838d1e4a520534f4cf2b57f124e5604ff0692782bb5d1295c1a4dfbe38",
+        "status": "inconclusive",
+        "reason": "Lines 341-363 submit job termination and poll while terminating, otherwise succeeding including on 404. The src file's name and handwritten-marker label do not independently establish a difference from generated output or a source-only exception."
+      },
+      {
+        "key": "c803c63ad6fe033350a64e696808f9f2025a4dcd0f4453ba307e1545813cfd26",
+        "status": "inconclusive",
+        "reason": "Lines 368-390 submit job-schedule deletion and poll while deleting, accepting other states or 404. The request does not prove this file is source-only/skipped or identify the changed src lines against generated output."
+      },
+      {
+        "key": "c09c0e95f4dcebdc412a8ed6d85dcdd9167df6bf2504cbf0d460b0101bb57cc7",
+        "status": "inconclusive",
+        "reason": "Lines 393-415 submit job-schedule termination, poll while terminating and accept another state or 404. These are source observations, not proof that the whole helper file or these lines are an authored merge-flow customization."
+      },
+      {
+        "key": "dbd7b0ad81ccab802a728d3c6d33b6b71c2a3e1951ae4573934aa7f7fe53106d",
+        "status": "inconclusive",
+        "reason": "batchPoller.ts lines 7-176 implement an eager, shared-in-flight poller with a five-second default, abort-aware waiting, progress callbacks and a thenable; lines 179-194 map terminal errors. serialize at line 151 saves state but no rehydration is shown. This is distinct from operation-specific predicates, yet the request does not establish this src file's source-only/skip status or compare it to generated output."
+      },
+      {
+        "key": "65e63c6859560c4dc1bc5e1e8ec236d30b5a1c9f11dae0f43258e73227e1d722",
+        "status": "inconclusive",
+        "reason": "fileProperties.ts lines 7-40 decode a header URL, derive a name, convert date headers, supply a new Date fallback for missing last-modified, and copy other header fields into BatchNodeFile; operations.ts line 342 calls it. This is a plausible response-model-projection instance, but neither file's generated comparison or source-only/skip status is supplied, and the unknown-kind operations excerpt does not itself prove a handwritten integration."
+      },
+      {
+        "key": "584b517f691610058e71072c31e37ab72ece8c8ab45d1278a036540d064f22e3",
+        "status": "inconclusive",
+        "reason": "batchContext.ts lines 32-35 accept two credential types; lines 58-67 choose getClient with a token credential or add a shared-key policy to a client made without one. The policy implementation and src-versus-generated changed lines are not supplied. The unknown kind, customization comment and widened signature do not establish provenance or the signing policy's behavior."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial capture: seven evidence entries from 38 eligible files and 85 discovered files. The explicitly budget-skipped options, public client, credential implementations, models, and paging helper were not inspected.",
+      "The package exposes a customization-apply flow, but this request supplies no generated counterparts or explicit changed-line map. The broad operations excerpt contains generated-looking request, paging, binary-response, and error scaffolding; those are not counted as new behavior merely because evidence kind is unknown. No full-wrapper layout is assumed.",
+      "Fourteen operation-specific resource-state adapters and their shared polling engine are separate instances: the adapters define completion predicates; the engine implements polling lifecycle. A polling 404 is folded into each adapter finding, not counted again as delete suppression.",
+      "State predicates accept any non-transitional returned state as success for most adapters, including states not explicitly enumerated as successful. The resize-family predicates instead require steady. These are observed mappings, not claims that all service outcomes are handled correctly.",
+      "Abort-aware waits are evidenced in the engine, but adapter poll functions close over the original operation options rather than consuming the engine's poll-time options. No cancellation propagation through unseen callers is claimed. serialize is present; resume or rehydration is not established.",
+      "The shared-key signing implementation is outside the capture, so its canonicalization, crypto, platform behavior, and error paths cannot be assessed. No specific missed merge or earlier-release compatibility shim is established by the supplied material.",
+      "The request contains no explicit jsLayout, generated/ counterparts, merge hunks, source-only file inventory or --skip setting. The customize script, customization file names, handwritten-marker tags and an in-code customization comment are signals, not sufficient proof of which src lines are authored; unknown evidence kind proves neither generation nor authorship. Accordingly all 17 proposals remain inconclusive rather than accepted or revised.",
+      "Only seven evidence excerpts/files are supplied; coverage is partial (7 captured of 38 eligible, 85 discovered), with seven named files skipped for review budget. No inference of absent customizations or complete public API coverage follows from empty omissions.",
+      "The operations.ts excerpt stops at line 782 and shows generated-looking request and pagination scaffolding, not generated comparisons or added source hunks. The missing generated baseline also prevents identifying a specific missed merge. The shared-key policy implementation and other referenced helpers are not supplied; no assumptions about their behavior, correctness, or provenance are made.",
+      "Non-delete operation adapters also treat polling 404 as success and regard any state other than their one in-progress value as success. These are observable predicates, not evidence that every terminal state truly represents successful completion. The poller's state serialization shows no restoration, and the file-header projection substitutes the current time if last-modified is absent."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/batch/batch/src/api/batchContext.ts",
+      "startLine": 7,
+      "endLine": 66,
+      "provenance": "JavaScript edits to a generated file: 13 changed lines, 3 places with generated code removed",
+      "contentHash": "bfa0f88d4359e683689419a979d3a73319bdb238bf13a744b36652b000abb2b4"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/operations.ts",
+      "startLine": 7,
+      "endLine": 5606,
+      "provenance": "JavaScript edits to a generated file: 4946 changed lines, 1 place with generated code removed",
+      "contentHash": "9d970f5918680fb02b2d42ceb09a0540fea2c257e30701ab3238a0d311b5c3a7"
+    },
+    {
+      "path": "sdk/batch/batch/src/api/options.ts",
+      "startLine": 313,
+      "endLine": 2229,
+      "provenance": "JavaScript edits to a generated file: 14 changed lines",
+      "contentHash": "7e09f31f8e4ccdb5821c8f4e4c49bd4a11326c7ed294f03795c94398957c44d4"
+    },
+    {
+      "path": "sdk/batch/batch/src/batchClient.ts",
+      "startLine": 5,
+      "endLine": 997,
+      "provenance": "JavaScript edits to a generated file: 23 changed lines, 23 places with generated code removed",
+      "contentHash": "5c4feddffc0345276f2752e7bc6a207ec8bbb0f70e9f2f54af11dfd027e45ee6"
+    },
+    {
+      "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials-browser.mts",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "5ca90ba85c93726a4cb833474f6ce6e5f7a83acce88d14a0f0c6f650bad7d1eb"
+    },
+    {
+      "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials-react-native.mts",
+      "startLine": 1,
+      "endLine": 12,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "30ee39291b1f87be106815be194a22f11a010e412e83d5b5f4508661f5d3714d"
+    },
+    {
+      "path": "sdk/batch/batch/src/credentials/batchSharedKeyCredentials.ts",
+      "startLine": 1,
+      "endLine": 145,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "e93b6763752b5c8f52d41e97115aa852f441fce2f6a729bc41041b7b3457a15e"
+    },
+    {
+      "path": "sdk/batch/batch/src/customization/api/lroPoller.ts",
+      "startLine": 1,
+      "endLine": 416,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "ef0f828a6538b1aca901ef22dc0507d419bb900b3db3b60a77c8b7d38cdb2367"
+    },
+    {
+      "path": "sdk/batch/batch/src/customization/static-helpers/batchPoller.ts",
+      "startLine": 1,
+      "endLine": 194,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "fbc6935d2d0c936a2169366082ca0805ce7e66c12f234a207aa4b1888663ef42"
+    },
+    {
+      "path": "sdk/batch/batch/src/customization/static-helpers/fileProperties.ts",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "32b52c3dc57729a72cc7646559b740337db05909e3d51ded75fdf252e72fdd70"
+    },
+    {
+      "path": "sdk/batch/batch/src/models/models.ts",
+      "startLine": 62,
+      "endLine": 70,
+      "provenance": "JavaScript edits to a generated file: 8 changed lines, 2 places with generated code removed",
+      "contentHash": "c5ab78566332b9ddc7b9e09f98fe2890598b1d806286780b398a0f8a283ea263"
+    },
+    {
+      "path": "sdk/batch/batch/src/static-helpers/pagingHelpers.ts",
+      "startLine": 4,
+      "endLine": 121,
+      "provenance": "JavaScript edits to a generated file: 3 changed lines, 2 places with generated code removed",
+      "contentHash": "d8684ec6829b0aa7f18fa9e14e47052ba200e4fc4df0f16f44a8f4875bebba03"
+    }
+  ]
+}

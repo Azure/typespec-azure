@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "id": "5cbc6ba1-8d97-4882-8e5d-790ff9dffa75",
+  "observedAt": "2026-12-16T22:07:32.037Z",
+  "identity": "dotnet:azure.resourcemanager.quota:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Quota",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/quota/Azure.ResourceManager.Quota"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "2aacb5aebc4e1761c27b9e87002cd0583c7ed1a4"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 259,
+    "eligibleFiles": 244,
+    "capturedFiles": 9,
+    "skipped": [
+      {
+        "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/UnknownLimitJsonObject.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/SubscriptionQuotaAllocationsListCollection.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/ArmQuotaModelFactory.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System.ComponentModel;\n\nnamespace Azure.ResourceManager.Quota.Models\n{\n    public static partial class ArmQuotaModelFactory\n    {\n        /// <summary> Initializes a new instance of <see cref=\"Models.GroupQuotaDetails\"/>. </summary>\n        /// <param name=\"resourceName\"> The resource name, such as SKU name. </param>\n        /// <param name=\"limit\"> The current Group Quota Limit at the parentId level. </param>\n        /// <param name=\"comment\"> Any comment related to quota request. </param>\n        /// <param name=\"unit\"> The usages units, such as Count and Bytes. When requesting quota, use the **unit** value returned in the GET response in the request body of your PUT operation. </param>\n        /// <param name=\"value\"> Resource name. </param>\n        /// <param name=\"localizedValue\"> Resource display name. </param>\n        /// <param name=\"availableLimit\"> The available Group Quota Limit at the MG level. This Group quota can be allocated to subscription(s). </param>\n        /// <param name=\"allocatedToSubscriptionsValue\"> Quota allocated to subscriptions. </param>\n        /// <returns> A new <see cref=\"Models.GroupQuotaDetails\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static GroupQuotaDetails GroupQuotaDetails(string resourceName, long? limit, string comment, string unit, long? availableLimit = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Quota.Models.SubscriptionAllocatedQuota> allocatedToSubscriptionsValue = null, string value = null, string localizedValue = null)\n        {\n            return GroupQuotaDetails(\n                resourceName,\n                limit,\n                comment,\n                unit,\n                value,\n                localizedValue,\n                availableLimit,\n                allocatedToSubscriptionsValue);\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"Models.GroupQuotaLimitProperties\"/>. </summary>\n        /// <param name=\"resourceName\"> The resource name, such as SKU name. </param>\n        /// <param name=\"limit\"> The current Group Quota Limit at the parentId level. </param>\n        /// <param name=\"comment\"> Any comment related to quota request. </param>\n        /// <param name=\"unit\"> The usages units, such as Count and Bytes. When requesting quota, use the **unit** value returned in the GET response in the request body of your PUT operation. </param>\n        /// <param name=\"value\"> Resource name. </param>\n        /// <param name=\"localizedValue\"> Resource display name. </param>\n        /// <param name=\"availableLimit\"> The available Group Quota Limit at the MG level. This Group quota can be allocated to subscription(s). </param>\n        /// <param name=\"allocatedToSubscriptionsValue\"> Quota allocated to subscriptions. </param>\n        /// <returns> A new <see cref=\"Models.GroupQuotaLimitProperties\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static GroupQuotaLimitProperties GroupQuotaLimitProperties(string resourceName, long? limit, string comment, string unit, long? availableLimit = null, System.Collections.Generic.IEnumerable<Azure.ResourceManager.Quota.Models.SubscriptionAllocatedQuota> allocatedToSubscriptionsValue = null, string value = null, string localizedValue = null)\n        {\n            return GroupQuotaLimitProperties(\n                resourceName,\n                limit,\n                comment,\n                unit,\n                value,\n                localizedValue,\n                availableLimit,\n                allocatedToSubscriptionsValue);\n        }\n\n        // Add this custom code because its properties order changed, but the changed properties are all string, this actually replaces its generated overload.\n        /// <summary> Initializes a new instance of <see cref=\"Models.GroupQuotaRequestBase\"/>. </summary>\n        /// <param name=\"limit\"> The new quota limit for the subscription. The incremental quota will be allocated from pre-approved group quota. </param>\n        /// <param name=\"value\"> Resource name. </param>\n        /// <param name=\"localizedValue\"> Resource display name. </param>\n        /// <param name=\"region\"> Location/Azure region for the quota requested for resource. </param>\n        /// <param name=\"comments\"> GroupQuota Request comments and details for request. This is optional paramter to provide more details related to the requested resource. </param>\n        /// <returns> A new <see cref=\"Models.GroupQuotaRequestBase\"/> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static GroupQuotaRequestBase GroupQuotaRequestBase(long? limit = default(long?), string region = null, string comments = null, string value = null, string localizedValue = null)\n        {\n            return new GroupQuotaRequestBase(\n                new GroupQuotaRequestBaseProperties(limit, default, comments, region, null),\n                additionalBinaryDataProperties: null);\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"T:Azure.ResourceManager.Quota.Models.GroupQuotaEntityBase\" />. </summary>\n        /// <param name=\"displayName\"> Display name of the GroupQuota entity. </param>\n        /// <param name=\"provisioningState\"> Provisioning state of the operation. </param>\n        /// <returns> A new <see cref=\"T:Azure.ResourceManager.Quota.Models.GroupQuotaEntityBase\" /> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static GroupQuotaEntityBase GroupQuotaEntityBase(string displayName, QuotaRequestStatus? provisioningState)\n        {\n            return GroupQuotaEntityBase(displayName: displayName, groupType: default, provisioningState: provisioningState);\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"T:Azure.ResourceManager.Quota.Models.GroupQuotasEntityProperties\" />. </summary>\n        /// <param name=\"displayName\"> Display name of the GroupQuota entity. </param>\n        /// <param name=\"provisioningState\"> Provisioning state of the operation. </param>\n        /// <returns> A new <see cref=\"T:Azure.ResourceManager.Quota.Models.GroupQuotasEntityProperties\" /> instance for mocking. </returns>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static GroupQuotasEntityProperties GroupQuotasEntityProperties(string displayName, QuotaRequestStatus? provisioningState)\n        {\n            return GroupQuotasEntityProperties(displayName: displayName, groupType: default, provisioningState: provisioningState);\n        }\n    }\n}\n",
+      "contentHash": "7169fa6cc4a620f5e1532de097c1201b4ccd0e44a5f8467747cb2c26c325edae",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/ArmQuotaModelFactory.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "kind": "handwritten-marker",
+      "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaManagementGroupResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.Quota.Mocking\n{\n    public partial class MockableQuotaManagementGroupResource\n    {\n        // The newly generated code uses scope-based methods on MockableQuotaArmClient whose scope is the\n        // \"Microsoft.Management/managementGroups/subscriptions\" resource. groupQuotaName and resourceProviderName\n        // are passed as separate parameters (not encoded in the scope identifier).\n\n        private MockableQuotaArmClient GetMockableQuotaArmClient()\n        {\n            return Client.GetCachedClient(client0 => new MockableQuotaArmClient(client0, ResourceIdentifier.Root));\n        }\n\n        private ResourceIdentifier BuildQuotaScope(string subscriptionId)\n        {\n            return new ResourceIdentifier($\"{Id}/subscriptions/{subscriptionId}\");\n        }\n\n        // --- SubscriptionQuotaAllocationsList (Guid overloads) ---\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<SubscriptionQuotaAllocationsListResource>> GetSubscriptionQuotaAllocationsListAsync(Guid subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId.ToString());\n            return await GetMockableQuotaArmClient().GetSubscriptionQuotaAllocationsListAsync(scope, groupQuotaName, resourceProviderName, location, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<SubscriptionQuotaAllocationsListResource> GetSubscriptionQuotaAllocationsList(Guid subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId.ToString());\n            return GetMockableQuotaArmClient().GetSubscriptionQuotaAllocationsList(scope, groupQuotaName, resourceProviderName, location, cancellationToken);\n        }\n\n        // --- SubscriptionQuotaAllocationsList (string overloads) ---\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<SubscriptionQuotaAllocationsListResource>> GetSubscriptionQuotaAllocationsListAsync(string subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId);\n            return await GetMockableQuotaArmClient().GetSubscriptionQuotaAllocationsListAsync(scope, groupQuotaName, resourceProviderName, location, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<SubscriptionQuotaAllocationsListResource> GetSubscriptionQuotaAllocationsList(string subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId);\n            return GetMockableQuotaArmClient().GetSubscriptionQuotaAllocationsList(scope, groupQuotaName, resourceProviderName, location, cancellationToken);\n        }\n\n        // --- SubscriptionQuotaAllocationsLists collection (no-param) ---\n\n        /// <summary>\n        /// Gets a collection of SubscriptionQuotaAllocationsListResources.\n        /// Cannot be forwarded because subscriptionId is required to build the scope.\n        /// Use ArmClient.GetSubscriptionQuotaAllocationsLists(ResourceIdentifier scope) instead.\n        /// </summary>\n        [Obsolete(\"This method is obsolete and will be removed in a future release. Use ArmClient.GetSubscriptionQuotaAllocationsLists(ResourceIdentifier scope) instead.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual SubscriptionQuotaAllocationsListCollection GetSubscriptionQuotaAllocationsLists()\n        {\n            throw new NotSupportedException(\"Use ArmClient.GetSubscriptionQuotaAllocationsLists(ResourceIdentifier scope) instead.\");\n        }\n\n        // --- QuotaAllocationRequestStatus ---\n\n        /// <summary>\n        /// Gets the quota allocation request status for the specified allocation.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<Response<QuotaAllocationRequestStatusResource>> GetQuotaAllocationRequestStatusAsync(string subscriptionId, string groupQuotaName, string resourceProviderName, string allocationId, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId);\n            return await GetMockableQuotaArmClient().GetQuotaAllocationRequestStatusAsync(scope, groupQuotaName, resourceProviderName, allocationId, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets the quota allocation request status for the specified allocation.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Response<QuotaAllocationRequestStatusResource> GetQuotaAllocationRequestStatus(string subscriptionId, string groupQuotaName, string resourceProviderName, string allocationId, CancellationToken cancellationToken = default)\n        {\n            var scope = BuildQuotaScope(subscriptionId);\n            return GetMockableQuotaArmClient().GetQuotaAllocationRequestStatus(scope, groupQuotaName, resourceProviderName, allocationId, cancellationToken);\n        }\n\n        /// <summary>\n        /// Gets a collection of QuotaAllocationRequestStatusResources.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual QuotaAllocationRequestStatusCollection GetQuotaAllocationRequestStatuses(string subscriptionId, string groupQuotaName, string resourceProviderName)\n        {\n            var scope = BuildQuotaScope(subscriptionId);\n            return GetMockableQuotaArmClient().GetQuotaAllocationRequestStatuses(scope, groupQuotaName, resourceProviderName);\n        }\n    }\n}\n",
+      "contentHash": "f993b8d8bfc421d893cf57436426cb2d49c367220652ad97f8be56d630df7dfb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaManagementGroupResource.cs",
+      "startLine": 1,
+      "endLine": 129,
+      "kind": "handwritten-marker",
+      "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaTenantResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing Azure.ResourceManager.Quota.Models;\n\nnamespace Azure.ResourceManager.Quota.Mocking\n{\n    public partial class MockableQuotaTenantResource\n    {\n        // Operation path: /providers/Microsoft.Quota/operations\n        // This operation is obsolete; use GetAllAsync instead.\n        /// <summary> Obsolete. Use GetAllAsync instead. </summary>\n        [Obsolete(\"This method is obsolete and will be removed in a future release.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<QuotaOperationResult> GetQuotaOperationsAsync(CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method is obsolete. Use GetAllAsync instead.\");\n        }\n\n        // Operation path: /providers/Microsoft.Quota/operations\n        // This operation is obsolete; use GetAll instead.\n        /// <summary> Obsolete. Use GetAll instead. </summary>\n        [Obsolete(\"This method is obsolete and will be removed in a future release.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<QuotaOperationResult> GetQuotaOperations(CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method is obsolete. Use GetAll instead.\");\n        }\n    }\n}\n",
+      "contentHash": "a8f20d68e57a453121edcc1207096b2d9ed2f143d29756bdbbb4d8820d92dd12",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaTenantResource.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "kind": "handwritten-marker",
+      "id": "0dfc47eb425579dde17d2ceaa0da2de20c42a90eddb0ddf020f868b1cc63f2ba"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/QuotaExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager.ManagementGroups;\nusing Azure.ResourceManager.Quota.Mocking;\nusing Azure.ResourceManager.Quota.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.Quota\n{\n    public static partial class QuotaExtensions\n    {\n        // The newly generated code uses scope-based ArmClient extension methods instead of ManagementGroupResource extension methods.\n        // Path: /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}\n        // Path: /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}\n        // The subscriptionId, groupQuotaName, and resourceProviderName are now encoded in the ResourceIdentifier scope.\n\n        // --- SubscriptionQuotaAllocationsList (Guid overloads) ---\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static async Task<Response<SubscriptionQuotaAllocationsListResource>> GetSubscriptionQuotaAllocationsListAsync(this ManagementGroupResource managementGroupResource, Guid subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return await GetMockableQuotaManagementGroupResource(managementGroupResource).GetSubscriptionQuotaAllocationsListAsync(subscriptionId, groupQuotaName, resourceProviderName, location, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Response<SubscriptionQuotaAllocationsListResource> GetSubscriptionQuotaAllocationsList(this ManagementGroupResource managementGroupResource, Guid subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return GetMockableQuotaManagementGroupResource(managementGroupResource).GetSubscriptionQuotaAllocationsList(subscriptionId, groupQuotaName, resourceProviderName, location, cancellationToken);\n        }\n\n        // --- SubscriptionQuotaAllocationsList (string overloads) ---\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static async Task<Response<SubscriptionQuotaAllocationsListResource>> GetSubscriptionQuotaAllocationsListAsync(this ManagementGroupResource managementGroupResource, string subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return await GetMockableQuotaManagementGroupResource(managementGroupResource).GetSubscriptionQuotaAllocationsListAsync(subscriptionId, groupQuotaName, resourceProviderName, location, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets all the quota allocated to a subscription for the specified resource provider and location.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Response<SubscriptionQuotaAllocationsListResource> GetSubscriptionQuotaAllocationsList(this ManagementGroupResource managementGroupResource, string subscriptionId, string groupQuotaName, string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return GetMockableQuotaManagementGroupResource(managementGroupResource).GetSubscriptionQuotaAllocationsList(subscriptionId, groupQuotaName, resourceProviderName, location, cancellationToken);\n        }\n\n        // --- SubscriptionQuotaAllocationsLists collection (no-param) ---\n\n        /// <summary>\n        /// Gets a collection of SubscriptionQuotaAllocationsListResources.\n        /// Cannot be forwarded because subscriptionId, groupQuotaName, and resourceProviderName are required to build the scope.\n        /// Use ArmClient.GetSubscriptionQuotaAllocationsLists(ResourceIdentifier scope) instead.\n        /// </summary>\n        // Operation path: /providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocations/{location}\n        [Obsolete(\"This method is obsolete and will be removed in a future release. Use ArmClient.GetSubscriptionQuotaAllocationsLists(ResourceIdentifier scope) instead.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static SubscriptionQuotaAllocationsListCollection GetSubscriptionQuotaAllocationsLists(this ManagementGroupResource managementGroupResource)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return GetMockableQuotaManagementGroupResource(managementGroupResource).GetSubscriptionQuotaAllocationsLists();\n        }\n\n        // --- QuotaAllocationRequestStatus ---\n\n        /// <summary>\n        /// Gets the quota allocation request status for the specified allocation.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static async Task<Response<QuotaAllocationRequestStatusResource>> GetQuotaAllocationRequestStatusAsync(this ManagementGroupResource managementGroupResource, string subscriptionId, string groupQuotaName, string resourceProviderName, string allocationId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return await GetMockableQuotaManagementGroupResource(managementGroupResource).GetQuotaAllocationRequestStatusAsync(subscriptionId, groupQuotaName, resourceProviderName, allocationId, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Gets the quota allocation request status for the specified allocation.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests/{allocationId}</description></item></list>\n        /// </summary>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Response<QuotaAllocationRequestStatusResource> GetQuotaAllocationRequestStatus(this ManagementGroupResource managementGroupResource, string subscriptionId, string groupQuotaName, string resourceProviderName, string allocationId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return GetMockableQuotaManagementGroupResource(managementGroupResource).GetQuotaAllocationRequestStatus(subscriptionId, groupQuotaName, resourceProviderName, allocationId, cancellationToken);\n        }\n\n        /// <summary>\n        /// Gets a collection of QuotaAllocationRequestStatusResources.\n        /// <list type=\"bullet\"><item><term>Request Path</term><description>/providers/Microsoft.Management/managementGroups/{managementGroupId}/subscriptions/{subscriptionId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/quotaAllocationRequests</description></item></list>\n        /// </summary>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static QuotaAllocationRequestStatusCollection GetQuotaAllocationRequestStatuses(this ManagementGroupResource managementGroupResource, string subscriptionId, string groupQuotaName, string resourceProviderName)\n        {\n            Argument.AssertNotNull(managementGroupResource, nameof(managementGroupResource));\n            return GetMockableQuotaManagementGroupResource(managementGroupResource).GetQuotaAllocationRequestStatuses(subscriptionId, groupQuotaName, resourceProviderName);\n        }\n\n        // --- Obsolete TenantResource methods ---\n\n        // Operation path: /providers/Microsoft.Quota/operations\n        // This operation is obsolete; use GetAllAsync instead.\n        /// <summary> Obsolete. Use GetAllAsync instead. </summary>\n        [Obsolete(\"This method is obsolete and will be removed in a future release.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static AsyncPageable<QuotaOperationResult> GetQuotaOperationsAsync(this TenantResource tenantResource, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method is obsolete. Use GetAllAsync instead.\");\n        }\n\n        // Operation path: /providers/Microsoft.Quota/operations\n        // This operation is obsolete; use GetAll instead.\n        /// <summary> Obsolete. Use GetAll instead. </summary>\n        [Obsolete(\"This method is obsolete and will be removed in a future release.\", false)]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public static Pageable<QuotaOperationResult> GetQuotaOperations(this TenantResource tenantResource, CancellationToken cancellationToken = default)\n        {\n            throw new NotSupportedException(\"This method is obsolete. Use GetAll instead.\");\n        }\n    }\n}\n",
+      "contentHash": "951d30ef931cf53d20c878da0af72e0e19406d849f1840ed1b9c1e04b43923c5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/QuotaExtensions.cs",
+      "startLine": 1,
+      "endLine": 148,
+      "kind": "handwritten-marker",
+      "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaEntityResource.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing Azure.Core;\nusing Azure.ResourceManager.Quota.Models;\n\nnamespace Azure.ResourceManager.Quota\n{\n    public partial class GroupQuotaEntityResource\n    {\n        /// <summary>\n        /// Gets the GroupQuotas usages and limits(quota). Location is required paramter.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationUsages/{location}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupQuotasEntities_GroupQuotaUsagesList. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2025-09-01. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"GroupQuotaEntityResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"resourceProviderName\"> The resource provider name, such as - Microsoft.Compute. Currently only Microsoft.Compute resource provider supports this API. </param>\n        /// <param name=\"location\"> The name of the Azure region. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceProviderName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceProviderName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A collection of <see cref=\"GroupQuotaResourceUsages\"/> that may take multiple service requests to iterate over. </returns>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual AsyncPageable<GroupQuotaResourceUsages> ListAsync(string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            return GetGroupQuotaUsagesAsync(resourceProviderName, location, cancellationToken);\n        }\n\n        /// <summary>\n        /// Gets the GroupQuotas usages and limits(quota). Location is required paramter.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/resourceProviders/{resourceProviderName}/locationUsages/{location}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupQuotasEntities_GroupQuotaUsagesList. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2025-09-01. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"GroupQuotaEntityResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"resourceProviderName\"> The resource provider name, such as - Microsoft.Compute. Currently only Microsoft.Compute resource provider supports this API. </param>\n        /// <param name=\"location\"> The name of the Azure region. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceProviderName\"/> is null. </exception>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceProviderName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <returns> A collection of <see cref=\"GroupQuotaResourceUsages\"/> that may take multiple service requests to iterate over. </returns>\n        [ForwardsClientCalls]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual Pageable<GroupQuotaResourceUsages> List(string resourceProviderName, AzureLocation location, CancellationToken cancellationToken = default)\n        {\n            return GetGroupQuotaUsages(resourceProviderName, location, cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "46faeed6127e957592654fde4226f51e9173db8232dc4b815410a2fa5c85f30b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaEntityResource.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "kind": "handwritten-marker",
+      "id": "b0d3cfae0b8c08a8856d275d8e83d99434d1944385ee030f36680f1b4d30b203"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaSubscriptionCollection.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nnamespace Azure.ResourceManager.Quota\n{\n    public partial class GroupQuotaSubscriptionCollection\n    {\n        /// <summary>\n        /// Adds a subscription to GroupQuotas. The subscriptions will be validated based on the additionalAttributes defined in the GroupQuota. The additionalAttributes works as filter for the subscriptions, which can be included in the GroupQuotas. The request's TenantId is validated against the subscription's TenantId.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupQuotaSubscriptionIds_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2025-09-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"subscriptionId\"> The ID of the target subscription. The value must be an UUID. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual async Task<ArmOperation<GroupQuotaSubscriptionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, string subscriptionId, CancellationToken cancellationToken = default)\n        {\n            return await CreateOrUpdateAsync(waitUntil, Guid.Parse(subscriptionId), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <summary>\n        /// Adds a subscription to GroupQuotas. The subscriptions will be validated based on the additionalAttributes defined in the GroupQuota. The additionalAttributes works as filter for the subscriptions, which can be included in the GroupQuotas. The request's TenantId is validated against the subscription's TenantId.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/Microsoft.Management/managementGroups/{managementGroupId}/providers/Microsoft.Quota/groupQuotas/{groupQuotaName}/subscriptions/{subscriptionId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> GroupQuotaSubscriptionIds_CreateOrUpdate. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2025-09-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if it should return after starting the operation. For more information on long-running operations, please see <see href=\"https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/core/Azure.Core/samples/LongRunningOperations.md\"> Azure.Core Long-Running Operation samples</see>. </param>\n        /// <param name=\"subscriptionId\"> The ID of the target subscription. The value must be an UUID. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        public virtual ArmOperation<GroupQuotaSubscriptionResource> CreateOrUpdate(WaitUntil waitUntil, string subscriptionId, CancellationToken cancellationToken = default)\n        {\n            return CreateOrUpdate(waitUntil, Guid.Parse(subscriptionId), cancellationToken);\n        }\n    }\n}\n",
+      "contentHash": "8849d7b613fbbe18dfc37f6f035d98184fb037b85809def02dfbc888c43516af",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaSubscriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "kind": "handwritten-marker",
+      "id": "cd3a7beb75ef8a0dd8d40e62fbdecac30f6e8df2677a3fb318b40fcea9f3b85a"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/AllocatedQuotaToSubscriptionList.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Collections.Generic;\n\nnamespace Azure.ResourceManager.Quota.Models\n{\n    /// <summary> Quota allocated to subscriptions. </summary>\n    internal partial class AllocatedQuotaToSubscriptionList\n    {\n        /// <summary> List of Group Quota Limit allocated to subscriptions. </summary>\n        [WirePath(\"value\")]\n        public IReadOnlyList<SubscriptionAllocatedQuota> Value { get; }\n    }\n}\n",
+      "contentHash": "e814243ad3f899407ffe9a09ce8970333307eb69108c9f0049ea74355171b525",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/AllocatedQuotaToSubscriptionList.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "kind": "handwritten-marker",
+      "id": "5371445cf59e89e114f5ad48565e4960cb5d6c02c5ad5cbc96d9b5558459f4e9"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaLimitJsonObject.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nnamespace Azure.ResourceManager.Quota.Models\n{\n    public abstract partial class QuotaLimitJsonObject\n    {\n        /// <summary> Initializes a new instance of <see cref=\"QuotaLimitJsonObject\"/>. </summary>\n        protected QuotaLimitJsonObject()\n        {\n        }\n    }\n}\n",
+      "contentHash": "309f471d4afa407979287d1a520412c7e8eaaaaac822edfd7ccd47c89495baca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaLimitJsonObject.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "kind": "handwritten-marker",
+      "id": "8a6b21651f1adf383df1afe4bcfd7b00fddf8c7ac169f182842bdc7eff0f4748"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaRequestProperties.cs",
+      "text": "﻿// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System.Collections.Generic;\n\nnamespace Azure.ResourceManager.Quota.Models\n{\n    internal partial class QuotaRequestProperties\n    {\n        /// <summary> Quota request details. </summary>\n        [WirePath(\"value\")]\n        public IReadOnlyList<QuotaSubRequestDetail> Value { get; }\n    }\n}\n",
+      "contentHash": "3f73c6bd0c54090feec12cdd693c9b497e6bd14c84c0960a2a76b1a57894a25c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaRequestProperties.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "kind": "handwritten-marker",
+      "id": "26b6ebc0ab903da0a5bfc7b444ef305347c31afd02b2825872e6fc8bfea4877e"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/README.md",
+      "text": "# Microsoft Azure Quota management client library for .NET\n\nThis library supports managing Microsoft Azure Quota resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Quota management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Quota\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "e2a28af245986010a36910413e0286d95c875d9be576d92a8d4c2bc9849ed809",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/README.md"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Azure.ResourceManager.Quota.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.3.0-beta.1</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.2.1</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Quota</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Quota.</Description>\n    <PackageTags>azure;management;arm;resource manager;quota</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "fc81c90368c6f66e660c428b267575184d0a673115bd79bfb12baf461f892bac",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/src/Azure.ResourceManager.Quota.csproj"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/tsp-location.yaml",
+      "text": "directory: specification\\quota\\resource-manager\\Microsoft.Quota\\Quota\\\ncommit: 1e62aeba356e2b7428ac7c86451e10a64362bc45\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: \"eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\"\n",
+      "contentHash": "d0b3b3e19c5c8b7ca2de9e7b623e89303f0fea03103b75277c27b7780813f2bd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/quota/Azure.ResourceManager.Quota/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "03588001446f8407ae8f04af53f15ea5bc2c8fbd2191b604af3ebc0afaf6aa2b",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "f0bdf7524d64e028921c72c4270e8dd20bcbd9e6b272c885920c53a9c9c35a5a",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Keeps a hidden GroupQuotaDetails factory overload with available-limit and allocated-subscriptions arguments before value/localizedValue, forwarding them to the differently ordered factory.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "This hidden signature adapter is implemented in src/Custom outside Generated rather than merely declaring a factory type.",
+        "symbols": [
+          "ArmQuotaModelFactory.GroupQuotaDetails"
+        ],
+        "evidence": [
+          {
+            "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a",
+            "startLine": 22,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "5e8f95938e80d38e683f1c654489fd1d3b795055e94a472b8108143b1c43ef75",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Keeps the hidden GroupQuotaLimitProperties factory argument ordering and forwards available-limit and allocated-subscriptions values after value/localizedValue in the target overload.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden reordering overload has an explicit forwarding body outside Generated in src/Custom.",
+        "symbols": [
+          "ArmQuotaModelFactory.GroupQuotaLimitProperties"
+        ],
+        "evidence": [
+          {
+            "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a",
+            "startLine": 46,
+            "endLine": 58
+          }
+        ]
+      },
+      {
+        "key": "f0d7bdbd62f540f9118115c74178168abf7ce50ec12a658f4ecd86fc0c9c93be",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Replaces the factory whose all-string argument ordering changed by directly creating GroupQuotaRequestBaseProperties with limit, comments and region. Accepted value/localizedValue arguments are not used; the nested name argument is default.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit replacement and order-change explanation are supplied under src/Custom outside Generated.",
+        "symbols": [
+          "ArmQuotaModelFactory.GroupQuotaRequestBase"
+        ],
+        "evidence": [
+          {
+            "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a",
+            "startLine": 60,
+            "endLine": 74
+          }
+        ]
+      },
+      {
+        "key": "b0e93589e71744e6416bc9f44654967556370ee696645e6b9b2a0ea0092cb31d",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Keeps a hidden two-argument GroupQuotaEntityBase factory overload and forwards to the overload with groupType defaulted.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The retained shorter factory signature is explicitly implemented under src/Custom outside Generated.",
+        "symbols": [
+          "ArmQuotaModelFactory.GroupQuotaEntityBase"
+        ],
+        "evidence": [
+          {
+            "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a",
+            "startLine": 80,
+            "endLine": 84
+          }
+        ]
+      },
+      {
+        "key": "21fbc4574e2cdf89b11c6186463cd940033e95060789451cae1f42f245085682",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "explanation": "Retains the hidden display-name/provisioning-state GroupQuotasEntityProperties factory overload, supplying a default groupType to the fuller overload.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The explicit shorter-signature adapter is in src/Custom outside Generated.",
+        "symbols": [
+          "ArmQuotaModelFactory.GroupQuotasEntityProperties"
+        ],
+        "evidence": [
+          {
+            "id": "a30513e5f1c703b5dc6a05c709a1a2ee176fd05f3f4f2ee9ea0b57daf7f1b63a",
+            "startLine": 90,
+            "endLine": 94
+          }
+        ]
+      },
+      {
+        "key": "5a9134ad921e163e05a845cfef3679880a18f6540ef848ea73240d9f3c816aa1",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Keeps management-group allocation-get extension and mockable methods for Guid/string subscription IDs. The public layer validates the resource and forwards; the mockable layer obtains a root-scoped cached ArmClient adapter, builds scope as management-group Id/subscriptions/subscriptionId, and passes group quota, provider and location separately to the new scope-based operations.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "Both forwarding layers are supplied under src/Custom/Extensions outside Generated; the comments identify replacement by newly generated scope-based entry points.",
+        "symbols": [
+          "QuotaExtensions.GetSubscriptionQuotaAllocationsList",
+          "QuotaExtensions.GetSubscriptionQuotaAllocationsListAsync",
+          "MockableQuotaManagementGroupResource.GetSubscriptionQuotaAllocationsList",
+          "MockableQuotaManagementGroupResource.GetSubscriptionQuotaAllocationsListAsync"
+        ],
+        "evidence": [
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 18,
+            "endLine": 71
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 14,
+            "endLine": 76
+          }
+        ]
+      },
+      {
+        "key": "893e04452dea357a97ea17705c37839547e5e4a25a00a8a12fa9757f07ce9c14",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Retains the obsolete parameterless allocation-collection entry point. The extension validates and forwards, but the mockable method throws NotSupportedException directing callers to the scope-taking ArmClient method because it lacks the subscription needed to build scope.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The obsolete forwarding method and throwing implementation are outside Generated under src/Custom/Extensions.",
+        "symbols": [
+          "QuotaExtensions.GetSubscriptionQuotaAllocationsLists",
+          "MockableQuotaManagementGroupResource.GetSubscriptionQuotaAllocationsLists"
+        ],
+        "evidence": [
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 73,
+            "endLine": 87
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 78,
+            "endLine": 90
+          }
+        ]
+      },
+      {
+        "key": "1b253cddaf7facc02451f708ceaadc46cfa3959fc64675d503f835b49ffd4bf1",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Retains management-group request-status get methods through public and mockable forwarding layers, constructing the subscription scope from the bound management group and passing group quota, provider and allocation IDs to the new scope-based ArmClient methods.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden entry points and scope adaptation are implemented under src/Custom/Extensions outside Generated alongside the migration explanation.",
+        "symbols": [
+          "QuotaExtensions.GetQuotaAllocationRequestStatus",
+          "QuotaExtensions.GetQuotaAllocationRequestStatusAsync",
+          "MockableQuotaManagementGroupResource.GetQuotaAllocationRequestStatus",
+          "MockableQuotaManagementGroupResource.GetQuotaAllocationRequestStatusAsync"
+        ],
+        "evidence": [
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 18,
+            "endLine": 21
+          },
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 95,
+            "endLine": 113
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 18,
+            "endLine": 26
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 98,
+            "endLine": 116
+          }
+        ]
+      },
+      {
+        "key": "a73ce10375713959207c06aff105bd83394cd29a51077bf1710037dcf83b4de0",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Keeps management-group request-status collection access through the public extension and mockable resource, building the subscription scope and forwarding group-quota/provider arguments to the scope-based ArmClient collection accessor without sending a request in the supplied code.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden compatibility entry points and concrete scope adaptation are under src/Custom/Extensions outside Generated.",
+        "symbols": [
+          "QuotaExtensions.GetQuotaAllocationRequestStatuses",
+          "MockableQuotaManagementGroupResource.GetQuotaAllocationRequestStatuses"
+        ],
+        "evidence": [
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 18,
+            "endLine": 21
+          },
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 119,
+            "endLine": 124
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 18,
+            "endLine": 26
+          },
+          {
+            "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+            "startLine": 122,
+            "endLine": 127
+          }
+        ]
+      },
+      {
+        "key": "8d024147bed1f52598aa4a01b92aebee0603a76b882479225877e925801b6798",
+        "category": "Other",
+        "subtype": "Backcompat",
+        "explanation": "Retains obsolete hidden sync/async GetQuotaOperations methods on both the TenantResource extensions and mockable tenant resource, but each throws NotSupportedException directing callers to GetAll/GetAllAsync rather than implementing a pager.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "All four obsolete throwing stubs are explicitly implemented under src/Custom/Extensions outside Generated.",
+        "symbols": [
+          "QuotaExtensions.GetQuotaOperations",
+          "QuotaExtensions.GetQuotaOperationsAsync",
+          "MockableQuotaTenantResource.GetQuotaOperations",
+          "MockableQuotaTenantResource.GetQuotaOperationsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "0dfc47eb425579dde17d2ceaa0da2de20c42a90eddb0ddf020f868b1cc63f2ba",
+            "startLine": 13,
+            "endLine": 31
+          },
+          {
+            "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+            "startLine": 126,
+            "endLine": 146
+          }
+        ]
+      },
+      {
+        "key": "fa15a857c1b9ef2f3a0744c7ea56ce95a6313ec60a42af969257f7a7dcb091fe",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Keeps hidden List/ListAsync names that forward provider, location and cancellation unchanged to GetGroupQuotaUsages/GetGroupQuotaUsagesAsync.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden public name aliases are explicit method bodies under src/Custom outside Generated, not paging implementations.",
+        "symbols": [
+          "GroupQuotaEntityResource.List",
+          "GroupQuotaEntityResource.ListAsync"
+        ],
+        "evidence": [
+          {
+            "id": "b0d3cfae0b8c08a8856d275d8e83d99434d1944385ee030f36680f1b4d30b203",
+            "startLine": 41,
+            "endLine": 46
+          },
+          {
+            "id": "b0d3cfae0b8c08a8856d275d8e83d99434d1944385ee030f36680f1b4d30b203",
+            "startLine": 75,
+            "endLine": 80
+          }
+        ]
+      },
+      {
+        "key": "f10fb6037e9d6ec0fac7d501be69e5fa4822b0c7db9c13e242bc049f0a926647",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "explanation": "Retains hidden string-subscription CreateOrUpdate/CreateOrUpdateAsync overloads by parsing the input with Guid.Parse and forwarding to the Guid-taking overloads.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The hidden old-input-shape adapters are implemented under src/Custom outside Generated.",
+        "symbols": [
+          "GroupQuotaSubscriptionCollection.CreateOrUpdate(WaitUntil,string,CancellationToken)",
+          "GroupQuotaSubscriptionCollection.CreateOrUpdateAsync(WaitUntil,string,CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "cd3a7beb75ef8a0dd8d40e62fbdecac30f6e8df2677a3fb318b40fcea9f3b85a",
+            "startLine": 33,
+            "endLine": 37
+          },
+          {
+            "id": "cd3a7beb75ef8a0dd8d40e62fbdecac30f6e8df2677a3fb318b40fcea9f3b85a",
+            "startLine": 59,
+            "endLine": 63
+          }
+        ]
+      },
+      {
+        "key": "1443af32345040bc5837a2c63a3593a4b9efa2b847b7b7a135143d253b471676",
+        "category": "Model overrides",
+        "subtype": "Internal allocated-quota envelope",
+        "explanation": "Declares the AllocatedQuotaToSubscriptionList partial type internal, keeping the envelope out of the public surface.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The type-accessibility declaration is supplied under src/Custom/Models outside Generated.",
+        "symbols": [
+          "AllocatedQuotaToSubscriptionList"
+        ],
+        "evidence": [
+          {
+            "id": "5371445cf59e89e114f5ad48565e4960cb5d6c02c5ad5cbc96d9b5558459f4e9",
+            "startLine": 9,
+            "endLine": 10
+          }
+        ]
+      },
+      {
+        "key": "ec7af38e03c43bc173dfd9e9e3c5da7e047e854156471bd1ea34e20a93903558",
+        "category": "Model overrides",
+        "subtype": "Read-only typed wire collection",
+        "explanation": "Declares the value wire field as a get-only IReadOnlyList<SubscriptionAllocatedQuota>.",
+        "pattern": "model-collection-defensive-copy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The property and WirePath metadata are explicitly provided under src/Custom/Models outside Generated; only read-only interface exposure, not a deep defensive copy, is established.",
+        "symbols": [
+          "AllocatedQuotaToSubscriptionList.Value"
+        ],
+        "evidence": [
+          {
+            "id": "5371445cf59e89e114f5ad48565e4960cb5d6c02c5ad5cbc96d9b5558459f4e9",
+            "startLine": 11,
+            "endLine": 13
+          }
+        ]
+      },
+      {
+        "key": "6a17324945499c880b5cdd8d60358b03d876c1367215034f20fd43036adec129",
+        "category": "Model overrides",
+        "subtype": "Abstract model with protected construction",
+        "explanation": "Declares QuotaLimitJsonObject abstract with a protected parameterless constructor, constraining direct instantiation while permitting derived models.",
+        "pattern": "polymorphic-base-type-override",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The abstract modifier and protected constructor are meaningful API-shaping declarations in src/Custom/Models outside Generated, despite the empty constructor body.",
+        "symbols": [
+          "QuotaLimitJsonObject"
+        ],
+        "evidence": [
+          {
+            "id": "8a6b21651f1adf383df1afe4bcfd7b00fddf8c7ac169f182842bdc7eff0f4748",
+            "startLine": 6,
+            "endLine": 11
+          }
+        ]
+      },
+      {
+        "key": "53515b438c5248e7a7c68ef82f13debd24bb0f29932122a9c42c24b4f872f345",
+        "category": "Model overrides",
+        "subtype": "Internal request-properties envelope",
+        "explanation": "Declares QuotaRequestProperties internal rather than exposing the envelope as a public type.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The type-accessibility declaration is in src/Custom/Models outside Generated.",
+        "symbols": [
+          "QuotaRequestProperties"
+        ],
+        "evidence": [
+          {
+            "id": "26b6ebc0ab903da0a5bfc7b444ef305347c31afd02b2825872e6fc8bfea4877e",
+            "startLine": 8,
+            "endLine": 9
+          }
+        ]
+      },
+      {
+        "key": "b62318d52f1f73bbc470a853aa98a3b0e7aa2d8844c5127f702b2821241b04f3",
+        "category": "Model overrides",
+        "subtype": "Read-only subrequest wire collection",
+        "explanation": "Declares the value wire field as a get-only IReadOnlyList<QuotaSubRequestDetail>; no copying implementation is supplied.",
+        "pattern": "model-collection-defensive-copy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The explicit property and WirePath metadata are supplied under src/Custom/Models outside Generated.",
+        "symbols": [
+          "QuotaRequestProperties.Value"
+        ],
+        "evidence": [
+          {
+            "id": "26b6ebc0ab903da0a5bfc7b444ef305347c31afd02b2825872e6fc8bfea4877e",
+            "startLine": 10,
+            "endLine": 12
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "f0bdf7524d64e028921c72c4270e8dd20bcbd9e6b272c885920c53a9c9c35a5a",
+        "status": "accepted",
+        "reason": "The hidden factory overload in Custom (lines 21-34) forwards its available-limit and subscription arguments into the differently ordered factory signature; this is a concrete compatibility-shaped model-factory API adapter, not generated code."
+      },
+      {
+        "key": "5e8f95938e80d38e683f1c654489fd1d3b795055e94a472b8108143b1c43ef75",
+        "status": "accepted",
+        "reason": "The Custom factory overload at lines 45-58 similarly forwards the earlier parameter ordering to the other GroupQuotaLimitProperties overload. The hidden signature is the behavior counted; no generator implementation is claimed."
+      },
+      {
+        "key": "f0d7bdbd62f540f9118115c74178168abf7ce50ec12a658f4ecd86fc0c9c93be",
+        "status": "accepted",
+        "reason": "The comment at line 60 explicitly identifies changed all-string parameter ordering; lines 67-73 implement the hidden replacement factory by directly constructing the model, with the accepted value and localizedValue parameters unused."
+      },
+      {
+        "key": "b0e93589e71744e6416bc9f44654967556370ee696645e6b9b2a0ea0092cb31d",
+        "status": "accepted",
+        "reason": "Lines 80-84 define a hidden two-argument factory in Custom and pass default for groupType into the fuller overload; this is a distinct retained signature."
+      },
+      {
+        "key": "21fbc4574e2cdf89b11c6186463cd940033e95060789451cae1f42f245085682",
+        "status": "accepted",
+        "reason": "Lines 90-94 define a hidden two-argument GroupQuotasEntityProperties factory and forward with default groupType. Its symbol is distinct from the other factory adapter."
+      },
+      {
+        "key": "5a9134ad921e163e05a845cfef3679880a18f6540ef848ea73240d9f3c816aa1",
+        "status": "accepted",
+        "reason": "Both the public extension methods and mockable methods are implemented outside Generated; the latter build subscription-scoped identifiers from the management-group Id and forward to root-scoped client operations. The supplied comment identifies the switch to scope-based entry points; the Guid/string overloads are one operation family."
+      },
+      {
+        "key": "893e04452dea357a97ea17705c37839547e5e4a25a00a8a12fa9757f07ce9c14",
+        "status": "revised",
+        "reason": "The retained obsolete entry point is real, but the mockable implementation always throws NotSupportedException rather than offering a convenience operation. Classify the compatibility stub as Other; preserve its original two-layer identity.",
+        "finding": {
+          "key": "893e04452dea357a97ea17705c37839547e5e4a25a00a8a12fa9757f07ce9c14",
+          "category": "Other",
+          "subtype": "Backcompat",
+          "explanation": "Retains the obsolete allocation-collection accessor: the management-group extension forwards to a mockable method that throws NotSupportedException and directs callers to the scope-taking ArmClient accessor.",
+          "pattern": "backward-compatibility-shim",
+          "generatorAddressable": "no",
+          "handwrittenRationale": "Both the obsolete extension and throwing mockable implementation appear under src/Custom/Extensions rather than Generated.",
+          "symbols": [
+            "QuotaExtensions.GetSubscriptionQuotaAllocationsLists",
+            "MockableQuotaManagementGroupResource.GetSubscriptionQuotaAllocationsLists"
+          ],
+          "evidence": [
+            {
+              "id": "caee4edd09c665c3e925e3f3d3a8ed7b747d3d0537e471c3ff87ae9e670bf99c",
+              "startLine": 75,
+              "endLine": 87
+            },
+            {
+              "id": "71f3aeb16a688cecd459795d204b54f46b85cbaf2f7f4fb1c32ee7080d4d7fe2",
+              "startLine": 80,
+              "endLine": 90
+            }
+          ]
+        }
+      },
+      {
+        "key": "1b253cddaf7facc02451f708ceaadc46cfa3959fc64675d503f835b49ffd4bf1",
+        "status": "accepted",
+        "reason": "The two extension methods forward into handwritten mockable methods which build the subscription scope and call the scope-based status operation; both sync and async variants implement one compatibility entry-point family."
+      },
+      {
+        "key": "a73ce10375713959207c06aff105bd83394cd29a51077bf1710037dcf83b4de0",
+        "status": "accepted",
+        "reason": "The extension accessor and mockable accessor in Custom preserve collection access on the management-group resource while mapping subscriptionId into the scope of the ArmClient collection accessor. This is separate from the status GET methods and shows no paging implementation."
+      },
+      {
+        "key": "8d024147bed1f52598aa4a01b92aebee0603a76b882479225877e925801b6798",
+        "status": "accepted",
+        "reason": "Both TenantResource extension methods and mockable methods are obsolete stubs that explicitly throw NotSupportedException and refer callers to GetAll/GetAllAsync. Other correctly describes this retained but nonfunctional API; no custom pager is asserted."
+      },
+      {
+        "key": "fa15a857c1b9ef2f3a0744c7ea56ce95a6313ec60a42af969257f7a7dcb091fe",
+        "status": "accepted",
+        "reason": "The Custom resource methods at lines 41-46 and 75-80 retain hidden List/ListAsync names by forwarding to GetGroupQuotaUsages variants. Their implementation is a name alias, not a separately implemented pageable."
+      },
+      {
+        "key": "f10fb6037e9d6ec0fac7d501be69e5fa4822b0c7db9c13e242bc049f0a926647",
+        "status": "accepted",
+        "reason": "Both hidden string-taking collection overloads in Custom parse the subscription ID with Guid.Parse and delegate to Guid-taking overloads; they provide one sync/async compatibility input-shape adapter, not a customized LRO poller."
+      },
+      {
+        "key": "1443af32345040bc5837a2c63a3593a4b9efa2b847b7b7a135143d253b471676",
+        "status": "rejected",
+        "reason": "An internal partial declaration alone does not demonstrate that the generated type was made internal or hidden; no generated counterpart or accessibility override is supplied. This is not a separately demonstrated customization of the envelope."
+      },
+      {
+        "key": "ec7af38e03c43bc173dfd9e9e3c5da7e047e854156471bd1ea34e20a93903558",
+        "status": "accepted",
+        "reason": "The handwritten Value declaration at lines 11-13 has an explicit WirePath and get-only IReadOnlyList type, changing the exposed model-member shape. The existing pattern includes read-only interface exposure, and the finding does not claim an implemented defensive copy."
+      },
+      {
+        "key": "6a17324945499c880b5cdd8d60358b03d876c1367215034f20fd43036adec129",
+        "status": "accepted",
+        "reason": "The Custom partial class declares an abstract base and protected constructor at lines 6-11; unlike an empty partial scaffold, those modifiers and constructor constrain the model API and inheritance shape."
+      },
+      {
+        "key": "53515b438c5248e7a7c68ef82f13debd24bb0f29932122a9c42c24b4f872f345",
+        "status": "rejected",
+        "reason": "The internal partial declaration at lines 8-9 supplies no evidence that the generated model was public or that this declaration changes its visibility. The adjacent Value property is assessed separately."
+      },
+      {
+        "key": "b62318d52f1f73bbc470a853aa98a3b0e7aa2d8844c5127f702b2821241b04f3",
+        "status": "accepted",
+        "reason": "Lines 10-12 explicitly provide the get-only IReadOnlyList<QuotaSubRequestDetail> Value member and its WirePath in Custom. The read-only interface matches the known pattern, while no copying behavior is claimed."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial capture: 9 of 244 eligible files from 259 discovered files; UnknownLimitJsonObject and SubscriptionQuotaAllocationsListCollection were not sent. Findings are not exhaustive.",
+      "Generated counterpart signatures and earlier release artifacts are not supplied. Compatibility assessments use the hidden signature adapters, renamed entry points, obsolete stubs and supplied migration comments; historical compatibility is not independently verified.",
+      "QuotaExtensions comments say subscription, group quota and provider are all encoded in scope, whereas the supplied mockable implementation encodes only the subscription beneath the management group and passes groupQuotaName/resourceProviderName separately. Findings follow the implementation.",
+      "GroupQuotaRequestBase factory accepts value/localizedValue but does not pass them to its constructed properties model; no value preservation is inferred.",
+      "Readonly interfaces do not establish immutable backing collections or defensive copies. The supplied model partials establish accessibility, property shape and wire-path metadata, not unseen serialization algorithms.",
+      "Public extensions and their corresponding mockable implementations are combined per forwarding behavior rather than counted as separate transport or paging implementations.",
+      "Only nine of 244 eligible files were captured; the two explicitly skipped Custom files and all other uncaptured files cannot be assessed. No library-wide absence conclusion follows.",
+      "The supplied evidence does not include generated partial counterparts or historical package signatures; visibility-change claims for the two internal envelopes are unsupported, and exact prior signatures cannot be independently checked.",
+      "The handwritten collection properties show read-only interface types but not whether their backing data is copied, or how their generated partial counterparts implement initialization and serialization."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/ArmQuotaModelFactory.cs",
+      "startLine": 1,
+      "endLine": 96,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "7169fa6cc4a620f5e1532de097c1201b4ccd0e44a5f8467747cb2c26c325edae"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaManagementGroupResource.cs",
+      "startLine": 1,
+      "endLine": 129,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f993b8d8bfc421d893cf57436426cb2d49c367220652ad97f8be56d630df7dfb"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/MockableQuotaTenantResource.cs",
+      "startLine": 1,
+      "endLine": 33,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a8f20d68e57a453121edcc1207096b2d9ed2f143d29756bdbbb4d8820d92dd12"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Extensions/QuotaExtensions.cs",
+      "startLine": 1,
+      "endLine": 148,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "951d30ef931cf53d20c878da0af72e0e19406d849f1840ed1b9c1e04b43923c5"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaEntityResource.cs",
+      "startLine": 1,
+      "endLine": 82,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "46faeed6127e957592654fde4226f51e9173db8232dc4b815410a2fa5c85f30b"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/GroupQuotaSubscriptionCollection.cs",
+      "startLine": 1,
+      "endLine": 65,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8849d7b613fbbe18dfc37f6f035d98184fb037b85809def02dfbc888c43516af"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/AllocatedQuotaToSubscriptionList.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e814243ad3f899407ffe9a09ce8970333307eb69108c9f0049ea74355171b525"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaLimitJsonObject.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "309f471d4afa407979287d1a520412c7e8eaaaaac822edfd7ccd47c89495baca"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/QuotaRequestProperties.cs",
+      "startLine": 1,
+      "endLine": 14,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "3f73c6bd0c54090feec12cdd693c9b497e6bd14c84c0960a2a76b1a57894a25c"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/Models/UnknownLimitJsonObject.cs",
+      "startLine": 1,
+      "endLine": 15,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "929e0fbf6b9e8c6c56ab5060f7e83e6a057c52e5d245e9dc9978344094157e99"
+    },
+    {
+      "path": "sdk/quota/Azure.ResourceManager.Quota/src/Custom/SubscriptionQuotaAllocationsListCollection.cs",
+      "startLine": 1,
+      "endLine": 138,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2ce966e76fec81c0b0e090e7e548cae57659d3851961d1979e8b74d76de4dd9b"
+    }
+  ]
+}

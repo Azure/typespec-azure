@@ -1,0 +1,1028 @@
+{
+  "schemaVersion": 1,
+  "id": "bc522aa2-cf5c-4390-9bcc-fef9db0f8772",
+  "observedAt": "2026-12-17T03:01:56.716Z",
+  "identity": "javascript:@azure/keyvault-keys:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/keyvault-keys",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/keyvault/keyvault-keys"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "993e3666e89c41806a92e35ca38312ee90f64a8b",
+    "jsLayout": "merge"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 117,
+    "eligibleFiles": 49,
+    "capturedFiles": 48,
+    "skipped": [
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/cryptography/remoteCryptographyProvider.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/cryptography/rsaCryptographyProvider-browser.mts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/cryptography/rsaCryptographyProvider.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/cryptographyClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/cryptographyClientModels.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/identifier.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/keysModels.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/keyVaultClient.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/lro/delete/operation.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/lro/delete/poller.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/lro/keyVaultKeyPoller.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/lro/recover/operation.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/lro/recover/poller.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/models/index.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/models/models.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/static-helpers/pagingHelpers.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/static-helpers/urlTemplate.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/tracing.ts",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/keyvault/keyvault-keys/src/transformations.ts",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nexport {\n  createKeyVault,\n  type KeyVaultContext,\n  type KeyVaultClientOptionalParams,\n} from \"./keyVaultContext.js\";\nexport {\n  getKeyAttestation,\n  getRandomBytes,\n  updateKeyRotationPolicy,",
+      "contentHash": "bda3755d212b919da02e121572d48ab0d8ee22437830b730069dfd0ac362433d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "startLine": 1,
+      "endLine": 12,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9d76a748e66d62411290b3d9efb1adb73278234d0c0acf38d50b0dd830918f39"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "text": "  getDeletedKeys,\n  release,\n  unwrapKey,\n  wrapKey,\n  verify,\n  sign,\n  decrypt,",
+      "contentHash": "42d8382a6f1f6b44695a0e395b7ad15e720774e501ee03f2e80f7cb1312105af",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "startLine": 17,
+      "endLine": 23,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "f6d142190694c60bfc07f305eec99c0d569ad4c0cf8bcb4c4a00d007aee2499f"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "text": "  GetDeletedKeysOptionalParams,\n  ReleaseOptionalParams,\n  UnwrapKeyOptionalParams,\n  WrapKeyOptionalParams,\n  VerifyOptionalParams,\n  SignOptionalParams,\n  DecryptOptionalParams,",
+      "contentHash": "9caf5cbd621842db2345894cd66949dfe42fcd9412a6fb238fe629a7c461033b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "startLine": 44,
+      "endLine": 50,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1ccba3f802417587e07aad364cf6585a8956df86a31979c01fe2cb1f138f073e"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "text": "// Licensed under the MIT License.\n\nimport { logger } from \"../logger.js\";\nimport { KnownVersions } from \"../models/models.js\";\nimport type { Client, ClientOptions } from \"@azure-rest/core-client\";\nimport { getClient } from \"@azure-rest/core-client\";\nimport type { TokenCredential } from \"@azure/core-auth\";\nimport { SDK_VERSION } from \"../constants.js\";\n\n/** The key vault client performs cryptographic key operations and vault operations against the Key Vault service. */\nexport interface KeyVaultContext extends Client {\n  /** The API version to use for this operation. */\n  /** Known values of {@link KnownVersions} that the service accepts. */\n  apiVersion: string;\n}\n\n/** Optional parameters for the client. */",
+      "contentHash": "56c001f0b7147059d0ad2c9195fc829eb0c305dc4719b97214d5c1a630f8d809",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "startLine": 2,
+      "endLine": 18,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c87e555a2c2803ce6ecec0d9058054239eb1f6d0e94a10608caca707203b7ab5"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "text": "  credential: TokenCredential,\n  options: KeyVaultClientOptionalParams = {},\n): KeyVaultContext {\n  const endpointUrl = options.endpoint ?? options.baseUrl ?? String(endpointParam);\n  const prefixFromOptions = options?.userAgentOptions?.userAgentPrefix;\n  const userAgentInfo = `azsdk-js-keyvault-keys/${SDK_VERSION}`;\n  const userAgentPrefix = prefixFromOptions\n    ? `${prefixFromOptions} ${userAgentInfo}`\n    : `${userAgentInfo}`;",
+      "contentHash": "7610f08c0fd8ea6a5da2518b9f4f269128897328b540cddbe831e280bc0d638b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "startLine": 28,
+      "endLine": 36,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4e5fa77638454964c9d604095e4c8be74eb6220ab2982621aeabaa292113e0c5"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "text": "    credentials: { scopes: options.credentials?.scopes ?? [\"https://vault.azure.net/.default\"] },\n  };\n  const clientContext = getClient(endpointUrl, credential, updatedOptions);\n  clientContext.pipeline.removePolicy({ name: \"ApiVersionPolicy\" });\n  const apiVersion = options.apiVersion ?? \"2026-04-01\";\n  clientContext.pipeline.addPolicy({\n    name: \"ClientApiVersionPolicy\",\n    sendRequest: (req, next) => {\n      // Use the apiVersion defined in request url directly\n      // Append one if there is no apiVersion and we have one at client options\n      const url = new URL(req.url);\n      if (!url.searchParams.get(\"api-version\")) {\n        req.url = `${req.url}${\n          Array.from(url.searchParams.keys()).length > 0 ? \"&\" : \"?\"\n        }api-version=${apiVersion}`;\n      }\n\n      return next(req);\n    },\n  });\n  return { ...clientContext, apiVersion } as KeyVaultContext;\n}",
+      "contentHash": "80e458d4c795b6b71c9e45e7e49a2a8d51e258fd2de7bf6e8e26bb9faa0f06d7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "startLine": 44,
+      "endLine": 65,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "02fc75661432a1c2890a94dc0fbfc5eb7909a3c9bc5eaadeaf1fcb538768ae90"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "import type { KeyVaultContext as Client } from \"./index.js\";\nimport type {\n  KeyCreateParameters,\n  KeyBundle,\n  KeyImportParameters,\n  DeletedKeyBundle,\n  KeyUpdateParameters,\n  _KeyListResult,\n  KeyItem,\n  BackupKeyResult,\n  KeyRestoreParameters,\n  KeyOperationsParameters,\n  KeyOperationResult,\n  SecureKeyWrapParameters,\n  SecureKeyUnwrapParameters,\n  KeySignParameters,\n  KeyVerifyParameters,\n  KeyVerifyResult,\n  KeyReleaseParameters,\n  KeyReleaseResult,\n  _DeletedKeyListResult,\n  DeletedKeyItem,\n  KeyRotationPolicy,\n  GetRandomBytesRequest,\n  RandomBytes,\n} from \"../models/models.js\";\nimport {\n  keyCreateParametersSerializer,\n  keyBundleDeserializer,\n  keyVaultErrorDeserializer,\n  keyImportParametersSerializer,\n  deletedKeyBundleDeserializer,\n  keyUpdateParametersSerializer,\n  _keyListResultDeserializer,\n  backupKeyResultDeserializer,\n  keyRestoreParametersSerializer,\n  keyOperationsParametersSerializer,\n  keyOperationResultDeserializer,\n  secureKeyWrapParametersSerializer,\n  secureKeyUnwrapParametersSerializer,\n  keySignParametersSerializer,\n  keyVerifyParametersSerializer,\n  keyVerifyResultDeserializer,\n  keyReleaseParametersSerializer,\n  keyReleaseResultDeserializer,\n  _deletedKeyListResultDeserializer,\n  keyRotationPolicySerializer,\n  keyRotationPolicyDeserializer,\n  getRandomBytesRequestSerializer,\n  randomBytesDeserializer,\n} from \"../models/models.js\";\nimport type {\n  GetKeyAttestationOptionalParams,\n  GetRandomBytesOptionalParams,\n  UpdateKeyRotationPolicyOptionalParams,\n  GetKeyRotationPolicyOptionalParams,",
+      "contentHash": "c256479429c23159e8ce586e2a888550fc4d9f8e5d505e975a5b10a3ffa8a6ca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 4,
+      "endLine": 59,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "683c65c274c55a03f3d781f533f0c5ca6ca6e14e4b93a4c7b8df7a48c36e9825"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  GetDeletedKeysOptionalParams,\n  ReleaseOptionalParams,\n  UnwrapKeyOptionalParams,\n  WrapKeyOptionalParams,\n  SecureWrapKeyOptionalParams,\n  SecureUnwrapKeyOptionalParams,\n  VerifyOptionalParams,\n  SignOptionalParams,\n  DecryptOptionalParams,",
+      "contentHash": "21636099d2ec8cdf1aa0cdb3593664cd273f55ba32fefa7daa8f0e27f9db0c21",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 63,
+      "endLine": 71,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b112477bec51366fb0896110e2b4bf97425e763f2b7ca929ff1901f40a298ee5"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  RotateKeyOptionalParams,\n  CreateKeyOptionalParams,\n} from \"./options.js\";\nimport type { PagedAsyncIterableIterator } from \"../static-helpers/pagingHelpers.js\";\nimport { buildPagedAsyncIterator } from \"../static-helpers/pagingHelpers.js\";\nimport { expandUrlTemplate } from \"../static-helpers/urlTemplate.js\";\nimport type { StreamableMethod, PathUncheckedResponse } from \"@azure-rest/core-client\";\nimport { createRestError, operationOptionsToRequestParameters } from \"@azure-rest/core-client\";\n\nexport function _getKeyAttestationSend(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  options: GetKeyAttestationOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/keys/{key-name}{/key-version}/attestation{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "e89742688fe30fd50e23b800a43f34fe164df5f291c4b54fd850d532874a4a2c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 81,
+      "endLine": 114,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5ea04faade4236b93a6b25c3209b767206956f002b24e50802ea9b105165915f"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "export async function getKeyAttestation(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  options: GetKeyAttestationOptionalParams = { requestOptions: {} },\n): Promise<KeyBundle> {\n  const result = await _getKeyAttestationSend(context, keyName, keyVersion, options);",
+      "contentHash": "b880f07ccaef3f046242db617910c42416fc801a8b57fae0627709d5990727ee",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 133,
+      "endLine": 139,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "75f0816639735e3709e49048032e62bbd2238f38e1edfd1ffd5027ab449fe203"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/rng{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: getRandomBytesRequestSerializer(parameters),\n  });\n}",
+      "contentHash": "d34cf40eed8c5cd3fa9d845d65860fbcacfd6647bf05e9a5d0ce80c5582ba971",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 148,
+      "endLine": 166,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "51d37ebb6fadc9bb58ea6b002e181a69aa80b939c448688bc9403bd51a98961e"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/rotationpolicy{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).put({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyRotationPolicySerializer(keyRotationPolicy),\n  });\n}",
+      "contentHash": "eecb7e623db795d55ca67177bc681b372a00f66bea245f52a9b1354b7e45defa",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 201,
+      "endLine": 219,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7d96a94e45821e3fda0364d51035f3b11b051228788647f0a53c6f1f3a6efe95"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/rotationpolicy{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "fd86ce6c084b8d248443d21fd977cb97d9ea2164dbb4dcfeb3ce08bc6a2e8ec6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 254,
+      "endLine": 270,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1f2375867d2052f5d4d658747418fd7a3d67787f82f29869528cd5f306b76f29"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/deletedkeys/{key-name}/recover{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "bf160da79f9fb3e183d7f4d45d3d086f61df357611d5e6fa576618ea54abd980",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 304,
+      "endLine": 320,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e634ce92ed321ea9ad150c3edd0dbae8b202b2771f4b04841b853f502a333fa2"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/deletedkeys/{key-name}{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).delete({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n\nexport async function _purgeDeletedKeyDeserialize(result: PathUncheckedResponse): Promise<void> {",
+      "contentHash": "b8b5c83b769ddf460846e101d3e19576f0aae57a513b17b7503393a7a28bb519",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 354,
+      "endLine": 372,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "33f1c20b70787b2a43620dcc8146320105faf58fa282a51557ce67f1f491ec84"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/deletedkeys/{key-name}{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "215e7a754584186c8b448428263a446c9685df8597377f88f3bf167d331e4ba9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 402,
+      "endLine": 418,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1da6d6a8b1058798b91c949c30dbce1f28f09256828717bbf3deda37f2f58498"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/deletedkeys{?api%2Dversion,maxresults}\",\n    {\n      \"api%2Dversion\": context.apiVersion,\n      maxresults: options?.maxresults,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "cb546f8500fb03d337ff53a5b3dc61597ccb01583201a1b165aef5f513e6ae0c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 450,
+      "endLine": 467,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "d20c6df60c4cb42a1106c0e504c26e58afa10e755ababe6ba62f437da44b2ae4"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    () => _getDeletedKeysSend(context, options),\n    _getDeletedKeysDeserialize,\n    [\"200\"],\n    { itemName: \"value\", nextLinkName: \"nextLink\" },\n  );\n}\n\nexport function _releaseSend(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: KeyReleaseParameters,\n  options: ReleaseOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/keys/{key-name}{/key-version}/release{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyReleaseParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "cfbac21c0313ec95a283b00c9af481e623eda3c90058869232c83c36f73bff78",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 492,
+      "endLine": 526,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e7b81f0c5c34d42265595ea91dd0f00907ea5e4deb653c790898404794898be0"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "export async function release(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: KeyReleaseParameters,\n  options: ReleaseOptionalParams = { requestOptions: {} },\n): Promise<KeyReleaseResult> {",
+      "contentHash": "5cb70d135d9ab8f0cbf419eb5a7ed719a7da7a7e5172ab8f71800267e4f5dc70",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 545,
+      "endLine": 551,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6eb98a8b18283955a427c3c61b7f0be0c3f88e4426e8a79c26bf904908b7d4f3"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  return _releaseDeserialize(result);\n}\n\nexport function _secureWrapKeySend(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: SecureKeyWrapParameters,\n  options: SecureWrapKeyOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/keys/{key-name}{/key-version}/securewrapkey{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: secureKeyWrapParametersSerializer(parameters),\n  });\n}\n\nexport async function _secureWrapKeyDeserialize(\n  result: PathUncheckedResponse,\n): Promise<KeyOperationResult> {\n  const expectedStatuses = [\"200\"];",
+      "contentHash": "056e95218d324b896ce684ca07931c85eb0050fd35422b3728a11385e6a53922",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 553,
+      "endLine": 588,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6067a34a27607c0c8bc754b278b785fdbdddb334969b5646124b04b74b56307d"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "}\n\n/** Securely wraps a 256-bit AES key generated within a trusted execution environment using the target key encryption key. This operation requires the keys/wrapKey permission. */\nexport async function secureWrapKey(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: SecureKeyWrapParameters,\n  options: SecureWrapKeyOptionalParams = { requestOptions: {} },\n): Promise<KeyOperationResult> {\n  const result = await _secureWrapKeySend(context, keyName, keyVersion, parameters, options);\n  return _secureWrapKeyDeserialize(result);\n}\n\nexport function _secureUnwrapKeySend(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: SecureKeyUnwrapParameters,\n  options: SecureUnwrapKeyOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/keys/{key-name}{/key-version}/secureunwrapkey{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: secureKeyUnwrapParametersSerializer(parameters),\n  });\n}\n\nexport async function _secureUnwrapKeyDeserialize(\n  result: PathUncheckedResponse,\n): Promise<KeyOperationResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);",
+      "contentHash": "f28b78d19b24ed04026549e69a5817df405c435149cef4fad05bf37f386f120a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 599,
+      "endLine": 647,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "98976dc9daddb6d7986a5c58f1e00416ccf6cdce974a9f3ef709092270f99e39"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    throw error;\n  }\n\n  return keyOperationResultDeserializer(result.body);\n}\n\n/** Securely unwraps a symmetric key previously wrapped via {@link secureWrapKey} after attestation by Microsoft Azure Attestation. This operation requires the keys/unwrapKey permission. */\nexport async function secureUnwrapKey(\n  context: Client,\n  keyName: string,\n  keyVersion: string | undefined,\n  parameters: SecureKeyUnwrapParameters,\n  options: SecureUnwrapKeyOptionalParams = { requestOptions: {} },\n): Promise<KeyOperationResult> {\n  const result = await _secureUnwrapKeySend(context, keyName, keyVersion, parameters, options);\n  return _secureUnwrapKeyDeserialize(result);\n}\n\nexport function _unwrapKeySend(\n  context: Client,\n  keyName: string,\n  keyVersion: string,\n  parameters: KeyOperationsParameters,\n  options: UnwrapKeyOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/keys/{key-name}/{key-version}/unwrapkey{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyOperationsParametersSerializer(parameters),\n  });\n}\n\nexport async function _unwrapKeyDeserialize(\n  result: PathUncheckedResponse,\n): Promise<KeyOperationResult> {\n  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);",
+      "contentHash": "58ea2a1b823f7bb1b9fb967b936e5b19574543b17683bbcca703651653d454ef",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 652,
+      "endLine": 704,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "eff7912e9219c5dfcadd498730df0f8a9d566f649dceaae29f9e6a4a56c13a84"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    throw error;\n  }\n\n  return keyOperationResultDeserializer(result.body);\n}\n\n/** The UNWRAP operation supports decryption of a symmetric key using the target key encryption key. This operation is the reverse of the WRAP operation. The UNWRAP operation applies to asymmetric and symmetric keys stored in Azure Key Vault since it uses the private portion of the key. This operation requires the keys/unwrapKey permission. */\nexport async function unwrapKey(\n  context: Client,\n  keyName: string,\n  keyVersion: string,\n  parameters: KeyOperationsParameters,\n  options: UnwrapKeyOptionalParams = { requestOptions: {} },\n): Promise<KeyOperationResult> {\n  const result = await _unwrapKeySend(context, keyName, keyVersion, parameters, options);\n  return _unwrapKeyDeserialize(result);\n}\n\nexport function _wrapKeySend(",
+      "contentHash": "6417a92485cbfd7f7a26df94799bff612a7193242da1e07b5c91ff8ec6b69ea7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 709,
+      "endLine": 727,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "13ed2f7d8d329b3e77a50b7ba79f7787d211d4030f61fa07a783f2548f9e9ca5"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyOperationsParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "585d35f5e62b66e3759c2902831c9b1a4c7b796f47373d8c5bfe0696fb1f28c4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 736,
+      "endLine": 754,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "79dcc96a39c59a3dff639fd80a8ca8a9eec383ccb09e4fd7e573cfba7fd02e29"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyVerifyParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "bcecaf15b1dcf672b64eb79046c01086e4c34485e3dc55e4d4dc90ef9651354d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 793,
+      "endLine": 811,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ebda941f0d64690a348cf059073e51d55e819dd4cbe7c1e181030248f4ae8347"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keySignParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "3186a63e8dff89ffc844f5b9d9a64f83762cb3b538d667a3e88ac5256d5bb860",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 848,
+      "endLine": 866,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "44642b9f1f4d73fa931f0cf1f9bb6cc24dfcfdf0e24fc923d62a5650ded48c15"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyOperationsParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "585d35f5e62b66e3759c2902831c9b1a4c7b796f47373d8c5bfe0696fb1f28c4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 903,
+      "endLine": 921,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "af105003411ae33a9f469e38ecb26a9cedfc8bd651d87c2b2f4f6f2a81cc6b5e"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyOperationsParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "585d35f5e62b66e3759c2902831c9b1a4c7b796f47373d8c5bfe0696fb1f28c4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 960,
+      "endLine": 978,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "93e54129c4b93afa7f03e1a6e5d6e2c183436ceaf15627c81468765eca5bb5fe"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/keys/restore{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyRestoreParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "65e9a483349fd7961001e7b3eae3c7eb4ff0ae1a13441139a8503dfe269afbf2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1013,
+      "endLine": 1031,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8edea15981ae0c560b0a9db243a54e9db46909fd17ca8cffbce6ad22fffe53ce"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/backup{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "0345ee43fb2bd6eb6567ee2f182dc4d3bc5c271d10055779af5aa59d543295f0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1063,
+      "endLine": 1079,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "fb9c58f6de17a5ce18f7aca08aae7b6a3369d77350a241dc5eebbb66516a35a4"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/keys{?api%2Dversion,maxresults}\",\n    {\n      \"api%2Dversion\": context.apiVersion,\n      maxresults: options?.maxresults,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "c3ef67e32867a1732234fb8b8f02901846dbe70967ec17b82f6666218618f61c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1111,
+      "endLine": 1128,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "089d7c4c5211fe5c6f69c60d64c4276846680fbfad083ff8b02449307405779d"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    () => _getKeysSend(context, options),\n    _getKeysDeserialize,\n    [\"200\"],\n    { itemName: \"value\", nextLinkName: \"nextLink\" },\n  );\n}\n",
+      "contentHash": "293bd1855793004f68e8fa0eb2e8445023dfb931b99d96a7a05668b55b74ec6f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1151,
+      "endLine": 1156,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9a03003c5fb086a17805e9ea395d8ab86282e461c8eb17fbb6c09707406539b0"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/versions{?api%2Dversion,maxresults}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n      maxresults: options?.maxresults,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "2893277a672e395a9f7120a5f5952099115bc2fce0305b5363fb35bf388e085a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1164,
+      "endLine": 1181,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "53bb4f328b79ec17f96a8a58e92e0fe4d15feaf22342dd544256e96d7948e6c6"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    () => _getKeyVersionsSend(context, keyName, options),\n    _getKeyVersionsDeserialize,\n    [\"200\"],\n    { itemName: \"value\", nextLinkName: \"nextLink\" },\n  );\n}\n",
+      "contentHash": "abbc7f3c247b5d88161d97af64c71f728548b76209bc20a34ff63fcbfda0d001",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1207,
+      "endLine": 1212,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1acdd129f4d8bf49e4dc773c03bf419c02858c67b6b0f67decdc64300c86c183"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "f922eb21691346081150c044e4829ef581a94986c13ce07e4dba75447d05453b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1222,
+      "endLine": 1238,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c8e857f4fa0cc128df039679a032900b8259e29e495d53c6b7269dab2c9253e0"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    {\n      \"key-name\": keyName,\n      \"key-version\": keyVersion,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).patch({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyUpdateParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "5d5f63754d0b48437d6530d86d85449af2cca73f425b60c81db2359f07bbdbb2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1274,
+      "endLine": 1292,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "37f3e079bad754792bd96b238d3dbf1706f385ebbb6905276e8732813a90cbbb"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).delete({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "e571c49bd4b07cee81e2e42fa73d95befe3b8c34821739d6a555f5496958722b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1326,
+      "endLine": 1342,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "82e9b36fdc5976c567593d3391b0adc998162b97c94f9964d9eaa05b34f476ff"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).put({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyImportParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "0942e077b9e0f327aac9fc18a9b21d4b1ca74b2043c0bbf89f232015fe89acff",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1377,
+      "endLine": 1395,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3f0fd64edd8204c7c63ddfe16c02937a512266022446a836f23e737f9e059ea3"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/rotate{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n  });\n}\n",
+      "contentHash": "e2612b391da86d0ebfb87606d3c90d839a8909fa28d65a878db9d8e0cd4a5526",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1428,
+      "endLine": 1444,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6e4f00447fe9a2c6651ea296b36103780b61072636c2fcafbfe1bfc2127c2ffe"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "text": "    \"/keys/{key-name}/create{?api%2Dversion}\",\n    {\n      \"key-name\": keyName,\n      \"api%2Dversion\": context.apiVersion,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: {\n      accept: \"application/json\",\n      ...options.requestOptions?.headers,\n    },\n    body: keyCreateParametersSerializer(parameters),\n  });\n}",
+      "contentHash": "1ffb97cfd2117a0f725effb5439bcd7635cdf0007ee476cfeb2748eb2d27a960",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 1477,
+      "endLine": 1495,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "acceeb07a7623d1d144025da680ac7efb4706b67d08116cee198c7bfcc31a7ec"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/options.ts",
+      "text": "export interface UnwrapKeyOptionalParams extends OperationOptions {}\n\n/** Optional parameters. */\nexport interface WrapKeyOptionalParams extends OperationOptions {}\n\n/** Optional parameters. */\nexport interface SecureWrapKeyOptionalParams extends OperationOptions {}\n\n/** Optional parameters. */\nexport interface SecureUnwrapKeyOptionalParams extends OperationOptions {}\n\n/** Optional parameters. */\nexport interface VerifyOptionalParams extends OperationOptions {}",
+      "contentHash": "0f9b2b8bbdfeb50554841d7f3258324df8142968b1596f873a1cad19f7e0d57e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/api/options.ts",
+      "startLine": 37,
+      "endLine": 49,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4ce66300fe7627311e7c3de4b9c7c83ad63bd17cff05cc0262f663d29c556d1b"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/constants.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nexport const SDK_VERSION: string = \"4.11.1\";\n",
+      "contentHash": "eec481e31bab654a45463e1949f27b0431190a83e58ea3987848c4b6940f7e7a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/constants.ts",
+      "startLine": 1,
+      "endLine": 4,
+      "kind": "unknown",
+      "id": "9fdb4a6b9cf8cc3c8f74246f662b147d3993952daf9be9be132daef59a6f9369"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider-browser.mts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { CryptographyProvider } from \"./models.js\";\nimport { LocalCryptographyUnsupportedError } from \"./models.js\";\n\n/**\n * The browser replacement of the AesCryptographyProvider. Since we do not\n * support local cryptography in the browser this replacement always returns false\n * for `supportsAlgorithm` and `supportsOperation` so that these methods should\n * never be called.\n */\nexport class AesCryptographyProvider implements CryptographyProvider {\n  constructor(key?: unknown) {\n    void key;\n  }\n\n  encrypt(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n  decrypt(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  /**\n   * Browser RSA provider does not support any algorithms or operations.\n   */\n  isSupported(): boolean {\n    return false;\n  }\n\n  wrapKey(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  unwrapKey(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  sign(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  signData(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  verify(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n\n  verifyData(): never {\n    throw new LocalCryptographyUnsupportedError(\n      \"AES Local cryptography is not supported in the browser.\",\n    );\n  }\n}\n",
+      "contentHash": "a86358ecb4997b582238983b30fce82c715dcfc6b1ec5c0bee906f8f3f60c74a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider-browser.mts",
+      "startLine": 1,
+      "endLine": 71,
+      "kind": "unknown",
+      "id": "e7fa75baece66324782e8a3aad18f0fc312765344e76eaf4f8179c426cfb4d2f"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { OperationOptions } from \"@azure-rest/core-client\";\nimport crypto from \"node:crypto\";\nimport type {\n  AesCbcEncryptParameters,\n  DecryptOptions,\n  DecryptResult,\n  EncryptOptions,\n  EncryptResult,\n  JsonWebKey,\n  KeyWrapAlgorithm,\n  SignOptions,\n  SignResult,\n  UnwrapKeyOptions,\n  UnwrapResult,\n  VerifyOptions,\n  VerifyResult,\n  WrapKeyOptions,\n  WrapResult,\n} from \"../index.js\";\nimport type { AesCbcDecryptParameters } from \"../cryptographyClientModels.js\";\nimport type { CryptographyProvider, CryptographyProviderOperation } from \"./models.js\";\nimport { LocalCryptographyUnsupportedError } from \"./models.js\";\n\n/**\n * An AES cryptography provider supporting AES algorithms.\n * @internal\n */\nexport class AesCryptographyProvider implements CryptographyProvider {\n  private key: JsonWebKey;\n  constructor(key: JsonWebKey) {\n    this.key = key;\n  }\n  encrypt(\n    encryptParameters: AesCbcEncryptParameters,\n    _options?: EncryptOptions,\n  ): Promise<EncryptResult> {\n    const { algorithm, keySizeInBytes } = this.supportedAlgorithms[encryptParameters.algorithm];\n    const iv = encryptParameters.iv || crypto.randomBytes(16);\n\n    this.ensureValid(keySizeInBytes);\n\n    const cipher = crypto.createCipheriv(algorithm, this.key.k!.subarray(0, keySizeInBytes), iv);\n    let encrypted = cipher.update(Buffer.from(encryptParameters.plaintext));\n    encrypted = Buffer.concat([encrypted, cipher.final()]);\n\n    return Promise.resolve({\n      algorithm: encryptParameters.algorithm,\n      result: encrypted,\n      iv: iv,\n    });\n  }\n\n  decrypt(\n    decryptParameters: AesCbcDecryptParameters,\n    _options?: DecryptOptions,\n  ): Promise<DecryptResult> {\n    const { algorithm, keySizeInBytes } = this.supportedAlgorithms[decryptParameters.algorithm];\n\n    this.ensureValid(keySizeInBytes);\n\n    const decipher = crypto.createDecipheriv(\n      algorithm,\n      this.key.k!.subarray(0, keySizeInBytes),\n      decryptParameters.iv,\n    );\n    let dec = decipher.update(Buffer.from(decryptParameters.ciphertext));\n    dec = Buffer.concat([dec, decipher.final()]);\n\n    return Promise.resolve({\n      algorithm: decryptParameters.algorithm,\n      result: dec,\n    });\n  }\n\n  isSupported(algorithm: string, operation: CryptographyProviderOperation): boolean {\n    if (!this.key.k) {\n      return false;\n    }\n\n    if (!Object.keys(this.supportedAlgorithms).includes(algorithm)) {\n      return false;\n    }\n\n    if (!this.supportedOperations.includes(operation)) {\n      return false;\n    }\n\n    return true;\n  }\n\n  /**\n   * The set of algorithms this provider supports.\n   * For AES encryption, the values include the underlying algorithm used in crypto\n   * as well as the key size in bytes.\n   *\n   * We start with support for A[SIZE]CBCPAD which uses the PKCS padding (the default padding scheme in node crypto)\n   */\n  private supportedAlgorithms: { [s: string]: { algorithm: string; keySizeInBytes: number } } = {\n    A128CBCPAD: {\n      algorithm: \"aes-128-cbc\",\n      keySizeInBytes: 128 >> 3,\n    },\n    A192CBCPAD: {\n      algorithm: \"aes-192-cbc\",\n      keySizeInBytes: 192 >> 3,\n    },\n    A256CBCPAD: {\n      algorithm: \"aes-256-cbc\",\n      keySizeInBytes: 256 >> 3,\n    },\n  };\n\n  private supportedOperations: CryptographyProviderOperation[] = [\"encrypt\", \"decrypt\"];\n\n  wrapKey(\n    _algorithm: KeyWrapAlgorithm,\n    _keyToWrap: Uint8Array,\n    _options?: WrapKeyOptions,\n  ): Promise<WrapResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Wrapping a key using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n\n  unwrapKey(\n    _algorithm: KeyWrapAlgorithm,\n    _encryptedKey: Uint8Array,\n    _options?: UnwrapKeyOptions,\n  ): Promise<UnwrapResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Unwrapping a key using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n\n  sign(_algorithm: string, _digest: Uint8Array, _options?: SignOptions): Promise<SignResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Signing using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n\n  signData(_algorithm: string, _data: Uint8Array, _options?: SignOptions): Promise<SignResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Signing using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n\n  verify(\n    _algorithm: string,\n    _digest: Uint8Array,\n    _signature: Uint8Array,\n    _options?: VerifyOptions,\n  ): Promise<VerifyResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Verifying using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n  verifyData(\n    _algorithm: string,\n    _data: Uint8Array,\n    _signature: Uint8Array,\n    _updatedOptions: OperationOptions,\n  ): Promise<VerifyResult> {\n    throw new LocalCryptographyUnsupportedError(\n      \"Verifying using a local JsonWebKey is not supported for AES.\",\n    );\n  }\n\n  private ensureValid(keySizeInBytes: number): void {\n    if (\n      this.key &&\n      this.key.kty?.toUpperCase() !== \"OCT\" &&\n      this.key.kty?.toUpperCase() !== \"OCT-HSM\"\n    ) {\n      throw new Error(\"Key type does not match the key type oct or oct-hsm\");\n    }\n\n    if (!this.key.k) {\n      throw new Error(\"Symmetric key is required\");\n    }\n\n    if (this.key.k.length < keySizeInBytes) {\n      throw new Error(`Key must be at least ${keySizeInBytes << 3} bits`);\n    }\n  }\n}\n",
+      "contentHash": "4ae6557b672b48790f1f9576f39f6eff9e4abc93526afa1be303a44b9e2148ab",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider.ts",
+      "startLine": 1,
+      "endLine": 188,
+      "kind": "unknown",
+      "id": "76f298cca84dc084a833e3c1519fb663a18c70aa3f4f5d5f3bcda7cc083f5fc9"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/conversions.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { JsonWebKey } from \"../keysModels.js\";\nimport { uint8ArrayToString } from \"@azure/core-util\";\n\n/**\n * @internal\n * Encodes a length of a packet in DER format\n */\nfunction encodeLength(length: number): Uint8Array {\n  if (length <= 127) {\n    return Uint8Array.of(length);\n  } else if (length < 256) {\n    return Uint8Array.of(0x81, length);\n  } else if (length < 65536) {\n    return Uint8Array.of(0x82, length >> 8, length & 0xff);\n  } else {\n    throw new Error(\"Unsupported length to encode\");\n  }\n}\n\n/**\n * @internal\n * Encodes a buffer for DER, as sets the id to the given id\n */\nfunction encodeBuffer(buffer: Uint8Array, bufferId: number): Uint8Array {\n  if (buffer.length === 0) {\n    return buffer;\n  }\n\n  let result = new Uint8Array(buffer);\n\n  // If the high bit is set, prepend a 0\n  if (result[0] & 0x80) {\n    const array = new Uint8Array(result.length + 1);\n    array[0] = 0;\n    array.set(result, 1);\n    result = array;\n  }\n\n  // Prepend the DER header for this buffer\n  const encodedLength = encodeLength(result.length);\n  const totalLength = 1 + encodedLength.length + result.length;\n\n  const outputBuffer = new Uint8Array(totalLength);\n  outputBuffer[0] = bufferId;\n  outputBuffer.set(encodedLength, 1);\n  outputBuffer.set(result, 1 + encodedLength.length);\n\n  return outputBuffer;\n}\n\nfunction makeSequence(encodedParts: Uint8Array[]): string {\n  const totalLength = encodedParts.reduce((sum, part) => sum + part.length, 0);\n  const sequence = new Uint8Array(totalLength);\n\n  for (let i = 0; i < encodedParts.length; i++) {\n    const previousLength = i > 0 ? encodedParts[i - 1].length : 0;\n    sequence.set(encodedParts[i], previousLength);\n  }\n\n  const full_encoded = encodeBuffer(sequence, 0x30); // SEQUENCE\n  return uint8ArrayToString(full_encoded, \"base64\");\n}\n\n/**\n * Fill in the PEM with 64 character lines as per RFC:\n *\n * \"To represent the encapsulated text of a PEM message, the encoding\n * function's output is delimited into text lines (using local\n * conventions), with each line except the last containing exactly 64\n * printable characters and the final line containing 64 or fewer\n * printable characters.\"\n */\nfunction formatBase64Sequence(base64Sequence: string): string {\n  const lines = base64Sequence.match(/.{1,64}/g);\n  let result = \"\";\n  if (lines) {\n    for (const line of lines) {\n      result += line;\n      result += \"\\n\";\n    }\n  } else {\n    throw new Error(\"Could not create correct PEM\");\n  }\n  return result;\n}\n\n/**\n * @internal\n * Encode a JWK to PEM format. To do so, it internally repackages the JWK as a DER\n * that is then encoded as a PEM.\n */\nexport function convertJWKtoPEM(key: JsonWebKey): string {\n  let result = \"\";\n\n  if (key.n && key.e) {\n    const parts = [key.n, key.e];\n    const encodedParts = parts.map((part) => encodeBuffer(part, 0x2)); // INTEGER\n    const base64Sequence = makeSequence(encodedParts);\n    result += \"-----BEGIN RSA PUBLIC KEY-----\\n\";\n    result += formatBase64Sequence(base64Sequence);\n    result += \"-----END RSA PUBLIC KEY-----\\n\";\n  }\n\n  if (!result.length) {\n    throw new Error(\"Unsupported key format for local operations\");\n  }\n\n  return result.slice(0, -1); // Removing the last new line\n}\n",
+      "contentHash": "3bbbbc632d1c15172606bafb97dbdfda62071b7c99e4adb51ae6a4059594a9a4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/conversions.ts",
+      "startLine": 1,
+      "endLine": 112,
+      "kind": "unknown",
+      "id": "8aa113dad899018ef68ac7433c3554349ad39f1838c548d399997fbe021b8c58"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/crypto-browser.mts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport { LocalCryptographyUnsupportedError } from \"./models.js\";\n\n/**\n * @internal\n * Use the platform-local hashing functionality\n */\nexport async function createHash(_algorithm: string, _data: Uint8Array): Promise<Uint8Array> {\n  throw new LocalCryptographyUnsupportedError(\n    \"Our libraries don't currently support browser hashing\",\n  );\n}\n\n/**\n * @internal\n * Use the platform-local verify functionality\n */\nexport function createVerify(_algorithm: string, _data: Uint8Array): never {\n  throw new LocalCryptographyUnsupportedError(\n    \"Our libraries don't currently support browser hashing\",\n  );\n}\n\n/**\n * @internal\n * Use the platform-local randomBytes functionality\n */\nexport function randomBytes(_length: number): Uint8Array {\n  throw new LocalCryptographyUnsupportedError(\n    \"Our libraries don't currently support browser crypto\",\n  );\n}\n",
+      "contentHash": "c4f386610374aa1afc48c7046f32d219793a8d4055b2fcf916e1c4f6d1b63438",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/crypto-browser.mts",
+      "startLine": 1,
+      "endLine": 34,
+      "kind": "unknown",
+      "id": "8539af525ee3437da00820ad5b55a30f900e4e9826d37dc390b7af1aff4d22e8"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/crypto.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { Verify } from \"node:crypto\";\nimport {\n  createHash as cryptoCreateHash,\n  createVerify as cryptoCreateVerify,\n  randomBytes as cryptoRandomBytes,\n} from \"node:crypto\";\n\n/**\n * @internal\n * Mapping between signature algorithms and their corresponding hash algorithms. Externally used for testing.\n **/\nconst algorithmToHashAlgorithm: { [s: string]: string } = {\n  ES256: \"SHA256\",\n  ES256K: \"SHA256\",\n  PS256: \"SHA256\",\n  RS256: \"SHA256\",\n  ES384: \"SHA384\",\n  PS384: \"SHA384\",\n  RS384: \"SHA384\",\n  ES512: \"SHA512\",\n  PS512: \"SHA512\",\n  RS512: \"SHA512\",\n};\n\n/**\n * @internal\n * Use the platform-local hashing functionality\n */\nexport async function createHash(algorithm: string, data: Uint8Array): Promise<Buffer> {\n  const hashAlgorithm = algorithmToHashAlgorithm[algorithm];\n  if (!hashAlgorithm) {\n    throw new Error(\n      `Invalid algorithm ${algorithm} passed to createHash. Supported algorithms: ${Object.keys(\n        algorithmToHashAlgorithm,\n      ).join(\", \")}`,\n    );\n  }\n  const hash = cryptoCreateHash(hashAlgorithm);\n  hash.update(Buffer.from(data));\n  const digest = hash.digest();\n  return digest;\n}\n\n/**\n * @internal\n * Use the platform-local verify functionality\n */\nexport function createVerify(algorithm: string, data: Uint8Array): Verify {\n  const verifyAlgorithm = algorithmToHashAlgorithm[algorithm];\n  if (!verifyAlgorithm) {\n    throw new Error(\n      `Invalid algorithm ${algorithm} passed to createHash. Supported algorithms: ${Object.keys(\n        algorithmToHashAlgorithm,\n      ).join(\", \")}`,\n    );\n  }\n  const verifier = cryptoCreateVerify(verifyAlgorithm);\n  verifier.update(Buffer.from(data));\n  verifier.end();\n  return verifier;\n}\n\n/**\n * @internal\n * Use the platform-local randomBytes functionality\n */\nexport function randomBytes(length: number): Uint8Array {\n  return cryptoRandomBytes(length);\n}\n",
+      "contentHash": "311904e00f013c89924ac4e3f1e8a14df2a56f70ae1fa43a9af3df051af0579c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/crypto.ts",
+      "startLine": 1,
+      "endLine": 72,
+      "kind": "unknown",
+      "id": "9dfe85385fe573c6765203012f38293cd7c9e5f3038e263269aac1189bf2b9a6"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/models.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport type { OperationOptions } from \"@azure-rest/core-client\";\nimport type {\n  DecryptOptions,\n  DecryptParameters,\n  DecryptResult,\n  EncryptOptions,\n  EncryptParameters,\n  EncryptResult,\n  KeyWrapAlgorithm,\n  SignOptions,\n  SignResult,\n  SignatureAlgorithm,\n  UnwrapKeyOptions,\n  UnwrapResult,\n  VerifyOptions,\n  VerifyResult,\n  WrapKeyOptions,\n  WrapResult,\n} from \"../index.js\";\n\nexport class LocalCryptographyUnsupportedError extends Error {}\n\n/**\n * The set of operations a {@link CryptographyProvider} supports.\n *\n * This corresponds to every single method on the interface so that providers\n * can declare whether they support this method or not.\n *\n * Purposely more granular than {@link KnownKeyOperations} because some providers\n * support verifyData but not verify.\n * @internal\n */\nexport type CryptographyProviderOperation =\n  \"encrypt\" | \"decrypt\" | \"wrapKey\" | \"unwrapKey\" | \"sign\" | \"signData\" | \"verify\" | \"verifyData\";\n\n/**\n *\n * Represents an object that can perform cryptography operations.\n * @internal\n */\nexport interface CryptographyProvider {\n  /**\n   * Encrypts the given plaintext with the specified encryption parameters.\n   * @internal\n   *\n   * @param encryptParameters - The encryption parameters, keyed on the encryption algorithm chosen.\n   * @param options - Additional options.\n   */\n  encrypt(encryptParameters: EncryptParameters, options?: EncryptOptions): Promise<EncryptResult>;\n\n  /**\n   * Decrypts the given ciphertext with the specified decryption parameters.\n   * @internal\n   *\n   * @param decryptParameters - The decryption parameters.\n   * @param options - Additional options.\n   */\n  decrypt(decryptParameters: DecryptParameters, options?: DecryptOptions): Promise<DecryptResult>;\n\n  /**\n   *\n   * @param algorithm - The algorithm to check support for.\n   * @param operation - The {@link CryptographyProviderOperation} to check support for.\n   */\n  isSupported(algorithm: string, operation: CryptographyProviderOperation): boolean;\n\n  /**\n   * Wraps the given key using the specified cryptography algorithm\n   * @internal\n   *\n   * @param algorithm - The encryption algorithm to use to wrap the given key.\n   * @param keyToWrap - The key to wrap.\n   * @param options - Additional options.\n   */\n  wrapKey(\n    algorithm: KeyWrapAlgorithm,\n    keyToWrap: Uint8Array,\n    options?: WrapKeyOptions,\n  ): Promise<WrapResult>;\n\n  /**\n   * Unwraps the given wrapped key using the specified cryptography algorithm\n   * @internal\n   *\n   * @param algorithm - The decryption algorithm to use to unwrap the key.\n   * @param encryptedKey - The encrypted key to unwrap.\n   * @param options - Additional options.\n   */\n  unwrapKey(\n    algorithm: KeyWrapAlgorithm,\n    encryptedKey: Uint8Array,\n    options?: UnwrapKeyOptions,\n  ): Promise<UnwrapResult>;\n\n  /**\n   * Cryptographically sign the digest of a message\n   * @internal\n   *\n   * @param algorithm - The signing algorithm to use.\n   * @param digest - The digest of the data to sign.\n   * @param options - Additional options.\n   */\n  sign(\n    algorithm: SignatureAlgorithm,\n    digest: Uint8Array,\n    options?: SignOptions,\n  ): Promise<SignResult>;\n\n  /**\n   * Cryptographically sign a block of data\n   * @internal\n   *\n   * @param algorithm - The signing algorithm to use.\n   * @param data - The data to sign.\n   * @param options - Additional options.\n   */\n  signData(\n    algorithm: SignatureAlgorithm,\n    data: Uint8Array,\n    options?: SignOptions,\n  ): Promise<SignResult>;\n\n  /**\n   * Verify the signed message digest\n   * @internal\n   *\n   * @param algorithm - The signing algorithm to use to verify with.\n   * @param digest - The digest to verify.\n   * @param signature - The signature to verify the digest against.\n   * @param options - Additional options.\n   */\n  verify(\n    algorithm: SignatureAlgorithm,\n    digest: Uint8Array,\n    signature: Uint8Array,\n    options?: VerifyOptions,\n  ): Promise<VerifyResult>;\n\n  /**\n   * Verify the signed block of data\n   * @internal\n   *\n   * @param algorithm - The algorithm to use to verify with.\n   * @param data - The signed block of data to verify.\n   * @param signature - The signature to verify the block against.\n   * @param updatedOptions - Additional options.\n   */\n  verifyData(\n    algorithm: string,\n    data: Uint8Array,\n    signature: Uint8Array,\n    updatedOptions: OperationOptions,\n  ): Promise<VerifyResult>;\n}\n",
+      "contentHash": "23b340f6febf2bb133561f2bd34588414dd1cc7f5ebca1a4b940bcae6a0d0c1b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/src/cryptography/models.ts",
+      "startLine": 1,
+      "endLine": 157,
+      "kind": "unknown",
+      "id": "d2e639eca36287256a1f0fac69859b5b869e950adca7cb7f0a541bfe7697acb7"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/keyvault/keyvault-keys/package.json",
+      "text": "{\n  \"name\": \"@azure/keyvault-keys\",\n  \"sdk-type\": \"client\",\n  \"author\": \"Microsoft Corporation\",\n  \"version\": \"4.11.1\",\n  \"license\": \"MIT\",\n  \"description\": \"Isomorphic client library for Azure KeyVault's keys.\",\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/keyvault/keyvault-keys/README.md\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/keyvault/keyvault-keys\"\n  },\n  \"keywords\": [\n    \"node\",\n    \"azure\",\n    \"cloud\",\n    \"typescript\",\n    \"browser\",\n    \"isomorphic\",\n    \"keyvault\"\n  ],\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"files\": [\n    \"dist/\",\n    \"README.md\",\n    \"LICENSE\"\n  ],\n  \"browser\": \"./dist/browser/index.js\",\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"tsc -p config/tsconfig.samples.json\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"samples-dev/**/*.{ts,cts,mts}\\\" \\\"*.{js,cjs,mjs,json}\\\"\",\n    \"clean\": \"rimraf --glob dist dist-* types *.tgz *.log dist-browser statistics.html coverage && rimraf --glob src/**/*.js && rimraf --glob test/**/*.js\",\n    \"execute:samples\": \"dev-tool samples run samples-dev\",\n    \"extract-api\": \"dev-tool run build-package && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.{ts,cts,mts}\\\" \\\"test/**/*.{ts,cts,mts}\\\" \\\"samples-dev/**/*.{ts,cts,mts}\\\" \\\"*.{js,cjs,mjs,json}\\\"\",\n    \"generate:client\": \"tsp-client update -d --emitter-options=\\\"generate-metadata=false;generate-test=false\\\" && npm run format\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"tsc -b --noEmit && npm run test:node && npm run test:browser\",\n    \"test:browser\": \"echo skipped\",\n    \"test:node\": \"dev-tool run test:vitest\",\n    \"update-snippets\": \"dev-tool run update-snippets\"\n  },\n  \"sideEffects\": false,\n  \"//metadata\": {\n    \"constantPaths\": [\n      {\n        \"path\": \"src/constants.ts\",\n        \"prefix\": \"SDK_VERSION\"\n      }\n    ]\n  },\n  \"//sampleConfiguration\": {\n    \"productName\": \"Azure Key Vault Keys\",\n    \"productSlugs\": [\n      \"azure\",\n      \"azure-key-vault\"\n    ],\n    \"requiredResources\": {\n      \"Azure Key Vault\": \"https://learn.microsoft.com/azure/key-vault/quick-create-portal\"\n    },\n    \"customSnippets\": {\n      \"prerequisites\": \"samples-dev/snippets/_prerequisites.md\"\n    }\n  },\n  \"dependencies\": {\n    \"@azure-rest/core-client\": \"^2.3.3\",\n    \"@azure/abort-controller\": \"^2.1.2\",\n    \"@azure/core-auth\": \"^1.9.0\",\n    \"@azure/core-lro\": \"^2.7.2\",\n    \"@azure/core-paging\": \"^1.6.2\",\n    \"@azure/core-rest-pipeline\": \"^1.19.0\",\n    \"@azure/core-tracing\": \"^1.2.0\",\n    \"@azure/core-util\": \"^1.11.0\",\n    \"@azure/keyvault-common\": \"^2.1.0\",\n    \"@azure/logger\": \"^1.1.4\",\n    \"tslib\": \"^2.8.1\"\n  },\n  \"devDependencies\": {\n    \"@azure-tools/test-credential\": \"workspace:^\",\n    \"@azure-tools/test-recorder\": \"workspace:^\",\n    \"@azure-tools/test-utils-vitest\": \"workspace:^\",\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@azure/identity\": \"catalog:internal\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"cross-env\": \"catalog:\",\n    \"dotenv\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  },\n  \"type\": \"module\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    }\n  },\n  \"imports\": {\n    \"#platform/*\": {\n      \"browser\": \"./src/*-browser.mts\",\n      \"default\": \"./src/*.ts\"\n    }\n  }\n}\n",
+      "contentHash": "ab21814186d607cd559b6b55b6599d995ba54f0212c674c01e518fe81de7c77d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/package.json"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/tsp-location.yaml",
+      "text": "directory: specification/keyvault/data-plane/Keys\ncommit: cca7d8aa23da771c2f70457092238b6fbdf6dd17\nrepo: azure/azure-rest-api-specs\n",
+      "contentHash": "0e97919f2a03eaca29208027f6806b47b4deaea2ee02b39bc1f0f74216905815",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/keyvault/keyvault-keys/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "b26436fb4baea19a6f2dfea466779ce579a766efa6cb6466da8a21989ba451e6",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [],
+    "decisions": [],
+    "omissions": [
+      {
+        "key": "0df15c47859fdeb087ba5227d70a8fc876c39132c74c271280ee1667a7243995",
+        "category": "Other",
+        "subtype": "Conditional client API-version request policy",
+        "explanation": "The client context removes ApiVersionPolicy and installs ClientApiVersionPolicy, which appends the configured api-version to a request URL only if that query parameter is absent. Operation URL templates also supply context.apiVersion explicitly; the policy's fallback behavior is distinct from merely generating normal operation paths.",
+        "pattern": "conditional-api-version-policy",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied merge-flow src excerpt shows substantive policy replacement and conditional URL rewriting, a plausible edited-copy customization rather than lint or formatting. The excerpts include surrounding generated context and do not identify each changed line or supply the generated counterpart, so the exact authorship and interaction of the policy with operation paths remain unconfirmed; this is an inconclusive omission.",
+        "symbols": [
+          "createKeyVault",
+          "_getKeyAttestationSend"
+        ],
+        "evidence": [
+          {
+            "id": "02fc75661432a1c2890a94dc0fbfc5eb7909a3c9bc5eaadeaf1fcb538768ae90",
+            "startLine": 46,
+            "endLine": 64
+          },
+          {
+            "id": "5ea04faade4236b93a6b25c3209b767206956f002b24e50802ea9b105165915f",
+            "startLine": 90,
+            "endLine": 103
+          }
+        ]
+      },
+      {
+        "key": "fbea6e8b939bb64c02be6354a4a30f78421d832782f060332dc2387d688c4c1d",
+        "category": "Crypto / signing",
+        "subtype": "Local AES-CBC encryption and decryption",
+        "explanation": "The Node AES provider maps A128CBCPAD, A192CBCPAD and A256CBCPAD to key sizes and cipher names, validates key material, chooses an IV when absent, and encrypts or decrypts with node:crypto. No supplied call site establishes when the SDK selects this provider.",
+        "pattern": "local-aes-cbc-cryptography",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "This is substantive whole-file src behavior, but the evidence kind is unknown and the request does not establish that the file is src-only or excluded from the generated merge. It remains an inconclusive customization candidate, not an established handwritten instance.",
+        "symbols": [
+          "AesCryptographyProvider"
+        ],
+        "evidence": [
+          {
+            "id": "76f298cca84dc084a833e3c1519fb663a18c70aa3f4f5d5f3bcda7cc083f5fc9",
+            "startLine": 36,
+            "endLine": 75
+          },
+          {
+            "id": "76f298cca84dc084a833e3c1519fb663a18c70aa3f4f5d5f3bcda7cc083f5fc9",
+            "startLine": 78,
+            "endLine": 116
+          },
+          {
+            "id": "76f298cca84dc084a833e3c1519fb663a18c70aa3f4f5d5f3bcda7cc083f5fc9",
+            "startLine": 171,
+            "endLine": 186
+          }
+        ]
+      },
+      {
+        "key": "9a28abd373b5bf7d3ab1becc5cace439e5bf08f3ed7a8844a2d7a2c5ce76a92c",
+        "category": "Crypto / signing",
+        "subtype": "Browser local-cryptography rejection",
+        "explanation": "The browser AES provider reports unsupported and throws LocalCryptographyUnsupportedError from crypto methods; browser hash, verify and random-byte entry points also throw that error. The supplied files do not establish which public calls reach these implementations.",
+        "pattern": "browser-crypto-unsupported-fallback",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "These whole-file browser src implementations show an observable platform-specific restriction, but unknown evidence kind and no established src-only or --skip status leave handwritten provenance unproven. This is an inconclusive omission.",
+        "symbols": [
+          "AesCryptographyProvider",
+          "createHash",
+          "createVerify",
+          "randomBytes"
+        ],
+        "evidence": [
+          {
+            "id": "e7fa75baece66324782e8a3aad18f0fc312765344e76eaf4f8179c426cfb4d2f",
+            "startLine": 13,
+            "endLine": 27
+          },
+          {
+            "id": "e7fa75baece66324782e8a3aad18f0fc312765344e76eaf4f8179c426cfb4d2f",
+            "startLine": 32,
+            "endLine": 46
+          },
+          {
+            "id": "8539af525ee3437da00820ad5b55a30f900e4e9826d37dc390b7af1aff4d22e8",
+            "startLine": 10,
+            "endLine": 33
+          }
+        ]
+      },
+      {
+        "key": "932c8d293544dfef4852de1339be261d977005ef718fa26f6880d7fb4622f9e4",
+        "category": "Crypto / signing",
+        "subtype": "JWK RSA public key to PEM conversion",
+        "explanation": "convertJWKtoPEM wraps JWK modulus and exponent byte values as DER INTEGERs, constructs a base64-encoded SEQUENCE and formats it between RSA PUBLIC KEY PEM delimiters; other key shapes cause an error. The supplied evidence does not show callers or runtime usage.",
+        "pattern": "jwk-to-pem-conversion",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "The full-file src evidence contains a nontrivial cryptographic-format converter, but neither a src-only/--skip determination nor a generated-file comparison is supplied, so its handwritten provenance is unresolved and the omission is inconclusive.",
+        "symbols": [
+          "convertJWKtoPEM"
+        ],
+        "evidence": [
+          {
+            "id": "8aa113dad899018ef68ac7433c3554349ad39f1838c548d399997fbe021b8c58",
+            "startLine": 27,
+            "endLine": 65
+          },
+          {
+            "id": "8aa113dad899018ef68ac7433c3554349ad39f1838c548d399997fbe021b8c58",
+            "startLine": 76,
+            "endLine": 111
+          }
+        ]
+      },
+      {
+        "key": "a205f50b289d6dde131dd2077df28bba1c9aa5fb97eb6537db5c693c65e31a50",
+        "category": "Crypto / signing",
+        "subtype": "Local signature digest and verifier mapping",
+        "explanation": "The Node crypto helpers map ES, PS and RS signature algorithm names to SHA hash names, reject unmapped names, then hash bytes or initialize and update a node:crypto verifier. This does not establish that any public SDK operation invokes them.",
+        "pattern": "signature-algorithm-hash-mapping",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "The whole-file src code performs substantive algorithm mapping, but evidence kind unknown is not proof of authorship and the request does not establish src-only or --skip status. It is an inconclusive candidate, not a counted finding.",
+        "symbols": [
+          "createHash",
+          "createVerify"
+        ],
+        "evidence": [
+          {
+            "id": "9dfe85385fe573c6765203012f38293cd7c9e5f3038e263269aac1189bf2b9a6",
+            "startLine": 15,
+            "endLine": 26
+          },
+          {
+            "id": "9dfe85385fe573c6765203012f38293cd7c9e5f3038e263269aac1189bf2b9a6",
+            "startLine": 32,
+            "endLine": 63
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Handwritten provenance is inconclusive, not disproved. All supplied evidence has kind unknown. The request supplies src paths, package.json and tsp-location.yaml, but no layout declaration, generated-folder inventory, generated counterpart, or merge-skip declaration establishing which layout rule applies. A src path, complete file, excerpt flag, or TypeSpec location alone does not establish a source-only customization or a full wrapper.",
+      "The api excerpts show candidate behavior, including a request API-version policy and secureWrapKey/secureUnwrapKey POST operations with optional key-version path segments. Without a generated comparison or identified changed lines, these cannot be separated reliably from generated code or the context surrounding edits. Ordinary request-option forwarding, imports, exports and the SDK_VERSION string are not counted.",
+      "Complete cryptography files show substantive candidate extensions: Node AES-CBC encryption/decryption with key-size checks and an optional random IV; JWK RSA-public-key conversion through DER to PEM; signature-algorithm-to-hash mapping for Node hashing/verifier creation; and browser implementations rejecting local cryptographic operations. Their behavior is visible, but the supplied context does not establish that these files are src-only or outside an established src/generated wrapper. They are left inconclusive rather than labeled generated or counted solely because their kind is unknown.",
+      "No missed merge is established. In particular pagingHelpers.ts and its generated counterpart are not supplied, and pagingHelpers.ts is explicitly skipped for review budget. Missing newer helpers or parameters cannot be characterized as deliberate removals, compatibility preservation, or author merge errors from these excerpts.",
+      "Coverage is partial: the metadata reports 117 discovered, 49 eligible and 48 captured files, while the actual request contains 48 evidence records, several for the same file, and lists further review-budget exclusions. This assessment is confined to the supplied records; empty findings do not establish that the package has no customizations. No tests or runtime verification are supplied.",
+      "No analyst findings were proposed. The five omissions are distinct, inconclusive candidates and are not accepted customizations or proof that anything was added by hand.",
+      "The request supplies 48 evidence records and lists 20 skipped source files, including the cryptography client, remote and RSA providers, LRO code, public clients and models, paging helpers and transformations. Discovery is partial; no absence conclusion follows.",
+      "The api/index.ts, keyVaultContext.ts, operations.ts and options.ts excerpts are merge-flow changed-area snippets with surrounding context, not complete files or per-line annotated diffs. The repeated operation URL templates, re-exports, new operation names, signatures, generated-looking serializers and paging calls cannot each be attributed to handwritten changes or counted separately. Missing newer generated helpers or parameters in src could instead indicate a missed merge.",
+      "The full-file constants and cryptography records are marked unknown, without evidence of source-only or --skip status or generated counterparts. Their provenance cannot be established from their path, comment, name or whole-file capture alone. SDK_VERSION is a version string, and the cryptography provider interface is a contract, not independently established added behavior.",
+      "No supplied call sites prove the cryptography providers or helpers are selected by public APIs. The client API-version policy is shown, but the limited excerpts do not establish whether request URLs already include api-version, whether every operation uses the same path handling, or whether the policy replacement is entirely handwritten."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/index.ts",
+      "startLine": 4,
+      "endLine": 47,
+      "provenance": "JavaScript edits to a generated file: 5 changed lines, 3 places with generated code removed",
+      "contentHash": "ac6323b7d8a623901d452bba330da7b6bf4ae600eeae9c9c975d129114df8504"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/keyVaultContext.ts",
+      "startLine": 5,
+      "endLine": 63,
+      "provenance": "JavaScript edits to a generated file: 20 changed lines, 6 places with generated code removed",
+      "contentHash": "b95fb11051655f9b4239d1e8930e152c0d6a5c4909fdd154ba8f4e813cf42f60"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/operations.ts",
+      "startLine": 7,
+      "endLine": 1492,
+      "provenance": "JavaScript edits to a generated file: 241 changed lines, 131 places with generated code removed",
+      "contentHash": "3c6f0e02bd7f34592f43c4f5175c1b4392f433733ed0c7ba5827a8abf2ef2367"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/api/options.ts",
+      "startLine": 40,
+      "endLine": 46,
+      "provenance": "JavaScript edits to a generated file: 2 changed lines, 1 place with generated code removed",
+      "contentHash": "fee128242b3528c62d5a98a03577f6dcc1ddacc9462a200fd4277a9b9cff31f8"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/constants.ts",
+      "startLine": 1,
+      "endLine": 4,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "eec481e31bab654a45463e1949f27b0431190a83e58ea3987848c4b6940f7e7a"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider-browser.mts",
+      "startLine": 1,
+      "endLine": 71,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "a86358ecb4997b582238983b30fce82c715dcfc6b1ec5c0bee906f8f3f60c74a"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/aesCryptographyProvider.ts",
+      "startLine": 1,
+      "endLine": 188,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "4ae6557b672b48790f1f9576f39f6eff9e4abc93526afa1be303a44b9e2148ab"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/conversions.ts",
+      "startLine": 1,
+      "endLine": 112,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "3bbbbc632d1c15172606bafb97dbdfda62071b7c99e4adb51ae6a4059594a9a4"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/crypto-browser.mts",
+      "startLine": 1,
+      "endLine": 34,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "c4f386610374aa1afc48c7046f32d219793a8d4055b2fcf916e1c4f6d1b63438"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/crypto.ts",
+      "startLine": 1,
+      "endLine": 72,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "311904e00f013c89924ac4e3f1e8a14df2a56f70ae1fa43a9af3df051af0579c"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/models.ts",
+      "startLine": 1,
+      "endLine": 157,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "23b340f6febf2bb133561f2bd34588414dd1cc7f5ebca1a4b940bcae6a0d0c1b"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/remoteCryptographyProvider.ts",
+      "startLine": 1,
+      "endLine": 489,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "595d4d1943f8d4ecc10203bb7ee5f5211be5b009c79f7ca305fb5a91b0859f3d"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/rsaCryptographyProvider-browser.mts",
+      "startLine": 1,
+      "endLine": 71,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "98f43a81afb3fc0ee1881fe33aab65ddab89ee39cca8b828e63bfe809c61b2f2"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptography/rsaCryptographyProvider.ts",
+      "startLine": 1,
+      "endLine": 207,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "b03ba9dc0a1632f5d57ed85326ee4695446a7d2cf63bb7ccd0aa8b46455e6582"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptographyClient.ts",
+      "startLine": 1,
+      "endLine": 955,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "3cfea06c864876237d23240afffb58c1aa3812e9d98f0c9d6ce928afe95397e8"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/cryptographyClientModels.ts",
+      "startLine": 1,
+      "endLine": 361,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "a4542878fcede8284802389bddcbe3e5ae6e62dd22dc05e22583736593cd1be2"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/identifier.ts",
+      "startLine": 1,
+      "endLine": 58,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "2cb684e6970c46cfc62a6c3d5dadc233e8fc5e71f13539dc341fa68d8ebca3f7"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/index.ts",
+      "startLine": 5,
+      "endLine": 1372,
+      "provenance": "JavaScript edits to a generated file: 557 changed lines, 7 places with generated code removed",
+      "contentHash": "ba5222d897daea1d75466a4530d0e21691c75452445f8f0deba1b10de7a520b9"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/keyVaultClient.ts",
+      "startLine": 4,
+      "endLine": 210,
+      "provenance": "JavaScript edits to a generated file: 70 changed lines, 14 places with generated code removed",
+      "contentHash": "d456509b255fe8114eb60156e21668840b3ea4aea81492fb47539a4fa5f7b23f"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/keysModels.ts",
+      "startLine": 1,
+      "endLine": 829,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "f8e299c40297e238da301fc6a911fbd6d39def7919525bacc032a9824c5fcff1"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/lro/delete/operation.ts",
+      "startLine": 1,
+      "endLine": 99,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "ae382d11fe1ac530a433dabfdde1db943138110d5fce1bedb4224b98845ba192"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/lro/delete/poller.ts",
+      "startLine": 1,
+      "endLine": 36,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "c3b720a11efffc3cdfd25a13a100d9f1914da21a9007066e50232d4986e774d9"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/lro/keyVaultKeyPoller.ts",
+      "startLine": 1,
+      "endLine": 95,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "b694d387033bfdae97f779558baee47e013fa90a6eb592aa090d7463d74a68f9"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/lro/recover/operation.ts",
+      "startLine": 1,
+      "endLine": 115,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "46bc166d10691f59b9c1a49058d276d39c846a642a975828ead418f8d233a5f2"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/lro/recover/poller.ts",
+      "startLine": 1,
+      "endLine": 39,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "56211fa77b293af6000fe14daa459e358f14bf541707e7aaa7aadab14f55a4f3"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/models/index.ts",
+      "startLine": 5,
+      "endLine": 48,
+      "provenance": "JavaScript edits to a generated file: 37 changed lines, 2 places with generated code removed",
+      "contentHash": "e53db2d446d7bdfefa0fd9cd772318c7bf4a5907f25ffbe7a1adf8e5ea328d95"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/models/models.ts",
+      "startLine": 52,
+      "endLine": 1128,
+      "provenance": "JavaScript edits to a generated file: 52 changed lines, 11 places with generated code removed",
+      "contentHash": "0b7300901e67375ae9c5e9d2cf2889771bb34e862e1258d193b3779a4b6266fe"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/static-helpers/pagingHelpers.ts",
+      "startLine": 4,
+      "endLine": 242,
+      "provenance": "JavaScript edits to a generated file: 6 changed lines, 5 places with generated code removed",
+      "contentHash": "503f35b7555d3ae0bb9046db47793315e31bb25b192332e796b7283adb3ed478"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/static-helpers/urlTemplate.ts",
+      "startLine": 24,
+      "endLine": 201,
+      "provenance": "JavaScript edits to a generated file: 16 changed lines, 17 places with generated code removed",
+      "contentHash": "9b170d44c4bcce8eac648d678bbc0cc9f42752e51519e130f7c908481d9f361e"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/tracing.ts",
+      "startLine": 1,
+      "endLine": 11,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "da71fe473d161a44e3a76d616d484a9500e78dcbba793e7e0274bd2408967bea"
+    },
+    {
+      "path": "sdk/keyvault/keyvault-keys/src/transformations.ts",
+      "startLine": 1,
+      "endLine": 251,
+      "provenance": "JavaScript file only in src",
+      "contentHash": "ae0c036a5cbb5ad7a93a817c9a56fc39a8888dd388e7ec5c2fc30b80b2a340f9"
+    }
+  ]
+}

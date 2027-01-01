@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 1,
+  "id": "90c963f3-5138-46b5-92b7-6d7db587cf63",
+  "observedAt": "2026-12-17T00:33:35.314Z",
+  "identity": "dotnet:azure.resourcemanager.policyinsights:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.PolicyInsights",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "21c4db3c2f4e435229be81987118dad874f70a14"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 229,
+    "eligibleFiles": 203,
+    "capturedFiles": 2,
+    "skipped": [
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsArmClient.cs",
+        "reason": "Review budget; only lines 1-255 sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsPolicyAssignmentResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsResourceGroupResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionPolicyDefinitionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionPolicySetDefinitionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsTenantResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsExtensions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsResourceGroupMockingExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsSubscriptionMockingExtension.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ArmResourceGetQueryResultsForResourceComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ComponentEventDetails.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ComponentStateDetails.Serialization.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/PolicyEvaluationResult.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ResourceGroupResourceGetQueryResultsForResourceGroupComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ResourceGroupResourceGetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForPolicyDefinitionComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForSubscriptionComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesOptions.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyAttestationCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyMetadataCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationCollection.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationData.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationResource.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsArmClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager.PolicyInsights.Models;\n\nnamespace Azure.ResourceManager.PolicyInsights.Mocking\n{\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"CheckAtManagementGroupScopeAsync\", typeof(ResourceIdentifier), typeof(CheckManagementGroupPolicyRestrictionsContent), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"CheckAtManagementGroupScope\", typeof(ResourceIdentifier), typeof(CheckManagementGroupPolicyRestrictionsContent), typeof(CancellationToken))]\n    // PolicyEvents query-results re-hosted onto PolicyDefinition / PolicySetDefinition / PolicyAssignment resources\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionPolicyEventsAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionPolicyEvents\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicySetDefinitionPolicyEventsAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicySetDefinitionPolicyEvents\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEventsAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyEvents\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEventsAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyEvents\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // PolicyStates query-results re-hosted\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicySetDefinitionPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicySetDefinitionPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // SummarizeFor* re-hosted\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForPolicyDefinitionPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForPolicyDefinitionPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForPolicySetDefinitionPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForPolicySetDefinitionPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForResourceGroupLevelPolicyAssignmentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForResourceGroupLevelPolicyAssignmentPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForSubscriptionLevelPolicyAssignmentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForSubscriptionLevelPolicyAssignmentPolicyStates\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // ManagementGroup scope (re-hosted to MockablePolicyInsightsManagementGroupResource)\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroupAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroup\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroupAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroup\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForManagementGroupAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForManagementGroup\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // Resource (arbitrary scope) — renamed in place to GetPolicyEventQueryResults / GetPolicyStateQueryResults / SummarizePolicyStates\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceAsync\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResource\", typeof(ResourceIdentifier), typeof(PolicyEventType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceAsync\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResource\", typeof(ResourceIdentifier), typeof(PolicyStateType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForResourceAsync\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"SummarizeForResource\", typeof(ResourceIdentifier), typeof(PolicyStateSummaryType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // PolicyTrackedResources renames (ArmClient + MG re-host)\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceAsync\", typeof(ResourceIdentifier), typeof(PolicyTrackedResourceType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResource\", typeof(ResourceIdentifier), typeof(PolicyTrackedResourceType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroupAsync\", typeof(ResourceIdentifier), typeof(PolicyTrackedResourceType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForManagementGroup\", typeof(ResourceIdentifier), typeof(PolicyTrackedResourceType), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    // ComponentPolicyStates — fix queryOptions forwarding (generator bug #59950)\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceComponentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceComponentPolicyStates\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionComponentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForPolicyDefinitionComponentPolicyStates\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStates\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesAsync\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    [Microsoft.TypeSpec.Generator.Customizations.CodeGenSuppress(\"GetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStates\", typeof(ResourceIdentifier), typeof(ComponentPolicyStatesResource), typeof(PolicyQuerySettings), typeof(CancellationToken))]\n    public partial class MockablePolicyInsightsArmClient\n    {\n        // ===== Renamed (kept on ArmClient): GetQueryResultsForResource -> GetPolicyEventQueryResults/... (arbitrary scope) =====\n\n        /// <summary> Queries policy events for the resource. </summary>\n        public virtual AsyncPageable<PolicyEvent> GetPolicyEventQueryResultsAsync(ResourceIdentifier scope, PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyEvents.GetQueryResultsForResourceAsyncCollectionResultOfT(\n                PolicyEventsRestClient, policyEventType.ToString(), scope.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.Expand, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyEventQueryResults\");\n        }\n\n        /// <summary> Queries policy events for the resource. </summary>\n        public virtual Pageable<PolicyEvent> GetPolicyEventQueryResults(ResourceIdentifier scope, PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyEvents.GetQueryResultsForResourceCollectionResultOfT(\n                PolicyEventsRestClient, policyEventType.ToString(), scope.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.Expand, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyEventQueryResults\");\n        }\n\n        /// <summary> Queries policy states for the resource. </summary>\n        public virtual AsyncPageable<PolicyState> GetPolicyStateQueryResultsAsync(ResourceIdentifier scope, PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyStates.GetQueryResultsForResourceAsyncCollectionResultOfT(\n                PolicyStatesRestClient, policyStateType.ToString(), scope.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.Expand, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyStateQueryResults\");\n        }\n\n        /// <summary> Queries policy states for the resource. </summary>\n        public virtual Pageable<PolicyState> GetPolicyStateQueryResults(ResourceIdentifier scope, PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyStates.GetQueryResultsForResourceCollectionResultOfT(\n                PolicyStatesRestClient, policyStateType.ToString(), scope.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.Expand, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyStateQueryResults\");\n        }\n\n        /// <summary>\n        /// Summarizes policy states for the resource.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PolicyStatesOperationGroup_SummarizeForResource. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2024-10-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"scope\"> The scope that the resource will apply against. </param>\n        /// <param name=\"policyStateSummaryType\"></param>\n        /// <param name=\"policyQuerySettings\"></param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"scope\"/> is null. </exception>\n        /// <returns> A collection of <see cref=\"PolicySummary\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<PolicySummary> SummarizePolicyStatesAsync(ResourceIdentifier scope, PolicyStateSummaryType policyStateSummaryType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PolicyStates.SummarizeForResourceAsyncCollectionResultOfT(\n                PolicyStatesRestClient,\n                policyStateSummaryType.ToString(),\n                scope.ToString(),\n                policyQuerySettings?.Top,\n                policyQuerySettings?.From,\n                policyQuerySettings?.To,\n                policyQuerySettings?.Filter,\n                context,\n                \"MockablePolicyInsightsArmClient.SummarizePolicyStates\");\n        }\n\n        /// <summary>\n        /// Summarizes policy states for the resource.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /{resourceId}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PolicyStatesOperationGroup_SummarizeForResource. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2024-10-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"scope\"> The scope that the resource will apply against. </param>\n        /// <param name=\"policyStateSummaryType\"></param>\n        /// <param name=\"policyQuerySettings\"></param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"scope\"/> is null. </exception>\n        /// <returns> A collection of <see cref=\"PolicySummary\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<PolicySummary> SummarizePolicyStates(ResourceIdentifier scope, PolicyStateSummaryType policyStateSummaryType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PolicyStates.SummarizeForResourceCollectionResultOfT(\n                PolicyStatesRestClient,\n                policyStateSummaryType.ToString(),\n                scope.ToString(),\n                policyQuerySettings?.Top,\n                policyQuerySettings?.From,\n                policyQuerySettings?.To,\n                policyQuerySettings?.Filter,\n                context,\n                \"MockablePolicyInsightsArmClient.SummarizePolicyStates\");\n        }\n\n        // ===== PolicyTrackedResources (renamed): GetQueryResultsForResource/ManagementGroup -> GetPolicyTrackedResourceQueryResults =====\n\n        /// <summary> Queries policy tracked resources for the resource. </summary>\n        public virtual AsyncPageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResultsAsync(ResourceIdentifier scope, PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyTrackedResources.GetQueryResultsForResourceAsyncCollectionResultOfT(\n                PolicyTrackedResourcesRestClient, scope.ToString(), policyTrackedResourceType.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.Filter,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults\");\n        }\n\n        /// <summary> Queries policy tracked resources for the resource. </summary>\n        public virtual Pageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResults(ResourceIdentifier scope, PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(scope, nameof(scope));\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyTrackedResources.GetQueryResultsForResourceCollectionResultOfT(\n                PolicyTrackedResourcesRestClient, scope.ToString(), policyTrackedResourceType.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.Filter,\n                context, \"MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults\");\n        }\n\n        /// <summary>\n        /// Queries component policy states for the resource.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /{resourceId}/providers/Microsoft.PolicyInsights/componentPolicyStates/{componentPolicyStatesResource}/queryResults. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> ComponentPolicyStatesOperationGroup_ListQueryResultsForResource. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2024-10-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"scope\"> The scope that the resource will apply against. </param>",
+      "contentHash": "5e3e359e8624b8aa7ffbccd265bd883ae4e70e581f32d3ba39861410b0ec5e64",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsArmClient.cs",
+      "startLine": 1,
+      "endLine": 255,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsManagementGroupResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing System;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Azure.ResourceManager;\nusing Azure.ResourceManager.PolicyInsights.Models;\n\nnamespace Azure.ResourceManager.PolicyInsights.Mocking\n{\n    /// <summary>\n    /// A class to add extension methods to <see cref=\"Azure.ResourceManager.ManagementGroups.ManagementGroupResource\"/>.\n    /// Re-hosts PolicyEvents/PolicyStates/Summarize from generic <c>ArmClient</c> scope onto\n    /// <c>ManagementGroupResource</c> for discoverability, matching GA shape.\n    /// </summary>\n    public partial class MockablePolicyInsightsManagementGroupResource : ArmResource\n    {\n        private ClientDiagnostics _policyEventsClientDiagnostics;\n        private PolicyEvents _policyEventsRestClient;\n        private ClientDiagnostics _policyStatesClientDiagnostics;\n        private PolicyStates _policyStatesRestClient;\n        private ClientDiagnostics _policyRestrictionsClientDiagnostics;\n        private PolicyRestrictions _policyRestrictionsRestClient;\n\n        /// <summary> Initializes a new instance of <see cref=\"MockablePolicyInsightsManagementGroupResource\"/> for mocking. </summary>\n        protected MockablePolicyInsightsManagementGroupResource()\n        {\n        }\n\n        /// <summary> Initializes a new instance of <see cref=\"MockablePolicyInsightsManagementGroupResource\"/>. </summary>\n        /// <param name=\"client\"> The client parameters to use in these operations. </param>\n        /// <param name=\"id\"> The identifier of the resource that is the target of operations. </param>\n        internal MockablePolicyInsightsManagementGroupResource(ArmClient client, ResourceIdentifier id) : base(client, id)\n        {\n        }\n\n        private ClientDiagnostics PolicyEventsClientDiagnostics => _policyEventsClientDiagnostics ??= new ClientDiagnostics(\"Azure.ResourceManager.PolicyInsights.Mocking\", ProviderConstants.DefaultProviderNamespace, Diagnostics);\n        private PolicyEvents PolicyEventsRestClient => _policyEventsRestClient ??= new PolicyEvents(PolicyEventsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, \"2024-10-01\");\n        private ClientDiagnostics PolicyStatesClientDiagnostics => _policyStatesClientDiagnostics ??= new ClientDiagnostics(\"Azure.ResourceManager.PolicyInsights.Mocking\", ProviderConstants.DefaultProviderNamespace, Diagnostics);\n        private PolicyStates PolicyStatesRestClient => _policyStatesRestClient ??= new PolicyStates(PolicyStatesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, \"2024-10-01\");\n        private ClientDiagnostics PolicyRestrictionsClientDiagnostics => _policyRestrictionsClientDiagnostics ??= new ClientDiagnostics(\"Azure.ResourceManager.PolicyInsights.Mocking\", ProviderConstants.DefaultProviderNamespace, Diagnostics);\n        private PolicyRestrictions PolicyRestrictionsRestClient => _policyRestrictionsRestClient ??= new PolicyRestrictions(PolicyRestrictionsClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, \"2024-10-01\");\n        private ClientDiagnostics _policyTrackedResourcesClientDiagnostics;\n        private PolicyTrackedResources _policyTrackedResourcesRestClient;\n        private ClientDiagnostics PolicyTrackedResourcesClientDiagnostics => _policyTrackedResourcesClientDiagnostics ??= new ClientDiagnostics(\"Azure.ResourceManager.PolicyInsights.Mocking\", ProviderConstants.DefaultProviderNamespace, Diagnostics);\n        private PolicyTrackedResources PolicyTrackedResourcesRestClient => _policyTrackedResourcesRestClient ??= new PolicyTrackedResources(PolicyTrackedResourcesClientDiagnostics, Pipeline, Diagnostics.ApplicationId, Endpoint, \"2018-07-01-preview\");\n\n        /// <summary> Checks what restrictions Azure Policy will place on resources within a management group. </summary>\n        /// <param name=\"content\"> The check policy restrictions parameters. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        public virtual async Task<Response<CheckPolicyRestrictionsResult>> CheckPolicyRestrictionsAsync(CheckManagementGroupPolicyRestrictionsContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            using DiagnosticScope scope0 = PolicyRestrictionsClientDiagnostics.CreateScope(\"MockablePolicyInsightsManagementGroupResource.CheckPolicyRestrictions\");\n            scope0.Start();\n            try\n            {\n                RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = PolicyRestrictionsRestClient.CreateCheckAtManagementGroupScopeRequest(Id.Name, CheckManagementGroupPolicyRestrictionsContent.ToRequestContent(content), context);\n                Response result = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                Response<CheckPolicyRestrictionsResult> response = Response.FromValue(CheckPolicyRestrictionsResult.FromResponse(result), result);\n                if (response.Value == null)\n                {\n                    throw new RequestFailedException(response.GetRawResponse());\n                }\n                return response;\n            }\n            catch (Exception e)\n            {\n                scope0.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary> Checks what restrictions Azure Policy will place on resources within a management group. </summary>\n        /// <param name=\"content\"> The check policy restrictions parameters. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"content\"/> is null. </exception>\n        public virtual Response<CheckPolicyRestrictionsResult> CheckPolicyRestrictions(CheckManagementGroupPolicyRestrictionsContent content, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(content, nameof(content));\n\n            using DiagnosticScope scope0 = PolicyRestrictionsClientDiagnostics.CreateScope(\"MockablePolicyInsightsManagementGroupResource.CheckPolicyRestrictions\");\n            scope0.Start();\n            try\n            {\n                RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n                HttpMessage message = PolicyRestrictionsRestClient.CreateCheckAtManagementGroupScopeRequest(Id.Name, CheckManagementGroupPolicyRestrictionsContent.ToRequestContent(content), context);\n                Response result = Pipeline.ProcessMessage(message, context);\n                Response<CheckPolicyRestrictionsResult> response = Response.FromValue(CheckPolicyRestrictionsResult.FromResponse(result), result);\n                if (response.Value == null)\n                {\n                    throw new RequestFailedException(response.GetRawResponse());\n                }\n                return response;\n            }\n            catch (Exception e)\n            {\n                scope0.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary> Queries policy events for the resources under the management group. </summary>\n        public virtual AsyncPageable<PolicyEvent> GetPolicyEventQueryResultsAsync(PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyEvents.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(\n                PolicyEventsRestClient, policyEventType.ToString(), Id.Name,\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyEventQueryResults\");\n        }\n\n        /// <summary> Queries policy events for the resources under the management group. </summary>\n        public virtual Pageable<PolicyEvent> GetPolicyEventQueryResults(PolicyEventType policyEventType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyEvents.GetQueryResultsForManagementGroupCollectionResultOfT(\n                PolicyEventsRestClient, policyEventType.ToString(), Id.Name,\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyEventQueryResults\");\n        }\n\n        /// <summary> Queries policy states for the resources under the management group. </summary>\n        public virtual AsyncPageable<PolicyState> GetPolicyStateQueryResultsAsync(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyStates.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(\n                PolicyStatesRestClient, policyStateType.ToString(), Id.Name,\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyStateQueryResults\");\n        }\n\n        /// <summary> Queries policy states for the resources under the management group. </summary>\n        public virtual Pageable<PolicyState> GetPolicyStateQueryResults(PolicyStateType policyStateType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyStates.GetQueryResultsForManagementGroupCollectionResultOfT(\n                PolicyStatesRestClient, policyStateType.ToString(), Id.Name,\n                policyQuerySettings?.Top, policyQuerySettings?.OrderBy, policyQuerySettings?.Select,\n                policyQuerySettings?.From, policyQuerySettings?.To, policyQuerySettings?.Filter,\n                policyQuerySettings?.Apply, policyQuerySettings?.SkipToken,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyStateQueryResults\");\n        }\n\n        /// <summary>\n        /// Summarizes policy states for the resources under the management group.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PolicyStatesOperationGroup_SummarizeForManagementGroup. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2024-10-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"policyStateSummaryType\"></param>\n        /// <param name=\"policyQuerySettings\"></param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"PolicySummary\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual AsyncPageable<PolicySummary> SummarizePolicyStatesAsync(PolicyStateSummaryType policyStateSummaryType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PolicyStates.SummarizeForManagementGroupAsyncCollectionResultOfT(\n                PolicyStatesRestClient,\n                policyStateSummaryType.ToString(),\n                Id.Name,\n                policyQuerySettings?.Top,\n                policyQuerySettings?.From,\n                policyQuerySettings?.To,\n                policyQuerySettings?.Filter,\n                context,\n                \"MockablePolicyInsightsManagementGroupResource.SummarizePolicyStates\");\n        }\n\n        /// <summary>\n        /// Summarizes policy states for the resources under the management group.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /providers/{managementGroupsNamespace}/managementGroups/{managementGroupName}/providers/Microsoft.PolicyInsights/policyStates/{policyStatesSummaryResource}/summarize. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> PolicyStatesOperationGroup_SummarizeForManagementGroup. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2024-10-01. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"policyStateSummaryType\"></param>\n        /// <param name=\"policyQuerySettings\"></param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <returns> A collection of <see cref=\"PolicySummary\"/> that may take multiple service requests to iterate over. </returns>\n        public virtual Pageable<PolicySummary> SummarizePolicyStates(PolicyStateSummaryType policyStateSummaryType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext\n            {\n                CancellationToken = cancellationToken\n            };\n            return new PolicyStates.SummarizeForManagementGroupCollectionResultOfT(\n                PolicyStatesRestClient,\n                policyStateSummaryType.ToString(),\n                Id.Name,\n                policyQuerySettings?.Top,\n                policyQuerySettings?.From,\n                policyQuerySettings?.To,\n                policyQuerySettings?.Filter,\n                context,\n                \"MockablePolicyInsightsManagementGroupResource.SummarizePolicyStates\");\n        }\n\n        /// <summary> Queries policy tracked resources under the management group. </summary>\n        public virtual AsyncPageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResultsAsync(PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyTrackedResources.GetQueryResultsForManagementGroupAsyncCollectionResultOfT(\n                PolicyTrackedResourcesRestClient, Id.Name, policyTrackedResourceType.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.Filter,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResults\");\n        }\n\n        /// <summary> Queries policy tracked resources under the management group. </summary>\n        public virtual Pageable<PolicyTrackedResourceRecord> GetPolicyTrackedResourceQueryResults(PolicyTrackedResourceType policyTrackedResourceType, PolicyQuerySettings policyQuerySettings = default, CancellationToken cancellationToken = default)\n        {\n            RequestContext context = new RequestContext { CancellationToken = cancellationToken };\n            return new PolicyTrackedResources.GetQueryResultsForManagementGroupCollectionResultOfT(\n                PolicyTrackedResourcesRestClient, Id.Name, policyTrackedResourceType.ToString(),\n                policyQuerySettings?.Top, policyQuerySettings?.Filter,\n                context, \"MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResults\");\n        }\n    }\n}\n",
+      "contentHash": "9e643398f8a527588d79def475c6fed1b7ca7045ef75f0e7c39564163ee4d1ae",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsManagementGroupResource.cs",
+      "startLine": 1,
+      "endLine": 256,
+      "kind": "unknown",
+      "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/README.md",
+      "text": "# Microsoft Azure Policy Insights management client library for .NET\n\nThis library supports managing Microsoft Azure Policy Insights resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Policy Insights management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.PolicyInsights\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "e83f86f041f07048f337e9f1d444d4612750bec9425cb4f3ec62a4e442927952",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/policyinsights/Azure.ResourceManager.PolicyInsights/README.md"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Azure.ResourceManager.PolicyInsights.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.4.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.3.0</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.PolicyInsights</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.PolicyInsights.</Description>\n    <PackageTags>azure;management;arm;resource manager;policyinsights</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "a94f16b8c9985d38b6e37d27bcf5bae476b9d253e097fccf32ca848ba5d1f44f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Azure.ResourceManager.PolicyInsights.csproj"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/tsp-location.yaml",
+      "text": "directory: specification/policyinsights/resource-manager/Microsoft.PolicyInsights/PolicyInsights\ncommit: 1e62aeba356e2b7428ac7c86451e10a64362bc45\nrepo: Azure/azure-rest-api-specs\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\n",
+      "contentHash": "1565fbc816b8a8f4ffcfd48d4068d97c6ee1c2770f00cfdc200fd98c10157e71",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/policyinsights/Azure.ResourceManager.PolicyInsights/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "c3947b3e084933c4d051c84a529c18a14d486a9eb2e40f0b982634c5b00e2c42",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "4617669e5a7b5289bfa23956a65748ceee9d5a9a2732f0e9e00e38281982bd06",
+        "category": "Other",
+        "subtype": "Suppressed scope-specific operation surface",
+        "explanation": "Suppresses generated restriction checks, policy-event/state queries and summaries, tracked-resource queries, and component-state query overloads on the ArmClient extension type. Only the suppressions, not all replacement implementations, are visible.",
+        "pattern": "hide-generated-surface",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Explicit CodeGenSuppress attributes in src/Customized outside Generated establish deliberate generated-member suppression despite the evidence kind being unknown.",
+        "symbols": [
+          "MockablePolicyInsightsArmClient"
+        ],
+        "evidence": [
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 15,
+            "endLine": 72
+          }
+        ]
+      },
+      {
+        "key": "c617031925af5cf7cc51daf2f9966fb6472e91aa4a12a8a2f7d0835ba8f27d91",
+        "category": "Convenience methods",
+        "subtype": "Named event query with grouped query settings",
+        "explanation": "Exposes GetPolicyEventQueryResults sync/async entrypoints over the resource query collection implementations, converting scope and event type to strings and unpacking all supplied query settings including Expand and SkipToken.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Implemented methods in src/Customized outside Generated explicitly assemble collection-result inputs; these do not implement the page loop itself.",
+        "symbols": [
+          "MockablePolicyInsightsArmClient.GetPolicyEventQueryResults",
+          "MockablePolicyInsightsArmClient.GetPolicyEventQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 76,
+            "endLine": 100
+          }
+        ]
+      },
+      {
+        "key": "925aaa582f789f079def3eb76fb2eca3af3838941158b3b1b2d6839bf935bb3c",
+        "category": "Convenience methods",
+        "subtype": "Named state query with grouped query settings",
+        "explanation": "Exposes GetPolicyStateQueryResults sync/async entrypoints and maps the resource scope, state type and grouped query settings, including Expand and SkipToken, into the underlying collection-result constructors.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The concrete methods are in src/Customized outside Generated and explicitly map the public settings object to collection inputs.",
+        "symbols": [
+          "MockablePolicyInsightsArmClient.GetPolicyStateQueryResults",
+          "MockablePolicyInsightsArmClient.GetPolicyStateQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 102,
+            "endLine": 126
+          }
+        ]
+      },
+      {
+        "key": "9c2b1b8c70470c447545ef93beaf30c55f426d070fcf5adb994f9164d118de69",
+        "category": "Convenience methods",
+        "subtype": "Named summary with selected query settings",
+        "explanation": "Adds SummarizePolicyStates sync/async entrypoints that convert the supplied scope and summary type and forward Top, From, To and Filter to generated summary collection implementations with cancellation.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Method bodies in src/Customized outside Generated explicitly adapt the grouped settings to the summary operation.",
+        "symbols": [
+          "MockablePolicyInsightsArmClient.SummarizePolicyStates",
+          "MockablePolicyInsightsArmClient.SummarizePolicyStatesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 151,
+            "endLine": 169
+          },
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 194,
+            "endLine": 212
+          }
+        ]
+      },
+      {
+        "key": "c8df093469610e7a4f939238684a6a7f8f68b0562bed8c71b1dd22aa8ae764c9",
+        "category": "Convenience methods",
+        "subtype": "Named tracked-resource query with grouped settings",
+        "explanation": "Adds GetPolicyTrackedResourceQueryResults sync/async entrypoints mapping scope and tracked-resource type to strings and extracting Top and Filter from PolicyQuerySettings.",
+        "pattern": "convenience-options-unpacking",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The method bodies reside outside Generated and explicitly construct the underlying collection results with selected public settings.",
+        "symbols": [
+          "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults",
+          "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+            "startLine": 216,
+            "endLine": 236
+          }
+        ]
+      },
+      {
+        "key": "cf1d77dcdc9a7317de1d12f95fb9066909b2e970edcbe5dc71a3598f6e88b854",
+        "category": "Other",
+        "subtype": "Lazy scope resource REST clients with fixed service versions",
+        "explanation": "Lazily creates and caches diagnostics and REST clients for events, states, restrictions and tracked resources using the inherited pipeline and endpoint; the first three use 2024-10-01 while tracked resources use 2018-07-01-preview. No resource-type API-version lookup is visible.",
+        "pattern": "resource-rest-client-initialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete lazy initialization properties in src/Customized, rather than generated code or empty partial scaffolding, establish this wiring.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.PolicyEventsRestClient",
+          "MockablePolicyInsightsManagementGroupResource.PolicyStatesRestClient",
+          "MockablePolicyInsightsManagementGroupResource.PolicyRestrictionsRestClient",
+          "MockablePolicyInsightsManagementGroupResource.PolicyTrackedResourcesRestClient"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 41,
+            "endLine": 50
+          }
+        ]
+      },
+      {
+        "key": "e223ff0b3df9273b26cc2be40a428fea993a61a502e32cb0fd6fdcbfb0e086a4",
+        "category": "Convenience methods",
+        "subtype": "Management-group-bound restriction checks",
+        "explanation": "Adds sync/async restriction checks bound to Id.Name, builds requests with the supplied content and inherited pipeline, wraps the response as CheckPolicyRestrictionsResult, rejects a null result and records failures on the diagnostic scope.",
+        "pattern": "bound-resource-operation-overload",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Nonempty methods in src/Customized outside Generated provide the scope-bound operation. The GA-shape comment explicitly names event/state/summary rehosting, not this restriction check.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.CheckPolicyRestrictions",
+          "MockablePolicyInsightsManagementGroupResource.CheckPolicyRestrictionsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 52,
+            "endLine": 108
+          }
+        ]
+      },
+      {
+        "key": "165c721c993a7d97ec5f83980dd64dd3f1e39836b3f7d0e14c4ef1d4216f7174",
+        "category": "Convenience methods",
+        "subtype": "GA-compatible management-group event queries",
+        "explanation": "Rehosts event query methods on the management-group resource to match the documented GA shape; the sync/async methods bind Id.Name and unpack query settings into the management-group collection implementations.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The outside-Generated class explicitly documents matching GA shape, and concrete event query implementations provide that resource-scoped API.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyEventQueryResults",
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyEventQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 110,
+            "endLine": 132
+          }
+        ]
+      },
+      {
+        "key": "42736d5eae761db2f27da8530816328b1619b22b370bd004fb58f1cc673bbd3a",
+        "category": "Convenience methods",
+        "subtype": "GA-compatible management-group state queries",
+        "explanation": "Rehosts state query methods on the management-group resource to match the documented GA shape, using Id.Name and unpacking the query settings for the generated collection implementations.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The class outside Generated documents matching GA shape and supplies actual resource-bound state query bodies.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyStateQueryResults",
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyStateQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 134,
+            "endLine": 156
+          }
+        ]
+      },
+      {
+        "key": "d6df1863718645bee1f399a080256505debc9d85cb824dacb83f751b43d3d453",
+        "category": "Convenience methods",
+        "subtype": "GA-compatible management-group summaries",
+        "explanation": "Rehosts SummarizePolicyStates sync/async methods to match the documented GA shape on the management-group resource, supplying Id.Name and Top, From, To and Filter to summary collection implementations.",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "handwrittenRationale": "The outside-Generated class documents the GA-shaped summary API and explicitly implements it.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.SummarizePolicyStates",
+          "MockablePolicyInsightsManagementGroupResource.SummarizePolicyStatesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 15,
+            "endLine": 20
+          },
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 179,
+            "endLine": 195
+          },
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 218,
+            "endLine": 234
+          }
+        ]
+      },
+      {
+        "key": "2bb5a5691ce722811550e2bbbc17d85bea3a6338e171236ab67ddc6992a7a50c",
+        "category": "Convenience methods",
+        "subtype": "Management-group-bound tracked-resource queries",
+        "explanation": "Adds sync/async tracked-resource queries bound to Id.Name and forwards the type, Top and Filter to the management-group collection implementations.",
+        "pattern": "bound-resource-operation-overload",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "Concrete methods reside in src/Customized outside Generated; the documented GA-shape statement does not explicitly identify tracked-resource queries.",
+        "symbols": [
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResults",
+          "MockablePolicyInsightsManagementGroupResource.GetPolicyTrackedResourceQueryResultsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+            "startLine": 236,
+            "endLine": 254
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "4617669e5a7b5289bfa23956a65748ceee9d5a9a2732f0e9e00e38281982bd06",
+        "status": "accepted",
+        "reason": "The attributes at lines 15-71 explicitly suppress named generated methods on this partial ArmClient type; the proposal describes this suppression, not an unobserved implementation. These declarations are outside src/Generated."
+      },
+      {
+        "key": "c617031925af5cf7cc51daf2f9966fb6472e91aa4a12a8a2f7d0835ba8f27d91",
+        "status": "revised",
+        "reason": "The distinctive change is the public operation name: the old resource-query signatures are suppressed at lines 52-53, and the replacement entrypoints appear at lines 76-100. Unpacking settings is ordinary forwarding here and does not adequately identify the customization pattern.",
+        "finding": {
+          "key": "c617031925af5cf7cc51daf2f9966fb6472e91aa4a12a8a2f7d0835ba8f27d91",
+          "category": "Convenience methods",
+          "subtype": "Renamed arbitrary-scope event query entrypoints",
+          "explanation": "Provides GetPolicyEventQueryResults sync and async methods in place of suppressed GetQueryResultsForResource event-query signatures, passing scope, event type and query settings to the resource collection-result constructors.",
+          "pattern": "operation-method-rename",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "CodeGenSuppress declarations and the replacement method bodies occur in src/Customized outside the generated folder.",
+          "symbols": [
+            "MockablePolicyInsightsArmClient.GetPolicyEventQueryResults",
+            "MockablePolicyInsightsArmClient.GetPolicyEventQueryResultsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 51,
+              "endLine": 53
+            },
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 76,
+              "endLine": 100
+            }
+          ]
+        }
+      },
+      {
+        "key": "925aaa582f789f079def3eb76fb2eca3af3838941158b3b1b2d6839bf935bb3c",
+        "status": "revised",
+        "reason": "Lines 54-55 suppress the old resource-query state signatures and lines 102-126 supply named replacements; the operation rename, rather than routine settings forwarding, identifies this pattern.",
+        "finding": {
+          "key": "925aaa582f789f079def3eb76fb2eca3af3838941158b3b1b2d6839bf935bb3c",
+          "category": "Convenience methods",
+          "subtype": "Renamed arbitrary-scope state query entrypoints",
+          "explanation": "Provides GetPolicyStateQueryResults sync and async methods in place of suppressed GetQueryResultsForResource state-query signatures, passing scope, state type and query settings to the resource collection-result constructors.",
+          "pattern": "operation-method-rename",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "CodeGenSuppress declarations and the replacement method bodies occur in src/Customized outside the generated folder.",
+          "symbols": [
+            "MockablePolicyInsightsArmClient.GetPolicyStateQueryResults",
+            "MockablePolicyInsightsArmClient.GetPolicyStateQueryResultsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 51,
+              "endLine": 55
+            },
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 102,
+              "endLine": 126
+            }
+          ]
+        }
+      },
+      {
+        "key": "9c2b1b8c70470c447545ef93beaf30c55f426d070fcf5adb994f9164d118de69",
+        "status": "revised",
+        "reason": "The explicit suppression of SummarizeForResource and the new SummarizePolicyStates names show an operation-name change; Top, From, To and Filter are forwarded, but that is not the distinguishing reason for this handwritten method.",
+        "finding": {
+          "key": "9c2b1b8c70470c447545ef93beaf30c55f426d070fcf5adb994f9164d118de69",
+          "category": "Convenience methods",
+          "subtype": "Renamed arbitrary-scope state summary entrypoints",
+          "explanation": "Provides SummarizePolicyStates sync and async methods in place of suppressed SummarizeForResource signatures, supplying scope, summary type and selected query settings to the resource summary collection-result constructors.",
+          "pattern": "operation-method-rename",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "CodeGenSuppress declarations and the replacement summary method bodies are in src/Customized outside the generated folder.",
+          "symbols": [
+            "MockablePolicyInsightsArmClient.SummarizePolicyStates",
+            "MockablePolicyInsightsArmClient.SummarizePolicyStatesAsync"
+          ],
+          "evidence": [
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 51,
+              "endLine": 57
+            },
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 151,
+              "endLine": 169
+            },
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 194,
+              "endLine": 212
+            }
+          ]
+        }
+      },
+      {
+        "key": "c8df093469610e7a4f939238684a6a7f8f68b0562bed8c71b1dd22aa8ae764c9",
+        "status": "revised",
+        "reason": "The tracked-resource GetQueryResultsForResource signatures are suppressed at lines 58-60 and differently named replacements implemented at lines 216-236. Merely unpacking Top and Filter is not the primary customization.",
+        "finding": {
+          "key": "c8df093469610e7a4f939238684a6a7f8f68b0562bed8c71b1dd22aa8ae764c9",
+          "category": "Convenience methods",
+          "subtype": "Renamed arbitrary-scope tracked-resource query entrypoints",
+          "explanation": "Provides GetPolicyTrackedResourceQueryResults sync and async methods in place of suppressed GetQueryResultsForResource tracked-resource signatures, forwarding scope, tracked-resource type, Top and Filter to collection-result constructors.",
+          "pattern": "operation-method-rename",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "CodeGenSuppress declarations and the replacement method bodies occur in src/Customized outside the generated folder.",
+          "symbols": [
+            "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResults",
+            "MockablePolicyInsightsArmClient.GetPolicyTrackedResourceQueryResultsAsync"
+          ],
+          "evidence": [
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 58,
+              "endLine": 60
+            },
+            {
+              "id": "70a5867b3a782ff17b57ad7c7fd11358a0a082294e1da9214f011511189755bf",
+              "startLine": 216,
+              "endLine": 236
+            }
+          ]
+        }
+      },
+      {
+        "key": "cf1d77dcdc9a7317de1d12f95fb9066909b2e970edcbe5dc71a3598f6e88b854",
+        "status": "revised",
+        "reason": "The lazy diagnostics and REST-client properties are shown, but the catalog's resource-rest-client-initialization pattern specifically describes resource-type lookup with version fallback; these lines instead use fixed versions. The revised pattern describes the evidenced reusable shape.",
+        "finding": {
+          "key": "cf1d77dcdc9a7317de1d12f95fb9066909b2e970edcbe5dc71a3598f6e88b854",
+          "category": "Other",
+          "subtype": "Lazy management-group REST client wiring with fixed versions",
+          "explanation": "Lazily initializes diagnostics and four REST clients using the resource pipeline and endpoint, passing 2024-10-01 to the event, state and restriction clients and 2018-07-01-preview to the tracked-resource client.",
+          "pattern": "lazy-scoped-rest-client-wiring",
+          "generatorAddressable": "yes",
+          "handwrittenRationale": "The nonempty lazy properties are defined under src/Customized rather than src/Generated.",
+          "symbols": [
+            "MockablePolicyInsightsManagementGroupResource.PolicyEventsRestClient",
+            "MockablePolicyInsightsManagementGroupResource.PolicyStatesRestClient",
+            "MockablePolicyInsightsManagementGroupResource.PolicyRestrictionsRestClient",
+            "MockablePolicyInsightsManagementGroupResource.PolicyTrackedResourcesRestClient"
+          ],
+          "evidence": [
+            {
+              "id": "7d139a97246417cdf20e507a483d425fe092c3c775fff5e98864083a342806b9",
+              "startLine": 41,
+              "endLine": 50
+            }
+          ]
+        }
+      },
+      {
+        "key": "e223ff0b3df9273b26cc2be40a428fea993a61a502e32cb0fd6fdcbfb0e086a4",
+        "status": "accepted",
+        "reason": "The methods at lines 56-108 bind the management-group name from Id, construct the restriction request, process it, translate its result and report diagnostic failures. They are outside Generated; the scope-bound operation pattern is supported."
+      },
+      {
+        "key": "165c721c993a7d97ec5f83980dd64dd3f1e39836b3f7d0e14c4ef1d4216f7174",
+        "status": "accepted",
+        "reason": "The class comment describes matching the GA shape, while lines 111-132 implement event queries on the management-group resource using Id.Name. This supports the stated earlier-release compatibility pattern and a no judgment for automating that historical obligation; the earlier release itself is not included."
+      },
+      {
+        "key": "42736d5eae761db2f27da8530816328b1619b22b370bd004fb58f1cc673bbd3a",
+        "status": "accepted",
+        "reason": "The class comment describes matching GA shape, and lines 135-156 implement resource-bound state queries using Id.Name. The historical compatibility motivation is supported by that explicit source comment, not an independent comparison with the earlier SDK release."
+      },
+      {
+        "key": "d6df1863718645bee1f399a080256505debc9d85cb824dacb83f751b43d3d453",
+        "status": "accepted",
+        "reason": "The class comment describes the GA-shaped rehosting of summaries; lines 179-195 and 218-234 implement both management-group-bound summary methods. Historical signature equivalence has not been independently checked against an earlier release."
+      },
+      {
+        "key": "2bb5a5691ce722811550e2bbbc17d85bea3a6338e171236ab67ddc6992a7a50c",
+        "status": "accepted",
+        "reason": "The two methods at lines 237-254 bind Id.Name to the management-group collection-result constructors and forward tracked-resource type, Top and Filter; the source comment about matching GA shape names only events, states and summaries, so a bound-resource shortcut is the supported pattern."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Partial frozen capture: 2 of 203 eligible files from 229 discovered files; all listed skipped files remain unassessed. The ArmClient evidence ends at line 255 in the documentation for a component-state method, before its signature/body.",
+      "Both evidence records have kind unknown. Handwritten conclusions rely on the supplied .NET rule that src code outside Generated is handwritten, reinforced by Customized paths and explicit suppressions, not on unknown provenance alone.",
+      "The referenced generated clients and collection implementations are not supplied. Their paging loops, operation semantics and all uncaptured replacement methods cannot be assessed. Suppression comments do not prove their claimed generator bug.",
+      "GA-shape compatibility is explicitly documented for management-group event/state/summary rehosting, but no earlier release source is supplied; compatibility intent is not independently verified. Other renames are not assumed to be earlier-release shims.",
+      "Generation context supplies README, project and TypeSpec location metadata only; it is not additional implementation evidence.",
+      "Only two source excerpts are supplied, out of 203 eligible files; the ArmClient excerpt stops at line 255 during documentation for component-policy-state methods. Other customizations and the implementations of many suppressed operations cannot be assessed from these excerpts.",
+      "The earlier GA release's actual signatures and generated operation bodies are not supplied. Historical equivalence and whether component-state query settings are forwarded correctly cannot be independently established; the cited GA-shape and generator-bug comments are source claims.",
+      "No generated page-loop implementation is supplied or reviewed. Returning collection-result objects is not evidence that these handwritten methods implement pagination."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsArmClient.cs",
+      "startLine": 1,
+      "endLine": 521,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "b5c06b39118254e7d778c89a3a470c7035bff0799e86b7404b4457f0f5bbea62"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsManagementGroupResource.cs",
+      "startLine": 1,
+      "endLine": 256,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9e643398f8a527588d79def475c6fed1b7ca7045ef75f0e7c39564163ee4d1ae"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsPolicyAssignmentResource.cs",
+      "startLine": 1,
+      "endLine": 225,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "12cd861703efbb28751d0bf7242cc36dfe61225febdd22346952d7bdcc7e2918"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 422,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "fa1125fa0da7c12a5093daa4c8dbeb93c40d5d1455ee157dcf7d19c93858ca29"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionPolicyDefinitionResource.cs",
+      "startLine": 1,
+      "endLine": 250,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e04b028893c7c16d0c92f61843ac9f70db1231d0e77fd012110304fe1d1b8eb0"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionPolicySetDefinitionResource.cs",
+      "startLine": 1,
+      "endLine": 187,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "547c007d8e705a2dc596e263a951f23e6989888c921468b57abcb840be19df46"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsSubscriptionResource.cs",
+      "startLine": 1,
+      "endLine": 532,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "70644d61754a72c36886aade6a3b0e272bd81c5dcaf60cda2c1ac236f57b3d6d"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/MockablePolicyInsightsTenantResource.cs",
+      "startLine": 1,
+      "endLine": 74,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c9f204e6d87041c42a3f90687e0f182647e51fa880338ca85d378aaf7df55198"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsExtensions.cs",
+      "startLine": 1,
+      "endLine": 887,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "29dfcd1722fa29a4cd4872dfe181f8bd4c1ec1612797c608f49dc3d9e132ee40"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsResourceGroupMockingExtension.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a572e4066bc6e3955f3b6695242c305d9d17ed60cc70f1ed7bd8ec432862366f"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Extensions/PolicyInsightsSubscriptionMockingExtension.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "01063846452c3cfc66a7c0efc829905eb5bd7d594ae81a67d887f5d2e46643bb"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ArmResourceGetQueryResultsForResourceComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 53,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "71469e280bfe79f9f577b3774a542508847278457d3795a000ce1502a36011ff"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ComponentEventDetails.Serialization.cs",
+      "startLine": 1,
+      "endLine": 118,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "313e087e67cc7b8fb80b8195e3202f6647a950840ac75f09b3290e1f5817f180"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ComponentStateDetails.Serialization.cs",
+      "startLine": 1,
+      "endLine": 100,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d3ce7b39f4178088be02d1682afd2611291386dd7e74dd92d231e1364af4eb29"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/PolicyEvaluationResult.cs",
+      "startLine": 1,
+      "endLine": 26,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f659e6e78bcae04ab255626af950c93d81bc5ef144410c3c131794afc06568e2"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ResourceGroupResourceGetQueryResultsForResourceGroupComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "2758f685c78f804110089bbe28e66fb9f768027f99c20cc4e376b543ed20319b"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/ResourceGroupResourceGetQueryResultsForResourceGroupLevelPolicyAssignmentComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f93e61eb158825f59fe5c946ec9a8b968db9a17a69e8b308a155982e36754381"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForPolicyDefinitionComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6e0c4bd9c5c9b54532fc9110f6ea777e379e78024c263e6db1ac1f07b330628e"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForSubscriptionComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 51,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9d47abb4d40fa29ec10382b6b32423b47d9a3bb728e31b91567b3b6491e61d1f"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/Models/SubscriptionResourceGetQueryResultsForSubscriptionLevelPolicyAssignmentComponentPolicyStatesOptions.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "e97c0c425e95ebd8f6ed1bf3e5aad38bef79a7a72eb452a4664a433bcca5fd31"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyAttestationCollection.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "17a28855be3a3dd13c318e1c5472c0596c9c5760d4066fc63efd9364673e96bb"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyMetadataCollection.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "ea25da6937273f708cbb6d743a07a546af7e68ea7ce7874a37883d686fd42602"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationCollection.cs",
+      "startLine": 1,
+      "endLine": 76,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "43864e3072daae0a0fceba802856e7442377f17907c7fa1314c4fa5a5ac5ed43"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationData.cs",
+      "startLine": 1,
+      "endLine": 29,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "9635eae110eade63f82363ebd34b925678459e7072f65b0b02d707f01595a5fb"
+    },
+    {
+      "path": "sdk/policyinsights/Azure.ResourceManager.PolicyInsights/src/Customized/PolicyRemediationResource.cs",
+      "startLine": 1,
+      "endLine": 156,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "8bf2e8264c37396bbf13d0d221e8c6844ffa1bbc19c609a4d4ad3ead0547a1e5"
+    }
+  ]
+}

@@ -1,0 +1,1642 @@
+{
+  "schemaVersion": 1,
+  "id": "9c5dc5c1-9f27-4d61-826f-89896a1fec62",
+  "observedAt": "2026-12-17T01:33:04.314Z",
+  "identity": "javascript:@azure/ai-content-safety:module-v1",
+  "target": {
+    "language": "javascript",
+    "package": "@azure/ai-content-safety",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-js",
+    "root": "sdk/contentsafety/ai-content-safety"
+  },
+  "commit": "a8b2c896acf521de4692704cad389cc72106feb4",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "jsGeneratedRule": "layout",
+    "reader": "git",
+    "packageTree": "4c1c7a404eaaa2b2893c56420b901d1265a971f0",
+    "jsLayout": "merge"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 118,
+    "eligibleFiles": 60,
+    "capturedFiles": 93,
+    "skipped": [],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "\nimport { BlocklistContext as Client } from \"./index.js\";\nimport {\n  KnownVersions,\n  AddOrUpdateBlocklistItemsOptions,\n  addOrUpdateBlocklistItemsOptionsSerializer,\n  TextBlocklistItem,\n  textBlocklistItemDeserializer,\n  AddOrUpdateTextBlocklistItemsResult,\n  addOrUpdateTextBlocklistItemsResultDeserializer,\n  TextBlocklist,\n  CreateOrUpdateTextBlocklistOptions,\n  createOrUpdateTextBlocklistOptionsSerializer,\n  textBlocklistDeserializer,\n  _PagedTextBlocklistItem,\n  _pagedTextBlocklistItemDeserializer,\n  _PagedTextBlocklist,\n  _pagedTextBlocklistDeserializer,\n  RemoveBlocklistItemsOptions,\n  removeBlocklistItemsOptionsSerializer,\n} from \"../../models/models.js\";\n\nimport {",
+      "contentHash": "92dd6c5f49552205e64488e7127b263150398136564357f18fbaa31e582f5374",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 3,
+      "endLine": 25,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cf2522c7f8a41a01deb014e32ab43ea333a9346a70132a11f0d5554b79658e20"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export function _removeBlocklistItemsSend(\n  context: Client,\n  blocklistName: string,\n  body: RemoveBlocklistItemsOptions,\n\n  options: RemoveBlocklistItemsOptionalParams = { requestOptions: {} },\n): StreamableMethod {",
+      "contentHash": "51ee5cee9a67be85ab7f70263bb94d70b1c48df60d0ece5561f15edca7d04fd5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 47,
+      "endLine": 53,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "a79744b8cfb51ed5859e313c74b5889b4c3f57104820eb2919e7c96d329e1834"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    \"/text/blocklists/{blocklistName}:removeBlocklistItems{?api%2Dversion}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    body: removeBlocklistItemsOptionsSerializer(body),\n  });\n}\n",
+      "contentHash": "1162423c2854e219212edc473dc891308a5e9736cf487691e7aab601417df9fb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 55,
+      "endLine": 69,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c92c57e321135b7ee6da5da674c09255705378a523525ca9a6f0e0dffcc6801d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export async function removeBlocklistItems(\n  context: Client,\n  blocklistName: string,\n  body: RemoveBlocklistItemsOptions,\n\n  options: RemoveBlocklistItemsOptionalParams = { requestOptions: {} },\n): Promise<void> {",
+      "contentHash": "72036e35168542f7d3fb8873d844543fac13e9c2bd541c0751f397f2f3257c1d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 83,
+      "endLine": 89,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "535068048e6d97a5710ac590283067d72000512eda1521d84d49155e8c0546f5"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/text/blocklists{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n  });",
+      "contentHash": "71e7c2c22d03b4652e37f5178a18fd6b18335a9c73c8b9ed44edcdbb346d6d47",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 98,
+      "endLine": 110,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9f56ae613642139422bcdfdf369af7b4ce256f36c7f7d4245d157c3c5d506132"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    _listTextBlocklistsDeserialize,\n    [\"200\"],\n    {\n      requestOptions: options,\n      itemName: \"value\",\n      nextLinkName: \"nextLink\",\n      apiVersion: context.apiVersion ?? KnownVersions.V20240901,\n    },\n  );\n}",
+      "contentHash": "23d47598e75a5553580dc2331ec4b8dd05d1230f42c7bd55f99f2c7f48c98b6f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 132,
+      "endLine": 141,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "26066dee3c2ddaf341283c07d31c689a920d42ea61f92b93cbadb8f419aaf585"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    \"/text/blocklists/{blocklistName}/blocklistItems{?api%2Dversion,top,skip,maxpagesize}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n      top: options?.top,\n      skip: options?.skip,\n      maxpagesize: options?.maxpagesize,",
+      "contentHash": "3ebef8006073d988f0914c8de1d2178ffb81147430e8aa69150c14ad1f10bcb5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 149,
+      "endLine": 155,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6e0dd2b452522eaf502cf08fef258d36fb6658dde0d1f69c8dc76e2e9cab6dd3"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n  });",
+      "contentHash": "f9dc66f065c848ab713536251cf46b96c8662f4afde3fb7bae9f06b2f4830796",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 158,
+      "endLine": 164,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5a31a0fe235abd9b8a87b8e7de673c284b49cd68c60bc0189be37d794347ccd3"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "): PagedAsyncIterableIterator<TextBlocklistItem> {\n  return buildPagedAsyncIterator(\n    context,\n    (maxPageSize) =>\n      _listTextBlocklistItemsSend(context, blocklistName, {\n        ...options,\n        maxpagesize: maxPageSize ?? options.maxpagesize,\n      }),\n    _listTextBlocklistItemsDeserialize,\n    [\"200\"],\n    {\n      requestOptions: options,\n      maxPageSizeParamName: \"maxpagesize\",\n      itemName: \"value\",\n      nextLinkName: \"nextLink\",\n      apiVersion: context.apiVersion ?? KnownVersions.V20240901,\n    },\n  );\n}",
+      "contentHash": "c3a5a9c1d5d78fd1feb73450cc68de67a77aea1c312c43f3e7d5fdcd9ad0c058",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 183,
+      "endLine": 201,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ab4657dfe8d7807cc23e595d6d58d7ddc1fdbe21bcbfc8c2ff2266ccd8737265"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    {\n      blocklistName: blocklistName,\n      blocklistItemId: blocklistItemId,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n  });",
+      "contentHash": "72a21de708b919800f52cc324b281c860d059c0e36aa051912587a0d39357930",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 211,
+      "endLine": 223,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5c8eca5c428dbb2ddf363f46fe40c883b1d4cbc901a0eaaf5ff2b988f7c77715"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    \"/text/blocklists/{blocklistName}{?api%2Dversion}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n  });",
+      "contentHash": "c802ca025f252655396ab0e2cba16544ca25c5d69f979879ae6a2eaa7d1b5a01",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 254,
+      "endLine": 266,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8c05c231c61a730a7f9eb2ec9cb941053f444d0d50ed11ce6476e4d8c4791733"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    \"/text/blocklists/{blocklistName}{?api%2Dversion}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,",
+      "contentHash": "57ba2fa3cc78d2befa8f126dabcd20a6abfd58d6a14b71c1f00159a0cb82d65a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 296,
+      "endLine": 302,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e708b75e20901a6138067f29c3cad85b2bd8d7e244095d2fc94e87510eaa7ce0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export function _createOrUpdateTextBlocklistSend(\n  context: Client,\n  blocklistName: string,\n  options: CreateOrUpdateTextBlocklistOptions,\n  optionalParams: CreateOrUpdateTextBlocklistOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/text/blocklists/{blocklistName}{?api%2Dversion}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: optionalParams?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).patch({\n    ...operationOptionsToRequestParameters(optionalParams),\n    contentType: \"application/merge-patch+json\",\n    headers: { accept: \"application/json\", ...optionalParams.requestOptions?.headers },\n    body: createOrUpdateTextBlocklistOptionsSerializer(options),\n  });\n}\n",
+      "contentHash": "5a178d61aafc750a91f32dc17a89fea49dccc0d76ffddf42cc4736ba5648a593",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 329,
+      "endLine": 351,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "38906135f04d448c56db564dd5b0388762546047d1c2aae92cbfdf9b53704817"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export async function createOrUpdateTextBlocklist(\n  context: Client,\n  blocklistName: string,\n  options: CreateOrUpdateTextBlocklistOptions,\n  optionalParams: CreateOrUpdateTextBlocklistOptionalParams = { requestOptions: {} },\n): Promise<TextBlocklist> {\n  const result = await _createOrUpdateTextBlocklistSend(",
+      "contentHash": "144c8dab39cae9151d6f411a953509d529d08048aadfea6df1469e77ca5e4df7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 365,
+      "endLine": 371,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "d65a4684227cc08cfb90ad7e317afaf0bc7d9d81db853d6fceb63a83b34928fd"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export function _addOrUpdateBlocklistItemsSend(\n  context: Client,\n  blocklistName: string,\n  body: AddOrUpdateBlocklistItemsOptions,\n\n  options: AddOrUpdateBlocklistItemsOptionalParams = { requestOptions: {} },\n): StreamableMethod {",
+      "contentHash": "c2a7f2e0e6d2455993933773248374da3573035be9c49beb521e86c7a8446faa",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 380,
+      "endLine": 386,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "16e0d765309a2f8d12af97748fb661faa244122515e775ce166a7aa517271c1d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "    \"/text/blocklists/{blocklistName}:addOrUpdateBlocklistItems{?api%2Dversion}\",\n    {\n      blocklistName: blocklistName,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n    body: addOrUpdateBlocklistItemsOptionsSerializer(body),\n  });\n}\n",
+      "contentHash": "e8526783987ce5d3d6877621af44b70de618b7fc1b5a58133b3ceb49e5517a76",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 388,
+      "endLine": 403,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "10940f91f0e79e1d13003853130be5975510788056e052ea2014f8486d9de8a0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "text": "export async function addOrUpdateBlocklistItems(\n  context: Client,\n  blocklistName: string,\n  body: AddOrUpdateBlocklistItemsOptions,\n\n  options: AddOrUpdateBlocklistItemsOptionalParams = { requestOptions: {} },\n): Promise<AddOrUpdateTextBlocklistItemsResult> {",
+      "contentHash": "813264a8036cfe9c78197162f85fee9d5b2b5220e80443bbd226258101c0d897",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 417,
+      "endLine": 423,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "00f5d20de4619cf0c6dde7db5c19fb368d03d95bac99befdac8c127e3b010b88"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "text": "\nimport { BlocklistContext, BlocklistClientOptionalParams, createBlocklist } from \"./api/index.js\";\nimport {\n  AddOrUpdateBlocklistItemsOptions,\n  TextBlocklistItem,\n  AddOrUpdateTextBlocklistItemsResult,\n  TextBlocklist,\n  CreateOrUpdateTextBlocklistOptions,\n  RemoveBlocklistItemsOptions,\n} from \"../models/models.js\";\n\nimport { PagedAsyncIterableIterator } from \"../static-helpers/pagingHelpers.js\";",
+      "contentHash": "9efc6c838dd5e9361a193a568c86cb1f6510aa87c3dd9ae03fc5b7d85b26ce46",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "startLine": 3,
+      "endLine": 14,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "21866c32cdad5f9694d1c18ab565fc32060afe060fda66e9e6b709e293ae67e5"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "text": "  /** Remove blocklistItems from a text blocklist. You can remove at most 100 BlocklistItems in one request. */\n  removeBlocklistItems(\n    blocklistName: string,\n    body: RemoveBlocklistItemsOptions,\n\n    options: RemoveBlocklistItemsOptionalParams = { requestOptions: {} },\n  ): Promise<void> {",
+      "contentHash": "09ebc4f852c5b0a2b0f8fed479171211031deda1460668fba26bb304f26f10b9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "startLine": 54,
+      "endLine": 60,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5d0911c24e05826ec6c9e8be201f2497327bb496903cbc799377f78c34d5e808"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "text": "  /** Updates a text blocklist. If the blocklistName does not exist, a new blocklist will be created. */\n  createOrUpdateTextBlocklist(\n    blocklistName: string,\n    options: CreateOrUpdateTextBlocklistOptions,\n    optionalParams: CreateOrUpdateTextBlocklistOptionalParams = { requestOptions: {} },\n  ): Promise<TextBlocklist> {\n    return createOrUpdateTextBlocklist(this._client, blocklistName, options, optionalParams);",
+      "contentHash": "430575a0cc84659d7d4537bac4c3522ac8d42f0f7af1893ae55815c0a70c15d5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "startLine": 104,
+      "endLine": 110,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8b706f18b653878e74a5bcb7206dc96034a18aee9fd1534680aa3f7d17f04299"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "text": "  /** Add or update blocklistItems to a text blocklist. You can add or update at most 100 blocklistItems in one request. */\n  addOrUpdateBlocklistItems(\n    blocklistName: string,\n    body: AddOrUpdateBlocklistItemsOptions,\n\n    options: AddOrUpdateBlocklistItemsOptionalParams = { requestOptions: {} },\n  ): Promise<AddOrUpdateTextBlocklistItemsResult> {",
+      "contentHash": "636ddc59aa4fdb19471c2190cf8ecb5ce92b4e791a96647cd299116e591b9173",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "startLine": 113,
+      "endLine": 119,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7b709362f7837c15a616359c246641d44933c88a2aad829ebbf42332b35124ca"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "text": "\nimport { ContentProvenanceContext as Client } from \"./index.js\";\nimport {\n  KnownVersions,\n  DetectOptions,\n  detectOptionsSerializer,\n  DetectProvenanceResult,\n  detectProvenanceResultDeserializer,\n  ProvenanceDetectOperation,",
+      "contentHash": "d94da7124f70a91c4e4da045efe1b3c6edad8b6021cabe84ec39d2a6ef1a2d77",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 3,
+      "endLine": 11,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "ab865fbb08bb6c211f89fb6eeb2e86e88a11e58a25c87d89f2573400c1ad3607"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "text": "    \"/provenance/operations/{operationId}{?api%2Dversion}\",\n    {\n      operationId: operationId,\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20260901Preview,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).get({\n    ...operationOptionsToRequestParameters(options),\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },\n  });",
+      "contentHash": "d8b6ebebfeb1e026a50b3198d6470ff047ca3861d2fccd26d20e3c230531bd4f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 31,
+      "endLine": 43,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5f6faa4a1831ecd32dc1d5d64e6315b60da7b477bf965a8741ae55918b88dfd1"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "text": "\nexport function _detectSend(\n  context: Client,\n  options: DetectOptions,\n  optionalParams: DetectOptionalParams = { requestOptions: {} },\n): StreamableMethod {\n  const path = expandUrlTemplate(\n    \"/provenance:detect{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20260901Preview,\n    },\n    {\n      allowReserved: optionalParams?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(optionalParams),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...optionalParams.requestOptions?.headers },\n    body: detectOptionsSerializer(options),\n  });\n}\n",
+      "contentHash": "6482afebdda2c216a740a126934d6ced007773fa2c8a05d809dfeb61189c4c72",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 66,
+      "endLine": 87,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "45157cf4c4505040f302f6fd4672836810bea05a8c4af91a59757e337ed9af90"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "text": "/** Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. */\nexport function detect(\n  context: Client,\n  options: DetectOptions,\n\n  optionalParams: DetectOptionalParams = { requestOptions: {} },\n): PollerLike<OperationState<DetectProvenanceResult>, DetectProvenanceResult> {",
+      "contentHash": "c72815bf513b24af48e92ae777e5415dba2fae248a9ac9d6cd42dc12bfa15396",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 107,
+      "endLine": 113,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "32ecd25f3700ff5f459c05826248950adbbd884796a31e2b8d436e6c79a83ef7"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "text": "    abortSignal: optionalParams?.abortSignal,\n    getInitialResponse: () => _detectSend(context, options, optionalParams),\n    resourceLocationConfig: \"operation-location\",\n    apiVersion: context.apiVersion ?? KnownVersions.V20260901Preview,\n  }) as PollerLike<OperationState<DetectProvenanceResult>, DetectProvenanceResult>;\n}",
+      "contentHash": "20f74f05f44da1f65010ba4fffaf8baf6e9998a3aa021cf36d1c7eae91382eee",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 116,
+      "endLine": 121,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "896994265e131d7fce8e51d236f4a19af849cf5f002f083ab4722cbe6e3c8e74"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/contentProvenanceClient.ts",
+      "text": "  createContentProvenance,\n} from \"./api/index.js\";\nimport {\n  DetectOptions,\n  DetectProvenanceResult,\n  ProvenanceDetectOperation,\n} from \"../models/models.js\";",
+      "contentHash": "674f4c42cee5cae9240650d8ec0cc20945ae3012a7dec9a4b6fc0fed1e46db79",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/contentProvenanceClient.ts",
+      "startLine": 7,
+      "endLine": 13,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "a1a03d553cbdea51741e12dfefc3f81ec1d8c6e27cae92c553466d5487689c3f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/contentProvenanceClient.ts",
+      "text": "\n  /** Starts an asynchronous Content Provenance Detection operation that inspects the supplied image, audio, video, or text content for signals indicating the content was created or modified using AI: Microsoft-issued C2PA credentials, imperceptible watermarks in media, and AI declarations in metadata. */\n  detect(\n    options: DetectOptions,\n\n    optionalParams: DetectOptionalParams = { requestOptions: {} },\n  ): PollerLike<OperationState<DetectProvenanceResult>, DetectProvenanceResult> {",
+      "contentHash": "e6c0fba324f3e31059c449cf9cf600d373337abf225933b48f287ee2609d7236",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/contentProvenanceClient.ts",
+      "startLine": 43,
+      "endLine": 49,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "95b2cc3b62f6ebdfb6742c8880b94f0f17fae5bd997b60bcae01d84e7cc1ac35"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/restorePollerHelpers.ts",
+      "text": "  client: ContentProvenanceClient,\n  serializedState: string,\n  sourceOperation: (...args: any[]) => PollerLike<OperationState<TResult>, TResult>,\n  options?: RestorePollerOptions<TResult, TResponse>,\n): PollerLike<OperationState<TResult>, TResult> {\n  const pollerConfig = deserializeState(serializedState).config;\n  const { initialRequestUrl, requestMethod, metadata } = pollerConfig;",
+      "contentHash": "d60b10887a490d5ad017321e283aa4bc73970919ea508f353a6577f12122733b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentProvenance/restorePollerHelpers.ts",
+      "startLine": 36,
+      "endLine": 42,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5c9674094a0d7b5edbd201886902a8d68627c465cc0065a6b532f0bb9bbbb63d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "\nimport { ContentSafetyContext as Client } from \"./index.js\";\nimport {\n  KnownVersions,\n  AnalyzeImageOptions,\n  analyzeImageOptionsSerializer,\n  AnalyzeImageResult,",
+      "contentHash": "88ac173570e06d69eb1787abb063da5906da107bc0d2fa0cc6ba09ecbfa0011b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 3,
+      "endLine": 9,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1d2de490df48e34391e84d54a9c88a9af12246549cff8cc40915ce0905c6823f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  operationOptionsToRequestParameters,\n} from \"@azure-rest/core-client\";\n\nfunction hasAgentEvaluationErrorEnvelope(\n  body: unknown,\n): body is { error: Record<string, unknown> } {\n  return (\n    typeof body === \"object\" &&\n    body !== null &&\n    \"error\" in body &&\n    typeof body.error === \"object\" &&\n    body.error !== null\n  );\n}\n\nexport function _unifiedModerateSend(\n  context: Client,",
+      "contentHash": "53cfec45ed3607efd308443c65011479574adc7cb960459475605d0586e1660b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 41,
+      "endLine": 57,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "061c8a691daa124192040e65dafefb4c869c98e6daaca6d913462c87e3ed3332"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/content:unifiedModerate{?api%2Dversion,targetResourceId,policyId,selectedPolicyId,selectedPolicyRevision,selectedPolicySemanticDigest}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20261015Preview,\n      targetResourceId: options?.targetResourceId,\n      policyId: options?.policyId,\n      selectedPolicyId: options?.selectedPolicyId,",
+      "contentHash": "00c0134ba2dcd61a0f1487411bdde066f816f9e6cfb00c2bde737b92ee403c0a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 61,
+      "endLine": 67,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "83eedd0d36099cad0f98ea545c1de593dd2416d5b44930fbf30e63732f331346"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },",
+      "contentHash": "3a1edc61dc702beb7aa5c0a311a2168423725016dbeec0746d5c24325f0ab88f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 72,
+      "endLine": 78,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "17389702e25037c2ad38e65535e5df063e6ea26f7503d9fcda04857853f6c2c8"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const expectedStatuses = [\"200\"];\n  if (!expectedStatuses.includes(result.status)) {\n    const error = createRestError(result);\n    if (hasAgentEvaluationErrorEnvelope(result.body)) {\n      error.details = agentEvaluationErrorDeserializer(result.body);\n    }\n",
+      "contentHash": "038f39d246555cd21f534eed168ddf25cd768709ea34d531f53e1e268ef914af",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 86,
+      "endLine": 91,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5934e0246f2420564de321564e3f7453af3e0cb48c7a71d14fef2df3d04a72fb"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/text:shieldPrompt{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },",
+      "contentHash": "58eb601218f67677b8034c251d69bdc24ca6f6420d6b00684460948b0b8fd8b8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 120,
+      "endLine": 132,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "2b3ad585ebfafc781903ed1908fb13f9db8debbf84606ed4c147034982eaa027"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/text:detectProtectedMaterial{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },",
+      "contentHash": "5ea85b90921f63a2671fe00ab7627b8b008d4a288714711f445910706221f19c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 163,
+      "endLine": 175,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "59ac28ccb32c675a4a85ca1d9b095913d5db385307ec0bba60537224d3bc6d84"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/text:analyze{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },",
+      "contentHash": "f89f8e329c7422ea9bf52abb10c2e0c95e6212fcb5c627f9c44d7a63320d0d4d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 206,
+      "endLine": 218,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4445accc1bcd00536fb413717595720eb76ab28180cdc5b08c8ea0ea57d3b78e"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "text": "  const path = expandUrlTemplate(\n    \"/image:analyze{?api%2Dversion}\",\n    {\n      \"api%2Dversion\": context.apiVersion ?? KnownVersions.V20240901,\n    },\n    {\n      allowReserved: options?.requestOptions?.skipUrlEncoding,\n    },\n  );\n  return context.path(path).post({\n    ...operationOptionsToRequestParameters(options),\n    contentType: \"application/json\",\n    headers: { accept: \"application/json\", ...options.requestOptions?.headers },",
+      "contentHash": "0bf8a174a01a4b0316ba202ace7d89404b6579f8fb920797733cd3d253ad7944",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 249,
+      "endLine": 261,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "123783ffaf8e891ca6064c96b57279ba3ecce04ad158da6d33c410e823ea16dd"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/index.ts",
+      "text": "  AgentEvaluationError,\n  AgentEvaluationErrorDetail,\n  AgentEvaluationErrorCode,\n  DetectOptions,\n  ProvenanceContent,\n  OperationState,\n  DetectProvenanceResult,",
+      "contentHash": "24ed194468564fd368a75ac47238ace468674b812baff32ead58db0fd6569d82",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/index.ts",
+      "startLine": 89,
+      "endLine": 95,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "26d8b229a40ed295c6052574a83dc7eed3f2873dbf5adc882616a92210f7a981"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/index.ts",
+      "text": "  DetectedProvenanceType,\n  ProvenanceDetectOperation,\n  ProvenanceOperationKind,\n  AddOrUpdateBlocklistItemsOptions,\n  TextBlocklistItemInput,\n  TextBlocklistItem,\n  AddOrUpdateTextBlocklistItemsResult,\n  TextBlocklist,\n  CreateOrUpdateTextBlocklistOptions,\n  RemoveBlocklistItemsOptions,\n} from \"./models/index.js\";\nexport { KnownVersions } from \"./models/index.js\";\nexport type {",
+      "contentHash": "08feb92670e0f10fe46ee10a900bed014b00347197e6a955e3b31fa0fe35e00f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/index.ts",
+      "startLine": 98,
+      "endLine": 110,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5172eb4b268df952f5fd04310b5e1c99b648ebb947a037820868fc94d7857cbc"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/index.ts",
+      "text": "  AgentEvaluationError,\n  AgentEvaluationErrorDetail,\n  AgentEvaluationErrorCode,\n  DetectOptions,\n  ProvenanceContent,\n  OperationState,\n  DetectProvenanceResult,",
+      "contentHash": "24ed194468564fd368a75ac47238ace468674b812baff32ead58db0fd6569d82",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/index.ts",
+      "startLine": 82,
+      "endLine": 88,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "997f8b6329db39fecedc006a965bdf9b89d8780b7d175331202065ff8fed02a1"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/index.ts",
+      "text": "  DetectedProvenanceType,\n  ProvenanceDetectOperation,\n  ProvenanceOperationKind,\n  AddOrUpdateBlocklistItemsOptions,\n  TextBlocklistItemInput,\n  TextBlocklistItem,\n  AddOrUpdateTextBlocklistItemsResult,\n  TextBlocklist,\n  CreateOrUpdateTextBlocklistOptions,\n  RemoveBlocklistItemsOptions,\n} from \"./models.js\";\nexport { KnownVersions } from \"./models.js\";",
+      "contentHash": "8373b2ba823802d9973733900a24970f8db216e66e81df5bcc98e4554b9292c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/index.ts",
+      "startLine": 91,
+      "endLine": 102,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "632272918fe1f21df77345742b9aed0e7f038ac704e27ba291ef561b8eccfdb0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "  | AgentPreToolCallContext\n  | AgentPostToolCallContext\n  | AgentOutputContext\n  | AgentShutdownContext;\n\nexport function agentContextUnionSerializer(item: AgentContextUnion): any {\n  switch (item.interceptionPoint) {",
+      "contentHash": "582eb06e7c88b0b3b3c818b53704335c878dac9c9ac266766adf528bd28fa4aa",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 404,
+      "endLine": 410,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4fe59d320a5576cb92a269c447c1b22a958ad3a02a3c25744f6c3fc51dee910a"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "      return agentShutdownContextSerializer(item as AgentShutdownContext);\n\n    default:\n      throw new TypeError(\"Unknown Agent Hooks interception point.\");\n  }\n}\n",
+      "contentHash": "8d2dde9297f2b0c3f637cd821f5587d956de7cdca7f51e95df4dc3f3d594ab4d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 433,
+      "endLine": 438,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "888bd6956fbf680f08059264336a4aa3eb8344a6af7e433511cbbede472946ad"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** Classifier subject roles used by existing Azure AI Content Safety (AACS) and Azure OpenAI (AOAI) flows. This is not actor identity or an authorization claim. */\nexport type AacsSubjectRole = \"user\" | \"system\" | \"assistant\" | \"tool\" | \"function\" | (string & {});\n\n/** Startup context. target equals agent_init; a host must reject startup transforms. */\nexport interface AgentStartupContext extends AgentContext {",
+      "contentHash": "ff8ab7b1df9006ccdffb5d3e30e08b2bba77cf96edd8b7348b29b75a6c430349",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 797,
+      "endLine": 803,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b03e304090db84c5bcfb8c099fe00e6b7012212f93d5c2f7eb6994545fbfd757"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentStartupContextSerializer(item: AgentStartupContext): any {\n  const initialization = agentInitializationSerializer(item[\"initialization\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "76aa98ee177624b5f2dca0f4b05bf40477de7711ea4a4f557cbace9d03f3ebb5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 806,
+      "endLine": 812,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "0b7e89aa05b50f57a282584523322b59cbd0426b1d98db9503129bd5fec9986c"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: initialization,\n    agent_init: initialization,\n    input: !item[\"input\"] ? item[\"input\"] : agentInputSerializer(item[\"input\"]),\n    model: !item[\"model\"] ? item[\"model\"] : agentModelSerializer(item[\"model\"]),\n    messages: !item[\"messages\"] ? item[\"messages\"] : agentMessageArraySerializer(item[\"messages\"]),",
+      "contentHash": "f3f367a9d6b622caa8794b2d1f6842e86f895d30f19e5e9f980b8e8aefd029c0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 814,
+      "endLine": 821,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b8e89bae6faf463395fee8efaef466e1ec683bcb7172d2271ed3e8e239366021"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentInputContextSerializer(item: AgentInputContext): any {\n  const input = agentInputSerializer(item[\"input\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "d8dfcc8e77e584dd6dc9df725d7a9186f8a007b37cbf74977ca98e64093878f9",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 846,
+      "endLine": 852,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "322317312b04b21455d5046d90c1924cbac84a21b998bf1466e81ba996f03849"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: input,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),\n    input,\n    model: !item[\"model\"] ? item[\"model\"] : agentModelSerializer(item[\"model\"]),\n    messages: !item[\"messages\"] ? item[\"messages\"] : agentMessageArraySerializer(item[\"messages\"]),\n    request_id: item[\"requestId\"],",
+      "contentHash": "0b685250f3fc063bf1e0d5eb781e120f5749b168674995df8de617e40a61ce50",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 854,
+      "endLine": 864,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5e420e2f0082bfa3b4c4b6a033f90035deb4f313e7d83816a410eb3ec31c9569"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentPreModelCallContextSerializer(item: AgentPreModelCallContext): any {\n  const messages = agentMessageArraySerializer(item[\"messages\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "25450174533747970dfa6423b03e2f471492adbebc0c4018a682b211154f92ca",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 889,
+      "endLine": 895,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "f71b6fa5b77987952afd3777aecefb2ef500e69b9896cd4eaf838b805c9602c0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: messages,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),\n    input: !item[\"input\"] ? item[\"input\"] : agentInputSerializer(item[\"input\"]),\n    model: agentModelSerializer(item[\"model\"]),\n    messages,\n    request_id: item[\"requestId\"],\n    response: !item[\"response\"] ? item[\"response\"] : agentModelResultSerializer(item[\"response\"]),\n    usage: !item[\"usage\"] ? item[\"usage\"] : agentModelUsageSerializer(item[\"usage\"]),",
+      "contentHash": "6b52436e82c5a0f7fccb4c475921814884cff425467a8fa35905ac6f9807105a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 897,
+      "endLine": 909,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "423ebb3f0f15d6c6a3670f75976977167f0ca8323464fbbe75b7716f3e7c3de8"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentPostModelCallContextSerializer(item: AgentPostModelCallContext): any {\n  const response = agentModelResultSerializer(item[\"response\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "a6afcf47e0f674dd7f59f78c1ab092689a719076f5a04610b1792fa2f3ae4054",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 932,
+      "endLine": 938,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "bca956bc59c252a67f7794a5cafe3b493b9881aec4b4dd6915c02dae9d319873"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: response,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),",
+      "contentHash": "5ffe3139c59919bf9954447210b927f05fd03cb3ac99037bb28e80df702220a5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 940,
+      "endLine": 946,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "bbdb1d09c819e30bba81118b8b70e6ff527a5f7e6814028cf6a7d782cd0f4827"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    model: agentModelSerializer(item[\"model\"]),\n    messages: !item[\"messages\"] ? item[\"messages\"] : agentMessageArraySerializer(item[\"messages\"]),\n    request_id: item[\"requestId\"],\n    response,\n    usage: !item[\"usage\"] ? item[\"usage\"] : agentModelUsageSerializer(item[\"usage\"]),\n    tool_call: !item[\"toolCall\"] ? item[\"toolCall\"] : agentToolCallSerializer(item[\"toolCall\"]),\n    tool_result: !item[\"toolResult\"]",
+      "contentHash": "439579167db17a1fb5852e140496314455f4fd58149101696381fc896dbdafba",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 948,
+      "endLine": 954,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8d9535cff9bf177e1c1d7ea16821d1bd44b7868872cd0defa57578b53ab3e76e"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentPreToolCallContextSerializer(item: AgentPreToolCallContext): any {\n  const toolCall = agentToolCallSerializer(item[\"toolCall\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "c570bbaf713d72ab6162d627027252b4083c05b785c5151b64d67af2edeef61e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 974,
+      "endLine": 980,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "953b1b70e443a5981ec5d81055034dfb1bccb7ca51696015bd192e1b684eaf47"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: toolCall.args,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),",
+      "contentHash": "3bdaa4d254257a3923757381b1f84bbbe4c64f632ba3a09ff597b04be92182fc",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 982,
+      "endLine": 988,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "143b2d37b5de1adb4040736c67c278beed2ddb137644eaf3166886498ac20d9f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    request_id: item[\"requestId\"],\n    response: !item[\"response\"] ? item[\"response\"] : agentModelResultSerializer(item[\"response\"]),\n    usage: !item[\"usage\"] ? item[\"usage\"] : agentModelUsageSerializer(item[\"usage\"]),\n    tool_call: toolCall,\n    tool_result: !item[\"toolResult\"]\n      ? item[\"toolResult\"]\n      : agentToolResultSerializer(item[\"toolResult\"]),",
+      "contentHash": "6e361f9af036b37547fd11b09b7342afcbb29cbead35f7b7bd28335e34c8c1e4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 992,
+      "endLine": 998,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "79492e8c6a612c121af6717b1f9325ae9beb6053c55638c4332a30e5fe2fcd04"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentPostToolCallContextSerializer(item: AgentPostToolCallContext): any {\n  const toolResult = agentToolResultSerializer(item[\"toolResult\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "0298555b5a402e2d01e7e2451a085516429b7b4b097e30b78fad4d19b719cdeb",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1017,
+      "endLine": 1023,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "6aff1eccedaa87e545abbe96a8af1c6895ea07cfe795bb6434ababb532415c7f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: toolResult.value,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),",
+      "contentHash": "0eef5852bf9e40894378d78c749b1b766c53340a3d026ff5dcd222187ed2bbbd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1025,
+      "endLine": 1031,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "884b5b6996c338366c79b4c6ff1361412cafc38ebf3f4bd255521a1e7ebd6442"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    response: !item[\"response\"] ? item[\"response\"] : agentModelResultSerializer(item[\"response\"]),\n    usage: !item[\"usage\"] ? item[\"usage\"] : agentModelUsageSerializer(item[\"usage\"]),\n    tool_call: agentToolCallSerializer(item[\"toolCall\"]),\n    tool_result: toolResult,\n    tools: !item[\"tools\"] ? item[\"tools\"] : agentToolDeclarationArraySerializer(item[\"tools\"]),\n    output: !item[\"output\"] ? item[\"output\"] : agentOutputSerializer(item[\"output\"]),\n    summary: !item[\"summary\"] ? item[\"summary\"] : agentSummarySerializer(item[\"summary\"]),",
+      "contentHash": "26bc9d1080bcbed799441e0885cb6063ed4f876a2dbefb58d16480da24bbfd2a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1036,
+      "endLine": 1042,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "14a7ca758be58906ff96b4cbbd3ba4060a800ceee6493b096894075b6d6472e0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentOutputContextSerializer(item: AgentOutputContext): any {\n  const output = agentOutputSerializer(item[\"output\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "9b79ec7ff9791422642167879f8e92eea97b87a5e26495ea2e66af14130a1cb2",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1057,
+      "endLine": 1063,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "cac760a32a6860800eb272f2821b7458d86e95decfbd05666be192d3216b67de"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: output,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),",
+      "contentHash": "36db980cac080c22eb428d3bb9d4bbeb9efc0d8eefee339fbf7df7eb318711c7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1065,
+      "endLine": 1071,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4aa9bbcb760dd9ddf71f6f409d93431617f46ab68bd1696d7e6fb7eb09565e83"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "      ? item[\"toolResult\"]\n      : agentToolResultSerializer(item[\"toolResult\"]),\n    tools: !item[\"tools\"] ? item[\"tools\"] : agentToolDeclarationArraySerializer(item[\"tools\"]),\n    output,\n    summary: !item[\"summary\"] ? item[\"summary\"] : agentSummarySerializer(item[\"summary\"]),\n    trace: !item[\"trace\"] ? item[\"trace\"] : agentTraceSerializer(item[\"trace\"]),\n    tenant: !item[\"tenant\"] ? item[\"tenant\"] : agentTenantSerializer(item[\"tenant\"]),",
+      "contentHash": "80e0f43d032c532883c9eaaecdd2304f28bbb11975a75f8d37bb8ff74755759c",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1080,
+      "endLine": 1086,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b2a7955666403b567f9e5fa3c045b99d234fcdd428ecd7fa31b18ec2a9ddccf6"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\nexport function agentShutdownContextSerializer(item: AgentShutdownContext): any {\n  const summary = agentSummarySerializer(item[\"summary\"]);\n  return {\n    spec: item[\"spec\"],\n    interception_point: item[\"interceptionPoint\"],",
+      "contentHash": "0ec8bd73ad102b37083970c635e1550ade2966043e760d6c4269cfa3743b5a0a",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1099,
+      "endLine": 1105,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "22b33cc1f9bd6236101b28eedec8d01e655dd32f3eae921c5af0d9f66de6a1c7"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "    sequence: item[\"sequence\"],\n    agent: agentDefinitionSerializer(item[\"agent\"]),\n    session: agentSessionSerializer(item[\"session\"]),\n    target: summary,\n    agent_init: !item[\"initialization\"]\n      ? item[\"initialization\"]\n      : agentInitializationSerializer(item[\"initialization\"]),",
+      "contentHash": "126f30aa61c881426fec96dfc14bf0867e2ce91fc7a8230d390c92540aa9ad15",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1107,
+      "endLine": 1113,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c11569d3250c20202345bce5cc29c5bc6a50ce28c5836ce57535fc8046527b6b"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "      : agentToolResultSerializer(item[\"toolResult\"]),\n    tools: !item[\"tools\"] ? item[\"tools\"] : agentToolDeclarationArraySerializer(item[\"tools\"]),\n    output: !item[\"output\"] ? item[\"output\"] : agentOutputSerializer(item[\"output\"]),\n    summary,\n    trace: !item[\"trace\"] ? item[\"trace\"] : agentTraceSerializer(item[\"trace\"]),\n    tenant: !item[\"tenant\"] ? item[\"tenant\"] : agentTenantSerializer(item[\"tenant\"]),\n    actor: !item[\"actor\"] ? item[\"actor\"] : agentActorSerializer(item[\"actor\"]),",
+      "contentHash": "96a4565b66aff35c42ec72c1745f9ba6a3d2f4e4ab99f1692f8f4895faa7e93e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1123,
+      "endLine": 1129,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9a941e046e950e307186835278625028a6dee2de9d0f825e820dcb1244586b6d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "  /** The discriminator possible values: allow, deny, transform */\n  decision: AgentDecision;\n  /** Optional machine-readable reason. host_error: is reserved for host-synthesized failures. */\n  reason?: string | null;\n  /** Optional human-readable message. */\n  message?: string | null;\n  /** Optional structured, non-blocking warnings. */\n  warnings?: AgentWarning[] | null;\n  /** Optional opaque evidence pointer. */\n  evidence?: AgentEvidence;\n  /** Optional labels. The host persists labels with produced data only if the action proceeds and resurfaces them on later derived contexts. */\n  resultLabels?: string[] | null;\n}\n\nexport function agentVerdictDeserializer(item: any): AgentVerdict {",
+      "contentHash": "7afe121f7964ecd240d2176bc7c16943edef21839df8a12469040caa89e6a79e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1155,
+      "endLine": 1169,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e4b336ca4a0c23f76200c112a426d8757b84199d9540b5a5825664102b2a136c"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** Alias for AgentVerdictUnion */\nexport type AgentVerdictUnion = AgentAllowVerdict | AgentDenyVerdict | AgentTransformVerdict;\n\nexport function agentVerdictUnionDeserializer(item: any): AgentVerdictUnion {\n  switch (item[\"decision\"]) {",
+      "contentHash": "9759e689abcb073c902e6590224c5865f8119eea89871da245103a955c764cd4",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1184,
+      "endLine": 1190,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1d01235e182f0c324426b782c0e45ad3c5ee532e3b9283992b790ce45a46a56e"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "      return agentTransformVerdictDeserializer(item as AgentTransformVerdict);\n\n    default:\n      throw new TypeError(\"Unknown Agent Hooks decision.\");\n  }\n}\n",
+      "contentHash": "520de9ed18de82f03d9f56e501014d58f85897655a7fb9c526f6732d9d8f0802",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1198,
+      "endLine": 1203,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8a60d4f090ce2db40a8f069ee78986202485fc4ea3e30b7250ca6e4fdb9fe20d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "/** A non-blocking concern. Both reason and message are preserved when present. */\nexport interface AgentWarning {\n  /** Optional machine-readable reason, excluding the host_error: namespace. */\n  reason?: string | null;\n  /** Optional human-readable message. */\n  message?: string | null;\n}\n\nexport function agentWarningDeserializer(item: any): AgentWarning {",
+      "contentHash": "77625fa10691c2722008790e4032a57852401974e2b9399f308ec2c414abfce1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1214,
+      "endLine": 1222,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b738e4ee1e2caa3adfa9ad99e56e2fe8cf9afd3f1a68906fab3f6de97a1e5a5f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "/** An opaque offline-verifiable evidence pointer. The host must not automatically dereference verification pointers. Its canonical JSON representation is limited to 10,240 UTF-8 bytes. */\nexport interface AgentEvidence {\n  /** Optional content address or URI of the evidence artifact. The Agent Hooks wire name is artefact. */\n  artifact?: string | null;\n  /** Optional named verification pointers. */\n  verificationPointers?: Record<string, string>;\n}",
+      "contentHash": "c186269ac56eb1fd316d2be6f01e5fbe63277c88647fdcf167fc5e54eebbc713",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1229,
+      "endLine": 1235,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "94765220aba5064ed311aa06de2bf5c3fabd09342ec945ddc571f141db8cb160"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "\n/** Alias for AgentPolicyEvaluationReceiptUnion */\nexport type AgentPolicyEvaluationReceiptUnion =\n  AgentFoundryProjectReceipt | AgentNamedPolicyReceipt;\n\nexport function agentPolicyEvaluationReceiptUnionDeserializer(\n  item: any,",
+      "contentHash": "95e30e102a29db46ebfc28880a1ba406ffd01a573d842cd7243e6efca369678e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1407,
+      "endLine": 1413,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "261cc824870e7d38ee353c1a994f0c0eef014a6afb400eeaad0ed76ab2cda88d"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "      return agentNamedPolicyReceiptDeserializer(item as AgentNamedPolicyReceipt);\n\n    default:\n      throw new TypeError(\"Unknown Agent Hooks receipt profile.\");\n  }\n}\n",
+      "contentHash": "4fea78554426851121ee2c3b4d0cfb01af22b7f19d7c4532107b6734be54dc26",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1420,
+      "endLine": 1425,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "02a6edb3926429e8fd88c0d287a98668f3583d556e00964a0eebb956568700af"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "  | \"requiredPolicy\"\n  | \"subscription\"\n  | \"hierarchy\"\n  | \"builtIn\"\n  | (string & {});\n\nexport function agentHarmResultRecordDeserializer(\n  item: Record<string, any>,\n): Record<string, AgentHarmResult> {\n  return serializeRecord(item, undefined, agentHarmResultDeserializer);\n}\n\n/** Public classifier summary preserved from Unified Moderate. This excludes model family/version, thresholds, private configuration and raw confidence or probability scores. */",
+      "contentHash": "94ac3bf8ec22dfe2b87fc27152f64acdb176ff2a4b81439a186d855b8585fb44",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1490,
+      "endLine": 1502,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "9880ffc3a0695872773520826098d4b358638c87546e51eb83b2223b2d0601f7"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "  | \"PolicyFenceChanged\"\n  | \"UnsupportedCapability\"\n  | \"PolicyLayerUnavailable\"\n  | \"NativeRouteDisabled\"\n  | (string & {});\n\nexport function agentEvaluationErrorDetailArrayDeserializer(\n  result: Array<AgentEvaluationErrorDetail>,",
+      "contentHash": "d31d71c1a3071da76941a9d0116ee2ca2d9555d87f08daafe04bb1053f2fa9c5",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1654,
+      "endLine": 1661,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "e0811f33ddee2948a2a61d397c1252834bd2fb74fabd34b8f852659730406ba5"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** Input describing the content to inspect using Content Provenance Detection. */\nexport interface DetectOptions {\n  /** Source content to inspect. */\n  content: ProvenanceContent;\n}\n\nexport function detectOptionsSerializer(item: DetectOptions): any {\n  return { content: provenanceContentSerializer(item[\"content\"]) };\n}\n",
+      "contentHash": "2b63db567d9c9cccccfe1809fac9a55f98e4d99ae54faffe605c6a2b9eaf1f22",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1666,
+      "endLine": 1676,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "759f36d539ff9c81d6cc90946cd83c0ad03760496947b1153dcfa754b19358a5"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "export type ProvenanceOperationKind = \"Detect\";\n\n/** The request to add blocklistItems to a text blocklist. */\nexport interface AddOrUpdateBlocklistItemsOptions {\n  /** Array of blocklistItems to add. */\n  blocklistItems: TextBlocklistItemInput[];\n}\n\nexport function addOrUpdateBlocklistItemsOptionsSerializer(\n  item: AddOrUpdateBlocklistItemsOptions,\n): any {\n  return { blocklistItems: textBlocklistItemArraySerializer(item[\"blocklistItems\"]) };\n}\n\nexport function textBlocklistItemArraySerializer(result: Array<TextBlocklistItemInput>): any[] {\n  return result.map((item) => {\n    return textBlocklistItemSerializer(item);\n  });",
+      "contentHash": "1e871320c2ff3b69a40343c424218f2111e800b9b3c11377a7f49e018089414b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1772,
+      "endLine": 1789,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5341d74754206dc296ea93f5cfd63a530f6e0011a67ad80efb0106ef200651f2"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** Item to add to a TextBlocklist. */\nexport interface TextBlocklistItemInput {\n  /** BlocklistItem description. */\n  description?: string;\n  /** BlocklistItem content. The length is counted using Unicode code point. */",
+      "contentHash": "5e14690ba82ef2b0feb501fe61163f362dd31238284d00fb6f92a2abe15a3315",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1796,
+      "endLine": 1802,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "4076c4858d10fa26974406fbe5dfb72c43360ba083fc5799369f7cb1c5f2948f"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "  isRegex?: boolean;\n}\n\nexport function textBlocklistItemSerializer(item: TextBlocklistItemInput): any {\n  return { description: item[\"description\"], text: item[\"text\"], isRegex: item[\"isRegex\"] };\n}\n\n/** Item in a TextBlocklist returned by the service. */\nexport interface TextBlocklistItem {\n  /** The service will generate a BlocklistItemId, which will be a UUID. */\n  readonly blocklistItemId: string;\n  /** BlocklistItem description. */\n  description?: string;\n  /** BlocklistItem content. The length is counted using Unicode code point. */\n  text: string;\n  /** An optional property indicating whether this item is to be matched as a regular expression. */\n  isRegex?: boolean;\n}\n\nexport function textBlocklistItemDeserializer(item: any): TextBlocklistItem {\n  return {",
+      "contentHash": "9c653213780aacb30121261435a721b4e1605e379c7aa1bb8334cfdd4a57e3f0",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1805,
+      "endLine": 1825,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "64cd3e52731df6dd18a2d0e4fbb90362b13c76c00ff493fdb525078cb388e2b2"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** Mutable properties used to create or update a text blocklist. */\nexport interface CreateOrUpdateTextBlocklistOptions {\n  /** Text blocklist description. */\n  description?: string;\n}\n\nexport function createOrUpdateTextBlocklistOptionsSerializer(\n  item: CreateOrUpdateTextBlocklistOptions,\n): any {\n  return { description: item[\"description\"] };\n}\n\nexport function textBlocklistDeserializer(item: any): TextBlocklist {\n  return {",
+      "contentHash": "bdfbb0b51c484685b36ae04f65f5893d74227ca577181c8e133a19e1c38b932d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1857,
+      "endLine": 1872,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8220d0f2e0d62ea7e98a651cf6642a350ff33fb2d8b2078eabeec06d8068d953"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "text": "}\n\n/** The request to remove blocklistItems from a text blocklist. */\nexport interface RemoveBlocklistItemsOptions {\n  /** Array of blocklistItemIds to remove. */\n  blocklistItemIds: string[];\n}\n\nexport function removeBlocklistItemsOptionsSerializer(item: RemoveBlocklistItemsOptions): any {\n  return {\n    blocklistItemIds: item[\"blocklistItemIds\"].map((p: any) => {\n      return p;",
+      "contentHash": "66a455ed9f44e479c515ebb1d89bd834d7a180083ad6ed2c3d56dc386fbb14e8",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 1918,
+      "endLine": 1929,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b9caf6526ef656228b2d898ac609ca9fdeff0088445750a066e8e2bc3c34fe28"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nimport {\n  Client,\n  createRestError,\n  OperationOptions,\n  operationOptionsToRequestParameters,\n  PathUncheckedResponse,\n} from \"@azure-rest/core-client\";\nimport { RestError } from \"@azure/core-rest-pipeline\";\n\n/**",
+      "contentHash": "eba3fc987fcfa580bfa4999605b23f5820fd492d6f11dc1d480a90c9b62937e1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 1,
+      "endLine": 13,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "2d88233a185b8c7103746571debe89adba1957adbeb6ef2b88ac60981114608a"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "   */\n  continuationToken?: string;\n  /** The maximum number of items requested per page, when supported by the operation. */\n  maxPageSize?: number;\n}\n\n/**",
+      "contentHash": "db4da779d29c4d9ed8fe4c76bc66b862cbdbc6285aac43ef221ee15820893d65",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 19,
+      "endLine": 25,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "dcc33922aca912920f4c942eac258b9a1c44d9f892e98feadcde3a16a5882a1c"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  /**\n   * A method that returns a page of results.\n   */\n  getPage: (\n    pageLink?: string,\n    maxPageSize?: number,\n  ) => Promise<{ page: TPage; nextPageLink?: string } | undefined>;\n  /**\n   * a function to implement the `byPage` method on the paged async iterator.\n   */",
+      "contentHash": "a1593fa95f79caf5b43561f54b818ffcdeb55df9b02cc3bfa76e668938e74a52",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 69,
+      "endLine": 78,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "3fa18e7f104315256046f2ee6242172358fbd7d7dd40f9567de69038b919cb5a"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  nextLinkName?: string;\n  nextLinkMethod?: \"GET\" | \"POST\";\n  apiVersion?: string;\n  requestOptions?: OperationOptions;\n  maxPageSizeParamName?: string;\n}\n\n/**",
+      "contentHash": "34ae13c998ea88e0f6dc891cd3fbdcaeddc0e1761dc7dc1ad94be2347860aefd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 92,
+      "endLine": 99,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "c80bace6963de232dcd91de9afa3af307de6890b1077b6c772f41469388e9180"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  TResponse extends PathUncheckedResponse = PathUncheckedResponse,\n>(\n  client: Client,\n  getInitialResponse: (maxPageSize?: number) => PromiseLike<TResponse>,\n  processResponseBody: (result: TResponse) => PromiseLike<unknown>,\n  expectedStatuses: string[],\n  options: BuildPagedAsyncIteratorOptions = {},",
+      "contentHash": "a73957b8785a3d6c0f72ce454c99589bfc2a12b947ce6895c9666f40946730d7",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 106,
+      "endLine": 112,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "5b3f2e335ecca5c5de4d99f37920d66d92c71dee8cda5f4a76ddca517d0398bf"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  const nextLinkMethod = options.nextLinkMethod ?? \"GET\";\n  const apiVersion = options.apiVersion;\n  const pagedResult: PagedResult<TElement, TPage, TPageSettings> = {\n    getPage: async (pageLink?: string, maxPageSize?: number) => {\n      let result;\n      if (pageLink === undefined) {\n        result = await getInitialResponse(maxPageSize);\n      } else {\n        let resolvedPageLink = apiVersion ? addApiVersionToUrl(pageLink, apiVersion) : pageLink;\n        if (maxPageSize !== undefined && options.maxPageSizeParamName) {\n          const url = new URL(resolvedPageLink, \"https://microsoft.com\");\n          url.searchParams.set(options.maxPageSizeParamName, String(maxPageSize));\n          const pathEnd = resolvedPageLink.search(/[?#]/);\n          const path = pathEnd === -1 ? resolvedPageLink : resolvedPageLink.slice(0, pathEnd);\n          resolvedPageLink = `${path}${url.search}${url.hash}`;\n        }\n        const requestParameters = operationOptionsToRequestParameters(options.requestOptions ?? {});\n        result =\n          nextLinkMethod === \"POST\"\n            ? await client.pathUnchecked(resolvedPageLink).post(requestParameters)\n            : await client.pathUnchecked(resolvedPageLink).get(requestParameters);\n      }\n      checkPagingRequest(result, expectedStatuses);\n      const results = await processResponseBody(result as TResponse);",
+      "contentHash": "3055fbf8bbf509d14fd101a7cea4c0510dce03dbbbd47904bec19e6aa42cdf60",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 116,
+      "endLine": 139,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "8ed5dd41cf2d7d2de720a2587691b977e8bf18784adc587d70de90afb8472a4c"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "      };\n    },\n    byPage: (settings?: TPageSettings) => {\n      const { continuationToken, maxPageSize } = settings ?? {};\n      return getPageAsyncIterator(pagedResult, {\n        pageLink: continuationToken,\n        maxPageSize,\n      });\n    },\n  };",
+      "contentHash": "4447911cfb96d204add00dee7a7c16fe883fb3c0bdf8f040393f613c7d75a4cd",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 145,
+      "endLine": 154,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "7e0cb64b78e47e1037e97b5aad4c437b9d066b8540e55acffa0b1cebf6d35246"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "    byPage:\n      pagedResult?.byPage ??\n      ((settings?: TPageSettings) => {\n        const { continuationToken, maxPageSize } = settings ?? {};\n        return getPageAsyncIterator(pagedResult, {\n          pageLink: continuationToken,\n          maxPageSize,\n        });\n      }),\n  };",
+      "contentHash": "2997d6cd92ca1d03df3d8f1bfe5be4eb5d56f5ae2073b97bffd71b1624f1af69",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 181,
+      "endLine": 190,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "addc05e4dbad1303e5f5cf52e48d10973e7489ac39b4dc66c7c4893510a7756e"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  pagedResult: PagedResult<TElement, TPage, TPageSettings>,\n  options: {\n    pageLink?: string;\n    maxPageSize?: number;\n  } = {},\n): AsyncIterableIterator<ContinuablePage<TElement, TPage>> {\n  const { pageLink, maxPageSize } = options;\n  let response = await pagedResult.getPage(pageLink ?? pagedResult.firstPageLink, maxPageSize);\n  if (!response) {\n    return;\n  }",
+      "contentHash": "5041115a97380d979f682f9e0891f76489caeee4b3d84bbee9aaa784366d38cf",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 203,
+      "endLine": 213,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "1cffce7b6bc63018b7b916422adcc4f35831963015605a16a35e03e3c9a659b7"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "text": "  result.continuationToken = response.nextPageLink;\n  yield result;\n  while (response.nextPageLink) {\n    response = await pagedResult.getPage(response.nextPageLink, maxPageSize);\n    if (!response) {\n      return;\n    }",
+      "contentHash": "71f36996f830e741a1d88681b20db84a94638be09448fc387b261a114cdeaae6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 215,
+      "endLine": 221,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "377ac521d9e4985de895565ff7781255022cc7a29bb86be91461d179dee52406"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pollingHelpers.ts",
+      "text": "    intervalInMs: options?.updateIntervalInMs,\n    resourceLocationConfig: options?.resourceLocationConfig,\n    restoreFrom: options?.restoreFrom,\n    processResult: (result: unknown, state) => {\n      if (state.status === \"canceled\") {\n        throw new Error(\"Operation was canceled\");\n      }\n      return processResponseBody(result as TResponse);\n    },\n  });",
+      "contentHash": "0e91b0fc59dd17c51a65894fda5e385f3dec4c37579a3988092b7e6f261ed25f",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/pollingHelpers.ts",
+      "startLine": 101,
+      "endLine": 110,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "b1d3275f77def12978881a62d1e3edda3cde1f3abbf584dbd856cc132dfd3094"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/serialization/serialize-record.ts",
+      "text": "// Copyright (c) Microsoft Corporation.\n// Licensed under the MIT License.\n\nexport function serializeRecord<T, U = T>(\n  item: Record<string, T>,\n  excludes?: string[],\n  serializer?: (item: T) => U,\n): Record<string, T | U> {\n  const propertiesToExclude = excludes ?? [];\n  const res: Record<string, T | U> = {};\n  for (const key of Object.keys(item)) {\n    const value = item[key];\n    if (propertiesToExclude.includes(key) || value === undefined) {\n      continue;\n    }\n    // Native JSON keys must remain own properties, including __proto__.\n    Object.defineProperty(res, key, {\n      value: serializer ? serializer(value) : value,\n      enumerable: true,\n      writable: true,\n      configurable: true,\n    });\n  }\n  return res;\n}",
+      "contentHash": "473f15fe485e70ccde1e300f5de136212b14d31da7a943160722188b684e4764",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/src/static-helpers/serialization/serialize-record.ts",
+      "startLine": 1,
+      "endLine": 25,
+      "kind": "unknown",
+      "excerpt": true,
+      "id": "81a0580a88e835dd0c2a286e705524571954ad24c65e20fa5b841cb950b1d684"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/contentsafety/ai-content-safety/package.json",
+      "text": "{\n  \"name\": \"@azure/ai-content-safety\",\n  \"sdk-type\": \"client\",\n  \"author\": \"Microsoft Corporation\",\n  \"version\": \"1.0.0-beta.2\",\n  \"description\": \"ContentSafety Service\",\n  \"keywords\": [\n    \"node\",\n    \"azure\",\n    \"cloud\",\n    \"typescript\",\n    \"browser\",\n    \"isomorphic\"\n  ],\n  \"license\": \"MIT\",\n  \"main\": \"./dist/commonjs/index.js\",\n  \"module\": \"./dist/esm/index.js\",\n  \"types\": \"./dist/commonjs/index.d.ts\",\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"git+https://github.com/Azure/azure-sdk-for-js\",\n    \"directory\": \"sdk/contentsafety/ai-content-safety\"\n  },\n  \"bugs\": {\n    \"url\": \"https://github.com/Azure/azure-sdk-for-js/issues\"\n  },\n  \"files\": [\n    \"dist/\",\n    \"README.md\",\n    \"LICENSE\",\n    \"review/\",\n    \"CHANGELOG.md\"\n  ],\n  \"engines\": {\n    \"node\": \">=22.0.0\"\n  },\n  \"scripts\": {\n    \"build\": \"npm run clean && dev-tool run build-package && dev-tool run extract-api\",\n    \"build:samples\": \"tsc -p tsconfig.samples.json\",\n    \"check-format\": \"prettier --list-different --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"*.{js,json}\\\"  \\\"test/**/*.ts\\\"\",\n    \"clean\": \"rimraf --glob dist dist-browser dist-esm test-dist temp types *.tgz *.log\",\n    \"execute:samples\": \"echo skipped\",\n    \"extract-api\": \"rimraf review && dev-tool run extract-api\",\n    \"format\": \"prettier --write --config ../../../.prettierrc.json --ignore-path ../../../.prettierignore \\\"src/**/*.ts\\\" \\\"*.{js,json}\\\"  \\\"test/**/*.ts\\\"\",\n    \"generate:client\": \"echo skipped\",\n    \"lint\": \"eslint package.json src test\",\n    \"lint:fix\": \"eslint package.json src test --fix --fix-type [problem,suggestion]\",\n    \"pack\": \"pnpm pack 2>&1\",\n    \"test\": \"npm run test:node && npm run test:browser\",\n    \"test:browser\": \"echo skipped\",\n    \"test:node\": \"dev-tool run build-test --no-browser-test && dev-tool run test:vitest\",\n    \"update-snippets\": \"dev-tool run update-snippets\",\n    \"customize\": \"dev-tool customization apply && npm run format\"\n  },\n  \"sideEffects\": false,\n  \"autoPublish\": false,\n  \"dependencies\": {\n    \"@azure-rest/core-client\": \"^2.7.0\",\n    \"@azure/core-auth\": \"^1.9.0\",\n    \"@azure/core-paging\": \"^1.6.2\",\n    \"@azure/core-rest-pipeline\": \"^1.24.0\",\n    \"@azure/core-util\": \"^1.13.0\",\n    \"@azure/logger\": \"^1.1.4\",\n    \"tslib\": \"^2.8.1\",\n    \"@azure/core-lro\": \"^3.1.0\",\n    \"@azure/abort-controller\": \"^2.1.2\"\n  },\n  \"devDependencies\": {\n    \"@azure-tools/test-credential\": \"workspace:^\",\n    \"@azure-tools/test-recorder\": \"workspace:^\",\n    \"@azure-tools/test-utils-vitest\": \"workspace:^\",\n    \"@azure/dev-tool\": \"workspace:^\",\n    \"@azure/eslint-plugin-azure-sdk\": \"workspace:^\",\n    \"@azure/identity\": \"catalog:internal\",\n    \"@types/node\": \"catalog:\",\n    \"@vitest/browser-playwright\": \"catalog:testing\",\n    \"@vitest/coverage-istanbul\": \"catalog:testing\",\n    \"autorest\": \"catalog:\",\n    \"cross-env\": \"catalog:\",\n    \"dotenv\": \"catalog:testing\",\n    \"eslint\": \"catalog:\",\n    \"playwright\": \"catalog:testing\",\n    \"prettier\": \"catalog:\",\n    \"react-native\": \"catalog:testing\",\n    \"rimraf\": \"catalog:\",\n    \"typescript\": \"catalog:\",\n    \"vitest\": \"catalog:testing\"\n  },\n  \"homepage\": \"https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/contentsafety/ai-content-safety/README.md\",\n  \"browser\": \"./dist/browser/index.js\",\n  \"//sampleConfiguration\": {\n    \"productName\": \"ContentSafety\",\n    \"apiRefLink\": \"https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/contentsafety/ai-content-safety/review/ai-content-safety-node.api.md\",\n    \"productSlugs\": [\n      \"azure\"\n    ],\n    \"extraFiles\": {\n      \"./samples-dev/example-data\": [\n        \"javascript/example-data\",\n        \"typescript/src/example-data\"\n      ]\n    },\n    \"disableDocsMs\": true\n  },\n  \"type\": \"module\",\n  \"exports\": {\n    \"./package.json\": \"./package.json\",\n    \".\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/index.d.ts\",\n        \"default\": \"./dist/browser/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/index.d.ts\",\n        \"default\": \"./dist/esm/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/index.d.ts\",\n        \"default\": \"./dist/commonjs/index.js\"\n      }\n    },\n    \"./contentSafety\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/contentSafety/index.d.ts\",\n        \"default\": \"./dist/browser/contentSafety/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/contentSafety/index.d.ts\",\n        \"default\": \"./dist/esm/contentSafety/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/contentSafety/index.d.ts\",\n        \"default\": \"./dist/commonjs/contentSafety/index.js\"\n      }\n    },\n    \"./contentSafety/api\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/contentSafety/api/index.d.ts\",\n        \"default\": \"./dist/browser/contentSafety/api/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/contentSafety/api/index.d.ts\",\n        \"default\": \"./dist/esm/contentSafety/api/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/contentSafety/api/index.d.ts\",\n        \"default\": \"./dist/commonjs/contentSafety/api/index.js\"\n      }\n    },\n    \"./contentProvenance\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/contentProvenance/index.d.ts\",\n        \"default\": \"./dist/browser/contentProvenance/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/contentProvenance/index.d.ts\",\n        \"default\": \"./dist/esm/contentProvenance/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/contentProvenance/index.d.ts\",\n        \"default\": \"./dist/commonjs/contentProvenance/index.js\"\n      }\n    },\n    \"./contentProvenance/api\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/contentProvenance/api/index.d.ts\",\n        \"default\": \"./dist/browser/contentProvenance/api/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/contentProvenance/api/index.d.ts\",\n        \"default\": \"./dist/esm/contentProvenance/api/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/contentProvenance/api/index.d.ts\",\n        \"default\": \"./dist/commonjs/contentProvenance/api/index.js\"\n      }\n    },\n    \"./blocklist\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/blocklist/index.d.ts\",\n        \"default\": \"./dist/browser/blocklist/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/blocklist/index.d.ts\",\n        \"default\": \"./dist/esm/blocklist/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/blocklist/index.d.ts\",\n        \"default\": \"./dist/commonjs/blocklist/index.js\"\n      }\n    },\n    \"./blocklist/api\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/blocklist/api/index.d.ts\",\n        \"default\": \"./dist/browser/blocklist/api/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/blocklist/api/index.d.ts\",\n        \"default\": \"./dist/esm/blocklist/api/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/blocklist/api/index.d.ts\",\n        \"default\": \"./dist/commonjs/blocklist/api/index.js\"\n      }\n    },\n    \"./models\": {\n      \"browser\": {\n        \"types\": \"./dist/browser/models/index.d.ts\",\n        \"default\": \"./dist/browser/models/index.js\"\n      },\n      \"import\": {\n        \"types\": \"./dist/esm/models/index.d.ts\",\n        \"default\": \"./dist/esm/models/index.js\"\n      },\n      \"require\": {\n        \"types\": \"./dist/commonjs/models/index.d.ts\",\n        \"default\": \"./dist/commonjs/models/index.js\"\n      }\n    }\n  },\n  \"imports\": {\n    \"#platform/*\": {\n      \"react-native\": \"./src/*-react-native.mts\",\n      \"browser\": \"./src/*-browser.mts\",\n      \"default\": \"./src/*.ts\"\n    }\n  }\n}\n",
+      "contentHash": "c423b2f19247e2db522bb95bf2994cdb3871f19638864fd086cb12ed95cd949e",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/package.json"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/README.md",
+      "text": "# Azure AI Content Safety client library for JavaScript\n\nThis package contains an isomorphic SDK (runs both in Node.js and in browsers) for analyzing harmful content, evaluating Agent Control Specification policies, detecting content provenance, and managing text blocklists.\n\nKey links:\n\n- [Source code](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/contentsafety/ai-content-safety)\n- [API report](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/contentsafety/ai-content-safety/review/ai-content-safety-node.api.md)\n- [Samples](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/contentsafety/ai-content-safety/samples/v1-beta)\n\nThis package has not yet been published to npm. The npm package page and hosted API reference will be available after the first release.\n\n## Getting started\n\n### Currently supported environments\n\n- [LTS versions of Node.js](https://github.com/nodejs/release#release-schedule)\n- Latest versions of Safari, Chrome, Edge and Firefox.\n\nSee our [support policy](https://github.com/Azure/azure-sdk-for-js/blob/main/SUPPORT.md) for more details.\n\n### Prerequisites\n\n- An [Azure subscription][azure_sub].\n\n### Install the `@azure/ai-content-safety` package\n\nAfter the first beta release, install the Azure AI Content Safety client library for JavaScript with `npm`:\n\n```bash\nnpm install @azure/ai-content-safety@next\n```\n\n### Create and authenticate clients\n\nTo create a client, you will need the `endpoint` of your Azure AI Content Safety resource and a credential. You can find the endpoint in the [Azure Portal][azure_portal].\n\nYou can authenticate with Microsoft Entra ID using a credential from the [@azure/identity][azure_identity] library or [an existing Microsoft Entra token](https://github.com/Azure/azure-sdk-for-js/blob/main/sdk/identity/identity/samples/AzureIdentityExamples.md#authenticating-with-a-pre-fetched-access-token).\n\nTo use the [DefaultAzureCredential][defaultazurecredential] provider shown below, or other credential providers provided with the Azure SDK, please install the `@azure/identity` package:\n\n```bash\nnpm install @azure/identity\n```\n\nYou will also need to **register a new Microsoft Entra application and grant access to Azure AI Content Safety** by assigning a suitable role to your service principal (note: roles such as `\"Owner\"` will not grant the necessary permissions).\n\nFor more information about how to create a Microsoft Entra application check out [this guide](https://learn.microsoft.com/entra/identity-platform/howto-create-service-principal-portal).\n\nUsing Node.js and Node-like environments, you can use the `DefaultAzureCredential` class to authenticate the client.\n\n```ts snippet:ReadmeSampleCreateClients_Node\nimport { DefaultAzureCredential } from \"@azure/identity\";\nimport {\n  ContentSafetyClient,\n  ContentProvenanceClient,\n  BlocklistClient,\n} from \"@azure/ai-content-safety\";\n\nconst credential = new DefaultAzureCredential();\nconst contentSafetyClient = new ContentSafetyClient(\"<endpoint>\", credential);\nconst contentProvenanceClient = new ContentProvenanceClient(\"<endpoint>\", credential);\nconst blocklistClient = new BlocklistClient(\"<endpoint>\", credential);\n```\n\nFor browser environments, use the `InteractiveBrowserCredential` from the `@azure/identity` package to authenticate.\n\n```ts snippet:ReadmeSampleCreateContentSafetyClient_Browser\nimport { InteractiveBrowserCredential } from \"@azure/identity\";\nimport { ContentSafetyClient } from \"@azure/ai-content-safety\";\n\nconst credential = new InteractiveBrowserCredential({\n  tenantId: \"<YOUR_TENANT_ID>\",\n  clientId: \"<YOUR_CLIENT_ID>\",\n});\nconst client = new ContentSafetyClient(\"<endpoint>\", credential);\n```\n\n\n### JavaScript Bundle\nTo use this client library in the browser, first you need to use a bundler. For details on how to do this, please refer to our [bundling documentation](https://aka.ms/AzureSDKBundling).\n\n## Key concepts\n\n### ContentSafetyClient\n\n`ContentSafetyClient` analyzes text and images, detects protected material and prompt injection, and evaluates content against an Agent Control Specification policy.\n\nIn `2026-10-15-preview`, `unifiedModerate` accepts an Agent Hooks context and returns a closed native Verdict plus a policy-evaluation receipt at `extensions.aacs.receipt`. Use `policyId` for a named-policy gateway evaluation. A governed Foundry request requires `targetResourceId` plus the exact all-or-none `selectedPolicyId`, `selectedPolicyRevision`, and `selectedPolicySemanticDigest` tuple. The target may resolve additional explicit administrator policies bound in its resource hierarchy. Do not combine the named-policy and Foundry selectors. The receipt identifies the selected Guardrail with the `selected` policy-layer kind, preserves each layer's `activatedArtifactDigest`, and binds its metadata to the exact context and selectors through `requestBinding`. Both profiles retain the authenticated producer identity; the Foundry profile also retains the target resource and project incarnation. The SDK transports and decodes this evidence but is not itself an enforcement boundary. The host validates the receipt, applies transforms, and owns approval and final enforcement. HTTP 200 means evaluation completed, not that the action was allowed.\n\n```ts snippet:ReadmeSampleUnifiedModerate\nimport { ContentSafetyClient } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new ContentSafetyClient(\"<endpoint>\", new DefaultAzureCredential());\nasync function moderateInput(): Promise<void> {\n  const input = { content: \"Text to evaluate\", role: \"user\" as const };\n  const result = await client.unifiedModerate(\n    {\n      spec: \"agent-hooks/0.1\",\n      interceptionPoint: \"input\",\n      createdAt: new Date(),\n      sequence: 1,\n      agent: { id: \"<agent-id>\", framework: \"custom\" },\n      session: { id: \"<session-id>\" },\n      input,\n      target: input,\n    },\n    { policyId: \"<policy-id>\" },\n  );\n  console.log(result.verdict.decision, result.extensions.aacs.receipt.profile);\n}\nvoid moderateInput;\n```\n\n#### Verifying `requestBinding`\n\nBecause the SDK serializes TypeScript models into wire JSON (for example, renaming `interceptionPoint`, `createdAt`, `toolCalls`, and `finishReason`, emitting `Date` values with `toISOString()`, and deriving `target` from the serialized payload), hashing the caller's TypeScript input object does not reproduce `extensions.aacs.receipt.requestBinding.digest`. With the default pipeline, capture the exact serialized request sent on the wire via `options.onResponse` (`rawResponse.request.body` and `rawResponse.request.url`), assemble `{ apiVersion, context, selectors }` (`{ policyId }` for `namedPolicy`, or `{ targetResourceId, selectedPolicyId, selectedPolicyRevision, selectedPolicySemanticDigest }` for `foundryProject`), canonicalize the JSON object with RFC 8785 (JCS), and compare `sha256:<lowercase-hex>` against `requestBinding.digest`. If a custom pipeline policy replaces or rewrites the request before transport, capture the final URL and body at the transport boundary for the successful attempt instead:\n\n```ts snippet:ReadmeSampleVerifyRequestBinding\nimport { ContentSafetyClient } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\nimport { createHash } from \"node:crypto\";\n\nconst client = new ContentSafetyClient(\"<endpoint>\", new DefaultAzureCredential());\nconst loneSurrogate = /[\\uD800-\\uDBFF](?![\\uDC00-\\uDFFF])|(?<![\\uD800-\\uDBFF])[\\uDC00-\\uDFFF]/;\nfunction canonicalizeJcs(value: unknown): string {\n  if (value === null || typeof value === \"boolean\") {\n    return JSON.stringify(value);\n  }\n  if (typeof value === \"number\") {\n    if (!Number.isFinite(value)) {\n      throw new TypeError(\"RFC 8785 JSON cannot serialize non-finite numbers.\");\n    }\n    return JSON.stringify(value);\n  }\n  if (typeof value === \"string\") {\n    if (loneSurrogate.test(value)) {\n      throw new TypeError(\"RFC 8785 JSON cannot serialize lone UTF-16 surrogates.\");\n    }\n    return JSON.stringify(value);\n  }\n  if (Array.isArray(value)) {\n    return `[${value.map((item) => canonicalizeJcs(item)).join(\",\")}]`;\n  }\n  const record = value as Record<string, unknown>;\n  const keys = Object.keys(record)\n    .filter((key) => record[key] !== undefined)\n    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));\n  return `{${keys.map((key) => `${canonicalizeJcs(key)}:${canonicalizeJcs(record[key])}`).join(\",\")}}`;\n}\nasync function moderateAndVerifyBinding(): Promise<void> {\n  const input = { content: \"Text to evaluate\", role: \"user\" as const };\n  let wireUrl = \"\";\n  let wireBody = \"\";\n  const result = await client.unifiedModerate(\n    {\n      spec: \"agent-hooks/0.1\",\n      interceptionPoint: \"input\",\n      createdAt: new Date(),\n      sequence: 1,\n      agent: { id: \"<agent-id>\", framework: \"custom\" },\n      session: { id: \"<session-id>\" },\n      input,\n      target: input,\n    },\n    {\n      policyId: \"<policy-id>\",\n      onResponse: (rawResponse) => {\n        if (rawResponse.status === 200 && typeof rawResponse.request.body === \"string\") {\n          wireUrl = rawResponse.request.url;\n          wireBody = rawResponse.request.body;\n        }\n      },\n    },\n  );\n  if (!wireUrl || !wireBody) {\n    throw new Error(\"Missing serialized wire request from onResponse.\");\n  }\n  const searchParams = new URL(wireUrl).searchParams;\n  const selectors = searchParams.has(\"policyId\")\n    ? { policyId: searchParams.get(\"policyId\") ?? undefined }\n    : {\n        targetResourceId: searchParams.get(\"targetResourceId\") ?? undefined,\n        selectedPolicyId: searchParams.get(\"selectedPolicyId\") ?? undefined,\n        selectedPolicyRevision: searchParams.get(\"selectedPolicyRevision\") ?? undefined,\n        selectedPolicySemanticDigest: searchParams.get(\"selectedPolicySemanticDigest\") ?? undefined,\n      };\n  const bindingInput = {\n    apiVersion: searchParams.get(\"api-version\"),\n    context: JSON.parse(wireBody) as unknown,\n    selectors,\n  };\n  const expectedDigest = `sha256:${createHash(\"sha256\")\n    .update(canonicalizeJcs(bindingInput), \"utf8\")\n    .digest(\"hex\")}`;\n  const { requestBinding } = result.extensions.aacs.receipt;\n  if (\n    requestBinding.algorithm !== \"sha256\" ||\n    requestBinding.canonicalization !== \"rfc8785\" ||\n    requestBinding.digest !== expectedDigest\n  ) {\n    throw new Error(\"Receipt requestBinding does not match the serialized wire request.\");\n  }\n}\nvoid moderateAndVerifyBinding;\n```\n\n### ContentProvenanceClient\n\n`ContentProvenanceClient` starts and monitors long-running detection operations for Microsoft-issued C2PA and watermark signals.\n\n```ts snippet:ReadmeSampleDetectProvenance\nimport { ContentProvenanceClient } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new ContentProvenanceClient(\"<endpoint>\", new DefaultAzureCredential());\nasync function detectProvenance(): Promise<void> {\n  const poller = client.detect({ content: { uri: \"<media-blob-uri>\" } });\n  const result = await poller.pollUntilDone();\n  console.log(result.outcome);\n}\nvoid detectProvenance;\n```\n\nSerialized poller state can be restored in another process:\n\n```ts snippet:ReadmeSampleRestoreProvenancePoller\nimport { ContentProvenanceClient, restorePoller } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new ContentProvenanceClient(\"<endpoint>\", new DefaultAzureCredential());\nasync function resumeDetection(serializedState: string): Promise<void> {\n  const poller = restorePoller(client, serializedState, client.detect.bind(client));\n  const result = await poller.pollUntilDone();\n  console.log(result.outcome);\n}\nvoid resumeDetection;\n```\n\n### BlocklistClient\n\n`BlocklistClient` creates, updates, lists, and deletes text blocklists and their items.\n\n```ts snippet:ReadmeSampleUpdateBlocklist\nimport { BlocklistClient } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new BlocklistClient(\"<endpoint>\", new DefaultAzureCredential());\nasync function updateBlocklist(): Promise<void> {\n  const result = await client.createOrUpdateTextBlocklist(\"<blocklist-name>\", {\n    description: \"Blocklist description\",\n  });\n  console.log(result.blocklistName);\n}\nvoid updateBlocklist;\n```\n\nUse `byPage({ maxPageSize })` to request a maximum page size when listing blocklist items:\n\n```ts snippet:ReadmeSampleListBlocklistItemPages\nimport { BlocklistClient } from \"@azure/ai-content-safety\";\nimport { DefaultAzureCredential } from \"@azure/identity\";\n\nconst client = new BlocklistClient(\"<endpoint>\", new DefaultAzureCredential());\nasync function listBlocklistItemPages(): Promise<void> {\n  const pages = client.listTextBlocklistItems(\"<blocklist-name>\").byPage({ maxPageSize: 20 });\n  for await (const page of pages) {\n    for (const item of page) {\n      console.log(item.blocklistItemId, item.text);\n    }\n  }\n}\nvoid listBlocklistItemPages;\n```\n\n## Troubleshooting\n\n### Logging\n\nEnabling logging may help uncover useful information about failures. In order to see a log of HTTP requests and responses, set the `AZURE_LOG_LEVEL` environment variable to `info`. Alternatively, logging can be enabled at runtime by calling `setLogLevel` in the `@azure/logger`:\n\n```ts snippet:SetLogLevel\nimport { setLogLevel } from \"@azure/logger\";\n\nsetLogLevel(\"info\");\n```\n\nFor more detailed instructions on how to enable logs, you can look at the [@azure/logger package docs](https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/core/logger).\n\n\n## Contributing\n\nIf you'd like to contribute to this library, please read the [contributing guide](https://github.com/Azure/azure-sdk-for-js/blob/main/CONTRIBUTING.md) to learn more about how to build and test the code.\n\n## Related projects\n\n- [Microsoft Azure SDK for JavaScript](https://github.com/Azure/azure-sdk-for-js)\n\n[azure_sub]: https://azure.microsoft.com/free/\n[azure_portal]: https://portal.azure.com\n[azure_identity]: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/identity/identity\n[defaultazurecredential]: https://github.com/Azure/azure-sdk-for-js/tree/main/sdk/identity/identity#defaultazurecredential\n",
+      "contentHash": "1259d887455b00e1875b31895d52b324c2e33166103056a2bcc134e223d1098d",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/README.md"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/tsp-location.yaml",
+      "text": "directory: specification/cognitiveservices/data-plane/ContentSafety\ncommit: eb224a9da764caf1967491a352a9624419ca1557\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories: \n",
+      "contentHash": "b6989982d11cbb5ddb32446cca27d56db4374d1af87ddefee5da18f58eafd9ad",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-js/blob/a8b2c896acf521de4692704cad389cc72106feb4/sdk/contentsafety/ai-content-safety/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "21614b2b0d9c408e7fad0a63f03060c36523b6c1f834334951238bf0f4d35879",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "3fed8ad97cdad23346c39d8ecfbfb561bdeedf52b02d055680dfa2653f3562aa",
+        "category": "Retry / error handling",
+        "subtype": "Structured agent evaluation error details",
+        "explanation": "The unifiedModerate error path creates a RestError and, only when body.error is a non-null object, replaces its details with agentEvaluationErrorDeserializer(result.body). This adds typed service error details rather than retrying the request.",
+        "pattern": "service-error-type",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The merge-flow src excerpts contain an added envelope predicate and its use in the non-200 response branch; this is behavioral code, not the surrounding generated POST call.",
+        "symbols": [
+          "hasAgentEvaluationErrorEnvelope"
+        ],
+        "evidence": [
+          {
+            "id": "061c8a691daa124192040e65dafefb4c869c98e6daaca6d913462c87e3ed3332",
+            "startLine": 44,
+            "endLine": 54
+          },
+          {
+            "id": "5934e0246f2420564de321564e3f7453af3e0cb48c7a71d14fef2df3d04a72fb",
+            "startLine": 86,
+            "endLine": 90
+          }
+        ]
+      },
+      {
+        "key": "c878fe5c4b56836d0f016aeeca082036dd010802f31bb1156c4e22b2ba563f8a",
+        "category": "Serialization",
+        "subtype": "Reject unknown interception points",
+        "explanation": "AgentContextUnion is restricted to the listed context variants and its serializer throws TypeError for an unknown interception point instead of silently accepting an unrecognized variant.",
+        "pattern": "polymorphic-discriminator-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The edited src model excerpts show the explicit union and rejecting default branch, not merely a generated serializer's presence.",
+        "symbols": [
+          "AgentContextUnion",
+          "agentContextUnionSerializer"
+        ],
+        "evidence": [
+          {
+            "id": "4fe59d320a5576cb92a269c447c1b22a958ad3a02a3c25744f6c3fc51dee910a",
+            "startLine": 404,
+            "endLine": 410
+          },
+          {
+            "id": "888bd6956fbf680f08059264336a4aa3eb8344a6af7e433511cbbede472946ad",
+            "startLine": 433,
+            "endLine": 437
+          }
+        ]
+      },
+      {
+        "key": "644146735c9a6ee4d35e284ad3e82ae12d42cca6ed325b35281e820128e70264",
+        "category": "Serialization",
+        "subtype": "Derive target from serialized interception payload",
+        "explanation": "Context serializers compute the interception-specific payload once and use that serialized value as target as well as agent_init, input, messages, response, tool_call, tool_result or output. Shutdown uses serialized summary. This prevents target from independently serializing a different caller-supplied representation.",
+        "pattern": "model-wire-adapter",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src merge hunks introduce local serialized payloads and assign those values into multiple wire fields. These are explicit wire-shaping edits across the related context variants.",
+        "symbols": [
+          "agentStartupContextSerializer",
+          "agentInputContextSerializer",
+          "agentPreModelCallContextSerializer",
+          "agentPostModelCallContextSerializer",
+          "agentPreToolCallContextSerializer",
+          "agentPostToolCallContextSerializer",
+          "agentOutputContextSerializer",
+          "agentShutdownContextSerializer"
+        ],
+        "evidence": [
+          {
+            "id": "0b7e89aa05b50f57a282584523322b59cbd0426b1d98db9503129bd5fec9986c",
+            "startLine": 808,
+            "endLine": 812
+          },
+          {
+            "id": "b8e89bae6faf463395fee8efaef466e1ec683bcb7172d2271ed3e8e239366021",
+            "startLine": 814,
+            "endLine": 821
+          },
+          {
+            "id": "322317312b04b21455d5046d90c1924cbac84a21b998bf1466e81ba996f03849",
+            "startLine": 848,
+            "endLine": 852
+          },
+          {
+            "id": "5e420e2f0082bfa3b4c4b6a033f90035deb4f313e7d83816a410eb3ec31c9569",
+            "startLine": 854,
+            "endLine": 864
+          },
+          {
+            "id": "f71b6fa5b77987952afd3777aecefb2ef500e69b9896cd4eaf838b805c9602c0",
+            "startLine": 891,
+            "endLine": 895
+          },
+          {
+            "id": "423ebb3f0f15d6c6a3670f75976977167f0ca8323464fbbe75b7716f3e7c3de8",
+            "startLine": 897,
+            "endLine": 909
+          },
+          {
+            "id": "bca956bc59c252a67f7794a5cafe3b493b9881aec4b4dd6915c02dae9d319873",
+            "startLine": 934,
+            "endLine": 938
+          },
+          {
+            "id": "bbdb1d09c819e30bba81118b8b70e6ff527a5f7e6814028cf6a7d782cd0f4827",
+            "startLine": 940,
+            "endLine": 946
+          },
+          {
+            "id": "8d9535cff9bf177e1c1d7ea16821d1bd44b7868872cd0defa57578b53ab3e76e",
+            "startLine": 948,
+            "endLine": 952
+          },
+          {
+            "id": "953b1b70e443a5981ec5d81055034dfb1bccb7ca51696015bd192e1b684eaf47",
+            "startLine": 976,
+            "endLine": 980
+          },
+          {
+            "id": "143b2d37b5de1adb4040736c67c278beed2ddb137644eaf3166886498ac20d9f",
+            "startLine": 982,
+            "endLine": 988
+          },
+          {
+            "id": "79492e8c6a612c121af6717b1f9325ae9beb6053c55638c4332a30e5fe2fcd04",
+            "startLine": 992,
+            "endLine": 998
+          },
+          {
+            "id": "6aff1eccedaa87e545abbe96a8af1c6895ea07cfe795bb6434ababb532415c7f",
+            "startLine": 1019,
+            "endLine": 1023
+          },
+          {
+            "id": "884b5b6996c338366c79b4c6ff1361412cafc38ebf3f4bd255521a1e7ebd6442",
+            "startLine": 1025,
+            "endLine": 1031
+          },
+          {
+            "id": "14a7ca758be58906ff96b4cbbd3ba4060a800ceee6493b096894075b6d6472e0",
+            "startLine": 1036,
+            "endLine": 1042
+          },
+          {
+            "id": "cac760a32a6860800eb272f2821b7458d86e95decfbd05666be192d3216b67de",
+            "startLine": 1059,
+            "endLine": 1063
+          },
+          {
+            "id": "4aa9bbcb760dd9ddf71f6f409d93431617f46ab68bd1696d7e6fb7eb09565e83",
+            "startLine": 1065,
+            "endLine": 1071
+          },
+          {
+            "id": "b2a7955666403b567f9e5fa3c045b99d234fcdd428ecd7fa31b18ec2a9ddccf6",
+            "startLine": 1080,
+            "endLine": 1086
+          },
+          {
+            "id": "22b33cc1f9bd6236101b28eedec8d01e655dd32f3eae921c5af0d9f66de6a1c7",
+            "startLine": 1101,
+            "endLine": 1105
+          },
+          {
+            "id": "c11569d3250c20202345bce5cc29c5bc6a50ce28c5836ce57535fc8046527b6b",
+            "startLine": 1107,
+            "endLine": 1113
+          },
+          {
+            "id": "9a941e046e950e307186835278625028a6dee2de9d0f825e820dcb1244586b6d",
+            "startLine": 1123,
+            "endLine": 1129
+          }
+        ]
+      },
+      {
+        "key": "c66e32a84590c0e348e90737921ed6560016367d54352b2fe52d5a8e8f286455",
+        "category": "Serialization",
+        "subtype": "Reject unknown decision variants",
+        "explanation": "AgentVerdictUnion lists allow, deny and transform variants and its deserializer throws TypeError for an unknown decision.",
+        "pattern": "polymorphic-discriminator-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The edited src excerpts explicitly close the union and replace the default behavior with a rejecting branch.",
+        "symbols": [
+          "AgentVerdictUnion",
+          "agentVerdictUnionDeserializer"
+        ],
+        "evidence": [
+          {
+            "id": "1d01235e182f0c324426b782c0e45ad3c5ee532e3b9283992b790ce45a46a56e",
+            "startLine": 1186,
+            "endLine": 1190
+          },
+          {
+            "id": "8a60d4f090ce2db40a8f069ee78986202485fc4ea3e30b7250ca6e4fdb9fe20d",
+            "startLine": 1198,
+            "endLine": 1202
+          }
+        ]
+      },
+      {
+        "key": "00c2521af183f2d9c04ad1edf35ada36ec793c0ac427d097d64fea9ec70e8a6f",
+        "category": "Serialization",
+        "subtype": "Reject unknown receipt profiles",
+        "explanation": "AgentPolicyEvaluationReceiptUnion is limited to Foundry-project and named-policy receipts; deserialization throws TypeError for an unknown receipt profile.",
+        "pattern": "polymorphic-discriminator-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The merge-flow model hunks show the narrowed union and explicit throwing default.",
+        "symbols": [
+          "AgentPolicyEvaluationReceiptUnion",
+          "agentPolicyEvaluationReceiptUnionDeserializer"
+        ],
+        "evidence": [
+          {
+            "id": "261cc824870e7d38ee353c1a994f0c0eef014a6afb400eeaad0ed76ab2cda88d",
+            "startLine": 1409,
+            "endLine": 1413
+          },
+          {
+            "id": "02a6edb3926429e8fd88c0d287a98668f3583d556e00964a0eebb956568700af",
+            "startLine": 1420,
+            "endLine": 1424
+          }
+        ]
+      },
+      {
+        "key": "418ca60a5ada0eb4837c76bc8c8fa885b585672111af17015c2fb43b27da599a",
+        "category": "Model overrides",
+        "subtype": "Separate blocklist item input from service output",
+        "explanation": "AddOrUpdateBlocklistItemsOptions uses TextBlocklistItemInput[], and the item serializer accepts that input type with description, text and isRegex fields. The separate TextBlocklistItem output has a required readonly blocklistItemId. Callers need not provide an output identifier to submit an item.",
+        "pattern": "model-type-replacement",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The edited src model hunks introduce the separate input model and retarget both the request property and serializer.",
+        "symbols": [
+          "TextBlocklistItemInput",
+          "TextBlocklistItem",
+          "AddOrUpdateBlocklistItemsOptions",
+          "textBlocklistItemSerializer"
+        ],
+        "evidence": [
+          {
+            "id": "5341d74754206dc296ea93f5cfd63a530f6e0011a67ad80efb0106ef200651f2",
+            "startLine": 1774,
+            "endLine": 1789
+          },
+          {
+            "id": "4076c4858d10fa26974406fbe5dfb72c43360ba083fc5799369f7cb1c5f2948f",
+            "startLine": 1798,
+            "endLine": 1802
+          },
+          {
+            "id": "64cd3e52731df6dd18a2d0e4fbb90362b13c76c00ff493fdb525078cb388e2b2",
+            "startLine": 1805,
+            "endLine": 1825
+          }
+        ]
+      },
+      {
+        "key": "656c892c8afe97eebb626185ee63cfa3d16afec9df87170626443760b6485122",
+        "category": "Model overrides",
+        "subtype": "Options-named request models",
+        "explanation": "The edited API uses DetectOptions with content, AddOrUpdateBlocklistItemsOptions with blocklistItems, CreateOrUpdateTextBlocklistOptions with description, and RemoveBlocklistItemsOptions with blocklistItemIds. Their serializers and operation signatures use these Options names. The create/update operation keeps that body separate from optionalParams and PATCHes its serialized description as application/merge-patch+json. The supplied excerpts do not identify the previous generated names.",
+        "pattern": "model-type-rename",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The merge-flow src hunks consistently change the named request declarations, serializers and consumers. This finding covers the coordinated naming surface, not generated HTTP dispatch or unrelated options defaults.",
+        "symbols": [
+          "DetectOptions",
+          "AddOrUpdateBlocklistItemsOptions",
+          "CreateOrUpdateTextBlocklistOptions",
+          "RemoveBlocklistItemsOptions"
+        ],
+        "evidence": [
+          {
+            "id": "759f36d539ff9c81d6cc90946cd83c0ad03760496947b1153dcfa754b19358a5",
+            "startLine": 1668,
+            "endLine": 1675
+          },
+          {
+            "id": "5341d74754206dc296ea93f5cfd63a530f6e0011a67ad80efb0106ef200651f2",
+            "startLine": 1774,
+            "endLine": 1783
+          },
+          {
+            "id": "8220d0f2e0d62ea7e98a651cf6642a350ff33fb2d8b2078eabeec06d8068d953",
+            "startLine": 1859,
+            "endLine": 1869
+          },
+          {
+            "id": "b9caf6526ef656228b2d898ac609ca9fdeff0088445750a066e8e2bc3c34fe28",
+            "startLine": 1920,
+            "endLine": 1929
+          },
+          {
+            "id": "38906135f04d448c56db564dd5b0388762546047d1c2aae92cbfdf9b53704817",
+            "startLine": 329,
+            "endLine": 350
+          }
+        ]
+      },
+      {
+        "key": "5c98fd7522385479300857a6f2b14d686ec720ac7c176ff008c91c3aee4c46ef",
+        "category": "Pagination",
+        "subtype": "Propagate page size and request options to every page",
+        "explanation": "The item-list pager maps byPage.maxPageSize to maxpagesize for the initial request and passes the page-size parameter name into the paging helper. The helper carries maxPageSize through iteration, rewrites that query parameter on continuation links while retaining the path/query/fragment, and converts requestOptions for continuation GET or POST calls. Related list calls pass request options into the helper.",
+        "pattern": "next-link-handling",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The src paging excerpts show added page-size parameters and forwarding through the iterator and continuation request construction, plus the operation-side integration. This is not a finding for the unchanged pager scaffold.",
+        "symbols": [
+          "listTextBlocklistItems",
+          "buildPagedAsyncIterator",
+          "getPageAsyncIterator"
+        ],
+        "evidence": [
+          {
+            "id": "ab4657dfe8d7807cc23e595d6d58d7ddc1fdbe21bcbfc8c2ff2266ccd8737265",
+            "startLine": 183,
+            "endLine": 200
+          },
+          {
+            "id": "26066dee3c2ddaf341283c07d31c689a920d42ea61f92b93cbadb8f419aaf585",
+            "startLine": 132,
+            "endLine": 140
+          },
+          {
+            "id": "8ed5dd41cf2d7d2de720a2587691b977e8bf18784adc587d70de90afb8472a4c",
+            "startLine": 116,
+            "endLine": 139
+          },
+          {
+            "id": "7e0cb64b78e47e1037e97b5aad4c437b9d066b8540e55acffa0b1cebf6d35246",
+            "startLine": 147,
+            "endLine": 152
+          },
+          {
+            "id": "1cffce7b6bc63018b7b916422adcc4f35831963015605a16a35e03e3c9a659b7",
+            "startLine": 203,
+            "endLine": 213
+          },
+          {
+            "id": "377ac521d9e4985de895565ff7781255022cc7a29bb86be91461d179dee52406",
+            "startLine": 215,
+            "endLine": 221
+          }
+        ]
+      },
+      {
+        "key": "bf8cd1d992b65409003ce42d75e5f559afac22ae42042fbf2cdc680a54352336",
+        "category": "LRO / polling",
+        "subtype": "Reject canceled final results",
+        "explanation": "The polling helper's processResult callback throws Error('Operation was canceled') when state.status is canceled; otherwise it delegates response processing. It does not silently deserialize a canceled operation as a successful result.",
+        "pattern": "lro-poller",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The edited src polling hunk adds a state-aware final-result callback with an explicit cancellation branch, rather than merely containing a generated poller.",
+        "symbols": [
+          "processResult"
+        ],
+        "evidence": [
+          {
+            "id": "b1d3275f77def12978881a62d1e3edda3cde1f3abbf584dbd856cc132dfd3094",
+            "startLine": 104,
+            "endLine": 109
+          }
+        ]
+      },
+      {
+        "key": "8c4dc70da38f365bf5b56a76034d4be66f8b4afd2cd51c062fc5806a9366f30e",
+        "category": "Serialization",
+        "subtype": "Preserve special dictionary keys as own properties",
+        "explanation": "serializeRecord excludes configured keys and undefined values, applies an optional value serializer, and installs each remaining key with Object.defineProperty as an enumerable writable configurable own property. In particular, __proto__ is data rather than a prototype setter invocation.",
+        "pattern": "model-json-serialization",
+        "generatorAddressable": "yes",
+        "handwrittenRationale": "The supplied src helper excerpt contains the explicit defineProperty implementation in the edited merge-flow evidence, not a generic inference from a serializer name.",
+        "symbols": [
+          "serializeRecord"
+        ],
+        "evidence": [
+          {
+            "id": "81a0580a88e835dd0c2a286e705524571954ad24c65e20fa5b841cb950b1d684",
+            "startLine": 9,
+            "endLine": 24
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "3fed8ad97cdad23346c39d8ecfbfb561bdeedf52b02d055680dfa2653f3562aa",
+        "status": "inconclusive",
+        "reason": "The supplied src operation excerpt defines a non-null object error-envelope guard (lines 44–54), and the non-200 branch conditionally deserializes the response body into RestError.details (lines 86–91). This is an error-detail conversion, not a retry or the ordinary POST. However, the request supplies neither the package's JavaScript layout nor a generated-vs-src comparison; evidence kind is unknown, so authored provenance is unproved."
+      },
+      {
+        "key": "c878fe5c4b56836d0f016aeeca082036dd010802f31bb1156c4e22b2ba563f8a",
+        "status": "inconclusive",
+        "reason": "The supplied model excerpts show an interception-point switch over the context union (lines 404–410) and an explicit TypeError on its default branch (lines 433–437). The observable behavior rejects unknown variants, but no package layout or generated counterpart establishes that this switch is an authored change; evidence kind is unknown."
+      },
+      {
+        "key": "644146735c9a6ee4d35e284ad3e82ae12d42cca6ed325b35281e820128e70264",
+        "status": "inconclusive",
+        "reason": "Across the eight cited context serializers, each excerpt computes a serialized payload and assigns that value to target and its interception-specific field (for example lines 808–821, 848–864, 891–909, 1019–1031 and 1101–1113). This is distinct observable wire shaping, not evidence of host-side validation or hashing. The request lacks package layout and a generated counterpart, however, so it cannot establish that this behavior was authored rather than emitted."
+      },
+      {
+        "key": "c66e32a84590c0e348e90737921ed6560016367d54352b2fe52d5a8e8f286455",
+        "status": "inconclusive",
+        "reason": "The union excerpt lists the three verdict variants (lines 1186–1190) and the deserializer explicitly throws for an unrecognized decision (lines 1198–1202). This is a separate discriminator from the interception-point and receipt-profile switches, but its authored provenance cannot be established without package layout or a generated counterpart; evidence kind is unknown."
+      },
+      {
+        "key": "00c2521af183f2d9c04ad1edf35ada36ec793c0ac427d097d64fea9ec70e8a6f",
+        "status": "inconclusive",
+        "reason": "The supplied union excerpt names the two receipt types (lines 1409–1413), while the receipt deserializer throws for an unknown profile (lines 1420–1424). This is a separate discriminator, not receipt verification. Its authored provenance cannot be established without package layout or a generated counterpart; evidence kind is unknown."
+      },
+      {
+        "key": "418ca60a5ada0eb4837c76bc8c8fa885b585672111af17015c2fb43b27da599a",
+        "status": "inconclusive",
+        "reason": "The supplied snippets do show a request property typed TextBlocklistItemInput[] and a separate output item with readonly blocklistItemId (lines 1774–1789 and 1805–1825). They do not show the generated counterpart or establish whether the split was an authored src edit rather than newer generated model content not merged consistently. The rationale's assertion that the hunks introduce and retarget this type is therefore unproved; do not count it as a customization yet."
+      },
+      {
+        "key": "656c892c8afe97eebb626185ee63cfa3d16afec9df87170626443760b6485122",
+        "status": "inconclusive",
+        "reason": "The excerpts show options-named bodies and serializers (for example models lines 1668–1675, 1774–1783, 1859–1869, 1920–1929) and the create/update PATCH call (operations lines 329–350). No previous generated names or generated-vs-src comparison is supplied, so an actual rename and its authorship cannot be established. The PATCH content type itself is ordinary operation dispatch, not evidence of an authored rename."
+      },
+      {
+        "key": "5c98fd7522385479300857a6f2b14d686ec720ac7c176ff008c91c3aee4c46ef",
+        "status": "inconclusive",
+        "reason": "The src snippets show maxPageSize mapped to maxpagesize (operation lines 183–200), continuation-link query rewriting and request-option forwarding (helper lines 116–139), and page iteration (lines 203–221). But the supplied request has no generated counterpart for this helper: if those helpers/parameters are newer on the generated side and missing from src, that is a probable missed merge, not a customization. The excerpts alone cannot assign authorship to this broad paging behavior; the normal pager loop is not itself a finding."
+      },
+      {
+        "key": "bf8cd1d992b65409003ce42d75e5f559afac22ae42042fbf2cdc680a54352336",
+        "status": "inconclusive",
+        "reason": "The cited polling callback at lines 104–109 explicitly throws when state.status is canceled and otherwise processes the final response. This is the specific observed cancellation behavior, not a finding about poller construction. Without the package layout or generated counterpart, the request does not establish that this branch is an authored edit; evidence kind is unknown."
+      },
+      {
+        "key": "8c4dc70da38f365bf5b56a76034d4be66f8b4afd2cd51c062fc5806a9366f30e",
+        "status": "inconclusive",
+        "reason": "The helper excerpt at lines 9–24 does use Object.defineProperty to preserve keys such as __proto__ as own data properties while excluding configured or undefined values. However its evidence kind is unknown, the request does not establish that this complete helper is src-only or --skip, and no generated copy is provided. A full-looking excerpt alone does not establish handwritten provenance or whether this is ordinary emitter helper behavior."
+      }
+    ],
+    "omissions": [
+      {
+        "key": "291bb8cb45bf48258a479ae76e9d22dc04194dd5ca24601b2f47b7842aa9e341",
+        "category": "LRO / polling",
+        "subtype": "Possible poller-state restoration",
+        "explanation": "A poller restoration helper reads serializedState.config and extracts initialRequestUrl, requestMethod and metadata; the supplied excerpt stops before showing how those values are used. This is an unaccounted candidate for rehydrating a saved poller, not a confirmed customization.",
+        "pattern": "lro-continuation-token",
+        "generatorAddressable": "unclear",
+        "handwrittenRationale": "Only src/contentProvenance/restorePollerHelpers.ts lines 40–42 are supplied for this candidate; neither the helper's reconstruction behavior nor its generated-vs-src provenance is established.",
+        "symbols": [
+          "deserializeState"
+        ],
+        "evidence": [
+          {
+            "id": "5c9674094a0d7b5edbd201886902a8d68627c465cc0065a6b532f0bb9bbbb63d",
+            "startLine": 40,
+            "endLine": 42
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "The request contains partial coverage: 118 discovered files, 60 eligible files and 93 captured evidence excerpts. These are changed src hunks with three context lines, not complete source files; omitted bodies cannot be reconstructed.",
+      "The evidence and customize script indicate package-level generated/ merge flow, not a src/generated/ wrapper. Evidence kinds are unknown and no generated comparator, recorded layout provenance or historical baseline is supplied. Handwritten attribution is restricted to substantive edits evident in these merge hunks; exact old names and whether some apparent edits reflect generator drift remain uncertain.",
+      "The Options-named request surface is visible, but previous generated type names are not supplied. No earlier-release API preservation is established; no backward-compatibility finding is asserted.",
+      "KnownVersions defaults appear throughout route construction, but without the baseline the excerpts do not establish changed API-version values versus equivalent enum spelling. The ordinary POST/GET/PATCH calls and detect poller scaffold are not counted as separate HTTP, auth or LRO customizations.",
+      "The restorePoller signature evidence is an excerpt, not established source-only evidence; it changes generic function typing but does not show restore behavior. Re-exports, type-only import differences, blank lines, harmless union formatting and isolated model documentation/nullability context are not counted.",
+      "No generated-only helpers or omitted generated parameters are included from which to establish a probable missed merge. A missed merge cannot be ruled out from this request; missing source/history is not inferred.",
+      "README receipt verification and its hashing example are documentation, not evidence that the SDK verifies receipts or enforces policies. No crypto/signing or policy enforcement customization is asserted.",
+      "The request supplies 93 bounded source excerpts and partial coverage (118 discovered, 60 eligible, 93 captured), not full SDK files or a generated-vs-src comparison; evidence kind is unknown throughout. The JavaScript guidelines describe how edited src evidence would be bounded in a merge-flow package, but this request does not establish that the package uses that layout or identify which individual nearby lines were edits. Formatting-only differences and generated behavior must not be counted.",
+      "No explicit jsLayout, jsGeneratedRule, source-only/--skip declaration or generated-side snippets are supplied. Therefore option/model naming, input/output model separation, full-looking serializeRecord, and newer-looking paging helpers cannot be verified as authored changes; a generated-newer/source-older discrepancy would indicate a missed merge instead. No specific missed merge can be confirmed from the supplied single-sided excerpts.",
+      "Generated-looking API-version defaults, normal blocklist HTTP calls, ordinary pageable and LRO scaffolding, import/export lists, comments, and README statements are not independently counted. The cited AgentWarning, AgentEvidence and AacsSubjectRole declarations alone do not establish authored model overrides or runtime enforcement; the restore-poller candidate lacks its operative body.",
+      "The decisions describe only the cited candidate behaviors; missing layout and generated comparisons and limited excerpt boundaries preclude confirmation of handwritten provenance or claims about earlier generated names, unseen helper implementations, complete package coverage or historical intent."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/api/operations.ts",
+      "startLine": 6,
+      "endLine": 420,
+      "provenance": "JavaScript edits to a generated file: 41 changed lines, 30 places with generated code removed",
+      "contentHash": "db4bede88894169f7ca13f2d056b580afe41c3173dc1dbd141e3d6a238f3ca3b"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/blocklist/blocklistClient.ts",
+      "startLine": 6,
+      "endLine": 116,
+      "provenance": "JavaScript edits to a generated file: 6 changed lines, 5 places with generated code removed",
+      "contentHash": "5e8fb64c811a57a06d78b217177e209ae88550cd60dba5004ca1f9ffc7269b53"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/api/operations.ts",
+      "startLine": 6,
+      "endLine": 119,
+      "provenance": "JavaScript edits to a generated file: 11 changed lines, 9 places with generated code removed",
+      "contentHash": "98197cd2f1dbc92075a1b859f2c75e02a22db83be844c7a460c64e52f5cc67b0"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/contentProvenanceClient.ts",
+      "startLine": 10,
+      "endLine": 46,
+      "provenance": "JavaScript edits to a generated file: 2 changed lines, 2 places with generated code removed",
+      "contentHash": "de882ffe97e713bd0b795d255e260167715c88fd004b9a32149327082d4d912b"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentProvenance/restorePollerHelpers.ts",
+      "startLine": 39,
+      "endLine": 39,
+      "provenance": "JavaScript edits to a generated file: 1 changed line, 1 place with generated code removed",
+      "contentHash": "8a5c0a31feeb4945b834326fc518ee0188db2cff9e340e2543655fb8e42be786"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/contentSafety/api/operations.ts",
+      "startLine": 6,
+      "endLine": 258,
+      "provenance": "JavaScript edits to a generated file: 23 changed lines, 11 places with generated code removed",
+      "contentHash": "57eef3c1c19584ff55f8d2010fa1b9879f8f404be2b9d67bcaaa3681f0c12ae3"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/index.ts",
+      "startLine": 92,
+      "endLine": 107,
+      "provenance": "JavaScript edits to a generated file: 5 changed lines, 3 places with generated code removed",
+      "contentHash": "23f178ade83c980741fc0f542129f03abceafae4b8f7a5aef88e3f52afee4bd5"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/index.ts",
+      "startLine": 85,
+      "endLine": 100,
+      "provenance": "JavaScript edits to a generated file: 5 changed lines, 3 places with generated code removed",
+      "contentHash": "d0b4d0bdf40807463481dacf6d8bd85c49a45766a5258e62793494601dab09f8"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/models/models.ts",
+      "startLine": 407,
+      "endLine": 1926,
+      "provenance": "JavaScript edits to a generated file: 68 changed lines, 38 places with generated code removed",
+      "contentHash": "57aefea397ee8cc43df0b6aecda18625787f83f3a8862bc8324760031bd76924"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pagingHelpers.ts",
+      "startLine": 4,
+      "endLine": 218,
+      "provenance": "JavaScript edits to a generated file: 36 changed lines, 11 places with generated code removed",
+      "contentHash": "7c9ac9d4cdfa3993163aa313ce869f2a7e17c45e0d6b3d6e55a4dd60a9f97733"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/pollingHelpers.ts",
+      "startLine": 104,
+      "endLine": 107,
+      "provenance": "JavaScript edits to a generated file: 4 changed lines, 1 place with generated code removed",
+      "contentHash": "f07d231d00ac0f72b0b2b42073df41cc3c929089e404b9240947e5cf398860b7"
+    },
+    {
+      "path": "sdk/contentsafety/ai-content-safety/src/static-helpers/serialization/serialize-record.ts",
+      "startLine": 4,
+      "endLine": 22,
+      "provenance": "JavaScript edits to a generated file: 13 changed lines, 5 places with generated code removed",
+      "contentHash": "3932fd4b77aaaa03a288772669d585a6df440f8162bfec0f03c0bdb06d95b7f2"
+    }
+  ]
+}

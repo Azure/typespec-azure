@@ -1,0 +1,973 @@
+{
+  "schemaVersion": 1,
+  "id": "4ae70519-848b-4882-9849-8c785707a78e",
+  "observedAt": "2026-12-16T20:44:25.760Z",
+  "identity": "dotnet:azure.resourcemanager.authorization:module-v1",
+  "target": {
+    "language": "dotnet",
+    "package": "Azure.ResourceManager.Authorization",
+    "moduleMajor": 1,
+    "repo": "Azure/azure-sdk-for-net",
+    "root": "sdk/authorization/Azure.ResourceManager.Authorization"
+  },
+  "commit": "eb19700303aa6a4c453864505e8ed1ef9cdf462f",
+  "provenance": {
+    "origin": "public-github",
+    "collectorVersion": "4",
+    "dotnetGeneratedRule": "folder",
+    "reader": "git",
+    "packageTree": "5b526e9629880646fc0cb1945ab4b3afaf88bfda"
+  },
+  "coverage": {
+    "status": "partial",
+    "discoveredFiles": 642,
+    "eligibleFiles": 582,
+    "capturedFiles": 6,
+    "skipped": [
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationExtensions.cs",
+        "reason": "Review budget; only lines 1-362 sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationArmResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationResourceGroupResource.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/AuthorizationClassicAdministrator.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/PolicyAssignmentProperties.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleAssignmentCreateOrUpdateContent.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPolicyNotificationRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPolicyRule.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPrincipalType.cs",
+        "reason": "Review budget; not sent for review"
+      },
+      {
+        "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/RoleAssignmentResource.cs",
+        "reason": "Review budget; not sent for review"
+      }
+    ],
+    "errors": [],
+    "note": "Configured package root only; bounded source-file extraction, not exhaustive customization discovery. Empty results do not prove absence."
+  },
+  "evidence": [
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationExtensions.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\nusing Azure.ResourceManager.Authorization.Mocking;\nusing Azure.ResourceManager.Authorization.Models;\nusing Azure.ResourceManager.Resources;\n\nnamespace Azure.ResourceManager.Authorization\n{\n    public static partial class AuthorizationExtensions\n    {\n        // Retain the shipped GA ResourceGroupResource permissions API alongside the generated ArmClient scope extensions.\n\n        /// <summary>\n        /// Gets all permissions the caller has for a resource.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/permissions</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AzurePermissionsForResource_List</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2022-04-01</description>\n        /// </item>\n        /// </list>\n        /// <item>\n        /// <term>Mocking</term>\n        /// <description>To mock this method, please mock <see cref=\"MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResources(string,string,string,string,CancellationToken)\"/> instead.</description>\n        /// </item>\n        /// </summary>\n        /// <param name=\"resourceGroupResource\"> The <see cref=\"ResourceGroupResource\" /> instance the method will execute against. </param>\n        /// <param name=\"resourceProviderNamespace\"> The namespace of the resource provider. </param>\n        /// <param name=\"parentResourcePath\"> The parent resource identity. </param>\n        /// <param name=\"resourceType\"> The resource type of the resource. </param>\n        /// <param name=\"resourceName\"> The name of the resource to get the permissions for. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceGroupResource\"/>, <paramref name=\"resourceProviderNamespace\"/>, <paramref name=\"parentResourcePath\"/>, <paramref name=\"resourceType\"/> or <paramref name=\"resourceName\"/> is null. </exception>\n        /// <returns> An async collection of <see cref=\"RoleDefinitionPermission\"/> that may take multiple service requests to iterate over. </returns>\n        public static AsyncPageable<RoleDefinitionPermission> GetAzurePermissionsForResourcesAsync(this ResourceGroupResource resourceGroupResource, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));\n\n            return GetMockableAuthorizationResourceGroupResource(resourceGroupResource).GetAzurePermissionsForResourcesAsync(resourceProviderNamespace, parentResourcePath, resourceType, resourceName, cancellationToken);\n        }\n\n        /// <summary>\n        /// Gets all permissions the caller has for a resource.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term>Request Path</term>\n        /// <description>/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{parentResourcePath}/{resourceType}/{resourceName}/providers/Microsoft.Authorization/permissions</description>\n        /// </item>\n        /// <item>\n        /// <term>Operation Id</term>\n        /// <description>AzurePermissionsForResource_List</description>\n        /// </item>\n        /// <item>\n        /// <term>Default Api Version</term>\n        /// <description>2022-04-01</description>\n        /// </item>\n        /// </list>\n        /// <item>\n        /// <term>Mocking</term>\n        /// <description>To mock this method, please mock <see cref=\"MockableAuthorizationResourceGroupResource.GetAzurePermissionsForResources(string,string,string,string,CancellationToken)\"/> instead.</description>\n        /// </item>\n        /// </summary>\n        /// <param name=\"resourceGroupResource\"> The <see cref=\"ResourceGroupResource\" /> instance the method will execute against. </param>\n        /// <param name=\"resourceProviderNamespace\"> The namespace of the resource provider. </param>\n        /// <param name=\"parentResourcePath\"> The parent resource identity. </param>\n        /// <param name=\"resourceType\"> The resource type of the resource. </param>\n        /// <param name=\"resourceName\"> The name of the resource to get the permissions for. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        /// <exception cref=\"ArgumentException\"> <paramref name=\"resourceName\"/> is an empty string, and was expected to be non-empty. </exception>\n        /// <exception cref=\"ArgumentNullException\"> <paramref name=\"resourceGroupResource\"/>, <paramref name=\"resourceProviderNamespace\"/>, <paramref name=\"parentResourcePath\"/>, <paramref name=\"resourceType\"/> or <paramref name=\"resourceName\"/> is null. </exception>\n        /// <returns> A collection of <see cref=\"RoleDefinitionPermission\"/> that may take multiple service requests to iterate over. </returns>\n        public static Pageable<RoleDefinitionPermission> GetAzurePermissionsForResources(this ResourceGroupResource resourceGroupResource, string resourceProviderNamespace, string parentResourcePath, string resourceType, string resourceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(resourceGroupResource, nameof(resourceGroupResource));\n\n            return GetMockableAuthorizationResourceGroupResource(resourceGroupResource).GetAzurePermissionsForResources(resourceProviderNamespace, parentResourcePath, resourceType, resourceName, cancellationToken);\n        }\n\n        // AutoRest exposed roleDefinitionId as ResourceIdentifier while TypeSpec generates the service's string name.\n        // These hidden overloads restore the shipped signatures and forward to the generated string methods.\n\n        /// <inheritdoc cref=\"GetAuthorizationRoleDefinition(ArmClient, ResourceIdentifier, string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetAuthorizationRoleDefinition(ResourceIdentifier scope, string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        [ForwardsClientCalls]\n        public static Response<AuthorizationRoleDefinitionResource> GetAuthorizationRoleDefinition(this ArmClient client, ResourceIdentifier scope, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return GetMockableAuthorizationArmClient(client).GetAuthorizationRoleDefinition(scope, roleDefinitionId, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetAuthorizationRoleDefinitionAsync(ArmClient, ResourceIdentifier, string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetAuthorizationRoleDefinitionAsync(ResourceIdentifier scope, string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        [ForwardsClientCalls]\n        public static async Task<Response<AuthorizationRoleDefinitionResource>> GetAuthorizationRoleDefinitionAsync(this ArmClient client, ResourceIdentifier scope, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await GetMockableAuthorizationArmClient(client).GetAuthorizationRoleDefinitionAsync(scope, roleDefinitionId, cancellationToken).ConfigureAwait(false);\n        }\n\n        // The management generator omits generic ArmResource extensions.\n        // This block restores the shipped generic ArmResource extension surface through the matching mockable type.\n\n        private static MockableAuthorizationArmResource GetMockableAuthorizationArmResource(ArmResource resource)\n        {\n            return resource.GetCachedClient(client => new MockableAuthorizationArmResource(client, resource.Id));\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetAuthorizationRoleDefinitions()\"/>\n        public static AuthorizationRoleDefinitionCollection GetAuthorizationRoleDefinitions(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetAuthorizationRoleDefinitions();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetAuthorizationRoleDefinition(ResourceIdentifier, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<AuthorizationRoleDefinitionResource> GetAuthorizationRoleDefinition(this ArmResource armResource, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetAuthorizationRoleDefinition(roleDefinitionId, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetAuthorizationRoleDefinitionAsync(ResourceIdentifier, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<AuthorizationRoleDefinitionResource>> GetAuthorizationRoleDefinitionAsync(this ArmResource armResource, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetAuthorizationRoleDefinitionAsync(roleDefinitionId, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetDenyAssignments()\"/>\n        public static DenyAssignmentCollection GetDenyAssignments(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetDenyAssignments();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetDenyAssignment(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<DenyAssignmentResource> GetDenyAssignment(this ArmResource armResource, string denyAssignmentId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetDenyAssignment(denyAssignmentId, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetDenyAssignmentAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<DenyAssignmentResource>> GetDenyAssignmentAsync(this ArmResource armResource, string denyAssignmentId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetDenyAssignmentAsync(denyAssignmentId, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignments()\"/>\n        public static RoleAssignmentCollection GetRoleAssignments(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignments();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignment(string, string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleAssignmentResource> GetRoleAssignment(this ArmResource armResource, string roleAssignmentName, string tenantId = null, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignment(roleAssignmentName, tenantId, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentAsync(string, string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleAssignmentResource>> GetRoleAssignmentAsync(this ArmResource armResource, string roleAssignmentName, string tenantId = null, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentAsync(roleAssignmentName, tenantId, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentSchedules()\"/>\n        public static RoleAssignmentScheduleCollection GetRoleAssignmentSchedules(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentSchedules();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentSchedule(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleAssignmentScheduleResource> GetRoleAssignmentSchedule(this ArmResource armResource, string roleAssignmentScheduleName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentSchedule(roleAssignmentScheduleName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleAssignmentScheduleResource>> GetRoleAssignmentScheduleAsync(this ArmResource armResource, string roleAssignmentScheduleName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleAsync(roleAssignmentScheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleInstances()\"/>\n        public static RoleAssignmentScheduleInstanceCollection GetRoleAssignmentScheduleInstances(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleInstances();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleInstance(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleAssignmentScheduleInstanceResource> GetRoleAssignmentScheduleInstance(this ArmResource armResource, string roleAssignmentScheduleInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleInstance(roleAssignmentScheduleInstanceName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleInstanceAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleAssignmentScheduleInstanceResource>> GetRoleAssignmentScheduleInstanceAsync(this ArmResource armResource, string roleAssignmentScheduleInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleInstanceAsync(roleAssignmentScheduleInstanceName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleRequests()\"/>\n        public static RoleAssignmentScheduleRequestCollection GetRoleAssignmentScheduleRequests(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleRequests();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleRequest(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleAssignmentScheduleRequestResource> GetRoleAssignmentScheduleRequest(this ArmResource armResource, string roleAssignmentScheduleRequestName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleRequest(roleAssignmentScheduleRequestName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleAssignmentScheduleRequestAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleAssignmentScheduleRequestResource>> GetRoleAssignmentScheduleRequestAsync(this ArmResource armResource, string roleAssignmentScheduleRequestName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleAssignmentScheduleRequestAsync(roleAssignmentScheduleRequestName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilitySchedules()\"/>\n        public static RoleEligibilityScheduleCollection GetRoleEligibilitySchedules(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilitySchedules();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilitySchedule(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleEligibilityScheduleResource> GetRoleEligibilitySchedule(this ArmResource armResource, string roleEligibilityScheduleName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilitySchedule(roleEligibilityScheduleName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleEligibilityScheduleResource>> GetRoleEligibilityScheduleAsync(this ArmResource armResource, string roleEligibilityScheduleName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleAsync(roleEligibilityScheduleName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleInstances()\"/>\n        public static RoleEligibilityScheduleInstanceCollection GetRoleEligibilityScheduleInstances(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleInstances();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleInstance(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleEligibilityScheduleInstanceResource> GetRoleEligibilityScheduleInstance(this ArmResource armResource, string roleEligibilityScheduleInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleInstance(roleEligibilityScheduleInstanceName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleInstanceAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleEligibilityScheduleInstanceResource>> GetRoleEligibilityScheduleInstanceAsync(this ArmResource armResource, string roleEligibilityScheduleInstanceName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleInstanceAsync(roleEligibilityScheduleInstanceName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleRequests()\"/>\n        public static RoleEligibilityScheduleRequestCollection GetRoleEligibilityScheduleRequests(this ArmResource armResource)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleRequests();\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleRequest(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static Response<RoleEligibilityScheduleRequestResource> GetRoleEligibilityScheduleRequest(this ArmResource armResource, string roleEligibilityScheduleRequestName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleRequest(roleEligibilityScheduleRequestName, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleEligibilityScheduleRequestAsync(string, CancellationToken)\"/>\n        [ForwardsClientCalls]\n        public static async Task<Response<RoleEligibilityScheduleRequestResource>> GetRoleEligibilityScheduleRequestAsync(this ArmResource armResource, string roleEligibilityScheduleRequestName, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(armResource, nameof(armResource));\n\n            return await GetMockableAuthorizationArmResource(armResource).GetRoleEligibilityScheduleRequestAsync(roleEligibilityScheduleRequestName, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"MockableAuthorizationArmResource.GetRoleManagementPolicies()\"/>",
+      "contentHash": "0dd84302393ec5407ae27b264520f54a69294b7498eab0c69b6d1d2acc997a08",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationExtensions.cs",
+      "startLine": 1,
+      "endLine": 362,
+      "kind": "handwritten-marker",
+      "excerpt": true,
+      "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationProviderOperationsMetadataData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\nusing Azure.ResourceManager.Models;\n\nnamespace Azure.ResourceManager.Authorization\n{\n    // The TypeSpec-generated model lost the ResourceData inheritance shipped by the GA SDK.\n    // Restore it through this partial declaration to preserve base-type compatibility.\n    public partial class AuthorizationProviderOperationsMetadataData : ResourceData\n    {\n    }\n}\n",
+      "contentHash": "c9a3f74ce3a09d7a18d9b73de69b83f7e92d1a599718b41ebd7a7351512ccc24",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationProviderOperationsMetadataData.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "kind": "handwritten-marker",
+      "id": "f9b3951b0c14f82133d441fd29775a667172e286bc00d855c790ea7ad6a65d8e"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionCollection.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// AutoRest mapped roleDefinitionId to ResourceIdentifier although the service parameter is a name string.\n// These hidden obsolete overloads preserve GA compatibility and forward to the generated string APIs.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.Authorization\n{\n    public partial class AuthorizationRoleDefinitionCollection\n    {\n        /// <inheritdoc cref=\"CreateOrUpdate(WaitUntil, string, AuthorizationRoleDefinitionData, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use CreateOrUpdate(WaitUntil waitUntil, string roleDefinitionId, AuthorizationRoleDefinitionData data, CancellationToken cancellationToken = default) instead.\")]\n        public virtual ArmOperation<AuthorizationRoleDefinitionResource> CreateOrUpdate(WaitUntil waitUntil, ResourceIdentifier roleDefinitionId, AuthorizationRoleDefinitionData data, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return CreateOrUpdate(waitUntil, roleDefinitionId.ToString(), data, cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"CreateOrUpdateAsync(WaitUntil, string, AuthorizationRoleDefinitionData, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use CreateOrUpdateAsync(WaitUntil waitUntil, string roleDefinitionId, AuthorizationRoleDefinitionData data, CancellationToken cancellationToken = default) instead.\")]\n        public virtual async Task<ArmOperation<AuthorizationRoleDefinitionResource>> CreateOrUpdateAsync(WaitUntil waitUntil, ResourceIdentifier roleDefinitionId, AuthorizationRoleDefinitionData data, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await CreateOrUpdateAsync(waitUntil, roleDefinitionId.ToString(), data, cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"Exists(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use Exists(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual Response<bool> Exists(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return Exists(roleDefinitionId.ToString(), cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"ExistsAsync(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use ExistsAsync(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual async Task<Response<bool>> ExistsAsync(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await ExistsAsync(roleDefinitionId.ToString(), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"Get(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use Get(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual Response<AuthorizationRoleDefinitionResource> Get(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return Get(roleDefinitionId.ToString(), cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetAsync(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetAsync(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual async Task<Response<AuthorizationRoleDefinitionResource>> GetAsync(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await GetAsync(roleDefinitionId.ToString(), cancellationToken).ConfigureAwait(false);\n        }\n\n        /// <inheritdoc cref=\"GetIfExists(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetIfExists(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual NullableResponse<AuthorizationRoleDefinitionResource> GetIfExists(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return GetIfExists(roleDefinitionId.ToString(), cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetIfExistsAsync(string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetIfExistsAsync(string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        public virtual async Task<NullableResponse<AuthorizationRoleDefinitionResource>> GetIfExistsAsync(ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await GetIfExistsAsync(roleDefinitionId.ToString(), cancellationToken).ConfigureAwait(false);\n        }\n    }\n}\n",
+      "contentHash": "044316a1987052b121b99b8bdcf6075665509a061581d2cea29e2c4e27ce1d59",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionCollection.cs",
+      "startLine": 1,
+      "endLine": 99,
+      "kind": "handwritten-marker",
+      "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionResource.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// AutoRest mapped roleDefinitionId to ResourceIdentifier although the service parameter is a name string.\n// This hidden obsolete overload preserves GA compatibility and forwards to the generated string API.\n// The management generator intentionally emits resource DELETE operations without final results.\n// The custom DELETE methods restore the shipped generic operation and use this resource instance as its result.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure;\nusing Azure.Core;\nusing Azure.Core.Pipeline;\nusing Microsoft.TypeSpec.Generator.Customizations;\n\nnamespace Azure.ResourceManager.Authorization\n{\n    public partial class AuthorizationRoleDefinitionResource\n    {\n        /// <inheritdoc cref=\"CreateResourceIdentifier(string, string)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use CreateResourceIdentifier(string scope, string roleDefinitionId) instead.\")]\n        public static ResourceIdentifier CreateResourceIdentifier(string scope, ResourceIdentifier roleDefinitionId)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return CreateResourceIdentifier(scope, roleDefinitionId.ToString());\n        }\n\n        /// <summary>\n        /// Deletes a role definition.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> RoleDefinitions_Delete. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2022-05-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"AuthorizationRoleDefinitionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if the method should return after starting the operation. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual async Task<ArmOperation<AuthorizationRoleDefinitionResource>> DeleteAsync(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _roleDefinitionsClientDiagnostics.CreateScope(\"AuthorizationRoleDefinitionResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _roleDefinitionsRestClient.CreateDeleteRequest(Id.Parent.ToString(), Id.Name, context);\n                Response response = await Pipeline.ProcessMessageAsync(message, context).ConfigureAwait(false);\n                RequestUriBuilder uri = message.Request.Uri;\n                RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), \"None\", null, OperationFinalStateVia.OriginalUri.ToString());\n                AuthorizationArmOperation<AuthorizationRoleDefinitionResource> operation = new AuthorizationArmOperation<AuthorizationRoleDefinitionResource>(\n                    Response.FromValue(this, response),\n                    rehydrationToken);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    await operation.WaitForCompletionAsync(cancellationToken).ConfigureAwait(false);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n\n        /// <summary>\n        /// Deletes a role definition.\n        /// <list type=\"bullet\">\n        /// <item>\n        /// <term> Request Path. </term>\n        /// <description> /{scope}/providers/Microsoft.Authorization/roleDefinitions/{roleDefinitionId}. </description>\n        /// </item>\n        /// <item>\n        /// <term> Operation Id. </term>\n        /// <description> RoleDefinitions_Delete. </description>\n        /// </item>\n        /// <item>\n        /// <term> Default Api Version. </term>\n        /// <description> 2022-05-01-preview. </description>\n        /// </item>\n        /// <item>\n        /// <term> Resource. </term>\n        /// <description> <see cref=\"AuthorizationRoleDefinitionResource\"/>. </description>\n        /// </item>\n        /// </list>\n        /// </summary>\n        /// <param name=\"waitUntil\"> <see cref=\"WaitUntil.Completed\"/> if the method should wait to return until the long-running operation has completed on the service; <see cref=\"WaitUntil.Started\"/> if the method should return after starting the operation. </param>\n        /// <param name=\"cancellationToken\"> The cancellation token to use. </param>\n        public virtual ArmOperation<AuthorizationRoleDefinitionResource> Delete(WaitUntil waitUntil, CancellationToken cancellationToken = default)\n        {\n            using DiagnosticScope scope = _roleDefinitionsClientDiagnostics.CreateScope(\"AuthorizationRoleDefinitionResource.Delete\");\n            scope.Start();\n            try\n            {\n                RequestContext context = new RequestContext\n                {\n                    CancellationToken = cancellationToken\n                };\n                HttpMessage message = _roleDefinitionsRestClient.CreateDeleteRequest(Id.Parent.ToString(), Id.Name, context);\n                Response response = Pipeline.ProcessMessage(message, context);\n                RequestUriBuilder uri = message.Request.Uri;\n                RehydrationToken rehydrationToken = NextLinkOperationImplementation.GetRehydrationToken(RequestMethod.Delete, uri.ToUri(), uri.ToString(), \"None\", null, OperationFinalStateVia.OriginalUri.ToString());\n                AuthorizationArmOperation<AuthorizationRoleDefinitionResource> operation = new AuthorizationArmOperation<AuthorizationRoleDefinitionResource>(\n                    Response.FromValue(this, response),\n                    rehydrationToken);\n                if (waitUntil == WaitUntil.Completed)\n                {\n                    operation.WaitForCompletion(cancellationToken);\n                }\n                return operation;\n            }\n            catch (Exception e)\n            {\n                scope.Failed(e);\n                throw;\n            }\n        }\n    }\n}\n",
+      "contentHash": "016212613239a25e455a6e98b2e1c6bf54805e77ad54901bbe9020c80909cce6",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionResource.cs",
+      "startLine": 1,
+      "endLine": 140,
+      "kind": "handwritten-marker",
+      "id": "68c27fe16b1fed9f2352a29d420ba97ed0b785f624494a9037693fe44767a0da"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/DenyAssignmentData.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n#nullable disable\n\nusing System;\nusing System.Collections.Generic;\nusing System.ComponentModel;\nusing Azure.ResourceManager.Authorization.Models;\n\nnamespace Azure.ResourceManager.Authorization\n{\n    public partial class DenyAssignmentData\n    {\n        // The input/output model retains generated mutable IList<T> collections under new descriptive names.\n        // Hidden obsolete IReadOnlyList<T> wrappers preserve the shipped output-only API using the same backing collections without changing serialization.\n\n        /// <summary> An array of permissions that are denied by the deny assignment. </summary>\n        [WirePath(\"properties.permissions\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is deprecated and it will be removed in a future version. Please use DeniedPermissions instead.\")]\n        public IReadOnlyList<DenyAssignmentPermission> Permissions\n        {\n            get => DeniedPermissions as IReadOnlyList<DenyAssignmentPermission>;\n        }\n\n        /// <summary> Array of principals to which the deny assignment applies. </summary>\n        [WirePath(\"properties.principals\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is deprecated and it will be removed in a future version. Please use DeniedPrincipals instead.\")]\n        public IReadOnlyList<RoleManagementPrincipal> Principals\n        {\n            get => DeniedPrincipals as IReadOnlyList<RoleManagementPrincipal>;\n        }\n\n        /// <summary> Array of principals to which the deny assignment does not apply. </summary>\n        [WirePath(\"properties.excludePrincipals\")]\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"This property is deprecated and it will be removed in a future version. Please use ExcludedPrincipals instead.\")]\n        public IReadOnlyList<RoleManagementPrincipal> ExcludePrincipals\n        {\n            get => ExcludedPrincipals as IReadOnlyList<RoleManagementPrincipal>;\n        }\n    }\n}\n",
+      "contentHash": "05528d658ad5979c238595b04c7becc41110f6ebd20d94e4672318725b0eb73b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/DenyAssignmentData.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "kind": "handwritten-marker",
+      "id": "e92c2a9d5ff892c7ff5cc1bc20c11ae7bbb4a2c6205581399e9b70091f3c67ef"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationArmClient.cs",
+      "text": "// Copyright (c) Microsoft Corporation. All rights reserved.\n// Licensed under the MIT License.\n\n// AutoRest mapped roleDefinitionId to ResourceIdentifier although the service parameter is a name string.\n// These hidden obsolete overloads preserve GA compatibility and forward to the generated string APIs.\n\n#nullable disable\n\nusing System;\nusing System.ComponentModel;\nusing System.Threading;\nusing System.Threading.Tasks;\nusing Azure.Core;\n\nnamespace Azure.ResourceManager.Authorization.Mocking\n{\n    public partial class MockableAuthorizationArmClient\n    {\n        /// <inheritdoc cref=\"GetAuthorizationRoleDefinition(ResourceIdentifier, string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetAuthorizationRoleDefinition(ResourceIdentifier scope, string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        [ForwardsClientCalls]\n        public virtual Response<AuthorizationRoleDefinitionResource> GetAuthorizationRoleDefinition(ResourceIdentifier scope, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return GetAuthorizationRoleDefinition(scope, roleDefinitionId.ToString(), cancellationToken);\n        }\n\n        /// <inheritdoc cref=\"GetAuthorizationRoleDefinitionAsync(ResourceIdentifier, string, CancellationToken)\"/>\n        [EditorBrowsable(EditorBrowsableState.Never)]\n        [Obsolete(\"this method is deprecated and will be removed in a future version, please use GetAuthorizationRoleDefinitionAsync(ResourceIdentifier scope, string roleDefinitionId, CancellationToken cancellationToken = default) instead.\")]\n        [ForwardsClientCalls]\n        public virtual async Task<Response<AuthorizationRoleDefinitionResource>> GetAuthorizationRoleDefinitionAsync(ResourceIdentifier scope, ResourceIdentifier roleDefinitionId, CancellationToken cancellationToken = default)\n        {\n            Argument.AssertNotNull(roleDefinitionId, nameof(roleDefinitionId));\n\n            return await GetAuthorizationRoleDefinitionAsync(scope, roleDefinitionId.ToString(), cancellationToken).ConfigureAwait(false);\n        }\n    }\n}\n",
+      "contentHash": "d40770e4b73eb1caf3b55c2501ed9beb769808b858ab0da180fca5c9947996c1",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationArmClient.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "kind": "handwritten-marker",
+      "id": "04471f7108628bd0d702b51fc1193f7cba40966a4513903cb1a769bc48e829bf"
+    }
+  ],
+  "generationContext": [
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/README.md",
+      "text": "# Azure Authorization management client library for .NET\n\nThe Microsoft Azure Authorization service provides authorization functionality as Azure core service which can serve for public and as well as for internal tenants. \n\nThis library supports managing Microsoft Azure Attestation resources.\n\nThis library follows the [new Azure SDK guidelines](https://azure.github.io/azure-sdk/general_introduction.html), and provides many core capabilities:\n\n    - Support MSAL.NET, Azure.Identity is out of box for supporting MSAL.NET.\n    - Support [OpenTelemetry](https://opentelemetry.io/) for distributed tracing.\n    - HTTP pipeline with custom policies.\n    - Better error-handling.\n    - Support uniform telemetry across all languages.\n\n## Getting started \n\n### Install the package\n\nInstall the Microsoft Azure Authorization management library for .NET with [NuGet](https://www.nuget.org/):\n\n```dotnetcli\ndotnet add package Azure.ResourceManager.Authorization\n```\n\n### Prerequisites\n\n* You must have an [Microsoft Azure subscription](https://azure.microsoft.com/free/dotnet/).\n\n### Authenticate the Client\n\nTo create an authenticated client and start interacting with Microsoft Azure resources, see the [quickstart guide here](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n\n## Key concepts\n\nKey concepts of the Microsoft Azure SDK for .NET can be found [here](https://azure.github.io/azure-sdk/dotnet_introduction.html).\n\n## Documentation\n\nDocumentation is available to help you learn how to use this package:\n\n- [Quickstart](https://github.com/Azure/azure-sdk-for-net/blob/main/doc/dev/mgmt_quickstart.md).\n- [API References](https://learn.microsoft.com/dotnet/api/?view=azure-dotnet).\n- [Authentication](https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/identity/Azure.Identity/README.md).\n\n## Examples\n\nCode samples for using the management library for .NET can be found in the following locations\n- [.NET Management Library Code Samples](https://aka.ms/azuresdk-net-mgmt-samples)\n\n## Troubleshooting\n\n-   File an issue via [GitHub Issues](https://github.com/Azure/azure-sdk-for-net/issues).\n-   Check [previous questions](https://stackoverflow.com/questions/tagged/azure+.net) or ask new ones on Stack Overflow using Azure and .NET tags.\n\n## Next steps\n\nFor more information about Microsoft Azure SDK, see [this website](https://azure.github.io/azure-sdk/).\n\n## Contributing\n\nFor details on contributing to this repository, see the [contributing\nguide][cg].\n\nThis project welcomes contributions and suggestions. Most contributions\nrequire you to agree to a Contributor License Agreement (CLA) declaring\nthat you have the right to, and actually do, grant us the rights to use\nyour contribution. For details, visit <https://cla.microsoft.com>.\n\nWhen you submit a pull request, a CLA-bot will automatically determine\nwhether you need to provide a CLA and decorate the PR appropriately\n(for example, label, comment). Follow the instructions provided by the\nbot. You'll only need to do this action once across all repositories\nusing our CLA.\n\nThis project has adopted the [Microsoft Open Source Code of Conduct][coc]. For\nmore information, see the [Code of Conduct FAQ][coc_faq] or contact\n<opencode@microsoft.com> with any other questions or comments.\n\n<!-- LINKS -->\n[cg]: https://github.com/Azure/azure-sdk-for-net/blob/main/sdk/resourcemanager/Azure.ResourceManager/docs/CONTRIBUTING.md\n[coc]: https://opensource.microsoft.com/codeofconduct/\n[coc_faq]: https://opensource.microsoft.com/codeofconduct/faq/",
+      "contentHash": "00371f66c7c47442f8d823554be2a4c9e9443dc5c3258d9ef8f5a823f2ff1e09",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/README.md"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Azure.ResourceManager.Authorization.csproj",
+      "text": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <Version>1.2.0-beta.2</Version>\n    <!--The ApiCompatVersion is managed automatically and should not generally be modified manually.-->\n    <ApiCompatVersion>1.1.7</ApiCompatVersion>\n    <PackageId>Azure.ResourceManager.Authorization</PackageId>\n    <Description>Microsoft Azure Resource Manager client SDK for Azure resource provider Microsoft.Authorization.</Description>\n    <PackageTags>azure;management;arm;resource manager;authorization</PackageTags>\n  </PropertyGroup>\n</Project>\n",
+      "contentHash": "ad94b1c3bac019503252f028d0a013e3e2c3af47c55667d750f46be3c2115a54",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/src/Azure.ResourceManager.Authorization.csproj"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/tsp-location.yaml",
+      "text": "directory: specification/authorization/resource-manager/Microsoft.Authorization/Authorization\ncommit: d27dd8393238a2bdf4c71a7b824aa3dcd4e97295\nrepo: Azure/azure-rest-api-specs\nadditionalDirectories:\n\nemitterPackageJsonPath: eng/azure-typespec-http-client-csharp-mgmt-emitter-package.json\n",
+      "contentHash": "6696f617dc7ae2af939b156c23b8dc59143ff12ea4d1d3ff9698eb851b38172b",
+      "sourceUrl": "https://github.com/Azure/azure-sdk-for-net/blob/eb19700303aa6a4c453864505e8ed1ef9cdf462f/sdk/authorization/Azure.ResourceManager.Authorization/tsp-location.yaml"
+    }
+  ],
+  "analysis": {
+    "status": "complete",
+    "cacheKey": "a970c1c8dad217526917f8b7323caa56387b3bc82a74e640ac01526f98280b6c",
+    "analystModel": "copilot/gpt-6.1-sol",
+    "reviewerModel": "copilot/gpt-6-sol",
+    "analystPromptVersion": "2",
+    "reviewerPromptVersion": "2",
+    "proposals": [
+      {
+        "key": "b1d5df53e0ea622a5a672a38ea30cbb2050c01392af1b8ad5b4de02d560388a0",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains the shipped ResourceGroupResource permissions-list extensions, validating the resource and forwarding resource path components to its mockable counterpart.",
+        "handwrittenRationale": "src/Custom/ explicitly identifies the retained GA signatures and implements their sync/async bodies.",
+        "symbols": [
+          "AuthorizationExtensions.GetAzurePermissionsForResources",
+          "AuthorizationExtensions.GetAzurePermissionsForResourcesAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 19,
+            "endLine": 19
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 51,
+            "endLine": 56
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 88,
+            "endLine": 93
+          }
+        ]
+      },
+      {
+        "key": "a4a2d05866490cfc47ee167d571709d45fe342fde675ff2b3e85c2898b45fc31",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores obsolete ArmClient role-definition retrieval overloads accepting ResourceIdentifier instead of the generated string parameter.",
+        "handwrittenRationale": "The source outside Generated/ explicitly says these signatures were shipped and supplies the hidden forwarding overloads.",
+        "symbols": [
+          "AuthorizationExtensions.GetAuthorizationRoleDefinition(ArmClient, ResourceIdentifier, ResourceIdentifier, CancellationToken)",
+          "AuthorizationExtensions.GetAuthorizationRoleDefinitionAsync(ArmClient, ResourceIdentifier, ResourceIdentifier, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 95,
+            "endLine": 118
+          }
+        ]
+      },
+      {
+        "key": "3a67247d7ef1f98653b535d03c4b809c1fcd8aafb18eb86fbfa42196ee49b0b5",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores shipped generic ArmResource collection accessors for role definitions, deny assignments, role assignments and assignment/eligibility schedules, instances and requests, using a cached mockable resource bridge.",
+        "handwrittenRationale": "The src/Custom/ block explicitly restores generic extensions omitted by the generator; all cited accessors have concrete forwarding bodies.",
+        "symbols": [
+          "AuthorizationExtensions.GetMockableAuthorizationArmResource",
+          "AuthorizationExtensions.GetAuthorizationRoleDefinitions",
+          "AuthorizationExtensions.GetDenyAssignments",
+          "AuthorizationExtensions.GetRoleAssignments",
+          "AuthorizationExtensions.GetRoleAssignmentSchedules",
+          "AuthorizationExtensions.GetRoleAssignmentScheduleInstances",
+          "AuthorizationExtensions.GetRoleAssignmentScheduleRequests",
+          "AuthorizationExtensions.GetRoleEligibilitySchedules",
+          "AuthorizationExtensions.GetRoleEligibilityScheduleInstances",
+          "AuthorizationExtensions.GetRoleEligibilityScheduleRequests"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 134
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 154,
+            "endLine": 160
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 180,
+            "endLine": 186
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 206,
+            "endLine": 212
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 232,
+            "endLine": 238
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 258,
+            "endLine": 264
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 284,
+            "endLine": 290
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 310,
+            "endLine": 316
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 336,
+            "endLine": 342
+          }
+        ]
+      },
+      {
+        "key": "9a904f7c7c964bbbe6c03ae63cafe41deaf237b9ccbd35fd36e6932d63247402",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves generic ArmResource role-definition retrieval extensions accepting ResourceIdentifier and forwarding through the mockable bridge.",
+        "handwrittenRationale": "These bodies belong to the explicitly restored shipped generic-extension block in src/Custom/.",
+        "symbols": [
+          "AuthorizationExtensions.GetAuthorizationRoleDefinition(ArmResource, ResourceIdentifier, CancellationToken)",
+          "AuthorizationExtensions.GetAuthorizationRoleDefinitionAsync(ArmResource, ResourceIdentifier, CancellationToken)"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 136,
+            "endLine": 152
+          }
+        ]
+      },
+      {
+        "key": "98eb3c4d14e9e1fbe56fd1e3b2f8ffcb8da0b6eeef97dad9c654ff2aa52ab3ef",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores generic ArmResource GetDenyAssignment sync/async methods, validating the receiver and forwarding the assignment ID.",
+        "handwrittenRationale": "The methods are in the explicitly restored compatibility block outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetDenyAssignment",
+          "AuthorizationExtensions.GetDenyAssignmentAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 162,
+            "endLine": 178
+          }
+        ]
+      },
+      {
+        "key": "cef93eec9e53c8c7e7b89a201ac199cd37333e0864de7ce04d897c4b9fa6f805",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps generic ArmResource role-assignment retrieval methods forwarding the assignment name, optional tenant ID and cancellation.",
+        "handwrittenRationale": "Concrete forwarding methods are supplied in the shipped-surface restoration block outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleAssignment",
+          "AuthorizationExtensions.GetRoleAssignmentAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 188,
+            "endLine": 204
+          }
+        ]
+      },
+      {
+        "key": "5bc975dd1b2ca0229a13dc21a4c66e32669bf9a0c1b41b49e30ca14376a8a0a0",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains sync/async generic-resource assignment-schedule retrieval by name through the mockable resource.",
+        "handwrittenRationale": "The source explicitly restores the shipped generic-extension surface outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleAssignmentSchedule",
+          "AuthorizationExtensions.GetRoleAssignmentScheduleAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 214,
+            "endLine": 230
+          }
+        ]
+      },
+      {
+        "key": "5158df194dcf7a9a981f9d5e410372c4e33c6a1712f45b3c8e5d2ab904ba0c96",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores generic-resource role-assignment schedule-instance retrieval extensions, forwarding the instance name and cancellation.",
+        "handwrittenRationale": "These concrete methods are in the explicitly retained generic-extension block in src/Custom/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleAssignmentScheduleInstance",
+          "AuthorizationExtensions.GetRoleAssignmentScheduleInstanceAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 240,
+            "endLine": 256
+          }
+        ]
+      },
+      {
+        "key": "254c8e7df90463ccfba4d5181e28033a7f7cf3a72fdf0caf63c86a5166a22ca8",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves generic-resource role-assignment schedule-request sync/async retrieval methods through the mockable bridge.",
+        "handwrittenRationale": "The bodies appear in the explicit shipped-surface restoration block outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleAssignmentScheduleRequest",
+          "AuthorizationExtensions.GetRoleAssignmentScheduleRequestAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 266,
+            "endLine": 282
+          }
+        ]
+      },
+      {
+        "key": "e3bbe1fdc2b8a7a896407dca4cc0dde878deb9e28cac25e2bcd742565a4a60fe",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains generic-resource role-eligibility schedule retrieval by name as sync/async mockable forwarding extensions.",
+        "handwrittenRationale": "The compatibility block outside Generated/ explicitly restores the shipped methods.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleEligibilitySchedule",
+          "AuthorizationExtensions.GetRoleEligibilityScheduleAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 292,
+            "endLine": 308
+          }
+        ]
+      },
+      {
+        "key": "97a77997dc59fe8a03b916740fa128586c0e5a42aae693179b08c9b156c24344",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores generic-resource role-eligibility schedule-instance retrieval extensions forwarding the requested name and cancellation.",
+        "handwrittenRationale": "Concrete bodies are in the explicitly restored generic-extension surface outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleEligibilityScheduleInstance",
+          "AuthorizationExtensions.GetRoleEligibilityScheduleInstanceAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 318,
+            "endLine": 334
+          }
+        ]
+      },
+      {
+        "key": "94d896f4076186fcefa9cab8a0b0ae2ea09d2ec92549ab44c1c2a10be5370f25",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves sync/async generic-resource role-eligibility schedule-request retrieval through the cached mockable resource.",
+        "handwrittenRationale": "The visible bodies are in the explicit shipped-extension restoration block outside Generated/.",
+        "symbols": [
+          "AuthorizationExtensions.GetRoleEligibilityScheduleRequest",
+          "AuthorizationExtensions.GetRoleEligibilityScheduleRequestAsync"
+        ],
+        "evidence": [
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 120,
+            "endLine": 121
+          },
+          {
+            "id": "85463229214b5d91ceb22bff113be8726df901820eb233969061466486ad67f4",
+            "startLine": 344,
+            "endLine": 360
+          }
+        ]
+      },
+      {
+        "key": "f40d90c15c152a0130d1b8378f1793189b1e98ebcaa8f5c43a3696f1f2676b48",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores ResourceData inheritance on AuthorizationProviderOperationsMetadataData to preserve the GA base type.",
+        "handwrittenRationale": "Although its body is empty, the src/Custom/ partial changes the base type and explicitly states preservation of the shipped API.",
+        "symbols": [
+          "AuthorizationProviderOperationsMetadataData"
+        ],
+        "evidence": [
+          {
+            "id": "f9b3951b0c14f82133d441fd29775a667172e286bc00d855c790ea7ad6a65d8e",
+            "startLine": 8,
+            "endLine": 12
+          }
+        ]
+      },
+      {
+        "key": "9c347a4bb5d01056d4ad25c24134abe5c69cb877e652b90c4ed973b899cdf69f",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves ResourceIdentifier-taking CreateOrUpdate sync/async overloads by validating and converting the identifier to the generated string input.",
+        "handwrittenRationale": "src/Custom/ explicitly documents GA compatibility and supplies obsolete overloads.",
+        "symbols": [
+          "AuthorizationRoleDefinitionCollection.CreateOrUpdate",
+          "AuthorizationRoleDefinitionCollection.CreateOrUpdateAsync"
+        ],
+        "evidence": [
+          {
+            "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1",
+            "startLine": 4,
+            "endLine": 5
+          },
+          {
+            "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1",
+            "startLine": 19,
+            "endLine": 37
+          }
+        ]
+      },
+      {
+        "key": "1cd97dc34d4d5fd5c8e84a794c5bca2db5722386200b389f7cc2111d764d2bf6",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete ResourceIdentifier-taking Exists sync/async overloads forwarding ToString() to generated methods.",
+        "handwrittenRationale": "These overloads are explicitly supplied for GA compatibility in src/Custom/.",
+        "symbols": [
+          "AuthorizationRoleDefinitionCollection.Exists",
+          "AuthorizationRoleDefinitionCollection.ExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1",
+            "startLine": 39,
+            "endLine": 57
+          }
+        ]
+      },
+      {
+        "key": "88b2c33781497687f7b0de9c777e60d0141618f77afde7b0438291da2297d8a8",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps Get sync/async collection overloads accepting ResourceIdentifier and forwarding its string representation.",
+        "handwrittenRationale": "The obsolete public overloads are in the GA compatibility file outside Generated/.",
+        "symbols": [
+          "AuthorizationRoleDefinitionCollection.Get",
+          "AuthorizationRoleDefinitionCollection.GetAsync"
+        ],
+        "evidence": [
+          {
+            "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1",
+            "startLine": 59,
+            "endLine": 77
+          }
+        ]
+      },
+      {
+        "key": "43717ef8895d9ba8e3f25ad48b0cf1cc41db325416223c817f236bfc42d8d698",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains ResourceIdentifier-taking GetIfExists sync/async signatures, delegating to the generated string APIs.",
+        "handwrittenRationale": "The hidden obsolete overload bodies are implemented outside Generated/ for the documented GA compatibility purpose.",
+        "symbols": [
+          "AuthorizationRoleDefinitionCollection.GetIfExists",
+          "AuthorizationRoleDefinitionCollection.GetIfExistsAsync"
+        ],
+        "evidence": [
+          {
+            "id": "1b244a6d979f84c0c52a2988cd8d93cfffbda5d8d4e85aafb0c874a6562782e1",
+            "startLine": 79,
+            "endLine": 97
+          }
+        ]
+      },
+      {
+        "key": "685a97df7f7e1fccf4ea6dddf4f02d91dfe1df4c167c7fbf29e1887562e055bd",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves the role-definition identifier factory accepting ResourceIdentifier, converting it to the newer string argument.",
+        "handwrittenRationale": "The obsolete overload is supplied in src/Custom/ with a GA-compatibility explanation.",
+        "symbols": [
+          "AuthorizationRoleDefinitionResource.CreateResourceIdentifier"
+        ],
+        "evidence": [
+          {
+            "id": "68c27fe16b1fed9f2352a29d420ba97ed0b785f624494a9037693fe44767a0da",
+            "startLine": 24,
+            "endLine": 32
+          }
+        ]
+      },
+      {
+        "key": "89f9cb141233df367c0c17ab26cf4c4646949c7e94788e4b2840bc6622c0d8c3",
+        "category": "LRO / polling",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Restores typed Delete operations returning this resource instance, sends the generated delete request, constructs rehydration state, honors WaitUntil and records diagnostic failures.",
+        "handwrittenRationale": "The complete methods are in src/Custom/; the source explicitly states restoration of the shipped generic operation instead of the generated result-less delete.",
+        "symbols": [
+          "AuthorizationRoleDefinitionResource.Delete",
+          "AuthorizationRoleDefinitionResource.DeleteAsync"
+        ],
+        "evidence": [
+          {
+            "id": "68c27fe16b1fed9f2352a29d420ba97ed0b785f624494a9037693fe44767a0da",
+            "startLine": 4,
+            "endLine": 7
+          },
+          {
+            "id": "68c27fe16b1fed9f2352a29d420ba97ed0b785f624494a9037693fe44767a0da",
+            "startLine": 57,
+            "endLine": 85
+          },
+          {
+            "id": "68c27fe16b1fed9f2352a29d420ba97ed0b785f624494a9037693fe44767a0da",
+            "startLine": 110,
+            "endLine": 138
+          }
+        ]
+      },
+      {
+        "key": "3c52c7f02ae6fc578e614daa508e45a11f57028b8db2db0773d027c87deae412",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete read-only Permissions by casting the renamed DeniedPermissions backing collection without copying.",
+        "handwrittenRationale": "The src/Custom/ implementation explicitly preserves the shipped output-only API.",
+        "symbols": [
+          "DenyAssignmentData.Permissions"
+        ],
+        "evidence": [
+          {
+            "id": "e92c2a9d5ff892c7ff5cc1bc20c11ae7bbb4a2c6205581399e9b70091f3c67ef",
+            "startLine": 15,
+            "endLine": 25
+          }
+        ]
+      },
+      {
+        "key": "ac6d220db4f872016ed41db125fe4c81c93a78a6af67101b42884cafe575391d",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Preserves obsolete IReadOnlyList Principals as an as-cast view of DeniedPrincipals.",
+        "handwrittenRationale": "The compatibility wrapper is explicitly implemented outside Generated/.",
+        "symbols": [
+          "DenyAssignmentData.Principals"
+        ],
+        "evidence": [
+          {
+            "id": "e92c2a9d5ff892c7ff5cc1bc20c11ae7bbb4a2c6205581399e9b70091f3c67ef",
+            "startLine": 27,
+            "endLine": 34
+          }
+        ]
+      },
+      {
+        "key": "fe95c4843b7b42bff09685bb702d160b2729ec1c30dc31b85e3ba64044fe6209",
+        "category": "Model overrides",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Keeps obsolete ExcludePrincipals returning the ExcludedPrincipals collection cast to IReadOnlyList.",
+        "handwrittenRationale": "The explicit obsolete alias is outside Generated/ in src/Custom/.",
+        "symbols": [
+          "DenyAssignmentData.ExcludePrincipals"
+        ],
+        "evidence": [
+          {
+            "id": "e92c2a9d5ff892c7ff5cc1bc20c11ae7bbb4a2c6205581399e9b70091f3c67ef",
+            "startLine": 36,
+            "endLine": 43
+          }
+        ]
+      },
+      {
+        "key": "0bdf5305cfcf67835aa546fcf6a95a30f3895487d2d294b6e038d3959fb72365",
+        "category": "Convenience methods",
+        "subtype": "Backcompat",
+        "pattern": "backward-compatibility-shim",
+        "generatorAddressable": "no",
+        "explanation": "Retains obsolete virtual mockable role-definition retrieval overloads accepting ResourceIdentifier, validating it and forwarding ToString() to generated string methods.",
+        "handwrittenRationale": "The src/Custom/ file explicitly preserves GA compatibility and supplies these virtual method bodies.",
+        "symbols": [
+          "MockableAuthorizationArmClient.GetAuthorizationRoleDefinition",
+          "MockableAuthorizationArmClient.GetAuthorizationRoleDefinitionAsync"
+        ],
+        "evidence": [
+          {
+            "id": "04471f7108628bd0d702b51fc1193f7cba40966a4513903cb1a769bc48e829bf",
+            "startLine": 19,
+            "endLine": 39
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "key": "b1d5df53e0ea622a5a672a38ea30cbb2050c01392af1b8ad5b4de02d560388a0",
+        "status": "accepted",
+        "reason": "The Custom/ source calls these retained GA ResourceGroupResource permissions extensions (line 19); both public methods validate the receiver and forward the resource-path arguments (lines 51-56, 88-93). The earlier-signature rationale makes the proposed Backcompat pattern and non-generator-addressable judgment appropriate."
+      },
+      {
+        "key": "a4a2d05866490cfc47ee167d571709d45fe342fde675ff2b3e85c2898b45fc31",
+        "status": "accepted",
+        "reason": "Lines 95-118 show both ArmClient overloads accepting ResourceIdentifier where the documented replacement takes string; they are marked hidden/obsolete and forward through the mockable bridge. This is a handwritten earlier-release compatibility surface, not a new generator opportunity."
+      },
+      {
+        "key": "3a67247d7ef1f98653b535d03c4b809c1fcd8aafb18eb86fbfa42196ee49b0b5",
+        "status": "accepted",
+        "reason": "The Custom/ source explicitly identifies a restored shipped generic ArmResource extension surface (lines 120-121), constructs the cached mockable bridge (124-127), and implements the cited collection accessors for all listed resource families (129-342). They share the same collection-accessor behavior; the compatibility purpose supports Backcompat/no."
+      },
+      {
+        "key": "9a904f7c7c964bbbe6c03ae63cafe41deaf237b9ccbd35fd36e6932d63247402",
+        "status": "accepted",
+        "reason": "The explicit generic ArmResource restoration statement at lines 120-121 covers the concrete sync/async ResourceIdentifier retrieval extensions at 136-152. Both validate the receiver and forward through the mockable bridge; retaining this prior public surface fits Backcompat/no."
+      },
+      {
+        "key": "98eb3c4d14e9e1fbe56fd1e3b2f8ffcb8da0b6eeef97dad9c654ff2aa52ab3ef",
+        "status": "accepted",
+        "reason": "Lines 162-178 implement the two generic ArmResource deny-assignment getters and delegate the ID to the mockable resource. The restoration comment at 120-121 identifies the prior surface; the cited Custom/ bodies support the proposed Backcompat finding."
+      },
+      {
+        "key": "cef93eec9e53c8c7e7b89a201ac199cd37333e0864de7ce04d897c4b9fa6f805",
+        "status": "accepted",
+        "reason": "The generic ArmResource role-assignment getters at lines 188-204 pass the assignment name, optional tenant ID and cancellation to the mockable type. Lines 120-121 identify their retained shipped surface, supporting the compatibility classification and no judgment."
+      },
+      {
+        "key": "5bc975dd1b2ca0229a13dc21a4c66e32669bf9a0c1b41b49e30ca14376a8a0a0",
+        "status": "accepted",
+        "reason": "Both generic ArmResource assignment-schedule retrieval methods are concretely implemented at lines 214-230 and forward the name to the mockable bridge. The restored shipped extension context at lines 120-121 supports Backcompat/no."
+      },
+      {
+        "key": "5158df194dcf7a9a981f9d5e410372c4e33c6a1712f45b3c8e5d2ab904ba0c96",
+        "status": "accepted",
+        "reason": "The sync/async generic resource schedule-instance getters at lines 240-256 validate the receiver and forward the name and cancellation. The Custom/ source labels this extension block restored shipped API at lines 120-121, consistent with Backcompat/no."
+      },
+      {
+        "key": "254c8e7df90463ccfba4d5181e28033a7f7cf3a72fdf0caf63c86a5166a22ca8",
+        "status": "accepted",
+        "reason": "Lines 266-282 contain distinct generic ArmResource assignment schedule-request getters with forwarding bodies. Their retained shipped API context is stated at lines 120-121; the proposed compatibility classification is supported."
+      },
+      {
+        "key": "e3bbe1fdc2b8a7a896407dca4cc0dde878deb9e28cac25e2bcd742565a4a60fe",
+        "status": "accepted",
+        "reason": "The generic resource eligibility-schedule getters are visible at lines 292-308 with both sync and async delegation. Lines 120-121 explicitly identify the block as restoration of shipped generic extensions, supporting Backcompat/no."
+      },
+      {
+        "key": "97a77997dc59fe8a03b916740fa128586c0e5a42aae693179b08c9b156c24344",
+        "status": "accepted",
+        "reason": "The eligibility schedule-instance getters at lines 318-334 forward their requested name and cancellation through the mockable bridge. The source identifies the enclosing generic extension block as a shipped-surface restoration (120-121)."
+      },
+      {
+        "key": "94d896f4076186fcefa9cab8a0b0ae2ea09d2ec92549ab44c1c2a10be5370f25",
+        "status": "accepted",
+        "reason": "The sync/async eligibility schedule-request getters at lines 344-360 have real forwarding bodies. The explicit restoration context at 120-121 supports an earlier-release compatibility finding rather than a new convenience-only pattern."
+      },
+      {
+        "key": "f40d90c15c152a0130d1b8378f1793189b1e98ebcaa8f5c43a3696f1f2676b48",
+        "status": "accepted",
+        "reason": "Lines 8-12 of the Custom/ partial explicitly declare AuthorizationProviderOperationsMetadataData : ResourceData. The body is empty but the base-type declaration itself changes the model; the source identifies it as restoring the GA inheritance, supporting Backcompat/no."
+      },
+      {
+        "key": "9c347a4bb5d01056d4ad25c24134abe5c69cb877e652b90c4ed973b899cdf69f",
+        "status": "accepted",
+        "reason": "The Custom/ file describes retained GA ResourceIdentifier overloads (lines 4-5); CreateOrUpdate and CreateOrUpdateAsync at lines 19-37 are hidden, obsolete, and forward an identifier string to the replacement API. Backcompat/no matches the evidence."
+      },
+      {
+        "key": "1cd97dc34d4d5fd5c8e84a794c5bca2db5722386200b389f7cc2111d764d2bf6",
+        "status": "accepted",
+        "reason": "The obsolete Exists and ExistsAsync overloads at lines 39-57 take ResourceIdentifier, check null and call the string counterparts. The Custom/ file's GA compatibility note supports the proposed earlier-release pattern."
+      },
+      {
+        "key": "88b2c33781497687f7b0de9c777e60d0141618f77afde7b0438291da2297d8a8",
+        "status": "accepted",
+        "reason": "The hidden obsolete Get and GetAsync overloads at lines 59-77 accept ResourceIdentifier and forward its string form; the source's earlier-GA-signature note supports Backcompat/no."
+      },
+      {
+        "key": "43717ef8895d9ba8e3f25ad48b0cf1cc41db325416223c817f236bfc42d8d698",
+        "status": "accepted",
+        "reason": "The GetIfExists and GetIfExistsAsync ResourceIdentifier overloads at lines 79-97 are hidden/obsolete and forward to the string signatures. Their Custom/ location and GA-compatibility source note support the proposed classification."
+      },
+      {
+        "key": "685a97df7f7e1fccf4ea6dddf4f02d91dfe1df4c167c7fbf29e1887562e055bd",
+        "status": "accepted",
+        "reason": "The Custom/ identifier factory overload at lines 24-32 is obsolete and hidden, accepts ResourceIdentifier and forwards ToString() to the string overload. Its compatibility purpose is supported by both annotations and the source note."
+      },
+      {
+        "key": "89f9cb141233df367c0c17ab26cf4c4646949c7e94788e4b2840bc6622c0d8c3",
+        "status": "accepted",
+        "reason": "Unlike a generated poller, both Custom/ Delete bodies (57-85, 110-138) explicitly send the request and construct typed AuthorizationArmOperation results from this resource, with rehydration and wait handling. The source note identifies the typed result as restoration of shipped behavior, so LRO / polling with Backcompat/no is supported."
+      },
+      {
+        "key": "3c52c7f02ae6fc578e614daa508e45a11f57028b8db2db0773d027c87deae412",
+        "status": "accepted",
+        "reason": "DenyAssignmentData.Permissions at lines 15-25 is an obsolete read-only property over DeniedPermissions, outside Generated/. The source expressly calls these wrappers retained output-only API; the Model overrides and Backcompat/no classification fits."
+      },
+      {
+        "key": "ac6d220db4f872016ed41db125fe4c81c93a78a6af67101b42884cafe575391d",
+        "status": "accepted",
+        "reason": "The hidden obsolete Principals property at lines 27-34 casts DeniedPrincipals to IReadOnlyList. The Custom/ source identifies this as preserving the shipped output-only API, supporting Model overrides with Backcompat/no."
+      },
+      {
+        "key": "fe95c4843b7b42bff09685bb702d160b2729ec1c30dc31b85e3ba64044fe6209",
+        "status": "accepted",
+        "reason": "The hidden obsolete ExcludePrincipals alias at lines 36-43 projects ExcludedPrincipals as IReadOnlyList in Custom/. The source's shipped-output-API explanation supports the proposed compatibility classification."
+      },
+      {
+        "key": "0bdf5305cfcf67835aa546fcf6a95a30f3895487d2d294b6e038d3959fb72365",
+        "status": "accepted",
+        "reason": "The Custom/ mockable ArmClient source at lines 19-39 supplies hidden obsolete ResourceIdentifier overloads that validate and forward ToString() to string methods. The GA compatibility note and virtual public bodies support Backcompat/no."
+      }
+    ],
+    "omissions": [],
+    "limitations": [
+      "Only 6 of 582 eligible files were captured. AuthorizationExtensions ends at line 362 in an inheritdoc comment; no RoleManagementPolicies method body or later extensions are supplied.",
+      "The generic ArmResource and ResourceGroupResource mockable implementations and several model customizations are explicitly skipped, so forwarding findings do not assert their internal request behavior.",
+      "The typed Delete implementation is counted once for its compatibility behavior, including its polling-state, result and tracing work on the same method set.",
+      "The deny-list properties use as-casts rather than defensive copies or guaranteed non-null wrappers; no runtime collection type is supplied.",
+      "The metadata partial has an empty body but changes inheritance; it is not empty scaffolding. Historical compatibility statements are supplied source evidence, not a measured release comparison.",
+      "Only six of 582 eligible files were captured; AuthorizationExtensions.cs is limited to lines 1-362, and further Custom/ files were skipped. This review makes no absence claim about uncaptured source.",
+      "Generated counterparts and an earlier-release API baseline are not supplied. Inferences about which signatures shipped previously, the generated omissions, and preservation of the old API rely on source comments and obsolete annotations; the concrete handwritten behaviors and their cited locations are visible.",
+      "The final captured line of AuthorizationExtensions.cs begins a role-management-policy documentation comment, but no associated method body is supplied, so it cannot support a distinct omission."
+    ],
+    "errors": []
+  },
+  "navigation": [
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationExtensions.cs",
+      "startLine": 1,
+      "endLine": 414,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f26bcc1883056a46f7577c00d22a4167bfc086ed1874533118d1844c2fc64283"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationProviderOperationsMetadataData.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "c9a3f74ce3a09d7a18d9b73de69b83f7e92d1a599718b41ebd7a7351512ccc24"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionCollection.cs",
+      "startLine": 1,
+      "endLine": 99,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "044316a1987052b121b99b8bdcf6075665509a061581d2cea29e2c4e27ce1d59"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/AuthorizationRoleDefinitionResource.cs",
+      "startLine": 1,
+      "endLine": 140,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "016212613239a25e455a6e98b2e1c6bf54805e77ad54901bbe9020c80909cce6"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/DenyAssignmentData.cs",
+      "startLine": 1,
+      "endLine": 45,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "05528d658ad5979c238595b04c7becc41110f6ebd20d94e4672318725b0eb73b"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationArmClient.cs",
+      "startLine": 1,
+      "endLine": 41,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d40770e4b73eb1caf3b55c2501ed9beb769808b858ab0da180fca5c9947996c1"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationArmResource.cs",
+      "startLine": 1,
+      "endLine": 260,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "cd7478643da0ecf62694faee816a60d42742dbc756293a25561abedb74d8f5eb"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Mocking/MockableAuthorizationResourceGroupResource.cs",
+      "startLine": 1,
+      "endLine": 118,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "444b647d54810d8a06ddf4b07bad0fc2467a2e41b7f745b0fa9f8b25368c9460"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/AuthorizationClassicAdministrator.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "5e595bb07277f6e1c1e9f2c7e553f14381ae5cd0546cefd816fd208f6907abb4"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/PolicyAssignmentProperties.cs",
+      "startLine": 1,
+      "endLine": 13,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "d60e393b2243704ba735023535af83189af3558f9eb87af8e987d723dc05aa82"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleAssignmentCreateOrUpdateContent.cs",
+      "startLine": 1,
+      "endLine": 55,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "6833ade03634b93aa544c930c3317aefe87d5dbd2eaaa2560d2a4439a9d9abbd"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPolicyNotificationRule.cs",
+      "startLine": 1,
+      "endLine": 24,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "72886897167757f1b70dea71dbd4452082f9df81433bb0b9336860ef269be4b6"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPolicyRule.cs",
+      "startLine": 1,
+      "endLine": 23,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "f5db2ec2487cfc42cbf61fb6820f81d2c475a83a1352d9844055d7fa5bd2601e"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/Models/RoleManagementPrincipalType.cs",
+      "startLine": 1,
+      "endLine": 17,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "a931c7ef4cf39fea548974ec2d6be2e8ff48e4da03a0568e70aa01ef6893becf"
+    },
+    {
+      "path": "sdk/authorization/Azure.ResourceManager.Authorization/src/Custom/RoleAssignmentResource.cs",
+      "startLine": 1,
+      "endLine": 131,
+      "provenance": "C# handwritten source candidate",
+      "contentHash": "17861cc8fc1a32e3d38d4c962e67c5bf1ec084074589cd515868a3c34f54ebb2"
+    }
+  ]
+}
