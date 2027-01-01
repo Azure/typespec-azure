@@ -1,6 +1,12 @@
 import { Tester } from "#test/tester.js";
 import { getSourceLocation } from "@typespec/compiler";
-import { createLinterRuleTester, t, type LinterRuleTester } from "@typespec/compiler/testing";
+import {
+  createLinterRuleTester,
+  expectDiagnostics,
+  t,
+  type LinterRuleTester,
+  type TesterInstance,
+} from "@typespec/compiler/testing";
 import { beforeEach, describe, it } from "vitest";
 import { noUnsafePatchBodyPropertiesRule } from "../../src/rules/no-unsafe-patch-body-properties.js";
 
@@ -69,6 +75,259 @@ const visibility = (path: string) => ({
 const legacyPatch = `
   #suppress "@typespec/http/deprecated-implicit-optionality" "Exercise supported legacy PATCH optionality."
 `;
+
+const strictOptions = {
+  compilerOptions: {
+    parseOptions: { comments: true },
+    linterRuleSet: {
+      enable: {
+        [code]: { strictArmPatch: true },
+        "@azure-tools/typespec-azure-resource-manager/arm-resource-patch": true,
+      },
+    },
+  },
+};
+
+describe("Commvault authored optionality", () => {
+  let strictRunner: TesterInstance;
+  const libraryFiles = {
+    "node_modules/commvault-base/package.json": JSON.stringify({
+      name: "commvault-base",
+      version: "1.0.0",
+      tspMain: "main.tsp",
+    }),
+    "node_modules/commvault-base/main.tsp": `
+      import "@azure-tools/typespec-azure-resource-manager";
+      using Azure.ResourceManager;
+      namespace LiftrBase;
+      model OfferDetails { publisherId: string; offerId: string; planId?: string; }
+      model MarketplaceDetails {
+        @visibility(Lifecycle.Read) subscriptionStatus?: string;
+        offerDetails: OfferDetails;
+      }
+      model UserDetails { firstName?: string; lastName?: string; emailAddress?: string; }
+      model BaseResourceProperties {
+        @visibility(Lifecycle.Create, Lifecycle.Read, Lifecycle.Update)
+        marketplace: MarketplaceDetails;
+        user: UserDetails;
+        @visibility(Lifecycle.Read) provisioningState?: string;
+      }
+    `,
+  };
+  const resource = `
+    @armProviderNamespace namespace Microsoft.Commvault;
+    model CloudAccountProperties is LiftrBase.BaseResourceProperties {
+      @visibility(Lifecycle.Read) ssoUrl?: string;
+      @visibility(Lifecycle.Create) roleAssignmentsOnCcaCreate?: string[];
+    }
+    model CloudAccount is TrackedResource<CloudAccountProperties> {
+      ...ResourceNameParameter<CloudAccount>;
+    }
+  `;
+
+  beforeEach(async () => {
+    strictRunner = await Tester.files(libraryFiles).import("commvault-base").createInstance();
+  });
+
+  // Reduced from https://github.com/Azure/azure-rest-api-specs/blob/2f40414843c3098af00f7a2773c139d67363ce75/specification/liftrcommvault/Commvault.ContentStore.Management/main.tsp#L177-L224.
+  it.each(["ArmResourcePatchAsync", "ArmResourcePatchSync"])(
+    "reports inherited required Commvault fields hidden by %s implicit optionality",
+    async (template) => {
+      const [result, diagnostics] = await strictRunner.compileAndDiagnose(
+        `${resource}
+          @armResourceOperations interface CloudAccounts {
+            /*update*/update is ${template}<CloudAccount, CloudAccountProperties>;
+          }
+        `,
+        strictOptions,
+      );
+      expectDiagnostics(
+        diagnostics,
+        [
+          "properties.marketplace",
+          "properties.marketplace.offerDetails",
+          "properties.marketplace.offerDetails.publisherId",
+          "properties.marketplace.offerDetails.offerId",
+          "properties.user",
+        ].map((path) => ({ ...required(path), pos: result.pos.update.pos })),
+      );
+    },
+  );
+
+  it("accepts the explicit nested Commvault update-model correction", async () => {
+    const [, diagnostics] = await strictRunner.compileAndDiagnose(
+      `${resource}
+        model CloudAccountUpdate {
+          ...Foundations.ArmTagsProperty;
+          properties?: {
+            marketplace?: { offerDetails?: { publisherId?: string; offerId?: string; planId?: string; }; };
+            user?: LiftrBase.UserDetails;
+          };
+        }
+        @armResourceOperations interface CloudAccounts {
+          update is ArmCustomPatchAsync<CloudAccount, PatchModel = CloudAccountUpdate>;
+        }
+      `,
+      strictOptions,
+    );
+    expectDiagnostics(diagnostics, []);
+  });
+});
+
+it.each([true, { strictArmPatch: false }, { strictArmPatch: true }])(
+  "keeps strict ARM safety opt-in for existing configurations: %j",
+  async (configured) => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+      model Properties { values: Record<{ name: string; enabled?: boolean = false; }>; }
+      model Widget is ProxyResource<Properties> { ...ResourceNameParameter<Widget>; }
+      @armResourceOperations interface Widgets {
+        update is ArmResourcePatchSync<Widget, Properties>;
+      }
+    `,
+      {
+        compilerOptions: {
+          linterRuleSet: {
+            enable: {
+              [code]: configured,
+              "@azure-tools/typespec-azure-resource-manager/arm-resource-patch": true,
+            },
+          },
+        },
+      },
+    );
+    expectDiagnostics(
+      diagnostics,
+      typeof configured === "object" && configured.strictArmPatch
+        ? [
+            required("properties.values"),
+            required("properties.values.*.name"),
+            defaultValue("properties.values.*.enabled"),
+          ]
+        : [],
+    );
+  },
+);
+
+it.each([false, true])(
+  "preserves the existing safety diagnostic ID and property suppression when both rules run: %s",
+  async (suppressed) => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+      model Widget is ProxyResource<{ value?: string }> { ...ResourceNameParameter<Widget>; }
+      model PatchProperties {
+        ${suppressed ? `#suppress "${code}" "Published update contract."` : ""}
+        value: string;
+      }
+      @armResourceOperations interface Widgets {
+        update is ArmCustomPatchSync<Widget, PatchModel = { properties?: PatchProperties; }>;
+      }
+    `,
+      {
+        compilerOptions: {
+          linterRuleSet: {
+            enable: {
+              [code]: true,
+              "@azure-tools/typespec-azure-resource-manager/arm-resource-patch": true,
+            },
+          },
+        },
+      },
+    );
+    expectDiagnostics(diagnostics, suppressed ? [] : [required("properties.value")]);
+  },
+);
+
+describe("ARM keyed-value safety", () => {
+  it("checks required fields, defaults, and resource visibility inside dictionary values", async () => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+        model Value {
+          name?: string;
+          enabled?: boolean;
+          @visibility(Lifecycle.Read) state?: string;
+        }
+        model Widget is ProxyResource<{ values?: Record<Value> }> {
+          ...ResourceNameParameter<Widget>;
+        }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = {
+            properties?: { values?: Record<{
+              name: string;
+              enabled?: boolean = false;
+              state?: string;
+            }>; };
+          }>;
+        }
+      `,
+      strictOptions,
+    );
+    expectDiagnostics(diagnostics, [
+      required("properties.values.*.name"),
+      defaultValue("properties.values.*.enabled"),
+      immutable("properties.values.*.state"),
+    ]);
+  });
+
+  it("accepts a partial dictionary value without expanding type or layout policy", async () => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+        model Widget is ProxyResource<{
+          values?: Record<{ name: string; @visibility(Lifecycle.Read) state: string; }>;
+        }> { ...ResourceNameParameter<Widget>; }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = {
+            properties?: { values?: Record<{ name?: string; }>; };
+          }>;
+        }
+      `,
+      strictOptions,
+    );
+    expectDiagnostics(diagnostics, []);
+  });
+
+  it("terminates recursive dictionaries without skipping sibling safety findings", async () => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+        model Node { value?: string; children?: Record<Node>; }
+        model PatchNode { value: string; children?: Record<PatchNode>; }
+        model Widget is ProxyResource<{ first?: Record<Node>; second?: Record<Node> }> {
+          ...ResourceNameParameter<Widget>;
+        }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = {
+            properties?: { first?: Record<PatchNode>; second?: Record<PatchNode>; };
+          }>;
+        }
+      `,
+      strictOptions,
+    );
+    expectDiagnostics(diagnostics, [
+      required("properties.first.*.value"),
+      required("properties.second.*.value"),
+    ]);
+  });
+
+  it("preserves identity and sequence exceptions for otherwise unsafe dictionary values", async () => {
+    const [, diagnostics] = await Tester.compileAndDiagnose(
+      `${service}
+        model Value { name: string; enabled?: boolean = false; }
+        model Widget is ProxyResource<{ items?: { values?: Record<Value> }[]; }> {
+          ...ResourceNameParameter<Widget>;
+          identity?: { values?: Record<Value>; };
+        }
+        @armResourceOperations interface Widgets {
+          update is ArmCustomPatchSync<Widget, PatchModel = {
+            identity?: { values?: Record<Value>; };
+            properties?: { items?: { values?: Record<Value> }[]; };
+          }>;
+        }
+      `,
+      strictOptions,
+    );
+    expectDiagnostics(diagnostics, []);
+  });
+});
 
 describe("partial resource layout", () => {
   const resourceUnionModels = `
