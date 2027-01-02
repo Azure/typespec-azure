@@ -248,6 +248,9 @@ func (client *TenantItemsClient) getCreateRequest(ctx context.Context, apiVersio
 	if tenantItemName == "" {
 		return nil, errors.New("parameter tenantItemName cannot be empty")
 	}
+	if tenantItemName == "." || tenantItemName == ".." {
+		return nil, errors.New("parameter tenantItemName cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{tenantItemName}", url.PathEscape(tenantItemName))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {

@@ -36,6 +36,7 @@ package testmodule
 
 import (
 	"context"
+	"errors"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
@@ -100,6 +101,9 @@ func (client *RegressionsClient) withClientDefaultValuesCreateRequest(ctx contex
 	urlPath := "/non-string-path-params/{color}/{count}"
 	colorDefault := ColorBlue
 	if options != nil && options.Color != nil {
+		if *options.Color == "." || *options.Color == ".." {
+			return nil, errors.New("parameter Color cannot be '.' or '..'")
+		}
 		colorDefault = *options.Color
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{color}", url.PathEscape(string(colorDefault)))

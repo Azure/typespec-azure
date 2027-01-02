@@ -113,9 +113,15 @@ func (client *VersionedClient) WithPathAPIVersion(ctx context.Context, resourceI
 // withPathAPIVersionCreateRequest creates the WithPathAPIVersion request.
 func (client *VersionedClient) withPathAPIVersionCreateRequest(ctx context.Context, resourceID string, _ *VersionedClientWithPathAPIVersionOptions) (*policy.Request, error) {
 	urlPath := "/with-path-api-version/{apiVersion}/resources/{resourceId}"
+	if client.apiVersion == "." || client.apiVersion == ".." {
+		return nil, errors.New("parameter apiVersion cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{apiVersion}", url.PathEscape(client.apiVersion))
 	if resourceID == "" {
 		return nil, errors.New("parameter resourceID cannot be empty")
+	}
+	if resourceID == "." || resourceID == ".." {
+		return nil, errors.New("parameter resourceID cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{resourceId}", url.PathEscape(resourceID))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))

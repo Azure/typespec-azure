@@ -27,6 +27,7 @@ package testmodule
 
 import (
 	"context"
+	"errors"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/arm"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
@@ -86,6 +87,9 @@ func (client *TestClient) Get(ctx context.Context, options *TestClientGetOptions
 // getCreateRequest creates the Get request.
 func (client *TestClient) getCreateRequest(ctx context.Context, _ *TestClientGetOptions) (*policy.Request, error) {
 	urlPath := "/api-version/{apiVersion}"
+	if client.apiVersion == "." || client.apiVersion == ".." {
+		return nil, errors.New("parameter apiVersion cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{apiVersion}", url.PathEscape(client.apiVersion))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {

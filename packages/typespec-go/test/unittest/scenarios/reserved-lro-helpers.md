@@ -403,6 +403,9 @@ func NewPageableLROsClient(subscriptionID string, credential azcore.TokenCredent
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if subscriptionID == "." || subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -480,13 +483,22 @@ func (client *PageableLROsClient) returnCreateRequest(ctx context.Context, apiVe
 		if client.subscriptionID == "" {
 			return nil, errors.New("parameter subscriptionID cannot be empty")
 		}
+		if client.subscriptionID == "." || client.subscriptionID == ".." {
+			return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+		}
 		urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 		if resourceGroupName == "" {
 			return nil, errors.New("parameter resourceGroupName cannot be empty")
 		}
+		if resourceGroupName == "." || resourceGroupName == ".." {
+			return nil, errors.New("parameter resourceGroupName cannot be '.' or '..'")
+		}
 		urlPath = strings.ReplaceAll(urlPath, "{resourceGroupName}", url.PathEscape(resourceGroupName))
 		if resourceName == "" {
 			return nil, errors.New("parameter resourceName cannot be empty")
+		}
+		if resourceName == "." || resourceName == ".." {
+			return nil, errors.New("parameter resourceName cannot be '.' or '..'")
 		}
 		urlPath = strings.ReplaceAll(urlPath, "{resourceName}", url.PathEscape(resourceName))
 		req, err = runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))

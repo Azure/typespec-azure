@@ -40,6 +40,7 @@ package testmodule
 
 import (
 	"context"
+	"errors"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/policy"
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore/runtime"
@@ -121,6 +122,9 @@ func (client *VersionedClient) WithPathAPIVersion(ctx context.Context, options *
 // withPathAPIVersionCreateRequest creates the WithPathAPIVersion request.
 func (client *VersionedClient) withPathAPIVersionCreateRequest(ctx context.Context, _ *VersionedClientWithPathAPIVersionOptions) (*policy.Request, error) {
 	urlPath := "/path/{apiVersion}"
+	if client.apiVersion == "." || client.apiVersion == ".." {
+		return nil, errors.New("parameter apiVersion cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{apiVersion}", url.PathEscape(client.apiVersion))
 	req, err := runtime.NewRequest(ctx, http.MethodHead, runtime.JoinPaths(client.endpoint, urlPath))
 	if err != nil {

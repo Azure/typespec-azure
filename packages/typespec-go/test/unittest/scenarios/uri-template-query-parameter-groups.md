@@ -451,6 +451,9 @@ func NewQueryGroupsClient(subscriptionID string, credential azcore.TokenCredenti
 	if subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if subscriptionID == "." || subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	cl, err := arm.NewClient(moduleName, moduleVersion, credential, options)
 	if err != nil {
 		return nil, err
@@ -486,6 +489,9 @@ func (client *QueryGroupsClient) allOptionalCreateRequest(ctx context.Context, o
 	urlPath := "/subscriptions/{subscriptionId}/optional-fields"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -537,6 +543,9 @@ func (client *QueryGroupsClient) bodyCreateRequest(ctx context.Context, payload 
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodPost, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
@@ -587,9 +596,15 @@ func (client *QueryGroupsClient) collisionsCreateRequest(ctx context.Context, na
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	if name == "" {
 		return nil, errors.New("parameter name cannot be empty")
+	}
+	if name == "." || name == ".." {
+		return nil, errors.New("parameter name cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{name}", url.PathEscape(name))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -648,6 +663,9 @@ func (client *QueryGroupsClient) explodedCreateRequest(ctx context.Context, filt
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
@@ -689,6 +707,9 @@ func (client *QueryGroupsClient) literalCreateRequest(ctx context.Context, _ *Qu
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
 	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
+	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
 	if err != nil {
@@ -725,6 +746,9 @@ func (client *QueryGroupsClient) mixedCreateRequest(ctx context.Context, parts F
 	urlPath := "/subscriptions/{subscriptionId}/mixed"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
@@ -771,6 +795,9 @@ func (client *QueryGroupsClient) standardCreateRequest(ctx context.Context, opti
 	urlPath := "/subscriptions/{subscriptionId}/standard"
 	if client.subscriptionID == "" {
 		return nil, errors.New("parameter subscriptionID cannot be empty")
+	}
+	if client.subscriptionID == "." || client.subscriptionID == ".." {
+		return nil, errors.New("parameter subscriptionID cannot be '.' or '..'")
 	}
 	urlPath = strings.ReplaceAll(urlPath, "{subscriptionId}", url.PathEscape(client.subscriptionID))
 	req, err := runtime.NewRequest(ctx, http.MethodGet, runtime.JoinPaths(client.internal.Endpoint(), urlPath))
